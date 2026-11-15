@@ -249,22 +249,22 @@ class DepecheContextesTests(unittest.TestCase):
 
         for texte in (reponse, discussion):
             aplati = " ".join(texte.split())
-            self.assertIn("messages-au-joueur.md", texte)
-            self.assertIn("# Ta chambre", texte)
-            self.assertIn("confronter aux faits utiles", aplati)
-            self.assertIn("ta propre compréhension", aplati)
+            self.assertIn("mode message est désactivé", texte)
+            self.assertIn("une à cinq actions stratégiques", aplati)
+            self.assertIn("conditionnels possibles", texte)
+            self.assertIn("Le MJ écrit les dialogues", texte)
         for texte in (reponse, discussion):
             self.assertNotIn("journée EST ton retour", texte)
 
-    def test_le_systeme_prepare_les_messages_seulement_comme_brouillons(self):
+    def test_le_systeme_prepare_des_actions_et_confie_les_dialogues_au_mj(self):
         manuel = os.path.join(
             SCRIPTS, "agents", "prompts", "metier.md")
         with open(manuel, encoding="utf-8") as f:
             texte = f.read()
 
-        self.assertIn("mode `journee`", texte)
+        self.assertIn("`journee`", texte)
         self.assertIn("messages-au-joueur.md", texte)
-        self.assertIn("Préparer n'est pas envoyer", texte)
+        self.assertIn("N'écris ni réplique", texte)
 
         construit = mission_module.manuel_de("gerardys")
         attendu = os.path.abspath(os.path.join(
@@ -272,6 +272,7 @@ class DepecheContextesTests(unittest.TestCase):
             chambre.MESSAGES_AU_JOUEUR)).replace("\\", "/")
         self.assertIn("# Ta chambre", construit)
         self.assertIn(attendu, construit)
+        self.assertIn("**Tous les PNJ sont des PNJPJ.**", construit)
 
     def test_ouvrir_une_chambre_seme_le_cahier_de_messages_une_fois(self):
         with tempfile.TemporaryDirectory() as dossier, \

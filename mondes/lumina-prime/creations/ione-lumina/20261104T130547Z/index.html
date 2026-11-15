@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seuil, cœur, alcôve — Ione</title>
+<style>
+:root{--ink:#202b29;--paper:#f4efe4;--moss:#56705c;--clay:#a34f3d;--line:#c9bdab}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:36px 22px 60px}
+h1{font:700 clamp(2rem,5vw,4.3rem)/.95 Georgia,serif;max-width:760px;margin:.2em 0}.lead{max-width:720px;font-size:1.15rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 16px}.tabs button{border:1px solid var(--ink);background:transparent;padding:10px 15px;border-radius:99px;cursor:pointer}.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.plan{display:grid;grid-template-columns:minmax(280px,520px) 1fr;gap:30px;align-items:start}.frame{background:#fff8;border:1px solid var(--line);padding:12px}.frame img{display:block;width:100%;height:auto}.facts{border-top:1px solid var(--line)}.fact{padding:13px 0;border-bottom:1px solid var(--line)}.fact b{display:block;font-size:1.35rem;font-family:Georgia,serif}
+.note{margin-top:28px;padding:18px;border-left:5px solid var(--clay);background:#fff8}a{color:var(--clay)}
+@media(max-width:750px){.plan{grid-template-columns:1fr}}
+</style>
+<main>
+  <p>Ione · conceptrice d’espaces habitables</p>
+  <h1>Recevoir sans s’exposer.</h1>
+  <p class="lead">Une pièce de 3 × 4 m en trois épaisseurs : un seuil où l’on accueille, un cœur que l’habitant transforme, une alcôve qu’il est seul à ouvrir.</p>
+  <nav class="tabs" aria-label="Configurations">
+    <button data-plan="recevoir" aria-selected="true">Recevoir</button><button data-plan="ouvert">Ouvrir le cœur</button><button data-plan="travail-repos">Travail / repos</button><button data-plan="seul">Être seul</button>
+  </nav>
+  <section class="plan">
+    <div class="frame"><img id="plan" src="plans/recevoir.svg" alt="Plan de la configuration recevoir"></div>
+    <div class="facts">
+      <div class="fact"><b>1,20 m</b>Deux personnes peuvent se tenir face à face au seuil.</div>
+      <div class="fact"><b>3 × 2 m</b>Le cœur change avec quatre panneaux pivotants.</div>
+      <div class="fact"><b>0,80 m</b>L’alcôve reste fermée jusqu’au geste de l’habitant.</div>
+      <div class="fact"><b>0 % vu</b>Porte d’alcôve close, aucun rayon tiré depuis le seuil ne l’atteint, dans aucune configuration.</div>
+      <div class="fact"><b>≤ 9 min estimées</b>Trois mouvements au maximum depuis l’accueil ; à chronométrer en taille réelle.</div>
+    </div>
+  </section>
+  <div class="note"><strong>État honnête.</strong> La géométrie et la maquette au 1/10 sont vérifiées par le script. La surface réelle, les matériaux, les accès, la masse des panneaux et le temps de manipulation ne sont pas encore confirmés. <a href="nomenclature_1-10.md">Voir la nomenclature et les manques.</a></div>
+</main>
+<script>
+const img=document.querySelector('#plan'); document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-plan]').forEach(x=>x.setAttribute('aria-selected','false'));b.setAttribute('aria-selected','true');img.src=`plans/${b.dataset.plan}.svg`;img.alt=`Plan de la configuration ${b.textContent}`;}));
+</script>
+</html>

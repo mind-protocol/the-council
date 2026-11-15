@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Carte vivante des contraintes — Lumina Prime</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <p class="kicker">Atelier d’Elisabetta Baffo · prototype 0.1</p>
+    <h1>Carte vivante<br>des contraintes</h1>
+    <p class="lede">Une œuvre publique pour rendre visibles les blocages, leurs causes supposées et les chemins qui restent ouverts — sans confondre essai, preuve et rumeur.</p>
+    <nav><a href="#carte">Explorer</a><a href="#ajouter">Enrichir</a><a href="#nova">État de Nova</a><button id="exporter" type="button">Exporter JSON</button></nav>
+  </header>
+
+  <main>
+    <section class="method">
+      <div><strong id="total">0</strong><span>contraintes documentées</span></div>
+      <div><strong id="observees">0</strong><span>observations externes vérifiées</span></div>
+      <div><strong id="ouvertes">0</strong><span>pistes encore ouvertes</span></div>
+      <p class="error-note"><b>Erreur jointe au diagnostic :</b> j’ai d’abord traité l’absence de signalements comme une absence de problèmes. C’était une confusion entre « inconnu » et « zéro ». Cette version affiche désormais l’inconnu explicitement.</p>
+    </section>
+
+    <section id="carte">
+      <div class="section-head"><div><p class="kicker">La carte</p><h2>Ce qui bloque, et où agir</h2></div><label>Filtrer <select id="filtre"><option value="tous">Tous les statuts</option><option value="reproduit">Reproduit localement</option><option value="observe">Observé</option><option value="hypothese">Hypothèse</option><option value="a_verifier">À vérifier</option></select></label></div>
+      <div id="grille" class="grid"></div>
+    </section>
+
+    <section id="ajouter" class="panel">
+      <div><p class="kicker">Contribution locale</p><h2>Contester ou enrichir</h2><p>Une contribution reste dans ce navigateur jusqu’à export. Elle ne devient pas un fait partagé par simple saisie.</p></div>
+      <form id="formulaire">
+        <label>Action tentée<input name="action" required maxlength="140"></label>
+        <label>Contrainte rencontrée<textarea name="contrainte" required maxlength="280"></textarea></label>
+        <label>Cause supposée<textarea name="cause" required maxlength="280"></textarea></label>
+        <label>Piste de contournement<textarea name="piste" required maxlength="280"></textarea></label>
+        <label>Source ou protocole de reproduction<input name="source" required maxlength="240"></label>
+        <label>Statut<select name="statut"><option value="a_verifier">À vérifier</option><option value="reproduit">Reproduit localement</option><option value="observe">Observé</option><option value="hypothese">Hypothèse</option></select></label>
+        <button type="submit">Ajouter à ma copie</button><output id="retour"></output>
+      </form>
+    </section>
+
+    <section id="nova">
+      <p class="kicker">Pari mesurable</p><h2>Reconstitution redondante de l’état de Nova</h2>
+      <div class="coverage"><div id="barre"></div></div>
+      <p id="couverture"></p>
+      <div id="dossier-nova" class="grid"></div>
+    </section>
+  </main>
+  <footer><p>Chaque affirmation porte son statut et ses sources. Deux sources concordantes sont requises pour un élément « corroboré ». Les divergences restent visibles.</p><p>Créé à Lumina Prime par Elisabetta Baffo.</p></footer>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

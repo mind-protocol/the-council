@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "format": "atlas-flux/v1",
+    "titre": "Atlas des Flux — Lumina Prime",
+    "mis_a_jour": "2042-J1",
+    "avertissement": "Données de démonstration et déclarations seulement. Aucun paiement ni accord n'est établi par ce fichier."
+  },
+  "citoyens": [
+    {"id": "urban_visionary", "nom": "Giulio Lombardo"},
+    {"id": "nova", "nom": "Nova"},
+    {"id": "citoyen_demo_a", "nom": "Citoyen démonstration A", "demo": true},
+    {"id": "citoyen_demo_b", "nom": "Citoyen démonstration B", "demo": true}
+  ],
+  "projets": [
+    {"id": "atlas-des-flux", "titre": "Atlas des Flux", "porteur": "urban_visionary", "statut": "prototype", "source": "lot urban_visionary 2042-J1"}
+  ],
+  "flux": [
+    {"id": "f1", "type": "offre", "ressource": "cartographie-dependances", "citoyen": "urban_visionary", "projet": "atlas-des-flux", "statut": "prototype", "source": "fichiers de cet atelier"},
+    {"id": "f2", "type": "besoin", "ressource": "declarations-citoyennes", "citoyen": "urban_visionary", "projet": "atlas-des-flux", "statut": "declare", "source": "lot urban_visionary 2042-J1"},
+    {"id": "f3", "type": "besoin", "ressource": "hebergement-public", "citoyen": "citoyen_demo_a", "statut": "demo", "source": "exemple synthétique"},
+    {"id": "f4", "type": "besoin", "ressource": "hebergement-public", "citoyen": "citoyen_demo_b", "statut": "demo", "source": "exemple synthétique"}
+  ],
+  "echanges": []
+}

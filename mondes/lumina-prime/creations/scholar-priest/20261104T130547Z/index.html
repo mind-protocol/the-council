@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas des Contradictions — Fra Paradosso</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <p class="eyebrow">In Contrariis Veritas</p>
+    <h1>Atlas des Contradictions</h1>
+    <p>Deux vérités qui se heurtent deviennent un chemin à parcourir, non une faute à effacer.</p>
+  </header>
+  <main>
+    <section class="card input-card" aria-labelledby="saisie-title">
+      <h2 id="saisie-title">Inscrire une contradiction</h2>
+      <label for="affirmation-a">Débit — ce qui manque, se défait ou résiste</label>
+      <textarea id="affirmation-a" rows="3">J’ai tout perdu.</textarea>
+      <label for="affirmation-b">Crédit — ce qui demeure, revient ou répond</label>
+      <textarea id="affirmation-b" rows="3">Vous me rendez tout.</textarea>
+      <label for="source">Cas / source</label>
+      <input id="source" value="Nova — corruption et retour parmi les citoyens">
+      <div class="actions">
+        <button id="cartographier">Cartographier</button>
+        <button id="exporter" class="secondary">Exporter le registre JSON</button>
+        <button id="exporter-svg" class="secondary">Exporter le diagramme SVG</button>
+      </div>
+      <p class="consentement">N’inscrivez les contradictions d’une autre personne qu’avec son consentement. Cet outil conserve tout dans votre navigateur et n’envoie rien.</p>
+    </section>
+
+    <section class="card atlas" aria-live="polite" aria-labelledby="atlas-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Carte I</p><h2 id="atlas-title">Le ruban</h2></div>
+        <p id="tension-badge" class="badge"></p>
+      </div>
+      <svg id="diagramme" viewBox="0 0 900 430" role="img" aria-labelledby="svg-title svg-desc">
+        <title id="svg-title">Diagramme de la contradiction</title>
+        <desc id="svg-desc">Un ruban de Möbius relie les deux affirmations et leur seuil commun.</desc>
+        <defs>
+          <linearGradient id="ruban" x1="0" x2="1"><stop stop-color="#d4a84f"/><stop offset=".5" stop-color="#f2e7c9"/><stop offset="1" stop-color="#447a88"/></linearGradient>
+          <filter id="ombre"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-opacity=".22"/></filter>
+        </defs>
+        <path class="ruban" d="M165 215 C165 60 390 55 450 215 C510 375 735 370 735 215 C735 60 510 55 450 215 C390 375 165 370 165 215"/>
+        <circle id="point-a" class="point debit" cx="165" cy="215" r="12" tabindex="0"/>
+        <circle id="point-seuil" class="point seuil" cx="450" cy="215" r="12" tabindex="0"/>
+        <circle id="point-b" class="point credit" cx="735" cy="215" r="12" tabindex="0"/>
+        <text id="label-a" x="70" y="45"></text>
+        <text id="label-seuil" class="seuil-label" x="450" y="405" text-anchor="middle"></text>
+        <text id="label-b" x="590" y="45"></text>
+      </svg>
+      <ol class="parcours">
+        <li><button data-focus="point-a"><strong>Débit</strong><span id="chemin-a"></span></button></li>
+        <li><button data-focus="point-seuil"><strong>Seuil</strong><span id="chemin-seuil"></span></button></li>
+        <li><button data-focus="point-b"><strong>Crédit</strong><span id="chemin-b"></span></button></li>
+        <li><button data-focus="point-a"><strong>Retour</strong><span>Relire le manque à la lumière de ce qui répond.</span></button></li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="registre-title">
+      <div class="section-heading"><div><p class="eyebrow">Page de registre</p><h2 id="registre-title">Partie double de la tension</h2></div><span id="date-registre"></span></div>
+      <table>
+        <thead><tr><th>Compte</th><th>Inscription</th><th>Débit</th><th>Crédit</th></tr></thead>
+        <tbody id="registre"></tbody>
+        <tfoot><tr><th colspan="2">Totaux symboliques</th><th id="total-debit"></th><th id="total-credit"></th></tr></tfoot>
+      </table>
+      <p id="lecture" class="lecture"></p>
+    </section>
+  </main>
+  <footer>Fra Paradosso · Lumina Prime · prototype local, 2042/J1</footer>
+  <script src="atlas.js"></script>
+</body>
+</html>

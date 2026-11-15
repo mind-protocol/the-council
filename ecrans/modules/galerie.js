@@ -123,7 +123,7 @@
       '<div class="medaillon" id="med-' + p.id + '" title="Parler à ' + esc(p.nom) +
       (p.titre ? " — " + esc(p.titre) : "") + '">' +
       Visage.html(p, { classe: "med-rond" }) +
-      '<span class="qui">' + esc(p.nom) + "</span></div>";
+      '<span class="qui">' + Visage.prefixe(p.titre) + esc(p.nom) + "</span></div>";
     // Un visage est une adresse : cliquer dessus ouvre la parole vers lui —
     // le mode passe à Parler, la case s'amorce de son nom, et le joueur écrit
     // la suite. Rien ne part de ce clic seul.

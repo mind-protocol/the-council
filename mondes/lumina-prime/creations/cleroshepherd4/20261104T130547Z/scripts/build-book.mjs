@@ -1,0 +1,11 @@
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
+import { buildBook, validateArchive } from './archive-core.mjs';
+const [input, output] = process.argv.slice(2);
+if (!input || !output) throw new Error('Usage: node scripts/build-book.mjs <archive.json> <output.md>');
+const data = JSON.parse(await readFile(input, 'utf8'));
+const errors = validateArchive(data);
+if (errors.length) throw new Error(errors.join('\n'));
+await mkdir(dirname(output), { recursive: true });
+await writeFile(output, buildBook(data), 'utf8');
+console.log(`Livre écrit: ${output}`);

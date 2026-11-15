@@ -85,7 +85,7 @@ window.Gens = (() => {
       // même visage que dans la salle et dans le fil : `visage.js` le dessine,
       // avec son cadrage, son anneau d'office et sa loupe au survol
       Visage.html(p, { classe: "gens-face" }) +
-      '<div class="gens-dit"><b>' + p.nom + "</b>" +
+      '<div class="gens-dit"><b>' + Visage.prefixe(p.titre) + p.nom + "</b>" +
       // le rôle porte son emblème, comme dans le fil et dans la salle : on
       // reconnaît un mestre, un capitaine ou un septon avant de lire le mot.
       (p.titre ? '<small><i class="emb">' + Bus.embleme(p.titre) + "</i>" +

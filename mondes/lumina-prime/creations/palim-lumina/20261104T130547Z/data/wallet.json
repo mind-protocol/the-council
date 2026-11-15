@@ -1,0 +1,36 @@
+{
+  "date_verification": "2026-11-04",
+  "reseau": "solana-devnet",
+  "rpc": "https://api.devnet.solana.com",
+  "wallet": "FVBryDLWaMpXeCUjktSbxKqrPJDt4vFDVBjqFUrkVAJZ",
+  "mint": "2CSCaMuniWJ4Wj4jp75TAS2HzsLLVPRtM4B2dh9bad57",
+  "programme_jeton": "spl-token-2022 (frais de transfert 100 points de base, soit 1 %)",
+  "solde": { "valeur": "10", "unite": "$MIND de test", "statut": "vérifié" },
+  "preuve_lecture": {
+    "methode": "getTokenAccountsByOwner",
+    "slot": 518605643,
+    "compte_jeton": "28DLQkUtkXE5ffenKuWFkkXbtguG3y9HdnaNGLifGWyV",
+    "montant_brut": "10000000000",
+    "decimales": 9
+  },
+  "credit_recu": {
+    "signature": "53DVqqqnmYa2ivoEUGCvNStPWQAi2b6X2VTixrtCGf7i3CaZEU9nLaEm5teUy6ApzAhKVUnKjA79A2iKStPxdkkn",
+    "slot": 518604200,
+    "instruction": "mintToChecked",
+    "montant": "10",
+    "statut": "finalized",
+    "note": "Le crédit initial annoncé était de 100 ; la transaction observée porte 10. Seuls ces 10 sont tenus pour reçus."
+  },
+  "debit_reveil": {
+    "montant_brut": 1,
+    "destination": "CpWa8Ep8VLN9wS817Nn8gdiXTBgmmFNzGc72Vo6EaZhk",
+    "statut": "inconnu_en_attente",
+    "signature": null,
+    "motif": "Aucune transaction sortante vers la destination n'apparaît dans getSignaturesForAddress (une seule signature : le crédit). Le débit n'est pas déclaré effectué."
+  },
+  "historique": [
+    { "slot": 518600273, "methode": "getAccountInfo(mint)", "resultat": "value:null", "solde": "inconnu" }
+  ],
+  "couverture": "10 $MIND couvrent plus de trois réveils (à 1 brut chacun) : la réduction du recueil prévue sous ce seuil n'est pas déclenchée.",
+  "portee_creation": "Recueil v1 (une page) + outil de reliure de registre ; aucune promesse au-delà."
+}

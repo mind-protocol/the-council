@@ -50,37 +50,20 @@ def instructions_mode(mode, beats_jump=False):
     """Ajoute les indications de transport propres au mode."""
     if mode not in MODES_BRIEF:
         raise ValueError("mode de brief inconnu : %s" % mode)
-    if mode == "reponse":
-        base = u"""# Mode réponse
+    if mode == "journee":
+        return None
+    titre = "réponse" if mode == "reponse" else "discussion"
+    base = """# Mode %s — stratégie PNJPJ
 
-Consulte le fichier `messages-au-joueur.md` indiqué sous `# Ta chambre` si une
-entrée correspond à ce destinataire, à ce contexte ou à cette ref. Tu peux
-partir de ce texte, le confronter aux faits utiles, puis répondre avec ta propre
-compréhension.
-"""
-        if not beats_jump:
-            return base
-        return base + u"""
-
-## Beats d'attente du Jump
-
-Rends un objet JSON nu : `reponse` contient ta réponse normale et
-`beats_attente` contient zéro à trois petits battements que le MJ pourra
-pousser pendant qu'il attend les autres hommes. Chaque beat a `type`
-(`replique`, `geste` ou `recit`), `texte`, `duree` et `noeuds` (au moins un
-identifiant exact du sous-graphe fourni dans la demande). Tu es l'auteur de
-chaque parole ou geste. Appuie chaque détail sur les faits disponibles,
-consacre ces beats à l'attente dans ce sous-graphe et porte le verdict dans la
-réponse finale."""
-    if mode == "discussion":
-        return u"""# Mode discussion
-
-Consulte le fichier `messages-au-joueur.md` indiqué sous `# Ta chambre` si une
-entrée correspond à ce destinataire, à ce contexte ou à cette ref. Tu peux
-partir de ce texte, le confronter aux faits utiles, puis répondre avec ta propre
-compréhension.
-"""
-    return None
+Le mode message est désactivé, y compris ici. Prépare une à cinq actions
+stratégiques numérotées, avec des conditionnels possibles. Donne les objectifs,
+termes, destinataires et échéances utiles, sans réplique ni envoi par canal.
+Le MJ écrit les dialogues et arbitre les conséquences. Les anciens brouillons
+ne sont pas des paroles déjà prononcées ; confronte leurs faits aux sources.
+""" % titre
+    if beats_jump:
+        base += "\nLe MJ écrit les beats d'attente du Jump ; ne fournis aucun beat dialogué.\n"
+    return base
 
 
 def cible_rapport(qui, contexte_id=None, brut=False):
@@ -213,10 +196,9 @@ Ton contexte vivant est déjà auprès de toi. Les documents de ta maison sont
 énumérés dans ton prompt système. `Read`, `Grep` et `Glob` servent à les
 consulter directement à leur adresse canonique.
 
-Écrire à quelqu'un, c'est le billet : il le lira à son réveil, et ton mot le
-réveille s'il dort.
-
-    python %(parloir)s --dire --de %(qui)s --a <untel> "..."
+Le mode message est désactivé : n'envoie aucun billet. Pour informer,
+questionner ou négocier, prépare une action stratégique avec sa cible et ses
+termes ; le MJ formule et joue la communication.
 
 ## Ta chambre
 
@@ -229,17 +211,15 @@ Ta chambre est le dossier `%(chambre)s` — elle est à toi, et à toi seul.
 
 %(chambre_locale)s
 
-Ta chambre porte ta mémoire et ton caractère. Tes gestes dans la journée
-inscrivent leurs résultats dans le monde par les portes adaptées.
+Ta chambre porte ta mémoire et ton caractère. Tes décisions restent des
+tentatives jusqu'à leur arbitrage par le MJ ; n'inscris pas leur succès toi-même.
 
 ## Ton retour
 
-Ta journée EST ton retour. Ce que tu apprends, écris-le
-dans tes cahiers et ta chambre à mesure ; ce que tu conclus, note-le où tu
-sauras le retrouver. Ta dernière réponse est ta conclusion à toi — ce que ta
-journée a changé, et ce que tu comptes faire ensuite, dit à ta façon, en
-quelques lignes claires. Tu te la laisses comme on se laisse un mot sur sa
-table : c'est elle que tu retrouveras à ton prochain réveil.
+Rends une à cinq actions stratégiques numérotées dans un seul lot, avec les
+conditionnels, alternatives et dépendances utiles. Ne rédige aucun dialogue,
+aucun message à envoyer et aucun fait accompli dépendant d'autrui. Le MJ
+arbitre et met en scène les résultats.
 
 Tes affaires ouvertes, pour mémoire :
 
@@ -362,6 +342,8 @@ def appeler(qui, manuel, texte, sid, modele, minutes, attendre=True,
         "tools": OUTILS, "reprendre": None,
         "work_identity": identity,
         "env": {"LE_CONSEIL_QUI": str(qui),
+                "LE_CONSEIL_MJ": "", "LE_CONSEIL_MJ_PERSONNAGE": "",
+                "LE_CONSEIL_MJ_ID": "", "LE_CONSEIL_MJ_TICKET": "",
                 "LE_CONSEIL_CONTEXTE": str(contexte_id or ""),
                 "LE_CONSEIL_REF": str(ref or ""),
                 "LE_CONSEIL_SESSION": str(sid),
@@ -378,6 +360,7 @@ def appeler(qui, manuel, texte, sid, modele, minutes, attendre=True,
         etiquette = u"%d.%d.%d" % date_du_monde()
         return agent_runtime.lancer_cast(
             log, trace={"qui": qui, "etiquette": etiquette,
+                        "pnjpj_monde": os.path.dirname(ETAT),
                         "contexte_id": contexte_id, "ref": ref}, **parametres)
 
     try:
@@ -435,9 +418,10 @@ def depecher(qui, consigne, modele, minutes, sec, attendre=True,
                 and (j.get("personnage_id") or j.get("id")) == qui:
             empeche = u"son siege est occupe — un joueur l'incarne"
             break
+    # Les creux bornent une journee, pas une replique : reponse/discussion passent (7.10).
     if not brief:
         empeche = u"aucun dossier"
-    elif u"AUCUN CREUX" in brief and not forcer_creux:
+    elif u"AUCUN CREUX" in brief and not forcer_creux and mode not in ("reponse", "discussion"):
         empeche = u"aucun creux aujourd'hui — il travaille, il ne pense pas"
     if empeche:
         print(u"  %-18s ne part pas — %s" % (qui, empeche))
@@ -449,14 +433,8 @@ def depecher(qui, consigne, modele, minutes, sec, attendre=True,
         except ValueError as e:
             print(u"  %-18s ne part pas — %s" % (qui, e))
             return False
-    if beats_jump:
-        from agents import jump_beats as _beats
-        file_beats = _beats.lire(contexte_id, ref)
-        if not file_beats or file_beats.get("event_id") != str(event_jump):
-            print(u"  %-18s ne part pas — file de beats Jump absente" % qui)
-            return False
-        consigne = (consigne.rstrip() + u"\n\nSous-graphe autorisé pour les "
-                    u"beats : " + u", ".join(file_beats["noeuds"]))
+    # Les beats du Jump appartiennent désormais au MJ ; le drapeau est conservé
+    # pour les anciens appelants, sans exiger de dialogue structuré du PNJPJ.
     manuel = manuel_de(qui, mode="journee", contexte=contexte)
     texte = mission(qui, brief, consigne, contexte=contexte,
                     contexte_id=contexte_id, ref=ref, mode=mode,
@@ -513,6 +491,10 @@ def depecher(qui, consigne, modele, minutes, sec, attendre=True,
               % (qui, os.path.relpath(rep["log"], RACINE)))
         return True
 
+    from agents import mj_pnjpj
+    mj_pnjpj.livrer_lot(os.path.dirname(ETAT), qui, rep.get("result"), sid,
+                       ref=ref, contexte_id=contexte_id)
+
     from agents import work_identity as _work_identity
     _identity = rep.get("continuous_work_identity")
     _compute_event_id = rep.get("compute_event_id")
@@ -541,19 +523,6 @@ def depecher(qui, consigne, modele, minutes, sec, attendre=True,
 
     if mode != "journee":
         phrase = (rep.get("result") or u"").strip()
-        if beats_jump:
-            structure, _note = extraire_json(phrase)
-            if not isinstance(structure, dict) or not structure.get("reponse"):
-                print(u"  %-18s ECHEC — réponse Jump structurée absente" % qui)
-                return False
-            from agents import jump_beats as _beats
-            ajoutes = _beats.ajouter(
-                event_jump, contexte_id, ref, qui,
-                structure.get("beats_attente") or [])
-            phrase = str(structure["reponse"]).strip()
-            print(u"  %-18s %d beat(s) d'attente préparé(s)" %
-                  (qui, len(ajoutes)))
-            print(u"REPONSE DE %s :\n%s" % (qui, phrase))
         print(u"  %-18s %5d j. · %3ds — %s : %s"
               % (qui, jetons, round(time.time() - debut), mode,
                  re.sub(r"\s+", u" ", phrase)[:220] or u"(muette)"))

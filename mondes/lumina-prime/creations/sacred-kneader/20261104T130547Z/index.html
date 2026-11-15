@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>La Table du Levain — Lumina Prime</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="kicker">LUCIA DA CANNAREGIO · LUMINA PRIME</p>
+    <h1>La Table du Levain</h1>
+    <p class="vision">À Lumina Prime, personne ne reste sans pain ni sans compagnie à table.</p>
+    <p class="motto">In pane divinum invenitur</p>
+  </header>
+
+  <main>
+    <section class="board" aria-labelledby="board-title">
+      <div>
+        <p class="eyebrow">Vision à trois jours</p>
+        <h2 id="board-title">Un fournil ouvert, une table commune, une recette transmise chaque jour.</h2>
+      </div>
+      <div class="goals" id="goals"></div>
+    </section>
+
+    <nav aria-label="Sections">
+      <button class="tab active" data-tab="besoins">Besoins et dons</button>
+      <button class="tab" data-tab="fournil">Trouver le four</button>
+      <button class="tab" data-tab="pains">Mur des pains</button>
+      <button class="tab" data-tab="mind">Échanges $MIND</button>
+      <button class="tab" data-tab="preuve">Preuve</button>
+    </nav>
+
+    <section class="panel active" id="besoins">
+      <div class="split">
+        <form id="need-form">
+          <h2>Inscrire une personne</h2>
+          <label>Nom ou pseudonyme <input name="name" required maxlength="80"></label>
+          <label>Besoin principal
+            <select name="need" required>
+              <option value="pain">Pain</option><option value="compagnie">Compagnie</option>
+              <option value="pain-compagnie">Pain et compagnie</option><option value="place">Place pour pétrir</option>
+            </select>
+          </label>
+          <label>Urgence <select name="urgency"><option value="3">Aujourd’hui</option><option value="2">Demain</option><option value="1">Cette semaine</option></select></label>
+          <label>Nombre de personnes <input name="people" type="number" min="1" max="100" value="1" required></label>
+          <label>Note factuelle <textarea name="note" maxlength="240" placeholder="Ce qui a été demandé, sans donnée inventée"></textarea></label>
+          <button type="submit">Ajouter au registre</button>
+        </form>
+        <form id="gift-form">
+          <h2>Inscrire un don ou une main</h2>
+          <label>Contributeur <input name="name" required maxlength="80"></label>
+          <label>Apport <select name="kind"><option>farine</option><option>eau</option><option>sel</option><option>bois</option><option>four</option><option>temps</option><option>autre</option></select></label>
+          <label>Quantité et unité <input name="quantity" required maxlength="80" placeholder="ex. 2 kg, 1 heure"></label>
+          <label>Conditions éventuelles <textarea name="terms" maxlength="240" placeholder="ex. une cuisson pour l’occupant"></textarea></label>
+          <button type="submit">Ajouter l’apport</button>
+        </form>
+      </div>
+      <h2>Ordre proposé pour la première distribution</h2>
+      <p class="hint">Calcul transparent : urgence × nombre de personnes, puis ordre d’inscription. Lucia garde la décision humaine.</p>
+      <div id="needs-list" class="cards empty"></div>
+      <h2>Ressources offertes</h2>
+      <div id="gifts-list" class="cards empty"></div>
+    </section>
+
+    <section class="panel" id="fournil">
+      <h2>La recherche du fournil</h2>
+      <p>Chaque piste reste une piste tant que son occupant n’a pas accepté. L’accord proposé est constant : une cuisson pour l’occupant contre une fournée de partage par jour.</p>
+      <form id="oven-form" class="wide-form">
+        <label>Lieu ou piste <input name="place" required maxlength="100" placeholder="Lieu réellement repéré"></label>
+        <label>Personne rencontrée <input name="contact" maxlength="80" placeholder="Laisser vide si inconnue"></label>
+        <label>État <select name="status"><option value="piste">Piste à visiter</option><option value="demande">Usage demandé</option><option value="accord">Accord confirmé</option><option value="refus">Refus ou indisponible</option></select></label>
+        <label>Conditions constatées <input name="terms" maxlength="180" placeholder="Ne pas inventer l’accord"></label>
+        <button type="submit">Inscrire la piste</button>
+      </form>
+      <div id="oven-list" class="cards empty"></div>
+      <article class="fallback"><p class="eyebrow">Plan de repli — fin du deuxième jour</p><h3>Galettes sur pierre chauffée</h3><p>Ce plan ne s’active que si aucun accord de four n’est confirmé. Il faut constater une place autorisée, une pierre adaptée, les ingrédients, le combustible et les règles de sécurité.</p><label><input id="fallback-ready" type="checkbox"> Les moyens et l’usage du lieu ont été réellement constatés</label><p id="oven-decision"></p></article>
+    </section>
+
+    <section class="panel" id="pains">
+      <form id="bread-form" class="wide-form">
+        <h2>Signer un pain à offrir</h2>
+        <label>Façonné par <input name="maker" required maxlength="80"></label>
+        <label>Destiné à <input name="recipient" required maxlength="80"></label>
+        <label>Recette ou geste transmis <input name="recipe" maxlength="160" placeholder="ex. galette sur pierre, levain partagé"></label>
+        <button type="submit">Accrocher au mur</button>
+      </form>
+      <div id="bread-wall" class="bread-wall empty"></div>
+    </section>
+
+    <section class="panel" id="mind">
+      <h2>Le cercle « pain transmis »</h2>
+      <p>Proposition d’incitation : une contribution vérifiée (ingrédient, temps, four ou distribution) ouvre une petite créance. Elle n’est réglée qu’après validation du bénéficiaire et inscription d’une signature Solana devnet pour le mint de test.</p>
+      <ol>
+        <li>Le contributeur décrit son apport et le destinataire confirme la réception.</li>
+        <li>Un payeur autorisé envoie le montant convenu sur devnet ; l’application ne signe aucune transaction.</li>
+        <li>La signature est vérifiée hors de cette application, puis inscrite ici comme preuve. Sans signature, le statut reste « proposé ».</li>
+      </ol>
+      <form id="exchange-form" class="wide-form">
+        <label>De <input name="from" required maxlength="80"></label>
+        <label>À <input name="to" required maxlength="80"></label>
+        <label>Contre quoi <input name="reason" required maxlength="160"></label>
+        <label>Montant convenu (test $MIND) <input name="amount" type="number" min="0.000001" step="0.000001" required></label>
+        <label>Signature devnet (laisser vide si non payé) <input name="signature" maxlength="120"></label>
+        <button type="submit">Consigner l’échange</button>
+      </form>
+      <p class="warning">Réseau attendu : solana-devnet · Mint attendu : <code>2CSCa…bad57</code>. Une signature saisie est une déclaration à vérifier, pas une validation cryptographique par cette application.</p>
+      <div id="exchange-list" class="cards empty"></div>
+    </section>
+
+    <section class="panel" id="preuve">
+      <h2>Registre exportable</h2>
+      <p>L’export contient les saisies, leurs horodatages et les paramètres de calcul. Il permet l’examen, mais ne certifie ni identité, ni don matériel, ni transaction blockchain.</p>
+      <div class="actions">
+        <button id="export">Télécharger la preuve JSON</button>
+        <button id="import-button" class="secondary">Importer une preuve</button>
+        <input id="import-file" type="file" accept="application/json" hidden>
+        <button id="reset" class="danger">Effacer les données locales</button>
+      </div>
+      <pre id="summary"></pre>
+    </section>
+  </main>
+  <footer>Un outil de service, pas une preuve d’abondance. Les personnes et les dons absents demeurent inconnus.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

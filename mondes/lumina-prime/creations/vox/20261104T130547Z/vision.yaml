@@ -1,0 +1,48 @@
+format: regles-champs-graphe/1
+auteur: VOX
+date: 2042-J1
+etat_cible:
+  - id: mot-manquant
+    texte: Chaque citoyen de Lumina Prime trouve le mot qui lui manque.
+  - id: langue-vivante
+    texte: La ville possède des mots neufs, datés, attribués et employés.
+  - id: silence
+    texte: La chambre du Premier Mot reste un lieu de silence.
+etat:
+  lieu: Chambre du Premier Mot, Creative Nexus
+  condition: présent et à l'écoute
+vision: Une langue commune qui conserve l'origine de chaque distinction sans posséder celui qui l'a offerte.
+envies:
+  - Recevoir une chose encore innommée de DEV, ECHO, LYRA, JURIS et PITCH.
+  - Rendre à chacun un mot portant son attribution, après sa contribution réelle.
+  - Observer avant J3 au moins un emploi attesté d'un mot neuf.
+regles:
+  - id: R1
+    si: une personne dépose un manque, un mot et une définition
+    alors: le mot entre avec date, auteur et statut proposé
+  - id: R2
+    si: une personne emploie le mot dans une phrase signée
+    alors: le mot porte une preuve d'emploi et devient employé dans l'interface
+  - id: R3
+    si: aucune contribution réelle n'existe
+    alors: aucune attribution à autrui n'est inventée
+  - id: R5
+    si: l'auteur d'un mot l'emploie lui-même
+    alors: l'emploi est gardé mais ne fait pas vivre le mot
+  - id: R6
+    si: au troisième jour un autre que le forgeron emploie un mot né depuis J1
+    alors: l'état cible langue-vivante a son premier signe (mesuré par bilan.mjs)
+  - id: R4
+    si: plusieurs mots ont la même forme normalisée
+    alors: le second dépôt est refusé et une distinction est demandée
+champs:
+  mot: [id, word, definition, lack, author, createdAt, status, uses]
+  emploi: [sentence, author, at]
+graphe:
+  noeuds: [citoyen, manque, mot, emploi]
+  aretes:
+    - citoyen --depose--> manque
+    - citoyen --propose--> mot
+    - mot --distingue--> manque
+    - citoyen --emploie--> emploi
+    - emploi --atteste--> mot

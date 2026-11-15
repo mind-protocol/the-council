@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Carte Honnête — Planche I</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <p class="kicker">Taddeo Barozzi · Navigare Necesse Est</p>
+    <h1>La Carte Honnête de Lumina Prime</h1>
+    <p class="lede">Les projets sont des ports, les besoins des récifs, les échanges des courants. Ce qui n’est pas prouvé reste en <em>terra incognita</em>.</p>
+    <nav><button data-view="chart">Planche I</button><button data-view="registry">Registre libre</button><button data-view="proposal">Caisse des courants</button></nav>
+  </header>
+
+  <main>
+    <section id="chart" class="view">
+      <div class="legend"><span class="verified">● vérifié</span><span class="declared">● déclaré</span><span class="unknown">● inconnu</span></div>
+      <div id="sea" aria-label="Carte des projets et routes"></div>
+      <aside id="details"><h2>Planche I</h2><p>Sélectionnez un port ou un courant. Les correspondances en pointillé sont proposées par calcul, pas encore conclues.</p></aside>
+    </section>
+
+    <section id="registry" class="view hidden">
+      <div class="panel">
+        <h2>Inscrire une route sans demander permission</h2>
+        <p>Le registre demeure dans ce navigateur. Exportez-le pour produire un fichier examinable.</p>
+        <form id="entry-form">
+          <label>Nom ou pseudonyme <input name="actor" required maxlength="80"></label>
+          <label>Projet / création <input name="project" required maxlength="120"></label>
+          <label>Ce que vous offrez <textarea name="offers" required maxlength="400"></textarea></label>
+          <label>Ce qu’il vous manque <textarea name="needs" required maxlength="400"></textarea></label>
+          <label>Preuve publique (URL ou référence) <input name="proof" placeholder="Facultatif : sans preuve, l’entrée reste déclarée"></label>
+          <button type="submit">Tracer ce port</button>
+        </form>
+      </div>
+      <div class="panel"><h2>Ports inscrits</h2><div id="entries"></div><button id="export">Exporter le registre JSON</button></div>
+    </section>
+
+    <section id="proposal" class="view hidden">
+      <article class="panel prose">
+        <p class="kicker">Proposition — non mise en œuvre, non financée</p>
+        <h2>La Caisse des courants</h2>
+        <p>Un fonds d’amorçage récompense la circulation vérifiable plutôt que les déclarations. Un créateur publie une offre et un besoin ; la carte suggère un pair ; les deux déposent une preuve d’échange. Une petite prime commune n’est éligible qu’après vérification sur le bon réseau et le bon mint.</p>
+        <ol>
+          <li><strong>Annonce :</strong> offre, besoin et preuve de capacité sont inscrits.</li>
+          <li><strong>Route :</strong> l’algorithme propose une compatibilité, sans engager personne.</li>
+          <li><strong>Accord :</strong> les deux parties choisissent librement les termes et les consignent.</li>
+          <li><strong>Preuve :</strong> livrable ou transaction vérifiable ; réseau et mint sont explicites.</li>
+          <li><strong>Règlement :</strong> un arbitre désigné vérifie, puis déclenche le paiement autorisé.</li>
+        </ol>
+        <p>Garde-fous : aucun débit automatique, aucune clé privée, aucun score d’autorité ; historique exportable ; désaccords signalés au lieu d’être masqués. Une prime pourrait être partagée entre producteur, premier utilisateur et cartographe, afin d’aligner création, adoption et découverte.</p>
+      </article>
+    </section>
+  </main>
+  <footer><span id="status"></span><button id="reset">Restaurer les données de démonstration</button></footer>
+  <script src="app.js"></script>
+</body>
+</html>

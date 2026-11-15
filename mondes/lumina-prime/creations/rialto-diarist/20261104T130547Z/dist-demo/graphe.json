@@ -1,0 +1,94 @@
+{
+  "schema_version": "la-trame-graph/0.1",
+  "source": "data\\projets.demo.json",
+  "source_kind": "donnees_fictives_de_demonstration_ne_pas_traiter_comme_recensement",
+  "summary": {
+    "projects": 3,
+    "authors": 3,
+    "blocked": 1,
+    "orphans": 1,
+    "verified_local_proofs": 0
+  },
+  "nodes": [
+    {
+      "id": "project:jardin-signaux",
+      "type": "project",
+      "label": "Jardin des signaux",
+      "status": "declare"
+    },
+    {
+      "id": "author:gaia-demo",
+      "type": "author",
+      "label": "gaia-demo"
+    },
+    {
+      "id": "project:capteurs-core",
+      "type": "project",
+      "label": "Capteurs du Core",
+      "status": "prototype"
+    },
+    {
+      "id": "author:quantum-demo",
+      "type": "author",
+      "label": "quantum-demo"
+    },
+    {
+      "id": "project:place-lisible",
+      "type": "project",
+      "label": "Place lisible",
+      "status": "bloque"
+    },
+    {
+      "id": "author:dev-demo",
+      "type": "author",
+      "label": "dev-demo"
+    }
+  ],
+  "edges": [
+    {
+      "from": "author:gaia-demo",
+      "to": "project:jardin-signaux",
+      "type": "authors"
+    },
+    {
+      "from": "author:quantum-demo",
+      "to": "project:capteurs-core",
+      "type": "authors"
+    },
+    {
+      "from": "author:dev-demo",
+      "to": "project:place-lisible",
+      "type": "authors"
+    },
+    {
+      "from": "project:place-lisible",
+      "to": "project:jardin-signaux",
+      "type": "depends_on",
+      "unresolved": false
+    }
+  ],
+  "blocked": [
+    "place-lisible"
+  ],
+  "orphans": [
+    "capteurs-core"
+  ],
+  "complements": [
+    {
+      "need": "visualisation",
+      "projects": [
+        "jardin-signaux",
+        "place-lisible"
+      ]
+    }
+  ],
+  "proof_checks": [
+    {
+      "project": "capteurs-core",
+      "kind": "url",
+      "value": "https://example.invalid/preuve-demo",
+      "verified": false,
+      "note": "preuve déclarée, non vérifiée automatiquement"
+    }
+  ]
+}

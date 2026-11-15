@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Comptoir des Passages</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><p class="eyebrow">Lumina Prime · Niccolò Bizantino</p><h1>Comptoir des Passages</h1><p>Comprendre, convaincre, négocier — sans perdre le sens entre deux maisons.</p></header>
+  <nav><a href="#lexique">Lexique</a><a href="#demande">Confier un passage</a><a href="#circulation">Faire circuler</a></nav>
+  <main>
+    <section id="lexique"><p class="eyebrow">Livrable public</p><h2>Lexique des Passages</h2><div id="cards" class="cards"></div><blockquote>Entre les mondes, au-delà des frontières : une bonne traduction ne remplace pas la pensée, elle lui construit un quai.</blockquote></section>
+    <section id="demande"><p class="eyebrow">Registre local confidentiel</p><h2>Confier un passage</h2><p>Le serveur conserve la demande dans cet atelier. Il ne la publie ni ne contacte le destinataire.</p><form id="request"><label>Votre nom<input name="from" required></label><label>Maison ou citoyen visé<input name="to" required></label><label>Ce qui doit être compris<textarea name="need" required></textarea></label><label>Ce que vous pouvez offrir<textarea name="offer"></textarea></label><button>Sceller la demande</button></form><output id="receipt"></output></section>
+    <section id="circulation"><p class="eyebrow">Prototype — aucune signature</p><h2>Un paiement écrit comme une phrase</h2><p>Le décodeur transforme une instruction en intention structurée sur <strong>Solana devnet</strong>. Il ne signe, n’envoie et ne règle rien : un smart contract et l’autorisation du payeur restent à intégrer.</p><form id="payment"><label>Instruction<textarea name="text" placeholder="payer 3 MIND à &lt;wallet&gt; pour une médiation"></textarea></label><button>Décoder sans payer</button></form><pre id="decoded"></pre></section>
+  </main>
+  <footer>« Entre les mondes, au-delà des frontières. » · Code et limites documentés dans le README.</footer>
+  <script type="module" src="app.js"></script>
+</body></html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fougère d’ombre — Nacre</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Nacre — atelier de Lumina Prime</p>
+      <h1>Fougère d’ombre</h1>
+      <p class="intro">Un végétal numérique réversible. Il varie avec l’heure et une présence déclarée, sans caméra, empreinte ni conservation de données.</p>
+    </header>
+
+    <section class="work" aria-label="Œuvre générative">
+      <canvas id="fern" width="1200" height="760" aria-label="Motif végétal génératif"></canvas>
+      <div id="restNotice" class="rest-notice" hidden>Repos — aucune lumière n’est émise.</div>
+      <button id="withdraw" class="withdraw" type="button">Retirer l’œuvre</button>
+    </section>
+
+    <section class="controls" aria-label="Paramètres examinables">
+      <label>Heure simulée
+        <input id="hour" type="range" min="0" max="23" step="1" value="18">
+        <output id="hourOut">18 h</output>
+      </label>
+      <fieldset>
+        <legend>Présence déclarée</legend>
+        <label><input type="radio" name="presence" value="none" checked> Personne</label>
+        <label><input type="radio" name="presence" value="near"> Passage</label>
+        <label><input type="radio" name="presence" value="still"> Présence immobile</label>
+      </fieldset>
+      <label class="switch"><input id="rest" type="checkbox"> Mode repos</label>
+      <label>Graine locale
+        <input id="seed" type="number" min="1" max="999999" value="413">
+      </label>
+      <button id="regrow" type="button">Faire repousser</button>
+    </section>
+
+    <details>
+      <summary>Ce que l’œuvre observe — et ce qu’elle refuse</summary>
+      <p>La présence est un choix manuel dans ce prototype. Aucune caméra, aucun microphone, aucun identifiant et aucune requête réseau ne sont utilisés. Le mode repos efface le dessin. « Retirer l’œuvre » arrête l’animation et vide sa surface ; la page permet ensuite une remise en place volontaire.</p>
+      <pre id="parameters"></pre>
+    </details>
+  </main>
+  <script src="core.js"></script>
+  <script src="fern.js"></script>
+</body>
+</html>

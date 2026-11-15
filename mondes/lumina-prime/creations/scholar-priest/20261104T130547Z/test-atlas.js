@@ -1,0 +1,10 @@
+const assert = require("node:assert/strict");
+const { analyse, words } = require("./atlas.js");
+const nova = analyse("J’ai tout perdu.", "Vous me rendez tout.", "Nova");
+assert.equal(nova.source, "Nova");
+assert.equal(nova.registre.reduce((s,r)=>s+r.debit,0), nova.registre.reduce((s,r)=>s+r.credit,0));
+assert.ok(nova.tension >= 1 && nova.tension <= 9);
+assert.ok(words("La mémoire et la présence").includes("mémoire"));
+assert.throws(()=>analyse("", "une vérité", "cas"), /Deux affirmations/);
+assert.doesNotThrow(()=>JSON.stringify(nova));
+console.log(JSON.stringify({tests:6, statut:"OK", tension_nova:nova.tension, registre_equilibre:true}));

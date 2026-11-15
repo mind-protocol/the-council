@@ -31,8 +31,11 @@
     ],
     "occupe": true,
     "alterne_avec": "marlo-vasse",
-    "laisser_faire": true,
-    "note": "LAISSER FAIRE PERMANENT (decide le 31.8) : personne ne s'assoit, la machine la joue comme un absent (tete dans intentions.json, boucle d'activation), et son siege ANCRE le quartier malgre occupe:false — voir ancres() dans scripts/temps/presence_quartier.py. `occupe` reste la mesure et reste faux ; s'asseoir vraiment reprendrait la main sans rien casser."
+    "laisser_faire": false,
+    "note": "LAISSER FAIRE PERMANENT (decide le 31.8) : personne ne s'assoit, la machine la joue comme un absent (tete dans intentions.json, boucle d'activation), et son siege ANCRE le quartier malgre occupe:false — voir ancres() dans scripts/temps/presence_quartier.py. `occupe` reste la mesure et reste faux ; s'asseoir vraiment reprendrait la main sans rien casser.",
+    "tags": [
+      "pnjpj"
+    ]
   },
   {
     "jeton": "varech-ancre-5278",
@@ -237,5 +240,266 @@
     "note": "Siege de REGIE, pas un personnage du monde : Corneille n'a ni fiche, ni tete, ni horloge, et n'entre dans aucune boucle (scripts/occupation.py l'ecarte du roster mesure). Elle se tient au chemin de ronde de Peyredragon — `salle` et `lieu` ci-dessus sont son poste d'observation, declare ici et nulle part ailleurs : rien ne la met dans presence.json, rien ne l'en sort. Elle voit le flux entier, sans le tri par `pour`, et ouvre le fil refait d'un homme en touchant son visage sur le plan du chateau.",
     "salle": "chemin-ronde",
     "lieu": "Le chemin de ronde, Peyredragon"
+  },
+  {
+    "jeton": "cire-balance-7342",
+    "personnage_id": "otto",
+    "nom": "Otto",
+    "depuis": 12742,
+    "role": "second",
+    "pnj": [
+      "alicent",
+      "aegon-ii",
+      "aemond",
+      "helaena",
+      "larys",
+      "orwyle"
+    ],
+    "occupe": true,
+    "note": "Siege tenu par le joueur PNJ (scripts/joueur_pnj.py --qui otto), ouvert le 2026-10-07. Sa tete est archivee dans etat/archive/tetes/ ; pour le rendre au monde : sieges.py --quitter otto apres lui avoir reecrit une tete.",
+    "assis_a": 1791328523.235,
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "1R2OAfEIWNnqxdhHoVjyd2u9JI21Ggm0",
+    "personnage_id": "daemon",
+    "nom": "Daemon Targaryen",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "qyeRT7D1aCQq2Iy38ydySv7x-qYHJFdG",
+    "personnage_id": "corlys",
+    "nom": "Corlys Velaryon, le Serpent de Mer",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "pJO5NEiwwHLdimzFZVJQYf8GBVTWdG-c",
+    "personnage_id": "rhaenys",
+    "nom": "Rhaenys Targaryen, la Reine Qui Ne Fut Jamais",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "3OUa3jQtuL5rf-bdgAHnco7qWT0zezQO",
+    "personnage_id": "jacaerys",
+    "nom": "Jacaerys Velaryon",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "82aJrhPG3ckNbW864GGQAgK7B5cUSIK2",
+    "personnage_id": "lucerys",
+    "nom": "Lucerys Velaryon",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "q8Paoy4b6xD4bBOYU4_92gEkzrpOqX5W",
+    "personnage_id": "gerardys",
+    "nom": "Mestre Gerardys",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "ZE6InotI_oKvedoWFeVi_fqsgz2SEvIQ",
+    "personnage_id": "robert-quince",
+    "nom": "Ser Robert Quince",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "sCWfDBFut_9WHbP5ZjvFKdVBvVswAOJm",
+    "personnage_id": "steffon-darklyn",
+    "nom": "Ser Steffon Darklyn",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "wohGCfWzUIh36-kE55LST1a2fLRU6Q2G",
+    "personnage_id": "aegon-ii",
+    "nom": "Aegon Targaryen, deuxième du nom",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "Mu09YwyEgRV3WSmwHWlQhpDBNGxkHIfh",
+    "personnage_id": "alicent",
+    "nom": "Alicent Hightower",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "cX6OsRqtsJwLR5aJC9tK4RWKV7V4Pnzu",
+    "personnage_id": "criston",
+    "nom": "Criston Cole",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "rHTSLkA2jQuOuDcqGvfuBYbJ9Kb9aXPt",
+    "personnage_id": "aemond",
+    "nom": "Aemond Targaryen",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "8GmcGYKmgx6lOkZOfsRVmElCAOlK6d8y",
+    "personnage_id": "larys",
+    "nom": "Larys Strong, dit le Pied-Bot",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "mGVYOgKKF6wWoYX9ur6u3R7PFqPqNDXy",
+    "personnage_id": "helaena",
+    "nom": "Helaena Targaryen",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "F9i0-sQhy9S34XbBWlcspHVnc8FTBRFH",
+    "personnage_id": "orwyle",
+    "nom": "Grand Mestre Orwyle",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "zJlGfC0Ku2Kos-8ZlW2QaGAGmknic8dn",
+    "personnage_id": "bartimos-celtigar",
+    "nom": "Bartimos Celtigar",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "q9X2ZDPLFplDZujE16ebnDwJjYE2a-_N",
+    "personnage_id": "cregan-stark",
+    "nom": "Cregan Stark",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "JZIuIzov_M2j1FYFOnOkRYXoH2Czigo4",
+    "personnage_id": "jeyne-arryn",
+    "nom": "Jeyne Arryn, la Pucelle du Val",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "QOO1WRGeJRjKhoyAF1ZcLNO9RkEqL6cX",
+    "personnage_id": "borros-baratheon",
+    "nom": "Borros Baratheon",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
+  },
+  {
+    "jeton": "iM4jYzsFqJlQl4VoUT5kl3puZKMdM02N",
+    "personnage_id": "ormund-hightower",
+    "nom": "Ormund Hightower",
+    "role": "second",
+    "occupe": false,
+    "depuis": 0,
+    "pnj": [],
+    "tags": [
+      "pnjpj"
+    ]
   }
 ]

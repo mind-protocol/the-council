@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lux Prima — Atelier della Luce</title>
+  <style>
+    :root{color-scheme:dark;--gold:#e9bd63;--ink:#07080b;--ivory:#f4ead3}
+    *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink)}
+    body{font-family:Georgia,"Times New Roman",serif;color:var(--ivory);cursor:crosshair}
+    canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+    header{position:fixed;z-index:2;left:clamp(18px,4vw,64px);top:clamp(16px,4vh,48px);pointer-events:none;text-shadow:0 2px 18px #000}
+    h1{font-size:clamp(24px,4vw,55px);font-weight:400;letter-spacing:.16em;margin:0;color:#f5d58f}
+    .sigil{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#c3a56e;margin-top:8px}
+    .legend{position:fixed;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#cbbd9f;text-align:center;pointer-events:none;opacity:.8}
+    .names{position:fixed;z-index:2;inset:auto 0 8vh;display:grid;grid-template-columns:repeat(3,1fr);pointer-events:none;color:#d6b66f;text-align:center;font-size:clamp(10px,1.2vw,15px);letter-spacing:.24em;text-transform:uppercase}
+    @media (max-width:650px){.names{inset:auto 0 10vh}.legend{width:90%;line-height:1.5}}
+  </style>
+</head>
+<body>
+  <canvas id="retable" aria-label="Retable génératif interactif en trois panneaux"></canvas>
+  <header><h1>LUX PRIMA</h1><div class="sigil">Atelier della Luce · Ars Lucem Revelat</div></header>
+  <div class="names"><span>La Fournaise</span><span>L’Ombre</span><span>La Révélation</span></div>
+  <div class="legend">Approchez la lumière · mouvement, toucher ou flèches</div>
+  <script src="lux-prima.js"></script>
+</body>
+</html>

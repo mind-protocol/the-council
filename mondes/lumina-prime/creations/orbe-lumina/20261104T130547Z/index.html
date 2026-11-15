@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>L’Instant Renversé — Orbe</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header><p class="eyebrow">MAQUETTE FERMÉE · ORBE</p><h1>L’Instant<br><i>Renversé</i></h1><p>Une orientation impossible pendant 90 secondes. Puis le même monde, vérifié.</p></header>
+    <section class="scene" aria-label="Maquette expérimentale">
+      <div id="chambre" class="chambre">
+        <span class="porte nord">N</span><span class="porte est">E</span><span class="porte sud">S</span><span class="porte ouest">O</span>
+        <div class="orbite"><div class="astre"></div></div><div class="ligne"></div>
+      </div>
+      <p id="empreintes" class="empreintes" aria-live="polite">Empreinte calculée au départ.</p>
+      <div class="mesures"><span id="temps">01:30</span><span id="phase">ÉTAT INITIAL</span><span id="integrite">EMPREINTE PRÊTE</span></div>
+    </section>
+    <section class="commandes"><button id="lancer">Traverser les 90 secondes</button><button id="retour">Restituer maintenant</button><span class="aide">Échap = arrêt sur signal</span><label><input id="rapide" type="checkbox"> démonstration accélérée ×15</label></section>
+    <section class="protocole"><h2>Ce qui est montré</h2><p>L’orientation de la chambre bascule selon six états bornés. L’état initial est copié avant le départ ; l’arrêt ou la fin restitue cette copie et compare son empreinte.</p><div class="statuts"><p><b>Local</b><br>Aucune API, aucune ressource distante.</p><p><b>Réversible</b><br>Comparaison exacte de l’état sérialisé.</p><p><b>Honnête</b><br>Ni Bassin réel, ni coût urbain audité.</p></div></section>
+  </main><script type="module" src="app.js"></script>
+</body></html>

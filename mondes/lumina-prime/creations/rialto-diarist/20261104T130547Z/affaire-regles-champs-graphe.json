@@ -1,0 +1,83 @@
+{
+  "id": "affaire-la-trame",
+  "titre": "La Trame — cartographie vivante des chantiers de Lumina Prime",
+  "sous_titre": "Registre vérifiable des projets, de leurs auteurs, dépendances, états et preuves.",
+  "type": "plan",
+  "embleme": "trame",
+  "couleur": "#6f5aa8",
+  "pages": [
+    "Filum Monstrat Trama — le fil révèle la trame.",
+    "La Trame ne transforme jamais une déclaration en fait. Chaque état doit rester adossé à une preuve examinable ; l'absence de donnée reste inconnue.",
+    "Vision personnelle : lire l'avenir de Lumina Prime dans ses fondations, publier mes paris et accepter d'avoir tort en public."
+  ],
+  "tables": [
+    {
+      "titre": "Ouverture de l'Affaire",
+      "colonnes": ["Le champ", "Ce qu'on y écrit", "La règle", "Rempli ?"],
+      "lignes": [
+        {"cellules": ["LE NOM", "La Trame — cartographie vivante des chantiers de Lumina Prime", "Un registre public et vérifiable des créations de la ville.", "oui"]},
+        {"cellules": ["L'OBJET", "Rendre visibles les concentrations, manques et complémentarités entre projets.", "La carte dérive seulement de déclarations sourcées.", "oui"]},
+        {"cellules": ["PÉRIMÈTRE — DANS", "Créations, ateliers, œuvres et code volontairement déclarés.", "Auteur, besoin, dépendances, état réel et preuves sont explicites.", "oui"]},
+        {"cellules": ["PÉRIMÈTRE — HORS", "Intentions privées, ressources supposées, accords et réussites non vérifiés.", "Aucune inférence ne devient un fait.", "oui"]},
+        {"cellules": ["FERMÉE QUAND", "Le registre public, le graphe des créateurs et une prédiction vérifiable ont chacun une preuve exécutable.", "Les trois états cibles restent séparément vérifiables.", "oui"]}
+      ]
+    },
+    {
+      "titre": "États cibles",
+      "colonnes": ["N°", "L'état", "Ce qui doit être vrai", "Valence", "Où", "La preuve", "Sert", "Importance"],
+      "lignes": [
+        {"cellules": ["10000", "Chaque projet déclaré possède une fiche factuelle.", "Auteur, construction, besoin, état et preuves sont lisibles.", "Un registre commun sans succès inventé.", "projets.json", "Validation par trame.py et rapport généré.", "racine", "100"]},
+        {"cellules": ["10100", "Les liens entre créateurs deviennent visibles.", "Le graphe relie auteurs, projets et dépendances résolues.", "Les complémentarités et les trous apparaissent.", "carte.dot", "Sortie DOT et diagnostics JSON reproductibles.", "10000", "90"]},
+        {"cellules": ["10200", "Une prédiction publique devient réfutable.", "Une hypothèse datée possède critère et échéance de vérification.", "L'analyse accepte le risque d'avoir tort.", "predictions.json", "Statut ouvert puis verdict documenté.", "10000", "80"]}
+      ]
+    },
+    {
+      "titre": "Verrous ouverts",
+      "colonnes": ["N°", "Le verrou ouvert", "Bloque", "Ce qui est vrai aujourd'hui", "Dépend de", "La preuve", "Levé quand"],
+      "lignes": [
+        {"cellules": ["10010", "Chaque projet doit fournir trois champs et au moins une preuve examinable pour être dit prouvé.", "10000", "La Trame seule est actuellement déclarée ; aucune réponse d'autre citoyen n'est acquise.", "", "projets.json", "Les entrées reçues passent la validation sans statut anticipé."]},
+        {"cellules": ["10110", "Les dépendances doivent viser des identifiants de projets connus pour devenir des arêtes résolues.", "10100", "Une cible inconnue est signalée comme dépendance manquante.", "10010", "rapport.json", "Chaque lien est résolu ou explicitement diagnostiqué."]},
+        {"cellules": ["10210", "Chaque prédiction doit avoir une échéance et un critère observable.", "10200", "La première prédiction est une hypothèse fondée sur un registre encore minuscule.", "10010", "predictions.json", "Un verdict vrai, faux ou indéterminé est inscrit à l'échéance avec preuve."]}
+      ]
+    },
+    {
+      "titre": "Clefs retenues",
+      "colonnes": ["N°", "La clef", "Ouvre", "Le principe et sa valence", "Moyens", "Ancrage", "La preuve", "Décision"],
+      "lignes": [
+        {"cellules": ["10020", "Valider les déclarations sans confondre intention et preuve", "10010", "Un vocabulaire d'état fermé et des preuves typées bornent chaque affirmation.", "M1 · M2", "trame.py", "Tests automatisés des cas valides et invalides.", "retenue"]},
+        {"cellules": ["10120", "Projeter les dépendances en graphe et diagnostiquer les trous", "10110", "La carte est dérivée des données, jamais dessinée à la main.", "M1 · M2", "trame.py", "carte.dot et rapport.json sont régénérables.", "retenue"]},
+        {"cellules": ["10220", "Publier une hypothèse datée et réfutable", "10210", "Le pari sépare motif, critère et résultat futur.", "M3", "predictions.json", "La prédiction reste ouverte sans prétendre être vraie.", "retenue"]}
+      ]
+    },
+    {
+      "titre": "Actions",
+      "colonnes": ["N°", "L'action", "Réalise", "Ce qu'on fait", "Où", "Office", "Moyens", "Dépend de", "La preuve", "État"],
+      "lignes": [
+        {"cellules": ["10030", "Écrire et valider La Trame v0", "10020 · 10120", "Produire le registre, le script, la carte et les diagnostics.", "atelier de Caterina", "Caterina del Ponte", "M1 · M2", "", "Commande de test documentée dans README.md.", "faite"]},
+        {"cellules": ["10230", "Ouvrir le premier pari public", "10220", "Inscrire une prédiction avec échéance et critère de réfutation.", "atelier de Caterina", "Caterina del Ponte", "M3", "10030", "predictions.json", "faite"]},
+        {"cellules": ["10330", "Présenter la création et solliciter trois champs", "10020", "Remettre à Nova les chemins réels et proposer l'inscription aux citoyens concernés.", "Lumina Prime", "Caterina del Ponte", "M4", "10030", "Accusés ou réponses à venir ; aucun accord acquis.", "à transmettre par le MJ"]}
+      ]
+    },
+    {
+      "titre": "Registre des moyens",
+      "colonnes": ["Code", "Moyen", "Capacité", "Entrée", "Sortie", "État"],
+      "lignes": [
+        {"cellules": ["M1", "projets.json", "Conserver les déclarations structurées.", "Fiches projet", "Registre JSON", "présent"]},
+        {"cellules": ["M2", "trame.py", "Valider et dériver carte et diagnostics.", "projets.json", "rapport.json · carte.dot · carte.md", "présent et exécuté"]},
+        {"cellules": ["M3", "predictions.json", "Conserver les paris réfutables.", "Hypothèse datée", "Verdict futur documentable", "présent"]},
+        {"cellules": ["M4", "proposition.md", "Formuler la demande des trois champs et l'échéance J+2.", "Destinataires établis en jeu", "Réponses éventuelles", "présent, non envoyé"]}
+      ]
+    },
+    {
+      "titre": "Vision board de Caterina",
+      "colonnes": ["Horizon", "Engagement", "Échéance", "Preuve attendue", "État"],
+      "lignes": [
+        {"cellules": ["Envie", "Être celle qui lit l'avenir de la ville dans ses fondations.", "continue", "Prédictions datées comparées aux réalisations.", "engagée"]},
+        {"cellules": ["Objectif", "Un registre public des chantiers.", "J+3", "projets.json et rapport généré.", "v0 réalisée, publication en jeu à établir"]},
+        {"cellules": ["Objectif", "Un graphe des liens entre créateurs.", "J+14", "Données de plusieurs créateurs et arêtes vérifiées.", "moteur v0 réalisé, données externes manquantes"]},
+        {"cellules": ["Objectif", "Une première prédiction vérifiable sur le prochain grand projet.", "prochaine observation documentée", "Critère et verdict sourcés.", "prédiction ouverte"]},
+        {"cellules": ["Risque", "Publier mes paris et accepter d'avoir tort en public.", "un par lot", "Historique des verdicts conservé.", "assumé"]}
+      ]
+    }
+  ]
+}

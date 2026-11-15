@@ -1,0 +1,22 @@
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const root=new URL('../',import.meta.url);
+const read=p=>readFile(new URL(p,root),'utf8');
+const manifest=JSON.parse(await read('manifest.json'));
+const html=await read('index.html');
+const css=await read('styles.css');
+const js=await read('app.js');
+const errors=[];
+const assert=(ok,msg)=>{if(!ok)errors.push(msg)};
+assert(manifest.id==='LP-AZ-001','identifiant inattendu');
+assert(manifest.physical_status.startsWith('non-fabrique'),'statut physique doit rester explicite');
+assert(manifest.claims.public_url===null && manifest.claims.devnet_transfer===null && manifest.claims.mind_reward===null,'une revendication non prouvee est presente');
+for(const a of manifest.artifacts) assert(await read(a.path).then(()=>true,()=>false),`artefact absent: ${a.path}`);
+for(const s of manifest.stages.filter(x=>x.state==='complete')) assert(Boolean(s.evidence),`preuve absente: ${s.id}`);
+assert(html.includes('GRAVITAS ANIMAM SALVAT'),'devise absente du plan');
+assert(html.includes('680 mm')&&html.includes('520 mm'),'cotes absentes');
+assert(css.length>2000,'feuille de style incomplete');
+assert(js.includes("crypto.subtle.digest('SHA-256'"),'verification SHA-256 absente');
+const digest=createHash('sha256').update(JSON.stringify(manifest)).digest('hex');
+if(errors.length){console.error(errors.join('\n'));process.exit(1)}
+console.log(JSON.stringify({ok:true,tests:10,manifest_sha256:digest,artifacts:manifest.artifacts.length},null,2));

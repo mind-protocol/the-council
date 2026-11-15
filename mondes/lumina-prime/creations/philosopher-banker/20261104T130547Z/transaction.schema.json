@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumina-prime.local/carta-virtutis/transaction.schema.json",
+  "title": "Dossier d'évaluation Carta Virtutis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["transaction_id", "checks"],
+  "properties": {
+    "transaction_id": {"type": "string", "minLength": 1},
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["terms", "consent", "costs", "reciprocity", "third_party_value", "evidence", "exit"],
+      "properties": {
+        "terms": {"$ref": "#/$defs/check"},
+        "consent": {"$ref": "#/$defs/check"},
+        "costs": {"$ref": "#/$defs/check"},
+        "reciprocity": {"$ref": "#/$defs/check"},
+        "third_party_value": {"$ref": "#/$defs/check"},
+        "evidence": {"$ref": "#/$defs/check"},
+        "exit": {"$ref": "#/$defs/check"}
+      }
+    }
+  },
+  "$defs": {
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "reason", "evidence"],
+      "properties": {
+        "verdict": {"enum": ["oui", "non", "indéterminé"]},
+        "reason": {"type": "string", "minLength": 1},
+        "evidence": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

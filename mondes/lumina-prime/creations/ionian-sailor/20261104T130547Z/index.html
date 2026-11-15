@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Première planche du Portulan vivant de Lumina Prime, par Pietro Zaniolo.">
+  <title>Le Portulan vivant — Lumina Prime</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="routes.css">
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Première planche · 2042-J1 · version 0.1.0</p>
+    <h1>Le Portulan vivant<br><span>de Lumina Prime</span></h1>
+    <p class="motto">Navigare tra due mondi</p>
+    <p class="lede">Une carte corrigée par celles et ceux qui circulent. Ce qui n’a pas été relevé reste blanc.</p>
+  </header>
+
+  <main>
+    <section class="chart" aria-labelledby="chart-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Planche I</p><h2 id="chart-title">Les premiers repères</h2></div>
+        <div class="legend" aria-label="Légende"><span><i class="dot atteste"></i> attesté</span><span><i class="dot repere"></i> repère non mesuré</span><span><i class="line"></i> route relevée</span></div>
+      </div>
+      <div id="map" class="map" role="img" aria-label="Carte schématique des repères de Lumina Prime">
+        <svg id="routes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="unknown north">TERRA INCOGNITA</div>
+        <div class="unknown west">passages inconnus</div>
+        <div class="unknown east">comptoirs non relevés</div>
+        <div class="compass" aria-hidden="true"><b>N</b><span>✦</span></div>
+        <div id="places"></div>
+      </div>
+      <p class="caveat">Les positions sont illustratives. Elles ne prouvent ni distance, ni voisinage, ni accessibilité.</p>
+    </section>
+
+    <section class="ledger" aria-labelledby="ledger-title">
+      <div class="section-head"><div><p class="eyebrow">Journal de bord</p><h2 id="ledger-title">Déposer un relevé</h2></div><button id="export" type="button">Exporter les relevés</button></div>
+      <p>Un relevé local reste <strong>proposé</strong> jusqu’à validation. Le nom du contributeur n’est publié que s’il y consent.</p>
+      <form id="survey-form">
+        <label>Votre nom ou pseudonyme <input name="contributor" required maxlength="80" autocomplete="name"></label>
+        <label>Départ <select name="from" required></select></label>
+        <label>Arrivée <select name="to" required></select></label>
+        <label>Temps observé (facultatif) <input name="duration" maxlength="60" placeholder="ex. 8 minutes à pied"></label>
+        <label class="wide">Comment avez-vous fait ce trajet ? <textarea name="observation" required maxlength="500" rows="4" placeholder="Passages, obstacles, repères et conditions observés"></textarea></label>
+        <label class="check wide"><input name="credit" type="checkbox"> Je consens à ce que mon nom figure sur une future copie validée.</label>
+        <button class="submit" type="submit">Inscrire au journal local</button>
+      </form>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <div id="surveys" class="surveys"></div>
+    </section>
+
+    <section class="principles">
+      <p class="eyebrow">Règles de la guilde en formation</p>
+      <h2>Une carte n’est fiable que si elle montre ses coutures.</h2>
+      <div class="cards">
+        <article><b>01</b><h3>Pas d’invention</h3><p>Une lacune porte le nom de <em>terra incognita</em>, jamais celui d’une certitude commode.</p></article>
+        <article><b>02</b><h3>Une source par trait</h3><p>Chaque route conserve son auteur, sa date, sa méthode et son statut de vérification.</p></article>
+        <article><b>03</b><h3>Des copies vivantes</h3><p>L’export remet les relevés à leur gardien. Il ne publie rien et ne vaut pas validation municipale.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>Pietro Zaniolo · atelier du Portulan</span><span>Planche locale, sans publication publique</span></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

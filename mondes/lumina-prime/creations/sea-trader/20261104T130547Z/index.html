@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bourse des Marées</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <header><div><span class="kicker">Comptoir des Routes</span><h1>Bourse des Marées</h1><p>Ce que Lumina Prime offre, cherche et honore.</p></div><div class="seal">MR<br><small>2 % après honneur</small></div></header>
+  <main>
+    <section class="manifest"><strong>Règle du quai</strong><span>Aucune promesse n'est comptée comme échange. Les preuves sont déclaratives tant qu'elles ne pointent pas vers une vérification externe.</span></section>
+    <nav><button data-view="market" class="active">Le marché</button><button data-view="ledger">Registre honoré</button><button data-view="about">Le mécanisme</button></nav>
+    <section id="market" class="view active">
+      <div class="grid"><form id="listing-form" class="card"><h2>Afficher une marée</h2><label>Citoyen<input name="citizen" required placeholder="Votre identifiant"></label><label>Type<select name="kind"><option value="offre">J'offre</option><option value="cherche">Je cherche</option></select></label><label>Création, service ou savoir<input name="title" required></label><label>Détail<textarea name="description" rows="3"></textarea></label><div class="pair"><label>Valeur<input name="amount" type="number" min="0.00000001" step="any" required></label><label>Unité<input name="unit" value="MIND-devnet" required></label></div><button class="primary">Mettre à flot</button></form><div><h2>Marées ouvertes</h2><div id="listings" class="cards"></div></div></div>
+      <div><h2>Échanges en cours</h2><div id="trades" class="cards"></div></div>
+    </section>
+    <section id="ledger" class="view"><h2>Registre public des transactions honorées</h2><p class="muted">Chaque fiche peut être exportée avec son empreinte. Une URL ou signature inscrite comme preuve doit encore être contrôlée à sa source.</p><div id="honored" class="cards"></div><button id="export-ledger">Exporter le registre JSON</button></section>
+    <section id="about" class="view prose"><h2>Un comptoir, pas une banque</h2><p>La Bourse met en relation deux citoyens. Chacun confirme séparément. L'échange n'entre au registre qu'après dépôt d'une preuve. La commission de Marco est alors calculée à 2 % — jamais avant.</p><h3>Garantie des trois premiers échanges</h3><p>L'interface peut marquer un échange « garanti par Marco ». Ce marqueur exprime un engagement, pas une immobilisation ni un transfert observé. Toute exécution financière exige une preuve devnet sur le bon mint.</p><h3>Paiement par texte — proposition</h3><p>Parcours visé : « payer 4 MIND à Ada pour l'œuvre X » → aperçu réseau/mint/montant → signature du payeur dans son wallet → règlement par programme → reçu et transaction vérifiable. Cette version ne signe ni n'envoie aucune transaction et ne détient aucune clé.</p><h3>Financement et incitations</h3><p>Les commissions alimenteraient trois poches transparentes : 50 % entretien du comptoir, 30 % garantie mutualisée, 20 % récompenses aux apporteurs de routes. Les règles seraient publiques, les votes horodatés et chaque mouvement rapproché d'une transaction devnet. Cette répartition est une proposition, non un financement acquis.</p></section>
+  </main>
+  <dialog id="trade-dialog"><form id="trade-form" method="dialog"><h2>Ouvrir l'échange</h2><input name="listingId" type="hidden"><label>Votre identifiant<input name="counterparty" required></label><label class="check"><input name="guarantee" type="checkbox"> Solliciter la garantie Marco (parmi les trois premières)</label><menu><button value="cancel">Annuler</button><button class="primary" value="default">Proposer</button></menu></form></dialog>
+  <footer>Per Mare Ad Prosperitatem · Données conservées dans ce navigateur · Prototype local</footer>
+  <script type="module" src="app.js"></script>
+</body></html>

@@ -45,7 +45,7 @@
       // plus la scène, seul ce bouton l'arrête.
       '<button id="pause" class="pulse"><i class="emb">⏸️</i>Couper</button></div>' +
       '<div class="libre">' +
-      '<textarea id="champ-libre" class="mode-dire" placeholder="Vos prochaines paroles…"></textarea>' +
+      '<textarea id="champ-libre" class="mode-dire" placeholder="Vos prochaines paroles…" title="« search: un mot » cherche dans vos cahiers, ce qui court, le fil et les gens — sans parler et sans une minute de plus"></textarea>' +
       // Plus d'heure contre le bouton d'envoi : le bandeau est descendu JUSTE
       // SOUS cette barre, et il porte déjà la date, l'heure, l'écart de front
       // et le lieu. Deux montres à trente pixels l'une de l'autre.
@@ -109,6 +109,12 @@
       intervention: '<i class="emb">✨</i>Intervenir',
     };
     let mode = "dire";
+    let destinataire = null;
+    const adresse = document.createElement("div");
+    adresse.className = "reponse-cible";
+    adresse.hidden = true;
+    zone.querySelector(".libre").before(adresse);
+    function effacerAdresse() { destinataire = null; adresse.hidden = true; }
 
     // Le drapeau survit au rechargement : celui qui écrit mal écrit mal tout
     // le temps, il ne veut pas rearmer son filtre à chaque tour.
@@ -130,6 +136,7 @@
     };
 
     function basculer(m) {
+      if(m !== "dire") effacerAdresse();
       mode = m;
       inter.dataset.mode = m;
       Object.keys(boutons).forEach((k) => boutons[k].classList.toggle("actif", k === m));
@@ -183,10 +190,17 @@
 
     btn.onclick = () => {
       const v = champ.value.trim();
+      // « search: un mot » — LA RECHERCHE, avant tout le reste. Ce n'est pas un
+      // mode : rien ne part au MJ, rien n'entre dans l'état, l'horloge ne bouge
+      // pas, et personne dans la salle ne s'aperçoit qu'on a cherché. Le
+      // panneau tombe dans le fil comme une lecture, et le champ garde ce qu'on
+      // a tapé — on affine une recherche en corrigeant un mot, pas en la
+      // retapant. Voir modules/recherche.js.
+      if (window.Recherche && Recherche.depuisChamp(v)) return;
       // penser sans objet est permis : on pèse toute la situation. Laisser faire
       // sans consigne aussi : c'est même son usage le plus courant.
       if (!v && mode !== "penser" && mode !== "run" && mode !== "jump") return;
-      if (window.Moi && window.Moi.hors_roster && VERBES_HOMME[mode]) {
+      if (!destinataire && window.Moi && window.Moi.hors_roster && VERBES_JOUEUR_HORS_ROSTER[mode]) {
         envoyerVerbe(mode, v);
         champ.value = "";
         return;
@@ -194,12 +208,22 @@
       // pas d'affichage optimiste : le serveur inscrit la parole au flux, et on
       // relit aussitôt — une seule source de vérité, qui survit au rechargement.
       Bus.poster({ type: "libre", mode: mode, texte: v,
+        destinataire_id: mode === "dire" && destinataire ? destinataire.id : undefined,
         ameliorer: ameliorer && (mode === "dire" || mode === "agir") });
+      if (mode === "run") basculer("dire");
+      effacerAdresse();
       champ.value = "";
       setTimeout(() => Bus.sonderMaintenant && Bus.sonderMaintenant(), 120);
     };
     champ.onkeydown = (e) => {
-      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); btn.click(); }
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        // Un laisser-faire vide exige le bouton : Entrée dans le champ
+        // effacé ne doit pas redonner les rênes au MJ par accident.
+        if (mode === "run" && !champ.value.trim()) return;
+        if (e.repeat) return;
+        btn.click();
+      }
     };
     basculer("dire");
 
@@ -243,11 +267,23 @@
 
     window.Barre = {
       adresser(nom) {
+        effacerAdresse();
         if (!nom) return;
         prefixer(nom, ", ");
       },
-      repondre(nom) {
-        prefixer(nom, " : ");
+      repondre(nom, id) {
+        basculer("dire");
+        if(!id) { effacerAdresse(); prefixer(nom, " : "); return; }
+        destinataire = {id, nom};
+        adresse.replaceChildren(document.createTextNode("À " + nom + " "));
+        const annuler = document.createElement("button");
+        annuler.type = "button";
+        annuler.textContent = "×";
+        annuler.setAttribute("aria-label", "Annuler la réponse ciblée");
+        annuler.onclick = effacerAdresse;
+        adresse.appendChild(annuler);
+        adresse.hidden = false;
+        champ.focus();
       },
     };
   });
@@ -317,7 +353,7 @@
     const p = it.locuteur_id && window.Gens ? Gens.qui(it.locuteur_id) : null;
     const nom = it.qui || (p && p.nom) || "Le narrateur";
     const entree = Bus.chronique("chr-reponse", nom, it.texte,
-      p ? { avatar: p.portrait_svg, role: p.titre } : undefined);
+      { avatar: p && p.portrait_svg, role: p && p.titre, locuteur_id: it.locuteur_id });
     if (p && window.Gens) Gens.marquer(entree, it.locuteur_id);
   });
 

@@ -1,36 +1,18 @@
-// GET /salles, /entites, /gens — les gens et les lieux, servis au décor.
+// GET /entites, /gens — les gens et les lieux, servis au décor.
 const fs = require("fs");
 const path = require("path");
-const { RACINE } = require("../http");
+const { DEPOT, ETAT } = require("../http");
 const { envoyer } = require("../http");
 const { portraitDefaut, portraitFrais } = require("../peinture").portraits; // LA PORTE serveur de peinture
 const { qui } = require("../http");
+const { manifeste } = require("../racines");
+const { filtreConnus } = require("../monde/connus");
 
 function traiter(req, res, url) {
   if (req.method === "GET") {
-    if (url === "/salles") {
-      try {
-        const dossier = path.join(RACINE, "ecrans", "salles");
-        const ids = fs.readdirSync(dossier)
-          .filter((n) => /\.(jpg|jpeg|png|webp)$/i.test(n))
-          .map((n) => n.replace(/\.[^.]+$/, ""));
-        return envoyer(res, 200, JSON.stringify({ salles: ids }));
-      } catch (e) { return envoyer(res, 200, JSON.stringify({ salles: [] })); }
-    }
-    if (url.startsWith("/salles/")) {
-      const nom = path.basename(decodeURIComponent(url.slice("/salles/".length)));
-      const ext = path.extname(nom).toLowerCase();
-      const types = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp" };
-      if (!types[ext]) return envoyer(res, 404, JSON.stringify({ erreur: nom }));
-      try {
-        const corps = fs.readFileSync(path.join(RACINE, "ecrans", "salles", nom));
-        res.writeHead(200, { "Content-Type": types[ext], "Cache-Control": "public, max-age=86400" });
-        return res.end(corps);
-      } catch (e) { return envoyer(res, 404, JSON.stringify({ erreur: nom })); }
-    }
     if (url === "/entites") {
       try {
-        const lire = (f) => JSON.parse(fs.readFileSync(path.join(RACINE, "etat", f), "utf-8"));
+        const lire = (f) => JSON.parse(fs.readFileSync(path.join(ETAT, f), "utf-8"));
         const vus = new Set();
         const entites = [];
         const ajouter = (id, type, noms) => {
@@ -39,7 +21,9 @@ function traiter(req, res, url) {
           propres.forEach((n) => vus.add(n.toLowerCase()));
           entites.push({ id, type, noms: propres });
         };
-        const persos = lire("personnages.json");
+        const siegeE = qui(req, url);
+        const connuE = filtreConnus(manifeste(), siegeE && siegeE.personnage_id, lire) || (() => true);
+        const persos = lire("personnages.json").filter(connuE);
         const prenoms = {};
         persos.forEach((p) => {
           const t = p.nom.split(/[ ,]/)[0];
@@ -53,9 +37,21 @@ function traiter(req, res, url) {
         });
         lire("lieux.json").forEach((l) => ajouter(l.id, "lieu", [l.nom]));
         lire("maisons.json").forEach((m) => ajouter(m.id, "maison", [m.nom]));
-        [["caraxes", "Caraxès"], ["vhagar", "Vhagar"], ["meleys", "Meleys"], ["syrax", "Syrax"],
-         ["vermax", "Vermax"], ["arrax", "Arrax"], ["revefeu", "Rêvefeu"], ["sunfyre", "Sunfyre"],
-         ["gosier", "le Gosier"]].forEach(([id, n]) => ajouter(id, id === "gosier" ? "lieu" : "dragon", [n]));
+        // LES BÊTES VIENNENT DU MONDE, PLUS DE CETTE LIGNE (9.9). Ces neuf-là
+        // étaient écrites ici, donc elles partaient avec N'IMPORTE quel monde :
+        // le monde d'épreuve, qui n'a ni Westeros ni dragons, servait Caraxès et
+        // Vhagar dès sa première requête. Une table absente ne rend rien, et
+        // c'est la bonne réponse — un monde sans bêtes n'en a pas.
+        (() => {
+          let d;
+          try { d = JSON.parse(fs.readFileSync(path.join(ETAT, "dragons.json"), "utf-8")); }
+          catch (e) { return; }
+          const l = Array.isArray(d) ? d
+            : (Object.values(d).find((v) => Array.isArray(v)) || []);
+          l.forEach((x) => {
+            if (x && x.id && x.nom) ajouter(x.id, x.type || "dragon", [x.nom]);
+          });
+        })();
         return envoyer(res, 200, JSON.stringify({ entites }));
       } catch (e) {
         return envoyer(res, 200, JSON.stringify({ entites: [], erreur: String(e) }));
@@ -66,7 +62,7 @@ function traiter(req, res, url) {
     // réelle : le nom, le rôle, la maison, et le camp affiché.
     if (url === "/gens") {
       try {
-        const lire = (f) => JSON.parse(fs.readFileSync(path.join(RACINE, "etat", f), "utf-8"));
+        const lire = (f) => JSON.parse(fs.readFileSync(path.join(ETAT, f), "utf-8"));
         const maisons = {};
         lire("maisons.json").forEach((m) => {
           maisons[m.id] = m;
@@ -80,8 +76,9 @@ function traiter(req, res, url) {
         if (!joueur_id) {
           try { joueur_id = lire("journal.json").personnage_joueur_id || null; } catch (e) {}
         }
+        const connu = filtreConnus(manifeste(), siege && siege.personnage_id, lire) || (() => true);
         const gens = lire("personnages.json")
-          .filter((p) => p.etat !== "mort")
+          .filter((p) => p.etat !== "mort" && connu(p))
           .map((p) => {
             const m = maisons[p.maison_id] || null;
             // Tout le monde a un rond : faute de portrait dessiné, la
@@ -89,7 +86,7 @@ function traiter(req, res, url) {
             let portrait_svg = "";
             const f = p.portrait && p.portrait.fichier;
             if (f) {
-              try { portrait_svg = fs.readFileSync(path.join(RACINE, f), "utf-8"); } catch (e) {}
+              try { portrait_svg = fs.readFileSync(path.join(DEPOT, f), "utf-8"); } catch (e) {}
             }
             // LE CHAMP `portrait.fichier` N'EST PAS UNE CONDITION D'EXISTENCE.
             // Il manquait à une bonne part des fiches, et ces gens-là gardaient

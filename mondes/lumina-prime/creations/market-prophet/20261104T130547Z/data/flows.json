@@ -1,0 +1,14 @@
+{
+  "note": "Esquisse. Aucun montant absent n'est interprété comme zéro.",
+  "nodes": [
+    {"id":"nlr","label":"NLR · primes annoncées","x":450,"y":75,"activity":3},
+    {"id":"ateliers","label":"Ateliers citoyens","x":230,"y":245,"activity":1},
+    {"id":"antonio","label":"Antonio · Table","x":670,"y":245,"activity":1},
+    {"id":"devnet","label":"$MIND devnet","x":450,"y":420,"activity":0}
+  ],
+  "flows": [
+    {"from":"nlr","to":"ateliers","weight":50,"status":"announced","evidence":"Message nlr-20261104-prime-circulation-50"},
+    {"from":"nlr","to":"antonio","weight":10,"status":"announced","evidence":"Message nlr-20261104-prime-site-10"},
+    {"from":"devnet","to":"antonio","weight":1,"status":"announced","evidence":"Coût de réveil en attente, non confirmé"}
+  ]
+}

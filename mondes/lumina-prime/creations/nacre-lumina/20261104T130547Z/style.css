@@ -1,0 +1,24 @@
+:root { color-scheme: dark; --ink:#dce8df; --dim:#93a79c; --moss:#829b78; --night:#07100f; --line:#293c36; }
+* { box-sizing:border-box; }
+body { margin:0; background:radial-gradient(circle at 30% 0%,#172521 0,#091211 42%,#050908 100%); color:var(--ink); font:16px/1.55 system-ui,sans-serif; min-height:100vh; }
+main { width:min(1100px,94vw); margin:auto; padding:3rem 0 5rem; }
+header { max-width:720px; margin-bottom:1.8rem; }
+.eyebrow { color:var(--moss); letter-spacing:.14em; text-transform:uppercase; font-size:.75rem; }
+h1 { font:clamp(2.8rem,7vw,6rem)/.9 Georgia,serif; margin:.2rem 0 1rem; font-weight:400; }
+.intro { color:#b7c7be; max-width:650px; }
+.work { position:relative; border:1px solid var(--line); background:#030706; min-height:300px; overflow:hidden; }
+canvas { display:block; width:100%; height:auto; }
+.rest-notice { position:absolute; inset:45% 0 auto; text-align:center; color:var(--dim); letter-spacing:.08em; }
+button { border:1px solid #40574e; background:#14231f; color:var(--ink); padding:.65rem .9rem; cursor:pointer; }
+button:hover,button:focus-visible { background:#20352e; outline:1px solid #9bb5a7; }
+.withdraw { position:absolute; right:1rem; bottom:1rem; background:#201716; border-color:#62423e; }
+.controls { display:grid; grid-template-columns:1.3fr 1.6fr 1fr 1fr auto; gap:1rem; align-items:end; padding:1.2rem 0; }
+label,legend { color:#b8c8bf; font-size:.88rem; }
+input[type=range],input[type=number] { display:block; width:100%; margin-top:.35rem; accent-color:#91aa83; }
+fieldset { border:1px solid var(--line); display:flex; gap:.8rem; flex-wrap:wrap; }
+.switch { align-self:center; }
+details { border-top:1px solid var(--line); padding-top:1rem; color:var(--dim); }
+summary { color:var(--ink); cursor:pointer; }
+pre { white-space:pre-wrap; background:#07100e; padding:1rem; border-left:2px solid var(--moss); }
+@media (max-width:800px) { .controls { grid-template-columns:1fr 1fr; } fieldset { grid-column:1/-1; } }
+@media (prefers-reduced-motion:reduce) { canvas { opacity:.92; } }

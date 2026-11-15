@@ -33,11 +33,13 @@
       // titre qu'un siège — le serveur les sert déjà triés par nom.
       const hommes = (d && d.hommes) || [];
       const arbitres = (d && d.arbitres) || [];
+      const observateurs = (d && d.observateurs) || [];
       if (!d || !d.multi ||
-          (sieges.length < 2 && !hommes.length && !arbitres.length)) return;
+          (sieges.length < 2 && !hommes.length && !arbitres.length && !observateurs.length)) return;
       const moi = d.moi && d.moi.personnage_id;
       const mien = sieges.find((s) => s.personnage_id === moi)
         || hommes.find((s) => s.personnage_id === moi)
+        || observateurs.find((s) => s.personnage_id === moi)
         || arbitres.find((s) => s.personnage_id === moi)
         || (d.moi ? { personnage_id: moi, nom: d.moi.nom } : null);
 
@@ -59,7 +61,9 @@
       };
       // Deux groupes : les sièges de la partie d'abord, puis tous les autres
       // hommes du monde. Choisir l'un ou l'autre passe par le MÊME /bascule.
-      liste.innerHTML = sieges.map(choix).join("") +
+      liste.innerHTML = (observateurs.length
+        ? '<div class="siege-groupe">Observation</div>' + observateurs.map(choix).join("") : "") +
+        sieges.map(choix).join("") +
         (hommes.length
           ? '<div class="siege-groupe">Les hommes</div>' + hommes.map(choix).join("")
           : "") +

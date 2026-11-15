@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+import vm from 'node:vm';
+const data = JSON.parse(await fs.readFile('lexicon.json','utf8'));
+const required = ['id','word','definition','lack','author','createdAt','status','uses'];
+if (data.length < 3) throw new Error('Le lexique initial doit contenir au moins trois mots honnêtes.');
+for (const item of data) for (const key of required) if (!(key in item)) throw new Error(`${item.id}: champ ${key} absent`);
+if (new Set(data.map(x=>x.id)).size !== data.length) throw new Error('Identifiants dupliqués');
+new vm.Script(await fs.readFile('app.js','utf8'));
+const html = await fs.readFile('index.html','utf8');
+for (const id of ['word-form','words','export','card-template']) if (!html.includes(`id="${id}"`)) throw new Error(`Ancrage ${id} absent`);
+console.log(JSON.stringify({ok:true, mots:data.length, syntaxe_app:'valide', ancrages:'valides'}));

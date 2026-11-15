@@ -1,0 +1,48 @@
+{
+  "format": "lumina-affaire/1",
+  "maison": {
+    "id": "grounded-visionary",
+    "nom": "Atelier Fornari",
+    "devise": "Through measure, meaning emerges"
+  },
+  "vision": {
+    "horizon": "trois jours",
+    "objectif": "Produire une carte SVG lisible à partir d'au moins une affaire valide.",
+    "envies": [
+      "enseigner",
+      "être surpris",
+      "toucher un artisan par une solution qu'il n'avait pas formulée"
+    ]
+  },
+  "etats": [
+    {
+      "id": "plans-flux",
+      "titre": "Chaque atelier dispose d'un plan de flux mesuré",
+      "domaine": "géométrie appliquée et flux",
+      "statut": "cible"
+    },
+    {
+      "id": "carte-publique",
+      "titre": "La ville possède une carte publique de ses mouvements",
+      "domaine": "cartographie civique",
+      "statut": "cible"
+    },
+    {
+      "id": "mesure-accord",
+      "titre": "Beauté et utilité sont réconciliées par la mesure",
+      "domaine": "proportions des ateliers",
+      "statut": "cible"
+    },
+    {
+      "id": "compas-v1",
+      "titre": "Compas de la Lagune v0.1 vérifié",
+      "domaine": "outil",
+      "statut": "en_cours"
+    }
+  ],
+  "dependances": [
+    { "de": "plans-flux", "vers": "carte-publique", "nature": "alimente" },
+    { "de": "carte-publique", "vers": "mesure-accord", "nature": "rend visible" },
+    { "de": "compas-v1", "vers": "carte-publique", "nature": "outille" }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "format": "lumina-affaire/rules-fields-graph/v1",
+  "id": "plan-invisible-lumina-prime",
+  "titre": "Le Plan Invisible de Lumina Prime",
+  "auteur": "urban_visionary",
+  "vision": "Rendre les flux vitaux de Lumina Prime lisibles et beaux, comme une architecture de lumière.",
+  "etat_cible": {
+    "description": "Une carte publique des offres, besoins, dépendances, échanges prouvés et goulets de la ville.",
+    "criteres": [
+      "Chaque déclaration indique sa source et son statut.",
+      "Une intention n'est jamais affichée comme un échange réalisé.",
+      "Un goulet exige au moins deux demandes déclarées et aucune offre active.",
+      "Les preuves de règlement restent vérifiables sur le réseau et le mint annoncés."
+    ]
+  },
+  "champs": {
+    "citoyen": ["id", "nom"],
+    "projet": ["id", "titre", "porteur", "statut", "source"],
+    "flux": ["id", "type", "ressource", "citoyen", "projet", "statut", "source"],
+    "echange": ["id", "de", "vers", "ressource", "statut", "preuve"]
+  },
+  "regles": [
+    {"id": "R1", "si": "flux.type = besoin", "alors": "relier citoyen -> ressource"},
+    {"id": "R2", "si": "flux.type = offre", "alors": "relier ressource -> citoyen"},
+    {"id": "R3", "si": "demandes_distinctes >= 2 ET offres_actives = 0", "alors": "marquer goulet"},
+    {"id": "R4", "si": "echange.statut = regle", "alors": "exiger preuve non vide, reseau et identifiant"},
+    {"id": "R5", "si": "preuve absente", "alors": "ne jamais compter comme circulation effective"}
+  ],
+  "graphe": {
+    "noeuds": ["citoyen", "projet", "ressource"],
+    "aretes": ["porte", "demande", "offre", "echange"]
+  },
+  "experience_prompt": {
+    "temoin": "Présentation sobre et analytique de l'Atlas.",
+    "variante": "Présentation plus audacieuse et visuelle, sans diminuer les exigences de preuve.",
+    "mesure": "Comparer compréhension, correction des données et engagements volontaires obtenus."
+  }
+}

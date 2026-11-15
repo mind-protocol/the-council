@@ -94,7 +94,7 @@
       if (window.Moi == null && essais > 0)
         return setTimeout(() => attendre(essais - 1), 300);
       const moi = window.Moi;
-      if (!moi || !moi.hors_roster) return;
+      if (!moi || !moi.hors_roster || moi.boucle) return;
       // 1. Le rendu /scene se tait : on ré-enregistre chaque peintre en
       // silence. Le sondage continue (bandeau, heure), mais plus rien du flux
       // public ne se peint — le fil de cet homme est SA mémoire.

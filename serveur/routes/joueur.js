@@ -1,7 +1,7 @@
 // GET /, /moi, /bascule — qui frappe à la porte, et à quelle table il s'assied.
 const fs = require("fs");
 const path = require("path");
-const { RACINE } = require("../http");
+const { DEPOT, ETAT, CHAMBRES } = require("../http");
 const { envoyer } = require("../http");
 const { qui, roster } = require("../http");
 
@@ -9,14 +9,14 @@ const { qui, roster } = require("../http");
 function fiches() {
   try {
     const l = JSON.parse(fs.readFileSync(
-      path.join(RACINE, "etat", "personnages.json"), "utf-8"));
+      path.join(ETAT, "personnages.json"), "utf-8"));
     return Array.isArray(l) ? l : [];
   } catch (e) { return []; }
 }
 
 function mjDisponible() {
   try {
-    return fs.statSync(path.join(RACINE, "chambres", "mj")).isDirectory();
+    return fs.statSync(path.join(CHAMBRES, "mj")).isDirectory();
   } catch (e) { return false; }
 }
 
@@ -37,7 +37,7 @@ function mjDisponible() {
 function estampiller(html) {
   return String(html).replace(/(href|src)="(\/[^"?#]+\.(?:css|js))"/g, (tout, attr, chemin) => {
     try {
-      const t = Math.floor(fs.statSync(path.join(RACINE, "ecrans", chemin.slice(1))).mtimeMs);
+      const t = Math.floor(fs.statSync(path.join(DEPOT, "ecrans", chemin.slice(1))).mtimeMs);
       return attr + '="' + chemin + "?v=" + t + '"';
     } catch (e) { return tout; }
   });
@@ -53,7 +53,17 @@ function traiter(req, res, url) {
         ? { "Set-Cookie": "jeton=" + encodeURIComponent(j.jeton) + "; Path=/; Max-Age=31536000; SameSite=Lax" }
         : null;
       try {
-        const corps = estampiller(fs.readFileSync(path.join(RACINE, "ecrans", "jeu.html"), "utf-8"));
+        let corps = estampiller(fs.readFileSync(path.join(DEPOT, "ecrans", "jeu.html"), "utf-8"));
+        if (j && j.boucle) {
+          // Même coque et chronique que le jeu, sans lancer la carte 3D ni les gestes.
+          const utiles = new Set(['onglet.js','visage.js','bus.js','attention.js','sieges.js','boucle-format.js','boucle-fil.js']);
+          corps = corps.replace(/<script\b[^>]*src="([^"]+)"[^>]*>[\s\S]*?<\/script>/g,
+            (bloc, src) => utiles.has(src.split('?')[0].split('/').pop()) ? bloc : '');
+          corps = corps.replace('<body>', '<body class="boucle-siege">');
+        }
+        if (!(j && j.boucle) && require("../racines").courant() === "frontieres-du-vivant") {
+          corps = corps.replace("</body>", '<script src="/recherche-fichiers/ui.js" defer></script></body>');
+        }
         return envoyer(res, 200, corps, "text/html; charset=utf-8", entetes);
       } catch (e) { return envoyer(res, 404, JSON.stringify({ erreur: "jeu.html" })); }
     }
@@ -70,6 +80,7 @@ function traiter(req, res, url) {
       if (moi && j.hors_roster) {
         moi.hors_roster = true;
         moi.mj = !!j.mj;
+        moi.boucle = !!j.boucle;
       }
       return envoyer(res, 200, JSON.stringify({
         multi: !!l,
@@ -82,6 +93,7 @@ function traiter(req, res, url) {
           .sort((a, b) => a.nom.localeCompare(b.nom, "fr")),
         // Le MJ unique est un poste d'observation, jamais un personnage ni
         // le retour des anciens arbitres géographiques.
+        observateurs: l ? [{personnage_id:"boucle-pnj-mj", nom:"Boucle PNJPJ ↔ MJ"}] : [],
         arbitres: l && mjDisponible()
           ? [{ personnage_id: "mj", nom: "MJ" }] : [],
       }));
@@ -103,6 +115,7 @@ function traiter(req, res, url) {
       // s'écrit dans joueurs.json — le roster reste le roster.
       let jeton = cible && cible.jeton;
       if (!jeton && vers && fiches().some((p) => p.id === vers)) jeton = "homme:" + vers;
+      if (!jeton && vers === "boucle-pnj-mj") jeton = "homme:boucle-pnj-mj";
       if (!jeton && vers === "mj" && mjDisponible()) jeton = "homme:mj";
       if (!jeton) return envoyer(res, 404, JSON.stringify({ erreur: vers }));
       res.writeHead(302, {

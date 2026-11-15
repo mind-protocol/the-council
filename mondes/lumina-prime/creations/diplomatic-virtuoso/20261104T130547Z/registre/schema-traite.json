@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Traité du Codex des Concordances",
+  "type": "object",
+  "required": ["id", "titre", "statut", "majeur", "parties", "interets_declares", "concessions", "garanties", "contreparties", "clause_rupture", "signatures", "preuves_execution"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]+$"},
+    "titre": {"type": "string", "minLength": 3},
+    "statut": {"enum": ["brouillon", "propose", "signe", "actif", "execute", "rompu", "expire"]},
+    "majeur": {"type": "boolean"},
+    "parties": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string"}},
+    "interets_declares": {"type": "array", "items": {"type": "object", "required": ["partie", "texte"]}},
+    "concessions": {"type": "array", "items": {"type": "object", "required": ["id", "par", "pour", "objet", "echeance", "mesure"]}},
+    "garanties": {"type": "array", "items": {"type": "object", "required": ["objet", "verification"]}},
+    "contreparties": {"type": "array", "items": {"type": "object", "required": ["par", "pour", "valeur", "unite", "verification"]}},
+    "clause_rupture": {"type": "object", "required": ["declencheur", "delai_remede", "notification", "consequence"]},
+    "signatures": {"type": "array", "items": {"type": "object", "required": ["partie", "date", "preuve"]}},
+    "preuves_execution": {"type": "array", "items": {"type": "object", "required": ["concession_id", "preuve"]}}
+  }
+}

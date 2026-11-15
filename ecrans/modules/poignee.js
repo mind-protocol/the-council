@@ -18,9 +18,12 @@
 // ni ne part au serveur. La largeur vit dans `localStorage`, par navigateur.
 "use strict";
 window.Poignee = (() => {
-  const CLE = "conseil-largeur-decor";
+  // Clé renommée le 3.10.2026 quand le défaut est passé au fil à 40 % : les
+  // largeurs gardées sous l'ancien défaut ne masquent pas le nouveau.
+  const CLE = "conseil-largeur-decor-40";
   const MIN = 360;                       // en deçà, la table peinte ne montre plus rien
-  const DEFAUT = 560;                    // la valeur d'avant, qui reste le repère
+  const FIL = 0.40;                      // le fil prend 40 % de la largeur, le reste 60 %
+  let DEFAUT = 560;                      // recalculé au chargement par `aFil()`
   const marge = () => Math.max(MIN, Math.round(window.innerWidth * 0.28));
   const max = () => Math.round(window.innerWidth * 0.72);
 
@@ -38,6 +41,17 @@ window.Poignee = (() => {
     // elles gardent le cadrage de l'ancienne largeur jusqu'au prochain
     // changement de vue.
     window.dispatchEvent(new Event("resize"));
+  }
+
+  // Le décor qui laisse au fil exactement FIL de la fenêtre : on mesure le
+  // fil tel qu'il est, et l'on reporte l'écart sur le décor — le rail et les
+  // présents ont leur propre largeur, qu'on ne veut pas recompter ici.
+  function aFil() {
+    const fil = document.getElementById("fil");
+    const w = parseInt(getComputedStyle(document.documentElement)
+      .getPropertyValue("--decor"), 10) || DEFAUT;
+    if (!fil || !fil.offsetWidth) return w;
+    return borner(w + fil.offsetWidth - window.innerWidth * FIL);
   }
 
   function lue() {
@@ -77,10 +91,10 @@ window.Poignee = (() => {
     el.setAttribute("aria-orientation", "vertical");
     el.setAttribute("aria-label", "Largeur du décor — tirez, ou les flèches");
     el.tabIndex = 0;
-    el.title = "Tirez pour élargir le décor · double-clic pour la largeur d'origine";
+    el.title = "Tirez pour élargir le décor · double-clic : le fil à 40 %";
     el.addEventListener("mousedown", tirer);
     el.addEventListener("touchstart", tirer, { passive: false });
-    el.addEventListener("dblclick", () => poser(DEFAUT, true));
+    el.addEventListener("dblclick", () => poser(DEFAUT = aFil(), true));
     // Au clavier : les flèches, pas de souris exigée.
     el.addEventListener("keydown", (e) => {
       const pas = e.shiftKey ? 60 : 16;
@@ -88,7 +102,7 @@ window.Poignee = (() => {
         .getPropertyValue("--decor"), 10) || DEFAUT;
       if (e.key === "ArrowLeft") { poser(w + pas, true); e.preventDefault(); }
       if (e.key === "ArrowRight") { poser(w - pas, true); e.preventDefault(); }
-      if (e.key === "Home") { poser(DEFAUT, true); e.preventDefault(); }
+      if (e.key === "Home") { poser(DEFAUT = aFil(), true); e.preventDefault(); }
     });
     document.body.appendChild(el);
   }
@@ -96,6 +110,44 @@ window.Poignee = (() => {
   window.addEventListener("DOMContentLoaded", () => {
     construire();
     poser(lue(), false);
+    // Rien de gardé : le défaut se mesure une fois la grille posée.
+    let garde = null;
+    try { garde = localStorage.getItem(CLE); } catch (e) {}
+    // Le rail et les présents se remplissent après coup : on observe le fil
+    // lui-même et on le ramène à FIL tant que le lecteur n'a rien tiré.
+    if (!garde && window.ResizeObserver) {
+      const ro = new ResizeObserver(() => {
+        let g = null;
+        try { g = localStorage.getItem(CLE); } catch (e) {}
+        if (g) { ro.disconnect(); return; }
+        const v = aFil(), w = Poignee.largeur();
+        if (Math.abs(v - w) > 1) poser(DEFAUT = v, false);
+      });
+      // le fil peut naître après ce module : on l'attend quelques images
+      let essais = 300;
+      const suivre = () => {
+        const fil = document.getElementById("fil");
+        if (fil) ro.observe(fil);
+        else if (essais-- > 0) requestAnimationFrame(suivre);
+      };
+      suivre();
+    }
+    // et une mesure franche une fois la page chargée (un onglet caché ne
+    // rend aucune image : ni rAF ni ResizeObserver n'y battent)
+    const remesurer = () => {
+      let g = null;
+      try { g = localStorage.getItem(CLE); } catch (e) {}
+      if (g) return;
+      const v = aFil();
+      if (Math.abs(v - Poignee.largeur()) > 1) poser(DEFAUT = v, false);
+    };
+    if (!garde) window.addEventListener("load", () => setTimeout(remesurer, 50));
+    // la colonne des présents naît vide et se peuple : c'est elle qui mange
+    // le fil quand elle paraît, et une mutation se voit même onglet caché
+    const act = document.getElementById("acteurs");
+    if (!garde && act && window.MutationObserver)
+      new MutationObserver(() => setTimeout(remesurer, 0))
+        .observe(act, { childList: true, attributes: true, attributeFilter: ["class", "style"] });
   });
   // La fenêtre rétrécit : la largeur gardée peut devenir plus grande que la
   // moitié de l'écran. On la reborne sans l'oublier — elle revient telle
@@ -103,8 +155,11 @@ window.Poignee = (() => {
   window.addEventListener("resize", () => {
     const w = parseInt(getComputedStyle(document.documentElement)
       .getPropertyValue("--decor"), 10) || DEFAUT;
-    const v = borner(w);
-    if (v !== w) {
+    let garde = null;
+    try { garde = localStorage.getItem(CLE); } catch (e) {}
+    // sans largeur gardée, le fil reste à FIL de la fenêtre qui change
+    const v = garde ? borner(w) : aFil();
+    if (Math.abs(v - w) > 1) {
       document.documentElement.style.setProperty("--decor", v + "px");
       if (el) el.style.right = v + "px";
     }

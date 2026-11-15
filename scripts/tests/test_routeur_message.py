@@ -16,6 +16,13 @@ from agents import billet, jump, mj, parloir, portage, routeur_message as routeu
 
 
 class RouteurMessageTests(unittest.TestCase):
+    def setUp(self):
+        trace = tempfile.TemporaryDirectory()
+        self.addCleanup(trace.cleanup)
+        patch = mock.patch.object(routeur, "ETAT", os.path.join(trace.name, "etat"))
+        patch.start()
+        self.addCleanup(patch.stop)
+
     def test_la_piece_route_directement_vers_les_habitants_presents(self):
         positions = {
             "nlr": {"salle": "archives", "etat": "arrete"},
@@ -31,24 +38,7 @@ class RouteurMessageTests(unittest.TestCase):
                 joueurs={"nlr", "autre-joueur"})
         self.assertEqual(["filippo"], presents)
 
-    def test_une_parole_reveille_tous_les_presents_sans_mj(self):
-        action = {"ref": "r-parole", "type": "libre", "mode": "dire",
-                  "texte": "Vous êtes là ?"}
-        with mock.patch.object(routeur, "gens_presents",
-                               return_value=["filippo", "lucia"]), \
-                mock.patch.object(billet, "ecrire",
-                                  return_value=("canal.json", {"cast": True})) as ecrire, \
-                mock.patch.object(mj, "appeler_mj") as appeler_mj:
-            resultat = routeur._router_parole("nlr", "r-parole", action)
-        self.assertEqual(2, ecrire.call_count)
-        ecrire.assert_any_call("nlr", "filippo", "Vous êtes là ?",
-                               modele=None, ref="r-parole")
-        ecrire.assert_any_call("nlr", "lucia", "Vous êtes là ?",
-                               modele=None, ref="r-parole")
-        appeler_mj.assert_not_called()
-        self.assertEqual(["filippo", "lucia"], resultat["presents"])
-
-    def test_une_parole_servie_sort_de_l_inbox_et_laisse_un_recu(self):
+    def test_une_parole_va_une_fois_au_narrateur_et_laisse_un_recu(self):
         with tempfile.TemporaryDirectory() as dossier:
             inbox = os.path.join(dossier, "action.json")
             with open(inbox, "w", encoding="utf-8") as flux:
@@ -57,14 +47,29 @@ class RouteurMessageTests(unittest.TestCase):
                                    return_value=(inbox, {"ref": "r1", "mode": "dire",
                                                         "texte": "Bonjour"})), \
                     mock.patch.object(routeur, "SORTIES", dossier), \
-                    mock.patch.object(routeur, "_router_parole", return_value={
-                        "mode": "parole", "presents": ["filippo"],
-                        "hommes": [{"homme": "filippo", "servi": True}],
-                        "mj": {"appele": False}}):
+                    mock.patch.object(routeur, "_router_mj", return_value={
+                        "mode": "dire", "mj": {"appele": True}}) as narrateur, \
+                    mock.patch.object(billet, "ecrire") as ecrire:
                 document = routeur.router_ref("nlr", "r1")
-            self.assertFalse(os.path.exists(inbox))
+            narrateur.assert_called_once()
+            ecrire.assert_not_called()
+            self.assertTrue(os.path.exists(inbox))
             self.assertTrue(os.path.exists(os.path.join(dossier, "nlr", "r1.json")))
             self.assertEqual("routage-presence/1", document["version"])
+
+    def test_reponse_ciblee_et_modes_normaux_sans_multiplexage(self):
+        with tempfile.TemporaryDirectory() as dossier:
+            for mode in ("dire", "parler", "agir", "question", "commenter", "penser"):
+                action = {"ref": mode, "mode": mode, "texte": "Bonjour",
+                          "destinataire_id": "filippo"}
+                with mock.patch.object(routeur, "action_par_ref", return_value=("action.json", action)), \
+                        mock.patch.object(routeur, "SORTIES", dossier), \
+                        mock.patch.object(mj, "appeler_mj", return_value="fait") as narrateur, \
+                        mock.patch.object(billet, "ecrire") as ecrire:
+                    routeur.router_ref("nlr", mode)
+                narrateur.assert_called_once()
+                ecrire.assert_not_called()
+                self.assertEqual("filippo", narrateur.call_args.kwargs["routage"]["destinataire_id"])
 
     def test_un_geste_va_directement_au_mj(self):
         action = {"ref": "r-geste", "type": "libre", "mode": "agir",
@@ -74,6 +79,20 @@ class RouteurMessageTests(unittest.TestCase):
         self.assertEqual(["r-geste"], appeler.call_args.kwargs["refs"])
         self.assertEqual("direct", appeler.call_args.kwargs["routage"]["decision"])
         self.assertTrue(resultat["mj"]["appele"])
+        self.assertNotIn("transmission_pnj", appeler.call_args.kwargs["routage"])
+
+    def test_narrateur_recoit_la_parole_exacte_a_transmettre(self):
+        action = {"mode": "dire", "texte": "Vous avez dit non ?", "destinataire_id": "filippo"}
+        with mock.patch.object(mj, "appeler_mj", return_value="fait") as appeler:
+            routeur._router_mj("nlr", "ref-dialogue", action)
+        routage = appeler.call_args.kwargs["routage"]
+        self.assertEqual(routage["transmission_pnj"], {
+            "de": "nlr", "ref": "ref-dialogue", "texte_exact": "Vous avez dit non ?",
+            "destinataire_id": "filippo"})
+        self.assertIn("Joue la réponse dialoguée", routage["consigne"])
+        self.assertIn("scripts/coordonner_mj.py", routage["consigne"])
+        self.assertIn("le joueur s'adresse à cette personne seule", routage["consigne"])
+        self.assertNotIn("parloir.py --dire", routage["consigne"])
 
     def test_jump_garde_sa_preparation_dediee(self):
         action = {"ref": "r-jump", "type": "libre", "mode": "jump",
@@ -167,7 +186,7 @@ class RouteurMessageTests(unittest.TestCase):
                     json.dump({"ref": ref, "mode": "dire",
                                "texte": "texte-%s" % ref}, f)
                 chemins.append(chemin)
-            with mock.patch.object(portage, "RACINE", dossier), \
+            with mock.patch.object(portage, "ETAT", os.path.join(dossier, "etat")), \
                     mock.patch.object(portage, "FLUX",
                                       os.path.join(dossier, "etat", "flux.jsonl")):
                 brief = portage.brief_message_joueur("rhaenyra", refs=["r2"])

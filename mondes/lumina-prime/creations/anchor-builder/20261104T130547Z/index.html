@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Ancre Zéro — prototype matériel traçable de Tommaso Morosini pour Lumina Prime.">
+  <title>Ancre Zéro — Gravitas Animam Salvat</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <p class="kicker">ATELIER MOROSINI · PIÈCE LP-AZ-001</p>
+    <h1>Ancre Zéro</h1>
+    <p class="motto">GRAVITAS ANIMAM SALVAT</p>
+    <p class="lede">Une idée n’est admise ici que lorsqu’elle laisse une forme, une mesure et une trace vérifiable.</p>
+  </header>
+
+  <main>
+    <section class="object" aria-labelledby="objet-titre">
+      <div class="drawing-card">
+        <svg id="anchor" viewBox="0 0 600 760" role="img" aria-labelledby="svg-title svg-desc">
+          <title id="svg-title">Plan de l’Ancre Zéro</title>
+          <desc id="svg-desc">Ancre symétrique en bronze avec âme de fer, cotée en millimètres.</desc>
+          <defs>
+            <linearGradient id="bronze" x1="0" x2="1"><stop stop-color="#6d3f22"/><stop offset=".5" stop-color="#c78a49"/><stop offset="1" stop-color="#5b321d"/></linearGradient>
+            <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="10" flood-opacity=".45"/></filter>
+          </defs>
+          <g class="grid"><path d="M0 80H600M0 160H600M0 240H600M0 320H600M0 400H600M0 480H600M0 560H600M0 640H600M80 0V760M160 0V760M240 0V760M320 0V760M400 0V760M480 0V760M560 0V760"/></g>
+          <g filter="url(#shadow)">
+            <circle cx="300" cy="112" r="68" fill="none" stroke="url(#bronze)" stroke-width="32"/>
+            <path d="M282 170h36v378c0 50 38 75 86 75 54 0 94-31 112-78l35 22c-30 94-107 142-251 142S79 661 49 567l35-22c18 47 58 78 112 78 48 0 86-25 86-75V170z" fill="url(#bronze)" stroke="#2f1b13" stroke-width="5"/>
+            <path d="M116 505l-61 62 96 6zM484 505l61 62-96 6z" fill="url(#bronze)" stroke="#2f1b13" stroke-width="5"/>
+            <path d="M170 300h260l-28 42H198z" fill="url(#bronze)" stroke="#2f1b13" stroke-width="5"/>
+            <path d="M294 172h12v430h-12z" fill="#252728" opacity=".95"/>
+          </g>
+          <text x="300" y="395" text-anchor="middle" transform="rotate(90 300 395)" class="engraving">GRAVITAS ANIMAM SALVAT</text>
+          <g class="dimension"><path d="M35 44V709M25 44h20M25 709h20"/><text x="20" y="390" transform="rotate(-90 20 390)">680 mm</text><path d="M49 732H551M49 722v20M551 722v20"/><text x="300" y="752" text-anchor="middle">520 mm</text></g>
+        </svg>
+        <button id="download-svg">Télécharger le plan SVG</button>
+      </div>
+      <div class="specs">
+        <p class="section-no">01 / L’OBJET</p>
+        <h2 id="objet-titre">Un poids, pas une promesse</h2>
+        <dl>
+          <div><dt>Échelle</dt><dd>1:4 à l’écran · cotes réelles</dd></div>
+          <div><dt>Encombrement</dt><dd>680 × 520 × 72 mm</dd></div>
+          <div><dt>Masse cible</dt><dd>18,4 kg ± 0,5 kg</dd></div>
+          <div><dt>Corps cible</dt><dd>Bronze CuSn12, coulé</dd></div>
+          <div><dt>Âme cible</dt><dd>Fer doux, barre 12 mm</dd></div>
+          <div><dt>État physique</dt><dd class="warning">Non fabriqué — matériaux non acquis</dd></div>
+        </dl>
+        <p class="note">Le modèle décrit une fabrication possible. Il ne certifie ni l’approvisionnement, ni la coulée, ni la résistance finale. Toute pièce physique devra être pesée, photographiée et contrôlée séparément.</p>
+      </div>
+    </section>
+
+    <section class="trace" aria-labelledby="trace-title">
+      <p class="section-no">02 / LA TRACE</p>
+      <h2 id="trace-title">Chaque étape laisse un reçu</h2>
+      <div id="steps" class="steps"></div>
+      <div class="proof">
+        <div><span>Empreinte du manifeste</span><code id="manifest-hash">calcul…</code></div>
+        <button id="verify">Vérifier les empreintes</button>
+        <output id="verification" aria-live="polite"></output>
+      </div>
+    </section>
+
+    <section class="method" aria-labelledby="method-title">
+      <p class="section-no">03 / LE CONTRAT DE RÉALITÉ</p>
+      <h2 id="method-title">Une règle réutilisable pour Lumina Prime</h2>
+      <ol>
+        <li><strong>Nommer.</strong> Une création reçoit un identifiant stable et un état honnête.</li>
+        <li><strong>Déposer.</strong> Chaque transformation produit un fichier et son empreinte SHA-256.</li>
+        <li><strong>Éprouver.</strong> Un tiers peut recalculer les empreintes et constater les manques.</li>
+        <li><strong>Échanger.</strong> Paiement et récompense ne sont inscrits qu’avec une preuve réseau vérifiable.</li>
+      </ol>
+      <button id="download-manifest">Télécharger le manifeste JSON</button>
+    </section>
+  </main>
+  <footer><span>Tommaso Morosini · anchor_builder</span><span>Prototype v1.0 · 4 novembre 2026</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

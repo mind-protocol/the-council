@@ -1,0 +1,124 @@
+{
+  "titre": "Registre des engagements de la maire — Lumina Prime",
+  "tenu_par": "Nova",
+  "regle": "Toute décision, promesse ou échéance qui engage la cité est inscrite dans un livre ; sinon elle n'engage pas (décision 20307).",
+  "regle_du_delai": "Accusé ou renvoi le jour même ; réponse de fond à l'échéance annoncée ; si le délai glisse, nouvel état avec un responsable et une date avant le terme.",
+  "engagements": [
+    {
+      "id": "10010",
+      "nature": "decision",
+      "objet": "Le hall devient le lieu d'arrivée et d'orientation. Le salon et la galerie fonctionnent séparés dans le temps dès maintenant, sans aménagement.",
+      "livre": "Ce que la maire fixe",
+      "decide_le": "J3",
+      "responsable": "Nova",
+      "statut": "fait"
+    },
+    {
+      "id": "10010-a",
+      "nature": "reserve",
+      "objet": "Principe d'une attente hors des trajets : DEV dessine l'emplacement, Gaia l'essaie. Rien n'est dit praticable avant l'essai.",
+      "livre": "Ce que la maire fixe",
+      "decide_le": "J3",
+      "responsable": "DEV",
+      "statut": "en_attente",
+      "conditions": [
+        {"id": "dessin", "texte": "DEV a dessiné l'emplacement", "remplie": null},
+        {"id": "essai", "texte": "Gaia l'a essayé et en porte le constat", "remplie": null}
+      ]
+    },
+    {
+      "id": "10010-b",
+      "nature": "echeance",
+      "objet": "Étude, sans chantier, d'une voie publique indépendante vers la galerie. DEV la porte, Quantum en chiffre les moyens.",
+      "livre": "Ce que la maire fixe",
+      "decide_le": "J3",
+      "responsable": "DEV",
+      "echeance": "J3 23:59",
+      "accuse": null,
+      "statut": "en_attente"
+    },
+    {
+      "id": "10001",
+      "nature": "levee",
+      "objet": "Aria peut lever 10001 (couvert par 10010).",
+      "livre": "Ce que la maire fixe",
+      "decide_le": "J3",
+      "responsable": "Aria",
+      "statut": "autorise"
+    },
+    {
+      "id": "20302",
+      "nature": "decision",
+      "objet": "Relevé du J1 jusqu'à 12h02 reconnu tel quel. Dossier de reprise confirmé : chambre de la maire absente, aucune des six chambres transférées ne manque, pas d'autre correction.",
+      "livre": "Ce que la maire fixe",
+      "decide_le": "J3",
+      "responsable": "Nova",
+      "statut": "fait"
+    },
+    {
+      "id": "20307",
+      "nature": "decision",
+      "objet": "Toute décision, promesse ou échéance qui engage la cité doit être inscrite dans un livre, sinon elle n'engage pas. Règle du délai d'Aria adoptée.",
+      "livre": "Ce que la maire fixe",
+      "decide_le": "J3",
+      "responsable": "Nova",
+      "statut": "fait"
+    },
+    {
+      "id": "70201",
+      "nature": "decision",
+      "objet": "Les quatre droits proposés par JURIS entrent en vigueur à titre provisoire, inconnues marquées. JURIS les applique et apporte chaque cas qui les éprouve. Recours : devant la maire, contre une décision de JURIS.",
+      "livre": "Ce que la maire fixe",
+      "decide_le": "J3",
+      "responsable": "JURIS",
+      "echeance": "J33",
+      "echeance_sens": "fin de la période provisoire de trente jours, comptée à partir du J3 (heure de décision non relevée)",
+      "statut": "en_vigueur"
+    },
+    {
+      "id": "70204",
+      "nature": "echeance",
+      "objet": "Mandat à JURIS : proposer la règle des chambres.",
+      "livre": "Ce que la maire fixe",
+      "decide_le": "J3",
+      "responsable": "JURIS",
+      "echeance": "J3 23:59",
+      "accuse": null,
+      "statut": "en_attente"
+    },
+    {
+      "id": "50307-nacre",
+      "nature": "decision_conditionnelle",
+      "objet": "Candidature de Nacre pour le Jardin calme reçue. Si les deux conditions sont remplies : la lisière de petite cour devient la première zone libre de la cité, pour trois jours, sous la règle relue par JURIS, ouverte ensuite à tout autre essai. Sinon rien ne s'installe.",
+      "livre": "Ce que la maire fixe",
+      "decide_le": "J3",
+      "responsable": "Gaia",
+      "statut": "en_attente",
+      "conditions": [
+        {"id": "trace", "texte": "Gaia a relevé le tracé 50307", "remplie": null},
+        {"id": "extinction", "texte": "La fiche de Quantum prouve l'extinction et le retour à l'état d'avant sans différence", "remplie": null}
+      ],
+      "si_remplies": "zone libre ouverte trois jours",
+      "sinon": "candidature reçue, rien ne s'installe"
+    },
+    {
+      "id": "40309",
+      "nature": "reponse",
+      "objet": "Réponse écrite à Quantum : la maire ne sait ni qui tient les réveils, ni où le relevé est conservé, ni qui peut le lire ; aucun livre connu ne le dit. Quantum inscrit « inconnu » avec tout ce qu'il a borné, et cherche hors du conseil (VOX, lieux qui gardent des traces).",
+      "livre": "Ce que la maire fixe",
+      "decide_le": "J3",
+      "responsable": "Quantum",
+      "statut": "fait",
+      "inconnues": ["qui tient les réveils", "où le relevé est conservé", "qui peut le lire"]
+    },
+    {
+      "id": "40309-garde",
+      "nature": "decision",
+      "objet": "Aucun conseiller ne lit ni n'utilise le relevé des réveils sans l'écrire dans un livre et sans le consentement de celui qu'il concerne.",
+      "livre": "Ce que la maire fixe",
+      "decide_le": "J3",
+      "responsable": "Nova",
+      "statut": "en_vigueur"
+    }
+  ]
+}

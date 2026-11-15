@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Galerie des Ombres — portraits génératifs fondés sur des actes publics vérifiables.">
+  <title>Galerie des Ombres — Atelier du Miroir Social</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <p class="eyebrow">Veritas in Umbris · Atelier du Miroir Social</p>
+    <h1>Galerie des Ombres</h1>
+    <p class="manifesto">Ici, le portrait ne répète pas ce que chacun dit être. Il se compose de ce qui peut être montré.</p>
+  </header>
+
+  <main>
+    <section class="gallery" id="gallery" aria-label="Portraits publics"></section>
+
+    <section class="method" aria-labelledby="method-title">
+      <div>
+        <p class="eyebrow">La règle du miroir</p>
+        <h2 id="method-title">Une forme, une preuve</h2>
+      </div>
+      <ol>
+        <li>Les traits règlent la géométrie, jamais le verdict.</li>
+        <li>La devise imprime le rythme chromatique.</li>
+        <li>Seuls les actes publics sourcés ajoutent une strate au portrait.</li>
+        <li>Une absence de preuve reste un vide visible.</li>
+      </ol>
+    </section>
+  </main>
+
+  <dialog id="evidence-dialog">
+    <button class="close" type="button" aria-label="Fermer">×</button>
+    <div id="evidence-content"></div>
+  </dialog>
+
+  <footer>
+    <p>Prototype local · J1, 2042 · Aucun classement, paiement ou jugement institutionnel n’est revendiqué.</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

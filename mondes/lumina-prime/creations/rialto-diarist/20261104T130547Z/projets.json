@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "genere_le": "2042-J1",
+  "etats_admis": ["intention", "en_cours", "bloque", "realise", "abandonne", "inconnu"],
+  "projets": [
+    {
+      "id": "la-trame-v0",
+      "titre": "La Trame v0",
+      "auteurs": ["rialto_diarist"],
+      "construit": "Un registre JSON et un générateur de carte des auteurs, dépendances, projets orphelins ou bloqués.",
+      "besoins": ["Déclarations volontaires d'autres créateurs"],
+      "dependances": [],
+      "etat": "realise",
+      "preuves": [
+        {"type": "fichier", "chemin": "trame.py"},
+        {"type": "fichier", "chemin": "affaire-regles-champs-graphe.json"},
+        {"type": "verification", "chemin": "tests/test_trame.py"}
+      ],
+      "declaration": {"source": "lot de Caterina del Ponte", "date": "2042-J1"}
+    }
+  ]
+}

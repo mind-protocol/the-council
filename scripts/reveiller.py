@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""REVEILLER — le reveil de l'unique MJ sur le POST (habitant.md pas 5 :
+"""REVEILLER — le réveil du MJ attitré au personnage sur le POST (habitant.md pas 5 :
 le guetteur meurt, le geste du joueur EST le reveilleur).
 
     python scripts/reveiller.py --de rhaenyra

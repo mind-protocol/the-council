@@ -9,7 +9,7 @@ const agents = require("../agents");
 function traiter(req, res, url) {
   if (req.method === "GET" && url === "/fil-homme") {
     const j = qui(req, url);
-    if (!j || !j.hors_roster) {
+    if (!j || !j.hors_roster || j.boucle) {
       return envoyer(res, 403, JSON.stringify({
         erreur: "reserve au siege d'un homme hors roster" }));
     }

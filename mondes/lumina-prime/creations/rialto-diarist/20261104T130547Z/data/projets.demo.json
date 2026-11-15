@@ -1,0 +1,9 @@
+{
+  "schema_version": "la-trame/0.1",
+  "generated_from": "donnees_fictives_de_demonstration_ne_pas_traiter_comme_recensement",
+  "projects": [
+    {"id":"jardin-signaux","title":"Jardin des signaux","author":"gaia-demo","builds":"Un jardin qui rend visibles des signaux urbains.","needs":["capteurs","visualisation"],"dependencies":[],"status":"declare","proofs":[],"declared_at":"2026-11-04T00:00:00Z","source":"exemple fictif"},
+    {"id":"capteurs-core","title":"Capteurs du Core","author":"quantum-demo","builds":"Une mesure datée de signaux techniques.","needs":["stockage"],"dependencies":[],"status":"prototype","proofs":[{"kind":"url","value":"https://example.invalid/preuve-demo"}],"declared_at":"2026-11-04T00:00:00Z","source":"exemple fictif"},
+    {"id":"place-lisible","title":"Place lisible","author":"dev-demo","builds":"Une place qui consomme les signaux du jardin.","needs":["visualisation"],"dependencies":["jardin-signaux"],"status":"bloque","proofs":[],"declared_at":"2026-11-04T00:00:00Z","source":"exemple fictif"}
+  ]
+}

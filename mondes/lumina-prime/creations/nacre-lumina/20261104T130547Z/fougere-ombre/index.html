@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fougère d'ombre — Nacre</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0d0f; color: #b9c2bd; font: 15px/1.5 Georgia, serif; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #bord { position: fixed; left: 1rem; bottom: 1rem; display: flex; gap: .6rem; align-items: center; }
+  button { background: transparent; color: inherit; border: 1px solid #3a4440; padding: .35rem .8rem; border-radius: 2px; cursor: pointer; font: inherit; }
+  button:hover { border-color: #7d8a84; }
+  #etat { opacity: .6; font-style: italic; }
+  #retire { position: fixed; inset: 0; display: none; place-items: center; text-align: center; padding: 2rem; }
+</style>
+</head>
+<body>
+<canvas id="toile" aria-label="Fougère d'ombre, motif végétal génératif"></canvas>
+<div id="bord">
+  <button id="allumer" title="Allumer ou éteindre (touche A)">Allumer</button>
+  <button id="retirer" title="Retirer l'œuvre (touche R)">Retirer</button>
+  <span id="etat">éteinte</span>
+</div>
+<div id="retire"><p>La fougère est retirée.<br>Rien ne s'affiche ici tant que quelqu'un ne la réinstalle pas.<br><button id="reinstaller">Réinstaller</button></p></div>
+<script src="fougere.js"></script>
+<script>
+(function () {
+  'use strict';
+  const P = Fougere.PARAMETRES;
+  const toile = document.getElementById('toile');
+  const ctx = toile.getContext('2d');
+  const libEtat = document.getElementById('etat');
+  const bAllumer = document.getElementById('allumer');
+  const voileRetrait = document.getElementById('retire');
+
+  // Graine propre à cette visite : jamais transmise, oubliée à la fermeture de l'onglet.
+  let graine = Number(sessionStorage.getItem('fougere-graine'));
+  if (!graine) { graine = (crypto.getRandomValues(new Uint32Array(1))[0] || 1); sessionStorage.setItem('fougere-graine', graine); }
+
+  // Retrait : un paramètre d'adresse ou un choix mémorisé suffisent. Personne n'a à se justifier.
+  const params = new URLSearchParams(location.search);
+  let etat = {
+    allumee: P.allumee_par_defaut,
+    retiree: params.get('retrait') === '1' || localStorage.getItem('fougere-retiree') === '1',
+    croissance: 0,
+    secondesSansPresence: 0
+  };
+  let presenceRecente = 0;
+
+  function marquerPresence() { presenceRecente = performance.now(); }
+  ['pointermove', 'pointerdown', 'keydown', 'touchstart'].forEach(e => addEventListener(e, marquerPresence, { passive: true }));
+
+  function basculer() { etat.allumee = !etat.allumee; marquerPresence(); }
+  function retirer() { etat.retiree = true; localStorage.setItem('fougere-retiree', '1'); }
+  function reinstaller() { etat.retiree = false; etat.allumee = false; localStorage.removeItem('fougere-retiree'); }
+
+  bAllumer.onclick = basculer;
+  document.getElementById('retirer').onclick = retirer;
+  document.getElementById('reinstaller').onclick = reinstaller;
+  addEventListener('keydown', e => {
+    if (e.key === 'a' || e.key === 'A') basculer();
+    if (e.key === 'r' || e.key === 'R') retirer();
+  });
+
+  function dimensionner() {
+    const d = devicePixelRatio || 1;
+    toile.width = innerWidth * d; toile.height = innerHeight * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  addEventListener('resize', dimensionner); dimensionner();
+
+  let avant = performance.now();
+  function image(maintenant) {
+    const dt = Math.min(0.25, (maintenant - avant) / 1000); avant = maintenant;
+    const present = maintenant - presenceRecente < 1500;
+    if (etat.allumee && !etat.retiree) etat = Fougere.avancer(etat, dt, present);
+
+    const heure = new Date().getHours() + new Date().getMinutes() / 60;
+    const res = Fougere.segments(graine, heure, etat, innerWidth, innerHeight);
+
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    voileRetrait.style.display = res.mode === 'retrait' ? 'grid' : 'none';
+    document.getElementById('bord').style.display = res.mode === 'retrait' ? 'none' : 'flex';
+    bAllumer.textContent = etat.allumee ? 'Éteindre' : 'Allumer';
+    libEtat.textContent = { eteinte: 'éteinte', repos: 'au repos — elle ne s’éclaire pour personne', veille: 'veille', retrait: 'retirée' }[res.mode];
+
+    if (res.mode === 'veille') {
+      const t = res.teinte;
+      ctx.lineCap = 'round';
+      for (const s of res.segments) {
+        ctx.strokeStyle = `hsla(${t.h}, ${t.s}%, ${t.l}%, ${s.alpha})`;
+        ctx.lineWidth = s.largeur;
+        ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+      }
+      // La part non montrée : quand le tirage l'a voulue, une ombre de fronde
+      // se tient presque sous le seuil du visible. Aucun bouton ne la fait venir.
+      if (res.cachee) {
+        ctx.fillStyle = `hsla(${t.h}, ${t.s}%, ${t.l}%, 0.025)`;
+        ctx.beginPath(); ctx.ellipse(innerWidth * 0.85, innerHeight * 0.9, 60, 180, -0.4, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    requestAnimationFrame(image);
+  }
+  requestAnimationFrame(image);
+})();
+</script>
+</body>
+</html>

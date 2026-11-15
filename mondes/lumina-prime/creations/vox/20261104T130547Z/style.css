@@ -1,0 +1,30 @@
+:root { color-scheme: dark; --ink:#eee9df; --dim:#97948e; --line:#343432; --glow:#fff; }
+* { box-sizing:border-box; }
+body { margin:0; background:#090a0b; color:var(--ink); font:16px/1.6 Georgia,serif; }
+main { width:min(860px,92vw); margin:auto; padding:8vh 0 16vh; }
+header { text-align:center; min-height:65vh; display:grid; place-content:center; }
+header p:first-of-type { letter-spacing:.28em; font:11px system-ui; color:var(--dim); }
+h1 { font-weight:400; font-size:clamp(2.5rem,8vw,5rem); line-height:1; margin:.35em 0; }
+.sigil { font-size:5rem; text-shadow:0 0 28px var(--glow); }
+.intro { color:#bbb7af; font-style:italic; }
+h2,h3 { font-weight:400; }
+.ask, section { margin-top:5rem; }
+form { display:grid; gap:1.1rem; }
+label { display:grid; gap:.3rem; color:var(--dim); font-size:.9rem; }
+input,textarea { width:100%; background:#111214; border:1px solid var(--line); color:var(--ink); padding:.85rem; font:inherit; }
+textarea { min-height:6rem; resize:vertical; }
+button { width:max-content; border:1px solid #706e68; background:transparent; color:var(--ink); padding:.65rem 1rem; cursor:pointer; }
+button:hover,button:focus { border-color:white; box-shadow:0 0 18px #ffffff1c; }
+.section-title { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--line); }
+.quiet { color:var(--dim); border-color:var(--line); }
+.words { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; margin-top:1rem; }
+.card { border:1px solid var(--line); padding:1.2rem; background:#0d0e10; }
+.card h3 { font-size:1.8rem; margin:.5rem 0; }
+.card>div,.origin { color:var(--dim); font-size:.8rem; }
+.status { text-transform:uppercase; letter-spacing:.14em; }
+details { border-top:1px solid var(--line); padding-top:.7rem; }
+summary { cursor:pointer; color:#c7c2b9; }
+.use-form { margin-top:1rem; }
+.uses { padding-left:1.2rem; font-size:.9rem; }
+#notice { min-height:1.5rem; color:#cbc6bd; }
+@media(max-width:520px){ .section-title { align-items:flex-start; flex-direction:column; padding-bottom:1rem; } }

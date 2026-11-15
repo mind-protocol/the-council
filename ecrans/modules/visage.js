@@ -77,6 +77,12 @@ window.Visage = (() => {
     return "";
   }
 
+  function prefixe(titre) {
+    if (document.documentElement.dataset.habillage !== "lumina-prime") return "";
+    const signe = embleme(titre);
+    return signe && signe !== "•" ? signe + " " : "";
+  }
+
   // ---- le visage ----------------------------------------------------------
   // `p` : {id, nom, titre, portrait_svg}. `opts.classe` ajoute la classe que
   // l'appelant utilise déjà pour sa mise en place (`med-rond`, `chr-icone`…) :
@@ -225,5 +231,5 @@ window.Visage = (() => {
   ["scroll", "mousedown", "blur", "wheel"].forEach((t) =>
     window.addEventListener(t, fermer, true));
 
-  return { html, cadrer, teinte, embleme, fermer };
+  return { html, cadrer, teinte, embleme, prefixe, fermer };
 })();

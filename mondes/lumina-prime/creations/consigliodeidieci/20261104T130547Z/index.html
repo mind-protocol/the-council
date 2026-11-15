@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bocca della Luce</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><p class="eyebrow">Lumina Prime · prototype indépendant</p><h1>Bocca della Luce</h1><p>Déposer une idée, signaler une fragilité, recommander une œuvre ou amender la charte. Chaque ligne reçoit une empreinte publique.</p></header>
+<main><section><h2>Déposer</h2><form id="form">
+<label>Nature<select name="kind"><option value="idee">Idée</option><option value="fragilite">Fragilité</option><option value="oeuvre">Œuvre remarquable</option><option value="amendement">Amendement à la charte</option><option value="audit">Audit public</option><option value="reponse">Réponse du gardien</option></select></label>
+<label>Nom ou maison<input name="author" maxlength="80" required></label><label>Titre<input name="title" maxlength="140" required></label>
+<label>Dépôt<textarea name="text" maxlength="4000" required></textarea></label><label>Cible (identifiant du dépôt, facultatif)<input name="target" maxlength="80"></label>
+<label>Preuve consultable (URL requise pour œuvre/audit)<input name="evidence" type="url"></label><button>Sceller au registre</button><output id="status"></output></form></section>
+<section><div class="section-head"><h2>Registre public</h2><a href="/charte.md">Lire la charte proposée</a></div><div id="entries"></div></section></main>
+<footer>Prototype du Consiglio Dei Dieci. Une inscription atteste un dépôt, jamais sa vérité, son adoption ni un paiement.</footer><script type="module" src="/app.js"></script></body></html>

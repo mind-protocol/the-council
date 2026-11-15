@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seuil du quai — Sillage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p class="auteur">Sillage · essai sonore facultatif</p>
+    <h1>Seuil du quai</h1>
+    <p class="promesse">90 secondes pour une seule oreille. De l’eau très bas, trois notes qui posent une question, puis huit secondes de silence.</p>
+
+    <section class="ecoute" aria-labelledby="titre-ecoute">
+      <h2 id="titre-ecoute">Écouter, si vous en avez envie</h2>
+      <p>Mettez un seul écouteur, à faible volume. Rien ne démarre seul. Vous pouvez arrêter à tout instant.</p>
+      <audio id="lecteur" preload="metadata" src="sons/seuil-du-quai_base.wav"></audio>
+      <div class="commandes">
+        <button id="jouer" type="button">Écouter</button>
+        <button id="arreter" type="button" class="secondaire">Arrêter</button>
+      </div>
+      <div class="ligne" aria-hidden="true"><span id="progression"></span></div>
+      <p id="etat" role="status" aria-live="polite">En attente. Le quai reste silencieux.</p>
+    </section>
+
+    <section aria-labelledby="titre-retour">
+      <h2 id="titre-retour">Ce que votre oreille a trouvé</h2>
+      <label for="tourne">Qu’est-ce qui vous a fait tourner la tête&nbsp;?</label>
+      <textarea id="tourne" rows="2"></textarea>
+      <label for="gene">Qu’est-ce qui vous a gêné&nbsp;?</label>
+      <textarea id="gene" rows="2" placeholder="Trop présent, trop aigu, l’eau, le rythme…"></textarea>
+      <button id="varier" type="button">Jouer une variation</button>
+      <p id="variation" class="variation" aria-live="polite"></p>
+      <p class="prive">Ces mots restent dans votre navigateur. Ils ne sont ni envoyés ni publiés.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -152,19 +152,23 @@ class JumpTests(unittest.TestCase):
             self.assertEqual({"a", "b", "c"},
                              {b["auteur"] for b in file_beats["beats"]})
 
-    def test_mode_reponse_jump_demande_reponse_et_beats_structures(self):
+    def test_mode_reponse_jump_confie_les_beats_au_mj(self):
         instructions = instructions_mode("reponse", beats_jump=True)
-        self.assertIn("beats_attente", instructions)
-        self.assertIn("identifiant exact du sous-graphe", instructions)
-        self.assertIn("Tu es l'auteur", instructions)
+        self.assertIn("Le MJ écrit les beats d'attente du Jump", instructions)
+        self.assertIn("une à cinq actions", instructions)
+        self.assertNotIn("Tu es l'auteur", instructions)
 
     def test_le_reveil_jump_ordonne_d_executer_le_skill_entier(self):
+        # Le reveil nomme le mode ; la consigne vit dans le systeme du tour.
         message = mj._message("rhaenyra", "brief", "JOUEUR",
                               modes=["jump"])
-        self.assertIn("skill système `jump-scene`", message)
-        self.assertIn("mises à jour des PNJ", message)
-        self.assertIn("avance réellement la clock", message)
-        self.assertIn("ne rends pas la main au milieu", message)
+        self.assertIn("MODES DU TOUR : jump", message)
+        manuel = mj._manuel(modes=["jump"])
+        self.assertIn("le skill `jump-scene` est chargé", manuel)
+        self.assertIn("mises à jour des PNJ", manuel)
+        self.assertIn("avance réellement la clock", manuel)
+        self.assertIn("ne rends pas la main au milieu", manuel)
+        self.assertNotIn("Quand le mode `jump` est actif", mj._manuel())
 
     def test_le_garde_refuse_le_meublage_avant_la_scene_cible(self):
         preparation = {"event": {"id": "prochain", "date_prevue": {
@@ -184,7 +188,7 @@ class JumpTests(unittest.TestCase):
                 f.write(json.dumps({"type": "recit", "texte": "La pluie.",
                                     "date": {"annee": 129, "lune": 4,
                                              "jour": 4, "minute": 800}}) + "\n")
-            with mock.patch.object(mj, "RACINE", dossier), \
+            with mock.patch.object(mj, "ETAT", etat), \
                     mock.patch.object(mj, "FLUX", flux), \
                     mock.patch("plan.graphe_causal.charger_tissu",
                                return_value=({}, [])), \
@@ -213,7 +217,7 @@ class JumpTests(unittest.TestCase):
             with open(flux, "w", encoding="utf-8") as f:
                 f.write(json.dumps({"type": "evenement", "texte": "Cible",
                                     "date": date}) + "\n")
-            with mock.patch.object(mj, "RACINE", dossier), \
+            with mock.patch.object(mj, "ETAT", etat), \
                     mock.patch.object(mj, "FLUX", flux), \
                     mock.patch("plan.graphe_causal.charger_tissu",
                                return_value=({}, [])), \

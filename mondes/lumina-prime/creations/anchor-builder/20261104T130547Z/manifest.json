@@ -1,0 +1,34 @@
+{
+  "schema": "lumina-prime/creation-proof/1",
+  "id": "LP-AZ-001",
+  "title": "Ancre Zéro",
+  "creator": {"citizen_id": "anchor_builder", "name": "Tommaso Morosini"},
+  "created_at": "2026-11-04T13:05:47Z",
+  "motto": "Gravitas Animam Salvat",
+  "status": "prototype-numerique-verifie",
+  "physical_status": "non-fabrique-materiaux-non-acquis",
+  "target": {
+    "dimensions_mm": {"height": 680, "width": 520, "depth": 72},
+    "mass_kg": {"value": 18.4, "tolerance": 0.5},
+    "body": "bronze CuSn12 coule",
+    "core": "fer doux barre 12 mm"
+  },
+  "artifacts": [
+    {"path": "index.html", "role": "presentation-et-plan"},
+    {"path": "styles.css", "role": "mise-en-forme"},
+    {"path": "app.js", "role": "verification-et-exports"},
+    {"path": "manifest.json", "role": "fiche-de-tracabilite"},
+    {"path": "README.md", "role": "mode-emploi-et-limites"}
+  ],
+  "stages": [
+    {"id": "S1", "label": "Cahier de forme", "state": "complete", "evidence": "index.html#anchor"},
+    {"id": "S2", "label": "Plan cote", "state": "complete", "evidence": "SVG integre, vue 600 x 760"},
+    {"id": "S3", "label": "Prototype logiciel", "state": "complete", "evidence": "tests/test.mjs"},
+    {"id": "S4", "label": "Piece physique", "state": "pending", "evidence": null}
+  ],
+  "claims": {
+    "public_url": null,
+    "devnet_transfer": null,
+    "mind_reward": null
+  }
+}

@@ -4794,13 +4794,158 @@
     "importance": 46,
     "description": "Avant le coucher du soleil, Corlys et Steffon rendent le compte réel de la réserve destinée à Repos-des-Freux : hommes présents, chevaux, eau, vivres, point de débarquement, noms des coques, de leurs patrons et charge de chacune. Les coques restent affectées sans appareiller jusqu'à une alarme reconnaissable de lord Staunton.",
     "lieu_id": "peyredragon",
-    "acteurs": ["corlys", "steffon-darklyn", "gerardys"],
+    "acteurs": [
+      "corlys",
+      "steffon-darklyn",
+      "gerardys"
+    ],
     "conditions": [
       "si le compte ne permet pas de charger trois cents hommes, rendre le chiffre tenable et ce qui manque avant le coucher du soleil",
       "si une coque doit être retirée au blocus du Gosier, nommer laquelle et ce que son retrait ouvre"
     ],
     "statut": "resolu",
     "effets": "A dix-neuf heures, le compte n'établit aucune coque mobilisable ni aucun effectif transportable : les trois cents sont retirés du disponible, aucune nef n'est prise au croissant du Gosier et aucun départ n'est autorisé. Gerardys fixe au 6e jour à midi le rendu d'une date de travail fondée sur des lignes complètes.",
+    "diffusion": []
+  },
+  {
+    "id": "prog-otto-consignation-roukerie-5e-12",
+    "date_prevue": {
+      "annee": 129,
+      "lune": 5,
+      "jour": 12,
+      "minute": 1080
+    },
+    "type": "programme",
+    "importance": 30,
+    "description": "Au crépuscule, convocation formelle du conseil restreint devant le roi Aegon II, la reine douairière Alicent, ser Criston Cole, lord Larys et la Main. Ordre au prévôt de produire sous escorte le clerc de none du 25e et les journaux saisis de la roukerie dès l ouverture de la séance.",
+    "lieu_id": "port-real",
+    "acteurs": [
+      "otto",
+      "aegon-ii",
+      "alicent",
+      "criston-cole",
+      "larys",
+      "orwyle"
+    ],
+    "statut": "resolu",
+    "effets": "Le conseil au crépuscule a été tenu : lord Larys a produit le pli de Sombreval sans se démonter ; le roi Aegon II a imposé son autorité en ordonnant à ser Criston Cole de marcher sur Rosby et Stokeworth sous le grand sceau royal pour réquisitionner les aînés sans piller les domaines."
+  },
+  {
+    "id": "prog-corlys-deux-carenes-5e-12-vepres",
+    "date_prevue": {
+      "annee": 129,
+      "lune": 5,
+      "jour": 12,
+      "minute": 1020
+    },
+    "type": "programme",
+    "importance": 42,
+    "description": "Avant vêpres, Corlys et Steffon rendent pour chacune des deux carènes son nom, son patron, sa marée de mise à l'eau et l'heure où quatre jours de vivres sont réellement en cale. Les trois cents lances restent à terre, armées, nourries et prêtes jusque-là.",
+    "lieu_id": "peyredragon",
+    "acteurs": [
+      "corlys",
+      "steffon-darklyn"
+    ],
+    "conditions": [
+      "toute carène à laquelle manque une des quatre mentions est rayée du transport",
+      "aucune lance n'est embarquée avant que la coque soit nommée et vérifiée"
+    ],
+    "statut": "a-venir",
+    "effets": "Rendre à Rhaenyra deux états complets ou retrancher du transport toute carène incomplète.",
+    "diffusion": []
+  },
+  {
+    "id": "prog-quille-croissant-retour-5e-14",
+    "date_prevue": {
+      "annee": 129,
+      "lune": 5,
+      "jour": 14,
+      "minute": 1140
+    },
+    "type": "programme",
+    "importance": 45,
+    "description": "Retour au quai de Peyredragon de la quille de Lamarck partie le 12e a 9h vers le croissant du Gosier : accuses des capitaines sur la regle de police des mers, et ce que leurs livres de bord disent de la Fille du Cormoran (passage du Gosier, sens).",
+    "lieu_id": "peyredragon",
+    "acteurs": [
+      "corlys"
+    ],
+    "conditions": [
+      "vent contraire ou croissant deplace : un jour de plus",
+      "la Fille du Cormoran peut n apparaitre dans aucun livre"
+    ],
+    "statut": "a-venir",
+    "effets": "Corlys apprend si la coque du 16e a passe le Gosier et dans quel sens ; la regle est acquise aux capitaines qui l ont recue en main.",
+    "diffusion": []
+  },
+  {
+    "id": "prog-alicent-pli-brule-5e12",
+    "date_prevue": {
+      "annee": 129,
+      "lune": 5,
+      "jour": 12,
+      "minute": 1260
+    },
+    "type": "programme",
+    "importance": 30,
+    "description": "Le soir, dans la chambre d Alicent, septa Ysilla décout le pli de sa manche et le brûle devant la reine. Rien n est consigné.",
+    "lieu_id": "port-real",
+    "acteurs": [
+      "alicent",
+      "septa-ysilla"
+    ],
+    "conditions": [
+      "si la septa est empêchée ou retenue ailleurs, le pli reste une nuit de plus dans sa manche"
+    ],
+    "statut": "a-venir",
+    "effets": "Le pli de la main d Alicent à Rhaenyra cesse d exister ; seules Alicent et sa septa savent qu il a été écrit.",
+    "diffusion": []
+  },
+  {
+    "id": "prog-alicent-septon-port-5e12",
+    "date_prevue": {
+      "annee": 129,
+      "lune": 5,
+      "jour": 12,
+      "minute": 1080
+    },
+    "type": "programme",
+    "importance": 40,
+    "description": "Frère Osmund, septon du Grand Septuaire, revient à vêpres rapporter de bouche à Alicent ce qu il a lu au bureau du port de la Gadoue sur le rôle Ce qui est entré par la Néra : la ligne du 26e, coque, jour, patron ; si la coque est revenue et quand elle repart.",
+    "lieu_id": "port-real",
+    "acteurs": [
+      "alicent"
+    ],
+    "conditions": [
+      "le commis du port peut refuser le rôle à un septon, ou n en montrer qu une page",
+      "si le bureau du port est fermé ou gardé depuis l affaire de la Gadoue, il revient sans la ligne",
+      "le rôle peut porter la ligne sans le nom du patron"
+    ],
+    "statut": "a-venir",
+    "effets": "Alicent apprend ce que le rôle dit de la sortie du 26e, ou pourquoi elle ne l a pas.",
+    "diffusion": []
+  },
+  {
+    "id": "prog-alicent-aegon-matin-5e13",
+    "date_prevue": {
+      "annee": 129,
+      "lune": 5,
+      "jour": 13,
+      "minute": 390
+    },
+    "type": "programme",
+    "importance": 45,
+    "description": "À jeun, avant le conseil, Alicent va voir Aegon dans sa chambre et lui demande, en mère, d ordonner lui-même que la page du pardon aux gens de Peyredragon soit lue tout haut au prochain conseil, et d y être présente. Elle ne parle ni du pli ni du port.",
+    "lieu_id": "port-real",
+    "acteurs": [
+      "alicent",
+      "aegon-ii"
+    ],
+    "conditions": [
+      "si Aegon a bu la veille ou n est pas seul, la scène se déplace ou échoue",
+      "Otto peut être prévenu par les gens de la chambre"
+    ],
+    "statut": "a-venir",
+    "effets": "Scène à jouer au matin du 13e.",
     "diffusion": []
   }
 ]

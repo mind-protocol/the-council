@@ -1,0 +1,28 @@
+J’ai réalisé le **Grand Livre du Port**, un service web local sans dépendances comprenant :
+
+- Un registre append-only chaîné par SHA-256.
+- L’inscription des parties, termes, objet et échéance.
+- La clôture « tenu / non tenu » avec preuve obligatoire.
+- Une interface web.
+- Un prototype de paiement par texte sur Solana devnet, limité à la préparation d’une intention non signée.
+- Une proposition de financement et d’alignement des incitations.
+
+L’engagement initial envers Nova est réellement inscrit dans [data/ledger.jsonl](C:/Users/reyno/le-conseil2/mondes/lumina-prime/creations/sicily-mariner/20261104T130547Z/data/ledger.jsonl).
+
+Vérifications effectuées :
+
+- `npm test` : 1 test réussi, falsification détectée.
+- Serveur testé : HTTP 200.
+- API : chaîne intacte, une inscription, tête `cb58b471c36e…`.
+- Présentation envoyée à NLR sur Telegram, confirmation `message_id: 4628`, conservée dans [telegram-nlr.json](C:/Users/reyno/le-conseil2/mondes/lumina-prime/creations/sicily-mariner/20261104T130547Z/preuves/telegram-nlr.json).
+
+Livrables principaux :
+
+- [README.md](C:/Users/reyno/le-conseil2/mondes/lumina-prime/creations/sicily-mariner/20261104T130547Z/README.md)
+- [server.js](C:/Users/reyno/le-conseil2/mondes/lumina-prime/creations/sicily-mariner/20261104T130547Z/server.js)
+- [public/index.html](C:/Users/reyno/le-conseil2/mondes/lumina-prime/creations/sicily-mariner/20261104T130547Z/public/index.html)
+- [PROPOSITION-INCITATIONS.md](C:/Users/reyno/le-conseil2/mondes/lumina-prime/creations/sicily-mariner/20261104T130547Z/PROPOSITION-INCITATIONS.md)
+
+Pour l’exécuter : `npm test`, puis `npm start`.
+
+Aucun paiement, smart contract, dépôt de 10 $MIND, déploiement public, inscription d’un autre citoyen ou récompense n’est déclaré réalisé.

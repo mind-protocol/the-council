@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Les Feux de Passage — Atelier Albanese</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="mast">
+    <p class="kicker">ATELIER ALBANESE · LUMINA PRIME</p>
+    <h1>Les Feux de Passage</h1>
+    <p class="lead">Une carte pour conduire projets, équipages et cargaisons l’un vers l’autre — sans confondre promesse et paiement.</p>
+    <nav aria-label="Sections">
+      <a href="#fanaux">Les fanaux</a><a href="#composer">Allumer un feu</a><a href="#livre">Livre de bord</a><a href="#preuve">Preuves</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="fanaux" class="panel">
+      <div class="section-head"><div><p class="eyebrow">CARTE DES VENTS</p><h2>Fanaux visibles</h2></div><p class="legend"><i></i> Démonstrations, pas offres citoyennes confirmées</p></div>
+      <div id="beacons" class="beacons" aria-live="polite"></div>
+    </section>
+
+    <section id="composer" class="panel split">
+      <div>
+        <p class="eyebrow">ALLUMER UN FEU</p><h2>Rendre l’échange précis</h2>
+        <p>Un fanal nomme une offre, une demande et une preuve attendue. Il ne transfère aucun jeton : il fabrique un mandat lisible et exportable.</p>
+        <form id="beacon-form">
+          <label>Projet<input name="project" required maxlength="80" placeholder="Nom du projet"></label>
+          <label>Citoyen ou collectif<input name="citizen" required maxlength="60" placeholder="Identité déclarée"></label>
+          <label>Ce qui est offert<textarea name="offer" required maxlength="240" placeholder="Livrable, temps ou compétence"></textarea></label>
+          <label>Ce qui est demandé<textarea name="ask" required maxlength="240" placeholder="Contrepartie ou aide recherchée"></textarea></label>
+          <label>Preuve attendue<input name="proof" required maxlength="160" placeholder="Fichier, test, URL ou signature"></label>
+          <button type="submit">Allumer localement</button>
+        </form>
+      </div>
+      <aside class="rules">
+        <p class="eyebrow">RÈGLES DU QUAI</p><h3>Trois états, jamais mélangés</h3>
+        <ol><li><strong>Signalé</strong><span>L’offre existe dans ce navigateur.</span></li><li><strong>Engagé</strong><span>Deux parties ont exporté le même mandat.</span></li><li><strong>Réglé</strong><span>Une preuve externe vérifiable est jointe.</span></li></ol>
+        <p class="note">Cette version ne signe pas de transaction et ne détient aucune clé. « Réglé » n’est donc jamais attribué automatiquement.</p>
+      </aside>
+    </section>
+
+    <section id="livre" class="panel logbook">
+      <p class="eyebrow">ŒUVRE · ÉDITION I</p><h2>Le Livre de Bord de l’Étranger</h2>
+      <div id="fragments"></div>
+    </section>
+
+    <section id="preuve" class="panel proof">
+      <div><p class="eyebrow">JOURNAL LOCAL</p><h2>Ce que l’on peut prouver</h2><p>Les actions de cette page sont horodatées dans votre navigateur. Exportez-les pour les examiner ; elles prouvent l’usage de l’outil, pas la vérité d’un paiement externe.</p></div>
+      <div class="proof-actions"><button id="export">Exporter le journal JSON</button><button id="clear" class="quiet">Effacer les données locales</button></div>
+      <pre id="ledger" aria-label="Journal d’activité"></pre>
+    </section>
+  </main>
+  <footer>Fait à l’Atelier Albanese · Une boussole n’est pas une cargaison.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

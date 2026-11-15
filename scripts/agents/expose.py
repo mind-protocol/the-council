@@ -29,6 +29,7 @@ from agents import chambre  # noqa: E402,F401 — lu par depeche/mission (le mon
 # Une seule porte vers les fournisseurs de CLI. Liee avant les lanceurs : ni
 # la fiction ni les containers ne doivent savoir si Claude ou Codex repond.
 from agents import runtime  # noqa: E402,F401
+from agents import cycle_strategique  # noqa: E402,F401 — staging hors canon des cycles PNJPJ
 # Première couche des POST joueur : la présence physique route directement
 # les paroles ; les gestes et la régie vont au MJ.
 from agents import routeur_message  # noqa: E402,F401
@@ -94,3 +95,13 @@ from agents.reconcilier import main as reconcilier_main  # noqa: E402,F401 — l
 # sans jamais ecraser ce qui est occupe.
 from agents import rendre_cellules  # noqa: E402,F401
 from agents.rendre_cellules import main as rendre_cellules_main  # noqa: E402,F401
+
+from agents.atelier import main as atelier_main  # noqa: E402,F401
+from agents import questions_monde  # noqa: E402,F401
+from agents import volontes_pj  # noqa: E402,F401
+from agents import mj_pnjpj, mj_conflits, boucle_fil  # noqa: E402,F401
+from agents.actions_traitees import terminee as action_traitee  # noqa: E402,F401
+from agents.mj_conflits_cli import main as coordonner_mj_main  # noqa: E402,F401
+from agents import pnjpj  # noqa: E402,F401
+from agents import economie_lumina  # noqa: E402,F401
+from agents.pnjpj import main as pnjpj_main  # noqa: E402,F401

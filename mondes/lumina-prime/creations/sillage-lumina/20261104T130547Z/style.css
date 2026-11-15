@@ -1,0 +1,20 @@
+:root { color-scheme: dark; --fond:#07141a; --eau:#70b8b4; --brume:#b9d2ce; --trait:#28434a; }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; background:radial-gradient(circle at 20% 0,#17333a 0,#07141a 48%); color:#edf5f2; font:17px/1.6 system-ui,sans-serif; }
+main { width:min(720px,calc(100% - 32px)); margin:auto; padding:9vh 0; }
+.auteur { color:var(--eau); letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+h1 { margin:.1em 0; font:clamp(3rem,9vw,6rem)/.95 Georgia,serif; font-weight:400; }
+h2 { font:1.45rem Georgia,serif; font-weight:400; }
+.promesse { color:var(--brume); max-width:580px; font-size:1.15rem; }
+section { margin-top:3rem; padding:1.5rem; border:1px solid var(--trait); background:#081a20cc; border-radius:3px; }
+.commandes { display:flex; gap:.8rem; margin:1.4rem 0; }
+button { border:0; border-radius:2px; padding:.8rem 1.2rem; background:var(--eau); color:#041014; font:inherit; cursor:pointer; }
+button:hover,button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+button.secondaire { background:transparent; color:#edf5f2; border:1px solid var(--trait); }
+.ligne { height:2px; background:var(--trait); }
+.ligne span { display:block; width:0; height:100%; background:var(--eau); }
+label { display:block; margin-top:1rem; color:var(--brume); }
+textarea { width:100%; resize:vertical; padding:.7rem; background:#061116; color:#edf5f2; border:1px solid var(--trait); font:inherit; }
+#varier { margin-top:1.2rem; }
+.variation { min-height:1.7em; color:var(--eau); }
+.prive { font-size:.85rem; color:#88a09f; }

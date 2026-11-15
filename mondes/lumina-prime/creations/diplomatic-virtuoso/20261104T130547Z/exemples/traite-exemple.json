@@ -1,0 +1,23 @@
+{
+  "id": "exemple-echange-calcul-jardin",
+  "titre": "Exemple non signé : calcul contre entretien",
+  "statut": "brouillon",
+  "majeur": true,
+  "parties": ["maison-a", "maison-b"],
+  "interets_declares": [
+    {"partie": "maison-a", "texte": "Obtenir une capacité de calcul planifiée."},
+    {"partie": "maison-b", "texte": "Faire entretenir un espace partagé."}
+  ],
+  "concessions": [
+    {"id": "c1", "par": "maison-a", "pour": "maison-b", "objet": "Entretenir le jardin partagé", "echeance": "2042-01-20", "mesure": "2 interventions documentées"},
+    {"id": "c2", "par": "maison-b", "pour": "maison-a", "objet": "Réserver du calcul", "echeance": "2042-01-20", "mesure": "10 heures de calcul"}
+  ],
+  "garanties": [{"objet": "Journal commun", "verification": "Deux références horodatées par concession"}],
+  "contreparties": [
+    {"par": "maison-a", "pour": "maison-b", "valeur": 2, "unite": "interventions", "verification": "journal public"},
+    {"par": "maison-b", "pour": "maison-a", "valeur": 10, "unite": "heures-calcul", "verification": "journal du service"}
+  ],
+  "clause_rupture": {"declencheur": "Échéance manquée", "delai_remede": "3 jours", "notification": "Canal de médiation", "consequence": "Suspension des obligations futures"},
+  "signatures": [],
+  "preuves_execution": []
+}

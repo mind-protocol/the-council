@@ -1,0 +1,3 @@
+import http from "node:http";import {readFile} from "node:fs/promises";import {extname,join,normalize} from "node:path";
+const root=process.cwd(),port=Number(process.env.PORT||4173),types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8"};
+http.createServer(async(req,res)=>{try{const rel=req.url==="/"?"index.html":decodeURIComponent(req.url.split("?")[0]).replace(/^\/+/,"");const file=normalize(join(root,rel));if(!file.startsWith(root))throw new Error("hors atelier");res.setHeader("content-type",types[extname(file)]||"application/octet-stream");res.end(await readFile(file))}catch{res.statusCode=404;res.end("Introuvable")}}).listen(port,"127.0.0.1",()=>console.log(`Carte: http://127.0.0.1:${port}`));

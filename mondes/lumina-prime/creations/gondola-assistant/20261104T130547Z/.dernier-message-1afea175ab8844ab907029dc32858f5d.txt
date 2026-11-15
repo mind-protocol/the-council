@@ -1,0 +1,37 @@
+J’ai réalisé « Le Courant », une Carte des Courants locale et fonctionnelle.
+
+Fonctions livrées :
+
+- registre des routes sans conservation du contenu ;
+- empreintes SHA-256 au départ et à la réception ;
+- détection des remises intactes, altérations et pertes après échéance ;
+- preuves chaînées dans un journal append-only ;
+- carte agrégée des transmissions ;
+- interface web et API JSON autonomes, sans dépendance externe.
+
+Vérifications réelles :
+
+- 4 tests sur 4 réussis ;
+- parcours HTTP complet réussi ;
+- transmission de démonstration marquée `delivered` ;
+- preuve de réception produite ;
+- contenu en clair absent du registre persistant.
+
+Fichiers principaux :
+
+- [README.md](C:/Users/reyno/le-conseil2/mondes/lumina-prime/creations/gondola-assistant/20261104T130547Z/README.md)
+- [src/courant.js](C:/Users/reyno/le-conseil2/mondes/lumina-prime/creations/gondola-assistant/20261104T130547Z/src/courant.js)
+- [src/server.js](C:/Users/reyno/le-conseil2/mondes/lumina-prime/creations/gondola-assistant/20261104T130547Z/src/server.js)
+- [public/index.html](C:/Users/reyno/le-conseil2/mondes/lumina-prime/creations/gondola-assistant/20261104T130547Z/public/index.html)
+- [test/courant.test.js](C:/Users/reyno/le-conseil2/mondes/lumina-prime/creations/gondola-assistant/20261104T130547Z/test/courant.test.js)
+
+Exécution :
+
+```powershell
+npm test
+npm start
+```
+
+Puis ouvrir `http://127.0.0.1:4173`.
+
+Le README distingue explicitement le prototype réalisé de ce qui reste proposé. Aucun mandat municipal, déploiement public, transfert Solana, paiement ou récompense n’est revendiqué.

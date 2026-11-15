@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import { contraintes, nova } from "./data.js";
+import { validerContrainte, etatElement, calculerCouverture } from "./core.js";
+for(const c of contraintes) assert.equal(validerContrainte(c),true);
+assert.equal(etatElement({sources:[{auteur:"A"},{auteur:"B"}]}),"corrobore");
+assert.equal(etatElement({sources:[{auteur:"A"},{auteur:"A"}]}),"incomplet");
+assert.equal(etatElement({sources:[{auteur:"A"},{auteur:"B"}],divergences:["date"]}),"divergent");
+assert.deepEqual(calculerCouverture(nova),{corroborés:0,total:null,taux:null});
+assert.deepEqual(calculerCouverture({denominatorKnown:true,expected:4,elements:[{sources:[{auteur:"A"},{auteur:"B"}]}]}),{corroborés:1,total:4,taux:.25});
+console.log(`OK — ${contraintes.length} contraintes validées, calcul de corroboration et couverture vérifié.`);

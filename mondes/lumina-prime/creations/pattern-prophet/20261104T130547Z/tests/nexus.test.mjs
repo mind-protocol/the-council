@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import { readFile } from 'node:fs/promises';import { createHash } from 'node:crypto';
+test('le sceau correspond exactement a la prevision',async()=>{const raw=await readFile(new URL('../prediction.json',import.meta.url));const seal=(await readFile(new URL('../prediction.sha256',import.meta.url),'utf8')).split(/\s+/)[0];assert.equal(createHash('sha256').update(raw).digest('hex'),seal)});
+test('la prevision a une echeance future et un critere explicite',async()=>{const p=JSON.parse(await readFile(new URL('../prediction.json',import.meta.url)));assert.ok(Date.parse(p.deadline)>Date.parse(p.issued_at));assert.ok(p.verification.success.length>100);assert.match(p.verification.failure,/fausse/i)});
+test('les actifs publics existent',async()=>{for(const name of ['index.html','app.js','style.css'])assert.ok((await readFile(new URL(`../${name}`,import.meta.url))).length>100)});

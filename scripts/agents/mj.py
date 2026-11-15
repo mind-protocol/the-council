@@ -1,14 +1,11 @@
 # -*- coding: utf-8 -*-
-"""MJ — le reveil du seul maitre du jeu.
+"""MJ — une session persistante par personnage, un monde partagé.
 
-Le joueur reveille le MJ par son POST ou par un verbe du front. Les PNJ ne
-l'appellent plus : ils agissent depuis leur etat et leurs sources, sans
-demander de permission, d'information ou de verdict.
-
-LA SESSION DU MJ EST SA MEMOIRE. Son identifiant est deterministe et SANS
-date : il ne repart jamais de zero. Il n'existe plus d'arbitre geographique
-ni d'identifiant `mj-<ville>` : la geographie informe le monde, elle ne cree
-pas une autorite supplementaire.
+Chaque personnage réveille son MJ par le front ; les dépêches lui livrent
+leurs lots via mj_pnjpj. Les MJ règlent leurs incompatibilités par mj_conflits.
+Les sessions, chambres et reprises sont propres au personnage et au monde.
+Le verrou d'application du monde sérialise les effets ; aucun MJ n'attend
+synchroniquement le retour d'un pair pendant son tour.
 
 Le vecu du MJ vit dans sa session continue ; son depot au fil (trace) est
 differe — un transcript qui grandit se depouillerait en double a chaque
@@ -24,7 +21,7 @@ import tempfile
 import uuid
 
 from agents import chambre
-from agents.depeche.brief import RACINE, OUTILS, lire, date_du_monde
+from agents.depeche.brief import RACINE, ETAT, OUTILS, lire, date_du_monde
 
 # Le sel de l'espace de noms des sessions de zone. Le changer rend tous les
 # MJ amnesiques d'un coup : c'est le seul geste qui reparte de zero.
@@ -48,11 +45,11 @@ REGLES_PARTIE_MD = os.path.join(RACINE, "docs", "regles-partie.md")
 SKILL_JUMP_MD = os.path.join(RACINE, "scripts", "agents", "skills",
                              "jump", "SKILL.md")
 MANUEL_MJ_RACINE = os.path.join(RACINE, "CLAUDE.md")
-FLUX = os.path.join(RACINE, "etat", "flux.jsonl")
+FLUX = os.path.join(ETAT, "flux.jsonl")
 FLUX_RETOURS_PARLOIR = os.path.join(
-    RACINE, ".agents-runtime", "mj", "retours-parloir.jsonl")
+    os.path.dirname(ETAT), ".agents-runtime", "mj", "retours-parloir.jsonl")
 CURSEUR_RETOURS_PARLOIR = os.path.join(
-    RACINE, ".agents-runtime", "mj", "retours-parloir.lu")
+    os.path.dirname(ETAT), ".agents-runtime", "mj", "retours-parloir.lu")
 
 # PLUS DE PLAFOND SUR UNE SESSION (31.8). « Trois minutes est un verdict, pas
 # une journee » supposait qu'un arbitre repond vite ; la mesure dit autre
@@ -69,9 +66,16 @@ MINUTES = None
 ETABLI_MINUTES = None
 
 
-def identifiant_de_session():
-    """Stable pour l'unique MJ, sans date : sa session est sa memoire."""
-    return str(uuid.uuid5(SEL, "mj"))
+def _base_de_session(scene=None):
+    return (os.path.normcase(os.path.dirname(ETAT)) + "/" + scene) if scene else "mj"
+
+
+def identifiant_de_session(scene=None):
+    """Stable pour un MJ attitré, sans date, jusqu’à sa rotation
+    (mj_generation) : la generation 0 garde l'identifiant historique."""
+    from agents import mj_generation
+    base = _base_de_session(scene)
+    return str(uuid.uuid5(SEL, base + mj_generation.suffixe(ETAT, base)))
 
 
 def deposer_retour_parloir(de, joueur, texte, contexte_id=None, ref=None):
@@ -87,16 +91,17 @@ def deposer_retour_parloir(de, joueur, texte, contexte_id=None, ref=None):
     return entree
 
 
-def _position_retours_parloir():
+def _position_retours_parloir(scene=None):
+    curseur = CURSEUR_RETOURS_PARLOIR + ("." + scene if scene else "")
     try:
-        with io.open(CURSEUR_RETOURS_PARLOIR, encoding="utf-8") as f:
+        with io.open(curseur, encoding="utf-8") as f:
             return int(f.read().strip() or 0)
     except (OSError, ValueError):
         return 0
 
 
-def _retours_parloir_non_lus():
-    debut = _position_retours_parloir()
+def _retours_parloir_non_lus(scene=None):
+    debut = _position_retours_parloir(scene)
     try:
         fin = os.path.getsize(FLUX_RETOURS_PARLOIR)
         with open(FLUX_RETOURS_PARLOIR, "rb") as f:
@@ -115,12 +120,13 @@ def _retours_parloir_non_lus():
     return entrees, fin
 
 
-def _marquer_retours_parloir_lus(position):
+def _marquer_retours_parloir_lus(position, scene=None):
+    curseur = CURSEUR_RETOURS_PARLOIR + ("." + scene if scene else "")
     os.makedirs(os.path.dirname(CURSEUR_RETOURS_PARLOIR), exist_ok=True)
-    temporaire = CURSEUR_RETOURS_PARLOIR + ".%s.tmp" % uuid.uuid4().hex
+    temporaire = curseur + ".%s.tmp" % uuid.uuid4().hex
     with io.open(temporaire, "w", encoding="utf-8", newline="\n") as f:
         f.write(str(int(position)))
-    os.replace(temporaire, CURSEUR_RETOURS_PARLOIR)
+    os.replace(temporaire, curseur)
 
 
 def _sain(nom):
@@ -161,16 +167,22 @@ def _bloc_partie():
         return u""
 
 
-def _manuel(modes=None):
+def _manuel(modes=None, personnage=None):
     """Constitution, spectacle, skills du mode et cahier du MJ — et, quand
     une partie est active, le manuel de l'arbitre et le livre de regles."""
-    constitution = lire(MANUEL_MJ_RACINE)
+    monde = os.path.dirname(ETAT)
+    from instructions_monde import constitution_mj, blocs_locaux
+    constitution = constitution_mj(monde, RACINE, lire)
     if constitution is None:
         raise SystemExit("CLAUDE.md manque au MJ principal.")
-    spectacle = lire(MJ_SPECTACLE_MD)
+    spectacle = lire(os.path.join(monde, "prompts", "mj-spectacle.md"))
+    if spectacle is None:
+        spectacle = lire(MJ_SPECTACLE_MD)
     if spectacle is None:
         raise SystemExit("scripts/agents/prompts/mj-spectacle.md manque au MJ.")
-    blocs = [constitution, spectacle]
+    from agents.sections_mode import filtrer
+    blocs = [constitution, filtrer(spectacle, modes)]
+    blocs.extend(blocs_locaux(monde, "mj"))
     if _partie_active():
         partie = lire(MJ_PARTIE_MD)
         if partie is None:
@@ -186,9 +198,24 @@ def _manuel(modes=None):
             raise SystemExit(
                 "scripts/agents/skills/jump/SKILL.md manque au brief Jump.")
         blocs.append(u"# Skill actif pour ce reveil\n\n" + skill_jump.strip())
-    cahier = lire(os.path.join(chambre.chemin("mj"), "claude.md"))
+    from agents.mj_pnjpj import proprietaire
+    cahier = lire(os.path.join(chambre.chemin(
+        "mj-" + personnage if personnage else "mj"), "claude.md"))
     if cahier and cahier.strip():
         blocs.append(u"# Ta maniere, de ta main\n\n" + cahier.strip())
+    from agents.notes_exterieures import blocs as notes_exterieures
+    if personnage:
+        blocs.extend(notes_exterieures(
+            chambre.chemin("mj-" + personnage), "mj-" + personnage))
+    contrat = lire(os.path.join(RACINE, "scripts", "agents", "prompts", "pnjpj.md"))
+    if contrat is None:
+        raise SystemExit("scripts/agents/prompts/pnjpj.md manque au MJ.")
+    blocs.append(contrat)
+    if personnage:
+        blocs.append("# Ton siège MJ\n\nTu es le MJ de %s (identité %s). "
+                     "Tu appliques ses lots ; les autres personnages ont leur MJ. "
+                     "Les conflits et leurs commandes sont décrits dans le contrat commun."
+                     % (personnage, proprietaire(personnage)))
     return u"\n\n---\n\n".join(blocs) + u"\n"
 
 
@@ -223,99 +250,132 @@ def reveiller_en_cast(de, mot, contexte_id=None, ref=None):
 
 
 def _message(de, mot, verbe, modes=None):
-    """Le reveil ne porte que deux choses : qui te reveille, et voici son
-    mot — plus l'etiquette du moment (habitant.md §4 : la date est une
-    etiquette, jamais un verrou)."""
+    """Le reveil ne porte que des DONNEES : qui te reveille, quand, son mot,
+    les modes du tour. La procedure vit une fois dans le systeme
+    (mj-spectacle.md, « Le reveil ») — recopiee ici, elle se payait a chaque
+    tour et divergeait du manuel."""
     if verbe == u"JOUEUR":
         message = (u"[JOUEUR] %s vient de parler ou d'agir — an %d, %de "
                    u"lune, %de jour.\n%s\n"
-                   u"Ce reveil est une adresse de travail, pas une voix "
-                   u"d'habitant a arbitrer. Traite toutes les ACTIONS du brief "
-                   u"dans l'ordre et reponds au joueur dans son flux — jamais "
-                   u"par billet ou parloir.\n"
-                   u"CADRE DU TOUR PJ — ta PREMIERE action est toujours de "
-                   u"pousser dans le flux un item visible adresse a %s : "
-                   u"une ouverture courte, vraie dans le mode courant, sans "
-                   u"parole de PNJ inventee. Puis tu accomplis le travail. "
-                   u"Ta DERNIERE action avant de rendre la main est toujours "
-                   u"un SECOND item visible adresse au meme PJ : il porte le "
-                   u"resultat effectivement atteint ou le battement qui lui "
-                   u"rend la prise. Aucun appel d'outil, ecriture d'etat ou "
-                   u"message technique ne vient apres cet item final. Ces "
-                   u"deux items sont distincts ; une seule poussee ne compte "
-                   u"pas a la fois comme debut et comme fin.\n"
-                   u"SORTIE : `python scripts/append_flux.py '<json item>' "
-                   u"--pour %s`, des qu'une tranche est prete, puis de nouveau "
-                   u"plus tard dans le meme tour. Un refus se corrige avant "
-                   u"l'appel suivant. `suites` reste facultatif.\n"
-                   % ((de,) + date_du_monde() + (mot.strip(), de, de)))
-        if u"run" in (modes or []):
-            message += (
-                u"RUN ACTIF — GARDE DE SORTIE : tu tiens le personnage a sa "
-                u"place. Une transition, une porte qui s'ouvre, un rapport "
-                u"annonce ou un homme qui attend ne sont PAS une reponse. "
-                u"Continue jusqu'au contenu substantiel et a ses consequences. "
-                u"Si un PNJ doit parler, depeche-le ou interroge sa session : "
-                u"n'invente pas sa parole et n'arrete pas le run en attendant. "
-                u"Rends la bride quand le battement substantiel est accompli ; "
-                u"un item `suites` peut l'expliciter, mais n'est jamais requis.\n")
-        if u"jump" in (modes or []):
-            message += (
-                u"JUMP 1 ACTIF — le bloc ROUTAGE contient l'unique événement "
-                u"cible, son sous-graphe et son contexte MJ numérique. Le "
-                u"skill système `jump-scene` est actif pour ce seul réveil : "
-                u"exécute-le en entier, de la complétion du graphe jusqu'aux "
-                u"mises à jour des PNJ et à la scène visible. Meuble le flux "
-                u"au fur et à mesure sans inventer de PNJ, avance réellement "
-                u"la clock, et ne rends pas la main au milieu du Jump.\n")
+                   % ((de,) + date_du_monde() + (mot.strip(),)))
+        message += u"TES POUSSEES : --pour %s\n" % de
+        if modes:
+            message += u"MODES DU TOUR : %s\n" % u", ".join(modes)
         return message + _bloc_partie()
     return (u"[%s] %s te reveille — an %d, %de lune, %de jour.\n"
             u"Son mot : « %s »\n"
-            u"Tu es l'arbitre : ce mot est la voix d'un autre — reponds en "
-            u"arbitre, jamais dans sa pensee.\n"
-            u"SI son mot appelle une reponse, elle ne lui parvient que par "
-            u"billet (python scripts/parloir.py --dire --de <toi> --a %s "
-            u"\"...\") — ce que tu ecris ici sans billet reste dans ton "
-            u"registre. MAIS UN BILLET PAIE SON PEAGE : il porte un fait "
-            u"nouveau, une decision, ou une question dont tu attends la "
-            u"reponse pour agir — sinon TU TE TAIS. Jamais d'accuse, de "
-            u"merci, de complement qui redit, de reformulation de ce que "
-            u"l'autre sait : une correspondance qui n'a plus rien a "
-            u"s'apprendre EST FINIE, et le silence est sa fin normale "
-            u"(mesure du 31.8 : deux correspondants polis se sont reveilles "
-            u"l'un l'autre seize fois en six minutes).\n"
-            % ((verbe, de) + date_du_monde() + (mot.strip(), de))
+            % ((verbe, de) + date_du_monde() + (mot.strip(),))
             + _bloc_partie())
 
 
 def appeler_mj(de, mot, verbe, modele=None, minutes=MINUTES, refs=None,
                routage=None):
+    # Sessions distinctes, écritures du monde sérialisées. Les pairs sont réveillés
+    # en CAST, jamais attendus en gardant ce verrou.
+    from agents import file_mj
+    from agents.mj_pnjpj import proprietaire
+    responsable = proprietaire(de)
+    monde_cle = str(uuid.uuid5(SEL, os.path.normcase(os.path.dirname(ETAT))))
+    session = identifiant_de_session(responsable)
+    with file_mj.attendre(session) as ticket:
+        with file_mj.attendre("monde-" + monde_cle):
+            if refs is not None and verbe == "JOUEUR":
+                if not _filtrer_actions_refs(_actions_en_attente(de), refs):
+                    return ""  # la ref a déjà été traitée, ne rejoue pas le message
+            if refs is not None and verbe == "JOUEUR":
+                # Une reprise regroupe les messages toujours en attente de ce siège.
+                actions = [_lire_json(p, {}) for p in _actions_en_attente(de)]
+                if (routage or {}).get("decision") != "jump":
+                    actions = [a for a in actions if a.get("mode") != "jump"]
+                refs = [a["ref"] for a in actions if a.get("ref")]
+                routage = dict(routage or {})
+                routage.pop("transmission_pnj", None)
+                routage.pop("destinataire_id", None)
+                routage["messages_joueur"] = [{k: a.get(k) for k in
+                    ("ref", "mode", "texte", "destinataire_id", "contexte_id",
+                     "contexte_noeud")} for a in actions]
+            try:
+                return _appeler_mj(de, mot, verbe, modele, minutes, refs, routage,
+                                   ticket=ticket)
+            except file_mj.Interrompu:
+                from agents import boucle_fil
+                boucle_fil.consigner(os.path.dirname(ETAT), 'interruption', 'mj-' + de, de,
+                                    'Calcul remplacé par les nouveaux messages ; reprise en attente.')
+                # L'inbox et le flux sont conservés ; le ticket suivant reprend.
+                return "Calcul remplacé par les nouveaux messages ; reprise en attente."
+            except Exception as exc:
+                from agents import boucle_fil
+                boucle_fil.consigner(os.path.dirname(ETAT), 'erreur', 'mj-' + de, de, str(exc))
+                raise
+
+
+def _appeler_mj(de, mot, verbe, modele=None, minutes=MINUTES, refs=None,
+                routage=None, ticket=None):
     """Traite un appel du front joueur et rend son verdict sur stdout."""
-    mj = "mj"
-    sid = identifiant_de_session()
-    sa_chambre = chambre.ouvrir(mj)
+    from agents import mj_pnjpj, mj_conflits
+    mj = "mj"  # marqueur d'autorité conservé pour les portes d'écriture
+    from scenes_partagees import Scenes
+    scenes = Scenes(os.path.dirname(ETAT))
+    scene = scenes.responsable(de) if scenes.active else None
+    responsable = mj_pnjpj.proprietaire(de)
+    sid = identifiant_de_session(responsable)
+    sa_chambre = chambre.ouvrir("mj-" + de)
     actions_joueur = (_actions_en_attente(de)
                       if verbe == u"JOUEUR" else [])
     if refs is not None:
         actions_joueur = _filtrer_actions_refs(actions_joueur, refs)
     modes_joueur = _modes_actions(actions_joueur)
-    manuel = _manuel(modes=modes_joueur)
+    manuel = _manuel(modes=modes_joueur, personnage=de)
     if verbe == u"JOUEUR":
         from agents import portage
         mot = portage.brief_message_joueur(de, refs=refs)
     texte = _message(de, mot, verbe, modes=modes_joueur)
-    retours_parloir, position_retours = _retours_parloir_non_lus()
+    conflits = mj_conflits.Conflits(os.path.dirname(ETAT)).brief(de)
+    if conflits:
+        texte += "\nCONFLITS ENTRE MJ — état à relire avant toute application :\n" + json.dumps(
+            conflits, ensure_ascii=False, indent=2)
+    if verbe == "COORDINATION":
+        texte += ("\nREVEIL TECHNIQUE ENTRE MJ : règle uniquement le conflit indiqué, "
+                  "sans reprendre l'inbox du personnage ni fabriquer une scène. "
+                  "Donne ta position par coordonner_mj.py puis rends la main ; "
+                  "n'attends jamais un pair dans cette session. Si tu es l'écrivain "
+                  "d'un accord unanime, prends l'application avant d'en inscrire les effets.")
+    if verbe == "CYCLE_STRATEGIQUE":
+        texte += ("\nRESOLUTION STRATEGIQUE GLOBALE AUTORISEE NLR 07:19:01. "
+                  "La collecte complete est scellee. Tu es l'unique coordinateur ecrivain de ce cycle. "
+                  "Les lots joints sont des donnees privees de coordination, jamais des connaissances "
+                  "a pousser telles quelles dans le flux d'un personnage. Confronte moyens et "
+                  "causalite avant application ; ne donne pas priorite au premier lot depose. "
+                  "Relis les actions anciennes en attente et les effets deja inscrits, sans doubler. "
+                  "Applique et consigne les consequences strategiques fondees ; laisse ouverts les "
+                  "choix humains/acteurs non tranches. Pas de saut automatique de trois jours. "
+                  "Puis prepare des commandes de vraies scenes detaillees avec dialogues brefs, "
+                  "actions/reactions et bascule, pas de monologues administratifs. "
+                  "Ecris le recu demande uniquement avec les preuves des effets reellement inscrits.")
+    if scenes.active:
+        from agents.volontes_pj import Volontes
+        suivi_volontes = Volontes(os.path.dirname(ETAT))
+        audience_volontes = scenes.audience(de)
+        joueurs_volontes = audience_volontes if isinstance(audience_volontes, list) else [de]
+        volontes = (suivi_volontes.brief(joueurs_volontes)
+                    if verbe != "JOUEUR" and scenes.passations_non_recues(de)
+                    else suivi_volontes.debut_tour(joueurs_volontes))
+        texte += ("\n\nVOLONTES DECLAREES DES PJ — SUIVI DU MJ :\n"
+                  + json.dumps(volontes, ensure_ascii=False, indent=2)
+                  + "\n")
+        texte += ("\n\nCOORDINATION TECHNIQUE DES SCENES (hors fiction) :\n"
+                  + json.dumps(scenes.brief(de), ensure_ascii=False, indent=2)
+                  + "\n")
+    retours_parloir, position_retours = _retours_parloir_non_lus(responsable)
+    retours_parloir = [r for r in retours_parloir if r.get("joueur") == de]
     if retours_parloir:
         texte += (u"\n\nRETOURS DU PARLOIR DEJA AFFICHES AUX JOUEURS :\n"
                   + json.dumps(retours_parloir, ensure_ascii=False, indent=2)
-                  + u"\nIls sont deja dans le flux web : ne les repousse pas. "
-                    u"Mets seulement leurs consequences en scene.\n")
+                  + u"\n")
     if routage:
         texte += (u"\n\nROUTAGE DE CONTEXTE DEJA EXECUTE POUR CETTE ACTION :\n"
                   + json.dumps(routage, ensure_ascii=False, indent=2)
-                  + u"\nCe bloc est une adresse de travail hors fiction. "
-                    u"Respecte notamment l'interdit de doubler une route "
-                    u"d'homme deja servie.\n")
+                  + u"\n")
 
     # LE PAS-DE-TIR EST STABLE, ET C'EST UNE CONDITION DE LA MEMOIRE (mesure
     # du 30.8, reveils-jouets du pas 4) : un --session-id n'est unique que
@@ -323,21 +383,73 @@ def appeler_mj(de, mot, verbe, modele=None, minutes=MINUTES, refs=None,
     # meme id, et le second reveil repartait de zero en silence. Un dossier
     # fixe par MJ, hors du depot (la decouverte de CLAUDE.md remonte
     # l'arborescence), rend le conflit d'id — donc le --resume.
-    neutre = os.path.join(tempfile.gettempdir(), "le-conseil-mj")
+    monde_cle = str(uuid.uuid5(SEL, os.path.normcase(os.path.dirname(ETAT))))
+    neutre = os.path.join(tempfile.gettempdir(), "le-conseil-mj", monde_cle, responsable)
     os.makedirs(neutre, exist_ok=True)
     from agents.expose import runtime as agent_runtime
+    precedente = agent_runtime._entree_session(sid)
+    if precedente.get("interrompu") and precedente.get("dernier_transcript"):
+        texte += ("\nCALCUL PRECEDENT INTERROMPU : %s\n"
+                  % precedente["dernier_transcript"])
+    from agents import mj_generation
+    base = _base_de_session(responsable)
+    if mj_generation.neuve(ETAT, base):
+        texte += "\nSESSION NEUVE\n"
+    from agents import mj_point
+    point_du = verbe == u"JOUEUR" and mj_point.du(ETAT, de)
+    if point_du:
+        texte += "\nPOINT D'ETAPE\n"
     debut_flux = _position_flux()
     appels = []
 
+    from agents import guichet_mj, battement_mj
+
     def appeler_le_mj(message):
         refs_env = [str(r) for r in (refs or []) if r]
-        rep = agent_runtime.appeler(
-            role=mj, manuel=manuel, message=message, session_id=sid,
-            modele=modele,
-            timeout=(minutes * 60) if minutes else None, cwd=neutre,
-            add_dirs=[RACINE, sa_chambre], tools=OUTILS, reprendre=None,
-            env={"LE_CONSEIL_QUI": str(mj), "LE_CONSEIL_MJ": str(mj),
-                 "LE_CONSEIL_REF": u",".join(refs_env)})
+        env = {"LE_CONSEIL_QUI": str(mj), "LE_CONSEIL_MJ": str(mj),
+               "LE_CONSEIL_MJ_PERSONNAGE": str(de),
+               "LE_CONSEIL_MJ_ID": responsable,
+               "LE_CONSEIL_REF": u",".join(refs_env),
+               "LE_CONSEIL_MJ_TICKET": ticket or "",
+               "LE_CONSEIL_SCENE": scene or "",
+               "LE_CONSEIL_AUDIENCE": ",".join(
+                   (scenes.audience(de) if isinstance(scenes.audience(de), list)
+                    else [de]) if scenes.active else [de]),
+               "CONSEIL_RACINE": os.path.dirname(ETAT)}
+        # Une ligne au fil par minute de silence (battement_mj) : le joueur
+        # voit que le monde travaille, sans qu'aucun PNJ parle.
+        import contextlib
+        battement = (contextlib.nullcontext() if verbe in {"COORDINATION", "CYCLE_STRATEGIQUE"} else
+                     battement_mj.Battement(de, FLUX, ETAT, os.path.dirname(ETAT)))
+        with battement:
+            return _appel_brut(message, env)
+
+    def _appel_brut(message, env):
+        from agents import boucle_fil
+        echange = str(uuid.uuid4())
+        boucle_fil.consigner(os.path.dirname(ETAT), 'reveil', de if verbe not in {'COORDINATION', 'CYCLE_STRATEGIQUE'} else 'coordination-mj',
+                            'mj-' + de, message, {'session': sid, 'verbe': verbe, 'refs': refs or []}, cle=echange + ':entree')
+        avant_appel = _position_flux()
+        if (guichet_mj.mode_mj() == guichet_mj.MODE
+                and not responsable.startswith("pnjpj-")):
+            # Une session vivante tient le MJ : on lui passe le billet au
+            # guichet au lieu de lancer un `claude -p` / `codex exec`.
+            rep = guichet_mj.appeler(
+                manuel, message, sid, env, FLUX,
+                timeout=(minutes * 60) if minutes else None,
+                monde=os.path.dirname(ETAT))
+        else:
+            rep = agent_runtime.appeler(
+                role=mj, manuel=manuel, message=message, session_id=sid,
+                modele=modele,
+                timeout=(minutes * 60) if minutes else None, cwd=neutre,
+                add_dirs=[RACINE, sa_chambre], tools=OUTILS, reprendre=None,
+                env=env)
+        boucle_fil.consigner(os.path.dirname(ETAT), 'retour', 'mj-' + de,
+                            de if verbe not in {'COORDINATION', 'CYCLE_STRATEGIQUE'} else 'coordination-mj',
+                            rep.get('result') or '',
+                            {'session': sid, 'verbe': verbe, 'refs': refs or [],
+                             'monde': _items_flux_depuis(avant_appel)}, cle=echange + ':sortie')
         appels.append(rep)
         return rep
 
@@ -353,10 +465,10 @@ def appeler_mj(de, mot, verbe, modele=None, minutes=MINUTES, refs=None,
             u"d'avoir accompli le laisser-faire. Reprends exactement ou tu "
             u"t'es arrete. Une "
             u"porte qui s'ouvre ou un rapport annonce n'est qu'une amorce. "
-            u"Obtiens la parole des PNJ par depeche/parloir si elle est "
-            u"necessaire. Si tu as deja obtenu leur rapport, un resume en "
+            u"Ecris les dialogues selon les fiches et décisions stratégiques. "
+            u"Si les faits de leur rapport sont établis, un resume en "
             u"`recit` le cache au joueur : pousse au moins une `replique` "
-            u"avec `locuteur_id`, tiree de leurs mots reels, puis joue ses "
+            u"avec `locuteur_id`, fondée sur leurs connaissances, puis joue ses "
             u"consequences. `suites` n'est pas obligatoire. N'efface pas les "
             u"items deja ecrits ; complete-les.")
         rapport_attendu = rapport_attendu or _a_interroge_un_pnj(rep)
@@ -381,7 +493,12 @@ def appeler_mj(de, mot, verbe, modele=None, minutes=MINUTES, refs=None,
     if rapport_attendu and u"replique" not in types_tour:
         raise RuntimeError(
             "rapport invisible : aucune replique de PNJ n'a ete poussee")
-    _marquer_retours_parloir_lus(position_retours)
+    _marquer_retours_parloir_lus(position_retours, responsable)
+    mj_generation.compter_tour(ETAT, base)
+    if verbe == u"JOUEUR":
+        mj_point.compter_tour(
+            ETAT, de,
+            point_du and mj_point.point_pousse(_items_flux_depuis(debut_flux)))
     sys.stderr.write(u"(mj : %s, session %s)\n" % (
         rep.get("provider") or "agent", sid[:8]))
     # L'inbox est une file, pas une memoire. Le modele ne porte plus la
@@ -451,7 +568,7 @@ def _manques_jump(routage, position_flux):
         manques.append(u"graphe causal invérifiable (%s)" % exc)
 
     programmes = _lire_json(
-        os.path.join(RACINE, "etat", "evenements.json"), [])
+        os.path.join(ETAT, "evenements.json"), [])
     if isinstance(programmes, dict):
         programmes = programmes.get("evenements") or []
     courant = next((e for e in programmes if isinstance(e, dict)
@@ -474,7 +591,7 @@ def _manques_jump(routage, position_flux):
 
     dates_flux = [_date_tuple(item.get("date")) for item in items
                   if item.get("date")]
-    monde = _lire_json(os.path.join(RACINE, "etat", "monde.json"), {})
+    monde = _lire_json(os.path.join(ETAT, "monde.json"), {})
     clock = max([_date_tuple(monde.get("date"))] + dates_flux)
     if clock < cible:
         manques.append(u"clock encore antérieure à la cible")
@@ -495,12 +612,14 @@ def _a_pousse_flux(rep):
 
 
 def _actions_en_attente(personnage):
-    dossier = os.path.join(RACINE, "etat", "inbox", _sain(personnage))
+    dossier = os.path.join(ETAT, "inbox", _sain(personnage))
     if not os.path.isdir(dossier):
         return []
+    from agents.actions_traitees import terminee
     return [os.path.join(dossier, nom) for nom in sorted(os.listdir(dossier))
             if nom.startswith("action-") and nom.endswith(".json")
-            and os.path.isfile(os.path.join(dossier, nom))]
+            and os.path.isfile(os.path.join(dossier, nom))
+            and not terminee(RACINE, personnage, os.path.join(dossier, nom))]
 
 
 def _modes_actions(chemins):
@@ -568,7 +687,7 @@ def _retirer_actions(chemins):
         except FileNotFoundError:
             pass
 def main():
-    """L'entree de scripts/reveiller.py : reveiller l'unique MJ."""
+    """L'entrée de scripts/reveiller.py : réveiller le MJ du personnage."""
     import argparse
     ap = argparse.ArgumentParser(description=main.__doc__)
     ap.add_argument("--de", required=True,

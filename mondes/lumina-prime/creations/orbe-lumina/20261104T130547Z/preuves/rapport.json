@@ -1,0 +1,78 @@
+{
+  "protocole": "instant-renverse/1",
+  "genere_le": "2026-11-04T14:25:21.960Z",
+  "duree_cible_ms": 90000,
+  "execution": "simulation déterministe hors temps réel",
+  "hash_depart_sha256": "4de7fa817f161e21dbf035d653efbbeac32016d3018107dd764852109c170761",
+  "hash_milieu_sha256": "a8a22433d49ef9155ad41bcca433a82c7bebb69f6b38ce2fd7b340b0149085b5",
+  "hash_retour_sha256": "4de7fa817f161e21dbf035d653efbbeac32016d3018107dd764852109c170761",
+  "retour_identique": true,
+  "milieu_distinct": true,
+  "ecarts_depart_milieu": 8,
+  "ecarts_depart_retour": 0,
+  "connexions_externes_depart": 0,
+  "ecriture_externe": false,
+  "journal": [
+    {
+      "ms": 0,
+      "angle": 0,
+      "gravite": "bas",
+      "sha256": "4de7fa817f161e21dbf035d653efbbeac32016d3018107dd764852109c170761",
+      "egal_depart": true
+    },
+    {
+      "ms": 15000,
+      "angle": 90,
+      "gravite": "gauche",
+      "sha256": "55eb954873392f17f00b418db2f49d7e0af9add4bdaafafc0a1f0da582b43f2b",
+      "egal_depart": false
+    },
+    {
+      "ms": 30000,
+      "angle": 180,
+      "gravite": "haut",
+      "sha256": "f0720fc039bccf05faa58afb77c52abd021bce3c2809d01de97fca3ce9dea628",
+      "egal_depart": false
+    },
+    {
+      "ms": 45000,
+      "angle": 270,
+      "gravite": "droite",
+      "sha256": "a8a22433d49ef9155ad41bcca433a82c7bebb69f6b38ce2fd7b340b0149085b5",
+      "egal_depart": false
+    },
+    {
+      "ms": 60000,
+      "angle": 135,
+      "gravite": "nord-ouest",
+      "sha256": "85105700fab462ff392b1820e3f4bb685e6ab688db94c6085325c2efc7c17415",
+      "egal_depart": false
+    },
+    {
+      "ms": 75000,
+      "angle": 315,
+      "gravite": "sud-est",
+      "sha256": "a7cf04ccf5491c116b7c43e8123af6ce9ffe549974fca4e75c2ef67052add485",
+      "egal_depart": false
+    },
+    {
+      "ms": 89999,
+      "angle": 315,
+      "gravite": "sud-est",
+      "sha256": "a7cf04ccf5491c116b7c43e8123af6ce9ffe549974fca4e75c2ef67052add485",
+      "egal_depart": false
+    },
+    {
+      "ms": 90000,
+      "angle": 0,
+      "gravite": "bas",
+      "sha256": "4de7fa817f161e21dbf035d653efbbeac32016d3018107dd764852109c170761",
+      "egal_depart": true
+    }
+  ],
+  "limites": [
+    "Prouve la restitution de l'état logiciel déclaré, pas celle du Bassin réel.",
+    "L'absence de connexions est une propriété de cette maquette statique, pas un audit réseau municipal.",
+    "Aucun coût énergétique ou urbain réel n'a été mesuré."
+  ]
+}

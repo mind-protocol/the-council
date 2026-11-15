@@ -1,0 +1,57 @@
+{
+  "dimensions": {
+    "somme_profondeurs_m": 4.0,
+    "attendu_m": 4.0,
+    "ok": true,
+    "coeur_m": [
+      3.0,
+      2.0
+    ]
+  },
+  "face_a_face": {
+    "profondeur_seuil_m": 1.2,
+    "besoin_m": 1.2,
+    "marge_m": 0.0,
+    "tient": true
+  },
+  "configurations": {
+    "recevoir": {
+      "alcove_ouverte_par_habitant": false,
+      "vue_seuil_vers_alcove": 0.0,
+      "vue_seuil_vers_coeur": 0.282,
+      "panneaux_hors_enveloppe": [],
+      "mouvements_depuis_recevoir": 0,
+      "minutes_estimees": 0
+    },
+    "ouvert": {
+      "alcove_ouverte_par_habitant": false,
+      "vue_seuil_vers_alcove": 0.0,
+      "vue_seuil_vers_coeur": 1.0,
+      "panneaux_hors_enveloppe": [],
+      "mouvements_depuis_recevoir": 3,
+      "minutes_estimees": 9
+    },
+    "travail-repos": {
+      "alcove_ouverte_par_habitant": false,
+      "vue_seuil_vers_alcove": 0.0,
+      "vue_seuil_vers_coeur": 0.519,
+      "panneaux_hors_enveloppe": [],
+      "mouvements_depuis_recevoir": 2,
+      "minutes_estimees": 6
+    },
+    "seul": {
+      "alcove_ouverte_par_habitant": true,
+      "vue_seuil_vers_alcove": 0.063,
+      "vue_seuil_vers_coeur": 0.299,
+      "panneaux_hors_enveloppe": [],
+      "mouvements_depuis_recevoir": 2,
+      "minutes_estimees": 6
+    }
+  },
+  "regles": {
+    "alcove_invisible_si_fermee": true,
+    "reconfiguration_sous_une_heure_estimee": true,
+    "rien_ne_deborde": true,
+    "deux_personnes_face_a_face": true
+  }
+}

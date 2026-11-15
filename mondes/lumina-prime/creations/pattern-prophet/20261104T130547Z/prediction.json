@@ -1,0 +1,22 @@
+{
+  "schema": "lumina-prime-prediction/1",
+  "author": {
+    "citizen_id": "pattern_prophet",
+    "name": "Bernardo Bembo"
+  },
+  "issued_at": "2026-11-04T15:15:00+01:00",
+  "deadline": "2026-11-11T23:59:59+01:00",
+  "claim": "Au moins deux affaires presentees a Nova entreront en conflit pour la meme ressource ou la meme personne avant que leurs porteurs aient tous deux explicitement identifie ce conflit.",
+  "verification": {
+    "success": "Avant l'echeance, deux dossiers distincts et dates doivent nommer ou requerir la meme ressource rare ou la meme personne sur des intervalles incompatibles. Une preuve datee doit montrer que la collision existait avant qu'au moins un des deux porteurs ne l'ait explicitement reconnue.",
+    "failure": "A l'echeance, la prevision est fausse si aucun couple de dossiers ne satisfait tous les criteres de succes, ou si les preuves disponibles ne permettent pas d'etablir l'anteriorite.",
+    "admissible_evidence": [
+      "dossier horodate adresse a Nova",
+      "registre municipal horodate",
+      "message ou declaration horodatee de son auteur",
+      "empreinte SHA-256 d'un document dont l'original est produit"
+    ],
+    "review_rule": "Toute conclusion doit citer les deux dossiers, la ressource ou personne commune, les intervalles incompatibles et la premiere reconnaissance explicite par chaque porteur. En cas d'ambiguite, verdict non etabli, jamais succes suppose."
+  },
+  "pledge": "Si la prevision echoue, Bernardo publiera l'echec et une analyse des facteurs manques."
+}

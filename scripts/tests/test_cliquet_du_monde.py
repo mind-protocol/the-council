@@ -24,6 +24,8 @@ import json
 import os
 import sys
 import unittest
+import tempfile
+from unittest import mock
 
 _d = os.path.dirname(os.path.abspath(__file__))
 while os.path.basename(_d) != "scripts" and os.path.dirname(_d) != _d:
@@ -47,11 +49,14 @@ def _date(chemin):
 
 
 class CliquetDuMonde(unittest.TestCase):
-    """On eprouve la fonction sur le vrai chemin de `monde.json`, sans y toucher :
-    le cliquet ne se declenche que pour ce fichier-la, et le mesurer ailleurs ne
-    prouverait rien."""
+    """Le chemin canonique est celui d'un monde jetable, jamais de la partie."""
 
     def setUp(self):
+        dossier = tempfile.TemporaryDirectory()
+        self.addCleanup(dossier.cleanup)
+        patch = mock.patch.object(tables, "ETAT", dossier.name)
+        patch.start()
+        self.addCleanup(patch.stop)
         self.p = tables.chemin("monde")
         self.sauvegarde = None
         if os.path.exists(self.p):

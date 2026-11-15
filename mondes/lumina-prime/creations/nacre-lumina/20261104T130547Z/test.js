@@ -1,0 +1,11 @@
+"use strict";
+const assert = require("node:assert/strict");
+const { mulberry32 } = require("./core.js");
+const a = mulberry32(413), b = mulberry32(413), c = mulberry32(414);
+const seqA = [a(), a(), a()], seqB = [b(), b(), b()], seqC = [c(), c(), c()];
+assert.deepEqual(seqA, seqB, "une même graine doit produire le même motif");
+assert.notDeepEqual(seqA, seqC, "une autre graine doit produire un autre motif");
+const source = require("node:fs").readFileSync("fern.js", "utf8");
+assert.match(source, /ctx\.clearRect/, "le retrait doit vider la surface");
+assert.doesNotMatch(source, /fetch\s*\(|XMLHttpRequest|WebSocket|localStorage|sessionStorage/, "le prototype ne doit ni transmettre ni conserver de données");
+console.log("4 vérifications réussies : déterminisme, variation, effacement, absence de réseau/stockage.");

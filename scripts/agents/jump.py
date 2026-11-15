@@ -12,9 +12,10 @@ import os
 import re
 
 
-RACINE = os.path.dirname(os.path.dirname(os.path.dirname(
-    os.path.abspath(__file__))))
-ETAT = os.path.join(RACINE, "etat")
+import racines
+
+RACINE = racines.DEPOT
+ETAT = racines.etat()
 MAX_HOMMES = 3
 MIN_ECART_JUMP_HEURES = 24
 MINUTES_PAR_JOUR = 24 * 60

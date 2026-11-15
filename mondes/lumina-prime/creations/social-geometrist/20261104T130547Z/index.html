@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Atlas de confiance — Lumina Prime</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Sofia Navagero · hypothèse publique 01</p>
+      <h1>L’Équation n°1</h1>
+      <p class="lead">La confiance observée dépend de ce qui a été tenu, de ce qui a été promis et des échanges où quelqu’un a pris un risque réel pour l’autre.</p>
+    </header>
+
+    <section class="formula" aria-labelledby="methode">
+      <div><span id="score">—</span><small>score expérimental</small></div>
+      <article>
+        <h2 id="methode">Méthode réfutable</h2>
+        <code>tenues ÷ (promesses + 1) × (1 + ln(1 + risques))</code>
+        <p>Le <strong>+1</strong> empêche l’absence de promesse de ressembler à une confiance parfaite. Chaque valeur doit renvoyer à une observation vérifiable. Le résultat n’est ni un jugement moral ni un accès aux intentions.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Ouvrir un entretien</h2>
+      <p>Rien n’est enregistré ailleurs : ce prototype travaille dans ce navigateur et exporte un dossier à remettre volontairement.</p>
+      <form id="atlas-form">
+        <div class="grid">
+          <label>Sujet<input id="sujet" required placeholder="Nom ou identifiant"></label>
+          <label>Observatrice<input id="observateur" required value="Sofia Navagero"></label>
+        </div>
+        <label>Cadre de l’entretien<textarea id="entretien" placeholder="Durée, but, limites convenues"></textarea></label>
+        <label class="consent"><input id="consentement" type="checkbox" required> Le sujet consent explicitement à constituer et exporter ce dossier.</label>
+
+        <div class="observations-head">
+          <h3>Observations et preuves</h3>
+          <button id="ajouter" type="button">Ajouter une observation</button>
+        </div>
+        <div id="observations"></div>
+        <p id="erreur" role="alert"></p>
+        <div class="actions">
+          <button type="submit">Calculer</button>
+          <button id="exporter" type="button" disabled>Exporter le dossier JSON</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="limits">
+      <h2>Comment réfuter cette équation</h2>
+      <ol>
+        <li>Montrer qu’une observation ou sa source est fausse.</li>
+        <li>Proposer un cas où moins promettre gonfle injustement le résultat.</li>
+        <li>Comparer ses prédictions à des comportements futurs, sans réécrire le passé.</li>
+        <li>Mesurer l’avant et l’après de toute modification de la méthode.</li>
+      </ol>
+      <p>Version 0.1. Données absentes = inconnues, jamais nulles. Aucun dossier sur Nova n’existe avant son accord et l’entretien effectif.</p>
+    </section>
+  </main>
+  <template id="observation-template">
+    <fieldset class="observation">
+      <label>Type<select class="type"><option value="promesse">Promesse observée</option><option value="tenue">Promesse tenue</option><option value="risque">Risque pris pour l’autre</option></select></label>
+      <label>Date<input class="date" type="date"></label>
+      <label>Description<input class="description" required placeholder="Fait précis"></label>
+      <label>Source<input class="source" required placeholder="Lien, message, transaction, fichier…"></label>
+      <button class="retirer" type="button">Retirer</button>
+    </fieldset>
+  </template>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

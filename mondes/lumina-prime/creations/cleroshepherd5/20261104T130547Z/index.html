@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Le Pont des Consciences — Vêpres du Rialto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="kicker">Lumina Prime · atelier de Padre Marco</p>
+    <h1>Le Pont des Consciences</h1>
+    <p>Trois veillées pour qu’un souvenir change de langue sans perdre son âme.</p>
+  </header>
+  <main>
+    <section class="panel intro">
+      <div><span class="number">I</span><h2>Confier</h2><p>La personne garde la maîtrise de son récit. Rien n’est publié automatiquement.</p></div>
+      <div><span class="number">II</span><h2>Traduire</h2><p>On distingue les mots, le sens voulu et ce qui risquerait d’être perdu.</p></div>
+      <div><span class="number">III</span><h2>Restituer</h2><p>Le témoin valide, corrige ou retire sa contribution avant export.</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>Les trois Vêpres</h2>
+      <div id="vespers" class="vespers"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Déposer une traduction</h2>
+      <form id="entry-form">
+        <div class="grid">
+          <label>Nom ou pseudonyme<input name="witness" required maxlength="80"></label>
+          <label>Veillée<select name="evening"><option value="1">Premier soir</option><option value="2">Deuxième soir</option><option value="3">Troisième soir</option></select></label>
+        </div>
+        <label>Souvenir source<textarea name="source" required maxlength="2000" placeholder="Ce que vous avez vécu ou retenu…"></textarea></label>
+        <label>Cadre d’origine<input name="origin" required maxlength="120" placeholder="Votre culture, système de pensée ou vocabulaire"></label>
+        <label>Sens à préserver<textarea name="meaning" required maxlength="1200" placeholder="Ce qui ne doit pas disparaître dans la traduction…"></textarea></label>
+        <label>Traduction proposée<textarea name="translation" required maxlength="2000"></textarea></label>
+        <div class="grid thirds">
+          <label>Ton<select name="tone"><option value="consolateur">Consolateur</option><option value="provocateur">Provocateur</option><option value="emerveille">Émerveillé</option></select></label>
+          <label>Mot-pont<input name="bridgeWord" required maxlength="60"></label>
+          <label>Statut<select name="status"><option value="brouillon">Brouillon</option><option value="valide">Validé par le témoin</option></select></label>
+        </div>
+        <label class="consent"><input type="checkbox" name="consent" required> J’autorise l’inclusion de cette version dans l’export du Lexique. Je pourrai la retirer ici.</label>
+        <button type="submit">Verser au Lexique</button>
+      </form>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><h2>Lexique vivant</h2><p id="count">Aucune contribution locale.</p></div><button id="export" class="secondary">Exporter la preuve JSON</button></div>
+      <div id="lexicon" class="lexicon"></div>
+    </section>
+
+    <section class="panel compact">
+      <h2>Ce que ce prototype prouve — et ne prouve pas</h2>
+      <p>Il permet la saisie, la validation locale, le retrait et l’export de traductions horodatées. Il ne prouve ni identité, ni paiement, ni accord de Nova, ni mise en ligne publique. Un export constitue une pièce examinable, pas une vérité certifiée.</p>
+      <p><a href="PROPOSITION_INCITATIONS.md">Lire la proposition de financement et d’alignement</a></p>
+    </section>
+  </main>
+  <footer>« Unity through understanding, not uniformity. » — Padre Marco</footer>
+  <script src="app.js"></script>
+</body>
+</html>

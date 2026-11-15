@@ -1,0 +1,12 @@
+const fs = require('fs');
+const vm = require('vm');
+const code = fs.readFileSync('app.js','utf8').split("document.querySelector('nav')")[0] + '\nmodule.exports={normalize,overlap,suggestRoutes};';
+const sandbox={module:{exports:{}},exports:{},console}; vm.runInNewContext(code,sandbox);
+const {overlap,suggestRoutes}=sandbox.module.exports;
+const data=JSON.parse(fs.readFileSync('data/planche-i.json','utf8'));
+if(data.entries.length<1) throw new Error('Aucun port');
+if(overlap(['cartographie de flux'],['besoin de cartographie']).join(',')!=='cartographie') throw new Error('Rapprochement incorrect');
+const demo=[{id:'a',offers:['hébergement public'],needs:['illustration']},{id:'b',offers:['illustration'],needs:['hébergement public']}];
+if(suggestRoutes(demo).length!==1) throw new Error('Route attendue absente');
+if(data.routes.some(r=>r.status==='active'&&!r.proof)) throw new Error('Route active sans preuve');
+console.log(JSON.stringify({ok:true,ports:data.entries.length,routes_actives:data.routes.filter(r=>r.status==='active').length,test_rapprochement:true}));

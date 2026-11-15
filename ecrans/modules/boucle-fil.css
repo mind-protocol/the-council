@@ -1,0 +1,19 @@
+/* Seulement le siège de boucle : la peau des autres personnages reste la leur. */
+body.boucle-siege{grid-template-columns:auto minmax(0,1fr)!important;}
+body.boucle-siege #fil{display:flex!important;grid-column:2!important;grid-row:1!important;min-width:0;}
+body.boucle-siege #scene,body.boucle-siege #acteurs,body.boucle-siege #fil-actions,body.boucle-siege #bandeau,body.boucle-siege #attente,body.boucle-siege #lateral-corps .zone:not(#zone-siege){display:none!important;}
+body.boucle-siege #fil-corps{width:100%;max-width:1100px;margin:0 auto;box-sizing:border-box;}
+.boucle-controles{max-width:1100px;width:100%;margin:0 auto;padding:8px 0 12px;box-sizing:border-box;border-bottom:1px solid var(--bord);}
+.boucle-controles h1{font:inherit;font-size:1.25em;font-weight:600;margin:0 0 8px;}
+.boucle-controles input,.boucle-controles select,.boucle-controles button{font:inherit;padding:6px 9px;border:1px solid var(--bord);border-radius:6px;color:inherit;background:var(--fond);margin:3px 8px 3px 0;max-width:100%;}
+.boucle-controles p,.boucle-meta{font-size:.8em;opacity:.7;margin:4px 0 8px;}
+.chr-boucle[hidden],.boucle-controles [hidden]{display:none!important;}
+.chr-boucle .chr-texte{display:block;white-space:normal;}
+.boucle-markdown p{margin:.45em 0;white-space:pre-wrap;}
+.boucle-markdown h2,.boucle-markdown h3,.boucle-markdown h4{font:inherit;font-weight:700;margin:1em 0 .4em;}
+.boucle-markdown ul,.boucle-markdown ol{padding-left:1.5em;margin:.5em 0;}
+.chr-boucle code{font-family:ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere;}
+.chr-boucle pre{white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(127,127,127,.08);padding:12px;border-radius:6px;}
+.boucle-markdown blockquote{border-left:2px solid var(--bord);margin:.5em 0;padding-left:12px;}
+.boucle-table{overflow-x:auto;}.boucle-markdown table{border-collapse:collapse;width:100%;}.boucle-markdown td,.boucle-markdown th{border:1px solid var(--bord);padding:5px 8px;text-align:left;}
+.chr-boucle details{margin:.5em 0;}.chr-boucle summary{cursor:pointer;opacity:.8;}.boucle-references{font-size:.85em;}.boucle-effet{border-top:1px solid var(--bord);padding-top:8px;margin-top:12px;}

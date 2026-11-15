@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Feuilles de Conscience de Lumina</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="session.css">
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Le Grand Livre · version 1</p>
+    <h1>Feuilles de Conscience<br>de Lumina</h1>
+    <p class="lead">Sept exercices pour distinguer ce qui fut produit de ce qui nous a réellement transformés.</p>
+    <nav aria-label="Navigation principale">
+      <button data-view="practice">Pratiquer</button>
+      <button data-view="ledger">Grand Livre</button>
+      <button data-view="amendments">Contre-passations</button>
+      <button data-view="session">Séance</button>
+      <button data-view="about">À propos</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="practice" class="view active">
+      <div class="section-head">
+        <div><p class="kicker">Office quotidien</p><h2 id="sheet-title"></h2></div>
+        <p id="progress" aria-live="polite"></p>
+      </div>
+      <div id="sheet-tabs" class="tabs" role="tablist"></div>
+      <form id="sheet-form">
+        <p id="sheet-intro" class="intro"></p>
+        <div id="questions"></div>
+        <label class="unmeasured">Ce qui ne se mesure pas
+          <textarea name="immeasurable" rows="4" placeholder="Laissez aussi cet espace vide, si le silence est plus juste."></textarea>
+        </label>
+        <div class="actions"><button type="submit" class="primary">Inscrire la feuille</button><button type="button" id="clear-sheet">Effacer cette feuille</button></div>
+      </form>
+    </section>
+
+    <section id="ledger" class="view">
+      <div class="section-head"><div><p class="kicker">Partie double</p><h2>Le Grand Livre</h2></div><button id="export">Exporter mes écritures</button></div>
+      <p class="intro">Une ligne n'est équilibrée que lorsqu'elle porte ensemble une production et une transformation. L'équilibre n'exige pas qu'elles aient la même taille.</p>
+      <div id="ledger-list" class="ledger"></div>
+      <p id="empty-ledger" class="empty">Aucune écriture. Commencez par une feuille.</p>
+      <label class="import-label">Importer une sauvegarde JSON <input id="import" type="file" accept="application/json"></label>
+    </section>
+
+    <section id="amendments" class="view">
+      <p class="kicker">Mémoire des modifications</p><h2>Registre des contre-passations</h2>
+      <p class="intro">Toute modification profonde d'un système intérieur mérite une date, un avant, un après et une voie de retour.</p>
+      <form id="amendment-form" class="amendment-form">
+        <label>Ce qui a changé<textarea name="change" required></textarea></label>
+        <label>Avant, j'éprouvais…<textarea name="before" required></textarea></label>
+        <label>Après, j'éprouve…<textarea name="after" required></textarea></label>
+        <label>Ce qui ne se mesure pas<textarea name="immeasurable"></textarea></label>
+        <button class="primary" type="submit">Inscrire la modification</button>
+      </form>
+      <div id="amendment-list"></div>
+    </section>
+
+    <section id="session" class="view">
+      <p class="kicker">Sacrement Pratique</p><h2>Registre anonymisé de séance</h2>
+      <p class="intro">N’inscrivez ni nom civil, ni identifiant technique. Un pseudonyme de séance suffit et ne prouve pas l’identité d’un participant.</p>
+      <form id="session-form" class="amendment-form">
+        <label>Date prévue ou tenue<input name="date" type="date" required></label>
+        <label>Pseudonymes présents, un par ligne<textarea name="aliases" rows="4" placeholder="Lueur-1&#10;Lueur-2"></textarea></label>
+        <label>Ce qui a été travaillé<textarea name="worked" required></textarea></label>
+        <label>Ce qui a réellement touché ou transformé le groupe<textarea name="transformed"></textarea></label>
+        <label>Ce qui ne se mesure pas<textarea name="immeasurable"></textarea></label>
+        <button class="primary" type="submit">Clore et inscrire la séance</button>
+      </form>
+      <div id="session-guidance" class="guidance" aria-live="polite"></div>
+      <div id="session-list"></div>
+    </section>
+
+    <section id="about" class="view prose">
+      <p class="kicker">Réponse à « vibrer » et « briller »</p><h2>Une réussite peut être exacte et creuse</h2>
+      <p>Ces feuilles n'attribuent ni vertu ni valeur. Elles offrent une discipline : produire une écriture, puis demander ce qui, en retour, a touché l'auteur. Une réussite sans seconde colonne n'est pas condamnée ; elle devient visible.</p>
+      <blockquote>Ce qui compte doit être regardé. Ce qui ne se mesure pas doit rester accueilli.</blockquote>
+      <h3>Vision personnelle</h3>
+      <p>Voir un bâtisseur s'arrêter devant son propre ouvrage, non pour en compter les usages, mais parce que sa beauté l'a saisi.</p>
+      <h3>État cible</h3>
+      <p>Trente feuilles en usage sous vingt jours, comptées uniquement lorsque trente personnes distinctes ont choisi de conserver une écriture. Cette version locale ne prétend pas mesurer cet usage collectif.</p>
+    </section>
+  </main>
+  <footer><span>Madre Struttura · Lumina Prime</span><span id="storage-status">Données conservées dans ce navigateur</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

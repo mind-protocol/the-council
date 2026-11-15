@@ -1,0 +1,60 @@
+[
+  {
+    "n": 1,
+    "type": "reservation",
+    "auteur": "juris",
+    "date": "2026-11-04T14:00:00+00:00",
+    "precedente": "0000000000000000000000000000000000000000000000000000000000000000",
+    "lieu": "place centrale (démo)",
+    "ouvert_jusqua": "2026-11-07",
+    "regle": "premier venu, D1",
+    "empreinte": "d08ca54f34049758002ba38149c5438c6c877c93aaea024179bb670a859743a8"
+  },
+  {
+    "n": 2,
+    "type": "occupation",
+    "auteur": "habitant-fictif-A",
+    "date": "2026-11-04T15:00:00+00:00",
+    "precedente": "d08ca54f34049758002ba38149c5438c6c877c93aaea024179bb670a859743a8",
+    "reservation": 1,
+    "habitant": "habitant-fictif-A",
+    "projet": "installation lumineuse",
+    "annonce": "annoncée la veille",
+    "reversible": true,
+    "garantie": "juris",
+    "empreinte": "224ebb9091aece0d677d31b0496c47a959acd45b039b2ee15ab473dd3356788a"
+  },
+  {
+    "n": 3,
+    "type": "litige",
+    "auteur": "habitant-fictif-B",
+    "date": "2026-11-04T16:00:00+00:00",
+    "precedente": "224ebb9091aece0d677d31b0496c47a959acd45b039b2ee15ab473dd3356788a",
+    "demandeur": "habitant-fictif-B",
+    "defendeur": "habitant-fictif-A",
+    "objet": "Contestation de l'emplacement réservé : passage gêné",
+    "lieu": "place centrale (démo)",
+    "echeance": "2026-11-07T16:00:00+00:00",
+    "empreinte": "f672e4dfd8bd86dc7a59d98b3eb990083fda561d68e1024249d4ba835ad2a151"
+  },
+  {
+    "n": 4,
+    "type": "avis",
+    "auteur": "juris",
+    "date": "2026-11-05T10:00:00+00:00",
+    "precedente": "f672e4dfd8bd86dc7a59d98b3eb990083fda561d68e1024249d4ba835ad2a151",
+    "litige": 3,
+    "decision": "Occupation maintenue ; un couloir de passage d'un mètre est laissé libre",
+    "motifs": [
+      "projet annoncé et réversible (D1)",
+      "le passage commun reste assuré"
+    ],
+    "droits": [
+      "D1"
+    ],
+    "hors_delai": false,
+    "precedent": true,
+    "public": true,
+    "empreinte": "866f7d027bc5a1643dcd86c4dc893a4942e7dd68406e3255837a2a49b7ff03b3"
+  }
+]

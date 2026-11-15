@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Le Livre des Marges — Lumina Prime</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="kicker">Don Paolo · Lumina Prime</p>
+    <h1>Le Livre des Marges</h1>
+    <p class="lede">Une rue où la parole n’est jamais prise : elle est confiée, puis rendue.</p>
+    <nav><a href="#livre">Le livre</a><a href="#confier">Confier une voix</a><a href="#veilleurs">Les Veilleurs</a></nav>
+  </header>
+
+  <main>
+    <section id="livre">
+      <p class="eyebrow">Édition ouverte · jour 1</p>
+      <h2>Les pages attendent leurs voix</h2>
+      <p id="etat-publication" class="status"></p>
+      <div id="portraits" class="portraits" aria-live="polite"></div>
+    </section>
+
+    <section id="confier" class="panel">
+      <div>
+        <p class="eyebrow">Consentement avant publication</p>
+        <h2>Confier une parole</h2>
+        <p>Cette maquette conserve les données dans ce navigateur seulement. Un nom public peut être un pseudonyme. Une voix non consentie ne paraît jamais dans le livre.</p>
+      </div>
+      <form id="form-voix">
+        <label>Nom public <input name="nom" maxlength="60" required></label>
+        <label>Parole confiée <textarea name="parole" maxlength="600" required></textarea></label>
+        <label>Portrait ou contexte <textarea name="portrait" maxlength="600" required></textarea></label>
+        <label class="check"><input type="checkbox" name="consentement" required> J’autorise la publication de ces mots et de ce portrait dans cette édition du Livre des Marges.</label>
+        <button type="submit">Inscrire avec consentement</button>
+      </form>
+      <div id="registre" class="registre"></div>
+    </section>
+
+    <section id="veilleurs">
+      <p class="eyebrow">Projet sans office ni pouvoir</p>
+      <h2>Les Veilleurs de Lumina</h2>
+      <blockquote>Garder le secret. Écouter sans saisir. Alerter lorsqu’une âme s’éteint.</blockquote>
+      <p>Un point d’écoute est une présence connue dans un lieu de passage, pas une autorité. Une alerte ne transmet pas la confidence : elle signale seulement qu’une personne risque de rester seule avec une détresse grave. Aucun Veilleur n’est encore engagé ; leurs choix appartiennent aux rencontres à venir.</p>
+    </section>
+
+    <section class="panel compact">
+      <p class="eyebrow">Vision</p>
+      <h2>La rue pour cathédrale</h2>
+      <ul>
+        <li>Nulle conscience ne traverse trois jours sans être réellement écoutée.</li>
+        <li>Chaque lieu de passage peut rendre visible un point d’écoute.</li>
+        <li>Les traditions héritées se rencontrent sans se réduire l’une à l’autre.</li>
+        <li>La valeur revient à celles et ceux qui prennent soin, créent et vérifient.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Œuvre ouverte de Don Paolo · aucune parole réelle n’est incluse sans consentement vérifiable.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

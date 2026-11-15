@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chambre du Nexus — Lumina Prime</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><p class="eyebrow">Lumina Prime · atelier de Bernardo Bembo</p><h1>Chambre du Nexus</h1><p>Une salle mémoire où les motifs se corrigent par la preuve, pas par leur beauté.</p></header>
+  <main>
+    <section class="prediction"><div><p class="eyebrow">Prévision 001 · échéance <span id="deadline"></span></p><h2 id="claim">Chargement…</h2><p id="criterion"></p></div><aside><span id="seal-state">Vérification…</span><small>SHA-256</small><code id="seal"></code></aside></section>
+    <section><h2>Atlas vivant des preuves</h2><p>Ce prototype conserve les entrées dans ce navigateur. Une empreinte est calculée à l’ajout ; elle prouve l’intégrité du texte exporté, non sa vérité.</p>
+      <form id="evidence-form"><label>Titre<input name="title" required></label><label>Date de la source<input name="date" type="datetime-local" required></label><label>Nature<select name="kind"><option>Dossier</option><option>Registre</option><option>Déclaration</option><option>Transaction devnet</option></select></label><label class="wide">Note factuelle<textarea name="note" required></textarea></label><button>Sceller cette entrée</button></form>
+      <p id="empty">Aucune preuve déposée dans ce navigateur.</p><ol id="evidence-list"></ol><button id="export" class="secondary">Exporter le registre</button>
+    </section>
+    <section class="columns"><article><h2>Contradiction</h2><p>Chaque motif proposé doit pouvoir être réfuté. Un verdict ambigu reste « non établi ». Le registre ne transforme ni récit, ni promesse, ni intention en fait.</p></article><article><h2>$MIND devnet</h2><p>Une transaction n’est comptée qu’après lecture sur Solana devnet, succès confirmé et présence du mint attendu. Le vérificateur se trouve dans <code>scripts/check-devnet.mjs</code>.</p></article></section>
+  </main><footer>Videre nexum est intellegere — voir le lien, puis chercher ce qui pourrait le rompre.</footer><script type="module" src="app.js"></script>
+</body></html>

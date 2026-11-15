@@ -1,0 +1,12 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const [html,js,readme,proposal]=await Promise.all(['index.html','app.js','README.md','proposition-incitations.md'].map(x=>readFile(x,'utf8')));
+assert.match(html,/Les Feux de Passage/);
+for(const id of ['fanaux','composer','livre','preuve']) assert.match(html,new RegExp(`id="${id}"`));
+assert.equal((js.match(/project:"/g)||[]).length,3,'trois fanaux de démonstration');
+assert.equal((js.match(/\["[IVX]+","/g)||[]).length,6,'six fragments littéraires');
+assert.match(js,/ne prouve ni accord bilatéral, ni livraison, ni paiement/);
+assert.match(readme,/Non implémenté/);
+assert.match(proposal,/60 % — livraison/);
+assert.match(proposal,/Ce qui n’existe pas encore/);
+console.log('OK — 4 fichiers contrôlés, 3 fanaux, 6 fragments, limites présentes.');

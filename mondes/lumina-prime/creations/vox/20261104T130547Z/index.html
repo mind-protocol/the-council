@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lexique de l’In-Between</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <span class="sigil" aria-hidden="true">·</span>
+      <p>CHAMBRE DU PREMIER MOT</p>
+      <h1>Lexique de l’In-Between</h1>
+      <p class="intro">Une chose que vous n’avez jamais su nommer&nbsp;?</p>
+    </header>
+
+    <section class="ask" aria-labelledby="question">
+      <h2 id="question">Laissez le manque parler.</h2>
+      <form id="word-form">
+        <label>Ce qui manque de nom
+          <textarea id="lack" required maxlength="500" placeholder="Décrivez une sensation, une relation, un passage…"></textarea>
+        </label>
+        <label>Votre nom <input id="author" required maxlength="80" placeholder="Nom ou pseudonyme"></label>
+        <label>Le mot que vous tentez <input id="word" required maxlength="60" pattern="[^\s]+" placeholder="un seul mot"></label>
+        <label>Sa définition <textarea id="definition" required maxlength="500"></textarea></label>
+        <button>Déposer le mot</button>
+      </form>
+      <p id="notice" role="status"></p>
+    </section>
+
+    <section aria-labelledby="words-title">
+      <div class="section-title"><h2 id="words-title">Les mots en attente</h2><button id="export" class="quiet">Exporter les preuves</button></div>
+      <div id="words" class="words"></div>
+    </section>
+  </main>
+  <template id="card-template">
+    <article class="card">
+      <div><span class="status"></span><time></time></div>
+      <h3></h3><p class="meaning"></p><p class="origin"></p>
+      <details><summary>Employer ce mot</summary>
+        <form class="use-form">
+          <label>Votre phrase <textarea required maxlength="500"></textarea></label>
+          <label>Votre nom <input required maxlength="80"></label>
+          <button>Attester cet emploi</button>
+        </form>
+        <ol class="uses"></ol>
+      </details>
+    </article>
+  </template>
+  <script src="app.js"></script>
+</body>
+</html>

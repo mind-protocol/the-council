@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boucle PNJPJ ↔ MJ — Le Conseil</title>
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:dark;font:16px/1.55 system-ui;background:#13171d;color:#e5e9ef}body{max-width:1050px;margin:auto;padding:24px}header{position:sticky;top:0;background:#13171df5;padding:12px 0;border-bottom:1px solid #39414e;z-index:1}h1{font-size:1.5rem;margin:0}a{color:#a9c8ff}p{margin:.4em 0}select,button,input{background:#202832;color:inherit;border:1px solid #586575;border-radius:6px;padding:8px;margin:6px 8px 6px 0}article{border:1px solid #39414e;border-left:4px solid #6ea3dc;border-radius:9px;padding:16px;margin:14px 0;background:#1b222b}article[data-genre="retour"]{border-left-color:#d3a55e}article[data-genre="coordination"]{border-left-color:#ad8cdc}article[data-genre="erreur"]{border-left-color:#e78484}.meta{color:#b5c3d5;font-size:.84rem}.texte,pre{white-space:pre-wrap;overflow-wrap:anywhere}pre{font:inherit;font-size:.88rem}summary{cursor:pointer;color:#b5c3d5}#etat{color:#b5c3d5}#vide{padding:30px 0}label{display:inline-block}button{cursor:pointer}#anciens{display:block}
+</style>
+<header><a href="/admin">← Régie</a><h1>Boucle PNJPJ ↔ MJ</h1>
+<p>Actions, retours des MJ et coordination entre MJ, dans un fil commun.</p>
+<label>Personnage <input id="filtre" placeholder="Nom ou identifiant" type="search"></label>
+<label>Échanges <select id="genre"><option value="">Tous</option><option value="perception">Point de vue PNJPJ</option><option value="action">Actions</option><option value="reveil">Réveils MJ</option><option value="retour">Retours MJ</option><option value="coordination">Coordination MJ</option><option value="erreur">Erreurs</option><option value="interruption">Interruptions</option></select></label>
+<p id="etat" role="status" aria-live="polite">Chargement…</p></header>
+<button id="anciens" hidden>Charger les échanges précédents</button>
+<p id="vide" hidden>Pas encore d’échange enregistré. Les prochains passages de la boucle apparaîtront ici.</p>
+<main id="fil" aria-label="Fil chronologique de la boucle"></main>
+<script>
+'use strict';
+const items=new Map(), fil=document.querySelector('#fil'), etat=document.querySelector('#etat');
+let debut=0,curseur=0,occupe=false,initialise=false;
+const noms={perception:'Point de vue PNJPJ',action:'Action',reveil:'Réveil MJ',retour:'Retour MJ',coordination:'Coordination MJ',erreur:'Erreur',interruption:'Interruption'};
+function noeud(tag,texte,classe){const e=document.createElement(tag);e.textContent=texte;if(classe)e.className=classe;return e;}
+function peindre(it){
+  const a=document.createElement('article');a.dataset.genre=it.genre;a.dataset.seq=it.seq;
+  a.dataset.recherche=[it.de,it.vers,it.texte].join(' ').toLocaleLowerCase('fr');
+  a.append(noeud('div',new Date(it.at).toLocaleString('fr-FR')+' · '+(noms[it.genre]||it.genre)+' · #'+it.seq,'meta'));
+  a.append(noeud('strong',it.de+' → '+it.vers));
+  if(it.genre==='reveil'){
+    const d=document.createElement('details');d.append(noeud('summary','Voir le message transmis au MJ'),noeud('div',it.texte,'texte'));a.append(d);
+  }else a.append(noeud('div',it.texte||'(Aucun texte de retour)','texte'));
+  const monde=it.donnees&&it.donnees.monde;
+  if(Array.isArray(monde)&&monde.length){const d=document.createElement('details');d.open=true;d.append(noeud('summary','Résultat visible dans le monde ('+monde.length+')'));for(const m of monde)d.append(noeud('div',m.texte||JSON.stringify(m,null,2),'texte'));a.append(d);}
+  const d=document.createElement('details');d.append(noeud('summary','Références et données'),noeud('pre',JSON.stringify(it.donnees,null,2)));a.append(d);
+  return a;
+}
+function filtrer(){const q=document.querySelector('#filtre').value.toLocaleLowerCase('fr'),g=document.querySelector('#genre').value;for(const a of fil.children)a.hidden=!!((g&&a.dataset.genre!==g)||(q&&!a.dataset.recherche.includes(q)));}
+document.querySelector('#filtre').oninput=filtrer;document.querySelector('#genre').onchange=filtrer;
+async function charger(anciens=false){
+  if(occupe)return;occupe=true;
+  const suivre=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-100, hauteur=document.documentElement.scrollHeight;
+  try{
+    const query=anciens?'?avant='+debut:initialise?'?apres='+curseur:'';
+    const r=await fetch('/admin/boucle'+query);const d=await r.json();if(!r.ok)throw Error(d.erreur||r.status);
+    const fragment=document.createDocumentFragment();for(const it of d.items)if(!items.has(it.seq)){items.set(it.seq,it);fragment.append(peindre(it));}
+    if(anciens)fil.prepend(fragment);else fil.append(fragment);
+    if(d.items.length){debut=debut?Math.min(debut,d.debut):d.debut;curseur=Math.max(curseur,d.curseur);}
+    initialise=true;filtrer();document.querySelector('#anciens').hidden=debut<=1;
+    document.querySelector('#vide').hidden=items.size!==0;etat.textContent=items.size+' échanges chargés · actualisation automatique';
+    if(anciens)window.scrollBy(0,document.documentElement.scrollHeight-hauteur);else if(suivre)window.scrollTo(0,document.documentElement.scrollHeight);
+    if(!anciens&&curseur<d.total)setTimeout(()=>charger(),100);
+  }catch(e){etat.textContent=e.message+' — nouvelle tentative dans 2 secondes';}finally{occupe=false;}
+}
+document.querySelector('#anciens').onclick=()=>charger(true);charger();setInterval(()=>charger(),2000);
+</script><script src="/modules/boucle-marco.js"></script></html>

@@ -204,11 +204,23 @@ def _reveiller(qui, modele=None, minutes=MINUTES, contexte_id=None,
     if contexte_id is not None:
         from agents.depeche.contexte_affaire import focaliser
         contexte = focaliser(contexte, contexte_id)
-    manuel = manuel_de(qui, mode="journee", contexte=contexte)
-    texte = mission(qui, brief, u"", contexte=contexte,
-                    contexte_id=contexte_id, ref=ref, billet_de=de)
+    manuel = manuel_de(qui, mode="discussion", contexte=contexte)
+    consigne = (
+        "Traite uniquement le billet reçu. Ne recommence pas une journée ni "
+        "une tournée de tes affaires. Vérifie les faits utiles et prépare "
+        "jusqu'à cinq actions stratégiques, avec des conditionnels si utiles. "
+        "Pour informer %s, donne l'objet et les termes de ta décision ; "
+        "ton MJ appliquera ce lot et écrira le dialogue. "
+        "Conserve le contexte et la ref de cet appel dans ton retour. "
+        "Un retour qui clôt la question ne demande ni merci, ni accusé, ni "
+        "reformulation, ni nouvelle recherche de la même information. "
+        "Si rien de nouveau ne change ta décision, garde le silence et termine."
+        % de)
+    texte = mission(qui, brief, consigne, contexte=contexte,
+                    contexte_id=contexte_id, ref=ref, billet_de=de,
+                    mode="discussion")
     rep = appeler(qui, manuel, texte, sid, modele, minutes, attendre=False,
-                  contexte_id=contexte_id, ref=ref)
+                  contexte_id=contexte_id, ref=ref, mode="discussion")
     # Le depart a pris : ce reveil a vu le canal qui l'a provoque. Un reveil
     # focalise ne consomme plus en silence les billets de tous les autres.
     chambre.marquer_lu(qui, de) if de else chambre.marquer_lus(qui)

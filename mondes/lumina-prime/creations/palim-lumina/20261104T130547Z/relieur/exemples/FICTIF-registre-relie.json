@@ -1,0 +1,100 @@
+{
+  "registre": "Gabarit de test",
+  "relie_le": "2026-11-04",
+  "relieur": "Palim",
+  "retenues": [
+    {
+      "id": "t-a",
+      "classe": "temoignage-direct",
+      "provenance": {
+        "type": "temoignage-direct",
+        "auteur": "auteur-fictif-A"
+      },
+      "periode": {
+        "debut": "2026-10-01",
+        "fin": "2026-10-03"
+      },
+      "empreinte": "9a5feb42b6e4e6425df437a38f89730be851a8ea6f9deb10249636d5a0530176"
+    },
+    {
+      "id": "t-b",
+      "classe": "relais",
+      "provenance": {
+        "type": "relais",
+        "auteur": "auteur-fictif-B"
+      },
+      "periode": {
+        "debut": "2026-10-07",
+        "fin": "2026-10-08"
+      },
+      "empreinte": "5969f80156cbc77b360f9d5bd989a526c822390cc82f0b9c3eda888a909a0886"
+    },
+    {
+      "id": "t-c",
+      "classe": "inconnue",
+      "provenance": {
+        "type": "mystere"
+      },
+      "periode": null,
+      "empreinte": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "par_provenance": {
+    "temoignage-direct": [
+      "t-a"
+    ],
+    "copie": [],
+    "relais": [
+      "t-b"
+    ],
+    "inconnue": [
+      "t-c"
+    ]
+  },
+  "ecartees": [
+    {
+      "id": "t-sans",
+      "motif": "aucun consentement"
+    },
+    {
+      "id": "t-retire",
+      "motif": "retrait demandé par l'auteur"
+    }
+  ],
+  "contradictions": [
+    {
+      "sujet": "salle-test",
+      "cle": "ouverte_le",
+      "versions": [
+        {
+          "contribution": "t-a",
+          "valeur": "2026-10-02",
+          "provenance": "temoignage-direct"
+        },
+        {
+          "contribution": "t-b",
+          "valeur": "2026-10-03",
+          "provenance": "relais"
+        }
+      ],
+      "decision": "Aucune version retenue par le relieur. Toutes restent visibles."
+    }
+  ],
+  "trous": [
+    {
+      "debut": "2026-10-04",
+      "fin": "2026-10-06",
+      "decision": "Place laissée vide."
+    },
+    {
+      "debut": "2026-10-09",
+      "fin": "2026-10-10",
+      "decision": "Place laissée vide."
+    }
+  ],
+  "alertes": [
+    "t-c : provenance non déclarée — conservée et signalée.",
+    "t-c : auteur absent.",
+    "Non datées, hors calcul des trous : t-c."
+  ]
+}

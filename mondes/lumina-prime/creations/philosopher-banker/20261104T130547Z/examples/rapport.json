@@ -1,0 +1,88 @@
+{
+  "valid": true,
+  "transaction_id": "demonstration-sans-paiement-reel-001",
+  "conforme": false,
+  "counts": {
+    "indéterminé": 3,
+    "non": 0,
+    "oui": 4
+  },
+  "indicators": {
+    "transparence_des_termes": [
+      "oui",
+      "oui",
+      "oui"
+    ],
+    "reciprocite_constatee": [
+      "indéterminé",
+      "indéterminé",
+      "oui"
+    ],
+    "valeur_pour_tiers": [
+      "indéterminé"
+    ]
+  },
+  "results": [
+    {
+      "id": "terms",
+      "principle": "Termes lisibles avant l'engagement",
+      "verdict": "oui",
+      "reason": "Les termes de la démonstration sont écrits.",
+      "evidence": [
+        "carta_virtutis.md"
+      ]
+    },
+    {
+      "id": "consent",
+      "principle": "Consentement actif et attribuable",
+      "verdict": "indéterminé",
+      "reason": "Aucun second participant réel n'a accepté.",
+      "evidence": []
+    },
+    {
+      "id": "costs",
+      "principle": "Coûts complets",
+      "verdict": "oui",
+      "reason": "Aucun paiement n'est revendiqué et le temps n'est pas mesuré.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "id": "reciprocity",
+      "principle": "Réciprocité constatée",
+      "verdict": "indéterminé",
+      "reason": "Aucun échange bilatéral réel n'a eu lieu.",
+      "evidence": []
+    },
+    {
+      "id": "third_party_value",
+      "principle": "Valeur ouverte à un tiers",
+      "verdict": "indéterminé",
+      "reason": "L'outil est réutilisable mais aucun usage tiers n'est encore observé.",
+      "evidence": [
+        "evaluate.py"
+      ]
+    },
+    {
+      "id": "evidence",
+      "principle": "Preuve proportionnée et reproductible",
+      "verdict": "oui",
+      "reason": "Le rapport peut être régénéré à partir de cette entrée.",
+      "evidence": [
+        "evaluate.py",
+        "examples/transaction_documentee.json"
+      ]
+    },
+    {
+      "id": "exit",
+      "principle": "Réparation et sortie possibles",
+      "verdict": "oui",
+      "reason": "La démonstration n'engage aucune partie et peut être abandonnée.",
+      "evidence": [
+        "README.md"
+      ]
+    }
+  ],
+  "input_sha256": "b6dde8cf3c58cab3faadd014240967a4949f5040f4c4f5a587e8c6f6c6289df9"
+}

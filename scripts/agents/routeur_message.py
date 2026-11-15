@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""ROUTEUR MESSAGE — une parole va aux habitants physiquement présents.
+"""ROUTEUR MESSAGE — chaque message joueur passe une fois par le narrateur.
 
-La pièce est déjà une adresse. À la minute du joueur, ``presence.resoudre``
-dit qui partage réellement sa salle ; chaque habitant reçoit alors les mots
-exacts par le canal canonique de la paire, et l'écriture le réveille.
+Les dialogues et réponses ciblées suivent le même chemin que les gestes.
+Le narrateur reçoit les mots exacts et leur destinataire éventuel ; le routeur
+ne les distribue pas aux habitants de la pièce.
 
 Les gestes et les modes de régie restent du ressort du MJ. Jump conserve sa
 préparation dédiée. Aucun classement d'affaire ni appel de sélection ne se
@@ -19,8 +19,12 @@ from etat.expose import tables
 from temps.expose import presence
 
 
-RACINE = os.path.dirname(os.path.dirname(os.path.dirname(
-    os.path.abspath(__file__))))
+import racines
+
+# `.agents-runtime/` est un dossier de travail du DEPOT : les recus de
+# routage ne suivent pas le monde joue.
+RACINE = racines.DEPOT
+ETAT = racines.etat()
 SORTIES = os.path.join(RACINE, ".agents-runtime", "routages")
 
 
@@ -32,7 +36,7 @@ def est_une_parole(action):
 
 def action_par_ref(personnage, ref):
     """Retrouve l'unique pièce d'inbox portant ``ref``."""
-    dossier = os.path.join(RACINE, "etat", "inbox", str(personnage))
+    dossier = os.path.join(ETAT, "inbox", str(personnage))
     trouves = []
     if os.path.isdir(dossier):
         for nom in sorted(os.listdir(dossier)):
@@ -132,8 +136,22 @@ def _router_mj(personnage, ref, action, modele=None):
     routage = {
         "ref": ref,
         "decision": "direct",
-        "consigne": "Cette action arrive directement du joueur, sans sélection intermédiaire.",
+        "destinataire_id": action.get("destinataire_id"),
+        "consigne": ("Cette action arrive directement du joueur, sans sélection intermédiaire. "
+                     "Aucun habitant n'a reçu ce message par le routeur. "
+                     "S'il porte un destinataire_id, le joueur s'adresse à cette personne seule."),
     }
+    if est_une_parole(action):
+        routage["transmission_pnj"] = {
+            "de": str(personnage), "ref": str(ref),
+            "texte_exact": str(action.get("texte") or ""),
+            "destinataire_id": action.get("destinataire_id"),
+        }
+        routage["consigne"] += (
+            " Joue la réponse dialoguée selon les fiches, connaissances et décisions "
+            "stratégiques. Ne lance pas un PNJPJ pour obtenir ses mots. "
+            "Si une incohérence touche le domaine d'un autre MJ, ouvre un conflit "
+            "avec scripts/coordonner_mj.py : son réveil ciblé est asynchrone.")
     resultat = mj.appeler_mj(personnage, "", "JOUEUR", modele=modele,
                              refs=[ref], routage=routage)
     return {"mode": str(action.get("mode") or action.get("type") or "action"),
@@ -141,28 +159,12 @@ def _router_mj(personnage, ref, action, modele=None):
                    "resultat": str(resultat or "")[-500:]}}
 
 
-def _router_parole(personnage, ref, action, modele=None):
-    from agents import billet
-    texte = str(action.get("texte") or "")
-    presents = gens_presents(personnage)
-    retours = []
-    for homme in presents:
-        try:
-            canal, reveil = billet.ecrire(
-                personnage, homme, texte, modele=modele, ref=ref)
-            retours.append({"homme": homme, "canal": canal,
-                            "reveil": reveil, "servi": True})
-        except Exception as exc:
-            retours.append({"homme": homme, "servi": False,
-                            "erreur": "%s: %s" %
-                                      (type(exc).__name__, str(exc))})
-    return {"mode": "parole", "presents": presents, "hommes": retours,
-            "mj": {"appele": False}}
-
-
 def router_ref(personnage, ref, modele=None):
     """Route une ref d'inbox et conserve un reçu hors fiction."""
     chemin_action, action = action_par_ref(personnage, ref)
+    from agents import boucle_fil
+    boucle_fil.consigner(os.path.dirname(ETAT), 'action', personnage, 'mj-' + personnage,
+                        action.get('texte', ''), action, cle='action:' + str(personnage) + ':' + str(ref))
     sortie = chemin_sortie(personnage, ref)
     document = {
         "version": "routage-presence/1",
@@ -175,11 +177,6 @@ def router_ref(personnage, ref, modele=None):
         if mode == "jump":
             document["routage"] = _router_jump(personnage, ref, action,
                                                  modele=modele)
-        elif est_une_parole(action):
-            document["routage"] = _router_parole(personnage, ref, action,
-                                                   modele=modele)
-            if any(r.get("servi") for r in document["routage"]["hommes"]):
-                os.remove(chemin_action)
         else:
             document["routage"] = _router_mj(personnage, ref, action,
                                                modele=modele)

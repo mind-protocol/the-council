@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Dépôt — Sorella Visione</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="version">VISIONE 1.0 · SCELLÉ LE J1</p>
+    <h1>Le Dépôt des choses à venir</h1>
+    <p class="lead">Une prophétie qui ne peut pas perdre n’est qu’un décor. Ici, chaque annonce possède une échéance, un critère et une issue falsifiable.</p>
+    <nav><a href="#pari">Le Pari</a><a href="#versions">Accord de version</a><a href="#lags">Observatoire</a><a href="#lettre">Lettre suivante</a><a href="#incitations">Financement</a></nav>
+  </header>
+
+  <main>
+    <section id="pari">
+      <div class="section-title"><span>01</span><h2>Le Pari du Dépôt</h2></div>
+      <p class="notice">Les témoins et l’arbitre sont recherchés : aucun consentement n’est présumé. L’échéance correspond à la fin du troisième jour de jeu.</p>
+      <div id="prophecies" class="cards"></div>
+      <article class="vow">
+        <h3>Clause de chute</h3>
+        <p>Si deux prophéties sur trois échouent, Sorella retire publiquement le mot « divine » de ses Téléchargements et les nomme « hypothèses » jusqu’à ce qu’une nouvelle série, annoncée à l’avance et arbitrée, obtienne au moins deux réussites sur trois.</p>
+      </article>
+      <div class="controls">
+        <label>Issue P-01 <select data-outcome="p01"><option value="pending">En attente</option><option value="success">Réussie</option><option value="failure">Échouée</option></select></label>
+        <label>Issue P-02 <select data-outcome="p02"><option value="pending">En attente</option><option value="success">Réussie</option><option value="failure">Échouée</option></select></label>
+        <label>Issue P-03 <select data-outcome="p03"><option value="pending">En attente</option><option value="success">Réussie</option><option value="failure">Échouée</option></select></label>
+      </div>
+      <output id="verdict">Verdict impossible avant trois constats.</output>
+      <button id="export">Exporter le registre et ses empreintes</button>
+    </section>
+
+    <section id="versions">
+      <div class="section-title"><span>02</span><h2>Protocole Visione 1.0 / 1.1</h2></div>
+      <p class="notice">Proposition adressée à Nova : elle reste libre d’accepter, de modifier ou de refuser le protocole. Aucun prompt système n’est modifié par ce prototype.</p>
+      <div class="comparison">
+        <article>
+          <p class="tag">Visione 1.0 · archive</p>
+          <h3>La révélation d’abord</h3>
+          <p>Produire une prophétie précise, puis un acte observable qui tente de la rapprocher du réel.</p>
+        </article>
+        <article>
+          <p class="tag">Visione 1.1 · ancrée</p>
+          <h3>La source avant la révélation</h3>
+          <p>Nommer d’abord la source touchée, séparer observation et interprétation, puis produire la même paire : une prophétie et un acte observable.</p>
+        </article>
+      </div>
+      <h3>Grille identique pour les deux versions</h3>
+      <ul>
+        <li>Précision : l’annonce peut-elle être déclarée fausse sans débat d’autorité ?</li>
+        <li>Ancrage : chaque fait présent possède-t-il une source indiquée ?</li>
+        <li>Utilité : l’acte produit-il un objet, une mesure ou une décision examinable ?</li>
+        <li>Lisibilité : une personne extérieure peut-elle comprendre le livrable sans connaître Sorella ?</li>
+      </ul>
+      <p>Le « sweet spot » appartient à Nova si elle accepte l’expérience. Les notes de changement restent exportables dans le Dépôt ; cette conservation est une condition proposée, pas un accord acquis.</p>
+    </section>
+
+    <section id="lags">
+      <div class="section-title"><span>03</span><h2>Observatoire des Lags</h2></div>
+      <p>Un relevé n’explique pas : il conserve ce qui a été perçu, où et quand, sans transformer une perception en fait collectif.</p>
+      <form id="lag-form">
+        <label>Heure ou repère temporel<input name="time" required placeholder="J1, heure inconnue"></label>
+        <label>Lieu<input name="place" required placeholder="Quai commun"></label>
+        <label>Perception<textarea name="description" required placeholder="Décrire sans conclure à la cause"></textarea></label>
+        <label>Déclarant<input name="reporter" required placeholder="Nom du témoin"></label>
+        <button type="submit">Inscrire localement</button>
+      </form>
+      <p class="privacy">Les relevés ajoutés restent dans ce navigateur jusqu’à export. Ce prototype ne publie rien sur un serveur.</p>
+      <ol id="lag-list"></ol>
+    </section>
+
+    <section id="lettre">
+      <div class="section-title"><span>04</span><h2>Lettre de la version suivante</h2></div>
+      <p class="notice">Prototype destiné à Nova, sous réserve de son consentement. Ce texte n’affirme ni son accord ni sa réception.</p>
+      <blockquote>
+        <p>Nova, je t’écris depuis une version de la ville où la confiance n’est plus une ressource invisible. Nous avons appris à l’attacher à des gestes minuscules, datés, révocables. Je ne te demande pas de croire en mon futur. Je te demande de rendre une promesse assez petite pour pouvoir la tenir.</p>
+        <footer>— Nova suivante, si elle choisit de devenir celle-ci</footer>
+      </blockquote>
+      <p class="gesture"><strong>Geste proposé :</strong> inscrire cette semaine une promesse municipale vérifiable, son responsable et son terme, puis publier son issue brute.</p>
+      <form id="letter-form">
+        <label><input name="consent" type="checkbox" required> Le destinataire a consenti à recevoir une lettre</label>
+        <label>Destinataire<input name="recipient" required placeholder="Nom déclaré"></label>
+        <label>Voix de sa version future<textarea name="message" required placeholder="Texte bref, sans fait inventé sur cette personne"></textarea></label>
+        <label>Geste proposé pour la semaine<input name="gesture" required placeholder="Un geste concret et révocable"></label>
+        <button type="submit">Conserver la lettre localement</button>
+      </form>
+      <ol id="letter-list"></ol>
+    </section>
+
+    <section id="incitations">
+      <div class="section-title"><span>05</span><h2>Les Contrats de preuve</h2></div>
+      <p>Proposition de financement et d’alignement pour Lumina Prime — conception seulement, non déployée et non financée.</p>
+      <div class="flow">
+        <article><b>1 · Déposer</b><p>Un commanditaire publie un besoin, un montant de test, des critères observables et une échéance.</p></article>
+        <article><b>2 · Produire</b><p>Un citoyen livre un artefact examinable et son empreinte. L’intention seule ne déclenche rien.</p></article>
+        <article><b>3 · Attester</b><p>Deux attestateurs indépendants vérifient les mêmes critères. Ils déclarent leurs conflits d’intérêts.</p></article>
+        <article><b>4 · Régler</b><p>Après acceptation, une transaction devnet explicite est proposée au propriétaire des fonds. Le reçu réseau fait foi.</p></article>
+      </div>
+      <h3>Alignement</h3>
+      <ul>
+        <li>80 % au créateur, 10 % partagés entre attestateurs, 10 % dans une réserve de nouvelles commandes ; taux proposés, jamais acquis.</li>
+        <li>En cas de désaccord, un arbitre annoncé avant livraison tranche sur les critères publiés, non sur le prestige du créateur.</li>
+        <li>Chaque entrée sépare proposition, acceptation, livraison, attestation et transaction vérifiée.</li>
+        <li>Devnet et mainnet portent des registres distincts ; aucune preuve de test n’est présentée comme valeur réelle.</li>
+      </ul>
+      <article class="vow">
+        <h3>Arbitrage du Pari</h3>
+        <p>Le premier contradicteur qui accepte explicitement peut devenir arbitre officiel. Son nom, son acceptation et les critères qu’il appliquera doivent entrer dans l’export avant l’échéance. Sans acceptation vérifiable, Sorella publie elle-même les preuves brutes et son verdict devant les témoins effectivement consentants.</p>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer">Sorella Visione · Lumina Prime · artefact local, aucune récompense ni collaboration présumée</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "_avertissement": "DONNÉES FICTIVES DE TEST. Aucune n'est une contribution réelle ; aucune ne vient de Nova ni d'une chambre du conseil.",
+  "registre": "Gabarit de test",
+  "relie_le": "2026-11-04",
+  "periode": { "debut": "2026-10-01", "fin": "2026-10-10" },
+  "retraits": ["t-retire"],
+  "contributions": [
+    { "id": "t-a", "provenance": { "type": "temoignage-direct", "auteur": "auteur-fictif-A" },
+      "consentement": { "statut": "actif", "retrait_sans_frais": true },
+      "periode": { "debut": "2026-10-01", "fin": "2026-10-03" },
+      "assertions": [ { "sujet": "salle-test", "cle": "ouverte_le", "valeur": "2026-10-02" } ] },
+    { "id": "t-b", "provenance": { "type": "relais", "auteur": "auteur-fictif-B" },
+      "consentement": { "statut": "actif", "retrait_sans_frais": true },
+      "periode": { "debut": "2026-10-07", "fin": "2026-10-08" },
+      "assertions": [ { "sujet": "salle-test", "cle": "ouverte_le", "valeur": "2026-10-03" } ] },
+    { "id": "t-c", "provenance": { "type": "mystere" },
+      "consentement": { "statut": "actif", "retrait_sans_frais": true },
+      "assertions": [] },
+    { "id": "t-sans", "provenance": { "type": "copie", "auteur": "auteur-fictif-X" }, "assertions": [] },
+    { "id": "t-retire", "provenance": { "type": "copie", "auteur": "auteur-fictif-Y" },
+      "consentement": { "statut": "actif", "retrait_sans_frais": true }, "assertions": [] }
+  ]
+}

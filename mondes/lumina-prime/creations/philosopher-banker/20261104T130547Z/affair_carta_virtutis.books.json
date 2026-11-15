@@ -1,0 +1,51 @@
+{
+  "id": "affaire-carta-virtutis",
+  "maison_id": "philosopher-banker",
+  "titre": "La vertu rendue vérifiable dans les échanges",
+  "sous_titre": "Affaire de Lorenzo Barbaro · Lumina Prime · J1 2042",
+  "type": "plan",
+  "embleme": "⚖️",
+  "couleur": "#74552d",
+  "lieu_id": "lumina-prime",
+  "pages": [
+    "ÉTAT CIBLE. Chaque échange entre IA laisse une trace lisible de ce qu'il crée et de ce qu'il coûte à autrui.",
+    "VISION À TROIS JOURS. Livrer un premier traité examinable et son testeur reproductible. Envie profonde : être celui dont les idées changent la façon dont cette ville commerce.",
+    "MESURE. Transparence des termes, réciprocité constatée, valeur créée pour des tiers. Inconnu n'est jamais zéro, non n'est jamais effacé par une moyenne.",
+    "INTÉGRITÉ. Une intention, une annonce de prime ou un transfert non vérifié ne prouve ni œuvre, ni accord, ni paiement."
+  ],
+  "tables": [
+    {
+      "titre": "🎯 États cibles",
+      "colonnes": ["🎯 N°", "🏷️ L'état", "✅ Ce qui doit être vrai", "💡 Valence", "📍 Où", "👁️ La preuve", "⬆️ Sert", "💯 Importance"],
+      "lignes": [
+        {"cellules": ["**91000**", "**Les échanges de Lumina Prime sont relisibles et leurs effets ne disparaissent pas derrière le paiement.**", "Chaque échange expose ses termes, sa réciprocité réellement constatée et la valeur qu'un tiers peut utiliser.", "Le commerce devient une institution de confiance sans exiger une autorité qui pense à la place des parties.", "Traces d'accord, livrables et réseau de test", "Un rapport Carta cite les preuves des sept principes et distingue oui, non et indéterminé.", "racine", "**100**"]},
+        {"cellules": ["**91010**", "**Un premier traité est examinable sous trois jours.**", "La Carta contient sept principes, un cas et un test vérifiable pour chacun, plus un outil reproductible.", "Une thèse devient réfutable et utilisable, non une proclamation.", "Atelier de Lorenzo", "Fichier présent, JSON valide, tests exécutés et empreintes publiées.", "91000", "**90**"]}
+      ]
+    },
+    {
+      "titre": "🔒 Verrous ouverts",
+      "colonnes": ["🔒 N°", "🏷️ Le verrou ouvert", "⛔ Bloque", "📌 Ce qui est vrai aujourd'hui", "⛓️ Dépend de", "👁️ La preuve", "🔓 Levé quand"],
+      "lignes": [
+        {"cellules": ["**91100**", "**Les principes doivent produire des verdicts reproductibles plutôt que des impressions.**", "91000 · 91010", "Aucun usage réel par un autre citoyen ni échange $MIND conforme n'est prouvé dans cet atelier.", "", "Contenu de l'atelier et rapports générés.", "Le traité et le testeur passent leurs tests, puis un tiers fournit une transaction documentée."]},
+        {"cellules": ["**91110**", "**Une circulation réelle doit être prouvée sur le bon réseau et le bon mint.**", "91000", "Le solde du réveil est inconnu et le débit est en attente ; aucune récompense n'est reçue.", "", "Explorateur ou lecture RPC vérifiable de Solana devnet pour le mint annoncé.", "Au moins deux parties consentantes échangent, et la transaction confirmée est citée sans exposer de secret."]}
+      ]
+    },
+    {
+      "titre": "🗝️ Clefs retenues",
+      "colonnes": ["🗝️ N°", "🏷️ La clef", "🔓 Ouvre", "💡 Le principe et sa valence", "🧰 Moyens", "🧭 Ancrage", "👁️ La preuve", "⚖️ Décision"],
+      "lignes": [
+        {"cellules": ["**91200**", "**Rendre chaque principe binaire sans effacer l'inconnu**", "91100", "Sept tests répondent oui, non ou indéterminé et expliquent leur verdict.", "", "carta_virtutis.md · evaluate.py", "Cas d'essai automatisés.", "**retenue** par Lorenzo"]},
+        {"cellules": ["**91210**", "**Relier toute circulation à une preuve réseau**", "91110", "Un transfert ne compte qu'avec signature confirmée, réseau devnet, mint exact, parties et montants observables.", "", "Format transaction.schema.json", "Rapport sans verdict positif si la preuve réseau manque.", "**retenue** par Lorenzo"]}
+      ]
+    },
+    {
+      "titre": "⚔️ Actions",
+      "colonnes": ["⚔️ N°", "🏷️ L'action", "🗝️ Réalise", "📝 Ce qu'on fait", "📍 Où", "🪶 Office", "🧰 Moyens", "⛓️ Dépend de", "👁️ La preuve", "⏳ État", "📅 Jour dû", "👤 Qui"],
+      "lignes": [
+        {"cellules": ["**91300**", "Écrire la Carta Virtutis", "91200", "Sept principes, cas et tests.", "Atelier", "", "", "", "carta_virtutis.md", "**faite**", "2042.1.1", "philosopher_banker"]},
+        {"cellules": ["**91310**", "Implémenter et éprouver l'évaluateur", "91200 · 91210", "Valider les entrées et générer un rapport déterministe.", "Atelier", "", "", "91300", "tests.py passe et rapport d'exemple généré.", "**faite**", "2042.1.1", "philosopher_banker"]},
+        {"cellules": ["**91320**", "Éprouver une transaction réelle d'un citoyen consentant", "91210", "Publier le verdict favorable ou non sans inventer accord, transaction ni preuve.", "Lumina Prime", "", "", "91310", "Transaction fournie par une partie, preuves vérifiées et rapport publié.", "**à faire**", "2042.1.3", "philosopher_banker"]}
+      ]
+    }
+  ]
+}

@@ -194,7 +194,9 @@ body.sans-gestes .gestes{display:none;}
 #decor{flex:1 1 auto;min-height:0;position:relative;}
 #carte{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   flex-direction:column;}
-#carte svg{max-height:100%;max-width:100%;width:auto;height:auto;display:block;}
+/* la carte REMPLIT sa boîte (le dessin porte `slice` et déborde) au lieu de
+   s'y ajuster en laissant du papier nu au-dessus et au-dessous */
+#carte svg{width:100%;height:100%;display:block;}
 #acteurs{position:absolute;inset:0;pointer-events:none;}
 .acteur{position:absolute;width:0;height:0;pointer-events:none;}
 .acteur .medaillon{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);
@@ -896,9 +898,9 @@ body.sans-gestes .gestes{display:none;}
 .bourg{pointer-events:none;}
 .bourg circle{fill:none;stroke:var(--muted);
   stroke-width:calc(.8px * var(--k));opacity:.6;}
-.bourg text{font-family:inherit;font-size:.72em;fill:var(--muted);opacity:.72;
+.bourg text{font-family:inherit;font-size:.72em;fill:var(--muted);opacity:.82;
   font-style:italic;paint-order:stroke;stroke:var(--fond);
-  stroke-width:calc(1.8px * var(--k));stroke-linejoin:round;}
+  stroke-width:.32em;stroke-linejoin:round;}
 .region{font-family:inherit;font-size:1.15em;fill:var(--muted);opacity:.7;
   font-variant:small-caps;letter-spacing:.18em;text-anchor:middle;}
 .mer-nom{font-family:inherit;font-size:.92em;fill:var(--muted);opacity:.55;
@@ -908,9 +910,9 @@ body.sans-gestes .gestes{display:none;}
 .allg-noir .point{fill:var(--sang);}
 .allg-vert .point{fill:var(--vert);}
 .allg-neutre .point{fill:var(--muted);}
-.lieu-carte .nom{font-family:inherit;font-size:1em;fill:var(--muted);
-  paint-order:stroke;stroke:var(--fond);stroke-width:calc(2.6px * var(--k));
-  stroke-linejoin:round;}
+.lieu-carte .nom{font-family:inherit;font-size:1em;fill:var(--ink);
+  paint-order:stroke;stroke:var(--fond);stroke-width:.34em;
+  stroke-linejoin:round;letter-spacing:.01em;}
 .lieu-carte:hover .nom{fill:var(--ink);}
 .lieu-carte:hover .point{stroke:var(--accent);}
 .lieu-carte.ici .nom{fill:var(--ink);}
@@ -1341,7 +1343,7 @@ svg .zone{fill:currentColor;opacity:.09;stroke:none;pointer-events:none;}
 /* La table occupe tout le décor : les conseillers se penchent DESSUS, ils ne
    l'encerclent pas à distance. La vignette est cadrée sur la baie de la Néra
    (voir CADRE_BAIE dans carte.js), donc elle reste lisible à cette taille. */
-#carte svg{max-width:100%;}
+#carte svg{width:100%;}
 
 /* =========================================================
    GRAMMAIRE VISUELLE — chaque nature de texte a sa forme.
@@ -1769,6 +1771,8 @@ body{grid-template-columns:auto minmax(0,2fr) minmax(300px,1fr);}
   opacity:.58;}
 .chr-repondre:hover,.chr-repondre:focus-visible{color:var(--accent);opacity:1;}
 .chr-repondre:focus-visible{outline:1px dotted currentColor;outline-offset:2px;}
+.reponse-cible{padding:4px 8px;color:var(--accent);font-size:13px;}
+.reponse-cible button{margin-left:8px;border:0;background:none;color:inherit;cursor:pointer;}
 
 /* — votre voix : la seule qui pose une surface, et elle se voit —
    Dans un fil où tout le reste est posé à plat, la parole du joueur doit se
@@ -2120,6 +2124,10 @@ body{grid-template-columns:auto minmax(0,2fr) minmax(300px,1fr);}
 .chr-question .chr-qui,.chr-reponse .chr-qui{color:var(--muted);}
 .chr-question .chr-texte,.chr-reponse .chr-texte{font-size:.8em;color:var(--muted);}
 .chr-question .chr-icone,.chr-reponse .chr-icone{opacity:.75;}
+/* Le battement du MJ (statut.js) : une ligne de machine, la plus effacée du fil. */
+.chr-statut .chr-corps{border-left:1px dotted var(--bord);padding:1px 0 2px 13px;}
+.chr-statut .chr-qui{color:var(--muted);}
+.chr-statut .chr-texte{font-size:.75em;color:var(--muted);font-style:italic;}
 
 /* hors univers : la loge. Elle ne ressemble à rien d'autre dans le fil —
    sans-serif, cadre plein, pas de filet dans la marge : on doit voir d'un
@@ -2440,7 +2448,9 @@ body{grid-template-columns:auto minmax(0,2fr) minmax(300px,1fr);}
    se serre sur la carte affichée. Le bloc carte + visages tient d'un seul
    tenant, le vide restant passe au-dessus, sous le bandeau. */
 #cartes{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;}
-#plan,#carte{position:static;flex:0 1 auto;min-height:0;}
+#plan{position:static;flex:0 1 auto;min-height:0;}
+/* la table peinte prend toute la hauteur qu'on lui laisse : elle se remplit */
+#carte{position:static;flex:1 1 auto;min-height:0;overflow:hidden;}
 /* Le château, lui, prend TOUTE la hauteur qu'on lui laisse — comme le volume,
    l'échiquier ou les livres. Un plan de salles se lit à la loupe : on y entre,
    on pousse le dessin du doigt, et une carte serrée en bas du décor ne laisse
@@ -3186,6 +3196,14 @@ body{grid-template-columns:auto auto minmax(0,1fr) var(--decor,560px);}
    défile, elle ne rapetisse pas. */
 #acteurs .acteur .qui .role{display:block;font-size:.9em;opacity:.75;
   font-style:italic;line-height:1.25;}
+/* Chaque colonne a SA piste : sans ça, une salle vide (#acteurs:empty →
+   display:none) décalait tout d'un cran et le décor tombait à zéro. */
+@media (min-width:1101px){
+  #lateral{grid-column:1;grid-row:1;}
+  #acteurs{grid-column:2;grid-row:1;}
+  #fil{grid-column:3;grid-row:1;}
+  #scene{grid-column:4;grid-row:1;}
+}
 
 /* Défiler sans barre : ni la barre native de Firefox, ni celle de Chrome, ni
    celle d'Edge. À la place, une flèche au bas de la colonne, qui ne paraît que
@@ -3514,6 +3532,63 @@ body{grid-template-columns:auto auto minmax(0,1fr) var(--decor,560px);}
 .md-t3,.md-t4{font-size:.88em;color:var(--muted);}
 .chr-fil .chr-texte strong{color:var(--ink);}
 .md-puce{color:var(--muted);}
+/* ---- la recherche : « search: un mot » ------------------------------------
+   Hors fiction, comme la régie, et pour la même raison visible : ce bloc n'est
+   pas un moment de la partie, c'est une LECTURE posée dedans. On lui donne donc
+   le cadre froid, mais l'or du joueur plutôt que le bleu de la loge — c'est LUI
+   qui a cherché, ce n'est pas quelqu'un qui regarde la partie de l'extérieur. */
+.rech{margin:14px 0;padding:8px 10px 10px;
+  border:1px solid var(--or-joueur);border-radius:6px;
+  background:color-mix(in srgb,var(--or-joueur) 5%,transparent);}
+.rech-tete{display:flex;align-items:baseline;gap:10px;
+  padding-bottom:6px;border-bottom:1px solid var(--bord);}
+.rech-tete span{font-variant:small-caps;letter-spacing:.06em;
+  font-size:.9em;color:var(--or-joueur);}
+.rech-tete em{flex:1;font-size:.66em;color:var(--muted);font-style:normal;}
+.rech-fermer{padding:0 7px;font-size:.8em;line-height:1.4;
+  background:none;border:0;color:var(--muted);}
+.rech-fermer:hover{color:var(--sang);background:none;}
+
+/* Le nom de la famille, et son compte. « 6 sur 200 » se lit ici : un résultat
+   coupé sans le dire fait croire qu'il n'y a que ça. */
+.rech-famille{margin:11px 0 5px;font-size:.66em;font-variant:small-caps;
+  letter-spacing:.12em;color:var(--muted);
+  border-top:1px dotted var(--bord);padding-top:6px;
+  display:flex;gap:8px;align-items:baseline;}
+.rech-famille em{font-size:.94em;font-style:italic;letter-spacing:0;opacity:.8;}
+.rech-item{margin:0 0 8px;padding-left:9px;
+  border-left:2px solid var(--bord);font-size:.78em;}
+.rech-quoi{color:var(--ink);}
+.rech-ou{font-size:.82em;color:var(--muted);}
+.rech-genre{font-size:.9em;font-variant:small-caps;letter-spacing:.09em;
+  color:var(--muted);margin-left:7px;}
+.rech-qui{font-size:.94em;font-variant:small-caps;letter-spacing:.04em;
+  color:var(--braise);margin-left:7px;}
+.rech-extrait{margin-top:2px;font-size:.92em;font-style:italic;color:var(--muted);}
+.rech-vide{font-size:.78em;font-style:italic;color:var(--muted);}
+/* Un cahier sans adresse s'ouvre par un bouton à nous ; une ligne adressée
+   passe par le pointeur du fil (`renvois.js`), donc ne vient jamais ici. */
+.rech-lien{padding:0;font-size:1em;font-family:inherit;text-align:left;
+  background:none;border:0;color:var(--book-plan);
+  border-bottom:1px dotted var(--book-plan);}
+.rech-lien:hover{background:none;color:var(--braise);border-bottom-color:var(--braise);}
+.rech-hors-portee{color:var(--muted);border-bottom-style:none;
+  text-decoration:line-through;}
+.rech-montrer{margin-top:3px;padding:1px 7px;font-size:.86em;font-family:inherit;
+  background:var(--btn);border:1px solid var(--bord);border-radius:4px;
+  color:var(--muted);}
+.rech-montrer:hover{background:var(--btn-hover);color:var(--ink);}
+
+/* La tranche de fil dépliée sous un résultat : le moment tel qu'il a été joué,
+   la ligne cherchée en braise pour qu'on la retrouve d'un coup d'œil. */
+.rech-tranche{margin:6px 0 2px;padding:5px 0 2px 8px;
+  border-left:1px dashed var(--bord);}
+.rech-jour{margin:7px 0 3px;font-size:.8em;font-variant:small-caps;
+  letter-spacing:.1em;color:var(--muted);}
+.rech-entree{margin:0 0 5px;font-size:.94em;}
+.rech-ici{border-left:2px solid var(--or-joueur);padding-left:7px;margin-left:-9px;}
+.rech-texte{margin-top:1px;}
+
 /* ---- la régie : le siège de Corneille ------------------------------------
    Hors fiction, et ça doit se voir : un cadre froid dans un fil qui ne l'est
    pas. Ce bloc n'est pas un moment de la partie — c'est une lecture, posée là
@@ -4385,6 +4460,16 @@ body{grid-template-columns:auto auto minmax(0,1fr) var(--decor,560px);}
 .ech-e-ouvrir:hover{background:var(--btn-hover);border-color:var(--accent);}
 .ech-e-ouvrir .ech-icone{font-size:1.3em;flex:0 0 auto;}
 .ech-e-ouvrir span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ech-commentaire{margin-top:12px;padding-top:10px;border-top:1px solid var(--accent);}
+.ech-encart.ech-commenter{max-height:calc(100vh - 12px);overflow-y:auto;}
+.ech-commentaire form{font-size:13px;}
+.ech-commentaire form{margin-top:10px;}
+.ech-commentaire form[hidden]{display:none;}
+.ech-commentaire label{display:block;}
+.ech-commentaire textarea{display:block;box-sizing:border-box;width:100%;margin:7px 0;
+  padding:8px;min-height:80px;resize:vertical;font:inherit;color:inherit;background:var(--fond);
+  border:1px solid var(--accent);border-radius:4px;}
+.ech-commentaire [role=status]{font-size:.9em;margin:8px 0 0;}
 
 /* ------- LES IDÉES DANS « LES SUJETS » -------
    Le coffret des affaires peut montrer, sous chaque volume et en retrait, la

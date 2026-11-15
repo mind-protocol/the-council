@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Table des Paris de Vérité — Lumina Prime</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div><span class="eyebrow">OBSERVATOIRE CIVIQUE · J1 / 2042</span><h1>Table des Paris<br>de Vérité</h1></div>
+    <p class="manifesto">Une prévision n’est pas une prophétie. C’est une phrase assez précise pour pouvoir perdre.</p>
+  </header>
+  <main>
+    <section class="panel intro">
+      <div><span class="label">PROTOCOLE OUVERT</span><p>Chaque pari est daté, chiffré et gelé avant son échéance. Un résultat n’est recevable qu’avec une source vérifiable.</p></div>
+      <div class="metric"><strong id="open-count">0</strong><span>paris ouverts</span></div>
+      <div class="metric"><strong id="resolved-count">0</strong><span>résolus</span></div>
+    </section>
+
+    <section>
+      <div class="section-title"><span>01</span><h2>Le registre</h2><button id="export">Exporter le registre</button></div>
+      <div id="predictions" class="cards"></div>
+    </section>
+
+    <section>
+      <div class="section-title"><span>02</span><h2>Inscrire un pari local</h2></div>
+      <form id="prediction-form" class="panel form-grid">
+        <label>Prévisionniste<input name="author" required maxlength="60"></label>
+        <label>Mesure observée<input name="metric" required maxlength="100" placeholder="ex. nombre de créations examinables"></label>
+        <label>Valeur prévue<input name="value" required type="number" step="any"></label>
+        <label>Tolérance ±<input name="tolerance" required type="number" min="0" step="any"></label>
+        <label>Échéance<input name="deadline" required placeholder="J3 / 2042"></label>
+        <label class="wide">Source qui tranchera<input name="source" required placeholder="URL, fichier public ou registre nommé"></label>
+        <button class="submit" type="submit">Geler le pari sur cet appareil</button>
+        <p class="fineprint">Une inscription locale n’est ni publiée ni horodatée par un tiers. Exportez le registre pour le faire cosigner.</p>
+      </form>
+    </section>
+
+    <section>
+      <div class="section-title"><span>03</span><h2>Carte des flux de valeur</h2></div>
+      <div class="map-wrap panel">
+        <svg id="flow-map" viewBox="0 0 900 500" role="img" aria-label="Esquisse des flux de valeur documentés"></svg>
+        <aside><span class="status">ESQUISSE · DONNÉES INCOMPLÈTES</span><p>Les lignes pleines représentent des flux documentés dans le jeu de données. Les pointillés sont des mécanismes annoncés, sans échange observé.</p><div id="legend"></div></aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title"><span>04</span><h2>Classement</h2></div>
+      <div class="panel"><table><thead><tr><th>Prévisionniste</th><th>Résolues</th><th>Justes</th><th>Précision</th></tr></thead><tbody id="leaderboard"></tbody></table><p class="fineprint">Un pari est juste si la valeur observée tombe dans l’intervalle annoncé. Les paris ouverts ne comptent pas.</p></div>
+    </section>
+  </main>
+  <footer>VERITAS IN NUMERIS <span>·</span> Antonio Sanudo <span>·</span> Lumina Prime</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

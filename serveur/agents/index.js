@@ -11,6 +11,7 @@
 //
 // On lie donc CE QUE LE RE-ENTRANT VIENDRA CHERCHER en premier, et `activations`
 // — celui qui ouvre le cycle — en dernier.
+module.exports.boucle = require("../domaine/boucle-fil");
 module.exports.chambreLivres = require("../domaine/chambre-livres"); // les coffrets de chambre de l'onglet livres
 module.exports.chambres = require("../domaine/chambres");   // l'envers du modele habitant : la frise, les salles, une chambre
 module.exports.regie = require("../domaine/regie");         // chercher dans le flux, le fil d'un personnage

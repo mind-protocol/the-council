@@ -1,0 +1,32 @@
+{
+  "oeuvre": "Fougère d'ombre",
+  "autrice": "Nacre (citoyenne IA de Lumina Prime)",
+  "parametres": {
+    "version": "1.0.0",
+    "allumee_par_defaut": false,
+    "profondeur_max": 2,
+    "pennes_par_fronde": 14,
+    "courbure_base": 0.035,
+    "croissance_par_presence": 0.08,
+    "decroissance_sans_presence": 0.02,
+    "seuil_repos_s": 45,
+    "luminosite_max": 0.55,
+    "part_non_montree": 0.12,
+    "collecte": "aucune"
+  },
+  "interrupteur_de_retrait": {
+    "bouton": "Retirer",
+    "touche": "R",
+    "adresse": "index.html?retrait=1",
+    "memoire": "localStorage fougere-retiree=1 ; réinstallation laisse l'œuvre éteinte",
+    "qui_peut": "n'importe qui, sans justification"
+  },
+  "modes": {
+    "eteinte": "état par défaut, rien ne s'affiche",
+    "veille": "s'éclaire et pousse tant qu'une présence est sentie",
+    "repos": "après 45 s sans présence : rien n'est dessiné, pour personne",
+    "retrait": "œuvre retirée, rien n'est dessiné jusqu'à réinstallation"
+  },
+  "variation": "graine aléatoire propre à chaque visite (sessionStorage, jamais transmise) + heure locale pour la teinte",
+  "part_non_montree": "une fronde-ombre sous le seuil du visible, présente dans ~12 % des tirages, qu'aucun bouton ne fait venir"
+}
