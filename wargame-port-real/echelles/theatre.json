@@ -1,0 +1,553 @@
+{
+  "_lisez_moi": "Configuration de l'échelle « théâtre » (la campagne, kilomètres et jours). Les données sont dans donnees/theatre/ (écrites par outils/export-theatre.py : ne pas les modifier ici).",
+  "id": "theatre",
+  "nom": "Le théâtre de la campagne",
+  "bouton": "Le théâtre",
+  "unites": {
+    "distance": "km",
+    "duree": "j"
+  },
+  "genre_fond": "theatre",
+  "genre_graphe": "liaisons",
+  "fichiers": {
+    "fond": "donnees/theatre/fond.json",
+    "reperes": "donnees/theatre/lieux.json",
+    "secteurs": "donnees/theatre/zones.json",
+    "graphe": "donnees/theatre/liaisons.json",
+    "types": "donnees/types-pions.json"
+  },
+  "facteur_zoom": 8,
+  "zoom_max": 40,
+  "cadre_ville": [
+    -110,
+    -90,
+    330,
+    260
+  ],
+  "bornes": [
+    -225,
+    -120,
+    445,
+    400
+  ],
+  "limite_ordres": 5,
+  "phases": {
+    "campagne": {
+      "nom": "La campagne",
+      "duree_tour_heures": 60,
+      "duree_tour_jours": 2.5,
+      "duree_tour_texte": "deux à trois jours",
+      "moments": [
+        "dès le début du tour",
+        "le premier jour",
+        "le deuxième jour",
+        "le troisième jour",
+        "à la tombée du dernier jour",
+        "au reçu du pli",
+        "quand la condition est remplie"
+      ]
+    }
+  },
+  "_vitesses": "En km par jour, reprises de donnees/theatre/liaisons.json. PROVISOIRE.",
+  "vitesses": {
+    "colonne": {
+      "km_par_jour": 22.0
+    },
+    "cavalerie": {
+      "km_par_jour": 45.0
+    },
+    "navires": {
+      "km_par_jour": 150.0
+    },
+    "dragon": {
+      "km_par_jour": 480.0
+    },
+    "agents": {
+      "km_par_jour": 35
+    }
+  },
+  "types_unite": {
+    "colonne": {
+      "nom": "Ost à pied",
+      "pluriel": "Osts"
+    },
+    "cavalerie": {
+      "nom": "Cavalerie",
+      "pluriel": "Cavalerie"
+    },
+    "navires": {
+      "nom": "Flotte",
+      "pluriel": "Flottes"
+    },
+    "dragon": {
+      "nom": "Dragon",
+      "pluriel": "Dragons"
+    },
+    "agents": {
+      "nom": "Réseau, plume et messagers",
+      "pluriel": "Réseaux"
+    },
+    "personne": {
+      "nom": "Personne",
+      "pluriel": "Personnes"
+    },
+    "defense": {
+      "nom": "Garnison",
+      "pluriel": "Garnisons"
+    }
+  },
+  "verbes": {
+    "campagne": {
+      "colonne": [
+        {
+          "id": "marcher",
+          "libelle": "Marcher vers",
+          "emoji": "🚶",
+          "fleche": "marche"
+        },
+        {
+          "id": "tenir",
+          "libelle": "Tenir",
+          "emoji": "✋",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-retrancher",
+          "libelle": "Se retrancher",
+          "emoji": "⛏️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "lever-hommes",
+          "libelle": "Lever des hommes",
+          "emoji": "🪖",
+          "fleche": "tenir"
+        },
+        {
+          "id": "fourrager",
+          "libelle": "Fourrager",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "assieger",
+          "libelle": "Assiéger",
+          "emoji": "🏰",
+          "fleche": "assaut"
+        },
+        {
+          "id": "embarquer",
+          "libelle": "Embarquer",
+          "emoji": "🚢",
+          "fleche": "marche"
+        },
+        {
+          "id": "ecrire-pli",
+          "libelle": "Écrire un pli",
+          "emoji": "✉️",
+          "fleche": "messager"
+        },
+        {
+          "id": "sommer-seigneur",
+          "libelle": "Sommer un seigneur",
+          "emoji": "📜",
+          "fleche": "messager"
+        },
+        {
+          "id": "negocier-ralliement",
+          "libelle": "Négocier un ralliement",
+          "emoji": "🤝",
+          "fleche": "messager"
+        },
+        {
+          "id": "activer-reseau",
+          "libelle": "Activer un réseau en ville",
+          "emoji": "🕸️",
+          "fleche": "messager"
+        },
+        {
+          "id": "monter-leurre",
+          "libelle": "Monter un leurre",
+          "emoji": "🎭",
+          "fleche": "feinte"
+        }
+      ],
+      "cavalerie": [
+        {
+          "id": "marcher",
+          "libelle": "Marcher vers",
+          "emoji": "🚶",
+          "fleche": "marche"
+        },
+        {
+          "id": "tenir",
+          "libelle": "Tenir",
+          "emoji": "✋",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-retrancher",
+          "libelle": "Se retrancher",
+          "emoji": "⛏️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "lever-hommes",
+          "libelle": "Lever des hommes",
+          "emoji": "🪖",
+          "fleche": "tenir"
+        },
+        {
+          "id": "fourrager",
+          "libelle": "Fourrager",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "assieger",
+          "libelle": "Assiéger",
+          "emoji": "🏰",
+          "fleche": "assaut"
+        },
+        {
+          "id": "embarquer",
+          "libelle": "Embarquer",
+          "emoji": "🚢",
+          "fleche": "marche"
+        },
+        {
+          "id": "ecrire-pli",
+          "libelle": "Écrire un pli",
+          "emoji": "✉️",
+          "fleche": "messager"
+        },
+        {
+          "id": "sommer-seigneur",
+          "libelle": "Sommer un seigneur",
+          "emoji": "📜",
+          "fleche": "messager"
+        },
+        {
+          "id": "negocier-ralliement",
+          "libelle": "Négocier un ralliement",
+          "emoji": "🤝",
+          "fleche": "messager"
+        },
+        {
+          "id": "activer-reseau",
+          "libelle": "Activer un réseau en ville",
+          "emoji": "🕸️",
+          "fleche": "messager"
+        },
+        {
+          "id": "monter-leurre",
+          "libelle": "Monter un leurre",
+          "emoji": "🎭",
+          "fleche": "feinte"
+        }
+      ],
+      "navires": [
+        {
+          "id": "faire-voile",
+          "libelle": "Faire voile vers",
+          "emoji": "⛵",
+          "fleche": "eau"
+        },
+        {
+          "id": "tenir-blocus",
+          "libelle": "Tenir le blocus",
+          "emoji": "⛓️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "escorter",
+          "libelle": "Escorter",
+          "emoji": "🛡️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "embarquer-troupe",
+          "libelle": "Embarquer une troupe",
+          "emoji": "🚢",
+          "fleche": "eau"
+        },
+        {
+          "id": "croiser",
+          "libelle": "Croiser",
+          "emoji": "🧭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "ecrire-pli",
+          "libelle": "Écrire un pli",
+          "emoji": "✉️",
+          "fleche": "messager"
+        },
+        {
+          "id": "sommer-seigneur",
+          "libelle": "Sommer un seigneur",
+          "emoji": "📜",
+          "fleche": "messager"
+        },
+        {
+          "id": "negocier-ralliement",
+          "libelle": "Négocier un ralliement",
+          "emoji": "🤝",
+          "fleche": "messager"
+        },
+        {
+          "id": "activer-reseau",
+          "libelle": "Activer un réseau en ville",
+          "emoji": "🕸️",
+          "fleche": "messager"
+        },
+        {
+          "id": "monter-leurre",
+          "libelle": "Monter un leurre",
+          "emoji": "🎭",
+          "fleche": "feinte"
+        }
+      ],
+      "dragon": [
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "patrouiller",
+          "libelle": "Patrouiller",
+          "emoji": "👣",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "escorter",
+          "libelle": "Escorter",
+          "emoji": "🛡️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "frapper",
+          "libelle": "Frapper",
+          "lourd": true,
+          "emoji": "💥",
+          "fleche": "assaut"
+        },
+        {
+          "id": "se-reposer",
+          "libelle": "Se reposer",
+          "emoji": "💤",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-redeployer",
+          "libelle": "Se redéployer",
+          "emoji": "🛫",
+          "fleche": "vol"
+        },
+        {
+          "id": "ecrire-pli",
+          "libelle": "Écrire un pli",
+          "emoji": "✉️",
+          "fleche": "messager"
+        },
+        {
+          "id": "sommer-seigneur",
+          "libelle": "Sommer un seigneur",
+          "emoji": "📜",
+          "fleche": "messager"
+        },
+        {
+          "id": "negocier-ralliement",
+          "libelle": "Négocier un ralliement",
+          "emoji": "🤝",
+          "fleche": "messager"
+        },
+        {
+          "id": "activer-reseau",
+          "libelle": "Activer un réseau en ville",
+          "emoji": "🕸️",
+          "fleche": "messager"
+        },
+        {
+          "id": "monter-leurre",
+          "libelle": "Monter un leurre",
+          "emoji": "🎭",
+          "fleche": "feinte"
+        }
+      ],
+      "agents": [
+        {
+          "id": "ecrire-pli",
+          "libelle": "Écrire un pli",
+          "emoji": "✉️",
+          "fleche": "messager"
+        },
+        {
+          "id": "sommer-seigneur",
+          "libelle": "Sommer un seigneur",
+          "emoji": "📜",
+          "fleche": "messager"
+        },
+        {
+          "id": "negocier-ralliement",
+          "libelle": "Négocier un ralliement",
+          "emoji": "🤝",
+          "fleche": "messager"
+        },
+        {
+          "id": "activer-reseau",
+          "libelle": "Activer un réseau en ville",
+          "emoji": "🕸️",
+          "fleche": "messager"
+        },
+        {
+          "id": "monter-leurre",
+          "libelle": "Monter un leurre",
+          "emoji": "🎭",
+          "fleche": "feinte"
+        },
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        }
+      ],
+      "personne": [
+        {
+          "id": "ecrire-pli",
+          "libelle": "Écrire un pli",
+          "emoji": "✉️",
+          "fleche": "messager"
+        },
+        {
+          "id": "sommer-seigneur",
+          "libelle": "Sommer un seigneur",
+          "emoji": "📜",
+          "fleche": "messager"
+        },
+        {
+          "id": "negocier-ralliement",
+          "libelle": "Négocier un ralliement",
+          "emoji": "🤝",
+          "fleche": "messager"
+        },
+        {
+          "id": "activer-reseau",
+          "libelle": "Activer un réseau en ville",
+          "emoji": "🕸️",
+          "fleche": "messager"
+        },
+        {
+          "id": "monter-leurre",
+          "libelle": "Monter un leurre",
+          "emoji": "🎭",
+          "fleche": "feinte"
+        }
+      ],
+      "defense": [
+        {
+          "id": "tenir",
+          "libelle": "Tenir",
+          "emoji": "✋",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-retrancher",
+          "libelle": "Se retrancher",
+          "emoji": "⛏️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "ecrire-pli",
+          "libelle": "Écrire un pli",
+          "emoji": "✉️",
+          "fleche": "messager"
+        },
+        {
+          "id": "sommer-seigneur",
+          "libelle": "Sommer un seigneur",
+          "emoji": "📜",
+          "fleche": "messager"
+        },
+        {
+          "id": "negocier-ralliement",
+          "libelle": "Négocier un ralliement",
+          "emoji": "🤝",
+          "fleche": "messager"
+        },
+        {
+          "id": "activer-reseau",
+          "libelle": "Activer un réseau en ville",
+          "emoji": "🕸️",
+          "fleche": "messager"
+        },
+        {
+          "id": "monter-leurre",
+          "libelle": "Monter un leurre",
+          "emoji": "🎭",
+          "fleche": "feinte"
+        }
+      ]
+    }
+  },
+  "_emojis": "Chaque verbe porte son « emoji », montré partout où le verbe apparaît (liste, feuille, carte). emoji_verbe_libre : celui du verbe « Autre… » ; emoji_par_defaut : celui d'un verbe qui n'en a pas.",
+  "emoji_verbe_libre": "✍️",
+  "emoji_par_defaut": "📌",
+  "_fleches": "Le vocabulaire des flèches de la carte. Chaque verbe porte « fleche » (un des genres ci-dessous) : c'est le style du trait qui va de l'unité au lieu. Les ordres retenus sont en trait plein, les propositions du chef des armées en pointillé pâle.",
+  "fleches": {
+    "marche": {
+      "nom": "Marche",
+      "sens": "une troupe se déplace"
+    },
+    "assaut": {
+      "nom": "Assaut",
+      "sens": "on attaque, on force, on brûle"
+    },
+    "feinte": {
+      "nom": "Feinte",
+      "sens": "diversion, leurre, intimidation : on veut être vu"
+    },
+    "vol": {
+      "nom": "Vol de dragon",
+      "sens": "un dragon va en ligne droite"
+    },
+    "eau": {
+      "nom": "Mouvement par eau",
+      "sens": "navires et barques"
+    },
+    "messager": {
+      "nom": "Messager",
+      "sens": "un ordre, un pli, une sommation qui voyage"
+    },
+    "tenir": {
+      "nom": "Tenir sur place",
+      "sens": "garder, bloquer, se retrancher, préparer"
+    },
+    "reconnaitre": {
+      "nom": "Reconnaître",
+      "sens": "aller voir sans s'engager"
+    }
+  },
+  "_conseiller": "Le chef des armées (nom interne : conseiller). modes : les trois façons de travailler avec lui (les noms et les aides se changent ici) ; defaut : le mode au départ ; delai_s : combien de secondes de calme après un changement fait à la main dans la feuille avant qu'il ne prenne la parole.",
+  "conseiller": {
+    "defaut": "conseiller",
+    "delai_s": 12,
+    "modes": {
+      "conseiller": {
+        "nom": "Commander",
+        "aide": "Vous dites ce que vous voulez, en mots ; il inscrit lui-même les ordres dans la feuille, étape par étape, et vous rend les choix qui ont un prix."
+      },
+      "proposer": {
+        "nom": "Proposer",
+        "aide": "Il n'inscrit rien : ses ordres restent en proposition au-dessus des unités, à valider ou supprimer d'un clic."
+      },
+      "veiller": {
+        "nom": "Veiller",
+        "aide": "Presque muet : il ne parle que pour signaler un manque ou une erreur, et n'inscrit rien."
+      }
+    }
+  }
+}

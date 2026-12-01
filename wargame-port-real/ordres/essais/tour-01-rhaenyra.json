@@ -1,0 +1,447 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "tour": 1,
+  "phase": "approche",
+  "moment": "Premier jour, de l'aube à midi",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "rendu_le": "2026-12-01T16:18:35.574Z",
+  "avertissements": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "escadre-corlys",
+        "nom": "L'escadre de guerre Velaryon",
+        "type": "navires",
+        "commandant": "Lord Corlys Velaryon, le Serpent de mer",
+        "position": {
+          "x": 6250,
+          "y": 850,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 1522,
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,5 km à l'est de : Le mole royal"
+        }
+      },
+      "verbe": {
+        "id": "bloquer-rade",
+        "libelle": "Bloquer la rade",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4128,
+        "y": 470,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses quais"
+        },
+        "repere": {
+          "nom": "Le quai d'aval",
+          "distance_m": 34,
+          "direction": null
+        },
+        "texte": "Le port et ses quais — Le quai d'aval",
+        "voie": "Les quais de la Néra"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-galeres-royales",
+        "nom": "Des galères royales à quai"
+      },
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 2156,
+        "duree_h": 0.29,
+        "distance_texte": "2,2 km",
+        "duree_texte": "17 min",
+        "vitesse_texte": "7,5 km/h en ligne droite",
+        "depart": {
+          "x": 6250,
+          "y": 850,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 1522,
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,5 km à l'est de : Le mole royal"
+        },
+        "arrivee": {
+          "x": 4128,
+          "y": 470,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses quais"
+          },
+          "repere": {
+            "nom": "Le quai d'aval",
+            "distance_m": 34,
+            "direction": null
+          },
+          "texte": "Le port et ses quais — Le quai d'aval",
+          "voie": "Les quais de la Néra"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [
+          "La destination est à terre : l'arbitre comprendra un accostage au plus près."
+        ],
+        "points": [
+          [6250, 850], [4128, 470]
+        ]
+      },
+      "quand": "dès le début du tour",
+      "but": "Enfermer les galères royales à quai et fermer le fleuve à tout secours",
+      "condition": ""
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "convoi-celtigar",
+        "nom": "Le convoi de débarquement",
+        "type": "navires",
+        "commandant": "Lord Bartimos Celtigar",
+        "position": {
+          "x": 6800,
+          "y": 450,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 2108,
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 2,1 km à l'est de : Le mole royal"
+        }
+      },
+      "verbe": {
+        "id": "debarquer",
+        "libelle": "Débarquer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4864,
+        "y": 2206,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "baie",
+          "nom": "La baie de la Néra"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 475,
+          "direction": "au nord-est"
+        },
+        "texte": "La baie de la Néra — 500 m au nord-est de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 2613,
+        "duree_h": 0.35,
+        "distance_texte": "2,6 km",
+        "duree_texte": "21 min",
+        "vitesse_texte": "7,5 km/h en ligne droite",
+        "depart": {
+          "x": 6800,
+          "y": 450,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 2108,
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 2,1 km à l'est de : Le mole royal"
+        },
+        "arrivee": {
+          "x": 4864,
+          "y": 2206,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 475,
+            "direction": "au nord-est"
+          },
+          "texte": "La baie de la Néra — 500 m au nord-est de : La porte de Fer"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [6800, 450], [4864, 2206]
+        ]
+      },
+      "quand": "dans l'après-midi",
+      "but": "Mettre deux mille hommes à terre hors de portée des murs, face à la porte de Fer",
+      "condition": "Si la grève est défendue, alors attendre l'escadre de guerre"
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "escadre-legere",
+        "nom": "L'escadre légère",
+        "type": "navires",
+        "commandant": "Marilda de La Carène",
+        "position": {
+          "x": 5750,
+          "y": 150,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 1205,
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,2 km à l'est de : Le quai aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2271,
+        "y": 3,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "nera",
+          "nom": "La Néra"
+        },
+        "repere": {
+          "nom": "Les cales du chantier",
+          "distance_m": 672,
+          "direction": "à l'ouest"
+        },
+        "texte": "La Néra — 650 m à l'ouest de : Les cales du chantier"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 3482,
+        "duree_h": 0.46,
+        "distance_texte": "3,5 km",
+        "duree_texte": "28 min",
+        "vitesse_texte": "7,5 km/h en ligne droite",
+        "depart": {
+          "x": 5750,
+          "y": 150,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 1205,
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,2 km à l'est de : Le quai aux poissons"
+        },
+        "arrivee": {
+          "x": 2271,
+          "y": 3,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "nera",
+            "nom": "La Néra"
+          },
+          "repere": {
+            "nom": "Les cales du chantier",
+            "distance_m": 672,
+            "direction": "à l'ouest"
+          },
+          "texte": "La Néra — 650 m à l'ouest de : Les cales du chantier"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [5750, 150], [2271, 3]
+        ]
+      },
+      "quand": "dès le début du tour",
+      "but": "Sonder le fleuve sous les murs et repérer où une barge peut accoster",
+      "condition": ""
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "commandant": "La reine Rhaenyra",
+        "position": {
+          "x": 6450,
+          "y": 1450,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 1827,
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,8 km à l'est de : Le mole royal"
+        }
+      },
+      "verbe": {
+        "id": "sommer",
+        "libelle": "Sommer ou parlementer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3440,
+        "y": 1180,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "aegon",
+          "nom": "La colline d'Aegon et le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 45,
+          "direction": "au sud"
+        },
+        "texte": "La colline d'Aegon et le Donjon Rouge — 50 m au sud de : Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-tresor",
+        "nom": "Le trésor de la Couronne"
+      },
+      "axe": null,
+      "quand": "quand la flotte est en vue des quais",
+      "but": "Obtenir la reddition du Donjon Rouge sans combat",
+      "condition": "Si l'on tire sur Syrax, alors rompre sans brûler"
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "fumee-des-mers",
+        "nom": "Fumée-des-Mers",
+        "type": "dragon",
+        "commandant": "Ser Addam Velaryon",
+        "position": {
+          "x": 6050,
+          "y": 1750,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai royal",
+            "distance_m": 1594,
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,6 km à l'est de : Le quai royal"
+        }
+      },
+      "verbe": {
+        "id": "couvrir",
+        "libelle": "Couvrir une colonne",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3343,
+        "y": 4223,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "route-royale",
+          "nom": "La route royale, devant la porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 1227,
+          "direction": "au nord"
+        },
+        "texte": "La route royale, devant la porte des Dragons — 1,2 km au nord de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 3667,
+        "duree_h": 0.06,
+        "distance_texte": "3,7 km",
+        "duree_texte": "4 min",
+        "vitesse_texte": "60 km/h en ligne droite",
+        "depart": {
+          "x": 6050,
+          "y": 1750,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai royal",
+            "distance_m": 1594,
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,6 km à l'est de : Le quai royal"
+        },
+        "arrivee": {
+          "x": 3343,
+          "y": 4223,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 1227,
+            "direction": "au nord"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 1,2 km au nord de : La porte des Dragons"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [6050, 1750], [3343, 4223]
+        ]
+      },
+      "quand": "dès le début du tour",
+      "but": "Garder l'ost de Daemon de toute surprise venue du ciel pendant son approche",
+      "condition": ""
+    }
+  ]
+}

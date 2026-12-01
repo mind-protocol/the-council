@@ -1,0 +1,2405 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "tour": 1,
+  "phase": "approche",
+  "moment": "Premier jour, de l'aube à midi",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "rendu_le": "2026-12-01T16:17:13.298Z",
+  "avertissements": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "commandant": "Le prince Daemon",
+        "position": {
+          "x": 3650,
+          "y": 3950,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 1066,
+            "direction": "au nord-est"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 1,1 km au nord-est de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1074,
+        "y": 1920,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dieux",
+          "nom": "La porte des Dieux et le marché aux chevaux"
+        },
+        "repere": {
+          "nom": "La porte des Dieux",
+          "distance_m": 0,
+          "direction": null
+        },
+        "texte": "La porte des Dieux et le marché aux chevaux — La porte des Dieux",
+        "voie": "La rue du Marché"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-balistes-dieux",
+        "nom": "Des balistes sur les tours"
+      },
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 3280,
+        "duree_h": 0.05,
+        "duree_texte": "3 min",
+        "vitesse_texte": "60 km/h en ligne droite",
+        "depart": {
+          "x": 3650,
+          "y": 3950,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 1066,
+            "direction": "au nord-est"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 1,1 km au nord-est de : La porte des Dragons"
+        },
+        "arrivee": {
+          "x": 1074,
+          "y": 1920,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dieux",
+            "nom": "La porte des Dieux et le marché aux chevaux"
+          },
+          "repere": {
+            "nom": "La porte des Dieux",
+            "distance_m": 0,
+            "direction": null
+          },
+          "texte": "La porte des Dieux et le marché aux chevaux — La porte des Dieux",
+          "voie": "La rue du Marché"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [
+            3650,
+            3950
+          ],
+          [
+            1074,
+            1920
+          ]
+        ]
+      },
+      "quand": "vers midi",
+      "but": "Voir de haut si les tours portent vraiment des balistes, sans descendre à leur portée",
+      "condition": "Si un dragon adverse prend l'air, alors rompre et revenir au-dessus de la colonne"
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "ver-blanc",
+        "nom": "Le réseau du Ver Blanc",
+        "type": "agents",
+        "commandant": "Mysaria",
+        "position": {
+          "x": 2840,
+          "y": 965,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "culpucier",
+            "nom": "Le Culpucier"
+          },
+          "repere": {
+            "nom": "La fourche des Meuniers",
+            "distance_m": 322,
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Culpucier — 300 m au sud-ouest de : La fourche des Meuniers"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2628,
+        "y": 1926,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "boulangers",
+          "nom": "Le quartier des Boulangers"
+        },
+        "repere": {
+          "nom": "La croisée des Sœurs et des Dragons",
+          "distance_m": 25,
+          "direction": null
+        },
+        "texte": "Le quartier des Boulangers — La croisée des Sœurs et des Dragons",
+        "voie": "La descente des Dragons"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "rues",
+        "distance_m": 1553,
+        "duree_h": 0.41,
+        "duree_texte": "24 min",
+        "vitesse_texte": "4.5 km/h par les artères (moins vite par rues et ruelles), 4 km/h hors des voies",
+        "depart": {
+          "x": 2840,
+          "y": 965,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "culpucier",
+            "nom": "Le Culpucier"
+          },
+          "repere": {
+            "nom": "La fourche des Meuniers",
+            "distance_m": 322,
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Culpucier — 300 m au sud-ouest de : La fourche des Meuniers"
+        },
+        "arrivee": {
+          "x": 2628,
+          "y": 1926,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "boulangers",
+            "nom": "Le quartier des Boulangers"
+          },
+          "repere": {
+            "nom": "La croisée des Sœurs et des Dragons",
+            "distance_m": 25,
+            "direction": null
+          },
+          "texte": "Le quartier des Boulangers — La croisée des Sœurs et des Dragons",
+          "voie": "La descente des Dragons"
+        },
+        "rues": [
+          "La rue du Roi",
+          "La rue des Sœurs"
+        ],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [
+            2840,
+            965
+          ],
+          [
+            2817,
+            1012
+          ],
+          [
+            2814,
+            1014
+          ],
+          [
+            2810,
+            1015
+          ],
+          [
+            2806,
+            1017
+          ],
+          [
+            2804,
+            1017
+          ],
+          [
+            2801,
+            1018
+          ],
+          [
+            2797,
+            1019
+          ],
+          [
+            2792,
+            1021
+          ],
+          [
+            2788,
+            1021
+          ],
+          [
+            2788,
+            1022
+          ],
+          [
+            2783,
+            1023
+          ],
+          [
+            2778,
+            1024
+          ],
+          [
+            2776,
+            1025
+          ],
+          [
+            2775,
+            1026
+          ],
+          [
+            2772,
+            1026
+          ],
+          [
+            2767,
+            1028
+          ],
+          [
+            2763,
+            1029
+          ],
+          [
+            2761,
+            1029
+          ],
+          [
+            2754,
+            1032
+          ],
+          [
+            2752,
+            1032
+          ],
+          [
+            2755,
+            1036
+          ],
+          [
+            2753,
+            1041
+          ],
+          [
+            2755,
+            1044
+          ],
+          [
+            2760,
+            1059
+          ],
+          [
+            2750,
+            1063
+          ],
+          [
+            2748,
+            1063
+          ],
+          [
+            2744,
+            1065
+          ],
+          [
+            2741,
+            1066
+          ],
+          [
+            2740,
+            1066
+          ],
+          [
+            2733,
+            1069
+          ],
+          [
+            2731,
+            1069
+          ],
+          [
+            2729,
+            1070
+          ],
+          [
+            2724,
+            1072
+          ],
+          [
+            2721,
+            1073
+          ],
+          [
+            2716,
+            1075
+          ],
+          [
+            2713,
+            1075
+          ],
+          [
+            2704,
+            1079
+          ],
+          [
+            2701,
+            1080
+          ],
+          [
+            2690,
+            1083
+          ],
+          [
+            2677,
+            1088
+          ],
+          [
+            2672,
+            1089
+          ],
+          [
+            2668,
+            1091
+          ],
+          [
+            2663,
+            1092
+          ],
+          [
+            2660,
+            1093
+          ],
+          [
+            2658,
+            1094
+          ],
+          [
+            2654,
+            1095
+          ],
+          [
+            2649,
+            1096
+          ],
+          [
+            2640,
+            1099
+          ],
+          [
+            2629,
+            1102
+          ],
+          [
+            2627,
+            1103
+          ],
+          [
+            2618,
+            1106
+          ],
+          [
+            2617,
+            1106
+          ],
+          [
+            2614,
+            1107
+          ],
+          [
+            2613,
+            1107
+          ],
+          [
+            2610,
+            1108
+          ],
+          [
+            2606,
+            1109
+          ],
+          [
+            2605,
+            1109
+          ],
+          [
+            2596,
+            1112
+          ],
+          [
+            2588,
+            1114
+          ],
+          [
+            2580,
+            1116
+          ],
+          [
+            2578,
+            1116
+          ],
+          [
+            2574,
+            1118
+          ],
+          [
+            2571,
+            1119
+          ],
+          [
+            2565,
+            1120
+          ],
+          [
+            2563,
+            1121
+          ],
+          [
+            2562,
+            1121
+          ],
+          [
+            2555,
+            1123
+          ],
+          [
+            2551,
+            1125
+          ],
+          [
+            2545,
+            1119
+          ],
+          [
+            2539,
+            1121
+          ],
+          [
+            2534,
+            1122
+          ],
+          [
+            2529,
+            1122
+          ],
+          [
+            2525,
+            1122
+          ],
+          [
+            2522,
+            1123
+          ],
+          [
+            2521,
+            1123
+          ],
+          [
+            2517,
+            1123
+          ],
+          [
+            2515,
+            1123
+          ],
+          [
+            2508,
+            1123
+          ],
+          [
+            2507,
+            1123
+          ],
+          [
+            2506,
+            1123
+          ],
+          [
+            2504,
+            1123
+          ],
+          [
+            2501,
+            1123
+          ],
+          [
+            2500,
+            1123
+          ],
+          [
+            2497,
+            1124
+          ],
+          [
+            2493,
+            1123
+          ],
+          [
+            2489,
+            1123
+          ],
+          [
+            2488,
+            1123
+          ],
+          [
+            2484,
+            1123
+          ],
+          [
+            2470,
+            1126
+          ],
+          [
+            2467,
+            1126
+          ],
+          [
+            2466,
+            1127
+          ],
+          [
+            2463,
+            1128
+          ],
+          [
+            2460,
+            1128
+          ],
+          [
+            2452,
+            1129
+          ],
+          [
+            2450,
+            1129
+          ],
+          [
+            2449,
+            1129
+          ],
+          [
+            2445,
+            1130
+          ],
+          [
+            2441,
+            1130
+          ],
+          [
+            2437,
+            1131
+          ],
+          [
+            2435,
+            1131
+          ],
+          [
+            2426,
+            1131
+          ],
+          [
+            2425,
+            1131
+          ],
+          [
+            2410,
+            1129
+          ],
+          [
+            2408,
+            1130
+          ],
+          [
+            2402,
+            1129
+          ],
+          [
+            2395,
+            1129
+          ],
+          [
+            2393,
+            1129
+          ],
+          [
+            2386,
+            1129
+          ],
+          [
+            2380,
+            1130
+          ],
+          [
+            2379,
+            1130
+          ],
+          [
+            2370,
+            1131
+          ],
+          [
+            2363,
+            1132
+          ],
+          [
+            2362,
+            1132
+          ],
+          [
+            2356,
+            1132
+          ],
+          [
+            2352,
+            1133
+          ],
+          [
+            2347,
+            1133
+          ],
+          [
+            2344,
+            1133
+          ],
+          [
+            2342,
+            1133
+          ],
+          [
+            2340,
+            1133
+          ],
+          [
+            2336,
+            1133
+          ],
+          [
+            2335,
+            1133
+          ],
+          [
+            2329,
+            1133
+          ],
+          [
+            2326,
+            1131
+          ],
+          [
+            2317,
+            1132
+          ],
+          [
+            2320,
+            1152
+          ],
+          [
+            2321,
+            1159
+          ],
+          [
+            2322,
+            1160
+          ],
+          [
+            2326,
+            1173
+          ],
+          [
+            2328,
+            1180
+          ],
+          [
+            2331,
+            1186
+          ],
+          [
+            2331,
+            1187
+          ],
+          [
+            2333,
+            1193
+          ],
+          [
+            2337,
+            1200
+          ],
+          [
+            2341,
+            1207
+          ],
+          [
+            2344,
+            1211
+          ],
+          [
+            2345,
+            1213
+          ],
+          [
+            2350,
+            1220
+          ],
+          [
+            2355,
+            1227
+          ],
+          [
+            2360,
+            1232
+          ],
+          [
+            2371,
+            1243
+          ],
+          [
+            2380,
+            1258
+          ],
+          [
+            2383,
+            1264
+          ],
+          [
+            2386,
+            1272
+          ],
+          [
+            2389,
+            1280
+          ],
+          [
+            2392,
+            1287
+          ],
+          [
+            2397,
+            1309
+          ],
+          [
+            2400,
+            1321
+          ],
+          [
+            2401,
+            1326
+          ],
+          [
+            2401,
+            1328
+          ],
+          [
+            2402,
+            1335
+          ],
+          [
+            2404,
+            1342
+          ],
+          [
+            2406,
+            1359
+          ],
+          [
+            2407,
+            1370
+          ],
+          [
+            2408,
+            1378
+          ],
+          [
+            2408,
+            1386
+          ],
+          [
+            2409,
+            1390
+          ],
+          [
+            2409,
+            1393
+          ],
+          [
+            2409,
+            1400
+          ],
+          [
+            2410,
+            1407
+          ],
+          [
+            2410,
+            1408
+          ],
+          [
+            2410,
+            1415
+          ],
+          [
+            2410,
+            1416
+          ],
+          [
+            2411,
+            1423
+          ],
+          [
+            2411,
+            1430
+          ],
+          [
+            2412,
+            1437
+          ],
+          [
+            2412,
+            1444
+          ],
+          [
+            2412,
+            1451
+          ],
+          [
+            2412,
+            1466
+          ],
+          [
+            2412,
+            1476
+          ],
+          [
+            2412,
+            1507
+          ],
+          [
+            2412,
+            1515
+          ],
+          [
+            2412,
+            1524
+          ],
+          [
+            2412,
+            1528
+          ],
+          [
+            2412,
+            1535
+          ],
+          [
+            2412,
+            1543
+          ],
+          [
+            2411,
+            1580
+          ],
+          [
+            2411,
+            1588
+          ],
+          [
+            2410,
+            1596
+          ],
+          [
+            2410,
+            1602
+          ],
+          [
+            2410,
+            1609
+          ],
+          [
+            2410,
+            1617
+          ],
+          [
+            2409,
+            1624
+          ],
+          [
+            2408,
+            1633
+          ],
+          [
+            2407,
+            1646
+          ],
+          [
+            2406,
+            1654
+          ],
+          [
+            2405,
+            1661
+          ],
+          [
+            2404,
+            1668
+          ],
+          [
+            2404,
+            1674
+          ],
+          [
+            2402,
+            1687
+          ],
+          [
+            2402,
+            1689
+          ],
+          [
+            2413,
+            1690
+          ],
+          [
+            2416,
+            1689
+          ],
+          [
+            2425,
+            1688
+          ],
+          [
+            2433,
+            1685
+          ],
+          [
+            2437,
+            1699
+          ],
+          [
+            2442,
+            1713
+          ],
+          [
+            2447,
+            1729
+          ],
+          [
+            2447,
+            1731
+          ],
+          [
+            2450,
+            1736
+          ],
+          [
+            2453,
+            1742
+          ],
+          [
+            2457,
+            1749
+          ],
+          [
+            2461,
+            1756
+          ],
+          [
+            2462,
+            1758
+          ],
+          [
+            2465,
+            1763
+          ],
+          [
+            2465,
+            1764
+          ],
+          [
+            2468,
+            1769
+          ],
+          [
+            2472,
+            1776
+          ],
+          [
+            2476,
+            1783
+          ],
+          [
+            2480,
+            1791
+          ],
+          [
+            2483,
+            1796
+          ],
+          [
+            2484,
+            1798
+          ],
+          [
+            2489,
+            1803
+          ],
+          [
+            2495,
+            1809
+          ],
+          [
+            2499,
+            1814
+          ],
+          [
+            2510,
+            1827
+          ],
+          [
+            2512,
+            1828
+          ],
+          [
+            2518,
+            1835
+          ],
+          [
+            2523,
+            1840
+          ],
+          [
+            2528,
+            1846
+          ],
+          [
+            2532,
+            1851
+          ],
+          [
+            2541,
+            1860
+          ],
+          [
+            2549,
+            1870
+          ],
+          [
+            2554,
+            1876
+          ],
+          [
+            2559,
+            1881
+          ],
+          [
+            2564,
+            1887
+          ],
+          [
+            2569,
+            1893
+          ],
+          [
+            2575,
+            1899
+          ],
+          [
+            2580,
+            1905
+          ],
+          [
+            2585,
+            1910
+          ],
+          [
+            2590,
+            1916
+          ],
+          [
+            2595,
+            1922
+          ],
+          [
+            2601,
+            1929
+          ],
+          [
+            2604,
+            1932
+          ],
+          [
+            2628,
+            1926
+          ]
+        ]
+      },
+      "quand": "dès le début du tour",
+      "but": "Compter les manteaux d'or tenus en réserve et savoir par quelle rue ils sortiront",
+      "condition": ""
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "avant-garde",
+        "nom": "L'avant-garde montée",
+        "type": "cavalerie",
+        "commandant": "Lord Forrest Frey",
+        "position": {
+          "x": 3115,
+          "y": 3780,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 769,
+            "direction": "au nord"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 750 m au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "couper-route",
+        "libelle": "Couper une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1689,
+        "y": 464,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "route-gue",
+          "nom": "La route du gué, devant la porte du Roi"
+        },
+        "repere": {
+          "nom": "La porte du Roi",
+          "distance_m": 290,
+          "direction": "au sud-ouest"
+        },
+        "texte": "La route du gué, devant la porte du Roi — 300 m au sud-ouest de : La porte du Roi",
+        "voie": "La route du gué"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "hors-les-murs",
+        "distance_m": 5581,
+        "duree_h": 0.7,
+        "duree_texte": "42 min",
+        "vitesse_texte": "8 km/h hors les murs, distance à vol d'oiseau majorée de 20 %",
+        "depart": {
+          "x": 3115,
+          "y": 3780,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 769,
+            "direction": "au nord"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 750 m au nord de : La porte des Dragons"
+        },
+        "arrivee": {
+          "x": 1689,
+          "y": 464,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-gue",
+            "nom": "La route du gué, devant la porte du Roi"
+          },
+          "repere": {
+            "nom": "La porte du Roi",
+            "distance_m": 290,
+            "direction": "au sud-ouest"
+          },
+          "texte": "La route du gué, devant la porte du Roi — 300 m au sud-ouest de : La porte du Roi",
+          "voie": "La route du gué"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [
+          "Trajet estimé en longeant la courtine hors de portée de trait : à préciser par l'arbitre."
+        ],
+        "points": [
+          [
+            3115,
+            3780
+          ],
+          [
+            1343,
+            2693
+          ],
+          [
+            1067,
+            2285
+          ],
+          [
+            991,
+            2031
+          ],
+          [
+            978,
+            1828
+          ],
+          [
+            966,
+            1676
+          ],
+          [
+            979,
+            1498
+          ],
+          [
+            1018,
+            1270
+          ],
+          [
+            1689,
+            464
+          ]
+        ]
+      },
+      "quand": "dès le début du tour",
+      "but": "Interdire toute sortie et tout courrier vers l'ouest par la route du gué",
+      "condition": ""
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "train-de-siege",
+        "nom": "Le train de siège",
+        "type": "colonne",
+        "commandant": "Ser Garibald Grey",
+        "position": {
+          "x": 3060,
+          "y": 4720,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 1710,
+            "direction": "au nord"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 1,7 km au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "preparer-echelles",
+        "libelle": "Préparer échelles et béliers",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3484,
+        "y": 3502,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "route-royale",
+          "nom": "La route royale, devant la porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 596,
+          "direction": "au nord-est"
+        },
+        "texte": "La route royale, devant la porte des Dragons — 600 m au nord-est de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "à la nuit tombée",
+      "but": "Avoir vingt échelles et deux béliers prêts pour l'aube",
+      "condition": ""
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "bataille-conflans",
+        "nom": "La bataille des Conflans",
+        "type": "colonne",
+        "commandant": "Lord Petyr Piper",
+        "position": {
+          "x": 3085,
+          "y": 4250,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 1239,
+            "direction": "au nord"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 1,2 km au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Se tenir prêt à marcher sur",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3264,
+        "y": 2040,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rhaenys",
+          "nom": "La colline de Rhaenys et la Fosse aux Dragons"
+        },
+        "repere": {
+          "nom": "La Fosse aux Dragons",
+          "distance_m": 0,
+          "direction": null
+        },
+        "texte": "La colline de Rhaenys et la Fosse aux Dragons — La Fosse aux Dragons"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-songefeu",
+        "nom": "Songefeu"
+      },
+      "axe": {
+        "mode": "rues",
+        "distance_m": 2637,
+        "duree_h": 0.95,
+        "duree_texte": "57 min",
+        "vitesse_texte": "3 km/h par les artères (moins vite par rues et ruelles), 3 km/h hors des voies",
+        "depart": {
+          "x": 3085,
+          "y": 4250,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 1239,
+            "direction": "au nord"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 1,2 km au nord de : La porte des Dragons"
+        },
+        "arrivee": {
+          "x": 3264,
+          "y": 2040,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rhaenys",
+            "nom": "La colline de Rhaenys et la Fosse aux Dragons"
+          },
+          "repere": {
+            "nom": "La Fosse aux Dragons",
+            "distance_m": 0,
+            "direction": null
+          },
+          "texte": "La colline de Rhaenys et la Fosse aux Dragons — La Fosse aux Dragons"
+        },
+        "rues": [
+          "La route royale",
+          "La descente des Dragons"
+        ],
+        "portes": [
+          "La porte des Dragons"
+        ],
+        "avertissements": [
+          "Cet axe franchit La porte des Dragons : il suppose la porte ouverte ou forcée."
+        ],
+        "points": [
+          [
+            3085,
+            4250
+          ],
+          [
+            3096,
+            3600
+          ],
+          [
+            3172,
+            3391
+          ],
+          [
+            3179,
+            3372
+          ],
+          [
+            3188,
+            3348
+          ],
+          [
+            3190,
+            3342
+          ],
+          [
+            3191,
+            3330
+          ],
+          [
+            3189,
+            3316
+          ],
+          [
+            3186,
+            3296
+          ],
+          [
+            3185,
+            3288
+          ],
+          [
+            3180,
+            3257
+          ],
+          [
+            3179,
+            3249
+          ],
+          [
+            3178,
+            3242
+          ],
+          [
+            3177,
+            3234
+          ],
+          [
+            3176,
+            3225
+          ],
+          [
+            3174,
+            3217
+          ],
+          [
+            3172,
+            3204
+          ],
+          [
+            3171,
+            3197
+          ],
+          [
+            3170,
+            3189
+          ],
+          [
+            3169,
+            3180
+          ],
+          [
+            3168,
+            3172
+          ],
+          [
+            3166,
+            3159
+          ],
+          [
+            3165,
+            3151
+          ],
+          [
+            3163,
+            3143
+          ],
+          [
+            3162,
+            3136
+          ],
+          [
+            3161,
+            3128
+          ],
+          [
+            3160,
+            3119
+          ],
+          [
+            3159,
+            3110
+          ],
+          [
+            3157,
+            3101
+          ],
+          [
+            3156,
+            3093
+          ],
+          [
+            3155,
+            3085
+          ],
+          [
+            3154,
+            3077
+          ],
+          [
+            3153,
+            3070
+          ],
+          [
+            3151,
+            3062
+          ],
+          [
+            3150,
+            3054
+          ],
+          [
+            3149,
+            3046
+          ],
+          [
+            3148,
+            3038
+          ],
+          [
+            3147,
+            3030
+          ],
+          [
+            3146,
+            3023
+          ],
+          [
+            3145,
+            3017
+          ],
+          [
+            3144,
+            3015
+          ],
+          [
+            3144,
+            3012
+          ],
+          [
+            3143,
+            3010
+          ],
+          [
+            3134,
+            2987
+          ],
+          [
+            3134,
+            2986
+          ],
+          [
+            3132,
+            2979
+          ],
+          [
+            3129,
+            2972
+          ],
+          [
+            3126,
+            2965
+          ],
+          [
+            3124,
+            2958
+          ],
+          [
+            3121,
+            2950
+          ],
+          [
+            3118,
+            2943
+          ],
+          [
+            3115,
+            2935
+          ],
+          [
+            3113,
+            2929
+          ],
+          [
+            3110,
+            2922
+          ],
+          [
+            3108,
+            2916
+          ],
+          [
+            3100,
+            2916
+          ],
+          [
+            3092,
+            2916
+          ],
+          [
+            3089,
+            2916
+          ],
+          [
+            3084,
+            2916
+          ],
+          [
+            3083,
+            2916
+          ],
+          [
+            3081,
+            2916
+          ],
+          [
+            3079,
+            2916
+          ],
+          [
+            3078,
+            2916
+          ],
+          [
+            3071,
+            2916
+          ],
+          [
+            3064,
+            2916
+          ],
+          [
+            3055,
+            2916
+          ],
+          [
+            3048,
+            2916
+          ],
+          [
+            3041,
+            2913
+          ],
+          [
+            3034,
+            2910
+          ],
+          [
+            3033,
+            2910
+          ],
+          [
+            3026,
+            2907
+          ],
+          [
+            3019,
+            2904
+          ],
+          [
+            3018,
+            2903
+          ],
+          [
+            3012,
+            2900
+          ],
+          [
+            3006,
+            2895
+          ],
+          [
+            2999,
+            2891
+          ],
+          [
+            2993,
+            2886
+          ],
+          [
+            2987,
+            2882
+          ],
+          [
+            2981,
+            2878
+          ],
+          [
+            2974,
+            2872
+          ],
+          [
+            2968,
+            2867
+          ],
+          [
+            2963,
+            2863
+          ],
+          [
+            2953,
+            2854
+          ],
+          [
+            2951,
+            2853
+          ],
+          [
+            2938,
+            2841
+          ],
+          [
+            2932,
+            2836
+          ],
+          [
+            2931,
+            2835
+          ],
+          [
+            2926,
+            2830
+          ],
+          [
+            2920,
+            2824
+          ],
+          [
+            2915,
+            2819
+          ],
+          [
+            2910,
+            2814
+          ],
+          [
+            2904,
+            2808
+          ],
+          [
+            2898,
+            2802
+          ],
+          [
+            2895,
+            2799
+          ],
+          [
+            2893,
+            2797
+          ],
+          [
+            2887,
+            2791
+          ],
+          [
+            2882,
+            2786
+          ],
+          [
+            2876,
+            2780
+          ],
+          [
+            2870,
+            2774
+          ],
+          [
+            2878,
+            2766
+          ],
+          [
+            2878,
+            2765
+          ],
+          [
+            2884,
+            2758
+          ],
+          [
+            2888,
+            2751
+          ],
+          [
+            2888,
+            2749
+          ],
+          [
+            2891,
+            2746
+          ],
+          [
+            2897,
+            2735
+          ],
+          [
+            2898,
+            2732
+          ],
+          [
+            2899,
+            2730
+          ],
+          [
+            2903,
+            2724
+          ],
+          [
+            2908,
+            2717
+          ],
+          [
+            2911,
+            2712
+          ],
+          [
+            2911,
+            2710
+          ],
+          [
+            2915,
+            2705
+          ],
+          [
+            2919,
+            2698
+          ],
+          [
+            2920,
+            2695
+          ],
+          [
+            2924,
+            2689
+          ],
+          [
+            2926,
+            2684
+          ],
+          [
+            2930,
+            2678
+          ],
+          [
+            2931,
+            2677
+          ],
+          [
+            2934,
+            2672
+          ],
+          [
+            2934,
+            2671
+          ],
+          [
+            2938,
+            2665
+          ],
+          [
+            2940,
+            2660
+          ],
+          [
+            2943,
+            2658
+          ],
+          [
+            2952,
+            2642
+          ],
+          [
+            2954,
+            2636
+          ],
+          [
+            2956,
+            2634
+          ],
+          [
+            2958,
+            2632
+          ],
+          [
+            2959,
+            2629
+          ],
+          [
+            2962,
+            2625
+          ],
+          [
+            2962,
+            2623
+          ],
+          [
+            2963,
+            2621
+          ],
+          [
+            2964,
+            2620
+          ],
+          [
+            2970,
+            2610
+          ],
+          [
+            2971,
+            2610
+          ],
+          [
+            2974,
+            2603
+          ],
+          [
+            2978,
+            2596
+          ],
+          [
+            2982,
+            2590
+          ],
+          [
+            2985,
+            2584
+          ],
+          [
+            2989,
+            2579
+          ],
+          [
+            2990,
+            2577
+          ],
+          [
+            2994,
+            2570
+          ],
+          [
+            2997,
+            2564
+          ],
+          [
+            2998,
+            2562
+          ],
+          [
+            3001,
+            2557
+          ],
+          [
+            3006,
+            2549
+          ],
+          [
+            3012,
+            2537
+          ],
+          [
+            3013,
+            2535
+          ],
+          [
+            3018,
+            2528
+          ],
+          [
+            3020,
+            2525
+          ],
+          [
+            3025,
+            2515
+          ],
+          [
+            3029,
+            2510
+          ],
+          [
+            3032,
+            2502
+          ],
+          [
+            3036,
+            2494
+          ],
+          [
+            3041,
+            2487
+          ],
+          [
+            3043,
+            2484
+          ],
+          [
+            3047,
+            2475
+          ],
+          [
+            3050,
+            2471
+          ],
+          [
+            3050,
+            2470
+          ],
+          [
+            3053,
+            2465
+          ],
+          [
+            3055,
+            2460
+          ],
+          [
+            3056,
+            2459
+          ],
+          [
+            3060,
+            2454
+          ],
+          [
+            3061,
+            2452
+          ],
+          [
+            3063,
+            2446
+          ],
+          [
+            3064,
+            2445
+          ],
+          [
+            3066,
+            2441
+          ],
+          [
+            3068,
+            2439
+          ],
+          [
+            3070,
+            2433
+          ],
+          [
+            3071,
+            2432
+          ],
+          [
+            3074,
+            2427
+          ],
+          [
+            3075,
+            2425
+          ],
+          [
+            3078,
+            2420
+          ],
+          [
+            3078,
+            2417
+          ],
+          [
+            3086,
+            2405
+          ],
+          [
+            3090,
+            2396
+          ],
+          [
+            3092,
+            2394
+          ],
+          [
+            3094,
+            2388
+          ],
+          [
+            3095,
+            2387
+          ],
+          [
+            3098,
+            2383
+          ],
+          [
+            3100,
+            2378
+          ],
+          [
+            3102,
+            2375
+          ],
+          [
+            3103,
+            2373
+          ],
+          [
+            3106,
+            2368
+          ],
+          [
+            3106,
+            2367
+          ],
+          [
+            3109,
+            2362
+          ],
+          [
+            3111,
+            2359
+          ],
+          [
+            3113,
+            2354
+          ],
+          [
+            3115,
+            2348
+          ],
+          [
+            3117,
+            2347
+          ],
+          [
+            3120,
+            2341
+          ],
+          [
+            3127,
+            2328
+          ],
+          [
+            3129,
+            2323
+          ],
+          [
+            3131,
+            2321
+          ],
+          [
+            3135,
+            2313
+          ],
+          [
+            3137,
+            2308
+          ],
+          [
+            3142,
+            2301
+          ],
+          [
+            3144,
+            2295
+          ],
+          [
+            3148,
+            2289
+          ],
+          [
+            3151,
+            2281
+          ],
+          [
+            3152,
+            2280
+          ],
+          [
+            3155,
+            2276
+          ],
+          [
+            3159,
+            2267
+          ],
+          [
+            3163,
+            2260
+          ],
+          [
+            3165,
+            2256
+          ],
+          [
+            3170,
+            2247
+          ],
+          [
+            3171,
+            2246
+          ],
+          [
+            3173,
+            2242
+          ],
+          [
+            3178,
+            2233
+          ],
+          [
+            3178,
+            2232
+          ],
+          [
+            3181,
+            2228
+          ],
+          [
+            3184,
+            2222
+          ],
+          [
+            3187,
+            2215
+          ],
+          [
+            3191,
+            2209
+          ],
+          [
+            3197,
+            2198
+          ],
+          [
+            3199,
+            2194
+          ],
+          [
+            3199,
+            2193
+          ],
+          [
+            3202,
+            2187
+          ],
+          [
+            3203,
+            2186
+          ],
+          [
+            3210,
+            2174
+          ],
+          [
+            3210,
+            2173
+          ],
+          [
+            3214,
+            2166
+          ],
+          [
+            3218,
+            2158
+          ],
+          [
+            3218,
+            2157
+          ],
+          [
+            3221,
+            2152
+          ],
+          [
+            3224,
+            2147
+          ],
+          [
+            3225,
+            2145
+          ],
+          [
+            3233,
+            2131
+          ],
+          [
+            3236,
+            2124
+          ],
+          [
+            3241,
+            2116
+          ],
+          [
+            3242,
+            2114
+          ],
+          [
+            3244,
+            2110
+          ],
+          [
+            3248,
+            2104
+          ],
+          [
+            3250,
+            2099
+          ],
+          [
+            3255,
+            2089
+          ],
+          [
+            3258,
+            2084
+          ],
+          [
+            3261,
+            2077
+          ],
+          [
+            3262,
+            2076
+          ],
+          [
+            3265,
+            2071
+          ],
+          [
+            3270,
+            2061
+          ],
+          [
+            3273,
+            2055
+          ],
+          [
+            3264,
+            2040
+          ]
+        ]
+      },
+      "quand": "dès le début du tour",
+      "but": "S'emparer de la Fosse et de Songefeu avant qu'on ne la déchaîne",
+      "condition": "Si la porte des Dragons s'ouvre de l'intérieur, alors entrer sans attendre les échelles"
+    }
+  ]
+}

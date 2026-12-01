@@ -1,0 +1,374 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "tour": 2,
+  "phase": "assaut",
+  "moment": "Deuxième jour, l'aube",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "rendu_le": "2026-12-01T16:19:36.829Z",
+  "avertissements": [
+    "Caraxès reçoit 2 actions lourdes dans ce tour d'assaut (supprimer une défense ; chasser un dragon adverse) : un dragon n'en mène en principe qu'une par tour, l'arbitre tranchera."
+  ],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "commandant": "Le prince Daemon",
+        "position": {
+          "x": 3650,
+          "y": 3950,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 1066,
+            "direction": "au nord-est"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 1,1 km au nord-est de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "supprimer-defense",
+        "libelle": "Supprimer une défense",
+        "libre": false,
+        "lourd": true
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons",
+        "voie": "La descente des Dragons"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-guet-dragons",
+        "nom": "Le Guet à la porte des Dragons"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Balayer les défenseurs du châtelet avant l'arrivée du bélier",
+      "condition": ""
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "commandant": "Le prince Daemon",
+        "position": {
+          "x": 3650,
+          "y": 3950,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 1066,
+            "direction": "au nord-est"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 1,1 km au nord-est de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "chasser-dragon",
+        "libelle": "Chasser un dragon adverse",
+        "libre": false,
+        "lourd": true
+      },
+      "lieu": {
+        "x": 3305,
+        "y": 2075,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rhaenys",
+          "nom": "La colline de Rhaenys et la Fosse aux Dragons"
+        },
+        "repere": {
+          "nom": "La Fosse aux Dragons",
+          "distance_m": 54,
+          "direction": "au nord-est"
+        },
+        "texte": "La colline de Rhaenys et la Fosse aux Dragons — 50 m au nord-est de : La Fosse aux Dragons"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-jeunes-dragons",
+        "nom": "De jeunes dragons"
+      },
+      "axe": null,
+      "quand": "quand la condition est remplie",
+      "but": "Abattre Songefeu si elle prend l'air",
+      "condition": "Si Songefeu sort de la Fosse, alors l'engager aussitôt"
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "bataille-conflans",
+        "nom": "La bataille des Conflans",
+        "type": "colonne",
+        "commandant": "Lord Petyr Piper",
+        "position": {
+          "x": 3085,
+          "y": 4250,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 1239,
+            "direction": "au nord"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 1,2 km au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "assaillir-porte",
+        "libelle": "Assaillir une porte",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons",
+        "voie": "La descente des Dragons"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-guet-dragons",
+        "nom": "Le Guet à la porte des Dragons"
+      },
+      "axe": {
+        "mode": "hors-les-murs",
+        "distance_m": 1487,
+        "duree_h": 0.37,
+        "distance_texte": "1,5 km",
+        "duree_texte": "22 min",
+        "vitesse_texte": "4 km/h hors les murs, distance à vol d'oiseau majorée de 20 %",
+        "depart": {
+          "x": 3085,
+          "y": 4250,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 1239,
+            "direction": "au nord"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 1,2 km au nord de : La porte des Dragons"
+        },
+        "arrivee": {
+          "x": 3144,
+          "y": 3012,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 0,
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons",
+          "voie": "La descente des Dragons"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [3085, 4250], [3144, 3012]
+        ]
+      },
+      "quand": "immédiatement",
+      "but": "Enfoncer la porte des Dragons au bélier et tenir le châtelet",
+      "condition": ""
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "archers-nerbosc",
+        "nom": "Les archers de Corneilla",
+        "type": "colonne",
+        "commandant": "Alysanne Nerbosc, dite Aly la Noire",
+        "position": {
+          "x": 3520,
+          "y": 4480,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 1515,
+            "direction": "au nord"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 1,5 km au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "relever",
+        "libelle": "Relever une colonne",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3085,
+        "y": 4250,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "route-royale",
+          "nom": "La route royale, devant la porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 1239,
+          "direction": "au nord"
+        },
+        "texte": "La route royale, devant la porte des Dragons — 1,2 km au nord de : La porte des Dragons"
+      },
+      "cible": {
+        "genre": "force",
+        "id": "bataille-conflans",
+        "nom": "La bataille des Conflans"
+      },
+      "axe": {
+        "mode": "hors-les-murs",
+        "distance_m": 590,
+        "duree_h": 0.15,
+        "distance_texte": "600 m",
+        "duree_texte": "9 min",
+        "vitesse_texte": "4 km/h hors les murs, distance à vol d'oiseau majorée de 20 %",
+        "depart": {
+          "x": 3520,
+          "y": 4480,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 1515,
+            "direction": "au nord"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 1,5 km au nord de : La porte des Dragons"
+        },
+        "arrivee": {
+          "x": 3085,
+          "y": 4250,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "route-royale",
+            "nom": "La route royale, devant la porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 1239,
+            "direction": "au nord"
+          },
+          "texte": "La route royale, devant la porte des Dragons — 1,2 km au nord de : La porte des Dragons"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [3520, 4480], [3085, 4250]
+        ]
+      },
+      "quand": "en fin de tour",
+      "but": "Prendre la place de la bataille devant la porte si elle a trop souffert",
+      "condition": ""
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "ver-blanc",
+        "nom": "Le réseau du Ver Blanc",
+        "type": "agents",
+        "commandant": "Mysaria",
+        "position": {
+          "x": 2840,
+          "y": 965,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "culpucier",
+            "nom": "Le Culpucier"
+          },
+          "repere": {
+            "nom": "La fourche des Meuniers",
+            "distance_m": 322,
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Culpucier — 300 m au sud-ouest de : La fourche des Meuniers"
+        }
+      },
+      "verbe": {
+        "id": "coup-interieur",
+        "libelle": "Déclencher un coup de l'intérieur",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2808,
+        "y": 1440,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "casernes",
+          "nom": "Les casernes du Guet et la rue de la Soie"
+        },
+        "repere": {
+          "nom": "Les casernes du Guet",
+          "distance_m": 0,
+          "direction": null
+        },
+        "texte": "Les casernes du Guet et la rue de la Soie — Les casernes du Guet"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-casernes",
+        "nom": "La réserve du Guet"
+      },
+      "axe": null,
+      "quand": "au signal convenu",
+      "but": "Mettre le feu aux écuries des casernes pour retenir la réserve du Guet",
+      "condition": ""
+    }
+  ]
+}

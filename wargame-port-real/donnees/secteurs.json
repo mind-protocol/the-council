@@ -1,0 +1,2979 @@
+{
+ "_lisez_moi": [
+  "LES SECTEURS DE JEU de Port-Réal. Engendré par outils/secteurs.py : ne pas modifier à la main, relancer le script.",
+  "Coordonnées en mètres, repère de monde/portreal.rues.json (x vers l'est, y vers le nord).",
+  "Un secteur `dedans` a un `contour` (polygone) ; un secteur dehors est un disque (`centre`, `rayon_m`).",
+  "`feu_mod` est le modificateur du chapitre 11 du livret (bois +1, pierre −2). `richesse` 0 à 3 : attrait du pillage (chapitre 12).",
+  "`liens` : par où l'on passe d'un secteur à l'autre. `par` donne le meilleur passage : artere, rue, ruelle, porte, route, chemin, greve, quai, eau.",
+  "`distance_m` est mesurée par les rues, de centre à centre. `denivele_m` positif = on monte en allant de `de` vers `vers`.",
+  "`etat` est la valeur de départ ; l'arbitre tient la valeur courante dans etat/verite.json."
+ ],
+ "muraille": [
+  [
+   1080,
+   2016
+  ],
+  [
+   1152,
+   2256
+  ],
+  [
+   1416,
+   2640
+  ],
+  [
+   1656,
+   2760
+  ],
+  [
+   1848,
+   2808
+  ],
+  [
+   2040,
+   2904
+  ],
+  [
+   2784,
+   3024
+  ],
+  [
+   3048,
+   3012
+  ],
+  [
+   3240,
+   3012
+  ],
+  [
+   3504,
+   2976
+  ],
+  [
+   4032,
+   2712
+  ],
+  [
+   4368,
+   2256
+  ],
+  [
+   4428,
+   2088
+  ],
+  [
+   4452,
+   1896
+  ],
+  [
+   4488,
+   1704
+  ],
+  [
+   4440,
+   1152
+  ],
+  [
+   4272,
+   768
+  ],
+  [
+   3720,
+   648
+  ],
+  [
+   3504,
+   624
+  ],
+  [
+   3264,
+   600
+  ],
+  [
+   2952,
+   576
+  ],
+  [
+   2232,
+   600
+  ],
+  [
+   2016,
+   636
+  ],
+  [
+   1800,
+   672
+  ],
+  [
+   1560,
+   744
+  ],
+  [
+   1200,
+   1128
+  ],
+  [
+   1104,
+   1296
+  ],
+  [
+   1068,
+   1512
+  ],
+  [
+   1056,
+   1680
+  ],
+  [
+   1068,
+   1824
+  ],
+  [
+   1080,
+   2016
+  ]
+ ],
+ "portes": [
+  {
+   "nom": "La porte des Dragons",
+   "x": 3144.0,
+   "y": 3012.0,
+   "dedans": "porte-dragons",
+   "dehors": "faubourg-royal",
+   "points": 10,
+   "etat": "fermee"
+  },
+  {
+   "nom": "La Vieille Porte",
+   "x": 1752.0,
+   "y": 2784.0,
+   "dedans": "porte-vieille",
+   "dehors": "abords-vieille-porte",
+   "points": 10,
+   "etat": "fermee"
+  },
+  {
+   "nom": "La porte des Dieux",
+   "x": 1074.0,
+   "y": 1920.0,
+   "dedans": "porte-dieux",
+   "dehors": "faubourg-rose",
+   "points": 10,
+   "etat": "fermee"
+  },
+  {
+   "nom": "La porte du Lion",
+   "x": 1086.0,
+   "y": 1404.0,
+   "dedans": "porte-lion",
+   "dehors": "faubourg-lion",
+   "points": 10,
+   "etat": "fermee"
+  },
+  {
+   "nom": "La porte du Roi",
+   "x": 1908.0,
+   "y": 654.0,
+   "dedans": "porte-roi",
+   "dehors": "baraques-gue",
+   "points": 10,
+   "etat": "fermee"
+  },
+  {
+   "nom": "La porte de la Gadoue",
+   "x": 3384.0,
+   "y": 612.0,
+   "dedans": "porte-gadoue",
+   "dehors": "port",
+   "points": 10,
+   "etat": "fermee"
+  },
+  {
+   "nom": "La porte de Fer",
+   "x": 4440.0,
+   "y": 1992.0,
+   "dedans": "porte-fer",
+   "dehors": "faubourg-rosby",
+   "points": 10,
+   "etat": "fermee"
+  }
+ ],
+ "secteurs": [
+  {
+   "id": "porte-dragons",
+   "nom": "La porte des Dragons",
+   "dedans": true,
+   "centre": [
+    3140,
+    2850
+   ],
+   "altitude_m": 35.9,
+   "batiments": 2205,
+   "contour": [
+    [
+     3472,
+     2645
+    ],
+    [
+     2882,
+     2484
+    ],
+    [
+     2692,
+     3009
+    ],
+    [
+     2784,
+     3024
+    ],
+    [
+     3048,
+     3012
+    ],
+    [
+     3240,
+     3012
+    ],
+    [
+     3504,
+     2976
+    ],
+    [
+     3593,
+     2932
+    ],
+    [
+     3472,
+     2645
+    ]
+   ],
+   "surface_ha": 33.3,
+   "densite_bati_par_ha": 66.1,
+   "nature": "ville",
+   "part_bois": 0.05,
+   "part_riche": 0.07,
+   "feu_mod": 0,
+   "richesse": 1,
+   "notables": {
+    "moulin": 2,
+    "puits": 8
+   },
+   "reperes": [
+    "Le carrefour des Neuf-Tavernes",
+    "La fourche des Chantiers",
+    "Le carrefour du Dragon-Tombé"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "porte-vieille",
+   "nom": "La Vieille Porte",
+   "dedans": true,
+   "centre": [
+    1830,
+    2620
+   ],
+   "altitude_m": 15.6,
+   "batiments": 1999,
+   "contour": [
+    [
+     2128,
+     2239
+    ],
+    [
+     1997,
+     2149
+    ],
+    [
+     1926,
+     2166
+    ],
+    [
+     1503,
+     2683
+    ],
+    [
+     1656,
+     2760
+    ],
+    [
+     1848,
+     2808
+    ],
+    [
+     2040,
+     2904
+    ],
+    [
+     2150,
+     2922
+    ],
+    [
+     2128,
+     2239
+    ]
+   ],
+   "surface_ha": 29.7,
+   "densite_bati_par_ha": 67.4,
+   "nature": "ville",
+   "part_bois": 0.01,
+   "part_riche": 0.05,
+   "feu_mod": 0,
+   "richesse": 1,
+   "notables": {
+    "corps-de-garde": 1,
+    "moulin": 1,
+    "puits": 12
+   },
+   "reperes": [
+    "La fourche des Tonnelles",
+    "Le carrefour des Auberges",
+    "Le carrefour des Six-Fours",
+    "Le carrefour des Tavernes-Basses"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "porte-dieux",
+   "nom": "La porte des Dieux",
+   "dedans": true,
+   "centre": [
+    1270,
+    2050
+   ],
+   "altitude_m": 18.5,
+   "batiments": 1348,
+   "contour": [
+    [
+     1554,
+     2071
+    ],
+    [
+     1320,
+     1726
+    ],
+    [
+     1059,
+     1722
+    ],
+    [
+     1068,
+     1824
+    ],
+    [
+     1080,
+     2016
+    ],
+    [
+     1152,
+     2256
+    ],
+    [
+     1207,
+     2336
+    ],
+    [
+     1554,
+     2071
+    ]
+   ],
+   "surface_ha": 19.0,
+   "densite_bati_par_ha": 71.1,
+   "nature": "ville",
+   "part_bois": 0.01,
+   "part_riche": 0.19,
+   "feu_mod": 0,
+   "richesse": 2,
+   "notables": {
+    "corps-de-garde": 2,
+    "septuaire-quartier": 2,
+    "moulin": 1,
+    "puits": 13
+   },
+   "reperes": [
+    "Le carrefour des Harnais",
+    "Le carrefour des Maréchaux"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "porte-lion",
+   "nom": "La porte du Lion",
+   "dedans": true,
+   "centre": [
+    1280,
+    1400
+   ],
+   "altitude_m": 18.9,
+   "batiments": 1653,
+   "contour": [
+    [
+     1320,
+     1726
+    ],
+    [
+     1560,
+     1510
+    ],
+    [
+     1488,
+     979
+    ],
+    [
+     1416,
+     898
+    ],
+    [
+     1200,
+     1128
+    ],
+    [
+     1104,
+     1296
+    ],
+    [
+     1068,
+     1512
+    ],
+    [
+     1056,
+     1680
+    ],
+    [
+     1059,
+     1722
+    ],
+    [
+     1320,
+     1726
+    ]
+   ],
+   "surface_ha": 28.1,
+   "densite_bati_par_ha": 58.8,
+   "nature": "ville",
+   "part_bois": 0.0,
+   "part_riche": 0.16,
+   "feu_mod": 0,
+   "richesse": 2,
+   "notables": {
+    "corps-de-garde": 1,
+    "septuaire-quartier": 1,
+    "moulin": 2,
+    "puits": 18
+   },
+   "reperes": [],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "porte-roi",
+   "nom": "La porte du Roi",
+   "dedans": true,
+   "centre": [
+    1930,
+    820
+   ],
+   "altitude_m": 14.2,
+   "batiments": 1757,
+   "contour": [
+    [
+     1488,
+     979
+    ],
+    [
+     2030,
+     1117
+    ],
+    [
+     2286,
+     993
+    ],
+    [
+     2178,
+     609
+    ],
+    [
+     2016,
+     636
+    ],
+    [
+     1800,
+     672
+    ],
+    [
+     1560,
+     744
+    ],
+    [
+     1416,
+     898
+    ],
+    [
+     1488,
+     979
+    ]
+   ],
+   "surface_ha": 28.9,
+   "densite_bati_par_ha": 60.8,
+   "nature": "ville",
+   "part_bois": 0.0,
+   "part_riche": 0.08,
+   "feu_mod": 0,
+   "richesse": 1,
+   "notables": {
+    "corps-de-garde": 2,
+    "tannerie": 5,
+    "moulin": 1,
+    "puits": 6
+   },
+   "reperes": [
+    "La fourche du Pain",
+    "La place des Brasseurs",
+    "Le carrefour des Boulangers",
+    "Le carrefour des Cruches"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "porte-gadoue",
+   "nom": "La porte de la Gadoue",
+   "dedans": true,
+   "centre": [
+    3330,
+    730
+   ],
+   "altitude_m": 14.8,
+   "batiments": 1361,
+   "contour": [
+    [
+     2921,
+     626
+    ],
+    [
+     3146,
+     981
+    ],
+    [
+     3726,
+     649
+    ],
+    [
+     3720,
+     648
+    ],
+    [
+     3504,
+     624
+    ],
+    [
+     3264,
+     600
+    ],
+    [
+     2952,
+     576
+    ],
+    [
+     2925,
+     577
+    ],
+    [
+     2921,
+     626
+    ]
+   ],
+   "surface_ha": 16.4,
+   "densite_bati_par_ha": 82.9,
+   "nature": "ville",
+   "part_bois": 0.4,
+   "part_riche": 0.22,
+   "feu_mod": 1,
+   "richesse": 2,
+   "notables": {
+    "grenier": 1,
+    "entrepot": 26,
+    "corps-de-garde": 1,
+    "septuaire-quartier": 2,
+    "tannerie": 2,
+    "puits": 12
+   },
+   "reperes": [
+    "Le carrefour des Marées",
+    "La place des Entrepôts"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "porte-fer",
+   "nom": "La porte de Fer",
+   "dedans": true,
+   "centre": [
+    4230,
+    2000
+   ],
+   "altitude_m": 12.9,
+   "batiments": 2201,
+   "contour": [
+    [
+     3942,
+     1690
+    ],
+    [
+     3843,
+     2139
+    ],
+    [
+     4248,
+     2419
+    ],
+    [
+     4368,
+     2256
+    ],
+    [
+     4428,
+     2088
+    ],
+    [
+     4452,
+     1896
+    ],
+    [
+     4487,
+     1708
+    ],
+    [
+     3942,
+     1690
+    ]
+   ],
+   "surface_ha": 32.9,
+   "densite_bati_par_ha": 66.9,
+   "nature": "ville",
+   "part_bois": 0.0,
+   "part_riche": 0.04,
+   "feu_mod": 0,
+   "richesse": 1,
+   "notables": {
+    "corps-de-garde": 1,
+    "septuaire-quartier": 2,
+    "tannerie": 10,
+    "puits": 4
+   },
+   "reperes": [
+    "La fourche des Courtines",
+    "Le carrefour des Dix-Tavernes",
+    "La place du Puits-de-Rosby",
+    "Le marché de Fer"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "rempart-couchant",
+   "nom": "Le rempart du couchant",
+   "dedans": true,
+   "centre": [
+    1500,
+    2350
+   ],
+   "altitude_m": 15.5,
+   "batiments": 1585,
+   "contour": [
+    [
+     1926,
+     2166
+    ],
+    [
+     1554,
+     2071
+    ],
+    [
+     1207,
+     2336
+    ],
+    [
+     1416,
+     2640
+    ],
+    [
+     1503,
+     2683
+    ],
+    [
+     1926,
+     2166
+    ]
+   ],
+   "surface_ha": 22.5,
+   "densite_bati_par_ha": 70.6,
+   "nature": "ville",
+   "part_bois": 0.0,
+   "part_riche": 0.01,
+   "feu_mod": 0,
+   "richesse": 1,
+   "notables": {
+    "puits": 19
+   },
+   "reperes": [],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "marche-chevaux",
+   "nom": "Le marché aux chevaux",
+   "dedans": true,
+   "centre": [
+    1640,
+    1800
+   ],
+   "altitude_m": 23.9,
+   "batiments": 1773,
+   "contour": [
+    [
+     1554,
+     2071
+    ],
+    [
+     1926,
+     2166
+    ],
+    [
+     1997,
+     2149
+    ],
+    [
+     2011,
+     1712
+    ],
+    [
+     1963,
+     1648
+    ],
+    [
+     1560,
+     1510
+    ],
+    [
+     1320,
+     1726
+    ],
+    [
+     1554,
+     2071
+    ]
+   ],
+   "surface_ha": 30.7,
+   "densite_bati_par_ha": 57.7,
+   "nature": "ville",
+   "part_bois": 0.0,
+   "part_riche": 0.3,
+   "feu_mod": -2,
+   "richesse": 3,
+   "notables": {
+    "septuaire-quartier": 3,
+    "puits": 19
+   },
+   "reperes": [
+    "La place du Puits-de-la-Vieille-Rue",
+    "Le marché aux chevaux"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "visenya",
+   "nom": "La colline de Visenya",
+   "dedans": true,
+   "centre": [
+    1800,
+    1330
+   ],
+   "altitude_m": 45.4,
+   "batiments": 1047,
+   "contour": [
+    [
+     2030,
+     1117
+    ],
+    [
+     1488,
+     979
+    ],
+    [
+     1560,
+     1510
+    ],
+    [
+     1963,
+     1648
+    ],
+    [
+     2030,
+     1117
+    ]
+   ],
+   "surface_ha": 25.1,
+   "densite_bati_par_ha": 41.8,
+   "nature": "ville",
+   "part_bois": 0.0,
+   "part_riche": 0.36,
+   "feu_mod": -2,
+   "richesse": 3,
+   "notables": {
+    "moulin": 1,
+    "puits": 15
+   },
+   "reperes": [
+    "Le carrefour de l'Enclume",
+    "Le sommet de Visenya",
+    "Le vieux septuaire"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "rue-acier",
+   "nom": "La rue d'Acier",
+   "dedans": true,
+   "centre": [
+    2200,
+    1380
+   ],
+   "altitude_m": 26.7,
+   "batiments": 1874,
+   "contour": [
+    [
+     2011,
+     1712
+    ],
+    [
+     2493,
+     1521
+    ],
+    [
+     2523,
+     1216
+    ],
+    [
+     2439,
+     1057
+    ],
+    [
+     2286,
+     993
+    ],
+    [
+     2030,
+     1117
+    ],
+    [
+     1963,
+     1648
+    ],
+    [
+     2011,
+     1712
+    ]
+   ],
+   "surface_ha": 28.6,
+   "densite_bati_par_ha": 65.6,
+   "nature": "ville",
+   "part_bois": 0.09,
+   "part_riche": 0.12,
+   "feu_mod": 0,
+   "richesse": 1,
+   "notables": {
+    "septuaire-quartier": 3,
+    "moulin": 1,
+    "puits": 19
+   },
+   "reperes": [
+    "La fourche du Marteau",
+    "La place des Charbons",
+    "Le carrefour des Trempes",
+    "La croisée du Roi et des Sœurs",
+    "La place des Trois-Puits",
+    "La place du Puits-du-Roi"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "grande-place",
+   "nom": "La grande place",
+   "dedans": true,
+   "centre": [
+    2376,
+    1824
+   ],
+   "altitude_m": 23.2,
+   "batiments": 2349,
+   "contour": [
+    [
+     1997,
+     2149
+    ],
+    [
+     2128,
+     2239
+    ],
+    [
+     2559,
+     2198
+    ],
+    [
+     2641,
+     1687
+    ],
+    [
+     2493,
+     1521
+    ],
+    [
+     2011,
+     1712
+    ],
+    [
+     1997,
+     2149
+    ]
+   ],
+   "surface_ha": 36.0,
+   "densite_bati_par_ha": 65.3,
+   "nature": "ville",
+   "part_bois": 0.0,
+   "part_riche": 0.27,
+   "feu_mod": -2,
+   "richesse": 3,
+   "notables": {
+    "septuaire-quartier": 4,
+    "puits": 23
+   },
+   "reperes": [
+    "La fourche des Fours",
+    "La place de la Suie",
+    "La place du Pain-Noir",
+    "Le carrefour des Huit-Forges",
+    "La croisée des Trois-Rues",
+    "La grande place"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "quartiers-nord",
+   "nom": "Les quartiers du nord",
+   "dedans": true,
+   "centre": [
+    2450,
+    2600
+   ],
+   "altitude_m": 22.4,
+   "batiments": 3216,
+   "contour": [
+    [
+     2150,
+     2922
+    ],
+    [
+     2692,
+     3009
+    ],
+    [
+     2882,
+     2484
+    ],
+    [
+     2837,
+     2357
+    ],
+    [
+     2559,
+     2198
+    ],
+    [
+     2128,
+     2239
+    ],
+    [
+     2150,
+     2922
+    ]
+   ],
+   "surface_ha": 48.8,
+   "densite_bati_par_ha": 65.9,
+   "nature": "ville",
+   "part_bois": 0.0,
+   "part_riche": 0.02,
+   "feu_mod": 0,
+   "richesse": 1,
+   "notables": {
+    "puits": 25
+   },
+   "reperes": [
+    "Le carrefour de l'Auberge-Grise",
+    "La place des Trois-Seaux",
+    "La place du Puits-des-Dragons"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "guilde",
+   "nom": "La Guilde des Alchimistes",
+   "dedans": true,
+   "centre": [
+    2850,
+    1900
+   ],
+   "altitude_m": 27.7,
+   "batiments": 2087,
+   "contour": [
+    [
+     3086,
+     1647
+    ],
+    [
+     2641,
+     1687
+    ],
+    [
+     2559,
+     2198
+    ],
+    [
+     2837,
+     2357
+    ],
+    [
+     3205,
+     1951
+    ],
+    [
+     3194,
+     1795
+    ],
+    [
+     3086,
+     1647
+    ]
+   ],
+   "surface_ha": 31.8,
+   "densite_bati_par_ha": 65.6,
+   "nature": "ville",
+   "part_bois": 0.0,
+   "part_riche": 0.06,
+   "feu_mod": 0,
+   "richesse": 1,
+   "notables": {
+    "guilde-alchimistes": 2,
+    "septuaire-quartier": 3,
+    "puits": 23
+   },
+   "reperes": [
+    "La place des Boulangers",
+    "La place des Fours-Rouges",
+    "La Guilde des Alchimistes",
+    "La croisée des Sœurs et des Dragons"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "casernes",
+   "nom": "Les casernes du Guet",
+   "dedans": true,
+   "centre": [
+    2808,
+    1440
+   ],
+   "altitude_m": 19.9,
+   "batiments": 1779,
+   "contour": [
+    [
+     2493,
+     1521
+    ],
+    [
+     2641,
+     1687
+    ],
+    [
+     3086,
+     1647
+    ],
+    [
+     3125,
+     1264
+    ],
+    [
+     2523,
+     1216
+    ],
+    [
+     2493,
+     1521
+    ]
+   ],
+   "surface_ha": 24.8,
+   "densite_bati_par_ha": 71.6,
+   "nature": "ville",
+   "part_bois": 0.19,
+   "part_riche": 0.06,
+   "feu_mod": 0,
+   "richesse": 1,
+   "notables": {
+    "caserne": 6,
+    "septuaire-quartier": 3,
+    "puits": 20
+   },
+   "reperes": [
+    "La croisée de la Soie et du Fleuve",
+    "La croisée des Tisserands",
+    "La fourche de la Soie",
+    "Les casernes du Guet"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "culpucier",
+   "nom": "Le Culpucier",
+   "dedans": true,
+   "centre": [
+    2840,
+    1040
+   ],
+   "altitude_m": 15.2,
+   "batiments": 3551,
+   "contour": [
+    [
+     2523,
+     1216
+    ],
+    [
+     3125,
+     1264
+    ],
+    [
+     3178,
+     1200
+    ],
+    [
+     3146,
+     981
+    ],
+    [
+     2921,
+     626
+    ],
+    [
+     2439,
+     1057
+    ],
+    [
+     2523,
+     1216
+    ]
+   ],
+   "surface_ha": 28.6,
+   "densite_bati_par_ha": 124.1,
+   "nature": "ville",
+   "part_bois": 0.96,
+   "part_riche": 0.01,
+   "feu_mod": 1,
+   "richesse": 1,
+   "notables": {
+    "septuaire-quartier": 4,
+    "tannerie": 1,
+    "puits": 20
+   },
+   "reperes": [
+    "La fourche des Meuniers"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "rive-nera",
+   "nom": "La rive de la Néra",
+   "dedans": true,
+   "centre": [
+    2500,
+    660
+   ],
+   "altitude_m": 10.7,
+   "batiments": 2082,
+   "contour": [
+    [
+     2286,
+     993
+    ],
+    [
+     2439,
+     1057
+    ],
+    [
+     2921,
+     626
+    ],
+    [
+     2925,
+     577
+    ],
+    [
+     2232,
+     600
+    ],
+    [
+     2178,
+     609
+    ],
+    [
+     2286,
+     993
+    ]
+   ],
+   "surface_ha": 21.1,
+   "densite_bati_par_ha": 98.8,
+   "nature": "ville",
+   "part_bois": 0.68,
+   "part_riche": 0.0,
+   "feu_mod": 1,
+   "richesse": 1,
+   "notables": {
+    "geole": 1,
+    "septuaire-quartier": 1,
+    "tannerie": 10,
+    "puits": 7
+   },
+   "reperes": [],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "marche-poissons",
+   "nom": "Le marché aux poissons",
+   "dedans": true,
+   "centre": [
+    3456,
+    950
+   ],
+   "altitude_m": 27.7,
+   "batiments": 1477,
+   "contour": [
+    [
+     3178,
+     1200
+    ],
+    [
+     3354,
+     1217
+    ],
+    [
+     4076,
+     725
+    ],
+    [
+     3726,
+     649
+    ],
+    [
+     3146,
+     981
+    ],
+    [
+     3178,
+     1200
+    ]
+   ],
+   "surface_ha": 23.5,
+   "densite_bati_par_ha": 62.8,
+   "nature": "ville",
+   "part_bois": 0.18,
+   "part_riche": 0.31,
+   "feu_mod": -2,
+   "richesse": 3,
+   "notables": {
+    "grenier": 1,
+    "entrepot": 2,
+    "septuaire-quartier": 3,
+    "tannerie": 1,
+    "puits": 14
+   },
+   "reperes": [
+    "Le carrefour des Fours-Bas",
+    "Le coin des Fours",
+    "La place des Officiers",
+    "Le marché aux poissons"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "crochet",
+   "nom": "Le Crochet",
+   "dedans": true,
+   "centre": [
+    3400,
+    1500
+   ],
+   "altitude_m": 33.1,
+   "batiments": 1275,
+   "contour": [
+    [
+     3194,
+     1795
+    ],
+    [
+     3750,
+     1557
+    ],
+    [
+     3354,
+     1217
+    ],
+    [
+     3178,
+     1200
+    ],
+    [
+     3125,
+     1264
+    ],
+    [
+     3086,
+     1647
+    ],
+    [
+     3194,
+     1795
+    ]
+   ],
+   "surface_ha": 23.4,
+   "densite_bati_par_ha": 54.6,
+   "nature": "ville",
+   "part_bois": 0.02,
+   "part_riche": 0.33,
+   "feu_mod": -2,
+   "richesse": 3,
+   "notables": {
+    "grenier": 1,
+    "geole": 1,
+    "septuaire-quartier": 2,
+    "puits": 13
+   },
+   "reperes": [
+    "Le carrefour des Cuisines",
+    "Le coude de la Geôle",
+    "Le puits du Crochet"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "donjon-rouge",
+   "nom": "Le Donjon Rouge",
+   "dedans": true,
+   "centre": [
+    3640,
+    1220
+   ],
+   "altitude_m": 63.8,
+   "batiments": 1354,
+   "contour": [
+    [
+     3750,
+     1557
+    ],
+    [
+     3867,
+     1574
+    ],
+    [
+     4115,
+     734
+    ],
+    [
+     4076,
+     725
+    ],
+    [
+     3354,
+     1217
+    ],
+    [
+     3750,
+     1557
+    ]
+   ],
+   "surface_ha": 28.9,
+   "densite_bati_par_ha": 46.8,
+   "nature": "chateau",
+   "part_bois": 0.0,
+   "part_riche": 0.24,
+   "feu_mod": -2,
+   "richesse": 2,
+   "notables": {
+    "grenier": 1,
+    "entrepot": 1,
+    "septuaire-quartier": 3,
+    "moulin": 3,
+    "puits": 15
+   },
+   "reperes": [
+    "Le Donjon Rouge",
+    "Le sommet d'Aegon"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "rue-fer",
+   "nom": "La rue de Fer",
+   "dedans": true,
+   "centre": [
+    3550,
+    1850
+   ],
+   "altitude_m": 31.3,
+   "batiments": 2141,
+   "contour": [
+    [
+     3205,
+     1951
+    ],
+    [
+     3663,
+     2216
+    ],
+    [
+     3843,
+     2139
+    ],
+    [
+     3942,
+     1690
+    ],
+    [
+     3867,
+     1574
+    ],
+    [
+     3750,
+     1557
+    ],
+    [
+     3194,
+     1795
+    ],
+    [
+     3205,
+     1951
+    ]
+   ],
+   "surface_ha": 31.8,
+   "densite_bati_par_ha": 67.2,
+   "nature": "ville",
+   "part_bois": 0.0,
+   "part_riche": 0.01,
+   "feu_mod": 0,
+   "richesse": 1,
+   "notables": {
+    "septuaire-quartier": 3,
+    "puits": 11
+   },
+   "reperes": [
+    "La place du Petit-Septuaire",
+    "La place du Puits-de-Fer"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "rhaenys",
+   "nom": "La colline de Rhaenys",
+   "dedans": true,
+   "centre": [
+    3290,
+    2300
+   ],
+   "altitude_m": 48.6,
+   "batiments": 2265,
+   "contour": [
+    [
+     2837,
+     2357
+    ],
+    [
+     2882,
+     2484
+    ],
+    [
+     3472,
+     2645
+    ],
+    [
+     3663,
+     2216
+    ],
+    [
+     3205,
+     1951
+    ],
+    [
+     2837,
+     2357
+    ]
+   ],
+   "surface_ha": 34.0,
+   "densite_bati_par_ha": 66.7,
+   "nature": "ville",
+   "part_bois": 0.0,
+   "part_riche": 0.01,
+   "feu_mod": 0,
+   "richesse": 1,
+   "notables": {
+    "septuaire-quartier": 3,
+    "moulin": 3,
+    "puits": 9
+   },
+   "reperes": [
+    "La Fosse aux Dragons",
+    "Le sommet de Rhaenys"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "rempart-levant",
+   "nom": "Le rempart du levant",
+   "dedans": true,
+   "centre": [
+    3850,
+    2550
+   ],
+   "altitude_m": 25.3,
+   "batiments": 2231,
+   "contour": [
+    [
+     3843,
+     2139
+    ],
+    [
+     3663,
+     2216
+    ],
+    [
+     3472,
+     2645
+    ],
+    [
+     3593,
+     2932
+    ],
+    [
+     4032,
+     2712
+    ],
+    [
+     4248,
+     2419
+    ],
+    [
+     3843,
+     2139
+    ]
+   ],
+   "surface_ha": 35.1,
+   "densite_bati_par_ha": 63.5,
+   "nature": "ville",
+   "part_bois": 0.02,
+   "part_riche": 0.0,
+   "feu_mod": 0,
+   "richesse": 1,
+   "notables": {
+    "septuaire-quartier": 1,
+    "moulin": 1,
+    "puits": 4
+   },
+   "reperes": [],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "quartier-mer",
+   "nom": "Le quartier de la mer",
+   "dedans": true,
+   "centre": [
+    4250,
+    1400
+   ],
+   "altitude_m": 27.5,
+   "batiments": 2583,
+   "contour": [
+    [
+     3867,
+     1574
+    ],
+    [
+     3942,
+     1690
+    ],
+    [
+     4487,
+     1708
+    ],
+    [
+     4488,
+     1704
+    ],
+    [
+     4440,
+     1152
+    ],
+    [
+     4272,
+     768
+    ],
+    [
+     4115,
+     734
+    ],
+    [
+     3867,
+     1574
+    ]
+   ],
+   "surface_ha": 41.6,
+   "densite_bati_par_ha": 62.1,
+   "nature": "ville",
+   "part_bois": 0.0,
+   "part_riche": 0.01,
+   "feu_mod": 0,
+   "richesse": 1,
+   "notables": {
+    "entrepot": 2,
+    "geole": 1,
+    "septuaire-quartier": 4,
+    "tannerie": 17,
+    "moulin": 1,
+    "puits": 12
+   },
+   "reperes": [],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   }
+  },
+  {
+   "id": "faubourg-royal",
+   "nom": "Le faubourg royal",
+   "dedans": false,
+   "centre": [
+    3283,
+    3200
+   ],
+   "altitude_m": 23.0,
+   "batiments": 213,
+   "rayon_m": 250,
+   "nature": "faubourg",
+   "part_bois": 0.88,
+   "part_riche": 0.0,
+   "feu_mod": 1,
+   "richesse": 1,
+   "notables": {
+    "corps-de-garde": 1,
+    "moulin": 1
+   },
+   "reperes": [
+    "La porte des Dragons"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": null
+   }
+  },
+  {
+   "id": "abords-vieille-porte",
+   "nom": "Les abords de la Vieille Porte",
+   "dedans": false,
+   "centre": [
+    1680,
+    2950
+   ],
+   "altitude_m": 17.3,
+   "batiments": 6,
+   "rayon_m": 220,
+   "nature": "faubourg",
+   "part_bois": 0.0,
+   "part_riche": 0.5,
+   "feu_mod": -2,
+   "richesse": 0,
+   "notables": {},
+   "reperes": [
+    "La Vieille Porte"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": null
+   }
+  },
+  {
+   "id": "faubourg-rose",
+   "nom": "Le faubourg de la Rose",
+   "dedans": false,
+   "centre": [
+    850,
+    1950
+   ],
+   "altitude_m": 21.2,
+   "batiments": 207,
+   "rayon_m": 250,
+   "nature": "faubourg",
+   "part_bois": 0.86,
+   "part_riche": 0.0,
+   "feu_mod": 1,
+   "richesse": 1,
+   "notables": {
+    "corps-de-garde": 1,
+    "moulin": 1,
+    "puits": 3
+   },
+   "reperes": [
+    "La porte des Dieux"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": null
+   }
+  },
+  {
+   "id": "faubourg-lion",
+   "nom": "Le faubourg du Lion",
+   "dedans": false,
+   "centre": [
+    880,
+    1400
+   ],
+   "altitude_m": 14.3,
+   "batiments": 6,
+   "rayon_m": 220,
+   "nature": "faubourg",
+   "part_bois": 0.83,
+   "part_riche": 0.0,
+   "feu_mod": 1,
+   "richesse": 0,
+   "notables": {},
+   "reperes": [
+    "La porte du Lion"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": null
+   }
+  },
+  {
+   "id": "baraques-gue",
+   "nom": "Les baraques du gué",
+   "dedans": false,
+   "centre": [
+    1694,
+    480
+   ],
+   "altitude_m": 9.1,
+   "batiments": 282,
+   "rayon_m": 250,
+   "nature": "faubourg",
+   "part_bois": 0.69,
+   "part_riche": 0.11,
+   "feu_mod": 1,
+   "richesse": 1,
+   "notables": {
+    "corps-de-garde": 1,
+    "tannerie": 5,
+    "moulin": 1
+   },
+   "reperes": [
+    "La porte du Roi"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": null
+   }
+  },
+  {
+   "id": "port",
+   "nom": "Le port et ses hangars",
+   "dedans": false,
+   "centre": [
+    3860,
+    480
+   ],
+   "altitude_m": 13.5,
+   "batiments": 219,
+   "rayon_m": 420,
+   "nature": "port",
+   "part_bois": 0.0,
+   "part_riche": 0.02,
+   "feu_mod": 0,
+   "richesse": 1,
+   "notables": {
+    "grenier": 2,
+    "entrepot": 153,
+    "corps-de-garde": 2,
+    "septuaire-quartier": 2,
+    "tannerie": 12
+   },
+   "reperes": [
+    "La porte de la Gadoue",
+    "Le bureau du maître de port",
+    "Le mole au grain",
+    "Le mole des marchands",
+    "Le quai d'amont",
+    "Le quai d'aval"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": null
+   }
+  },
+  {
+   "id": "quai-royal",
+   "nom": "Le quai royal",
+   "dedans": false,
+   "centre": [
+    4640,
+    1000
+   ],
+   "altitude_m": 2.8,
+   "batiments": 0,
+   "rayon_m": 260,
+   "nature": "port",
+   "part_bois": 0,
+   "part_riche": 0,
+   "feu_mod": 0,
+   "richesse": 0,
+   "notables": {},
+   "reperes": [
+    "Le mole royal",
+    "Le quai royal"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": null
+   }
+  },
+  {
+   "id": "faubourg-rosby",
+   "nom": "Le faubourg de Rosby",
+   "dedans": false,
+   "centre": [
+    4680,
+    2030
+   ],
+   "altitude_m": 7.6,
+   "batiments": 143,
+   "rayon_m": 230,
+   "nature": "faubourg",
+   "part_bois": 0.82,
+   "part_riche": 0.0,
+   "feu_mod": 1,
+   "richesse": 1,
+   "notables": {
+    "corps-de-garde": 1,
+    "tannerie": 2,
+    "moulin": 1
+   },
+   "reperes": [
+    "La porte de Fer"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": null
+   }
+  },
+  {
+   "id": "plaine-nord",
+   "nom": "La plaine du nord",
+   "dedans": false,
+   "centre": [
+    3150,
+    4400
+   ],
+   "altitude_m": 20.1,
+   "batiments": 0,
+   "rayon_m": 900,
+   "nature": "campagne",
+   "part_bois": 0,
+   "part_riche": 0,
+   "feu_mod": 0,
+   "richesse": 0,
+   "notables": {},
+   "reperes": [],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": null
+   }
+  },
+  {
+   "id": "plaine-couchant",
+   "nom": "La plaine du couchant",
+   "dedans": false,
+   "centre": [
+    -400,
+    1700
+   ],
+   "altitude_m": 24.5,
+   "batiments": 0,
+   "rayon_m": 900,
+   "nature": "campagne",
+   "part_bois": 0,
+   "part_riche": 0,
+   "feu_mod": 0,
+   "richesse": 0,
+   "notables": {},
+   "reperes": [],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": null
+   }
+  },
+  {
+   "id": "embouchure",
+   "nom": "L'embouchure de la Néra",
+   "dedans": false,
+   "centre": [
+    5300,
+    -200
+   ],
+   "altitude_m": 2.8,
+   "batiments": 0,
+   "rayon_m": 600,
+   "nature": "eau",
+   "part_bois": 0,
+   "part_riche": 0,
+   "feu_mod": 0,
+   "richesse": 0,
+   "notables": {},
+   "reperes": [],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": null
+   }
+  },
+  {
+   "id": "nera-amont",
+   "nom": "La Néra en amont",
+   "dedans": false,
+   "centre": [
+    2400,
+    -300
+   ],
+   "altitude_m": 2.8,
+   "batiments": 0,
+   "rayon_m": 600,
+   "nature": "eau",
+   "part_bois": 0,
+   "part_riche": 0,
+   "feu_mod": 0,
+   "richesse": 0,
+   "notables": {},
+   "reperes": [
+    "L'aire de bris",
+    "Les cales du chantier"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": null
+   }
+  },
+  {
+   "id": "baie",
+   "nom": "La baie de la Néra",
+   "dedans": false,
+   "centre": [
+    6600,
+    800
+   ],
+   "altitude_m": 2.8,
+   "batiments": 0,
+   "rayon_m": 1100,
+   "nature": "eau",
+   "part_bois": 0,
+   "part_riche": 0,
+   "feu_mod": 0,
+   "richesse": 0,
+   "notables": {},
+   "reperes": [],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": null
+   }
+  }
+ ],
+ "liens": [
+  {
+   "de": "casernes",
+   "vers": "crochet",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 3,
+   "ruelles": 7,
+   "axes": [],
+   "distance_m": 900,
+   "denivele_m": 13.2
+  },
+  {
+   "de": "casernes",
+   "vers": "culpucier",
+   "par": "artere",
+   "arteres": 1,
+   "rues": 6,
+   "ruelles": 10,
+   "axes": [
+    "La rue de la Soie",
+    "La rue du Fleuve"
+   ],
+   "distance_m": 795,
+   "denivele_m": -4.7
+  },
+  {
+   "de": "casernes",
+   "vers": "grande-place",
+   "par": "artere",
+   "arteres": 2,
+   "rues": 4,
+   "ruelles": 0,
+   "axes": [
+    "La rue de la Soie",
+    "La rue du Fleuve"
+   ],
+   "distance_m": 751,
+   "denivele_m": 3.3
+  },
+  {
+   "de": "casernes",
+   "vers": "guilde",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 7,
+   "ruelles": 3,
+   "axes": [],
+   "distance_m": 760,
+   "denivele_m": 7.8
+  },
+  {
+   "de": "casernes",
+   "vers": "rue-acier",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 4,
+   "ruelles": 1,
+   "axes": [],
+   "distance_m": 809,
+   "denivele_m": 6.8
+  },
+  {
+   "de": "crochet",
+   "vers": "culpucier",
+   "par": "ruelle",
+   "arteres": 0,
+   "rues": 0,
+   "ruelles": 1,
+   "axes": [],
+   "distance_m": 1130,
+   "denivele_m": -17.9
+  },
+  {
+   "de": "crochet",
+   "vers": "donjon-rouge",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 5,
+   "ruelles": 5,
+   "axes": [
+    "La rue de Fer",
+    "Le Crochet"
+   ],
+   "distance_m": 532,
+   "denivele_m": 30.7
+  },
+  {
+   "de": "crochet",
+   "vers": "guilde",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 4,
+   "ruelles": 1,
+   "axes": [],
+   "distance_m": 1048,
+   "denivele_m": -5.4
+  },
+  {
+   "de": "crochet",
+   "vers": "marche-poissons",
+   "par": "artere",
+   "arteres": 1,
+   "rues": 1,
+   "ruelles": 2,
+   "axes": [],
+   "distance_m": 681,
+   "denivele_m": -5.4
+  },
+  {
+   "de": "crochet",
+   "vers": "rue-fer",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 6,
+   "ruelles": 7,
+   "axes": [
+    "La rue de Fer"
+   ],
+   "distance_m": 447,
+   "denivele_m": -1.8
+  },
+  {
+   "de": "culpucier",
+   "vers": "marche-poissons",
+   "par": "artere",
+   "arteres": 1,
+   "rues": 5,
+   "ruelles": 2,
+   "axes": [
+    "La rue de la Soie",
+    "La rue du Fleuve"
+   ],
+   "distance_m": 1033,
+   "denivele_m": 12.5
+  },
+  {
+   "de": "culpucier",
+   "vers": "porte-gadoue",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 15,
+   "ruelles": 2,
+   "axes": [],
+   "distance_m": 651,
+   "denivele_m": -0.4
+  },
+  {
+   "de": "culpucier",
+   "vers": "rive-nera",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 12,
+   "ruelles": 9,
+   "axes": [],
+   "distance_m": 959,
+   "denivele_m": -4.5
+  },
+  {
+   "de": "culpucier",
+   "vers": "rue-acier",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 3,
+   "ruelles": 4,
+   "axes": [],
+   "distance_m": 1098,
+   "denivele_m": 11.5
+  },
+  {
+   "de": "donjon-rouge",
+   "vers": "marche-poissons",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 4,
+   "ruelles": 16,
+   "axes": [
+    "La rue de la Soie"
+   ],
+   "distance_m": 842,
+   "denivele_m": -36.1
+  },
+  {
+   "de": "donjon-rouge",
+   "vers": "quartier-mer",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 3,
+   "ruelles": 12,
+   "axes": [],
+   "distance_m": 1593,
+   "denivele_m": -36.3
+  },
+  {
+   "de": "donjon-rouge",
+   "vers": "rue-fer",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 1,
+   "ruelles": 0,
+   "axes": [],
+   "distance_m": 795,
+   "denivele_m": -32.5
+  },
+  {
+   "de": "grande-place",
+   "vers": "guilde",
+   "par": "artere",
+   "arteres": 2,
+   "rues": 3,
+   "ruelles": 7,
+   "axes": [
+    "La rue des Sœurs"
+   ],
+   "distance_m": 874,
+   "denivele_m": 4.5
+  },
+  {
+   "de": "grande-place",
+   "vers": "marche-chevaux",
+   "par": "artere",
+   "arteres": 2,
+   "rues": 6,
+   "ruelles": 5,
+   "axes": [
+    "La rue de la Vieille Porte"
+   ],
+   "distance_m": 798,
+   "denivele_m": 0.7
+  },
+  {
+   "de": "grande-place",
+   "vers": "porte-vieille",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 3,
+   "ruelles": 3,
+   "axes": [],
+   "distance_m": 1156,
+   "denivele_m": -7.6
+  },
+  {
+   "de": "grande-place",
+   "vers": "quartiers-nord",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 4,
+   "ruelles": 3,
+   "axes": [],
+   "distance_m": 1147,
+   "denivele_m": -0.8
+  },
+  {
+   "de": "grande-place",
+   "vers": "rue-acier",
+   "par": "artere",
+   "arteres": 2,
+   "rues": 4,
+   "ruelles": 7,
+   "axes": [
+    "La rue d'Acier",
+    "La rue des Sœurs",
+    "La rue du Roi"
+   ],
+   "distance_m": 533,
+   "denivele_m": 3.5
+  },
+  {
+   "de": "guilde",
+   "vers": "quartiers-nord",
+   "par": "artere",
+   "arteres": 1,
+   "rues": 5,
+   "ruelles": 2,
+   "axes": [
+    "La descente des Dragons"
+   ],
+   "distance_m": 1249,
+   "denivele_m": -5.3
+  },
+  {
+   "de": "guilde",
+   "vers": "rhaenys",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 3,
+   "ruelles": 7,
+   "axes": [],
+   "distance_m": 1077,
+   "denivele_m": 20.9
+  },
+  {
+   "de": "guilde",
+   "vers": "rue-fer",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 2,
+   "ruelles": 2,
+   "axes": [],
+   "distance_m": 1234,
+   "denivele_m": 3.6
+  },
+  {
+   "de": "marche-chevaux",
+   "vers": "porte-dieux",
+   "par": "artere",
+   "arteres": 1,
+   "rues": 1,
+   "ruelles": 6,
+   "axes": [
+    "La rue du Marché"
+   ],
+   "distance_m": 722,
+   "denivele_m": -5.4
+  },
+  {
+   "de": "marche-chevaux",
+   "vers": "porte-lion",
+   "par": "artere",
+   "arteres": 1,
+   "rues": 5,
+   "ruelles": 2,
+   "axes": [],
+   "distance_m": 641,
+   "denivele_m": -5.0
+  },
+  {
+   "de": "marche-chevaux",
+   "vers": "porte-vieille",
+   "par": "artere",
+   "arteres": 1,
+   "rues": 1,
+   "ruelles": 1,
+   "axes": [
+    "La rue de la Vieille Porte"
+   ],
+   "distance_m": 998,
+   "denivele_m": -8.3
+  },
+  {
+   "de": "marche-chevaux",
+   "vers": "rempart-couchant",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 7,
+   "ruelles": 5,
+   "axes": [],
+   "distance_m": 1035,
+   "denivele_m": -8.4
+  },
+  {
+   "de": "marche-chevaux",
+   "vers": "rue-acier",
+   "par": "ruelle",
+   "arteres": 0,
+   "rues": 0,
+   "ruelles": 2,
+   "axes": [],
+   "distance_m": 936,
+   "denivele_m": 2.8
+  },
+  {
+   "de": "marche-chevaux",
+   "vers": "visenya",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 1,
+   "ruelles": 10,
+   "axes": [],
+   "distance_m": 872,
+   "denivele_m": 21.5
+  },
+  {
+   "de": "marche-poissons",
+   "vers": "porte-gadoue",
+   "par": "artere",
+   "arteres": 1,
+   "rues": 6,
+   "ruelles": 9,
+   "axes": [
+    "La rue de la Gadoue"
+   ],
+   "distance_m": 683,
+   "denivele_m": -12.9
+  },
+  {
+   "de": "porte-dieux",
+   "vers": "porte-lion",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 4,
+   "ruelles": 2,
+   "axes": [],
+   "distance_m": 877,
+   "denivele_m": 0.4
+  },
+  {
+   "de": "porte-dieux",
+   "vers": "rempart-couchant",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 6,
+   "ruelles": 2,
+   "axes": [],
+   "distance_m": 441,
+   "denivele_m": -3.0
+  },
+  {
+   "de": "porte-dragons",
+   "vers": "quartiers-nord",
+   "par": "artere",
+   "arteres": 1,
+   "rues": 4,
+   "ruelles": 8,
+   "axes": [
+    "La descente des Dragons"
+   ],
+   "distance_m": 961,
+   "denivele_m": -13.5
+  },
+  {
+   "de": "porte-dragons",
+   "vers": "rempart-levant",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 5,
+   "ruelles": 3,
+   "axes": [],
+   "distance_m": 1293,
+   "denivele_m": -10.6
+  },
+  {
+   "de": "porte-dragons",
+   "vers": "rhaenys",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 12,
+   "ruelles": 4,
+   "axes": [],
+   "distance_m": 738,
+   "denivele_m": 12.7
+  },
+  {
+   "de": "porte-fer",
+   "vers": "quartier-mer",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 8,
+   "ruelles": 3,
+   "axes": [],
+   "distance_m": 770,
+   "denivele_m": 14.6
+  },
+  {
+   "de": "porte-fer",
+   "vers": "rempart-levant",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 9,
+   "ruelles": 5,
+   "axes": [],
+   "distance_m": 691,
+   "denivele_m": 12.4
+  },
+  {
+   "de": "porte-fer",
+   "vers": "rue-fer",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 3,
+   "ruelles": 7,
+   "axes": [
+    "La rue de Fer"
+   ],
+   "distance_m": 833,
+   "denivele_m": 18.4
+  },
+  {
+   "de": "porte-gadoue",
+   "vers": "rive-nera",
+   "par": "ruelle",
+   "arteres": 0,
+   "rues": 0,
+   "ruelles": 1,
+   "axes": [],
+   "distance_m": 922,
+   "denivele_m": -4.1
+  },
+  {
+   "de": "porte-lion",
+   "vers": "porte-roi",
+   "par": "ruelle",
+   "arteres": 0,
+   "rues": 0,
+   "ruelles": 1,
+   "axes": [],
+   "distance_m": 1204,
+   "denivele_m": -4.7
+  },
+  {
+   "de": "porte-lion",
+   "vers": "visenya",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 5,
+   "ruelles": 7,
+   "axes": [],
+   "distance_m": 900,
+   "denivele_m": 26.5
+  },
+  {
+   "de": "porte-roi",
+   "vers": "rive-nera",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 9,
+   "ruelles": 2,
+   "axes": [],
+   "distance_m": 736,
+   "denivele_m": -3.5
+  },
+  {
+   "de": "porte-roi",
+   "vers": "rue-acier",
+   "par": "artere",
+   "arteres": 1,
+   "rues": 6,
+   "ruelles": 0,
+   "axes": [
+    "La rue du Roi"
+   ],
+   "distance_m": 744,
+   "denivele_m": 12.5
+  },
+  {
+   "de": "porte-roi",
+   "vers": "visenya",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 4,
+   "ruelles": 9,
+   "axes": [],
+   "distance_m": 725,
+   "denivele_m": 31.2
+  },
+  {
+   "de": "porte-vieille",
+   "vers": "quartiers-nord",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 9,
+   "ruelles": 9,
+   "axes": [],
+   "distance_m": 838,
+   "denivele_m": 6.8
+  },
+  {
+   "de": "porte-vieille",
+   "vers": "rempart-couchant",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 10,
+   "ruelles": 7,
+   "axes": [],
+   "distance_m": 569,
+   "denivele_m": -0.1
+  },
+  {
+   "de": "quartier-mer",
+   "vers": "rue-fer",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 3,
+   "ruelles": 2,
+   "axes": [],
+   "distance_m": 1078,
+   "denivele_m": 3.8
+  },
+  {
+   "de": "quartiers-nord",
+   "vers": "rhaenys",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 1,
+   "ruelles": 1,
+   "axes": [],
+   "distance_m": 1240,
+   "denivele_m": 26.2
+  },
+  {
+   "de": "rempart-levant",
+   "vers": "rhaenys",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 1,
+   "ruelles": 8,
+   "axes": [],
+   "distance_m": 1218,
+   "denivele_m": 23.3
+  },
+  {
+   "de": "rempart-levant",
+   "vers": "rue-fer",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 3,
+   "ruelles": 2,
+   "axes": [],
+   "distance_m": 1158,
+   "denivele_m": 6.0
+  },
+  {
+   "de": "rhaenys",
+   "vers": "rue-fer",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 10,
+   "ruelles": 0,
+   "axes": [],
+   "distance_m": 689,
+   "denivele_m": -17.3
+  },
+  {
+   "de": "rive-nera",
+   "vers": "rue-acier",
+   "par": "rue",
+   "arteres": 0,
+   "rues": 1,
+   "ruelles": 3,
+   "axes": [],
+   "distance_m": 1221,
+   "denivele_m": 16.0
+  },
+  {
+   "de": "rue-acier",
+   "vers": "visenya",
+   "par": "artere",
+   "arteres": 1,
+   "rues": 5,
+   "ruelles": 6,
+   "axes": [
+    "La rue d'Acier",
+    "La rue des Sœurs"
+   ],
+   "distance_m": 589,
+   "denivele_m": 18.7
+  },
+  {
+   "de": "faubourg-royal",
+   "vers": "porte-dragons",
+   "par": "porte",
+   "porte": "La porte des Dragons",
+   "distance_m": 423,
+   "denivele_m": 12.9
+  },
+  {
+   "de": "abords-vieille-porte",
+   "vers": "porte-vieille",
+   "par": "porte",
+   "porte": "La Vieille Porte",
+   "distance_m": 190,
+   "denivele_m": -1.7
+  },
+  {
+   "de": "faubourg-rose",
+   "vers": "porte-dieux",
+   "par": "porte",
+   "porte": "La porte des Dieux",
+   "distance_m": 496,
+   "denivele_m": -2.7
+  },
+  {
+   "de": "faubourg-lion",
+   "vers": "porte-lion",
+   "par": "porte",
+   "porte": "La porte du Lion",
+   "distance_m": 248,
+   "denivele_m": 4.6
+  },
+  {
+   "de": "baraques-gue",
+   "vers": "porte-roi",
+   "par": "porte",
+   "porte": "La porte du Roi",
+   "distance_m": 516,
+   "denivele_m": 5.1
+  },
+  {
+   "de": "port",
+   "vers": "porte-gadoue",
+   "par": "porte",
+   "porte": "La porte de la Gadoue",
+   "distance_m": 586,
+   "denivele_m": 1.3
+  },
+  {
+   "de": "faubourg-rosby",
+   "vers": "porte-fer",
+   "par": "porte",
+   "porte": "La porte de Fer",
+   "distance_m": 440,
+   "denivele_m": 5.3
+  },
+  {
+   "de": "faubourg-royal",
+   "vers": "plaine-nord",
+   "par": "route",
+   "distance_m": 1207,
+   "denivele_m": -2.9
+  },
+  {
+   "de": "abords-vieille-porte",
+   "vers": "plaine-nord",
+   "par": "chemin",
+   "distance_m": 2065,
+   "denivele_m": 2.8
+  },
+  {
+   "de": "faubourg-rose",
+   "vers": "plaine-couchant",
+   "par": "route",
+   "distance_m": 1275,
+   "denivele_m": 3.3
+  },
+  {
+   "de": "faubourg-lion",
+   "vers": "plaine-couchant",
+   "par": "route",
+   "distance_m": 1315,
+   "denivele_m": 10.2
+  },
+  {
+   "de": "abords-vieille-porte",
+   "vers": "faubourg-rose",
+   "par": "chemin",
+   "distance_m": 1300,
+   "denivele_m": 3.9
+  },
+  {
+   "de": "faubourg-rose",
+   "vers": "faubourg-lion",
+   "par": "chemin",
+   "distance_m": 551,
+   "denivele_m": -6.9
+  },
+  {
+   "de": "faubourg-lion",
+   "vers": "baraques-gue",
+   "par": "chemin",
+   "distance_m": 1228,
+   "denivele_m": -5.2
+  },
+  {
+   "de": "faubourg-royal",
+   "vers": "abords-vieille-porte",
+   "par": "chemin",
+   "distance_m": 1622,
+   "denivele_m": -5.7
+  },
+  {
+   "de": "faubourg-royal",
+   "vers": "faubourg-rosby",
+   "par": "chemin",
+   "distance_m": 1822,
+   "denivele_m": -15.4
+  },
+  {
+   "de": "faubourg-rosby",
+   "vers": "quai-royal",
+   "par": "greve",
+   "distance_m": 1031,
+   "denivele_m": -4.8
+  },
+  {
+   "de": "quai-royal",
+   "vers": "port",
+   "par": "quai",
+   "distance_m": 937,
+   "denivele_m": 10.7
+  },
+  {
+   "de": "baraques-gue",
+   "vers": "port",
+   "par": "greve",
+   "distance_m": 2166,
+   "denivele_m": 4.4
+  },
+  {
+   "de": "port",
+   "vers": "embouchure",
+   "par": "eau",
+   "distance_m": 1592,
+   "denivele_m": -10.7
+  },
+  {
+   "de": "port",
+   "vers": "nera-amont",
+   "par": "eau",
+   "distance_m": 1655,
+   "denivele_m": -10.7
+  },
+  {
+   "de": "baraques-gue",
+   "vers": "nera-amont",
+   "par": "eau",
+   "distance_m": 1052,
+   "denivele_m": -6.3
+  },
+  {
+   "de": "quai-royal",
+   "vers": "baie",
+   "par": "eau",
+   "distance_m": 1970,
+   "denivele_m": 0.0
+  },
+  {
+   "de": "embouchure",
+   "vers": "baie",
+   "par": "eau",
+   "distance_m": 1640,
+   "denivele_m": 0.0
+  },
+  {
+   "de": "embouchure",
+   "vers": "nera-amont",
+   "par": "eau",
+   "distance_m": 2902,
+   "denivele_m": 0.0
+  },
+  {
+   "de": "faubourg-rosby",
+   "vers": "baie",
+   "par": "eau",
+   "distance_m": 2280,
+   "denivele_m": -4.8
+  }
+ ]
+}

@@ -1,0 +1,524 @@
+{
+  "_lisez_moi": "Situation de la partie, modifiable à la main. Le serveur relit ce fichier à chaque requête. Positions en mètres, x vers l'est, y vers le nord (la ville tient dans x 1050–4500, y 570–3030). Pour une force ou une observation, x et y font foi : « secteur » et « repere » sont un rappel lisible, recalculé par « node outils/rattacher.mjs ». Pour passer au tour suivant : changer « tour » (et « phase », « moment ») ; les feuilles du nouveau tour sont alors ouvertes.",
+  "_provisoire": "TOUS LES EFFECTIFS, LES COMMANDANTS SECONDAIRES ET LES POSITIONS SONT DES VALEURS PROVISOIRES, posées d'après « Feu et Sang » pour avoir une situation plausible au début de l'approche. À revoir par le maître du jeu.",
+  "partie": {
+    "id": "prise-de-port-real",
+    "nom": "La prise de Port-Réal",
+    "variante": "Le complot des manteaux d'or a été découvert et purgé : les portes ne s'ouvriront pas seules.",
+    "phase": "approche",
+    "tour": 1,
+    "moment": "Premier jour, de l'aube à midi"
+  },
+  "joueurs": {
+    "rhaenyra": {
+      "nom": "Rhaenyra Targaryen",
+      "role": "La reine, la flotte Velaryon et les dragons de Peyredragon",
+      "camp": "noirs",
+      "couleur": "#a3182b"
+    },
+    "daemon": {
+      "nom": "Daemon Targaryen",
+      "role": "Le prince consort, l'ost des Conflans et Caraxès",
+      "camp": "noirs",
+      "couleur": "#c2571a"
+    }
+  },
+  "_forces": "type : colonne | cavalerie | navires | dragon | agents. « partage » : true si l'autre joueur noir voit ce pion sur sa carte (il ne peut pas lui donner d'ordre).",
+  "forces": [
+    {
+      "id": "syrax",
+      "joueur": "rhaenyra",
+      "type": "dragon",
+      "nom": "Syrax",
+      "commandant": "La reine Rhaenyra",
+      "effectif": 1,
+      "effectif_texte": "une dragonne, montée par la reine",
+      "x": 6450,
+      "y": 1450,
+      "secteur": "La baie de la Néra",
+      "repere": "1,8 km à l'est de : Le mole royal",
+      "etat": "en vol au-dessus de la flotte",
+      "partage": true
+    },
+    {
+      "id": "fumee-des-mers",
+      "joueur": "rhaenyra",
+      "type": "dragon",
+      "nom": "Fumée-des-Mers",
+      "commandant": "Ser Addam Velaryon",
+      "effectif": 1,
+      "effectif_texte": "un dragon, jeune et rapide",
+      "x": 6050,
+      "y": 1750,
+      "secteur": "La baie de la Néra",
+      "repere": "1,6 km à l'est de : Le quai royal",
+      "etat": "en vol, en avant de la flotte",
+      "partage": false
+    },
+    {
+      "id": "vermithor",
+      "joueur": "rhaenyra",
+      "type": "dragon",
+      "nom": "Vermithor",
+      "commandant": "Hugh Marteau",
+      "effectif": 1,
+      "effectif_texte": "un très grand dragon, cavalier de fraîche date",
+      "x": 6900,
+      "y": 1150,
+      "secteur": "La baie de la Néra",
+      "repere": "2,2 km à l'est de : Le mole royal",
+      "etat": "en vol au-dessus de la flotte",
+      "partage": false
+    },
+    {
+      "id": "aile-d-argent",
+      "joueur": "rhaenyra",
+      "type": "dragon",
+      "nom": "Aile-d'Argent",
+      "commandant": "Ulf le Blanc",
+      "effectif": 1,
+      "effectif_texte": "une grande dragonne, cavalier de fraîche date",
+      "x": 6900,
+      "y": 1900,
+      "secteur": "La baie de la Néra",
+      "repere": "2,4 km au nord-est de : Le mole royal",
+      "etat": "en vol au-dessus de la flotte",
+      "partage": false
+    },
+    {
+      "id": "escadre-corlys",
+      "joueur": "rhaenyra",
+      "type": "navires",
+      "nom": "L'escadre de guerre Velaryon",
+      "commandant": "Lord Corlys Velaryon, le Serpent de mer",
+      "effectif": 40,
+      "effectif_texte": "40 galères de guerre, environ 4 000 marins et rameurs",
+      "x": 6250,
+      "y": 850,
+      "secteur": "La baie de la Néra",
+      "repere": "1,5 km à l'est de : Le mole royal",
+      "etat": "en ligne, à l'entrée de la baie",
+      "partage": true
+    },
+    {
+      "id": "convoi-celtigar",
+      "joueur": "rhaenyra",
+      "type": "navires",
+      "nom": "Le convoi de débarquement",
+      "commandant": "Lord Bartimos Celtigar",
+      "effectif": 2000,
+      "effectif_texte": "30 cogues et transports portant 2 000 hommes d'armes de Peyredragon, de Lamarck et de Pince-Isle",
+      "x": 6800,
+      "y": 450,
+      "secteur": "La baie de la Néra",
+      "repere": "2,1 km à l'est de : Le mole royal",
+      "etat": "derrière l'escadre de guerre",
+      "partage": false
+    },
+    {
+      "id": "escadre-legere",
+      "joueur": "rhaenyra",
+      "type": "navires",
+      "nom": "L'escadre légère",
+      "commandant": "Marilda de La Carène",
+      "effectif": 15,
+      "effectif_texte": "15 galères légères et barges, environ 900 marins de Marée",
+      "x": 5750,
+      "y": 150,
+      "secteur": "La baie de la Néra",
+      "repere": "1,2 km à l'est de : Le quai aux poissons",
+      "etat": "en éclaireur vers l'embouchure",
+      "partage": false
+    },
+    {
+      "id": "caraxes",
+      "joueur": "daemon",
+      "type": "dragon",
+      "nom": "Caraxès",
+      "commandant": "Le prince Daemon",
+      "effectif": 1,
+      "effectif_texte": "un dragon aguerri, monté par le prince",
+      "x": 3650,
+      "y": 3950,
+      "secteur": "La route royale, devant la porte des Dragons",
+      "repere": "1,1 km au nord-est de : La porte des Dragons",
+      "etat": "posé près de la colonne",
+      "partage": true
+    },
+    {
+      "id": "avant-garde",
+      "joueur": "daemon",
+      "type": "cavalerie",
+      "nom": "L'avant-garde montée",
+      "commandant": "Lord Forrest Frey",
+      "effectif": 500,
+      "effectif_texte": "500 lances et coureurs des Conflans",
+      "x": 3115,
+      "y": 3780,
+      "secteur": "La route royale, devant la porte des Dragons",
+      "repere": "750 m au nord de : La porte des Dragons",
+      "etat": "en tête sur la route royale",
+      "partage": false
+    },
+    {
+      "id": "bataille-conflans",
+      "joueur": "daemon",
+      "type": "colonne",
+      "nom": "La bataille des Conflans",
+      "commandant": "Lord Petyr Piper",
+      "effectif": 2800,
+      "effectif_texte": "2 800 hommes de pied (Piper, Vance, Mallister, Frey)",
+      "x": 3085,
+      "y": 4250,
+      "secteur": "La route royale, devant la porte des Dragons",
+      "repere": "1,2 km au nord de : La porte des Dragons",
+      "etat": "en colonne de marche sur la route royale",
+      "partage": true
+    },
+    {
+      "id": "archers-nerbosc",
+      "joueur": "daemon",
+      "type": "colonne",
+      "nom": "Les archers de Corneilla",
+      "commandant": "Alysanne Nerbosc, dite Aly la Noire",
+      "effectif": 600,
+      "effectif_texte": "600 archers à l'arc long",
+      "x": 3520,
+      "y": 4480,
+      "secteur": "La route royale, devant la porte des Dragons",
+      "repere": "1,5 km au nord de : La porte des Dragons",
+      "etat": "en flanc-garde à l'est de la route",
+      "partage": false
+    },
+    {
+      "id": "train-de-siege",
+      "joueur": "daemon",
+      "type": "colonne",
+      "nom": "Le train de siège",
+      "commandant": "Ser Garibald Grey",
+      "effectif": 400,
+      "effectif_texte": "400 charpentiers et sapeurs, chariots de bois d'œuvre ; ni échelles ni béliers encore assemblés",
+      "x": 3060,
+      "y": 4720,
+      "secteur": "La route royale, devant la porte des Dragons",
+      "repere": "1,7 km au nord de : La porte des Dragons",
+      "etat": "en queue de colonne",
+      "partage": false
+    },
+    {
+      "id": "reserve-darry",
+      "joueur": "daemon",
+      "type": "colonne",
+      "nom": "La réserve",
+      "commandant": "Lord Darry",
+      "effectif": 800,
+      "effectif_texte": "800 hommes d'armes et chevaliers démontés",
+      "x": 2620,
+      "y": 4520,
+      "secteur": "La route royale, devant la porte des Dragons",
+      "repere": "1,6 km au nord de : La porte des Dragons",
+      "etat": "en arrière-garde",
+      "partage": false
+    },
+    {
+      "id": "ver-blanc",
+      "joueur": "daemon",
+      "type": "agents",
+      "nom": "Le réseau du Ver Blanc",
+      "commandant": "Mysaria",
+      "effectif": 60,
+      "effectif_texte": "une soixantaine d'indicateurs, de coupe-jarrets et d'anciens manteaux d'or échappés à la purge",
+      "x": 2840,
+      "y": 965,
+      "secteur": "Le Culpucier",
+      "repere": "300 m au sud-ouest de : La fourche des Meuniers",
+      "etat": "terrés dans le Culpucier",
+      "partage": true
+    }
+  ],
+  "_observations": "Ce que le joueur croit savoir de l'ennemi. genre : troupe | dragon | personne | navires | engin | lieu. certitude : confirmé | probable | douteux | rumeur. « age_heures » sert au tri et à l'affichage, « age » est le texte montré. « visible_par » : liste des joueurs qui ont cette observation. x et y peuvent être null (information sans lieu).",
+  "observations": [
+    {
+      "id": "obs-guet-dragons",
+      "genre": "troupe",
+      "titre": "Le Guet à la porte des Dragons",
+      "estimation": "250 à 350 manteaux d'or, la porte fermée et barrée",
+      "source": "coureurs de l'avant-garde",
+      "age": "6 heures",
+      "age_heures": 6,
+      "certitude": "probable",
+      "x": 3144,
+      "y": 3012,
+      "secteur": "La porte des Dragons",
+      "repere": "La porte des Dragons",
+      "visible_par": [
+        "daemon"
+      ]
+    },
+    {
+      "id": "obs-guet-vieille-porte",
+      "genre": "troupe",
+      "titre": "Le Guet à la Vieille Porte",
+      "estimation": "150 à 200 manteaux d'or",
+      "source": "un colporteur sorti la veille",
+      "age": "1 jour",
+      "age_heures": 24,
+      "certitude": "douteux",
+      "x": 1752,
+      "y": 2784,
+      "secteur": "La Vieille Porte",
+      "repere": "La Vieille Porte",
+      "visible_par": [
+        "daemon"
+      ]
+    },
+    {
+      "id": "obs-balistes-dieux",
+      "genre": "engin",
+      "titre": "Des balistes sur les tours",
+      "estimation": "des scorpions montés sur les tours de la porte des Dieux, pointés vers le ciel",
+      "source": "rumeur de faubourg",
+      "age": "2 jours",
+      "age_heures": 48,
+      "certitude": "rumeur",
+      "x": 1074,
+      "y": 1920,
+      "secteur": "La porte des Dieux et le marché aux chevaux",
+      "repere": "La porte des Dieux",
+      "visible_par": [
+        "daemon"
+      ]
+    },
+    {
+      "id": "obs-guet-gadoue",
+      "genre": "troupe",
+      "titre": "Le Guet sur le rempart du fleuve",
+      "estimation": "200 à 300 manteaux d'or et des arbalétriers, de la porte de la Gadoue aux quais",
+      "source": "pêcheurs interrogés par l'escadre légère",
+      "age": "12 heures",
+      "age_heures": 12,
+      "certitude": "probable",
+      "x": 3384,
+      "y": 612,
+      "secteur": "La porte de la Gadoue et le marché aux poissons",
+      "repere": "La porte de la Gadoue",
+      "visible_par": [
+        "rhaenyra"
+      ]
+    },
+    {
+      "id": "obs-guet-fer",
+      "genre": "troupe",
+      "titre": "Le Guet à la porte de Fer",
+      "estimation": "150 à 250 manteaux d'or",
+      "source": "pêcheurs interrogés par l'escadre légère",
+      "age": "1 jour",
+      "age_heures": 24,
+      "certitude": "douteux",
+      "x": 4440,
+      "y": 1992,
+      "secteur": "La porte de Fer",
+      "repere": "La porte de Fer",
+      "visible_par": [
+        "rhaenyra"
+      ]
+    },
+    {
+      "id": "obs-galeres-royales",
+      "genre": "navires",
+      "titre": "Des galères royales à quai",
+      "estimation": "une dizaine de galères, équipages incomplets",
+      "source": "pêcheurs interrogés par l'escadre légère",
+      "age": "1 jour",
+      "age_heures": 24,
+      "certitude": "probable",
+      "x": 4128,
+      "y": 470,
+      "secteur": "Le port et ses quais",
+      "repere": "Le quai d'aval",
+      "visible_par": [
+        "rhaenyra"
+      ]
+    },
+    {
+      "id": "obs-casernes",
+      "genre": "troupe",
+      "titre": "La réserve du Guet",
+      "estimation": "400 à 600 manteaux d'or tenus aux casernes, prêts à courir à la porte menacée",
+      "source": "le réseau du Ver Blanc",
+      "age": "2 jours",
+      "age_heures": 48,
+      "certitude": "probable",
+      "x": 2808,
+      "y": 1440,
+      "secteur": "Les casernes du Guet et la rue de la Soie",
+      "repere": "Les casernes du Guet",
+      "visible_par": [
+        "rhaenyra",
+        "daemon"
+      ]
+    },
+    {
+      "id": "obs-donjon-garnison",
+      "genre": "troupe",
+      "titre": "La garnison du Donjon Rouge",
+      "estimation": "400 à 500 hommes : chevaliers de la maison du roi et gens des Hightower",
+      "source": "le réseau du Ver Blanc",
+      "age": "3 jours",
+      "age_heures": 72,
+      "certitude": "probable",
+      "x": 3432,
+      "y": 1224,
+      "secteur": "La colline d'Aegon et le Donjon Rouge",
+      "repere": "Le Donjon Rouge",
+      "visible_par": [
+        "rhaenyra",
+        "daemon"
+      ]
+    },
+    {
+      "id": "obs-aegon",
+      "genre": "personne",
+      "titre": "Le roi Aegon II",
+      "estimation": "alité au Donjon Rouge, grièvement brûlé, ne peut ni marcher ni monter",
+      "source": "le réseau du Ver Blanc",
+      "age": "3 jours",
+      "age_heures": 72,
+      "certitude": "probable",
+      "x": 3470,
+      "y": 1255,
+      "secteur": "La colline d'Aegon et le Donjon Rouge",
+      "repere": "50 m au nord-est de : Le Donjon Rouge",
+      "visible_par": [
+        "rhaenyra",
+        "daemon"
+      ]
+    },
+    {
+      "id": "obs-alicent-otto",
+      "genre": "personne",
+      "titre": "La reine douairière et la Main",
+      "estimation": "Alicent Hightower et ser Otto Hightower tiennent le conseil au Donjon Rouge",
+      "source": "le réseau du Ver Blanc",
+      "age": "3 jours",
+      "age_heures": 72,
+      "certitude": "confirmé",
+      "x": 3395,
+      "y": 1195,
+      "secteur": "La colline d'Aegon et le Donjon Rouge",
+      "repere": "50 m au sud-ouest de : Le Donjon Rouge",
+      "visible_par": [
+        "rhaenyra",
+        "daemon"
+      ]
+    },
+    {
+      "id": "obs-tresor",
+      "genre": "lieu",
+      "titre": "Le trésor de la Couronne",
+      "estimation": "dans les caves du Donjon Rouge ; une grande part aurait déjà été expédiée hors de la ville",
+      "source": "bruit de cour",
+      "age": "plusieurs semaines",
+      "age_heures": 500,
+      "certitude": "rumeur",
+      "x": 3440,
+      "y": 1180,
+      "secteur": "La colline d'Aegon et le Donjon Rouge",
+      "repere": "50 m au sud de : Le Donjon Rouge",
+      "visible_par": [
+        "rhaenyra",
+        "daemon"
+      ]
+    },
+    {
+      "id": "obs-songefeu",
+      "genre": "dragon",
+      "titre": "Songefeu",
+      "estimation": "enchaînée dans la Fosse aux Dragons ; la reine Helaena hors d'état de la monter",
+      "source": "le réseau du Ver Blanc",
+      "age": "3 jours",
+      "age_heures": 72,
+      "certitude": "probable",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "La colline de Rhaenys et la Fosse aux Dragons",
+      "repere": "La Fosse aux Dragons",
+      "visible_par": [
+        "rhaenyra",
+        "daemon"
+      ]
+    },
+    {
+      "id": "obs-jeunes-dragons",
+      "genre": "dragon",
+      "titre": "De jeunes dragons",
+      "estimation": "deux ou trois jeunes dragons sans cavalier, enchaînés dans la Fosse",
+      "source": "gardiens de dragons, par ouï-dire",
+      "age": "plusieurs semaines",
+      "age_heures": 400,
+      "certitude": "rumeur",
+      "x": 3305,
+      "y": 2075,
+      "secteur": "La colline de Rhaenys et la Fosse aux Dragons",
+      "repere": "50 m au nord-est de : La Fosse aux Dragons",
+      "visible_par": [
+        "rhaenyra",
+        "daemon"
+      ]
+    },
+    {
+      "id": "obs-feu-gregeois",
+      "genre": "engin",
+      "titre": "Du feu grégeois",
+      "estimation": "des pots de feu grégeois auraient été remis au Guet par les alchimistes",
+      "source": "rumeur de taverne",
+      "age": "4 jours",
+      "age_heures": 96,
+      "certitude": "rumeur",
+      "x": 2832,
+      "y": 1848,
+      "secteur": "La grande place et la Guilde des Alchimistes",
+      "repere": "La Guilde des Alchimistes",
+      "visible_par": [
+        "rhaenyra",
+        "daemon"
+      ]
+    },
+    {
+      "id": "obs-greniers",
+      "genre": "lieu",
+      "titre": "Les greniers du port",
+      "estimation": "entrepôts à grain pleins de la dernière récolte ; la ville n'a pas d'autre réserve",
+      "source": "connaissance commune",
+      "age": "connu de longue date",
+      "age_heures": 0,
+      "certitude": "confirmé",
+      "x": 3339,
+      "y": 684,
+      "secteur": "La porte de la Gadoue et le marché aux poissons",
+      "repere": "La place des Entrepôts",
+      "visible_par": [
+        "rhaenyra",
+        "daemon"
+      ]
+    },
+    {
+      "id": "obs-vhagar",
+      "genre": "dragon",
+      "titre": "Vhagar",
+      "estimation": "absente : partie avec le prince Aemond et l'ost de ser Criston Cole, en marche vers Harrenhal. Peut revenir en quelques heures de vol.",
+      "source": "éclaireurs de l'ost, fumées vues au nord",
+      "age": "5 jours",
+      "age_heures": 120,
+      "certitude": "probable",
+      "x": null,
+      "y": null,
+      "secteur": "",
+      "repere": "",
+      "visible_par": [
+        "rhaenyra",
+        "daemon"
+      ]
+    }
+  ]
+}

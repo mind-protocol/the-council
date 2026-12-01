@@ -1,0 +1,10 @@
+{
+  "name": "wargame-port-real",
+  "private": true,
+  "description": "Table de jeu de la prise de Port-Réal (aucune dépendance).",
+  "type": "module",
+  "scripts": {
+    "start": "node serveur.mjs",
+    "export": "python outils/exporter.py && python outils/deriver_secteurs.py"
+  }
+}

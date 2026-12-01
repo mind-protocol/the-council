@@ -1,0 +1,1370 @@
+{
+ "_lisez_moi": "Fiches de terrain, écrites par outils/fiches_terrain.py à partir des données de carte. Ne pas modifier à la main. « estime » liste ce que la fiche avance sans que ce soit dans les données.",
+ "mesures": {
+  "epaisseur_courtine_m": 6.0,
+  "hauteur_courtine": "8 à 10 m (ESTIMÉE)",
+  "portee_arc_m": 180,
+  "portee_scorpion_m": 350,
+  "largeur_nera_m": {
+   "1500": 1480.0,
+   "2500": 1490.0,
+   "3500": 1530.0
+  },
+  "quais": [
+   [
+    "Le quai au grain",
+    580.0
+   ],
+   [
+    "Le quai des marchands",
+    500.0
+   ],
+   [
+    "Le quai aux poissons",
+    320.0
+   ],
+   [
+    "Le quai royal",
+    560.0
+   ]
+  ],
+  "appontements": [
+   [
+    "Les cales du chantier",
+    340.0
+   ],
+   [
+    "Le mole au grain",
+    180.0
+   ],
+   [
+    "Le mole des marchands",
+    200.0
+   ],
+   [
+    "Le mole royal",
+    140.0
+   ]
+  ]
+ },
+ "fiches": [
+  {
+   "id": "porte-dragons",
+   "genre": "secteur",
+   "nom": "La porte des Dragons",
+   "x": 3140,
+   "y": 2850,
+   "quoi": "Un quartier dans les murs : 33.3 ha, 2205 bâtiments (66.1 à l'hectare), altitude moyenne 35.9 m.",
+   "passe": [
+    "vers Les quartiers du nord par une artère (La descente des Dragons) : 961 m, en descendant de 14 m (pente 1 %)",
+    "vers Le rempart du levant par des rues : 1293 m, en descendant de 11 m (pente 1 %)",
+    "vers La colline de Rhaenys par des rues : 738 m, en montant de 13 m (pente 2 %)",
+    "vers Le faubourg royal par une porte : 423 m, en descendant de 13 m (pente 3 %)"
+   ],
+   "obstacles": [
+    "La porte des Dragons : une porte dans une courtine épaisse de 6 m, haute de 8 à 10 m ; état au départ : fermee"
+   ],
+   "reperes": [
+    "Le carrefour des Neuf-Tavernes",
+    "La fourche des Chantiers",
+    "Le carrefour du Dragon-Tombé"
+   ],
+   "richesse": 1,
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "porte-vieille",
+   "genre": "secteur",
+   "nom": "La Vieille Porte",
+   "x": 1830,
+   "y": 2620,
+   "quoi": "Un quartier dans les murs : 29.7 ha, 1999 bâtiments (67.4 à l'hectare), altitude moyenne 15.6 m.",
+   "passe": [
+    "vers La grande place par des rues : 1156 m, en montant de 8 m (pente 1 %)",
+    "vers Le marché aux chevaux par une artère (La rue de la Vieille Porte) : 998 m, en montant de 8 m (pente 1 %)",
+    "vers Les quartiers du nord par des rues : 838 m, en montant de 7 m (pente 1 %)",
+    "vers Le rempart du couchant par des rues : 569 m",
+    "vers Les abords de la Vieille Porte par une porte : 190 m"
+   ],
+   "obstacles": [
+    "La Vieille Porte : une porte dans une courtine épaisse de 6 m, haute de 8 à 10 m ; état au départ : fermee"
+   ],
+   "reperes": [
+    "La fourche des Tonnelles",
+    "Le carrefour des Auberges",
+    "Le carrefour des Six-Fours",
+    "Le carrefour des Tavernes-Basses"
+   ],
+   "richesse": 1,
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "porte-dieux",
+   "genre": "secteur",
+   "nom": "La porte des Dieux",
+   "x": 1270,
+   "y": 2050,
+   "quoi": "Un quartier dans les murs : 19.0 ha, 1348 bâtiments (71.1 à l'hectare), altitude moyenne 18.5 m.",
+   "passe": [
+    "vers Le marché aux chevaux par une artère (La rue du Marché) : 722 m, en montant de 5 m (pente 1 %)",
+    "vers La porte du Lion par des rues : 877 m",
+    "vers Le rempart du couchant par des rues : 441 m",
+    "vers Le faubourg de la Rose par une porte : 496 m"
+   ],
+   "obstacles": [
+    "La porte des Dieux : une porte dans une courtine épaisse de 6 m, haute de 8 à 10 m ; état au départ : fermee"
+   ],
+   "reperes": [
+    "Le carrefour des Harnais",
+    "Le carrefour des Maréchaux"
+   ],
+   "richesse": 2,
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "porte-lion",
+   "genre": "secteur",
+   "nom": "La porte du Lion",
+   "x": 1280,
+   "y": 1400,
+   "quoi": "Un quartier dans les murs : 28.1 ha, 1653 bâtiments (58.8 à l'hectare), altitude moyenne 18.9 m.",
+   "passe": [
+    "vers Le marché aux chevaux par une artère : 641 m, en montant de 5 m (pente 1 %)",
+    "vers La porte des Dieux par des rues : 877 m",
+    "vers La porte du Roi par des ruelles : 1204 m",
+    "vers La colline de Visenya par des rues : 900 m, en montant de 26 m (pente 3 %)",
+    "vers Le faubourg du Lion par une porte : 248 m"
+   ],
+   "obstacles": [
+    "vers La porte du Roi : seulement des ruelles, une colonne s'y étire et s'y bloque",
+    "La porte du Lion : une porte dans une courtine épaisse de 6 m, haute de 8 à 10 m ; état au départ : fermee"
+   ],
+   "reperes": [],
+   "richesse": 2,
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "porte-roi",
+   "genre": "secteur",
+   "nom": "La porte du Roi",
+   "x": 1930,
+   "y": 820,
+   "quoi": "Un quartier dans les murs : 28.9 ha, 1757 bâtiments (60.8 à l'hectare), altitude moyenne 14.2 m.",
+   "passe": [
+    "vers La porte du Lion par des ruelles : 1204 m",
+    "vers La rive de la Néra par des rues : 736 m",
+    "vers La rue d'Acier par une artère (La rue du Roi) : 744 m, en montant de 12 m (pente 2 %)",
+    "vers La colline de Visenya par des rues : 725 m, en montant de 31 m (pente 4 %)",
+    "vers Les baraques du gué par une porte : 516 m, en descendant de 5 m (pente 1 %)"
+   ],
+   "obstacles": [
+    "vers La porte du Lion : seulement des ruelles, une colonne s'y étire et s'y bloque",
+    "vers La colline de Visenya : ça monte (4 %)",
+    "La porte du Roi : une porte dans une courtine épaisse de 6 m, haute de 8 à 10 m ; état au départ : fermee"
+   ],
+   "reperes": [
+    "La fourche du Pain",
+    "La place des Brasseurs",
+    "Le carrefour des Boulangers",
+    "Le carrefour des Cruches"
+   ],
+   "richesse": 1,
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "porte-gadoue",
+   "genre": "secteur",
+   "nom": "La porte de la Gadoue",
+   "x": 3330,
+   "y": 730,
+   "quoi": "Un quartier dans les murs : 16.4 ha, 1361 bâtiments (82.9 à l'hectare), altitude moyenne 14.8 m.",
+   "passe": [
+    "vers Le Culpucier par des rues : 651 m",
+    "vers Le marché aux poissons par une artère (La rue de la Gadoue) : 683 m, en montant de 13 m (pente 2 %)",
+    "vers La rive de la Néra par des ruelles : 922 m",
+    "vers Le port et ses hangars par une porte : 586 m",
+    "où un navire accoste : Le quai au grain (580 m), Le quai des marchands (500 m), Le quai aux poissons (320 m), Le quai royal (560 m) ; appontements : Les cales du chantier (340 m), Le mole au grain (180 m), Le mole des marchands (200 m), Le mole royal (140 m)"
+   ],
+   "obstacles": [
+    "vers La rive de la Néra : seulement des ruelles, une colonne s'y étire et s'y bloque",
+    "La porte de la Gadoue : une porte dans une courtine épaisse de 6 m, haute de 8 à 10 m ; état au départ : fermee",
+    "le feu y prend bien (beaucoup de bois)"
+   ],
+   "reperes": [
+    "Le carrefour des Marées",
+    "La place des Entrepôts"
+   ],
+   "richesse": 2,
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "porte-fer",
+   "genre": "secteur",
+   "nom": "La porte de Fer",
+   "x": 4230,
+   "y": 2000,
+   "quoi": "Un quartier dans les murs : 32.9 ha, 2201 bâtiments (66.9 à l'hectare), altitude moyenne 12.9 m.",
+   "passe": [
+    "vers Le quartier de la mer par des rues : 770 m, en montant de 15 m (pente 2 %)",
+    "vers Le rempart du levant par des rues : 691 m, en montant de 12 m (pente 2 %)",
+    "vers La rue de Fer par des rues (La rue de Fer) : 833 m, en montant de 18 m (pente 2 %)",
+    "vers Le faubourg de Rosby par une porte : 440 m, en descendant de 5 m (pente 1 %)"
+   ],
+   "obstacles": [
+    "La porte de Fer : une porte dans une courtine épaisse de 6 m, haute de 8 à 10 m ; état au départ : fermee"
+   ],
+   "reperes": [
+    "La fourche des Courtines",
+    "Le carrefour des Dix-Tavernes",
+    "La place du Puits-de-Rosby",
+    "Le marché de Fer"
+   ],
+   "richesse": 1,
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "rempart-couchant",
+   "genre": "secteur",
+   "nom": "Le rempart du couchant",
+   "x": 1500,
+   "y": 2350,
+   "quoi": "Un quartier dans les murs : 22.5 ha, 1585 bâtiments (70.6 à l'hectare), altitude moyenne 15.5 m.",
+   "passe": [
+    "vers Le marché aux chevaux par des rues : 1035 m, en montant de 8 m (pente 1 %)",
+    "vers La porte des Dieux par des rues : 441 m",
+    "vers La Vieille Porte par des rues : 569 m"
+   ],
+   "obstacles": [],
+   "reperes": [],
+   "richesse": 1,
+   "estime": []
+  },
+  {
+   "id": "marche-chevaux",
+   "genre": "secteur",
+   "nom": "Le marché aux chevaux",
+   "x": 1640,
+   "y": 1800,
+   "quoi": "Un quartier dans les murs : 30.7 ha, 1773 bâtiments (57.7 à l'hectare), altitude moyenne 23.9 m.",
+   "passe": [
+    "vers La grande place par une artère (La rue de la Vieille Porte) : 798 m",
+    "vers La porte des Dieux par une artère (La rue du Marché) : 722 m, en descendant de 5 m (pente 1 %)",
+    "vers La porte du Lion par une artère : 641 m, en descendant de 5 m (pente 1 %)",
+    "vers La Vieille Porte par une artère (La rue de la Vieille Porte) : 998 m, en descendant de 8 m (pente 1 %)",
+    "vers Le rempart du couchant par des rues : 1035 m, en descendant de 8 m (pente 1 %)",
+    "vers La rue d'Acier par des ruelles : 936 m",
+    "vers La colline de Visenya par des rues : 872 m, en montant de 22 m (pente 2 %)"
+   ],
+   "obstacles": [
+    "vers La rue d'Acier : seulement des ruelles, une colonne s'y étire et s'y bloque",
+    "le feu y prend mal (pierre)"
+   ],
+   "reperes": [
+    "La place du Puits-de-la-Vieille-Rue",
+    "Le marché aux chevaux"
+   ],
+   "richesse": 3,
+   "estime": []
+  },
+  {
+   "id": "visenya",
+   "genre": "secteur",
+   "nom": "La colline de Visenya",
+   "x": 1800,
+   "y": 1330,
+   "quoi": "Un quartier dans les murs : 25.1 ha, 1047 bâtiments (41.8 à l'hectare), altitude moyenne 45.4 m.",
+   "passe": [
+    "vers Le marché aux chevaux par des rues : 872 m, en descendant de 22 m (pente 2 %)",
+    "vers La porte du Lion par des rues : 900 m, en descendant de 26 m (pente 3 %)",
+    "vers La porte du Roi par des rues : 725 m, en descendant de 31 m (pente 4 %)",
+    "vers La rue d'Acier par une artère (La rue d'Acier, La rue des Sœurs) : 589 m, en descendant de 19 m (pente 3 %)"
+   ],
+   "obstacles": [
+    "le feu y prend mal (pierre)"
+   ],
+   "reperes": [
+    "Le carrefour de l'Enclume",
+    "Le sommet de Visenya",
+    "Le vieux septuaire"
+   ],
+   "richesse": 3,
+   "estime": []
+  },
+  {
+   "id": "rue-acier",
+   "genre": "secteur",
+   "nom": "La rue d'Acier",
+   "x": 2200,
+   "y": 1380,
+   "quoi": "Un quartier dans les murs : 28.6 ha, 1874 bâtiments (65.6 à l'hectare), altitude moyenne 26.7 m.",
+   "passe": [
+    "vers Les casernes du Guet par des rues : 809 m, en descendant de 7 m (pente 1 %)",
+    "vers Le Culpucier par des rues : 1098 m, en descendant de 12 m (pente 1 %)",
+    "vers La grande place par une artère (La rue d'Acier, La rue des Sœurs, La rue du Roi) : 533 m",
+    "vers Le marché aux chevaux par des ruelles : 936 m",
+    "vers La porte du Roi par une artère (La rue du Roi) : 744 m, en descendant de 12 m (pente 2 %)",
+    "vers La rive de la Néra par des rues : 1221 m, en descendant de 16 m (pente 1 %)",
+    "vers La colline de Visenya par une artère (La rue d'Acier, La rue des Sœurs) : 589 m, en montant de 19 m (pente 3 %)"
+   ],
+   "obstacles": [
+    "vers Le marché aux chevaux : seulement des ruelles, une colonne s'y étire et s'y bloque"
+   ],
+   "reperes": [
+    "La fourche du Marteau",
+    "La place des Charbons",
+    "Le carrefour des Trempes",
+    "La croisée du Roi et des Sœurs",
+    "La place des Trois-Puits",
+    "La place du Puits-du-Roi"
+   ],
+   "richesse": 1,
+   "estime": []
+  },
+  {
+   "id": "grande-place",
+   "genre": "secteur",
+   "nom": "La grande place",
+   "x": 2376,
+   "y": 1824,
+   "quoi": "Un quartier dans les murs : 36.0 ha, 2349 bâtiments (65.3 à l'hectare), altitude moyenne 23.2 m.",
+   "passe": [
+    "vers Les casernes du Guet par une artère (La rue de la Soie, La rue du Fleuve) : 751 m",
+    "vers La Guilde des Alchimistes par une artère (La rue des Sœurs) : 874 m",
+    "vers Le marché aux chevaux par une artère (La rue de la Vieille Porte) : 798 m",
+    "vers La Vieille Porte par des rues : 1156 m, en descendant de 8 m (pente 1 %)",
+    "vers Les quartiers du nord par des rues : 1147 m",
+    "vers La rue d'Acier par une artère (La rue d'Acier, La rue des Sœurs, La rue du Roi) : 533 m"
+   ],
+   "obstacles": [
+    "le feu y prend mal (pierre)"
+   ],
+   "reperes": [
+    "La fourche des Fours",
+    "La place de la Suie",
+    "La place du Pain-Noir",
+    "Le carrefour des Huit-Forges",
+    "La croisée des Trois-Rues",
+    "La grande place"
+   ],
+   "richesse": 3,
+   "estime": []
+  },
+  {
+   "id": "quartiers-nord",
+   "genre": "secteur",
+   "nom": "Les quartiers du nord",
+   "x": 2450,
+   "y": 2600,
+   "quoi": "Un quartier dans les murs : 48.8 ha, 3216 bâtiments (65.9 à l'hectare), altitude moyenne 22.4 m.",
+   "passe": [
+    "vers La grande place par des rues : 1147 m",
+    "vers La Guilde des Alchimistes par une artère (La descente des Dragons) : 1249 m, en montant de 5 m (pente 0 %)",
+    "vers La porte des Dragons par une artère (La descente des Dragons) : 961 m, en montant de 14 m (pente 1 %)",
+    "vers La Vieille Porte par des rues : 838 m, en descendant de 7 m (pente 1 %)",
+    "vers La colline de Rhaenys par des rues : 1240 m, en montant de 26 m (pente 2 %)"
+   ],
+   "obstacles": [],
+   "reperes": [
+    "Le carrefour de l'Auberge-Grise",
+    "La place des Trois-Seaux",
+    "La place du Puits-des-Dragons"
+   ],
+   "richesse": 1,
+   "estime": []
+  },
+  {
+   "id": "guilde",
+   "genre": "secteur",
+   "nom": "La Guilde des Alchimistes",
+   "x": 2850,
+   "y": 1900,
+   "quoi": "Un quartier dans les murs : 31.8 ha, 2087 bâtiments (65.6 à l'hectare), altitude moyenne 27.7 m.",
+   "passe": [
+    "vers Les casernes du Guet par des rues : 760 m, en descendant de 8 m (pente 1 %)",
+    "vers Le Crochet par des rues : 1048 m, en montant de 5 m (pente 1 %)",
+    "vers La grande place par une artère (La rue des Sœurs) : 874 m",
+    "vers Les quartiers du nord par une artère (La descente des Dragons) : 1249 m, en descendant de 5 m (pente 0 %)",
+    "vers La colline de Rhaenys par des rues : 1077 m, en montant de 21 m (pente 2 %)",
+    "vers La rue de Fer par des rues : 1234 m"
+   ],
+   "obstacles": [],
+   "reperes": [
+    "La place des Boulangers",
+    "La place des Fours-Rouges",
+    "La Guilde des Alchimistes",
+    "La croisée des Sœurs et des Dragons"
+   ],
+   "richesse": 1,
+   "estime": []
+  },
+  {
+   "id": "casernes",
+   "genre": "secteur",
+   "nom": "Les casernes du Guet",
+   "x": 2808,
+   "y": 1440,
+   "quoi": "Un quartier dans les murs : 24.8 ha, 1779 bâtiments (71.6 à l'hectare), altitude moyenne 19.9 m.",
+   "passe": [
+    "vers Le Crochet par des rues : 900 m, en montant de 13 m (pente 1 %)",
+    "vers Le Culpucier par une artère (La rue de la Soie, La rue du Fleuve) : 795 m",
+    "vers La grande place par une artère (La rue de la Soie, La rue du Fleuve) : 751 m",
+    "vers La Guilde des Alchimistes par des rues : 760 m, en montant de 8 m (pente 1 %)",
+    "vers La rue d'Acier par des rues : 809 m, en montant de 7 m (pente 1 %)"
+   ],
+   "obstacles": [],
+   "reperes": [
+    "La croisée de la Soie et du Fleuve",
+    "La croisée des Tisserands",
+    "La fourche de la Soie",
+    "Les casernes du Guet"
+   ],
+   "richesse": 1,
+   "estime": []
+  },
+  {
+   "id": "culpucier",
+   "genre": "secteur",
+   "nom": "Le Culpucier",
+   "x": 2840,
+   "y": 1040,
+   "quoi": "Un quartier dans les murs : 28.6 ha, 3551 bâtiments (124.1 à l'hectare), altitude moyenne 15.2 m.",
+   "passe": [
+    "vers Les casernes du Guet par une artère (La rue de la Soie, La rue du Fleuve) : 795 m",
+    "vers Le Crochet par des ruelles : 1130 m, en montant de 18 m (pente 2 %)",
+    "vers Le marché aux poissons par une artère (La rue de la Soie, La rue du Fleuve) : 1033 m, en montant de 12 m (pente 1 %)",
+    "vers La porte de la Gadoue par des rues : 651 m",
+    "vers La rive de la Néra par des rues : 959 m",
+    "vers La rue d'Acier par des rues : 1098 m, en montant de 12 m (pente 1 %)"
+   ],
+   "obstacles": [
+    "vers Le Crochet : seulement des ruelles, une colonne s'y étire et s'y bloque",
+    "le feu y prend bien (beaucoup de bois)"
+   ],
+   "reperes": [
+    "La fourche des Meuniers"
+   ],
+   "richesse": 1,
+   "estime": []
+  },
+  {
+   "id": "rive-nera",
+   "genre": "secteur",
+   "nom": "La rive de la Néra",
+   "x": 2500,
+   "y": 660,
+   "quoi": "Un quartier dans les murs : 21.1 ha, 2082 bâtiments (98.8 à l'hectare), altitude moyenne 10.7 m.",
+   "passe": [
+    "vers Le Culpucier par des rues : 959 m",
+    "vers La porte de la Gadoue par des ruelles : 922 m",
+    "vers La porte du Roi par des rues : 736 m",
+    "vers La rue d'Acier par des rues : 1221 m, en montant de 16 m (pente 1 %)"
+   ],
+   "obstacles": [
+    "vers La porte de la Gadoue : seulement des ruelles, une colonne s'y étire et s'y bloque",
+    "la Néra : large d'environ 1490 m devant la ville (1480 m en amont, 1530 m vers le port) ; aucun pont, aucun gué sur la carte de jeu",
+    "le feu y prend bien (beaucoup de bois)"
+   ],
+   "reperes": [],
+   "richesse": 1,
+   "estime": []
+  },
+  {
+   "id": "marche-poissons",
+   "genre": "secteur",
+   "nom": "Le marché aux poissons",
+   "x": 3456,
+   "y": 950,
+   "quoi": "Un quartier dans les murs : 23.5 ha, 1477 bâtiments (62.8 à l'hectare), altitude moyenne 27.7 m.",
+   "passe": [
+    "vers Le Crochet par une artère : 681 m, en montant de 5 m (pente 1 %)",
+    "vers Le Culpucier par une artère (La rue de la Soie, La rue du Fleuve) : 1033 m, en descendant de 12 m (pente 1 %)",
+    "vers Le Donjon Rouge par des rues (La rue de la Soie) : 842 m, en montant de 36 m (pente 4 %)",
+    "vers La porte de la Gadoue par une artère (La rue de la Gadoue) : 683 m, en descendant de 13 m (pente 2 %)"
+   ],
+   "obstacles": [
+    "vers Le Donjon Rouge : ça monte (4 %)",
+    "le feu y prend mal (pierre)"
+   ],
+   "reperes": [
+    "Le carrefour des Fours-Bas",
+    "Le coin des Fours",
+    "La place des Officiers",
+    "Le marché aux poissons"
+   ],
+   "richesse": 3,
+   "estime": []
+  },
+  {
+   "id": "crochet",
+   "genre": "secteur",
+   "nom": "Le Crochet",
+   "x": 3400,
+   "y": 1500,
+   "quoi": "Un quartier dans les murs : 23.4 ha, 1275 bâtiments (54.6 à l'hectare), altitude moyenne 33.1 m.",
+   "passe": [
+    "vers Les casernes du Guet par des rues : 900 m, en descendant de 13 m (pente 1 %)",
+    "vers Le Culpucier par des ruelles : 1130 m, en descendant de 18 m (pente 2 %)",
+    "vers Le Donjon Rouge par des rues (La rue de Fer, Le Crochet) : 532 m, en montant de 31 m (pente 6 %)",
+    "vers La Guilde des Alchimistes par des rues : 1048 m, en descendant de 5 m (pente 1 %)",
+    "vers Le marché aux poissons par une artère : 681 m, en descendant de 5 m (pente 1 %)",
+    "vers La rue de Fer par des rues (La rue de Fer) : 447 m"
+   ],
+   "obstacles": [
+    "vers Le Culpucier : seulement des ruelles, une colonne s'y étire et s'y bloque",
+    "vers Le Donjon Rouge : ça monte (6 %)",
+    "le feu y prend mal (pierre)"
+   ],
+   "reperes": [
+    "Le carrefour des Cuisines",
+    "Le coude de la Geôle",
+    "Le puits du Crochet"
+   ],
+   "richesse": 3,
+   "estime": []
+  },
+  {
+   "id": "donjon-rouge",
+   "genre": "secteur",
+   "nom": "Le Donjon Rouge",
+   "x": 3640,
+   "y": 1220,
+   "quoi": "Un quartier dans les murs : 28.9 ha, 1354 bâtiments (46.8 à l'hectare), altitude moyenne 63.8 m.",
+   "passe": [
+    "vers Le Crochet par des rues (La rue de Fer, Le Crochet) : 532 m, en descendant de 31 m (pente 6 %)",
+    "vers Le marché aux poissons par des rues (La rue de la Soie) : 842 m, en descendant de 36 m (pente 4 %)",
+    "vers Le quartier de la mer par des rues : 1593 m, en descendant de 36 m (pente 2 %)",
+    "vers La rue de Fer par des rues : 795 m, en descendant de 32 m (pente 4 %)"
+   ],
+   "obstacles": [
+    "le feu y prend mal (pierre)"
+   ],
+   "reperes": [
+    "Le Donjon Rouge",
+    "Le sommet d'Aegon"
+   ],
+   "richesse": 2,
+   "estime": []
+  },
+  {
+   "id": "rue-fer",
+   "genre": "secteur",
+   "nom": "La rue de Fer",
+   "x": 3550,
+   "y": 1850,
+   "quoi": "Un quartier dans les murs : 31.8 ha, 2141 bâtiments (67.2 à l'hectare), altitude moyenne 31.3 m.",
+   "passe": [
+    "vers Le Crochet par des rues (La rue de Fer) : 447 m",
+    "vers Le Donjon Rouge par des rues : 795 m, en montant de 32 m (pente 4 %)",
+    "vers La Guilde des Alchimistes par des rues : 1234 m",
+    "vers La porte de Fer par des rues (La rue de Fer) : 833 m, en descendant de 18 m (pente 2 %)",
+    "vers Le quartier de la mer par des rues : 1078 m",
+    "vers Le rempart du levant par des rues : 1158 m, en descendant de 6 m (pente 1 %)",
+    "vers La colline de Rhaenys par des rues : 689 m, en montant de 17 m (pente 3 %)"
+   ],
+   "obstacles": [
+    "vers Le Donjon Rouge : ça monte (4 %)"
+   ],
+   "reperes": [
+    "La place du Petit-Septuaire",
+    "La place du Puits-de-Fer"
+   ],
+   "richesse": 1,
+   "estime": []
+  },
+  {
+   "id": "rhaenys",
+   "genre": "secteur",
+   "nom": "La colline de Rhaenys",
+   "x": 3290,
+   "y": 2300,
+   "quoi": "Un quartier dans les murs : 34.0 ha, 2265 bâtiments (66.7 à l'hectare), altitude moyenne 48.6 m.",
+   "passe": [
+    "vers La Guilde des Alchimistes par des rues : 1077 m, en descendant de 21 m (pente 2 %)",
+    "vers La porte des Dragons par des rues : 738 m, en descendant de 13 m (pente 2 %)",
+    "vers Les quartiers du nord par des rues : 1240 m, en descendant de 26 m (pente 2 %)",
+    "vers Le rempart du levant par des rues : 1218 m, en descendant de 23 m (pente 2 %)",
+    "vers La rue de Fer par des rues : 689 m, en descendant de 17 m (pente 3 %)"
+   ],
+   "obstacles": [],
+   "reperes": [
+    "La Fosse aux Dragons",
+    "Le sommet de Rhaenys"
+   ],
+   "richesse": 1,
+   "estime": []
+  },
+  {
+   "id": "rempart-levant",
+   "genre": "secteur",
+   "nom": "Le rempart du levant",
+   "x": 3850,
+   "y": 2550,
+   "quoi": "Un quartier dans les murs : 35.1 ha, 2231 bâtiments (63.5 à l'hectare), altitude moyenne 25.3 m.",
+   "passe": [
+    "vers La porte des Dragons par des rues : 1293 m, en montant de 11 m (pente 1 %)",
+    "vers La porte de Fer par des rues : 691 m, en descendant de 12 m (pente 2 %)",
+    "vers La colline de Rhaenys par des rues : 1218 m, en montant de 23 m (pente 2 %)",
+    "vers La rue de Fer par des rues : 1158 m, en montant de 6 m (pente 1 %)"
+   ],
+   "obstacles": [],
+   "reperes": [],
+   "richesse": 1,
+   "estime": []
+  },
+  {
+   "id": "quartier-mer",
+   "genre": "secteur",
+   "nom": "Le quartier de la mer",
+   "x": 4250,
+   "y": 1400,
+   "quoi": "Un quartier dans les murs : 41.6 ha, 2583 bâtiments (62.1 à l'hectare), altitude moyenne 27.5 m.",
+   "passe": [
+    "vers Le Donjon Rouge par des rues : 1593 m, en montant de 36 m (pente 2 %)",
+    "vers La porte de Fer par des rues : 770 m, en descendant de 15 m (pente 2 %)",
+    "vers La rue de Fer par des rues : 1078 m",
+    "où un navire accoste : Le quai au grain (580 m), Le quai des marchands (500 m), Le quai aux poissons (320 m), Le quai royal (560 m) ; appontements : Les cales du chantier (340 m), Le mole au grain (180 m), Le mole des marchands (200 m), Le mole royal (140 m)"
+   ],
+   "obstacles": [],
+   "reperes": [],
+   "richesse": 1,
+   "estime": []
+  },
+  {
+   "id": "faubourg-royal",
+   "genre": "secteur",
+   "nom": "Le faubourg royal",
+   "x": 3283,
+   "y": 3200,
+   "quoi": "Hors les murs (faubourg) : un cercle de 250 m de rayon, 213 bâtiments, altitude 23.0 m.",
+   "passe": [
+    "vers La porte des Dragons par une porte : 423 m, en montant de 13 m (pente 3 %)",
+    "vers La plaine du nord par une route : 1207 m",
+    "vers Les abords de la Vieille Porte par un chemin : 1622 m, en descendant de 6 m (pente 0 %)",
+    "vers Le faubourg de Rosby par un chemin : 1822 m, en descendant de 15 m (pente 1 %)"
+   ],
+   "obstacles": [
+    "La porte des Dragons : une porte dans une courtine épaisse de 6 m, haute de 8 à 10 m ; état au départ : fermee",
+    "à 190 m de la courtine : hors de portée d'arc (180 m), mais sous les scorpions (350 m)",
+    "le feu y prend bien (beaucoup de bois)"
+   ],
+   "reperes": [
+    "La porte des Dragons"
+   ],
+   "richesse": 1,
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "abords-vieille-porte",
+   "genre": "secteur",
+   "nom": "Les abords de la Vieille Porte",
+   "x": 1680,
+   "y": 2950,
+   "quoi": "Hors les murs (faubourg) : un cercle de 220 m de rayon, 6 bâtiments, altitude 17.3 m.",
+   "passe": [
+    "vers La Vieille Porte par une porte : 190 m",
+    "vers La plaine du nord par un chemin : 2065 m",
+    "vers Le faubourg de la Rose par un chemin : 1300 m",
+    "vers Le faubourg royal par un chemin : 1622 m, en montant de 6 m (pente 0 %)"
+   ],
+   "obstacles": [
+    "La Vieille Porte : une porte dans une courtine épaisse de 6 m, haute de 8 à 10 m ; état au départ : fermee",
+    "à 180 m de la courtine : sous les arcs (180 m) et les scorpions (350 m) du rempart",
+    "le feu y prend mal (pierre)"
+   ],
+   "reperes": [
+    "La Vieille Porte"
+   ],
+   "richesse": 0,
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "faubourg-rose",
+   "genre": "secteur",
+   "nom": "Le faubourg de la Rose",
+   "x": 850,
+   "y": 1950,
+   "quoi": "Hors les murs (faubourg) : un cercle de 250 m de rayon, 207 bâtiments, altitude 21.2 m.",
+   "passe": [
+    "vers La porte des Dieux par une porte : 496 m",
+    "vers La plaine du couchant par une route : 1275 m",
+    "vers Les abords de la Vieille Porte par un chemin : 1300 m",
+    "vers Le faubourg du Lion par un chemin : 551 m, en descendant de 7 m (pente 1 %)"
+   ],
+   "obstacles": [
+    "La porte des Dieux : une porte dans une courtine épaisse de 6 m, haute de 8 à 10 m ; état au départ : fermee",
+    "à 230 m de la courtine : hors de portée d'arc (180 m), mais sous les scorpions (350 m)",
+    "le feu y prend bien (beaucoup de bois)"
+   ],
+   "reperes": [
+    "La porte des Dieux"
+   ],
+   "richesse": 1,
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "faubourg-lion",
+   "genre": "secteur",
+   "nom": "Le faubourg du Lion",
+   "x": 880,
+   "y": 1400,
+   "quoi": "Hors les murs (faubourg) : un cercle de 220 m de rayon, 6 bâtiments, altitude 14.3 m.",
+   "passe": [
+    "vers La porte du Lion par une porte : 248 m",
+    "vers La plaine du couchant par une route : 1315 m, en montant de 10 m (pente 1 %)",
+    "vers Le faubourg de la Rose par un chemin : 551 m, en montant de 7 m (pente 1 %)",
+    "vers Les baraques du gué par un chemin : 1228 m, en descendant de 5 m (pente 0 %)"
+   ],
+   "obstacles": [
+    "La porte du Lion : une porte dans une courtine épaisse de 6 m, haute de 8 à 10 m ; état au départ : fermee",
+    "à 200 m de la courtine : hors de portée d'arc (180 m), mais sous les scorpions (350 m)",
+    "le feu y prend bien (beaucoup de bois)"
+   ],
+   "reperes": [
+    "La porte du Lion"
+   ],
+   "richesse": 0,
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "baraques-gue",
+   "genre": "secteur",
+   "nom": "Les baraques du gué",
+   "x": 1694,
+   "y": 480,
+   "quoi": "Hors les murs (faubourg) : un cercle de 250 m de rayon, 282 bâtiments, altitude 9.1 m.",
+   "passe": [
+    "vers La porte du Roi par une porte : 516 m, en montant de 5 m (pente 1 %)",
+    "vers Le faubourg du Lion par un chemin : 1228 m, en montant de 5 m (pente 0 %)",
+    "vers Le port et ses hangars par la grève : 2166 m",
+    "vers La Néra en amont par l'eau : 1052 m, en descendant de 6 m (pente 1 %)"
+   ],
+   "obstacles": [
+    "La porte du Roi : une porte dans une courtine épaisse de 6 m, haute de 8 à 10 m ; état au départ : fermee",
+    "à 210 m de la courtine : hors de portée d'arc (180 m), mais sous les scorpions (350 m)",
+    "la Néra : large d'environ 1490 m devant la ville (1480 m en amont, 1530 m vers le port) ; aucun pont, aucun gué sur la carte de jeu",
+    "le feu y prend bien (beaucoup de bois)"
+   ],
+   "reperes": [
+    "La porte du Roi"
+   ],
+   "richesse": 1,
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "port",
+   "genre": "secteur",
+   "nom": "Le port et ses hangars",
+   "x": 3860,
+   "y": 480,
+   "quoi": "Hors les murs (port) : un cercle de 420 m de rayon, 219 bâtiments, altitude 13.5 m.",
+   "passe": [
+    "vers La porte de la Gadoue par une porte : 586 m",
+    "vers Le quai royal par un quai : 937 m, en descendant de 11 m (pente 1 %)",
+    "vers Les baraques du gué par la grève : 2166 m",
+    "vers L'embouchure de la Néra par l'eau : 1592 m, en descendant de 11 m (pente 1 %)",
+    "vers La Néra en amont par l'eau : 1655 m, en descendant de 11 m (pente 1 %)",
+    "où un navire accoste : Le quai au grain (580 m), Le quai des marchands (500 m), Le quai aux poissons (320 m), Le quai royal (560 m) ; appontements : Les cales du chantier (340 m), Le mole au grain (180 m), Le mole des marchands (200 m), Le mole royal (140 m)"
+   ],
+   "obstacles": [
+    "La porte de la Gadoue : une porte dans une courtine épaisse de 6 m, haute de 8 à 10 m ; état au départ : fermee",
+    "à 190 m de la courtine : hors de portée d'arc (180 m), mais sous les scorpions (350 m)",
+    "la Néra : large d'environ 1490 m devant la ville (1480 m en amont, 1530 m vers le port) ; aucun pont, aucun gué sur la carte de jeu"
+   ],
+   "reperes": [
+    "La porte de la Gadoue",
+    "Le bureau du maître de port",
+    "Le mole au grain",
+    "Le mole des marchands",
+    "Le quai d'amont",
+    "Le quai d'aval"
+   ],
+   "richesse": 1,
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "quai-royal",
+   "genre": "secteur",
+   "nom": "Le quai royal",
+   "x": 4640,
+   "y": 1000,
+   "quoi": "Hors les murs (port) : un cercle de 260 m de rayon, 0 bâtiments, altitude 2.8 m.",
+   "passe": [
+    "vers Le faubourg de Rosby par la grève : 1031 m",
+    "vers Le port et ses hangars par un quai : 937 m, en montant de 11 m (pente 1 %)",
+    "vers La baie de la Néra par l'eau : 1970 m",
+    "où un navire accoste : Le quai au grain (580 m), Le quai des marchands (500 m), Le quai aux poissons (320 m), Le quai royal (560 m) ; appontements : Les cales du chantier (340 m), Le mole au grain (180 m), Le mole des marchands (200 m), Le mole royal (140 m)"
+   ],
+   "obstacles": [
+    "à 240 m de la courtine : hors de portée d'arc (180 m), mais sous les scorpions (350 m)",
+    "la Néra : large d'environ 1490 m devant la ville (1480 m en amont, 1530 m vers le port) ; aucun pont, aucun gué sur la carte de jeu"
+   ],
+   "reperes": [
+    "Le mole royal",
+    "Le quai royal"
+   ],
+   "richesse": 0,
+   "estime": []
+  },
+  {
+   "id": "faubourg-rosby",
+   "genre": "secteur",
+   "nom": "Le faubourg de Rosby",
+   "x": 4680,
+   "y": 2030,
+   "quoi": "Hors les murs (faubourg) : un cercle de 230 m de rayon, 143 bâtiments, altitude 7.6 m.",
+   "passe": [
+    "vers La porte de Fer par une porte : 440 m, en montant de 5 m (pente 1 %)",
+    "vers Le faubourg royal par un chemin : 1822 m, en montant de 15 m (pente 1 %)",
+    "vers Le quai royal par la grève : 1031 m",
+    "vers La baie de la Néra par l'eau : 2280 m"
+   ],
+   "obstacles": [
+    "La porte de Fer : une porte dans une courtine épaisse de 6 m, haute de 8 à 10 m ; état au départ : fermee",
+    "à 240 m de la courtine : hors de portée d'arc (180 m), mais sous les scorpions (350 m)",
+    "le feu y prend bien (beaucoup de bois)"
+   ],
+   "reperes": [
+    "La porte de Fer"
+   ],
+   "richesse": 1,
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "plaine-nord",
+   "genre": "secteur",
+   "nom": "La plaine du nord",
+   "x": 3150,
+   "y": 4400,
+   "quoi": "Hors les murs (campagne) : un cercle de 900 m de rayon, 0 bâtiments, altitude 20.1 m.",
+   "passe": [
+    "vers Le faubourg royal par une route : 1207 m",
+    "vers Les abords de la Vieille Porte par un chemin : 2065 m"
+   ],
+   "obstacles": [
+    "à 1390 m de la courtine : hors de portée de tout tir du rempart"
+   ],
+   "reperes": [],
+   "richesse": 0,
+   "estime": []
+  },
+  {
+   "id": "plaine-couchant",
+   "genre": "secteur",
+   "nom": "La plaine du couchant",
+   "x": -400,
+   "y": 1700,
+   "quoi": "Hors les murs (campagne) : un cercle de 900 m de rayon, 0 bâtiments, altitude 24.5 m.",
+   "passe": [
+    "vers Le faubourg de la Rose par une route : 1275 m",
+    "vers Le faubourg du Lion par une route : 1315 m, en descendant de 10 m (pente 1 %)"
+   ],
+   "obstacles": [
+    "à 1460 m de la courtine : hors de portée de tout tir du rempart"
+   ],
+   "reperes": [],
+   "richesse": 0,
+   "estime": []
+  },
+  {
+   "id": "embouchure",
+   "genre": "secteur",
+   "nom": "L'embouchure de la Néra",
+   "x": 5300,
+   "y": -200,
+   "quoi": "De l'eau libre : on n'y va qu'en navire ou en barque.",
+   "passe": [
+    "vers Le port et ses hangars par l'eau : 1592 m, en montant de 11 m (pente 1 %)",
+    "vers La baie de la Néra par l'eau : 1640 m",
+    "vers La Néra en amont par l'eau : 2902 m",
+    "où un navire accoste : Le quai au grain (580 m), Le quai des marchands (500 m), Le quai aux poissons (320 m), Le quai royal (560 m) ; appontements : Les cales du chantier (340 m), Le mole au grain (180 m), Le mole des marchands (200 m), Le mole royal (140 m)"
+   ],
+   "obstacles": [
+    "la Néra : large d'environ 1490 m devant la ville (1480 m en amont, 1530 m vers le port) ; aucun pont, aucun gué sur la carte de jeu"
+   ],
+   "reperes": [],
+   "richesse": 0,
+   "estime": []
+  },
+  {
+   "id": "nera-amont",
+   "genre": "secteur",
+   "nom": "La Néra en amont",
+   "x": 2400,
+   "y": -300,
+   "quoi": "De l'eau libre : on n'y va qu'en navire ou en barque.",
+   "passe": [
+    "vers Le port et ses hangars par l'eau : 1655 m, en montant de 11 m (pente 1 %)",
+    "vers Les baraques du gué par l'eau : 1052 m, en montant de 6 m (pente 1 %)",
+    "vers L'embouchure de la Néra par l'eau : 2902 m"
+   ],
+   "obstacles": [
+    "la Néra : large d'environ 1490 m devant la ville (1480 m en amont, 1530 m vers le port) ; aucun pont, aucun gué sur la carte de jeu"
+   ],
+   "reperes": [
+    "L'aire de bris",
+    "Les cales du chantier"
+   ],
+   "richesse": 0,
+   "estime": []
+  },
+  {
+   "id": "baie",
+   "genre": "secteur",
+   "nom": "La baie de la Néra",
+   "x": 6600,
+   "y": 800,
+   "quoi": "De l'eau libre : on n'y va qu'en navire ou en barque.",
+   "passe": [
+    "vers Le quai royal par l'eau : 1970 m",
+    "vers L'embouchure de la Néra par l'eau : 1640 m",
+    "vers Le faubourg de Rosby par l'eau : 2280 m",
+    "où un navire accoste : Le quai au grain (580 m), Le quai des marchands (500 m), Le quai aux poissons (320 m), Le quai royal (560 m) ; appontements : Les cales du chantier (340 m), Le mole au grain (180 m), Le mole des marchands (200 m), Le mole royal (140 m)"
+   ],
+   "obstacles": [
+    "la Néra : large d'environ 1490 m devant la ville (1480 m en amont, 1530 m vers le port) ; aucun pont, aucun gué sur la carte de jeu"
+   ],
+   "reperes": [],
+   "richesse": 0,
+   "estime": []
+  },
+  {
+   "id": "L'aire de bris",
+   "genre": "repere",
+   "nom": "L'aire de bris",
+   "x": 2784.0,
+   "y": 480.0,
+   "quoi": "Un repère de la ville, dans le secteur « La rive de la Néra » (altitude moyenne du secteur : 10.7 m).",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  },
+  {
+   "id": "La Fosse aux Dragons",
+   "genre": "repere",
+   "nom": "La Fosse aux Dragons",
+   "x": 3264.0,
+   "y": 2040.0,
+   "quoi": "Un repère de la ville, dans le secteur « La colline de Rhaenys » (altitude moyenne du secteur : 48.6 m).",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  },
+  {
+   "id": "La Guilde des Alchimistes",
+   "genre": "repere",
+   "nom": "La Guilde des Alchimistes",
+   "x": 2832.0,
+   "y": 1848.0,
+   "quoi": "Un repère de la ville, dans le secteur « La Guilde des Alchimistes » (altitude moyenne du secteur : 27.7 m).",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  },
+  {
+   "id": "La Vieille Porte",
+   "genre": "repere",
+   "nom": "La Vieille Porte",
+   "x": 1752.0,
+   "y": 2784.0,
+   "quoi": "Une des sept portes : elle perce une courtine épaisse de 6 m, haute de 8 à 10 m.",
+   "passe": [
+    "relie La Vieille Porte (dedans) et Les abords de la Vieille Porte (dehors)"
+   ],
+   "obstacles": [
+    "solidité : 10 points ; état au départ : fermee",
+    "qui s'en approche est sous les arcs du rempart dès 180 m, sous les scorpions dès 350 m"
+   ],
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "croisee-soeurs-dragons",
+   "genre": "repere",
+   "nom": "La croisée des Sœurs et des Dragons",
+   "x": 2604.0,
+   "y": 1932.0,
+   "quoi": "Un repère de la ville, dans le secteur « La Guilde des Alchimistes » (altitude moyenne du secteur : 27.7 m).",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  },
+  {
+   "id": "croisee-trois-rues",
+   "genre": "repere",
+   "nom": "La croisée des Trois-Rues",
+   "x": 2441.8,
+   "y": 1713.4,
+   "quoi": "Un repère de la ville, dans le secteur « La grande place » (altitude moyenne du secteur : 23.2 m).",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  },
+  {
+   "id": "La grande place",
+   "genre": "repere",
+   "nom": "La grande place",
+   "x": 2376.0,
+   "y": 1824.0,
+   "quoi": "Un repère de la ville, dans le secteur « La grande place » (altitude moyenne du secteur : 23.2 m).",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  },
+  {
+   "id": "La porte de Fer",
+   "genre": "repere",
+   "nom": "La porte de Fer",
+   "x": 4440.0,
+   "y": 1992.0,
+   "quoi": "Une des sept portes : elle perce une courtine épaisse de 6 m, haute de 8 à 10 m.",
+   "passe": [
+    "relie La porte de Fer (dedans) et Le faubourg de Rosby (dehors)"
+   ],
+   "obstacles": [
+    "solidité : 10 points ; état au départ : fermee",
+    "qui s'en approche est sous les arcs du rempart dès 180 m, sous les scorpions dès 350 m"
+   ],
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "La porte de la Gadoue",
+   "genre": "repere",
+   "nom": "La porte de la Gadoue",
+   "x": 3384.0,
+   "y": 612.0,
+   "quoi": "Une des sept portes : elle perce une courtine épaisse de 6 m, haute de 8 à 10 m.",
+   "passe": [
+    "relie La porte de la Gadoue (dedans) et Le port et ses hangars (dehors)"
+   ],
+   "obstacles": [
+    "solidité : 10 points ; état au départ : fermee",
+    "qui s'en approche est sous les arcs du rempart dès 180 m, sous les scorpions dès 350 m"
+   ],
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "La porte des Dieux",
+   "genre": "repere",
+   "nom": "La porte des Dieux",
+   "x": 1074.0,
+   "y": 1920.0,
+   "quoi": "Une des sept portes : elle perce une courtine épaisse de 6 m, haute de 8 à 10 m.",
+   "passe": [
+    "relie La porte des Dieux (dedans) et Le faubourg de la Rose (dehors)"
+   ],
+   "obstacles": [
+    "solidité : 10 points ; état au départ : fermee",
+    "qui s'en approche est sous les arcs du rempart dès 180 m, sous les scorpions dès 350 m"
+   ],
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "La porte des Dragons",
+   "genre": "repere",
+   "nom": "La porte des Dragons",
+   "x": 3144.0,
+   "y": 3012.0,
+   "quoi": "Une des sept portes : elle perce une courtine épaisse de 6 m, haute de 8 à 10 m.",
+   "passe": [
+    "relie La porte des Dragons (dedans) et Le faubourg royal (dehors)"
+   ],
+   "obstacles": [
+    "solidité : 10 points ; état au départ : fermee",
+    "qui s'en approche est sous les arcs du rempart dès 180 m, sous les scorpions dès 350 m"
+   ],
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "La porte du Lion",
+   "genre": "repere",
+   "nom": "La porte du Lion",
+   "x": 1086.0,
+   "y": 1404.0,
+   "quoi": "Une des sept portes : elle perce une courtine épaisse de 6 m, haute de 8 à 10 m.",
+   "passe": [
+    "relie La porte du Lion (dedans) et Le faubourg du Lion (dehors)"
+   ],
+   "obstacles": [
+    "solidité : 10 points ; état au départ : fermee",
+    "qui s'en approche est sous les arcs du rempart dès 180 m, sous les scorpions dès 350 m"
+   ],
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "La porte du Roi",
+   "genre": "repere",
+   "nom": "La porte du Roi",
+   "x": 1908.0,
+   "y": 654.0,
+   "quoi": "Une des sept portes : elle perce une courtine épaisse de 6 m, haute de 8 à 10 m.",
+   "passe": [
+    "relie La porte du Roi (dedans) et Les baraques du gué (dehors)"
+   ],
+   "obstacles": [
+    "solidité : 10 points ; état au départ : fermee",
+    "qui s'en approche est sous les arcs du rempart dès 180 m, sous les scorpions dès 350 m"
+   ],
+   "estime": [
+    "hauteur de la courtine (8 à 10 m)"
+   ]
+  },
+  {
+   "id": "Le Donjon Rouge",
+   "genre": "repere",
+   "nom": "Le Donjon Rouge",
+   "x": 3432.0,
+   "y": 1224.0,
+   "quoi": "Un repère de la ville, dans le secteur « Le Donjon Rouge » (altitude moyenne du secteur : 63.8 m).",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  },
+  {
+   "id": "Le bureau du maître de port",
+   "genre": "repere",
+   "nom": "Le bureau du maître de port",
+   "x": 3996.0,
+   "y": 588.0,
+   "quoi": "Un repère de la ville, dans le secteur « Le port et ses hangars » (altitude moyenne du secteur : 13.5 m).",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  },
+  {
+   "id": "Le marché aux chevaux",
+   "genre": "repere",
+   "nom": "Le marché aux chevaux",
+   "x": 1440.0,
+   "y": 1812.0,
+   "quoi": "Un repère de la ville, dans le secteur « Le marché aux chevaux » (altitude moyenne du secteur : 23.9 m).",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  },
+  {
+   "id": "Le marché aux poissons",
+   "genre": "repere",
+   "nom": "Le marché aux poissons",
+   "x": 3456.0,
+   "y": 900.0,
+   "quoi": "Un repère de la ville, dans le secteur « Le marché aux poissons » (altitude moyenne du secteur : 27.7 m).",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  },
+  {
+   "id": "Le mole au grain",
+   "genre": "repere",
+   "nom": "Le mole au grain",
+   "x": 3624.0,
+   "y": 120.0,
+   "quoi": "Un ouvrage du port, hors les murs, au bord de l'eau. Long de 180 m.",
+   "passe": [
+    "un navire peut y accoster ; des hommes débarqués là sont encore dehors : il leur reste la courtine ou une porte à passer"
+   ],
+   "obstacles": [
+    "à 510 m de la courtine : hors de portée de tout tir du rempart"
+   ],
+   "estime": []
+  },
+  {
+   "id": "Le mole des marchands",
+   "genre": "repere",
+   "nom": "Le mole des marchands",
+   "x": 4248.0,
+   "y": 204.0,
+   "quoi": "Un ouvrage du port, hors les murs, au bord de l'eau. Long de 200 m.",
+   "passe": [
+    "un navire peut y accoster ; des hommes débarqués là sont encore dehors : il leur reste la courtine ou une porte à passer"
+   ],
+   "obstacles": [
+    "à 550 m de la courtine : hors de portée de tout tir du rempart"
+   ],
+   "estime": []
+  },
+  {
+   "id": "Le mole royal",
+   "genre": "repere",
+   "nom": "Le mole royal",
+   "x": 4728.0,
+   "y": 840.0,
+   "quoi": "Un ouvrage du port, hors les murs, au bord de l'eau. Long de 140 m.",
+   "passe": [
+    "un navire peut y accoster ; des hommes débarqués là sont encore dehors : il leur reste la courtine ou une porte à passer"
+   ],
+   "obstacles": [
+    "à 390 m de la courtine : hors de portée de tout tir du rempart"
+   ],
+   "estime": []
+  },
+  {
+   "id": "Le quai aux poissons",
+   "genre": "repere",
+   "nom": "Le quai aux poissons",
+   "x": 4632.0,
+   "y": 600.0,
+   "quoi": "Un ouvrage du port, hors les murs, au bord de l'eau. Long de 320 m.",
+   "passe": [
+    "un navire peut y accoster ; des hommes débarqués là sont encore dehors : il leur reste la courtine ou une porte à passer"
+   ],
+   "obstacles": [
+    "à 400 m de la courtine : hors de portée de tout tir du rempart"
+   ],
+   "estime": []
+  },
+  {
+   "id": "Le quai d'amont",
+   "genre": "repere",
+   "nom": "Le quai d'amont",
+   "x": 3456.0,
+   "y": 384.0,
+   "quoi": "Un ouvrage du port, hors les murs, au bord de l'eau.",
+   "passe": [
+    "un navire peut y accoster ; des hommes débarqués là sont encore dehors : il leur reste la courtine ou une porte à passer"
+   ],
+   "obstacles": [
+    "à 230 m de la courtine : hors de portée d'arc (180 m), mais sous les scorpions (350 m)"
+   ],
+   "estime": []
+  },
+  {
+   "id": "Le quai d'aval",
+   "genre": "repere",
+   "nom": "Le quai d'aval",
+   "x": 4128.0,
+   "y": 504.0,
+   "quoi": "Un ouvrage du port, hors les murs, au bord de l'eau.",
+   "passe": [
+    "un navire peut y accoster ; des hommes débarqués là sont encore dehors : il leur reste la courtine ou une porte à passer"
+   ],
+   "obstacles": [
+    "à 230 m de la courtine : hors de portée d'arc (180 m), mais sous les scorpions (350 m)"
+   ],
+   "estime": []
+  },
+  {
+   "id": "Le quai royal",
+   "genre": "repere",
+   "nom": "Le quai royal",
+   "x": 4572.0,
+   "y": 1152.0,
+   "quoi": "Un ouvrage du port, hors les murs, au bord de l'eau. Long de 560 m.",
+   "passe": [
+    "un navire peut y accoster ; des hommes débarqués là sont encore dehors : il leur reste la courtine ou une porte à passer"
+   ],
+   "obstacles": [
+    "à 130 m de la courtine : sous les arcs (180 m) et les scorpions (350 m) du rempart"
+   ],
+   "estime": []
+  },
+  {
+   "id": "Le sommet d'Aegon",
+   "genre": "repere",
+   "nom": "Le sommet d'Aegon",
+   "x": 3816.0,
+   "y": 1284.0,
+   "quoi": "Le point haut d'une des trois collines, dans le secteur « Le Donjon Rouge » (altitude moyenne du secteur : 63.8 m) : on y voit loin, on y monte lentement.",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  },
+  {
+   "id": "Le sommet de Rhaenys",
+   "genre": "repere",
+   "nom": "Le sommet de Rhaenys",
+   "x": 3312.0,
+   "y": 2472.0,
+   "quoi": "Le point haut d'une des trois collines, dans le secteur « La colline de Rhaenys » (altitude moyenne du secteur : 48.6 m) : on y voit loin, on y monte lentement.",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  },
+  {
+   "id": "Le sommet de Visenya",
+   "genre": "repere",
+   "nom": "Le sommet de Visenya",
+   "x": 1800.0,
+   "y": 1416.0,
+   "quoi": "Le point haut d'une des trois collines, dans le secteur « La colline de Visenya » (altitude moyenne du secteur : 45.4 m) : on y voit loin, on y monte lentement.",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  },
+  {
+   "id": "Le vieux septuaire",
+   "genre": "repere",
+   "nom": "Le vieux septuaire",
+   "x": 1776.0,
+   "y": 1224.0,
+   "quoi": "Un repère de la ville, dans le secteur « La colline de Visenya » (altitude moyenne du secteur : 45.4 m).",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  },
+  {
+   "id": "Les cales du chantier",
+   "genre": "repere",
+   "nom": "Les cales du chantier",
+   "x": 2928.0,
+   "y": 144.0,
+   "quoi": "Un ouvrage du port, hors les murs, au bord de l'eau. Long de 340 m.",
+   "passe": [
+    "un navire peut y accoster ; des hommes débarqués là sont encore dehors : il leur reste la courtine ou une porte à passer"
+   ],
+   "obstacles": [
+    "à 430 m de la courtine : hors de portée de tout tir du rempart"
+   ],
+   "estime": []
+  },
+  {
+   "id": "Les casernes du Guet",
+   "genre": "repere",
+   "nom": "Les casernes du Guet",
+   "x": 2808.0,
+   "y": 1440.0,
+   "quoi": "Un repère de la ville, dans le secteur « Les casernes du Guet » (altitude moyenne du secteur : 19.9 m).",
+   "passe": [],
+   "obstacles": [],
+   "estime": []
+  }
+ ]
+}

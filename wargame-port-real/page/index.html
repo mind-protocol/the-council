@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La prise de Port-Réal — table de jeu</title>
+<link rel="stylesheet" href="/page/style.css">
+</head>
+<body>
+
+<!-- Accueil : choix du siège et du mode de partie (affiché si l'adresse ne dit pas qui joue) -->
+<div id="accueil" hidden>
+  <h1>La prise de Port-Réal</h1>
+  <p class="sous-titre">Table de jeu — ordres écrits, simultanés, en double aveugle</p>
+  <p>Qui s'assied à la table ?</p>
+  <nav id="liste-sieges"></nav>
+  <fieldset id="choix-mode">
+    <legend>Mode de partie</legend>
+    <label><input type="radio" name="mode" value="versus"> <strong>Versus</strong> — deux humains, un par camp ; le MJ résout quand les deux ont fini</label>
+    <label><input type="radio" name="mode" value="ia"> <strong>Contre l'IA</strong> — l'IA joue les sièges marqués « IA » ; elle est lancée avant le MJ</label>
+    <div id="sieges-ia"></div>
+  </fieldset>
+</div>
+
+<main id="table" hidden>
+  <header id="bandeau">
+    <div class="titre">
+      <span class="nom-partie" id="nom-partie">La prise de Port-Réal</span>
+      <span class="phase" id="phase"></span>
+    </div>
+    <div class="reglages">
+      <div id="choix-echelle" class="bascule" role="group" aria-label="Échelle de la carte"></div>
+      <label class="siege"><span class="pastille"></span><span class="visuellement-cache">Siège</span>
+        <select id="choix-siege" aria-label="Changer de siège ou de camp"></select></label>
+    </div>
+  </header>
+
+  <!-- Le fil du MJ pour ce camp -->
+  <aside id="fil">
+    <div class="tete-fil">
+      <h2>Le MJ <small id="fil-camp"></small></h2>
+      <button type="button" id="replier-fil" aria-expanded="true" title="Replier le fil">‹</button>
+    </div>
+    <ol id="messages" aria-live="polite"></ol>
+    <form id="question">
+      <label for="texte-question" class="visuellement-cache">Votre question au MJ</label>
+      <textarea id="texte-question" rows="2" maxlength="2000" placeholder="Une question au MJ ?"></textarea>
+      <button type="submit" class="principal">Demander</button>
+      <p id="etat-fil" class="aide"></p>
+    </form>
+  </aside>
+
+  <section id="zone-carte">
+    <div id="carte"></div>
+
+    <div id="outils-carte">
+      <div class="groupe">
+        <button type="button" data-zoom="1.5" title="Zoom avant" aria-label="Zoom avant">+</button>
+        <button type="button" data-zoom="0.667" title="Zoom arrière" aria-label="Zoom arrière">−</button>
+      </div>
+      <div class="groupe">
+        <button type="button" data-cadre="ville" id="bouton-cadre-ville" title="Cadrer le cœur de la carte">Ville</button>
+        <button type="button" data-cadre="forces" title="Cadrer mes forces">Forces</button>
+        <button type="button" data-cadre="tout" title="Voir toute la carte de jeu">Tout</button>
+      </div>
+      <div class="groupe calques">
+        <label><input type="checkbox" data-calque="secteurs" checked> Secteurs</label>
+        <label><input type="checkbox" data-calque="reperes" checked> Repères</label>
+        <label><input type="checkbox" data-calque="observations" checked> Ennemi</label>
+        <label><input type="checkbox" data-calque="feuille" checked> Ordres</label>
+      </div>
+    </div>
+
+    <div id="fiche" hidden></div>
+    <div id="survol"></div>
+    <div id="echelle"><span id="echelle-trait"></span><span id="echelle-texte"></span></div>
+    <div id="chargement">Déploiement de la carte…</div>
+  </section>
+
+  <aside id="panneau">
+    <!-- L'ordre en cours de rédaction -->
+    <section id="redaction">
+      <h2 id="titre-redaction">Nouvel ordre</h2>
+      <p class="aide" id="aide-gestes"><strong>Clic gauche</strong> : choisir un de vos pions. <strong>Clic droit</strong> : désigner le lieu ou la cible — l'axe de marche se trace aussitôt. On peut aussi tirer un trait du pion jusqu'au lieu. Échap ou « × » lâche le pion. <strong>Clic droit sans pion choisi</strong> : montrer l'endroit au chef des armées — son nom entre dans votre prochain message.</p>
+
+      <div class="champ" id="champ-qui">
+        <span class="etiquette">Qui</span>
+        <div class="valeur" id="qui"><em>Cliquez un de vos pions sur la carte</em></div>
+      </div>
+
+      <div class="champ">
+        <label class="etiquette" for="verbe">Quoi</label>
+        <div class="valeur">
+          <select id="verbe" disabled><option value="">— choisir d'abord une unité —</option></select>
+          <input type="text" id="verbe-libre" placeholder="Votre verbe, en clair" maxlength="120" hidden>
+          <p id="engin-manquant" class="avert" hidden></p>
+        </div>
+      </div>
+
+      <div class="champ" id="champ-ou">
+        <span class="etiquette">Où</span>
+        <div class="valeur">
+          <div id="ou"><em>Clic droit sur la carte pour désigner le lieu</em></div>
+          <div id="axe" hidden></div>
+          <div class="petits-boutons">
+            <button type="button" id="tracer-axe" hidden>Tracer l'axe de marche jusqu'à ce lieu</button>
+            <button type="button" id="effacer-axe" hidden>Effacer l'axe</button>
+            <button type="button" id="effacer-lieu" hidden>Effacer le lieu</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="champ">
+        <label class="etiquette" for="quand">Quand</label>
+        <div class="valeur">
+          <select id="quand"></select>
+          <input type="text" id="quand-libre" placeholder="Le moment, en clair" maxlength="160" hidden>
+        </div>
+      </div>
+
+      <div class="champ">
+        <label class="etiquette" for="but">But</label>
+        <div class="valeur"><textarea id="but" rows="2" maxlength="600" placeholder="Dans quel but ? (ce que l'unité doit obtenir)"></textarea></div>
+      </div>
+
+      <div class="champ">
+        <label class="etiquette" for="condition">Condition</label>
+        <div class="valeur"><textarea id="condition" rows="2" maxlength="600" placeholder="Facultatif : si… alors…"></textarea></div>
+      </div>
+
+      <div id="manque" class="manque" hidden></div>
+      <div class="boutons">
+        <button type="button" id="ajouter" class="principal">Ajouter à la feuille</button>
+        <button type="button" id="annuler">Effacer</button>
+      </div>
+    </section>
+
+    <!-- La feuille -->
+    <section id="feuille">
+      <h2>Feuille d'ordres <span id="compteur" class="compteur"></span></h2>
+      <div id="etat-feuille"></div>
+      <ol id="ordres"></ol>
+      <div id="avertissements"></div>
+      <div class="boutons" id="boutons-rendre">
+        <button type="button" id="rendre" class="principal">Fin du tour</button>
+        <button type="button" id="confirmer-rendre" class="danger" hidden>Confirmer : la feuille sera rendue et verrouillée</button>
+        <button type="button" id="annuler-rendre" hidden>Pas encore</button>
+      </div>
+      <div id="message"></div>
+      <div id="etat-tour" aria-live="polite"></div>
+    </section>
+
+    <details id="bloc-forces" open>
+      <summary>Mes forces</summary>
+      <ul id="forces" class="liste"></ul>
+    </details>
+
+    <details id="bloc-observations">
+      <summary>Ce que l'on sait de l'ennemi</summary>
+      <ul id="observations" class="liste"></ul>
+    </details>
+  </aside>
+</main>
+
+<script type="module" src="/page/table.js"></script>
+<script type="module" src="/page/voix.js"></script>
+<script type="module" src="/page/debug.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+// La carte : un fond dessiné sur canvas (plan détaillé réel) et un calque SVG
+// par-dessus (secteurs, repères, pions, tracés). Mètres, y vers le nord.
+//
+// Fluidité : pendant un geste, on se contente de déplacer/étirer l'image déjà
+// dessinée (transformation CSS) ; le fond n'est redessiné qu'une fois le geste
+// calmé, et seuls les blocs de bâtiments visibles sont dessinés.
+
+const SVGNS = 'http://www.w3.org/2000/svg';
+
+export function svg(nom, attrs = {}, parent = null) {
+  const el = document.createElementNS(SVGNS, nom);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) el.setAttribute(k, v);
+  if (parent) parent.appendChild(el);
+  return el;
+}
+
+const COULEURS = {
+  terre: '#e6dfca', eau: '#a8c3cc', eauBord: '#7d9fab',
+  marais: '#cfd6b4', culture: '#dcd6ad', bois: '#b9c79c', arbre: '#a4b888',
+  niveau: 'rgba(120, 92, 54, 0.30)', relief: 'rgba(120, 92, 54, 0.16)',
+  route: '#b89a6a', chemin: '#c9b48d',
+  voie: { artere: '#fbf6e6', rue: '#f3ecd8', ruelle: '#eee6d0', escalier: '#d9cdb0', quai: '#d3c4a0', abord: '#eadfc4' },
+  bati: { habitat: '#c8b899', taudis: '#ad9c80', metiers: '#bfa987', vivres: '#c9a24a', militaire: '#8e3b34', monument: '#5b4a48' },
+  rempart: '#3b3430', tour: '#3b3430', quai: '#8a7755',
+};
+const LARGEUR_VOIE = { artere: 9, rue: 5, ruelle: 2.5, escalier: 2.5, quai: 8, abord: 5 };
+
+export class Carte {
+  // genre : 'ville' (plan détaillé de Port-Réal) ou 'theatre' (carte de campagne, avec son graphe de liaisons)
+  constructor(conteneur, { fond, bati = null, bornes, genre = 'ville', zoomMax = 8, graphe = null }) {
+    this.conteneur = conteneur;
+    this.genre = genre; this.zoomMax = zoomMax; this.graphe = graphe;
+    this.fond = fond;
+    this.bornes = bornes; // emprise de la carte de jeu
+    this.vue = { cx: 2800, cy: 1800, k: 0.2 };
+    this.marques = new Set();   // éléments tenus en coordonnées écran
+    this.ecouteurs = { vue: [], clic: [], survol: [] };
+
+    this.canvas = document.createElement('canvas');
+    this.canvas.className = 'fond';
+    conteneur.appendChild(this.canvas);
+    this.calque = svg('svg', { class: 'calque' }, conteneur);
+    this.gMonde = svg('g', { class: 'monde' }, this.calque);
+    this.gSecteurs = svg('g', { class: 'secteurs' }, this.gMonde);
+    this.gTraces = svg('g', { class: 'traces' }, this.gMonde);
+    this.gEtiquettes = svg('g', { class: 'etiquettes' }, this.calque);
+    this.gObservations = svg('g', { class: 'observations' }, this.calque);
+    this.gPions = svg('g', { class: 'pions' }, this.calque);
+    this.gDessus = svg('g', { class: 'dessus' }, this.calque);
+
+    this._preparerChemins(bati);
+    this._brancherGestes();
+    new ResizeObserver(() => this._redimensionner()).observe(conteneur);
+    this._redimensionner();
+  }
+
+  // ------------------------------------------------------------ données
+  _preparerChemins(bati) {
+    const P = (d) => new Path2D(d);
+    if (this.genre === 'theatre') {
+      const f = this.fond;
+      const trace = (pts) => P('M' + pts.map((p) => p[0] + ' ' + p[1]).join('L'));
+      this.chemins = {
+        terre: P(f.terre), cote: P(f.cote), eaux: f.eaux.map((e) => P(e.d)), cours: P(f.cours_d_eau),
+        relief: f.relief.map((r) => ({ genre: r.genre, p: P(r.d) })),
+        limites: f.regions.map((r) => P(r.limite || r.d)),
+        routes: f.routes.map((r) => P(r.d)),
+        liaisons: (this.graphe?.liaisons || []).map((l) => ({ voie: l.voie, p: trace(l.trace) })),
+      };
+      this.blocs = [];
+      return;
+    }
+    const f = this.fond, r = f.region;
+    this.chemins = {
+      eau: P(r.eau), cote: P(f.cote),
+      terrains: r.terrains.map((t) => ({ genre: t.genre, p: P(t.d) })),
+      cultures: r.cultures.map((c) => P(c.d)),
+      bois: P(r.bois), arbres: P(r.arbres), bourgs: P(r.bourgs),
+      relief: r.relief.map((n) => P(n.d)),
+      niveaux: f.niveaux.map((n) => P(n.d)),
+      routes: r.routes.map((x) => P(x.d)),
+      chemins: r.chemins.map((x) => P(x.d)),
+      voies: Object.fromEntries(Object.entries(f.voies).map(([g, d]) => [g, P(d)])),
+      courtine: P(f.rempart.courtine), tours: P(f.rempart.tours),
+      quais: [...r.port.quais, ...r.port.appontements].map((q) => P(q.d)),
+    };
+    this.pasBloc = bati.pas_m;
+    this.margeBloc = bati.marge_m || 60;
+    this.blocs = bati.blocs.map((b) => ({
+      x0: b.bx * bati.pas_m, y0: b.by * bati.pas_m,
+      chemins: Object.entries(b.d).map(([classe, d]) => ({ classe, d, p: null })),
+    }));
+  }
+
+  // --------------------------------------------------------------- vue
+  on(evt, f) { this.ecouteurs[evt].push(f); }
+  _emettre(evt, ...a) { for (const f of this.ecouteurs[evt]) f(...a); }
+
+  versEcran(x, y) {
+    const v = this.vue;
+    return [(x - v.cx) * v.k + this.L / 2, (v.cy - y) * v.k + this.H / 2];
+  }
+  versMonde(sx, sy) {
+    const v = this.vue;
+    return [(sx - this.L / 2) / v.k + v.cx, v.cy - (sy - this.H / 2) / v.k];
+  }
+
+  _redimensionner() {
+    const r = this.conteneur.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const premier = !this.L;
+    this.L = r.width; this.H = r.height;
+    this.calque.setAttribute('viewBox', `0 0 ${this.L} ${this.H}`);
+    if (premier && this._cadrageEnAttente) { this.cadrer(...this._cadrageEnAttente); this._cadrageEnAttente = null; }
+    this._rendu = null;
+    // la fenêtre a changé de taille : on garde la vue, ramenée dans les limites de zoom
+    this.vue.k = Math.max(this.kMin(), Math.min(this.zoomMax, this.vue.k));
+    this.actualiser(true);
+  }
+
+  kMin() {
+    const b = this.bornes;
+    return Math.min(this.L / (b[2] - b[0]), this.H / (b[3] - b[1])) * 0.9;
+  }
+
+  definirVue(cx, cy, k) {
+    const b = this.bornes;
+    k = Math.max(this.kMin(), Math.min(this.zoomMax, k));
+    this.vue = { cx: Math.max(b[0], Math.min(b[2], cx)), cy: Math.max(b[1], Math.min(b[3], cy)), k };
+    this.actualiser();
+  }
+
+  cadrer(x0, y0, x1, y1, marge = 40) {
+    if (!this.L) { this._cadrageEnAttente = [x0, y0, x1, y1, marge]; return; }
+    const k = Math.min((this.L - 2 * marge) / Math.max(1, x1 - x0), (this.H - 2 * marge) / Math.max(1, y1 - y0));
+    this.definirVue((x0 + x1) / 2, (y0 + y1) / 2, k);
+  }
+
+  zoomer(facteur, sx = this.L / 2, sy = this.H / 2) {
+    const [mx, my] = this.versMonde(sx, sy);
+    const k = Math.max(this.kMin(), Math.min(this.zoomMax, this.vue.k * facteur));
+    this.definirVue(mx - (sx - this.L / 2) / k, my + (sy - this.H / 2) / k, k);
+  }
+
+  // Met à jour ce qui suit la vue ; le fond n'est redessiné qu'au calme.
+  actualiser(toutDeSuite = false) {
+    if (!this.L) return;
+    const v = this.vue;
+    this.gMonde.setAttribute('transform', `matrix(${v.k},0,0,${-v.k},${this.L / 2 - v.cx * v.k},${this.H / 2 + v.cy * v.k})`);
+    for (const m of this.marques) this._placer(m);
+    this._ajusterImage();
+    this._emettre('vue', v);
+    clearTimeout(this._minuterie);
+    const delai = toutDeSuite ? 0 : (this._dureeRendu || 40) < 22 ? 0 : 90;
+    if (delai === 0) {
+      if (!this._rafRendu) this._rafRendu = requestAnimationFrame(() => { this._rafRendu = 0; this._rendre(); });
+    } else this._minuterie = setTimeout(() => this._rendre(), delai);
+  }
+
+  _ajusterImage() {
+    const r = this._rendu;
+    if (!r) return;
+    const v = this.vue, e = v.k / r.k;
+    // coin haut-gauche de l'image rendue, dans la vue courante
+    const [sx, sy] = this.versEcran(r.x0, r.y1);
+    this.canvas.style.transform = `translate(${sx}px, ${sy}px) scale(${e})`;
+  }
+
+  // ---------------------------------------------------- rendu du fond
+  _rendre() {
+    if (!this.L) return;
+    const t0 = performance.now();
+    const v = this.vue, marge = 0.3;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const lw = this.L * (1 + 2 * marge), lh = this.H * (1 + 2 * marge);
+    const x0 = v.cx - lw / 2 / v.k, x1 = v.cx + lw / 2 / v.k;
+    const y0 = v.cy - lh / 2 / v.k, y1 = v.cy + lh / 2 / v.k;
+    const c = this.canvas;
+    const W = Math.round(lw * dpr), H = Math.round(lh * dpr);
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; c.style.width = lw + 'px'; c.style.height = lh + 'px'; }
+    const g = c.getContext('2d', { alpha: false });
+    const k = v.k, px = 1 / k; // un pixel écran, en mètres
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = this.genre === 'theatre' ? COULEURS.eau : COULEURS.terre;
+    g.fillRect(0, 0, W, H);
+    g.setTransform(k * dpr, 0, 0, -k * dpr, -x0 * k * dpr, y1 * k * dpr);
+    g.lineJoin = 'round'; g.lineCap = 'round';
+    const ch = this.chemins;
+    if (this.genre === 'theatre') {
+      const T = (p, couleur, largeur, tirets) => { g.strokeStyle = couleur; g.lineWidth = largeur * px; g.setLineDash(tirets ? tirets.map((t) => t * px) : []); g.stroke(p); };
+      g.fillStyle = COULEURS.terre; g.fill(ch.terre, 'evenodd');
+      for (const r of ch.relief) { g.fillStyle = r.genre === 'montagnes' ? 'rgba(150,125,90,0.30)' : 'rgba(170,150,105,0.20)'; g.fill(r.p, 'evenodd'); }
+      for (const e of ch.eaux) { g.fillStyle = COULEURS.eau; g.fill(e, 'evenodd'); T(e, COULEURS.eauBord, 1); }
+      T(ch.cours, '#8fb2be', 1.4);
+      for (const p of ch.limites) T(p, 'rgba(110,80,50,0.45)', 1.2, [8, 5]);
+      T(ch.cote, COULEURS.eauBord, 1.4);
+      for (const l of ch.liaisons) {
+        if (l.voie === 'mer') T(l.p, 'rgba(50,90,110,0.55)', 1.2, [2, 5]);
+        else if (l.voie === 'chemin') T(l.p, '#a88a5c', 1.6, [6, 4]);
+      }
+      for (const p of ch.routes) T(p, '#9a7a48', 2.6);
+      this._rendu = { x0, y1, k };
+      this._ajusterImage();
+      this._dureeRendu = performance.now() - t0;
+      return;
+    }
+    const trait = (p, couleur, largeur, tirets) => {
+      g.strokeStyle = couleur; g.lineWidth = largeur;
+      g.setLineDash(tirets ? tirets.map((t) => t * px) : []);
+      g.stroke(p);
+    };
+    const plein = (p, couleur, regle = 'nonzero') => { g.fillStyle = couleur; g.fill(p, regle); };
+
+    for (const t of ch.terrains) plein(t.p, t.genre === 'marais' ? COULEURS.marais : COULEURS.culture);
+    for (const p of ch.cultures) plein(p, COULEURS.culture);
+    plein(ch.bois, COULEURS.bois);
+    if (k > 0.08) plein(ch.arbres, COULEURS.arbre);
+    for (const p of ch.relief) trait(p, COULEURS.relief, 1 * px);
+    plein(ch.eau, COULEURS.eau, 'evenodd');
+    trait(ch.eau, COULEURS.eauBord, 1.2 * px);
+    for (const p of ch.niveaux) trait(p, COULEURS.niveau, 1 * px);
+    for (const p of ch.chemins) trait(p, COULEURS.chemin, Math.max(3, 1.2 * px), [5, 4]);
+    for (const p of ch.routes) trait(p, COULEURS.route, Math.max(8, 2.4 * px));
+    plein(ch.bourgs, COULEURS.bati.habitat);
+
+    // voies
+    const ordre = ['abord', 'ruelle', 'escalier', 'rue', 'quai', 'artere'];
+    for (const genre of ordre) {
+      const p = ch.voies[genre];
+      if (!p) continue;
+      if (genre === 'ruelle' && k < 0.3) continue;
+      if (genre === 'escalier' && k < 0.3) continue;
+      if (genre === 'rue' && k < 0.11) continue;
+      const mini = genre === 'artere' ? 1.6 : genre === 'rue' ? 0.8 : 0.6;
+      trait(p, COULEURS.voie[genre], Math.max(LARGEUR_VOIE[genre], mini * px), genre === 'escalier' ? [2, 2] : null);
+    }
+
+    // bâtiments : seulement les blocs visibles
+    const m = this.margeBloc, pas = this.pasBloc;
+    const contour = k > 1.6;
+    for (const b of this.blocs) {
+      if (b.x0 + pas + m < x0 || b.x0 - m > x1 || b.y0 + pas + m < y0 || b.y0 - m > y1) continue;
+      for (const e of b.chemins) {
+        if (!e.p) e.p = new Path2D(e.d);
+        g.fillStyle = COULEURS.bati[e.classe] || COULEURS.bati.metiers;
+        g.fill(e.p);
+        if (contour) { g.strokeStyle = 'rgba(60,45,30,0.35)'; g.lineWidth = 0.6 * px; g.setLineDash([]); g.stroke(e.p); }
+      }
+    }
+
+    for (const p of ch.quais) trait(p, COULEURS.quai, Math.max(6, 1.5 * px));
+    trait(ch.courtine, COULEURS.rempart, Math.max(this.fond.rempart.epaisseur_m, 2.6 * px));
+    plein(ch.tours, COULEURS.tour);
+    if (k < 0.5) trait(ch.tours, COULEURS.tour, 1.5 * px);
+
+    this._rendu = { x0, y1, k };
+    this._ajusterImage();
+    this._dureeRendu = performance.now() - t0;
+  }
+
+  // ----------------------------------------------------------- marques
+  // Une marque est un groupe SVG tenu à une position du monde, à taille d'écran constante.
+  marque(parent, x, y, visible = null) {
+    const el = svg('g', {}, parent);
+    const m = { el, x, y, visible };
+    el._marque = m;
+    this.marques.add(m);
+    this._placer(m);
+    return m;
+  }
+  deplacerMarque(m, x, y) { m.x = x; m.y = y; this._placer(m); }
+  retirerMarque(m) { this.marques.delete(m); m.el.remove(); }
+  _placer(m) {
+    if (!this.L) return;
+    const [sx, sy] = this.versEcran(m.x, m.y);
+    const vu = m.visible ? m.visible(this.vue.k) : true;
+    m.el.style.display = vu ? '' : 'none';
+    if (vu) m.el.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
+  }
+
+  // ------------------------------------------------------------ gestes
+  _brancherGestes() {
+    const c = this.conteneur;
+    c.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const r = c.getBoundingClientRect();
+      const delta = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+      this.zoomer(Math.exp(-delta * 0.0016), e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+
+    let geste = null;
+    c.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('[data-prise]')) return; // un pion gère lui-même son geste
+      geste = { x: e.clientX, y: e.clientY, cx: this.vue.cx, cy: this.vue.cy, bouge: false, cible: e.target };
+      c.setPointerCapture(e.pointerId);
+    });
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect();
+      if (geste) {
+        const dx = e.clientX - geste.x, dy = e.clientY - geste.y;
+        if (!geste.bouge && Math.hypot(dx, dy) > 4) { geste.bouge = true; c.classList.add('saisie'); }
+        if (geste.bouge) this.definirVue(geste.cx - dx / this.vue.k, geste.cy + dy / this.vue.k, this.vue.k);
+      } else {
+        const [x, y] = this.versMonde(e.clientX - r.left, e.clientY - r.top);
+        this._emettre('survol', x, y, e);
+      }
+    });
+    const fin = (e) => {
+      if (!geste) return;
+      const g = geste; geste = null;
+      c.classList.remove('saisie');
+      if (!g.bouge && e.type === 'pointerup') {
+        const r = c.getBoundingClientRect();
+        const [x, y] = this.versMonde(e.clientX - r.left, e.clientY - r.top);
+        this._emettre('clic', x, y, e, g.cible);
+      }
+    };
+    c.addEventListener('pointerup', fin);
+    c.addEventListener('pointercancel', fin);
+    c.addEventListener('dblclick', (e) => {
+      if (e.target.closest('[data-prise]')) return;
+      const r = c.getBoundingClientRect();
+      this.zoomer(1.8, e.clientX - r.left, e.clientY - r.top);
+    });
+  }
+
+  positionSouris(e) {
+    const r = this.conteneur.getBoundingClientRect();
+    return this.versMonde(e.clientX - r.left, e.clientY - r.top);
+  }
+}
