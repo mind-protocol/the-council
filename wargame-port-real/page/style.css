@@ -583,3 +583,66 @@ path.geste.g-mesure { stroke-dasharray: 2 6; stroke-width: 3; }
 .parole.de-arbitre .commandes button.suite { background: #6a4a2a; border-color: #6a4a2a; }
 .parole .titre { display: block; margin-bottom: 3px; }
 .parole .puce { display: block; margin-top: 3px; }
+
+/* tout en IA */
+.auto-ia { margin: 8px 0 0; font-size: 12.5px; }
+.auto-ia button { border: 1px solid #6a4a2a; background: #fffaf0; color: #4a3218; border-radius: 3px; padding: 3px 9px; cursor: pointer; font-size: 12.5px; }
+.auto-ia button[data-arme] { background: #6a4a2a; color: #fff; font-weight: 700; }
+.auto-ia.actif { color: #6a4a2a; font-weight: 600; }
+
+/* le commentateur, à la tribune */
+#messages li.du-commentateur { background: #fff4e0; border-color: #e0b060; border-left: 4px solid #b5651d; max-width: 100%; }
+#messages li.du-commentateur .qui { color: #8a4a12; opacity: 1; font-weight: 700; }
+.parole.de-commentateur { border-color: #b5651d; background: #fffaf0; }
+.parole.de-commentateur .rang { background: #b5651d; }
+.parole.de-commentateur .commandes .compte { color: #8a4a12; }
+.parole.de-commentateur .commandes button.suite { background: #b5651d; border-color: #b5651d; }
+.auto-ia a { color: #8a4a12; font-weight: 600; margin-left: 6px; }
+
+/* ---- les deux panneaux se replient : languettes sur le bord de la carte ---- */
+#table.fil-replie { grid-template-columns: 0 minmax(0, 1fr) 400px; }
+#table.panneau-replie { grid-template-columns: 290px minmax(0, 1fr) 0; }
+#table.fil-replie.panneau-replie { grid-template-columns: 0 minmax(0, 1fr) 0; }
+#table.fil-replie #fil, #table.panneau-replie #panneau { display: none; }
+.tete-panneau { display: none; }
+.languette { position: absolute; top: 50%; transform: translateY(-50%); z-index: 6; width: 22px; min-height: 64px; padding: 6px 0; border: 1px solid var(--filet); background: #fffdf6; color: var(--encre); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+.languette-fil { left: 0; border-left: 0; border-radius: 0 6px 6px 0; }
+.languette-panneau { right: 0; border-right: 0; border-radius: 6px 0 0 6px; }
+.languette:hover, .languette:focus-visible { background: var(--papier-fonce); }
+.languette .fleche { font-size: 18px; line-height: 1; }
+.languette .pastille { writing-mode: vertical-rl; font: 700 11px "Segoe UI", system-ui, sans-serif; background: #1b1512; color: #fff; border-radius: 9px; padding: 5px 2px; white-space: nowrap; }
+.languette-fil .pastille { writing-mode: horizontal-tb; min-width: 16px; padding: 1px 4px; background: #b3261e; }
+.languette.attention { background: #fde8e6; border-color: #b3261e; animation: battre 1.1s ease-in-out 3; }
+@media (prefers-reduced-motion: reduce) { .languette.attention { animation: none; } }
+@media (max-width: 1100px) {
+  /* panneaux empilés sous la carte : replié, un panneau se réduit à sa barre de titre */
+  #table, #table.fil-replie, #table.panneau-replie, #table.fil-replie.panneau-replie { grid-template-columns: minmax(0, 1fr); grid-template-rows: 44px 50vh auto auto; }
+  .languette { display: none; }
+  #table.fil-replie #fil, #table.panneau-replie #panneau { display: block; }
+  .tete-panneau { display: flex; align-items: center; justify-content: space-between; padding: 6px 4px 8px; border-bottom: 1px solid var(--filet); margin-bottom: 8px; }
+  .tete-panneau h2 { margin: 0; font-size: 16px; }
+  .tete-panneau small { font: 400 12px "Segoe UI", system-ui, sans-serif; color: var(--encre-douce); margin-left: 6px; }
+  #replier-panneau { border: 0; background: none; font-size: 18px; cursor: pointer; padding: 2px 8px; transform: rotate(90deg); }
+  #replier-fil { transform: rotate(90deg); }
+  #table.panneau-replie #panneau > :not(.tete-panneau) { display: none; }
+  #table.panneau-replie .tete-panneau { border: 0; margin: 0; }
+  #table.fil-replie #fil > :not(.tete-fil) { display: none; }
+  #table.fil-replie .tete-fil { flex-direction: row; padding: 8px 8px 8px 12px; }
+  #table.fil-replie .tete-fil h2 { writing-mode: horizontal-tb; font-size: 16px; order: 0; margin: 0; }
+  #table.fil-replie .tete-fil small { display: inline; }
+}
+
+/* la pastille numérotée d'un geste se clique : elle rouvre ce qui en est dit */
+.geste .numero { cursor: pointer; pointer-events: auto; }
+.geste .numero:hover circle, .geste .numero:focus-visible circle { r: 11; stroke: #1b1512; stroke-width: 2; }
+.geste .numero:focus { outline: none; }
+
+/* Le compte des ordres du tour, en bas à droite de la carte ; plein, il devient le bouton « Fin du tour ». */
+#jauge-ordres { position: absolute; right: 12px; bottom: 46px; z-index: 5; font: 600 14px "Segoe UI", system-ui, sans-serif; padding: 7px 14px; border-radius: 18px; border: 1px solid var(--filet); background: rgba(255, 253, 246, .95); color: var(--encre); box-shadow: 0 1px 4px rgba(0,0,0,.18); transition: background .2s, color .2s, transform .2s; }
+#jauge-ordres:disabled { cursor: default; opacity: 1; }
+#jauge-ordres.plein { background: var(--moi, var(--encre)); color: #fff; border-color: transparent; cursor: pointer; padding: 9px 18px; font-size: 15px; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+#jauge-ordres.plein:hover { transform: translateY(-1px); filter: brightness(1.1); }
+#jauge-ordres.arme { background: var(--rouge, #a3182b); }
+
+/* Le fil d'un pion écarté de sa vraie place pour ne pas en recouvrir un autre. */
+.fil-ecart { stroke: #1b1512; stroke-width: 1.2; stroke-dasharray: 3 3; opacity: .6; pointer-events: none; }

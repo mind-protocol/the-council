@@ -34,6 +34,10 @@ export class Carte {
     this.bornes = bornes; // emprise de la carte de jeu
     this.vue = { cx: 2800, cy: 1800, k: 0.2 };
     this.marques = new Set();   // éléments tenus en coordonnées écran
+    this.decalages = new Map();  // ancre → [dx, dy] en pixels : les pions écartés pour ne pas s'empiler
+    this.ecartMin = 46;          // écart minimal entre deux pions, en pixels (un pion fait 40)
+    this.taillePion = 1;         // taille des pions selon le zoom (ils rapetissent vue de loin)
+    this._palierEcart = null;
     this.ecouteurs = { vue: [], clic: [], survol: [] };
 
     this.canvas = document.createElement('canvas');
@@ -147,9 +151,15 @@ export class Carte {
     if (!this.L) return;
     const v = this.vue;
     this.gMonde.setAttribute('transform', `matrix(${v.k},0,0,${-v.k},${this.L / 2 - v.cx * v.k},${this.H / 2 + v.cy * v.k})`);
-    for (const m of this.marques) this._placer(m);
     this._ajusterImage();
-    this._emettre('vue', v);
+    // Les marques (pions, étiquettes, bulles) ne sont replacées qu'une fois par image affichée : la souris envoie
+    // plusieurs mouvements par image, et les replacer à chacun faisait ramer la carte.
+    if (toutDeSuite) this._suivreVue();
+    else if (!this._rafVue) {
+      const faire = () => { if (this._rafVue) this._suivreVue(); };
+      this._rafVue = requestAnimationFrame(faire);
+      this._secoursVue = setTimeout(faire, 120);      // onglet en arrière-plan : pas d'image, on replace quand même
+    }
     clearTimeout(this._minuterie);
     const delai = toutDeSuite ? 0 : (this._dureeRendu || 40) < 22 ? 0 : 90;
     if (delai === 0) {
@@ -258,6 +268,13 @@ export class Carte {
     this._dureeRendu = performance.now() - t0;
   }
 
+  _suivreVue() {
+    cancelAnimationFrame(this._rafVue); clearTimeout(this._secoursVue); this._rafVue = 0;
+    this._ecarter();
+    for (const m of this.marques) this._placer(m);
+    this._emettre('vue', this.vue);
+  }
+
   // ----------------------------------------------------------- marques
   // Une marque est un groupe SVG tenu à une position du monde, à taille d'écran constante.
   marque(parent, x, y, visible = null) {
@@ -269,13 +286,66 @@ export class Carte {
     return m;
   }
   deplacerMarque(m, x, y) { m.x = x; m.y = y; this._placer(m); }
-  retirerMarque(m) { this.marques.delete(m); m.el.remove(); }
+  retirerMarque(m) { this.marques.delete(m); m.el.remove(); m.fil?.remove(); }
   _placer(m) {
     if (!this.L) return;
-    const [sx, sy] = this.versEcran(m.x, m.y);
+    let [sx, sy] = this.versEcran(m.x, m.y);
     const vu = m.visible ? m.visible(this.vue.k) : true;
     m.el.style.display = vu ? '' : 'none';
-    if (vu) m.el.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
+    const d = m.ancre != null ? this.decalages.get(String(m.ancre)) : null;
+    if (m.ecart) {
+      // un pion écarté garde un fil jusqu'à sa vraie place
+      if (d && vu) {
+        if (!m.fil) { m.fil = svg('line', { class: 'fil-ecart' }); m.el.parentNode.insertBefore(m.fil, m.el.parentNode.firstChild); }
+        m.fil.setAttribute('x1', sx.toFixed(1)); m.fil.setAttribute('y1', sy.toFixed(1));
+        m.fil.setAttribute('x2', (sx + d[0]).toFixed(1)); m.fil.setAttribute('y2', (sy + d[1]).toFixed(1));
+        m.fil.style.display = '';
+      } else if (m.fil) m.fil.style.display = 'none';
+    }
+    if (d) { sx += d[0]; sy += d[1]; }
+    if (vu) m.el.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})` + (m.ecart && this.taillePion < 1 ? ` scale(${this.taillePion.toFixed(3)})` : ''));
+  }
+
+  // Les pions ne s'empilent pas : ceux qui se recouvriraient à l'écran sont écartés les uns des autres, un fil
+  // reliant chacun à sa vraie place ; vue de loin ils rapetissent. Une marque « ecart » est un pion ; toute marque
+  // de même « ancre » (la couronne du chef, la pastille d'un ordre) suit le décalage de son pion.
+  // Le calcul ne se refait que lorsque le zoom change de palier (un facteur 1,6), jamais en déplaçant la carte ni
+  // à chaque cran de molette : dans un palier, chaque pion garde le même décalage et la même taille. Les décalages
+  // sont calculés au zoom le plus éloigné du palier : plus près, les pions sont plus séparés encore.
+  ecarter() { this._palierEcart = null; this._ecarter(); for (const m of this.marques) if (m.ancre != null) this._placer(m); }
+  _ecarter() {
+    if (!this.L) return;
+    const palier = Math.floor(Math.log(this.vue.k) / Math.log(1.6) + 1e-9);
+    if (palier === this._palierEcart) return;
+    this._palierEcart = palier;
+    const kP = Math.pow(1.6, palier);
+    // de 55 % (toute la carte) à 100 % (six fois plus près)
+    this.taillePion = Math.max(0.55, Math.min(1, 0.55 + 0.45 * Math.log(kP * 1.6 / this.kMin()) / Math.log(6)));
+    this.decalages.clear();
+    const D = this.ecartMin * this.taillePion, P = [];
+    for (const m of this.marques) {
+      if (!m.ecart || m.ancre == null) continue;
+      const x = m.x * kP, y = -m.y * kP;
+      P.push({ cle: String(m.ancre), x0: x, y0: y, x, y });
+    }
+    if (P.length < 2) return;
+    P.sort((a, b) => (a.cle < b.cle ? -1 : 1));      // un ordre fixe : le même empilement s'ouvre toujours pareil
+    for (let tour = 0; tour < 24; tour++) {
+      let bouge = false;
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+        const a = P[i], b = P[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        if (Math.abs(dx) >= D || Math.abs(dy) >= D) continue;
+        let dist = Math.hypot(dx, dy);
+        if (dist < 0.5) { const ang = (i * 2.4 + j) % (2 * Math.PI); dx = Math.cos(ang); dy = Math.sin(ang); dist = 1; }
+        // on pousse le long de l'axe qui les sépare, juste assez pour que les deux carrés ne se touchent plus
+        const voulu = D / Math.max(Math.abs(dx), Math.abs(dy)) * dist, pas = (voulu - dist) / 2 + 0.5;
+        a.x -= dx / dist * pas; a.y -= dy / dist * pas; b.x += dx / dist * pas; b.y += dy / dist * pas;
+        bouge = true;
+      }
+      if (!bouge) break;
+    }
+    for (const p of P) { const dx = p.x - p.x0, dy = p.y - p.y0; if (Math.hypot(dx, dy) > 1) this.decalages.set(p.cle, [dx, dy]); }
   }
 
   // ------------------------------------------------------------ gestes

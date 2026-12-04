@@ -1,0 +1,135 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 10,
+  "phase": "assaut",
+  "moment": "Deuxième jour, septième heure",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-04T18:18:59.670Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "n-armes-1",
+        "nom": "Hommes d'armes de Daemon",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "Daemon Targaryen, quand il est à pied",
+        "position": {
+          "x": 3230,
+          "y": 2500,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rhaenys",
+            "nom": "La colline de Rhaenys"
+          },
+          "repere": {
+            "nom": "Le sommet de Rhaenys",
+            "distance_m": 87,
+            "distance_texte": "90 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "La colline de Rhaenys — 90 m à l'ouest de : Le sommet de Rhaenys"
+        }
+      },
+      "verbe": {
+        "id": "relever",
+        "libelle": "Relever une colonne",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3270,
+        "y": 2110,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rhaenys",
+          "nom": "La colline de Rhaenys"
+        },
+        "repere": {
+          "nom": "La Fosse aux Dragons",
+          "distance_m": 70,
+          "distance_texte": "70 m",
+          "direction": "au nord"
+        },
+        "texte": "La colline de Rhaenys — 70 m au nord de : La Fosse aux Dragons"
+      },
+      "cible": {
+        "genre": "force",
+        "id": "n-armes-3",
+        "nom": "Hommes d'armes des Piper et des Vance"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "L'émeute est dispersée et les Piper sont las : monter les relever poste pour poste aux issues de la Fosse aux Dragons, sous les arcades, pendant que les Piper redescendent prendre votre place à mi-pente de la grande rue (3230,2500) pour souffler, en soutien, et continuer d'y recueillir et fouiller les sinistrés. Le but reste le même : que personne n'entre dans la Fosse ni n'en sorte — ni le roi, ni un cavalier pour Dreamfyre, ni les gardiens — sans tuer de bourgeois. Une fois en place, faire sommer à la porte les gardiens enfermés : vie sauve, liberté et solde gardée s'ils ouvrent et remettent",
+      "condition": "La relève se fait compagnie par compagnie, jamais une issue dégarnie. Si une foule ou le Guet revient pendant la relève : les deux troupes tiennent ensemble, boucliers serrés, sans poursuivre. Si une litière, un manteau d'or ou un personnage de marque se présente : le saisir vivant et l'envoyer sous garde à la porte des Dragons. Si le feu gagne la colline ou si Vhagar s'y abat : repli en ordre sur la porte des Dragons. Si Dreamfyre sort montée : ne pas la combattre, s'égailler sous les porches, alerter la porte et le camp. Aucun pillage, tout pillard pendu.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n-eclaireurs",
+        "nom": "Coureurs du Conflans",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "un sergent de coureurs (proposition)",
+        "position": {
+          "x": 3150,
+          "y": 5500,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 2488,
+            "distance_texte": "2,5 km",
+            "direction": "au nord"
+          },
+          "texte": "La plaine du nord — 2,5 km au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Reconnaître les rues et interroger les sinistrés",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3650,
+        "y": 2450,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rempart-levant",
+          "nom": "Le rempart du levant"
+        },
+        "repere": {
+          "nom": "Le sommet de Rhaenys",
+          "distance_m": 339,
+          "distance_texte": "350 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le rempart du levant — 350 m à l'est de : Le sommet de Rhaenys"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-p-aegon",
+        "nom": "Aegon II Targaryen"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Savoir où est le roi : on le dit sorti du château en litière vers la rue de Fer, mais ni le dragon de la reine ni nos hommes n'ont rien vu. Laisser vingt cavaliers en vedettes sur la route royale au nord du camp ; les quarante autres entrent par la porte des Dragons. D'abord interroger, à la porte et à mi-pente, les sinistrés recueillis et les prisonniers : qui a vu une litière couverte, une escorte de manteaux d'or, où allait-elle, où s'est-elle arrêtée (septuaire, hôtel, cave, porte) ? Puis, par petits groupes, reconnaître le versant est de la colline de Rhaenys et les rues entre la Fosse et",
+      "condition": "Voir sans se battre : ne pas entrer dans le brasier, ne pas approcher à portée d'arc du rempart de la porte de Fer ni du cordon du Guet, rompre au premier contact et revenir sur les Piper. Ne rien brûler, ne molester personne, payer ce qu'on apprend. Si la litière est trouvée : ne pas l'attaquer, la suivre de loin, prévenir aussitôt les Piper à mi-pente et le camp. Si le cor d'alerte sonne au nord, les vingt vedettes tiennent leur rôle et les autres rentrent.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

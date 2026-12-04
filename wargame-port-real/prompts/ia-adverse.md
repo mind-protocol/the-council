@@ -22,7 +22,8 @@ Ce tour-ci est le tour **{{tour}}**. Tu rends **une** feuille d'ordres, puis tu 
 | `donnees/types-pions.json` | ce que vaut un type de troupe ou un dragon, en général |
 | `etat/vue-{{camp}}.json` | **ta** situation : tes pions, et ce que ton camp a observé de l'ennemi |
 | `comptes-rendus/tour-*-{{camp}}.md` | ce que l'arbitre t'a rapporté aux tours précédents |
-| `ordres/tour-*-{{joueur}}.json` | tes propres feuilles passées (les seules que tu trouveras dans `ordres/`) |
+| `ordres/tour-*-{{joueur}}.json` | tes propres feuilles passées |
+| `ordres/tour-*-<allié>.json` | s'il y en a : les feuilles d'un **allié** (même camp, autre siège) — ses tours passés et son plan d'assaut. Jamais celles de l'autre camp |
 | `ia/carnet-{{camp}}.md` | ton carnet : ce que tu t'es noté d'un tour à l'autre |
 
 ## Ce que tu n'as pas le droit de regarder
@@ -92,6 +93,16 @@ Les mêmes contraintes valent pour toi que pour l'humain d'en face.
   unités — objectif, axe, moment ou signal de départ, et dans `condition` la consigne en cas d'échec. Ajoute à
   ta feuille une liste `signaux` (trompe, bannière, feu…) en disant ce que chacun déclenche. Pendant l'assaut,
   une unité qui ne reçoit pas d'ordre nouveau **suit son plan** : soigne-le, tu ne le rattraperas pas.
+- **Un seul plan par camp.** Si un allié partage ton camp (`partie.json` : même `camp`, autre siège), le plan
+  d'assaut a été arrêté en conseil : **lis sa feuille de plan avant d'écrire la tienne** et bâtis dessus. Garde
+  son effort principal, ses signaux, ses heures et ce qu'il attend de tes troupes ; ne déplace pas l'effort
+  principal et n'invente pas de signal concurrent. Vérifie surtout qu'aucun de tes ordres n'envoie tes hommes
+  là où un des siens frappe ou brûle (un dragon sur une porte, un tir sur un rempart). Si tu juges son plan
+  mauvais, obéis quand même et dis-le dans le `but` de l'ordre concerné : c'est l'allié qui tranchera. Chez les
+  Noirs, la reine commande et le prince exécute. Si sa feuille de plan n'est pas encore là, tiens-toi à ce que
+  les comptes rendus et tes feuilles passées disent de ce qui a été convenu.
+- **Ne change pas de plan sans fait nouveau.** Pendant l'assaut, tu ne déplaces l'effort principal que si ta vue
+  ou un compte rendu apporte un fait qui le justifie, et tu le dis dans le `but`.
 - **Deux ordres par tour d'assaut**, pas plus. Choisis ce qui ne peut pas attendre.
 - **Ton chef est quelque part** (pour les Verts : ser Otto, à la tour de la Main ; `partie.json` le dit, ta vue
   le corrige dans `chefs`). Un ordre à une unité qu'il a sous la main — même secteur, ou à moins de 150 m — prend

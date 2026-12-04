@@ -1,0 +1,132 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 14,
+  "phase": "assaut",
+  "moment": "Deuxième jour, onzième heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-04T18:56:26.125Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "p-alicent",
+        "nom": "Alicent Hightower",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Envoyer un parlementaire au môle royal, en son nom (elle-même reste au château)",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4728,
+        "y": 840,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "quai-royal",
+          "nom": "Le quai royal"
+        },
+        "repere": {
+          "nom": "Le mole royal",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le quai royal — Le mole royal"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-escadre-2",
+        "nom": "Escadre du centre"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Gagner la nuit et connaître ses conditions. Un chevalier Hightower et un septon, sous bannière blanche, par la poterne de la muraille de mer, disent de vive voix à la princesse, de la part de la reine Alicent : la Couronne est prête à entendre à quelles conditions la ville et le château lui seraient remis sans combat ni incendie ; qu'elle les dise ; le conseil répondra à l'aube, sous sceau, et la reine Alicent viendra elle-même au môle. D'ici là, trêve aux quatre mêmes conditions. Rapporter ses conditions mot pour mot, et tout ce qu'ils voient des nefs, des échelles, des troupes.",
+      "condition": "Les envoyés n'ont pouvoir que d'écouter et de promettre la réponse à l'aube : ils ne cèdent rien, ne disent rien du roi sinon qu'il est alité au château sous la garde de ses mestres, rien du trésor, rien de la ville basse. Alicent ne sort pas des murs. Si la princesse refuse la nuit, demander au moins la trêve tant que le feu brûle, et rentrer avant le crépuscule. Si on les retient, la bannière blanche reste jusqu'au crépuscule, pas au-delà.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v-milice-2",
+        "nom": "Milice du port",
+        "type": "milice-urbaine",
+        "categorie": "colonne",
+        "commandant": "le maître de port",
+        "position": {
+          "x": 3435,
+          "y": 1534,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le carrefour des Cuisines",
+            "id": "carrefour-cuisines",
+            "distance_m": 67,
+            "distance_texte": "70 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Crochet — 70 m au sud-ouest de : Le carrefour des Cuisines"
+        }
+      },
+      "verbe": {
+        "id": "se-replier",
+        "libelle": "Se replier",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3620,
+        "y": 1250,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 190,
+          "distance_texte": "200 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "quand la condition est remplie",
+      "but": "Ne pas laisser quatre cents miliciens isolés au bord du brasier quand la trêve finira. Jusque-là, rester au feu, armes au dos, bien en vue : la condition de la trêve doit être tenue jusqu'au bout. Quand le soleil touche l'horizon (un peu avant le crépuscule), quitter le feu en ordre, sans courir, et se ranger derrière les barricades de l'est du château, aux ordres de ser Gwayne, en seconde ligne.",
+      "condition": "Départ quand le soleil touche l'horizon, ou plus tôt si la bannière blanche tombe, si les trompes sonnent ou si l'ennemi l'attaque. Rester au feu seulement si une estafette du château vient dire que la trêve est prolongée. Ne pas combattre en chemin, ne pas passer par la ville basse ni y retourner.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

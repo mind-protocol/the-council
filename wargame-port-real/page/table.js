@@ -106,7 +106,7 @@ async function demarrer() {
   let signaux = [];            // les signaux convenus, écrits avec le plan d'assaut
   let cours = vide();
   let verrou = etat.feuille; // la feuille rendue, s'il y en a une
-  const tenuParIA = !arbitre && partie.mode === 'ia' && etat.sieges[siege].tenu_par === 'ia';
+  const tenuParIA = !arbitre && (!!etat.tour_etat?.auto || (partie.mode === 'ia' && etat.sieges[siege].tenu_par === 'ia'));
   const lectureSeule = () => arbitre || !!verrou || tenuParIA;
   if (!lectureSeule() && etat.brouillon) {
     ordres = (etat.brouillon.ordres || []).filter((o) => forces.get(o.unite)?.a_moi).slice(0, limitePhase || 80);
@@ -116,10 +116,11 @@ async function demarrer() {
   }
   // Tout ce que le joueur fait est écrit sur disque (brouillons/), pas seulement gardé par la page.
   let minuterieSauver = 0;
+  let synchro = JSON.stringify(ordres);      // la feuille telle que le serveur l'a : sert à reprendre ce qu'une autre page du même siège y a mis
   const sauver = () => {
     if (lectureSeule()) return;
     clearTimeout(minuterieSauver);
-    minuterieSauver = setTimeout(() => { const par_chef = silenceChef; silenceChef = false; envoyer(api('brouillon'), 'PUT', { ordres, cours, signaux, par_chef }).catch(() => {}); }, 500);
+    minuterieSauver = setTimeout(() => { const par_chef = silenceChef, envoi = JSON.stringify(ordres); silenceChef = false; envoyer(api('brouillon'), 'PUT', { ordres, cours, signaux, par_chef }).then(() => { synchro = envoi; }).catch(() => {}); }, 500);
   };
 
   // =================================================================
@@ -244,6 +245,7 @@ async function demarrer() {
   for (const f of etat.forces) {
     if (!f.lieu || f.a_bord_de) continue; // une troupe embarquée se choisit dans la liste
     const m = carte.marque(carte.gPions, f.x, f.y);
+    m.ecart = true; m.ancre = f.id;
     m.el.setAttribute('class', `pion ${f.a_moi ? 'mien' : 'autre'}`);
     m.el.setAttribute('data-prise', '1');
     m.el.setAttribute('tabindex', '0');
@@ -271,6 +273,7 @@ async function demarrer() {
   for (const o of etat.observations) {
     if (!o.lieu) continue;
     const m = carte.marque(carte.gObservations, o.x, o.y);
+    m.ecart = true; m.ancre = o.id;
     const certitude = o.certitude.normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase();
     m.el.setAttribute('class', `obs ${certitude}`);
     m.el.setAttribute('data-prise', '1');
@@ -316,9 +319,11 @@ async function demarrer() {
   if (etat.chef) {
     const ch = etat.chef;
     const m = carte.marque(carte.gDessus, ch.x, ch.y);
+    if (ch.pion) m.ancre = ch.pion;
     m.el.setAttribute('class', 'place-chef');
     m.el.innerHTML = `<title>Le chef : ${esc(etat.sieges[siege]?.nom || '')}, ${esc(ch.nom)}</title><g transform="translate(${ch.pion ? 16 : 0},${ch.pion ? 16 : 0})"><circle r="9"/><text y="4">👑</text></g>`;
   }
+  carte.ecarter();      // les pions qui se recouvriraient à l'écran s'écartent ; couronne et pastilles suivent
 
   // tracés et marques des ordres
   const gMessagers = svg('g', { class: 'messagers-prevus' }, carte.gTraces);
@@ -413,6 +418,7 @@ async function demarrer() {
     return lieu;
   }
   function designerLieu(x, y, cible, axe = undefined) {
+    rouvrir('panneau');
     cours.lieu = lieuDe(x, y);
     cours.cible = cible;
     if (axe !== undefined) cours.axe = axe;
@@ -511,6 +517,7 @@ async function demarrer() {
     majRedaction();
   }
   function choisirUnite(id, rafraichir = true) {
+    if (!lectureSeule()) rouvrir('panneau');
     const avant = forces.get(cours.unite), f = forces.get(id);
     cours.unite = id;
     if ((!avant || avant.categorie !== f.categorie) && cours.verbe !== 'autre' && !verbesPour(f).some((v) => v.id === cours.verbe)) cours.verbe = '';
@@ -798,12 +805,13 @@ async function demarrer() {
   // Où en est le tour : qui a rendu, et si l'IA ou le MJ travaillent.
   function majEtatTour() {
     const t = etat.tour_etat;
-    const ia = (s) => partie.mode === 'ia' && s.tenu_par === 'ia';
+    const ia = (s) => !!t.auto || (partie.mode === 'ia' && s.tenu_par === 'ia');
     const puces = Object.entries(etat.sieges).map(([id, s]) =>
       `<li class="${t.rendues[id] ? 'rendu' : ''}">${esc(s.nom)}${ia(s) ? ' (IA)' : ''} : ${t.rendues[id] ? 'tour fini' : 'en cours'}</li>`).join('');
     const noms = (l) => l.map((s) => etat.sieges[s]?.nom || s).join(', ');
     let phrase = '', classe = '';
-    if (t.en_cours?.quoi === 'ia') { phrase = `L'IA joue ${esc(etat.sieges[t.en_cours.siege]?.nom || '')}…`; classe = 'actif'; }
+    if (t.ia_en_cours?.length > 1) { phrase = `Les IA jouent en même temps : ${esc(noms(t.ia_en_cours))}…`; classe = 'actif'; }
+    else if (t.en_cours?.quoi === 'ia') { phrase = `L'IA joue ${esc(etat.sieges[t.en_cours.siege]?.nom || '')}…`; classe = 'actif'; }
     else if (t.en_cours?.quoi === 'mj') { phrase = 'Le MJ résout le tour…'; classe = 'actif'; }
     else if (t.etape === 'ordres') phrase = `On attend : ${esc(noms(t.attend))}.` + (t.lanceur_actif && Object.entries(etat.sieges).some(([id, s]) => ia(s) && !t.rendues[id]) ? " L'IA adverse prépare ses ordres en même temps." : '');
     else if (t.etape === 'ia') { phrase = "Toutes les feuilles humaines sont rendues : l'IA adverse va jouer."; classe = 'actif'; }
@@ -811,8 +819,24 @@ async function demarrer() {
     else if (t.etape === 'attente-ia') phrase = `Feuilles humaines rendues. Le lancement automatique est coupé (lanceur.json) : il reste à faire jouer ${esc(noms(t.attend))}, puis le MJ.`;
     else if (t.etape === 'attente-mj') phrase = 'Toutes les feuilles sont rendues. Le lancement automatique est coupé (lanceur.json) : le tour attend le MJ.';
     const erreur = t.erreurs?.length ? `<p class="erreur">Dernier échec (${esc(t.erreurs.at(-1).quoi)}) : ${esc(t.erreurs.at(-1).message)}</p>` : '';
-    $('etat-tour').innerHTML = `<ul class="sieges-tour">${puces}</ul><p class="${classe}">${phrase}</p>${erreur}`;
+    // « Tout en IA » : un clic arme, le second lance (les brouillons en cours ne seront pas rendus)
+    const auto = !t.lanceur_actif ? '' : t.auto
+      ? `<p class="auto-ia actif">▶ Tous les sièges sont joués par l'IA ${t.auto.continu ? 'en continu' : 'pour ce tour'}. <button type="button" data-auto="stop">■ Arrêter</button>${arbitre ? '' : ' <a href="?joueur=arbitre" target="_blank" rel="noopener">Ouvrir la tribune (commentaire)</a>'}</p>`
+      : `<p class="auto-ia"><button type="button" data-auto="tour" title="Les trois sièges sont joués par l'IA pour ce tour, puis l'arbitre résout ; ensuite chacun reprend son siège">▶ Jouer ce tour en IA</button> <button type="button" data-auto="continu" title="Tous les tours s'enchaînent en IA jusqu'à ce qu'on arrête">▶▶ Enchaîner</button></p>`;
+    $('etat-tour').innerHTML = `<ul class="sieges-tour">${puces}</ul><p class="${classe}">${phrase}</p>${erreur}${auto}`;
   }
+  $('etat-tour').addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-auto]');
+    if (!b) return;
+    if (b.dataset.auto !== 'stop' && !b.dataset.arme) {      // premier clic : on demande confirmation sur le bouton même
+      b.dataset.arme = '1'; b.textContent = b.dataset.auto === 'tour' ? 'Confirmer : ce tour, tout en IA' : 'Confirmer : tous les tours en IA';
+      setTimeout(() => { if (b.isConnected) { delete b.dataset.arme; majEtatTour(); } }, 5000);
+      return;
+    }
+    b.disabled = true;
+    try { await envoyer(`/api/partie${location.search}`, 'POST', { auto: b.dataset.auto }); location.reload(); }
+    catch (err) { b.disabled = false; b.textContent = err.message; }
+  });
 
   const elSansOrdre = Object.assign(document.createElement('div'), { id: 'sans-ordre', hidden: true });
   $('avertissements').after(elSansOrdre);
@@ -820,7 +844,7 @@ async function demarrer() {
   function glisserVersUnite(id) { const f = forces.get(id); try { if (f?.x != null && typeof glisserVers === 'function') glisserVers(f.x, f.y, f.x, f.y); } catch { /* hors carte */ } }
   function majFeuille() {
     sauver();
-    majCarte();
+    try { majCarte(); } catch (err) { console.error('majCarte', err); }      // une erreur de dessin sur la carte ne doit pas figer la liste et le compteur
     majEtatTour();
     if (arbitre) return;
     if (verrou || tenuParIA) {
@@ -833,6 +857,7 @@ async function demarrer() {
         : "<div class=\"verrou\">Ce siège est tenu par l'IA dans ce mode de partie : vous regardez, vous n'ordonnez pas.</div>";
       $('ordres').innerHTML = f ? f.ordres.map((o, i) => carteOrdre(o, i, { lecture: true })).join('') : '';
       $('avertissements').innerHTML = (f?.avertissements || []).map((a) => `<p>${esc(a)}</p>`).join('');
+      majJauge(null);
       return;
     }
     $('compteur').textContent = limitePhase ? `${ordres.length} / ${limitePhase} ordres` : `${ordres.length} ordres — un par unité, sans plafond`;
@@ -852,7 +877,33 @@ async function demarrer() {
     elSansOrdre.innerHTML = libres.length ? `<span>Sans ordre (${libres.length}) :</span> ` + libres.map((f) => `<button type="button" data-unite="${esc(f.id)}" title="Choisir cette unité">${esc(f.nom)}</button>`).join(' ') : '';
     for (const [id, m] of pions) m.el.classList.toggle('sans-ordre', libres.some((f) => f.id === id));
     $('ajouter').disabled = cours.modif == null && ordres.length >= limite;
+    majJauge(libres.length);
   }
+
+  // La jauge en bas à droite de la carte : le compte des ordres du tour ; pleine, elle devient « Fin du tour »
+  // (un clic l'arme, un second confirme — la même fin de tour que le bouton du panneau).
+  var jaugeArmee = false, minuterieJauge = 0;      // « var » : majFeuille peut tourner avant cette ligne
+  function majJauge(nLibres) {
+    const j = $('jauge-ordres');
+    if (nLibres == null) { j.hidden = true; return; }
+    const n = ordres.length, plein = limitePhase ? n >= limitePhase : n > 0 && nLibres === 0;
+    if (!plein) jaugeArmee = false;
+    j.hidden = false; j.disabled = !plein;
+    j.classList.toggle('plein', plein); j.classList.toggle('arme', plein && jaugeArmee);
+    j.textContent = !plein ? (limitePhase ? `${n} / ${limitePhase} ordres` : `${n} ordre${n > 1 ? 's' : ''} · ${nLibres} sans ordre`)
+      : jaugeArmee ? `Confirmer : rendre ${n} ordre${n > 1 ? 's' : ''}` : `Fin du tour · ${n}${limitePhase ? ' / ' + limitePhase : ''} ✓`;
+    j.title = plein ? 'Rendre la feuille et finir le tour' : 'Ordres donnés ce tour';
+  }
+  $('jauge-ordres').addEventListener('click', () => {
+    clearTimeout(minuterieJauge);
+    if (!jaugeArmee) {
+      jaugeArmee = true; majFeuille();
+      minuterieJauge = setTimeout(() => { jaugeArmee = false; majFeuille(); }, 6000);      // sans confirmation, elle se désarme
+      return;
+    }
+    jaugeArmee = false; $('jauge-ordres').blur();
+    $('confirmer-rendre').click();
+  });
 
   $('ordres').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-act]');
@@ -994,6 +1045,7 @@ async function demarrer() {
         const v0 = verbeDe(o), mots = (o.lieu?.repere?.direction === null ? o.lieu.repere.nom : o.lieu?.secteur?.nom || v0?.libelle || '').replace(/^(Le |La |Les |L')/, '');
         const tb = mots.length > 20 ? mots.slice(0, 19) + '…' : mots, larg = 44 + tb.length * 6.1;
         const m = carte.marque(carte.gDessus, pf.x, pf.y);
+        m.ancre = pf.id; carte._placer(m);
         m.el.setAttribute('class', 'bulle-proposition inscrite'); m.el.setAttribute('data-prise', '1');
         m.el.innerHTML = `<g class="rangee" transform="translate(${-larg / 2 - 22},${-T / 2 - 20})">
           <g class="corps" role="button" tabindex="0" aria-label="Ordre ${i + 1}, inscrit par le chef des armées pour ${esc(forces.get(id)?.nom)}"><title>Ordre ${i + 1}, par le chef des armées — ${esc(forces.get(id)?.nom)} : ${esc(v0?.libelle || '')}${o.but ? ' — ' + esc(o.but) : ''}</title>
@@ -1037,6 +1089,7 @@ async function demarrer() {
       const texteBulle = `${pr.option ? pr.option + ' · ' : ''}${mots.length > 20 ? mots.slice(0, 19) + '…' : mots}`;
       const larg = 30 + texteBulle.length * 6.1, non = empechement(pr);
       const m = carte.marque(carte.gDessus, porteur.x, porteur.y);
+      m.ancre = porteur.id; carte._placer(m);
       m.el.setAttribute('class', 'bulle-proposition');
       m.el.setAttribute('data-prise', '1');
       m.el.innerHTML = `<g class="rangee" transform="translate(${-larg / 2 - 22},${-T / 2 - 20 - n * 25})">
@@ -1236,7 +1289,7 @@ async function demarrer() {
   // feuille sans clic. Restent en proposition : ce qu'il avance de lui-même (réaction), le mode « proposer », et
   // ce qui dépasserait la limite d'ordres de la phase.
   let silenceChef = false;      // l'enregistrement qui suit vient de lui : il n'a pas à y réagir
-  const inscritSeul = (m) => m.de === 'conseiller' && m.pour === siege && m.tour === partie.tour && m.genre !== 'reaction' && m.mode !== 'proposer';
+  const inscritSeul = (m) => m.de === 'conseiller' && m.pour === siege && m.tour === partie.tour && m.genre !== 'reaction' && m.genre !== 'ouverture' && m.mode !== 'proposer';      // à l'ouverture d'un tour il propose, il n'inscrit pas
   function inscrireOrdresDuChef() {
     if (lectureSeule() || arbitre) return 0;
     const vivantes = propositionsVivantes();
@@ -1328,7 +1381,7 @@ async function demarrer() {
   // Le texte du chef des armées : « [2] » renvoie au geste n° 2. La phrase qui le porte est liée au geste
   // (survol ou clic : le geste brille sur la carte, et inversement).
   // Ce qui se présente sur la carte en déroulé : les messages du chef des armées, et les comptes rendus de l'arbitre.
-  const presentable = (m) => !!m && (m.de === 'conseiller' || (m.de === 'mj' && (m.gestes?.length > 0 || m.depeche)));
+  const presentable = (m) => !!m && (m.de === 'conseiller' || m.de === 'commentateur' || (m.de === 'mj' && (m.gestes?.length > 0 || m.depeche)));
   function texteAvecGestes(m) {
     const gras = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
     if (!m.gestes?.length) return gras(m.texte).replace(/\s*\[\d+\]/g, '');
@@ -1343,9 +1396,9 @@ async function demarrer() {
     const liste = dernierFil, vivantes = propositionsVivantes();
     $('messages').innerHTML = liste.length ? liste.map((m) => {
       const conseil = m.fil === 'conseiller';
-      const qui = m.de === 'mj' ? (m.compte_rendu ? `L'arbitre — compte rendu du tour ${m.tour}` : m.depeche ? `L'arbitre — tour ${m.tour}${m.zone ? ' — ' + m.zone : ''}` : "L'arbitre") : m.de === 'conseiller' ? 'Le chef des armées' : m.de === 'table' ? 'La table'
+      const qui = m.de === 'mj' ? (m.compte_rendu ? `L'arbitre — compte rendu du tour ${m.tour}` : m.depeche ? `L'arbitre — tour ${m.tour}${m.zone ? ' — ' + m.zone : ''}` : "L'arbitre") : m.de === 'commentateur' ? `Le commentateur — ${m.moment === 'avant' ? 'avant' : 'après'} le tour ${m.tour}` : m.de === 'conseiller' ? 'Le chef des armées' : m.de === 'table' ? 'La table'
         : (etat.sieges[m.de]?.nom || m.de) + (conseil ? ' → le chef des armées' : " → l'arbitre");
-      const classe = m.de === 'mj' ? (m.compte_rendu ? 'compte-rendu de-arbitre' : 'de-arbitre') : m.de === 'conseiller' ? 'du-conseiller' : m.de === 'table' ? 'de-table' : 'de-moi ' + (conseil ? 'vers-conseiller' : 'vers-arbitre');
+      const classe = m.de === 'mj' ? (m.compte_rendu ? 'compte-rendu de-arbitre' : 'de-arbitre') : m.de === 'commentateur' ? 'du-commentateur' : m.de === 'conseiller' ? 'du-conseiller' : m.de === 'table' ? 'de-table' : 'de-moi ' + (conseil ? 'vers-conseiller' : 'vers-arbitre');
       const ajoutees = m.carte?.ajouter || [];
       const encore = ajoutees.filter((pr) => vivantes.get(pr.id) === pr && !sorts[pr.id]);
       const props = ajoutees.length ? `<div class="propositions"><span class="pose">${inscritSeul(m) ? `⚔ ${ajoutees.length > 1 ? 'Ses ordres, inscrits' : 'Son ordre, inscrit'} dans la feuille (« ↶ Annuler » ou un mot pour corriger) :` : `${ajoutees.length} proposition${ajoutees.length > 1 ? 's posées' : ' posée'} sur la carte, au-dessus de ${ajoutees.length > 1 ? 'nos unités' : "l'unité"} :`}</span>${ajoutees.map((pr) => htmlProposition(pr, vivantes.get(pr.id) === pr)).join('')}`
@@ -1354,6 +1407,7 @@ async function demarrer() {
       const designe = m.surbrillance?.length ? `<span class="designe" title="Cliquez pour rallumer sur la carte">${m.de === 'conseiller' ? '📍' : '👉'} ${m.surbrillance.filter((e) => e.nom).slice(0, 5).map((e) => `<b class="ton-${esc(e.ton)}">${esc(e.nom)}</b>`).join(' · ')}</span>` : '';
       return `<li class="${classe}${presentable(m) || m.surbrillance?.length ? ' rallumable' : ''}" data-quand="${esc(m.quand)}"><span class="qui">${esc(qui)}</span>${presentable(m) ? texteAvecGestes(m) : esc(m.texte).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}${designe}${retraits}${props}</li>`;
     }).join('') : "<li class=\"vide\">Rien encore. L'arbitre y rend ses comptes rendus et répond aux questions ; le chef des armées y répond à vos consignes, inscrit ses ordres dans la feuille, et ce qu'il désigne s'allume sur la carte.</li>";
+    if (arbitre && !liste.length) $('messages').innerHTML = "<li class=\"vide\">La tribune : le commentateur y parle quand une partie se joue « tout en IA ». Il voit les deux camps ; on ne l'entend qu'ici.</li>";
   }
 
   // ---- la surbrillance : tout ce dont le conseiller parle s'allume ; un problème brille autrement qu'une mention
@@ -1375,7 +1429,7 @@ async function demarrer() {
         m.el.innerHTML = html; marquesAllumees.push(m); points.push([x, y]);
         return m;
       };
-      const numero = (dx, dy) => `<g class="numero" transform="translate(${dx},${dy})"><circle r="8"/><text y="3.5">${g.n}</text></g>`;
+      const numero = (dx, dy) => `<g class="numero" data-prise="1" role="button" tabindex="0" aria-label="Rouvrir ce qui est dit du geste ${g.n}" transform="translate(${dx},${dy})"><title>Rouvrir ce qui en est dit (passage du geste ${g.n})</title><circle r="8"/><text y="3.5">${g.n}</text></g>`;
       const mot = (t, dx, dy) => { if (!t) return ''; const l = 12 + t.length * 6.2; return `<g class="mot" transform="translate(${dx},${dy})"><rect x="${-l / 2}" y="-10" width="${l}" height="19" rx="4"/><text y="4">${esc(t)}</text></g>`; };
       if (g.type === 'fleche' || g.type === 'mesure') {
         let t = [[g.de.x, g.de.y], [g.vers.x, g.vers.y]], legende = g.texte;
@@ -1420,8 +1474,13 @@ async function demarrer() {
   function decouperParoles(m) {
     const connus = new Map((m.gestes || []).map((g) => [g.n, g])), segs = [];
     let cour = [];
-    for (const ph of String(m.texte || '').split(/(?<=[.!?…»])\s+|\n+/)) {
+    let gras = false;      // un passage en gras peut enjamber deux phrases (« **A. Daemon porte le coup.** ») : on le referme et on le rouvre
+    for (let ph of String(m.texte || '').split(/(?<=[.!?…»])\s+|\n+/)) {
       if (!ph.trim()) continue;
+      const impair = (ph.match(/\*\*/g) || []).length % 2 === 1;
+      if (gras) ph = /^\s*[-*]\s/.test(ph) ? ph.replace(/^(\s*[-*]\s+)/, '$1**') : '**' + ph;
+      gras = gras !== impair;
+      if (gras) ph += '**';
       cour.push(ph);
       const ns = [...ph.matchAll(/\[(\d+)\]/g)].map((x) => Number(x[1])).filter((n) => connus.has(n));
       if (ns.length) { segs.push({ phrases: cour, ns, ancre: ancreGeste(connus.get(ns[0])) }); cour = []; }
@@ -1437,7 +1496,7 @@ async function demarrer() {
   function dessinerParoles(message, anime, jouer = false) {
     effacerParoles();
     deroule = null; $('zone-carte').classList.remove('deroule');
-    if (!message || arbitre || !jouer) return;      // les bulles ne se montrent que pendant le déroulé, pas ensuite
+    if (!message || !jouer) return;      // les bulles ne se montrent que pendant le déroulé, pas ensuite
     const lots = [[message, decouperParoles(message)]];
     // ma réponse, tant que le chef n'a pas répondu : elle reste sur la carte, là où je l'ai dite
     const dernier = dernierFil.at(-1);
@@ -1446,7 +1505,7 @@ async function demarrer() {
     for (const [m, segs] of lots) for (const seg of segs) {
       const moi = !presentable(m), i = rang++;
       const el = document.createElement('div');
-      el.className = `parole${moi ? ' de-moi' : ''}${m.de === 'mj' ? ' de-arbitre' : ''}${anime ? ' arrive' : ''}`;
+      el.className = `parole${moi ? ' de-moi' : ''}${m.de === 'mj' ? ' de-arbitre' : m.de === 'commentateur' ? ' de-commentateur' : ''}${anime ? ' arrive' : ''}`;
       if (anime) el.style.animationDelay = (i * 0.55).toFixed(2) + 's';
       el.dataset.gestes = seg.ns.join(',');
       const dit = seg.phrases.map((ph) => {
@@ -1463,8 +1522,32 @@ async function demarrer() {
       el.querySelector('.repondre')?.addEventListener('click', () => ouvrirReponse(p));
     }
     placerParoles();
-    if (jouer && presentable(message) && paroles.length) { deroule = { message, i: -1, reactions: new Map() }; $('zone-carte').classList.add('deroule'); montrerPassage(0); }
+    if (jouer && presentable(message) && paroles.length) { deroule = { message, i: -1, reactions: new Map() }; $('zone-carte').classList.add('deroule'); const d0 = departDeroule; departDeroule = 0; montrerPassage(Math.min(Math.max(0, d0), paroles.length - 1)); }
   }
+  // Un clic sur la pastille numérotée d'un geste rouvre la présentation du message, au passage qui porte ce numéro.
+  // Rien n'est envoyé au chef des armées ni à l'arbitre tant que le joueur ne réagit pas ; Échap quitte.
+  let departDeroule = 0;
+  function rouvrirAuGeste(n) {
+    const msg = messageAllume;
+    if (!msg || !presentable(msg)) return;
+    if (deroule && deroule.message === msg) { const k = paroles.findIndex((q) => q.seg.ns.includes(n)); if (k >= 0) montrerPassage(k); return; }
+    departDeroule = Math.max(0, decouperParoles(msg).findIndex((seg) => seg.ns.includes(n)));
+    allumer(msg, 'toujours');
+  }
+  // la pastille ne choisit pas le pion dessous et ne déplace pas la carte
+  $('zone-carte').addEventListener('pointerdown', (e) => { if (e.button === 0 && e.target.closest?.('.geste .numero')) e.stopPropagation(); }, true);
+  $('zone-carte').addEventListener('click', (e) => {
+    const num = e.target.closest?.('.geste .numero'), n = Number(num?.closest('[data-n]')?.dataset.n);
+    if (!num || !n) return;
+    e.stopPropagation(); e.preventDefault();
+    setTimeout(() => rouvrirAuGeste(n), 0);      // la carte est redessinée : on sort d'abord du clic
+  }, true);
+  $('zone-carte').addEventListener('keydown', (e) => {
+    const num = (e.key === 'Enter' || e.key === ' ') && e.target.closest?.('.geste .numero'), n = Number(num && num.closest('[data-n]')?.dataset.n);
+    if (!num || !n) return;
+    e.preventDefault(); e.stopPropagation();
+    setTimeout(() => rouvrirAuGeste(n), 0);
+  }, true);
   // ---- le déroulé : un passage à la fois. La carte zoome sur ce dont il parle, le texte s'y pose, et l'on attend
   // le joueur : ✓ d'accord, ✗ non, 🎙 une réponse, ou → pour passer. Les réponses partent ensemble à la fin.
   let deroule = null;
@@ -1474,6 +1557,8 @@ async function demarrer() {
     if (i >= paroles.length) return finirDeroule(true);
     i = Math.max(0, i); deroule.i = i;
     const p = paroles[i], seg = p.seg, pts = [[p.x, p.y]];
+    // la lecture à voix haute (page/dire.js) : la bulle courante, et la suivante pour qu'elle soit prête
+    document.dispatchEvent(new CustomEvent('parole-courante', { detail: { texte: seg.phrases.join(' '), suivant: paroles[i + 1]?.seg.phrases.join(' ') || '', el: p.el, de: deroule.message.de } }));
     paroles.forEach((q, k) => q.el.classList.toggle('courante', k === i));
     for (const el of document.querySelectorAll('#zone-carte [data-n]')) el.classList.toggle('courant', seg.ns.includes(Number(el.dataset.n)));
     for (const g of deroule.message.gestes || []) if (seg.ns.includes(g.n)) for (const r of [g.de, g.vers, g.sur, ...(g.secteurs || [])]) if (r) pts.push([r.x, r.y]);
@@ -1491,7 +1576,7 @@ async function demarrer() {
       <button type="button" class="suite" data-d="apres" title="${fin ? (n ? 'Terminer et envoyer mes réponses' : 'Terminer') : 'Passer à la suite (→)'}">${fin ? (n ? `Envoyer (${n})` : 'Fin') : '→'}</button>`;
     p.el.append(pied);
     p.el.querySelector('.aide-touches')?.remove();
-    p.el.insertAdjacentHTML('beforeend', `<div class="aide-touches">${deroule.message.de === 'mj' ? "L'arbitre présente le tour · ← → passer · Échap quitter" : '← → passer · ↑ d’accord · ↓ non · Échap quitter'}</div>`);
+    p.el.insertAdjacentHTML('beforeend', `<div class="aide-touches">${deroule.message.de === 'commentateur' ? 'En direct de la tribune · ← → passer · Échap quitter' : deroule.message.de === 'mj' ? "L'arbitre présente le tour · ← → passer · Échap quitter" : '← → ou Entrée passer · ↑ d’accord · ↓ non · Espace micro · Échap quitter'}</div>`);
     pied.addEventListener('click', (e) => {
       const d = e.target.closest('button')?.dataset.d;
       if (d === 'avant') montrerPassage(i - 1);
@@ -1523,6 +1608,7 @@ async function demarrer() {
       if (seg.ancre.genre) montre.push({ genre: seg.ancre.genre, id: seg.ancre.id });
     }
     deroule = null; $('zone-carte').classList.remove('deroule');
+    document.dispatchEvent(new CustomEvent('paroles-fin'));
     for (const el of document.querySelectorAll('#zone-carte .courant')) el.classList.remove('courant');
     if (envoyerReponses && lignes.length) {
       try { await envoyer(api('chat'), 'POST', { texte: (message.de === 'mj' ? 'Mes questions sur le compte rendu, passage par passage :\n' : 'Mes réponses, passage par passage :\n') + lignes.join('\n'), a: message.de === 'mj' ? 'mj' : 'conseiller', montre }); await majFil(); if (deroule) return; }
@@ -1538,13 +1624,40 @@ async function demarrer() {
     if (!deroule || e.ctrlKey || e.altKey || e.metaKey) return;
     const champ = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
     if (champ && (e.target.closest('.parole') || e.target.tagName === 'SELECT' || e.target.value)) return;
-    const i = deroule.i, peutReagir = !(lectureSeule() && !verrou) && deroule.message.de !== 'mj';
+    const i = deroule.i, peutReagir = !(lectureSeule() && !verrou) && deroule.message.de === 'conseiller';
     const agir = (f) => { e.preventDefault(); e.stopPropagation(); if (champ) e.target.blur(); f(); };
-    if (e.key === 'ArrowRight' || (e.key === 'Enter' && !champ) || (e.key === ' ' && !champ)) agir(() => montrerPassage(i + 1));
+    if (e.key === 'ArrowRight' || (e.key === 'Enter' && !champ)) agir(() => montrerPassage(i + 1));
     else if (e.key === 'ArrowLeft') agir(() => montrerPassage(i - 1));
     else if (e.key === 'ArrowUp' && peutReagir) agir(() => { deroule.reactions.set(i, { ...(deroule.reactions.get(i) || {}), avis: 'oui' }); montrerPassage(i + 1 < paroles.length ? i + 1 : i); });
     else if (e.key === 'ArrowDown' && peutReagir) agir(() => { deroule.reactions.set(i, { ...(deroule.reactions.get(i) || {}), avis: 'non' }); montrerPassage(i + 1 < paroles.length ? i + 1 : i); });
     else if (e.key === 'Escape') agir(() => { $('etat-fil').textContent = "Déroulé quitté : rien n'a été envoyé."; finirDeroule(false); });
+  }, true);
+  // Entrée et Espace, hors d'un champ de saisie :
+  //   Entrée — rouvre le dernier message du chef des armées à sa première bulle (pendant un déroulé, elle passe à
+  //            la bulle suivante : c'est le gestionnaire ci-dessus) ;
+  //   Espace — ouvre ou ferme le micro : celui de la bulle courante pendant un déroulé, sinon celui du message au
+  //            chef des armées. Un micro qui écoute se ferme par Espace même depuis son champ.
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return;
+    const t = e.target, champ = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable;
+    const ecoute = document.querySelector('.voix-micro[data-etat="ecoute"]');
+    if (e.key === ' ' && ecoute) { e.preventDefault(); e.stopPropagation(); ecoute.click(); return; }
+    // un bouton atteint au clavier garde Entrée et Espace pour lui
+    if (champ || arbitre || (t.matches?.('button, a, summary, [role="button"]') && t.matches(':focus-visible'))) return;
+    e.preventDefault(); e.stopPropagation();
+    if (e.key === 'Enter') {
+      const d = dernierDuConseiller();
+      if (!deroule && d && presentable(d)) { departDeroule = 0; allumer(d, 'toujours'); }
+      return;
+    }
+    const p = deroule && paroles[deroule.i];
+    const dire = p?.el.querySelector('[data-d="dire"]');
+    if (dire) return dire.click();      // le champ s'ouvre dans la bulle courante et le micro démarre
+    if (p?.el.querySelector('.repondre')) return ouvrirReponse(p);
+    const micro = p?.el.querySelector('.voix-micro') || $('texte-question').closest('.voix-champ')?.querySelector('.voix-micro');
+    if (!micro || micro.dataset.etat === 'calcul') return;
+    if (!p) { rouvrir('fil'); destinataire = 'conseiller'; majDestinataire(); }
+    micro.click();
   }, true);
   // Répondre depuis la bulle : un champ s'ouvre dedans, le micro démarre ; Entrée envoie au chef des armées.
   function ouvrirReponse(p) {
@@ -1716,9 +1829,9 @@ async function demarrer() {
   });
 
   async function majFil() {
-    if (arbitre) { $('messages').innerHTML = "<li class=\"vide\">L'arbitre n'a pas de fil : chaque camp a le sien.</li>"; $('fil-camp').textContent = ''; return; }
     const f = await lire(api('chat'));
-    $('fil-camp').textContent = `· camp des ${f.camp}`;
+    $('fil-camp').textContent = arbitre ? '· la tribune' : `· camp des ${f.camp}`;
+    $('question').hidden = arbitre;
     conseillerOffert = !!f.conseiller;
     choix.hidden = !conseillerOffert;
     barreModes.hidden = !conseillerOffert || lectureSeule();
@@ -1738,8 +1851,8 @@ async function demarrer() {
     const chefs = nouveaux.filter((m) => m.de === 'conseiller');
     nouveaux = nouveaux.filter((m) => m.de !== 'conseiller' || m === chefs.at(-1));
     // l'arbitre : ce que ce poste n'a pas encore vu se joue une fois (la page se recharge au changement de tour)
-    if (!arbitre) {
-      const cleVu = `wpr-compte-rendu-${siege}`, mjs = f.messages.filter((m) => m.de === 'mj' && seJoue(m));
+    {
+      const cleVu = `wpr-compte-rendu-${siege}`, mjs = f.messages.filter((m) => m.de === (arbitre ? 'commentateur' : 'mj') && seJoue(m));
       let vu = null; try { vu = localStorage.getItem(cleVu); if (mjs.length) localStorage.setItem(cleVu, mjs.at(-1).quand); } catch { /* stockage refusé */ }
       if (premiere && mjs.length) nouveaux = vu ? mjs.filter((m) => m.quand > vu) : mjs.filter((m) => m.tour === mjs.at(-1).tour);
     }
@@ -1766,6 +1879,7 @@ async function demarrer() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modeMontrer) basculerMontrer(false); });
   function montrerRef(ref) {
     if (!ref) return;
+    rouvrir('fil');
   montres.push(ref);
   const z = $('texte-question'), i = z.selectionStart ?? z.value.length, mot = `« ${ref.nom} »`;
   z.value = z.value.slice(0, i) + (i && !/\s$/.test(z.value.slice(0, i)) ? ' ' : '') + mot + ' ' + z.value.slice(z.selectionEnd ?? i);
@@ -1802,12 +1916,73 @@ async function demarrer() {
     $('question').querySelector('button').disabled = false;
   });
   $('texte-question').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('question').requestSubmit(); });
-  $('replier-fil').addEventListener('click', () => {
-    const replie = $('table').classList.toggle('fil-replie');
-    $('replier-fil').textContent = replie ? '›' : '‹';
-    $('replier-fil').setAttribute('aria-expanded', String(!replie));
-    $('replier-fil').title = replie ? 'Déplier le fil' : 'Replier le fil';
+  // ------------------------------------------------------------ les deux panneaux se replient
+  // Chacun a sa languette sur le bord de la carte (flèche, et une pastille quand il est replié : messages arrivés
+  // pour le fil, compteur d'ordres pour le panneau). L'état est gardé par le navigateur, par siège.
+  const cleReplis = 'wargame-port-real:replis:' + (siege || 'arbitre');
+  const replis = (() => { try { return JSON.parse(localStorage.getItem(cleReplis)) || {}; } catch { return {}; } })();
+  const etroit = () => matchMedia('(max-width: 1100px)').matches;
+  const languettes = {};
+  let nonLus = 0, vusFil = -1;
+  // le panneau de droite n'avait pas de barre de titre : sur écran étroit, c'est elle qui reste quand il est replié
+  const tetePanneau = document.createElement('div');
+  tetePanneau.className = 'tete-panneau';
+  tetePanneau.innerHTML = '<h2>Ordres <small id="pastille-titre-panneau"></small></h2><button type="button" id="replier-panneau" aria-expanded="true" title="Replier le panneau des ordres">›</button>';
+  $('panneau').prepend(tetePanneau);
+  for (const [cote, titre, raccourci] of [['fil', 'le fil', '['], ['panneau', 'le panneau des ordres', ']']]) {
+    const b = Object.assign(document.createElement('button'), { type: 'button', className: 'languette languette-' + cote });
+    b.innerHTML = '<span class="fleche" aria-hidden="true"></span><span class="pastille" hidden></span>';
+    b.dataset.titre = titre; b.dataset.raccourci = raccourci;
+    $('zone-carte').append(b);
+    b.addEventListener('click', () => replier(cote));
+    languettes[cote] = b;
+  }
+  function majLanguettes() {
+    for (const [cote, b] of Object.entries(languettes)) {
+      const replie = !!replis[cote], versGauche = (cote === 'fil') !== replie;      // la flèche dit où ira le panneau
+      b.querySelector('.fleche').textContent = versGauche ? '‹' : '›';
+      b.setAttribute('aria-expanded', String(!replie));
+      b.title = `${replie ? 'Rouvrir' : 'Replier'} ${b.dataset.titre} (touche ${b.dataset.raccourci})`;
+      b.setAttribute('aria-label', b.title);
+      const pastille = b.querySelector('.pastille');
+      const texte = !replie ? '' : cote === 'fil' ? (nonLus ? String(nonLus) : '') : (($('compteur').textContent.match(/\d+\s*\/\s*\d+/) || $('compteur').textContent.match(/\d+/) || [''])[0]);
+      pastille.hidden = !texte; pastille.textContent = texte;
+      b.classList.toggle('attention', cote === 'fil' && replie && nonLus > 0);
+    }
+    $('replier-fil').textContent = replis.fil ? '›' : '‹';
+    $('replier-fil').setAttribute('aria-expanded', String(!replis.fil));
+    $('replier-fil').title = replis.fil ? 'Déplier le fil' : 'Replier le fil';
+    $('replier-panneau').textContent = replis.panneau ? '‹' : '›';
+    $('replier-panneau').setAttribute('aria-expanded', String(!replis.panneau));
+    $('pastille-titre-panneau').textContent = replis.panneau ? $('compteur').textContent : '';
+  }
+  function replier(cote, valeur = !replis[cote]) {
+    if (!!replis[cote] === !!valeur) return;
+    replis[cote] = !!valeur;
+    try { localStorage.setItem(cleReplis, JSON.stringify(replis)); } catch { /* navigation privée */ }
+    $('table').classList.toggle(cote + '-replie', replis[cote]);
+    if (cote === 'fil' && !replis.fil) { nonLus = 0; $('messages').scrollTop = $('messages').scrollHeight; }
+    majLanguettes();
+  }
+  for (const cote of ['fil', 'panneau']) $('table').classList.toggle(cote + '-replie', !!replis[cote]);
+  $('replier-fil').addEventListener('click', () => replier('fil'));
+  $('replier-panneau').addEventListener('click', () => replier('panneau'));
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === '[') replier('fil'); else if (e.key === ']') replier('panneau');
   });
+  // ce qui demande attention pendant qu'un panneau est replié
+  new MutationObserver(majLanguettes).observe($('compteur'), { childList: true, characterData: true, subtree: true });
+  new MutationObserver(() => {
+    const n = $('messages').querySelectorAll('li:not(.de-moi):not(.vide)').length;
+    if (vusFil >= 0 && n > vusFil && replis.fil) nonLus += n - vusFil;
+    vusFil = n;
+    majLanguettes();
+  }).observe($('messages'), { childList: true });
+  majLanguettes();
+  // un geste qui a besoin d'un panneau le rouvre (sur grand écran) : choisir un pion ou désigner un lieu rouvre
+  // les ordres ; montrer un endroit au chef des armées rouvre le fil
+  function rouvrir(cote) { try { if (replis[cote] && !etroit()) replier(cote, false); } catch { /* appelé avant la mise en place des languettes */ } }
 
   // les gestes du chef des armées : une case pour les masquer, un bouton pour les effacer
   const caseGestes = document.createElement('label');
@@ -1850,13 +2025,24 @@ async function demarrer() {
   requestAnimationFrame(() => { $('chargement').hidden = true; });
 
   // Le tour a-t-il changé ? L'IA ou le MJ travaillent-ils ? On regarde de temps en temps.
-  const signature = (e) => JSON.stringify([e.partie.tour, e.partie.phase, e.partie.mode, arbitre ? e.tour_etat.rendues : !!e.tour_etat.rendues[siege]]);
+  const signature = (e) => JSON.stringify([e.partie.tour, e.partie.phase, e.partie.mode, arbitre ? e.tour_etat.rendues : !!e.tour_etat.rendues[siege], !!e.tour_etat.auto]);
   async function surveiller() {
     try {
       const e = await lire(api('etat'));
       if (signature(e) !== signature(etat)) return location.reload();
       etat.tour_etat = e.tour_etat;
       majEtatTour();
+      // La feuille a changé sur le serveur sans passer par cette page (le même siège ouvert ailleurs, où le chef des
+      // armées a inscrit ses ordres) : on la reprend, sauf si l'on a ici un changement pas encore enregistré.
+      if (!lectureSeule() && e.brouillon) {
+        const serveur = JSON.stringify(e.brouillon.ordres || []), ici = JSON.stringify(ordres);
+        if (serveur !== ici && ici === synchro) {
+          ordres = (e.brouillon.ordres || []).filter((o) => forces.get(o.unite)?.a_moi).slice(0, limitePhase || 80);
+          synchro = JSON.stringify(ordres);
+          if (cours.modif != null) cours = vide();
+          majRedaction(); majFeuille(); majAnnuler();
+        }
+      }
       await majFil();
     } catch { /* serveur momentanément absent */ }
   }

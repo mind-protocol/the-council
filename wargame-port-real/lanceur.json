@@ -5,6 +5,8 @@
     "commande": "claude",
     "arguments": [
       "-p",
+      "--model",
+      "claude-fable-5-2",
       "--tools",
       "Read,Glob,Grep,Write,Edit",
       "--allowedTools",
@@ -27,6 +29,8 @@
       "-p",
       "{reprise}",
       "{session}",
+      "--model",
+      "claude-fable-5-2",
       "--add-dir",
       "{projet}",
       "--permission-mode",
@@ -56,6 +60,8 @@
       "-p",
       "{reprise}",
       "{session}",
+      "--model",
+      "claude-fable-5-2",
       "--tools",
       "Read,Glob,Grep",
       "--allowedTools",
@@ -69,5 +75,27 @@
       "text"
     ],
     "minutes": 8
+  },
+  "commentateur": {
+    "_": "Le commentateur de la tribune : il voit la vérité et les ordres des deux camps, dans un dossier fermé où il ne peut que lire. Il ne parle que quand la partie se joue « tout en IA » ; « toujours »: true le fait parler à chaque tour.",
+    "commande": "claude",
+    "arguments": [
+      "-p",
+      "{reprise}",
+      "{session}",
+      "--tools",
+      "Read,Glob,Grep",
+      "--allowedTools",
+      "Read(./**)",
+      "Glob",
+      "Grep",
+      "--strict-mcp-config",
+      "--setting-sources",
+      "",
+      "--output-format",
+      "text"
+    ],
+    "minutes": 8,
+    "toujours": false
   }
 }

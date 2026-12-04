@@ -1,0 +1,131 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 16,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — fin de la partie selon la règle",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-04T19:08:04.029Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "v-hightower",
+        "nom": "Hommes des Hightower",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "un chevalier de la maison Hightower",
+        "position": {
+          "x": 3470,
+          "y": 1240,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 41,
+            "distance_texte": "40 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 40 m au nord-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Envoyer un parlementaire porter la réponse de la Main",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4728,
+        "y": 840,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "quai-royal",
+          "nom": "Le quai royal"
+        },
+        "repere": {
+          "nom": "Le mole royal",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le quai royal — Le mole royal"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-escadre-2",
+        "nom": "Escadre du centre"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Gagner la nuit sans rien livrer. Un chevalier Hightower et un héraut, sous bannière blanche, par la muraille de mer jusqu'au môle royal (jamais par la ville basse ni la Gadoue). Réponse : la Main ne refuse pas de traiter ; on ne remet pas des enfants de nuit sur un quai, ils restent sous la garde de la Garde Royale ; le roi alité ne peut être déplacé. La Main offre de rencontrer lord Corlys à l'aube au môle pour régler la remise du château contre vies sauves garanties par écrit, et demande que nul ne tire d'ici là. Ne dire ni où sont les enfants ni où est le roi ; laisser croire tout le monde ",
+      "condition": "Si on tire sur la bannière ou si l'assaut commence, les envoyés rentrent aussitôt. S'ils sont retenus à bord, ils ne savent rien d'autre que ce message.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v-donjon",
+        "nom": "Garnison du Donjon Rouge",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "le capitaine de la garnison",
+        "position": {
+          "x": 3432,
+          "y": 1224,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3432,
+        "y": 1224,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Fermer le château sur lui-même cette nuit : quelqu'un a parlé des enfants. Herses baissées, poternes barrées, un piquet sûr à chaque entrée des passages ; aucun valet, aucune servante, aucun messager ne sort sans un mot écrit de la Main ; arrêter quiconque fait des signaux ou tente de sortir. Lumières et gardes comme d'habitude aux appartements royaux et à la chambre des enfants à Maegor : on doit croire le roi et les siens dedans. Tenir la courtine et servir les scorpions si l'ennemi rompt ; ne pas tirer le premier.",
+      "condition": "Si la courtine est forcée, se replier sur la citadelle de Maegor avec la reine Alicent, la reine Helaena et ser Tyland, pont levé, et y tenir : chaque heure tenue couvre le roi.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

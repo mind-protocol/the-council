@@ -1,0 +1,243 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 7,
+  "phase": "assaut",
+  "moment": "Deuxième jour, quatrième heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-04T17:55:16.021Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Rhaenyra Targaryen",
+        "position": {
+          "x": 3000,
+          "y": 3900,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 900,
+            "distance_texte": "900 m",
+            "direction": "au nord"
+          },
+          "texte": "La plaine du nord — 900 m au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "S'écarter vers l'est, hors du combat",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 5400,
+        "y": 1830,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "baie",
+          "nom": "La baie de la Néra"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 974,
+          "distance_texte": "950 m",
+          "direction": "à l'est"
+        },
+        "texte": "La baie de la Néra — 950 m à l'est de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 3169,
+        "duree_h": 0.03,
+        "distance_texte": "3,2 km",
+        "duree_texte": "2 min",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 3000,
+          "y": 3900,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 900,
+            "distance_texte": "900 m",
+            "direction": "au nord"
+          },
+          "texte": "La plaine du nord — 900 m au nord de : La porte des Dragons"
+        },
+        "arrivee": {
+          "x": 5400,
+          "y": 1830,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 974,
+            "distance_texte": "950 m",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 950 m à l'est de : La porte de Fer"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [3000, 3900], [5400, 1830]
+        ]
+      },
+      "quand": "immédiatement",
+      "but": "Mettre la reine hors de l'axe de Vhagar : gagner haut le ciel de l'est, au-dessus de l'escadre de tête et des hommes de ser Alfred Broome",
+      "condition": "Ne pas combattre, ne pas se poser sur une nef, rester haut et à plus de 350 m de tout rempart ; si Vhagar la suit, continuer vers le large à l'est sans se retourner",
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "le chef en personne : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "vermithor",
+        "nom": "Vermithor",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Hugh le Marteau",
+        "position": {
+          "x": 3250,
+          "y": 3950,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 944,
+            "distance_texte": "950 m",
+            "direction": "au nord"
+          },
+          "texte": "La plaine du nord — 950 m au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "chasser-dragon",
+        "libelle": "Chasser un dragon adverse",
+        "libre": false,
+        "lourd": true
+      },
+      "lieu": {
+        "x": 3150,
+        "y": 4400,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 1388,
+          "distance_texte": "1,4 km",
+          "direction": "au nord"
+        },
+        "texte": "La plaine du nord — 1,4 km au nord de : La porte des Dragons"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-vhagar",
+        "nom": "Vhagar"
+      },
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 461,
+        "duree_h": 0,
+        "distance_texte": "450 m",
+        "duree_texte": "moins d'une minute",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 3250,
+          "y": 3950,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 944,
+            "distance_texte": "950 m",
+            "direction": "au nord"
+          },
+          "texte": "La plaine du nord — 950 m au nord de : La porte des Dragons"
+        },
+        "arrivee": {
+          "x": 3150,
+          "y": 4400,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 1388,
+            "distance_texte": "1,4 km",
+            "direction": "au nord"
+          },
+          "texte": "La plaine du nord — 1,4 km au nord de : La porte des Dragons"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [3250, 3950], [3150, 4400]
+        ]
+      },
+      "quand": "immédiatement",
+      "but": "Combattre Vhagar avec Caraxès et Voleur-de-Moutons, à trois contre un, au-dessus de la plaine du nord et hors des murs",
+      "condition": "Ne jamais l'affronter seul : attendre ou rejoindre Caraxès et Voleur-de-Moutons ; pas une flamme sur la ville ni sur l'ost ; si Vhagar se détourne vers la reine, se mettre entre eux",
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "sous la main du chef : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    }
+  ]
+}

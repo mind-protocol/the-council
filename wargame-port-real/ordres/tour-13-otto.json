@@ -1,0 +1,131 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 13,
+  "phase": "assaut",
+  "moment": "Deuxième jour, dixième heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-04T18:49:40.518Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "v-guet-fer",
+        "nom": "Guet de la porte de Fer",
+        "type": "manteaux-d-or",
+        "categorie": "colonne",
+        "commandant": "un capitaine de porte",
+        "position": {
+          "x": 4440,
+          "y": 1992,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4440,
+        "y": 1992,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Consigne pour la fin de la trêve (crépuscule, sauf prolongation criée du château). Tant que la bannière blanche flotte : tenir la porte fermée, continuer d'éteindre les foyers, ne provoquer personne, mais rappeler tout le monde sur le rempart avant le crépuscule. Après la trêve : repousser échelles et bélier tant qu'il n'y a que des hommes. Je ne veux pas que deux cents manteaux d'or brûlent pour une porte : ils me servent davantage vivants aux barricades du château.",
+      "condition": "Si un dragon vient franchement sur la porte après la trêve : laisser les scorpions tirer leur salve, puis quitter le rempart avant le feu et se replier en ordre par le chemin de ronde et les rues du sud vers les barricades de l'est du château (ser Gwayne), herse baissée et vantaux barrés derrière soi. Ne pas se rendre, ne pas passer par la ville basse. Bannière rouge sur la porte si l'ennemi y prend pied.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v-scorpions-fer",
+        "nom": "Scorpions de la porte de Fer",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 4440,
+          "y": 1992,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "retenir-tir",
+        "libelle": "Retenir le tir jusqu'au signal",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4440,
+        "y": 1992,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-vermithor",
+        "nom": "Vermithor"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Ne pas rompre la trêve les premiers, puis faire payer le premier dragon qui viendra sur la porte de Fer. Tant que la bannière blanche flotte sur la tour de la Main : aucun tir, engins chargés et pointés sur la grève de Rosby, servants à leurs pièces dès avant le crépuscule. Trêve finie ou rompue par l'ennemi : une salve des quatre engins ensemble, à bonne portée, sur le premier dragon qui vient sur la porte, de préférence le plus grand (Vermithor), en visant le cavalier et l'aile.",
+      "condition": "Ne pas tirer sur un dragon qui reste posé ou qui passe au large. Après la salve, si le dragon continue sur la porte : couper les cordes, abandonner les engins et suivre le Guet de la porte de Fer dans son repli vers le château. Si le dragon est touché et se détourne, recharger et tenir.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

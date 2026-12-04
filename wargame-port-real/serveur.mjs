@@ -14,6 +14,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { creerRattacheur } from './page/geo.js';
 import { traiterTranscription, prechaufferVoix } from './voix/voix.mjs';
+import { traiterDire } from './voix/dire.mjs';
 
 const RACINE = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8137);
@@ -51,7 +52,11 @@ const relChat = (camp) => path.join('chat', `${camp}.jsonl`);
 const relConseil = (camp) => path.join('chat', `conseil-${camp}.jsonl`);   // le fil du conseiller de guerre du camp
 
 const lirePartie = () => lireJson('partie.json');
-const estHumain = (partie, siege) => partie.mode !== 'ia' || partie.sieges[siege].tenu_par !== 'ia';
+// « Tout en IA » : partie.auto = { jusqu: N } fait jouer TOUS les sièges par l'IA tant que le tour de l'échelle
+// active ne dépasse pas N (N = le tour en cours pour un seul tour, 9999 pour enchaîner). Rien d'autre ne change :
+// dès que l'arbitre ouvre le tour N+1, chaque siège revient à qui le tenait.
+const autoActif = (partie) => !!partie.auto && (partie.echelles[partie.echelle]?.tour ?? 0) <= (partie.auto.jusqu ?? 0);
+const estHumain = (partie, siege) => !autoActif(partie) && (partie.mode !== 'ia' || partie.sieges[siege].tenu_par !== 'ia');
 
 // ------------------------------------------------------- contexte d'une échelle
 const contextes = new Map();
@@ -337,7 +342,9 @@ function etatDuTour(partie, ech) {
   return {
     tour: partie.echelles[ech].tour, etape, rendues: r,
     attend: etape === 'ordres' ? humains.filter((s) => !r[s]) : ias.filter((s) => !r[s]),
-    en_cours: enCours, en_file: file.length, erreurs: erreurs.slice(-3), lanceur_actif: !!lanceur.actif,
+    en_cours: enCours || (iasEnCours.size ? { quoi: 'ia', siege: [...iasEnCours.keys()][0] } : null), ia_en_cours: [...iasEnCours.keys()],
+    en_file: file.length, erreurs: erreurs.slice(-3), lanceur_actif: !!lanceur.actif,
+    auto: autoActif(partie) ? { jusqu: partie.auto.jusqu, continu: partie.auto.jusqu >= 9999 } : null,
   };
 }
 
@@ -371,12 +378,43 @@ function suivreLeTour(ech) {
   for (const s of sieges) {
     if (estHumain(partie, s) || e.rendues[s]) continue;
     const t = { quoi: 'ia', siege: s, ech, tour: e.tour };
-    if (!dejaLance(t, lanceur.ia?.minutes || 20)) planifier(t);
+    if (!dejaLance(t, lanceur.ia?.minutes || 20)) lancerIA(t);
   }
   if (sieges.every((s) => e.rendues[s])) {
     const t = { quoi: 'mj', ech, tour: e.tour };
     if (!dejaLance(t, lanceur.mj?.minutes || 40)) planifier(t);
+    commenter('avant', ech, e.tour);      // pendant que l'arbitre résout, le commentateur fait ses pronostics
   }
+}
+// Les IA jouent en parallèle, hors de la file : chacune a son bac fermé, aucune n'attend l'autre ni ne bloque
+// le chef des armées. Le registre des lancements garantit toujours une seule IA par tour et par siège.
+const iasEnCours = new Map();
+function lancerIA(t) {
+  if (iasEnCours.has(t.siege)) return;
+  const debut = new Date().toISOString();
+  noterLancement(t, { debut, fin: null });
+  const fini = (champs) => {
+    iasEnCours.delete(t.siege);
+    noterLancement(t, { fin: new Date().toISOString(), ...champs });
+    try { ecrireJson(relTour(t.ech), { ...etatDuTour(lirePartie(), t.ech), ecrit_le: new Date().toISOString() }); suivreLeTour(t.ech); } catch (err) { console.error(err.message); }
+  };
+  iasEnCours.set(t.siege, jouerIA(t).then(() => fini({ ok: true }), (e) => {
+    console.error(`  échec (ia, ${t.siege}) : ${e.message}`);
+    erreurs.push({ quand: new Date().toISOString(), quoi: 'ia', siege: t.siege, message: e.message.slice(0, 400) });
+    fini({ ok: false, message: e.message.slice(0, 400) });
+  }));
+}
+// L'arbitre vient de rendre un tour : le chef des armées de chaque siège humain prend aussitôt la parole sur le
+// tour qui s'ouvre (ce qui a changé, ce qui presse, ses propositions), sans attendre qu'on l'interroge.
+function ouvrirConseils(ech, tourResolu) {
+  try {
+    const lanceur = lireOuNul('lanceur.json') || {}, partie = lirePartie(), tour = partie.echelles[ech]?.tour;
+    if (!lanceur.actif || !lanceur.conseiller || !(tour > tourResolu)) return;
+    for (const siege of Object.keys(partie.sieges)) {
+      if (!estHumain(partie, siege)) continue;
+      planifier({ quoi: 'conseil', genre: 'ouverture', camp: partie.sieges[siege].camp, siege, tour, ech, texte: '', id: 'ouverture-' + siege });
+    }
+  } catch (e) { console.error(`  chef des armées : ouverture de tour non lancée : ${e.message}`); }
 }
 function planifier(travail) {
   const cle = (t) => [t.quoi, t.siege || '', t.ech, t.tour, t.id || ''].join('|');
@@ -396,6 +434,7 @@ async function avancerLaFile() {
     if (t.quoi === 'question') await repondreMJ(t);
     if (t.quoi === 'conseil') await repondreConseil(t);
     if (suivi) noterLancement(t, { fin: new Date().toISOString(), ok: true });
+    if (t.quoi === 'mj') { commenter('apres', t.ech, t.tour); ouvrirConseils(t.ech, t.tour); }
   } catch (e) {
     if (suivi) noterLancement(t, { fin: new Date().toISOString(), ok: false, message: e.message.slice(0, 400) });
     console.error(`  échec (${t.quoi}) : ${e.message}`);
@@ -462,6 +501,17 @@ function remplirBac(siege, ech, tour) {
       if (mien) copier(path.join(d, f));
     }
   }
+  // Les feuilles des alliés (même camp, autre siège) : celles des tours passés, et leur plan d'assaut dès qu'il
+  // est scellé — le plan se fait en conseil, l'allié doit bâtir dessus et non à côté. Jamais celles de l'autre camp.
+  const allies = Object.keys(partie.sieges).filter((s) => s !== siege && partie.sieges[s].camp === camp);
+  const dOrdres = path.join('ordres', sous(ech));
+  if (existe(dOrdres)) for (const f of fs.readdirSync(abs(dOrdres))) {
+    const m = /^tour-(\d+)-(\w+)\.json$/.exec(f);
+    if (!m || !allies.includes(m[2])) continue;
+    let plan = false;
+    try { plan = lireJson(path.join(dOrdres, f)).phase === 'plan'; } catch { /* feuille illisible : on ne la donne pas */ }
+    if (Number(m[1]) < Number(tour) || plan) copier(path.join(dOrdres, f));
+  }
   fs.mkdirSync(path.join(bac, 'ia'), { recursive: true });
   return { bac, camp };
 }
@@ -511,6 +561,61 @@ async function resoudreMJ({ ech, tour }) {
 async function repondreMJ({ camp, siege, tour, ech, texte: question }) {
   const sortie = await appelerMJ(`QUESTION D'UN JOUEUR\n${JSON.stringify({ camp, joueur: siege, tour, echelle: ech, texte: question })}\n\nRéponds à ce camp, et à lui seul, comme le dit ta section « Quand un joueur te pose une question ». Ta réponse entière sera affichée telle quelle dans son fil : n'y mets rien d'autre.`);
   ajouterAuFil(camp, { tour, de: 'mj', texte: sortie });
+}
+
+// ------------------------------------------------------- le commentateur
+// Il commente la partie comme un match, pour un public : il voit TOUT (la vérité du terrain, les ordres des deux
+// camps), donc on ne l'entend que depuis la tribune (la page de l'arbitre), jamais sur la page d'un siège.
+// Deux prises de parole par tour, hors de la file : « avant » (les feuilles sont rendues : analyse et pronostic)
+// et « après » (l'arbitre a résolu : ce qui s'est passé, et ce que valaient ses pronostics).
+const relCommentaire = path.join('chat', 'commentaire.jsonl');
+const aCommenter = (partie, tour) => { const l = lireOuNul('lanceur.json') || {}; return !!l.actif && !!l.commentateur && (!!l.commentateur.toujours || (!!partie.auto && tour <= (partie.auto.jusqu ?? 0))); };
+let filCommentaire = Promise.resolve();
+function commenter(moment, ech, tour) {
+  if (!aCommenter(lirePartie(), tour)) return;
+  const t = { quoi: 'commentaire-' + moment, ech, tour };
+  if (dejaLance(t, 8)) return;
+  noterLancement(t, { debut: new Date().toISOString(), fin: null });
+  filCommentaire = filCommentaire.then(async () => {
+    try { await direCommentaire(moment, ech, tour); noterLancement(t, { fin: new Date().toISOString(), ok: true }); }
+    catch (e) { console.error(`  commentateur (${moment}, tour ${tour}) : ${e.message.slice(0, 200)}`); noterLancement(t, { fin: new Date().toISOString(), ok: false, message: e.message.slice(0, 300) }); }
+  });
+}
+async function direCommentaire(moment, ech, tour) {
+  const lanceur = lireJson('lanceur.json'), c = contexte(ech), cfg = c.cfg;
+  const bac = path.join(ATELIER, 'tribune');
+  fs.mkdirSync(bac, { recursive: true });
+  for (const f of fs.readdirSync(bac)) fs.rmSync(path.join(bac, f), { recursive: true, force: true });
+  const copier = (rel) => { if (!existe(rel)) return; fs.mkdirSync(path.dirname(path.join(bac, rel)), { recursive: true }); fs.cpSync(abs(rel), path.join(bac, rel), { recursive: true }); };
+  copier('regles.json'); copier('partie.json');
+  for (const k of ['secteurs', 'reperes', 'types']) if (cfg.fichiers[k]) copier(cfg.fichiers[k]);
+  copier('donnees/fiches-terrain.json'); copier('donnees/savoir-capitaine.md');
+  copier(path.join('etat', sous(ech), 'verite.json')); copier(relVue(ech, 'noirs')); copier(relVue(ech, 'verts'));
+  for (const d of [path.join('ordres', sous(ech)), 'comptes-rendus']) if (existe(d)) for (const f of fs.readdirSync(abs(d))) if (/^tour-\d+-\w+\.(json|md)$/.test(f)) copier(path.join(d, f));
+  copier(relCommentaire);
+  const relSession = path.join('conseil', 'session-commentateur.json');
+  const consignes = fs.readFileSync(abs('prompts', 'commentateur.md'), 'utf8');
+  const empreinte = crypto.createHash('sha1').update(consignes).digest('hex').slice(0, 12);
+  const ancienne = lireOuNul(relSession), connue = ancienne && ancienne.consignes === empreinte ? ancienne : null;
+  const session = connue || { id: crypto.randomUUID(), cree_le: new Date().toISOString(), consignes: empreinte };
+  const P = lirePartie().echelles[ech];
+  const suite = moment === 'avant'
+    ? `\n\n---\nAVANT LA RÉSOLUTION DU TOUR ${tour}. Les feuilles d'ordres des deux camps viennent d'être rendues (ordres/tour-${deux(tour)}-*.json) ; l'arbitre n'a encore rien résolu. Présente la situation à ton public, analyse ce que chaque général tente, juge ses choix, et donne tes pronostics pour ce tour.\n`
+    : `\n\n---\nAPRÈS LA RÉSOLUTION DU TOUR ${tour}. L'arbitre a tranché : la vérité du terrain est à jour (etat/verite.json), les comptes rendus des deux camps sont dans comptes-rendus/tour-${deux(tour)}-*.md. Raconte à ton public ce qui s'est passé, dis ce que valaient tes pronostics d'avant, juge les deux généraux, et annonce ce qu'il faut surveiller au tour suivant (phase : ${P.phase}).\n`;
+  const debut = Date.now();
+  const sortie = await lancer(lanceur.commentateur, (connue ? 'Rappel : tu es le commentateur de la tribune ; tu réponds par le seul objet JSON { texte, gestes }, trois à six passages terminés chacun par un renvoi [n].' : consignes.replaceAll('{{tour}}', String(tour))) + suite, bac,
+    { projet: PROJET, bac: bac.replaceAll('\\', '/'), session: session.id, reprise: connue ? '--resume' : '--session-id' });
+  if (!connue) ecrireJson(relSession, session);
+  const i = sortie.indexOf('{'), j = sortie.lastIndexOf('}');
+  let d = null;
+  if (i >= 0 && j > i) { try { d = JSON.parse(sortie.slice(i, j + 1)); } catch { d = null; } }
+  if (!d || typeof d.texte !== 'string') d = { texte: sortie, gestes: [] };
+  // il montre ce qu'il veut de la vérité : tous les pions des deux camps sont désignables
+  const verite = lireOuNul(path.join('etat', sous(ech), 'verite.json'));
+  const pions = verite?.pions || ['noirs', 'verts'].flatMap((k) => lireOuNul(relVue(ech, k))?.forces || []);
+  const rejets = [];
+  const gestes = validerGestes(c, { forces: pions, observations: [] }, d.gestes, rejets, 16);
+  ajouterLigne(relCommentaire, { tour, de: 'commentateur', moment, texte: texte(d.texte, 6000), gestes, rejets, duree_s: Math.round((Date.now() - debut) / 1000) });
 }
 
 // ------------------------------------------------------- le conseiller de guerre
@@ -807,6 +912,14 @@ ${lignes.join('\n') || '(aucun ordre : nos troupes poursuivent leur mouvement)'}
 La feuille est rendue : on attend l'ennemi et l'arbitre. Dis-lui de toi-même, en personnage, DEUX OU TROIS PHRASES : ce que tu en penses, ce que tu guettes, ou ce que tu supposes que l'ennemi va faire. Tu conjectures à partir de ce que sait notre camp, et tu le dis comme une supposition (« je gage que », « si j'étais à leur place »). AUCUNE question, AUCUN ordre, AUCUNE proposition (carte vide). Un ou deux gestes au plus, pour montrer ce que tu guettes.
 `;
   }
+  else if (genre === 'ouverture') suite += `
+L'ARBITRE VIENT DE RENDRE LE TOUR ${tour - 1} : LE TOUR ${tour} S'OUVRE (${partie.echelles[ech].moment || ''}, phase ${partie.echelles[ech].phase}).
+Lis d'abord le compte rendu \`comptes-rendus/tour-${deux(tour - 1)}-${camp}.md\` et la vue à jour. Puis prends la parole DE TOI-MÊME devant ${partie.sieges[siege].nom} (siège « ${siege} »), sans attendre qu'on t'interroge, dans cet ordre :
+1. en deux phrases, ce qui a changé pour nous depuis l'heure d'avant (ne répète pas le récit de l'arbitre : dis ce que ça change) ;
+2. ce qui presse ce tour-ci, et ce qui peut attendre ;
+3. tes propositions d'ordres pour ce tour, dans la limite de la phase, posées sur la carte avec leur prix. Ce sont des PROPOSITIONS à valider d'un clic : n'inscris rien dans la feuille tant que ton souverain n'a rien dit. En mode « veiller », pas de proposition : seulement ce qui manque ou menace.
+Reste bref : c'est une ouverture, la discussion vient ensuite.
+`;
   else if (genre === 'plan') suite += `\nLE JOUEUR DEMANDE TON PLAN (${partie.sieges[siege].nom}, siège « ${siege} ») : construis le plan AVEC elle ou lui : pose la première question (l'effort principal), avec deux ou trois options et leur prix. N'inscris rien encore.\n`;
   else suite += `\nTON SOUVERAIN TE PARLE (${partie.sieges[siege].nom}, siège « ${siege} ») :\n${question}\n`;
   const debut = Date.now();
@@ -830,6 +943,7 @@ La feuille est rendue : on attend l'ennemi et l'arbitre. Dis-lui de toi-même, e
   dernierVu.set(siege, maintenant);
   const rep = lireReponseConseil(c, sortie, siege, ech);
   if (mode === 'veiller') rep.carte = { ajouter: [], retirer: rep.carte.retirer };
+  if (genre === 'ouverture' && lirePartie().echelles[ech].tour !== tour) { console.log(`  chef des armées : ouverture abandonnée (${siege}, la partie a avancé)`); return; }
   if (genre === 'reaction' && (!rep.texte || /^\s*ras\.?\s*$/i.test(rep.texte))) return;      // rien à signaler : il se tait
   ajouterLigne(relConseil(camp), { tour, de: 'conseiller', pour: siege, genre, mode, ...rep, duree_s: Math.round((Date.now() - debut) / 1000) });
 }
@@ -961,9 +1075,14 @@ const serveur = http.createServer(async (req, res) => {
       if (!c) return repondre(res, 400, { erreur: 'Corps de requête illisible.' });
       if (['versus', 'ia'].includes(c.mode)) partie.mode = c.mode;
       if (c.siege && partie.sieges[c.siege] && ['humain', 'ia'].includes(c.tenu_par)) partie.sieges[c.siege].tenu_par = c.tenu_par;
+      // « tout en IA » : un tour ('tour'), en continu ('continu'), ou on arrête ('stop')
+      const tourActif = partie.echelles[partie.echelle]?.tour ?? 1;
+      if (c.auto === 'tour') partie.auto = { jusqu: tourActif, depuis: new Date().toISOString() };
+      else if (c.auto === 'continu') partie.auto = { jusqu: 9999, depuis: new Date().toISOString() };
+      else if (c.auto === 'stop') delete partie.auto;
       ecrireJson('partie.json', partie);
       for (const e of ECHELLES) if (existe('echelles', `${e}.json`)) suivreLeTour(e);
-      return repondre(res, 200, { ok: true, mode: partie.mode, sieges: partie.sieges });
+      return repondre(res, 200, { ok: true, mode: partie.mode, sieges: partie.sieges, auto: autoActif(partie) ? partie.auto : null });
     }
     if (chemin === '/api/etat' && req.method === 'GET') {
       const etat = etatPour(siege, ech);
@@ -998,6 +1117,9 @@ const serveur = http.createServer(async (req, res) => {
       return repondre(res, 200, journalDebug());
     }
     if (chemin === '/api/chat' && req.method === 'GET') {
+      // la tribune (page de l'arbitre) : le fil du commentateur, qui voit tout. Aucun siège ne le reçoit.
+      if (siege === 'arbitre') return repondre(res, 200, { camp: 'tribune', tribune: true, conseiller: false, sorts: {}, mj_occupe: !!enCours, occupe_a: enCours?.quoi || null,
+        lanceur_actif: !!(lireOuNul('lanceur.json') || {}).actif, messages: lireLignes(relCommentaire).map((m) => ({ ...m, fil: 'commentaire' })) });
       if (!siegeValide()) return repondre(res, 400, { erreur: 'Siège inconnu.' });
       const camp = partie.sieges[siege].camp;
       const messages = [...lireFil(camp).map((m) => ({ ...m, fil: 'mj' })),
@@ -1051,6 +1173,8 @@ const serveur = http.createServer(async (req, res) => {
       if (url.searchParams.has('chauffe')) { prechaufferVoix(); return repondre(res, 200, { ok: true }); }
       return traiterTranscription(req, res, repondre);
     }
+    // La lecture à voix haute des bulles (voix/dire.mjs) : le texte part chez ElevenLabs, le son revient ; la clé reste ici.
+    if (chemin === '/api/dire' && (req.method === 'POST' || req.method === 'GET')) return traiterDire(req, res, repondre);
     if (req.method !== 'GET') return repondre(res, 405, { erreur: 'Méthode non permise.' });
 
     if (chemin === '/' || chemin === '/index.html') return servirFichier(req, res, abs('page', 'index.html'));

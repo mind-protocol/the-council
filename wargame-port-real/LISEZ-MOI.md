@@ -121,6 +121,16 @@ Un messager, dans une vue (`etat/vue-<camp>.json`, clé `messagers`) :
   "trajet": [ [3100, 4900], [3600, 4300], [3900, 4600] ] }
 ```
 
+## Replier les deux panneaux
+
+Le fil (à gauche) et le panneau des ordres (à droite) se replient chacun par sa **languette**, sur le bord de la
+carte, ou par les touches **[** et **]**. Replié, un panneau ne laisse que sa languette et la carte prend la
+place en gardant son centre ; les deux repliés, elle est en plein écran. L'état est gardé par le navigateur,
+**par siège**, d'un rechargement à l'autre. Une pastille sur la languette dit ce qui attend : le nombre de
+messages arrivés pour le fil, le compteur d'ordres (« 1 / 2 ») pour le panneau. Choisir un pion ou désigner un
+lieu rouvre le panneau des ordres ; montrer un endroit au chef des armées rouvre le fil. Sur écran étroit, où les
+panneaux sont sous la carte, un panneau replié se réduit à sa barre de titre.
+
 ## Le chef des armées, le terrain, la légende
 
 Un **chef des armées** par camp, dans le fil de gauche, à côté de l'arbitre (nom interne dans les fichiers :
@@ -275,6 +285,24 @@ qu'un tour se résout, il attend. **Temps mesurés à l'essai** : 39 s pour une 
 un appel à Claude : en mode « Conseiller », il y en a une par groupe de changements de la feuille.
 
 ## Fin du tour, IA, MJ
+
+**Le commentateur.** Quand la partie se joue tout en IA, un commentateur parle depuis **la tribune** — la page de
+l'arbitre, `?joueur=arbitre`, qui montre les deux camps. Il voit la vérité et les ordres de tous, compare ce que
+chaque général croit à ce qui est, juge les choix, et s'engage sur des pronostics. Deux prises de parole par
+tour, hors de la file : **avant** (les feuilles sont rendues, l'arbitre résout) et **après** (ce qui s'est
+passé, et ce que valaient ses pronostics). Son commentaire se joue en déroulé sur la carte, avec ses gestes ;
+**aucune page de siège ne le reçoit** (il romprait le double aveugle). Fil : `chat/commentaire.jsonl` ; consignes :
+`prompts/commentateur.md` ; commande : `commentateur` dans `lanceur.json` (`"toujours": true` le fait parler à
+chaque tour, même hors « tout en IA »).
+
+**Tout en IA, tour par tour.** Sous l'état du tour, deux boutons (un clic arme, le second confirme) :
+« ▶ Jouer ce tour en IA » fait jouer **tous** les sièges par l'IA pour le tour en cours, puis l'arbitre résout, et
+chacun reprend son siège au tour suivant ; « ▶▶ Enchaîner » fait de même pour tous les tours, jusqu'à
+« ■ Arrêter ». C'est `partie.auto = { "jusqu": N }` dans `partie.json` (N = le tour en cours, ou 9999) ; rien
+d'autre ne change, ni le mode ni qui tient les sièges. Les brouillons en cours ne sont pas rendus : c'est l'IA
+qui rend la feuille. **Les IA jouent en parallèle**, chacune dans son bac fermé, hors de la file : trois sièges
+prennent le temps d'un seul.
+
 
 « Fin du tour » rend la feuille du siège : elle est écrite dans `ordres/` et verrouillée. Un
 bandeau dit qui a fini et ce qu'on attend. Ensuite, **si `lanceur.json` a `"actif": true`** :

@@ -69,10 +69,15 @@
         <label><input type="checkbox" data-calque="observations" checked> Ennemi</label>
         <label><input type="checkbox" data-calque="feuille" checked> Ordres</label>
       </div>
+      <div class="groupe calques" id="groupe-dire" hidden>
+        <label title="Lire chaque bulle à voix haute (ElevenLabs)"><input type="checkbox" id="lire-bulles"> 🔊 Voix</label>
+        <span id="etat-dire" role="status"></span>
+      </div>
     </div>
 
     <div id="fiche" hidden></div>
     <div id="survol"></div>
+    <button type="button" id="jauge-ordres" hidden disabled></button>
     <div id="echelle"><span id="echelle-trait"></span><span id="echelle-texte"></span></div>
     <div id="chargement">Déploiement de la carte…</div>
   </section>
@@ -164,6 +169,7 @@
 
 <script type="module" src="/page/table.js"></script>
 <script type="module" src="/page/voix.js"></script>
+<script type="module" src="/page/dire.js"></script>
 <script type="module" src="/page/debug.js"></script>
 </body>
 </html>

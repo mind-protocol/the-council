@@ -10,11 +10,88 @@
     "erreur_estimation": 0.3,
     "oubli_position_heures": 6
   },
-  "retouches": [],
+  "retouches": [
+    {
+      "camp": "noirs",
+      "pion": "v-milice-3",
+      "voir": "non",
+      "jusqu_au_tour": 13,
+      "raison": "Le réseau ne rapporte qu'un fait par tour (livret, ch. 13) : il ne sert pas de guetteur permanent. À lever dès qu'une troupe ou un dragon noir voit ces barricades, ou si le réseau en fait son fait du tour."
+    },
+    {
+      "camp": "noirs",
+      "pion": "v-guet-dieux",
+      "voir": "oui",
+      "jusqu_au_tour": 2,
+      "source": "Coureurs du Conflans",
+      "raison": "Reconnaissance de nuit des portes de l'ouest, tour 2 : éclaireurs, effectifs justes et engins comptés."
+    },
+    {
+      "camp": "noirs",
+      "pion": "v-scorpions-dieux",
+      "voir": "oui",
+      "jusqu_au_tour": 2,
+      "source": "Coureurs du Conflans",
+      "raison": "Idem."
+    },
+    {
+      "camp": "noirs",
+      "pion": "v-guet-lion",
+      "voir": "oui",
+      "jusqu_au_tour": 2,
+      "source": "Coureurs du Conflans",
+      "raison": "Idem."
+    },
+    {
+      "camp": "noirs",
+      "pion": "v-guet-gadoue",
+      "voir": "oui",
+      "jusqu_au_tour": 2,
+      "source": "Barques de reconnaissance",
+      "raison": "Sondage de nuit des quais, tour 2, réussi sans être vues."
+    },
+    {
+      "camp": "noirs",
+      "pion": "v-scorpions-gadoue",
+      "voir": "oui",
+      "jusqu_au_tour": 2,
+      "source": "Barques de reconnaissance",
+      "raison": "Idem."
+    },
+    {
+      "camp": "noirs",
+      "pion": "v-milice-2",
+      "voir": "oui",
+      "jusqu_au_tour": 2,
+      "source": "Barques de reconnaissance",
+      "raison": "Idem."
+    }
+  ],
   "facteurs": {
     "noirs": {
-      "v-guet-gadoue": 1.27
+      "v-guet-gadoue": 1.27,
+      "v-guet-dragons": 1.04,
+      "v-guet-roi": 1.03,
+      "v-guet-fer": 0.8,
+      "v-milice-2": 0.82,
+      "v-milice-3": 1.16,
+      "v-guet-vieille": 1.09,
+      "v-guet-dieux-garde": 0.85,
+      "v-donjon": 1.06,
+      "v-guet-dieux": 1.09
     },
-    "verts": {}
+    "verts": {
+      "n-armes-2": 1.14,
+      "n-chevaliers-2": 0.78,
+      "n-armes-1": 1.02,
+      "n-armes-3": 0.89,
+      "n-archers-2": 1.27,
+      "n-debarq-1": 1.2,
+      "n-levees-1": 1.24,
+      "n-eclaireurs": 1.29,
+      "n-levees-4": 0.82,
+      "foule-rue-fer": 1,
+      "n-debarq-2": 1.25
+    }
   }
 }

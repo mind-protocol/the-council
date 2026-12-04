@@ -1,32 +1,31 @@
-# Carnet des Verts — après le tour 1 (approche, aube du 1er jour)
-
-> Note : ce carnet existait déjà « après le tour 1 » alors qu'aucune feuille ni compte rendu n'était enregistré.
-> J'ai rendu une feuille neuve pour le tour 1. Au tour 2, vérifier dans `ordres/tour-01-otto.json` ce qui a été retenu.
+# Carnet des Verts — après le tour 16 (première heure de la nuit du 2e jour ; trêve finie, la table joue la nuit)
 
 ## 1. Mon plan
-- Gagner du temps jusqu'au retour de Vhagar (corbeau ordonné au tour 1) : le Guet tient les portes, les deux réserves du Guet et les Hightower restent non engagés.
-- Rendre la prise de la ville creuse : fuite du roi et des enfants préparée par Larys (déclenchement automatique : dragon posé au Donjon / porte tombée / Guet qui tourne) ; trésor divisé (cache au château + sortie de nuit par la porte du Lion vers l'ouest).
-- Ne pas montrer Dreamfyre ; ne l'employer que contre des nefs en plein débarquement ou pour emporter les enfants.
-- J'abandonne la défense des murs si deux dragons ou plus attaquent ensemble les remparts, ou si le Guet lâche. Alors : tout pour la fuite du roi, repli sur le Donjon Rouge, parlementer pour gagner des heures.
+- LE ROI EST CACHÉ EN VILLE depuis t9 (maison sûre ~3481,957, Larys avec lui). Depuis t11 MAELOR (~3497,967) et JAEHAERA (~3496,917) sont cachés en ville basse, autres maisons. Ne RIEN faire qui désigne ce quartier (marché aux poissons / Fours-Bas) : pas de troupe qui s'y agite, pas de parlementaire par la Gadoue. La Levée des faubourgs (400, barricades 3456,900) et la patrouille montée (3413,954) restent où elles sont, immobiles.
+- Le « roi » montré à t11 était un DOUBLE en litière (seuls Alicent, Willis Fell et moi savons). L'ennemi SAIT depuis t15 que les enfants sont sortis du château (fuite d'information : quelqu'un du château a parlé) ; il ne dit pas s'il sait où, ni s'il sait pour le roi. Tenir le château et y entretenir l'apparence (lumières, gardes à Maegor) couvre les cachettes.
+- Gagner du temps par la parole : je ne romps pas le premier, bannière blanche hissée, j'offre de traiter du château à l'aube sans jamais dire où sont roi et enfants. Défense : barricades de l'est (Gwayne, consigne t15) puis château puis Maegor ; Vhagar seulement au-dessus du château sous les scorpions (consigne t15).
+- J'abandonne les cachettes seulement si elles sont éventées ou si le quartier tombe. Trésor muré au château (Tyland seul sait). Château intenable : négocier sa reddition (vie sauve d'Alicent, Helaena, garnison) SANS livrer les cachettes.
+- Bilan de l'arbitre à la nuit de t15 : issue = échec pour la princesse (château tient, roi/famille/trésor hors de sa main, Caraxès abattu, Daemon mort, Vhagar intacte). Il suffit de ne rien perdre : ne rien risquer.
+
+## Signaux convenus (plan)
+- Bannière rouge sur une porte = l'ennemi a pris pied → réserve.
+- Trompe de Gwayne = il contre-attaque, Hightower sortent à 300 m max.
+- Feu vert sur la tour de la Main = scorpions du Donjon démasqués ; pour Aemond : « viens au château, il te couvre ».
+- Fumée noire = repli général (donnée à t5).
+- Bannière blanche sur la tour de la Main = on parlemente, tir suspendu (hissée depuis t11).
 
 ## 2. Ce que je crois de l'ennemi
-- Mer : ~40 nefs en trois escadres (baie + embouchure), avec Syrax, Vermithor, Fumée-des-Mers au-dessus (probable). Je crois à un débarquement aux quais / porte de la Gadoue, appuyé par les dragons — confiance moyenne.
-- Terre : un camp à ~1 km au nord de la porte des Dragons (400 hommes d'armes, 300 archers vus ; probable). Le reste de l'ost (chevaliers, levées) et Caraxès, Aile-d'Argent, Voleur-de-Moutons : rumeur, sans lieu. Je crois que le gros est derrière ce camp — confiance faible.
-- Attaque en tenaille nord + port probable ; l'ouest (Lion, Dieux) semble libre pour l'instant — à confirmer.
-- Les portes ne s'ouvriront pas seules (complot purgé), mais le Guet reste fragile devant Daemon ou le feu.
+- Ultimatum de t15 : ville et château remis, roi et siens entre ses mains, Vhagar dessellée, réponse cette nuit, enfants au môle avant la nuit close. Elle a un informateur au château ou a vu/pris quelqu'un (confiance moyenne) ; elle ne sait probablement pas les maisons, sinon elle les aurait déjà prises (confiance moyenne).
+- Vermithor et Voleur-de-Moutons posés sur la grève de Rosby derrière ~900 h + 150 chevaux, Syrax au-dessus, Aile-d'Argent sur la baie : coup par la porte de Fer, dragons d'abord (confiance forte) ; 1000+ h avec échelles sur les 16 nefs du quai royal (confiance moyenne à forte).
+- Elle veut la ville entière et n'a pas attaqué de nuit jusqu'ici : elle hésite à brûler le château (confiance moyenne).
+- L'ost du nord tient deux portes du nord et la Fosse ; aveugle à l'ouest et au nord. Barques en travers du port : rien par l'eau.
 
-## 3. Ce que j'attends du tour qui vient
-- Rapport de la patrouille : effectif réel du camp nord, matériel de siège, dragon posé, route de l'ouest libre ou non.
-- Corbeau parti ou non ; délai de retour de Vhagar.
-- Larys prêt ou non ; trésor sorti / caché, et quelle part était déjà hors la ville.
-- État d'Helaena (peut-elle monter ?) — pas encore demandé.
-- Mouvement des escadres : si elles lèvent l'ancre, l'assaut du port est pour le tour suivant.
+## 3. Ce que j'attends du tour qui vient (t17)
+- La réponse à mon parlementaire (offre : rencontre Otto–Corlys à l'aube au môle, remise du château contre garanties écrites, trêve d'ici là). Si elle accepte l'aube : ne plus rien bouger. Si elle exige les enfants tout de suite : temporiser encore (« la reine mère refuse de nuit »), jamais avouer.
+- Si elle attaque : où et avec combien de dragons. Mes deux ordres iraient alors aux Hightower (réserve de cour) et à la Garde Royale (Maegor, Helaena).
+- Tout signe de fouille de la ville basse, ou qu'un espion a été pris au château → si la fouille approche, ordre à Larys par UN homme sûr à pied de déplacer le roi (jamais une troupe).
 
-## 4. Ce que je n'ai pas fait et pourquoi
-- Pas d'ordre aux scorpions : au tour 2, « retenir le tir / se masquer » pour ceux du Donjon (surprendre un dragon qui s'approche), tirer à vue pour ceux de la Gadoue.
-- Milice du port laissée telle quelle ; milice des guildes non employée (à mettre aux barricades derrière la porte des Dragons ou au feu selon le rapport de la patrouille).
-- Réserves du Guet non bougées : je les garde tant que je ne sais pas si l'effort principal est au nord ou au port. Gwayne (réserve-1) vers le port, réserve-2 vers la porte des Dragons seraient le partage naturel.
-- Roi non déplacé : le bouger blessé est un risque en soi tant que rien ne menace le château.
-- Pas de parlementaire : rien à offrir encore ; à garder pour gagner des heures quand l'assaut se précise.
-- Dreamfyre / Helaena : aucun ordre, pour ne rien révéler.
-- `donnees/reperes.json` non lu (coordonnées prises sur mes pions) : à lire si j'ai besoin d'un repère précis.
+## 4. Ce que j'ai fait à t16 / pas fait et pourquoi
+- FAIT : (1) Hightower : un chevalier + héraut portent la réponse au môle par la muraille de mer (temporiser, offrir de traiter à l'aube, ne rien dire des lieux). (2) Garnison : château bouclé, personne ne sort sans mot écrit de la Main, piquets aux passages, apparences à Maegor, repli sur Maegor si la courtine cède.
+- PAS FAIT : pas de mouvement du roi ni des enfants (bouger = se montrer ; blocus partout). Pas de mensonge précis sur la destination des enfants (un informateur pourrait le démentir). Pas d'ordre à la porte de Fer ni à la Gadoue (messager, consignes en place). Pas de fuite sur Vhagar, pas de sortie.
+- Rappel pratique : les `but` sont tronqués vers 600 caractères — rester court. Les unités hors du secteur du Donjon Rouge reçoivent par messager.
