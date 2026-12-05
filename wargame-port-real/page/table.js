@@ -883,18 +883,49 @@ async function demarrer() {
   // La jauge en bas à droite de la carte : le compte des ordres du tour ; pleine, elle devient « Fin du tour »
   // (un clic l'arme, un second confirme — la même fin de tour que le bouton du panneau).
   var jaugeArmee = false, minuterieJauge = 0;      // « var » : majFeuille peut tourner avant cette ligne
+  var finAuto = null, libresJauge = 0;             // finAuto : le compte à rebours de la fin de tour lancée d'office
   function majJauge(nLibres) {
     const j = $('jauge-ordres');
-    if (nLibres == null) { j.hidden = true; return; }
+    if (nLibres == null) { annulerFinAuto(false); j.hidden = true; return; }
+    libresJauge = nLibres;
     const n = ordres.length, plein = limitePhase ? n >= limitePhase : n > 0 && nLibres === 0;
-    if (!plein) jaugeArmee = false;
+    if (!plein) { jaugeArmee = false; annulerFinAuto(false); }
+    if (finAuto) {
+      j.hidden = false; j.disabled = false; j.classList.add('plein', 'arme');
+      j.textContent = `Fin du tour dans ${finAuto.reste} s · cliquer pour annuler`;
+      j.title = 'Le chef des armées a rempli la feuille : elle part toute seule. Un clic ici, Échap ou une retouche de la feuille annule.';
+      return;
+    }
     j.hidden = false; j.disabled = !plein;
     j.classList.toggle('plein', plein); j.classList.toggle('arme', plein && jaugeArmee);
     j.textContent = !plein ? (limitePhase ? `${n} / ${limitePhase} ordres` : `${n} ordre${n > 1 ? 's' : ''} · ${nLibres} sans ordre`)
       : jaugeArmee ? `Confirmer : rendre ${n} ordre${n > 1 ? 's' : ''}` : `Fin du tour · ${n}${limitePhase ? ' / ' + limitePhase : ''} ✓`;
     j.title = plein ? 'Rendre la feuille et finir le tour' : 'Ordres donnés ce tour';
   }
+  // Dès que le chef des armées a inscrit lui-même le dernier ordre d'une feuille pleine, le tour se finit d'office
+  // après un court compte à rebours, le temps de dire non.
+  function lancerFinAuto(secondes = 8) {
+    annulerFinAuto(false);
+    if (verrou || lectureSeule() || arbitre || !limitePhase || ordres.length < limitePhase) return;
+    const empreinte = JSON.stringify(ordres);
+    finAuto = { reste: secondes, t: setInterval(() => {
+      if (!finAuto) return;
+      if (JSON.stringify(ordres) !== empreinte) return annulerFinAuto();      // la feuille a été retouchée : on ne rend rien d'office
+      finAuto.reste--;
+      if (finAuto.reste > 0) return majJauge(libresJauge);
+      annulerFinAuto(false);
+      $('confirmer-rendre').click();
+    }, 1000) };
+    majJauge(libresJauge);
+  }
+  function annulerFinAuto(redessiner = true) {
+    if (!finAuto) return;
+    clearInterval(finAuto.t); finAuto = null;
+    if (redessiner) majJauge(libresJauge);
+  }
+  document.addEventListener('keydown', (e) => { if (finAuto && (e.key === 'Escape' || /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) annulerFinAuto(); }, true);
   $('jauge-ordres').addEventListener('click', () => {
+    if (finAuto) return annulerFinAuto();
     clearTimeout(minuterieJauge);
     if (!jaugeArmee) {
       jaugeArmee = true; majFeuille();
@@ -1313,6 +1344,7 @@ async function demarrer() {
       if (cours.modif != null) cours = vide();
       silenceChef = true;
       majRedaction(); majFeuille(); majAnnuler();
+      lancerFinAuto();      // feuille pleine par sa main : le tour se finit d'office, sauf contrordre
     }
     return n;
   }

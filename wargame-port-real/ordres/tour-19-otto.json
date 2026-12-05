@@ -1,0 +1,131 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 19,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — quatrième heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T02:57:58.363Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "v-guet-fer",
+        "nom": "Guet de la porte de Fer",
+        "type": "manteaux-d-or",
+        "categorie": "colonne",
+        "commandant": "un capitaine de porte",
+        "position": {
+          "x": 3610,
+          "y": 1210,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 179,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "renforcer",
+        "libelle": "Renforcer un poste",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3384,
+        "y": 612,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-n-debarq-3",
+        "nom": "Troupe débarquée au port"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : les nefs ont quitté le quai royal et débarquent au port ; la menace passe de l'est à la porte de la Gadoue. Les 200 hommes vont d'une traite, en silence, sans torches ni halte en ville basse, se mettre aux ordres du capitaine de la Gadoue : tenir le rempart et la porte fermée jusqu'à l'aube, ne répondre à aucun crieur, ne tirer qu'à bonne portée. Consigne à lui porter : ses scorpions ne tirent sur un dragon que s'il descend bas sur la porte.",
+      "condition": "Si un dragon brûle la porte, ne pas mourir dessous : se replier avec le Guet de la Gadoue sur les barricades de la Levée des faubourgs, y tenir, et combattre le feu avant tout pour qu'il ne gagne pas les maisons.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v-garde-royale",
+        "nom": "Garde Royale et escorte du roi",
+        "type": "garde-royale",
+        "categorie": "colonne",
+        "commandant": "ser Willis Fell",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Envoyer un seul homme sûr, à pied et en habit de bourgeois, porter un mot à lord Larys",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3498,
+        "y": 890,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 43,
+          "distance_texte": "40 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le marché aux poissons — 40 m à l'est de : Le marché aux poissons"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Garder le roi et les enfants cachés et vivants. Un seul homme choisi par ser Willis Fell, sans armes visibles ni lumière, par un détour, dit à Larys de vive voix : l'ennemi débarque au port, Vhagar est allée chercher l'ost. Si la Gadoue tombe sans feu ni fouille, NE PAS BOUGER : l'ennemi ménage la ville, une litière dans la rue perdrait tout. Ne déplacer le roi et les enfants que si le feu gagne ou si l'on fouille les maisons, alors vers une cave plus haut, au pied de la colline, loin du rempart. Le reste de la Garde ne bouge pas.",
+      "condition": "S'il se croit suivi ou si la rue est tenue par l'ennemi, il renonce et rentre sans approcher de la maison. Pris, il ne sait qu'un nom de rue et se dit valet cherchant sa famille.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

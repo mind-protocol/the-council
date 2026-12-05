@@ -704,3 +704,133 @@ un dragon posé ne s'attaque que par une troupe au contact (ch. 9), « brûler u
 juger, sous la salve des huit scorpions ; malus de nuit (tir −2, scorpions −2, marche 8+ sans guide) ; la
 maison des enfants, connue des Noirs, est derrière les barricades de la Levée des faubourgs.
 Le score ci-dessus serait alors refait à la fin.
+
+## Tour 16 — assaut, deuxième jour, la nuit, première heure
+
+### La partie continue de nuit
+
+Au tour 15 j'ai arrêté la partie selon le chapitre 15, « sauf si la table décide de jouer la nuit ». Les trois
+sièges ont rendu des feuilles pour le tour 16, dont celle de la reine (humaine) après lecture de cette fin : je
+tiens la décision pour prise. **La nuit se joue, heure par heure, jusqu'à ce que la table arrête ou qu'une autre
+condition de fin tombe** (Donjon pris ou rendu, les Noirs renoncent, Rhaenyra tuée ou prise). Le score du tour
+15 (−16) est caduc ; il sera refait à la fin.
+
+Règles de nuit appliquées : tir et scorpions −2 ; colonne sans guide à demi-vitesse, 8+ ou elle s'égare d'un
+secteur (éclaireurs dispensés, tour 2) ; un feu ou une flamme en plein ciel se voit de toute la ville.
+Les vues restent calculées aux portées de jour, faute de réglage de nuit dans l'outil : à surveiller.
+
+### Commandement
+
+- Syrax donne le signal elle-même : visible de tous, les trois ordres « au signal » partent.
+- Rhaenyra → gens de Mysaria : ville tenue par l'ennemi, 8+ : [5, 4] = 9, arrivé en fin de tour ; vaut au tour 17.
+- Capitaines → Frey : cavalier, un quart d'heure ; → Lances du Conflans : « dès que la voie est ouverte », en attente.
+- Otto → envoyés Hightower : sa condition (« si l'assaut commence, ils rentrent ») joue dès la première minute :
+  réponse non portée. Otto → garnison : au château.
+
+### Le coup de nuit sur Vhagar
+
+- **Attaquer un dragon posé avec des dragons** : le livret ne donne que la troupe au contact (ch. 9). Retenu :
+  c'est un duel, et le dragon surpris au sol donne +2 à l'assaillant (comme une attaque par surprise, ch. 7).
+- **Vhagar en l'air à temps ?** Aemond en selle, guetteurs doublés, signal visible : probable, 6+. [1, 3] = 4 →
+  **pris au sol**.
+- **Les vénaux.** Au tour 7 Hugh avait refusé un duel en plein ciel sans jet. Ici la proie est clouée au sol :
+  je n'applique pas le refus d'office, je le joue : 8+ il va au bout. Hugh [5, 3] = 8 → **il plonge**.
+  Ulf [3, 1] = 4 → il reste haut. Orties (loyale) suit Vermithor, selon sa consigne.
+- **Scorpions du château** : plus de consigne de salve unique ; une passe par dragon qui agit bas, de nuit −2.
+  Vermithor 2d6 − 2 = 5, Voleur-de-Moutons 2d6 − 1 = 8 : manqués.
+- **Duel.** L'outil n'a pas de modificateur : jeté en `--essai` (dés inscrits aux tirages), puis appliqué à la
+  main avec le +2 annoncé. Vermithor + Voleur-de-Moutons [5, 5] + 14 + 2 = 26 ; Vhagar [2, 5] + 15 = 22.
+  Écart 4 → **Vhagar prend 2 blessures et rompt**. (Sans le +2 l'outil lisait « indécis » et a jeté deux dés de
+  blessure : sans objet, écartés.) Écrit à la main : Vhagar blessures 2, feu 3, endurance 2/2 ; Vermithor 3/4 ;
+  Voleur-de-Moutons 2/3. Vhagar reste dans sa cour, sous les scorpions (consigne d'Otto).
+- Pas de jet de sur-incendie pour Hugh : son action lourde du tour est dépensée par le duel.
+
+### À terre
+
+- **Frey**, marche de nuit sans guide : [2, 4] = 6 → égarés d'un secteur : grande place au lieu des rues du
+  couchant. La porte du Roi reste barrée.
+- **Coureurs** autour de la maison (éclaireurs, guidés à l'arrivée par les gens de Mysaria) : 6+ pas vus,
+  [2, 6] = 8. Ils n'ont l'ordre que de regarder tant qu'on ne déplace pas les enfants.
+- **Gens de Mysaria** : [1, 3] = 4 → rien de sûr.
+- **Feux** (jets de l'outil). Rue de Fer, combattue par les levées noires : 1 → **niveau 1**. Porte de Fer, plus
+  combattue : 7 → **niveau 2** (colère 3 contre les Noirs) : infranchissable, porte comprise. Le Guet de la
+  porte de Fer sort plutôt que de perdre un homme sur dix (consigne d'Otto : pas de manteaux d'or brûlés pour
+  une porte) et se replie sur les barricades de l'est ; ses scorpions sont abandonnés (`détruite`).
+
+### À reprendre au tour 17
+
+- Gens de Mysaria : nouvel ordre (guider les Coureurs ; saisir les enfants seulement si on les déplace).
+- Frey : reprendre leur route (nouveau jet de nuit). Lances : attendent la porte du Roi.
+- Vhagar : 2 blessures sur 5 ; posé hors repos (posture « blessé »). Pas de jet de feu (tour impair).
+
+## Tour 17 — assaut, deuxième jour, la nuit, deuxième heure
+
+Aucun combat, aucune perte. Quatre dés hors livret.
+
+- **Commandement.** Rhaenyra (Syrax au large, baie) → Vermithor, Aile-d'Argent : même secteur. Capitaines → Frey :
+  cavalier par la porte des Dragons et les rues vides, trente-cinq minutes ; → Lances : par le large, trente-cinq
+  minutes. Otto → Vhagar, scorpions : au château.
+- **Deux ordres « immédiatement » qui se croisent** : Vhagar fuit, Vermithor replonge. Qui est le premier ?
+  7+ Vhagar a quitté la cour. [3, 6] = 9 → **parti avant le piqué**.
+- **Vu partir ?** Nuit, bas, sans feu : incertain, 8+. [6, 2] = 8 → **vu** : pas de piqué sur le leurre, donc pas
+  de salve des scorpions (qui auraient tiré éclairés, sans malus de nuit) et pas d'occasion de sur-incendie.
+- **Poursuite.** En plein ciel c'est un duel contre un dragon plus gros : Hugh et Ulf refusent d'office (livret,
+  et précédent du tour 7 ; le jet du tour 16 ne valait que pour une proie clouée au sol). Orties a pour consigne
+  de ne jamais y aller seule. Ulf suit de haut jusqu'à la Néra et dit par où : suivre n'est pas combattre.
+  Vhagar quitte la carte (posture « absent »), vers l'ost du roi ; Otto : « ne pas revenir sans l'ost ».
+  Pas d'action lourde, pas d'endurance dépensée.
+- **Frey** : un habitant pour guide ? Probable, 6+. [2, 3] = 5 → personne n'ouvre ; halte sur la grande place,
+  dix hommes en reconnaissance (leur consigne).
+- **Lances du Conflans** : l'escalade demande des échelles (ch. 8) ; vingt-cinq minutes pour en faire de fortune.
+  Le rempart de la porte du Roi, sans défenseur, se franchira en un tour : au tour 18.
+- **Gens de Mysaria** : [1, 2] = 3 → **faux**, annoncé avant le jet : un enfant emmené seul vers la Gadoue. Écrit
+  dans la vue des Noirs, à côté de ce que leurs Coureurs voient (personne n'est sorti). Le réseau n'agit pas :
+  son ordre est de saisir si on déplace les enfants, et rien n'a bougé.
+- Coureurs toujours cachés : retouche « non » reconduite pour le tour 17. Pas de jet de feu (tour impair) :
+  porte de Fer 2, rue de Fer 1.
+- **Score** : Vhagar est parti ; « Vhagar revenu et maître du ciel à la fin » ne peut plus jouer s'il ne revient pas.
+
+### À reprendre au tour 18
+
+- Jets de feu (tour pair) ; vent (tour multiple de 3).
+- Escalade de la porte du Roi par les Lances, sans défenseur.
+- Frey : s'ils marchent sans guide, jet de nuit.
+
+## Tour 18 — deuxième jour, la nuit, troisième heure
+
+Aucun combat. Pertes : aucune.
+
+- **Porte du Roi** : rempart sans défenseur, franchi en un tour (livret) avec les échelles de fortune du tour 17.
+  Les Lances débarrent du dedans : porte « ouverte », 0 point, secteur porte-roi aux Noirs. Aucun Vert ne le voit
+  (le Guet le plus proche est à la Gadoue, à 1 500 m, de nuit).
+- **Escadre du centre** : ordre à mi-tour, 42 min de route, 18 min sur place. Jugé : la 1re bande de Lamarck à
+  terre, la 2e commence seulement ; marins à bord. Débarquement à plus de 350 m de la Gadoue : pas de tir des
+  scorpions, pas d'« attaque d'un quai » (personne ne s'y oppose ; le Guet a pour consigne de tenir son rempart).
+- **Crieurs** = sommation à une troupe réglée (règle du tour 2), 10+. [3, 6] = 9 → sans effet.
+- **Parlementaires des Hightower** : deux cavaliers par la muraille de mer ne sont pas une troupe ; le trajet de
+  88 min de preparer.mjs (250 hommes par la ville basse) ne s'applique pas. 7+ ils trouvent Corlys au môle.
+  [5, 1] = 6 → les nefs partent ; un canot de garde prend le message. Le texte du message est donné aux Noirs
+  (il leur est adressé), sans la phrase d'intention d'Otto (« gagner des heures »). Ils attendent sur le quai.
+  La reine est sur Syrax : le message lui parvient par le compte rendu ; sa réponse sera un ordre du tour 19.
+- **Scorpions du Donjon** : deux groupes de quatre, masqués. Aucun dragon ne descend. À retenir : une salve ne
+  compte désormais que quatre engins par groupe.
+- **Frey** : guide dans l'heure (prisonniers volontaires ou éclaireurs revenus), 6+. [5, 5] = 10 → deux manteaux
+  d'or amenés vers la 40e minute ; vingt minutes de marche guidée, donc pas de jet de nuit : aux casernes.
+  vues.mjs les montrait aux Verts (portées de jour, Patrouille montée à 800 m) : retouché à la main, non vus.
+- **Fosse** : seconde sommation admise (fait nouveau : Vhagar parti), 9+. [2, 6] = 8 → silence.
+- **Gens de Mysaria** : [1, 1] = 2 → **faux**, annoncé avant : une troupe du Guet viendrait reprendre les enfants.
+  Écrit dans la vue des Noirs à côté de ce que voient les Coureurs. Deuxième faux d'affilée.
+- **Broome** : ordre à mi-tour ; marche de nuit sans guide, 8+. [5, 3] = 8 → tient sa route ; trente minutes de
+  marche, il est au faubourg royal, pas encore entré.
+- **Feu** (tour pair) : porte de Fer [3]+1 = 4, reste à 2 ; rue de Fer combattue [1]−1 = 0 → éteint. Vent : calme.
+  Les « à faire » de l'outil (émeute rue de Fer, scorpions de la porte de Fer, arrivée de Vhagar) sont périmés.
+- Coureurs toujours cachés : retouche « non » reconduite au tour 18. Débarquement vu de la Gadoue : observation
+  tenue par le MJ, effectif vague.
+
+### À reprendre au tour 19
+
+- 2e bande de Lamarck : finit de débarquer. Réaction de la Gadoue si Otto l'ordonne.
+- Réponse de la reine aux parlementaires (ils attendent au môle royal ; l'escadre n'y est plus, un canot seul).
+- Frey guidés : arrivent à 500 m à l'ouest du marché aux poissons ; les guides trompent-ils ? (à juger, un jet).
+- Broome : entre par la porte des Dragons, rejoint la Fosse.
+- Pas de jet de feu (tour impair). Toujours pas d'heure de fin fixée pour la nuit.

@@ -118,3 +118,36 @@ Suite : j'ai avancé `partie.json` au tour 16, phase `assaut` inchangée, moment
 Score calculé par `outils/resoudre.mjs score` : −16, issue « Échec » pour les Noirs. Je n'ai pas compté « Vhagar maître du ciel » ; le compter donnerait −26, même issue. Le détail et les points à trancher si la table veut jouer la nuit sont dans `mj/journal.md`.
 Fichiers écrits : `etat/verite.json`, les deux vues, `mj/journal.md`, une dépêche par camp dans `comptes-rendus/en-cours/`, `comptes-rendus/tour-15-noirs.md` et `tour-15-verts.md` (chacun avec une section « La fin » qui donne l'issue), `partie.json`.
 Gênes : `outils/preparer.mjs` place toujours le chef du siège « Daemon » rue de Fer, et plusieurs `but` arrivent coupés à 600 caractères.
+
+## Tour 16 (ville) — 2026-12-05T01:37:33.723Z
+
+Tour 16 résolu (assaut, première heure de la nuit du deuxième jour).
+Suite : tour 17, phase `assaut`, moment « Deuxième jour, la nuit — deuxième heure ».
+Décision à connaître : j'avais arrêté la partie à la fin du tour 15 selon le livret. Les trois sièges ayant rendu des feuilles pour le tour 16, je tiens que la table joue la nuit. Le score de −16 est caduc et sera refait à la fin ; aucune heure de fin n'est fixée, à la table de la dire.
+Fichiers écrits : `etat/verite.json`, les deux vues, `etat/vision.json`, `mj/journal.md`, quatre dépêches dans `comptes-rendus/en-cours/` (deux par camp), `comptes-rendus/tour-16-noirs.md` et `tour-16-verts.md`, `partie.json`.
+Gênes :
+- **Duel** : `outils/resoudre.mjs duel` n'accepte pas de modificateur. Je l'ai jeté en `--essai` puis j'ai appliqué le résultat à la main avec le +2 de surprise que j'avais annoncé.
+- **Dragon posé** : le livret ne prévoit pas qu'un dragon en attaque un autre au sol ; tranché au journal.
+- **Vues de nuit** : `outils/vues.mjs` calcule aux portées de jour et montrait aux Verts des éclaireurs que le dé avait laissés cachés. Corrigé par une retouche, mais j'ai dû le relancer, ce qui a vieilli d'une heure de trop les observations anciennes.
+
+## Tour 17 (ville) — 2026-12-05T02:43:31.634Z
+
+Tour 17 résolu (assaut, deuxième heure de la nuit du deuxième jour) : aucun combat, aucune perte.
+Suite : tour 18, phase `assaut`, moment « Deuxième jour, la nuit — troisième heure ».
+Fichiers écrits : `etat/verite.json`, les deux vues, `etat/vision.json`, `mj/journal.md`, trois dépêches dans `comptes-rendus/en-cours/` (deux pour les Noirs, une pour les Verts), `comptes-rendus/tour-17-noirs.md` et `tour-17-verts.md`, `partie.json`.
+Gênes :
+- **Ordres croisés** : deux ordres « immédiatement » s'excluaient, et le livret ne dit pas lequel passe le premier ; tranché par un dé annoncé d'avance.
+- **Vues de nuit** : `outils/vues.mjs` calcule toujours aux portées de jour ; la retouche qui cache les éclaireurs aux Verts est reconduite à la main à chaque tour.
+- **Ordres coupés** : plusieurs `but` arrivent encore tronqués à 600 caractères.
+À trancher par la table : la nuit se joue sans heure de fin fixée, et le score reste à refaire le moment venu.
+
+## Tour 18 (ville) — 2026-12-05T02:56:39.706Z
+
+- **Tour 18 résolu.**
+- **Suite :** tour 19, phase assaut, « Deuxième jour, la nuit — quatrième heure ».
+- **Fichiers écrits :** `etat/verite.json`, `etat/vue-noirs.json`, `etat/vue-verts.json`, `etat/vision.json`, cinq dépêches `comptes-rendus/en-cours/tour-18-*` (trois noirs, deux verts), `comptes-rendus/tour-18-noirs.md` et `-verts.md`, `mj/journal.md`, `partie.json`.
+- **Gênes :**
+  - `vues.mjs`, avec ses portées de jour, montrait les Frey aux Verts en pleine nuit ; je l'ai corrigé à la main dans la vue des Verts.
+  - `preparer.mjs` donnait 88 min aux deux parlementaires comme à une troupe de 250 ; je les ai jugés à part, et ils ont remis leur message.
+  - `fin-de-tour` relance encore des rappels périmés (émeute rue de Fer, arrivée de Vhagar).
+- **À trancher par la table :** qui tient le siège « Daemon », et à quelle heure finit la nuit.

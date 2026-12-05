@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { creerRattacheur } from './page/geo.js';
 import { traiterTranscription, prechaufferVoix } from './voix/voix.mjs';
 import { traiterDire } from './voix/dire.mjs';
+import { prendreApresTour } from './outils/instantane.mjs';
 
 const RACINE = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8137);
@@ -434,7 +435,11 @@ async function avancerLaFile() {
     if (t.quoi === 'question') await repondreMJ(t);
     if (t.quoi === 'conseil') await repondreConseil(t);
     if (suivi) noterLancement(t, { fin: new Date().toISOString(), ok: true });
-    if (t.quoi === 'mj') { commenter('apres', t.ech, t.tour); ouvrirConseils(t.ech, t.tour); }
+    if (t.quoi === 'mj') {
+      // une copie de l'état après chaque tour résolu : de quoi revenir en arrière ou reporter l'état ailleurs
+      try { prendreApresTour(t.ech, t.tour); } catch (err) { console.error(`  instantané manqué : ${err.message}`); }
+      commenter('apres', t.ech, t.tour); ouvrirConseils(t.ech, t.tour);
+    }
   } catch (e) {
     if (suivi) noterLancement(t, { fin: new Date().toISOString(), ok: false, message: e.message.slice(0, 400) });
     console.error(`  échec (${t.quoi}) : ${e.message}`);

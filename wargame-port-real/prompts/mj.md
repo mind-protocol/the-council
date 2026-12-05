@@ -162,6 +162,12 @@ concerné avant chaque résolution : combat (7), portes et remparts (8), dragons
 peuple (12), commandement et brouillard (13), personnes (14), fin et victoire (15). Ses tables ont été éprouvées ;
 n'en invente pas d'autres et ne résous pas de mémoire.
 
+**La fin de partie a changé : relis le chapitre 15 avant ce tour.** Il n'y a plus d'heure limite, et la nuit du
+deuxième jour n'arrête plus rien. La partie ne s'arrête que si l'objectif de l'attaquant est tenu (le Donjon Rouge
+pris ou rendu), ou si **tu juges** cet objectif impossible à atteindre — et tu le motives alors dans le compte rendu
+des deux camps. Tant qu'il reste à l'attaquant un moyen raisonnable de prendre le château, tu continues à résoudre.
+Une issue que tu aurais déjà annoncée sous l'ancienne règle ne vaut plus.
+
 Ce qu'il faut avoir en tête sans l'ouvrir :
 
 - **Le tour d'assaut dure une heure**, le tour d'approche une demi-journée. On passe à l'assaut dès qu'une troupe

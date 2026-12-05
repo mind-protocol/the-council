@@ -401,7 +401,12 @@ Le **trésor** se déplace comme un pion à 2 km/h et demande un chariot ou une 
 
 ## 15. La fin et la victoire
 
-La partie s'arrête quand le Donjon Rouge est pris ou rendu, quand les Noirs renoncent, à la nuit du deuxième jour, ou à la mort ou la capture de Rhaenyra.
+La partie s'arrête dans deux cas seulement, et **il n'y a pas d'heure limite** :
+
+1. **L'objectif de l'attaquant est tenu.** Ici : le Donjon Rouge est pris ou rendu.
+2. **L'arbitre juge cet objectif impossible à atteindre.** C'est un jugement, pas un compte d'heures : il le rend quand l'attaquant n'a plus aucun moyen raisonnable de prendre le château — Rhaenyra tuée ou prise, les Noirs qui renoncent, une armée hors d'état d'attaquer, un secours ennemi maître du terrain et du ciel. Un revers, une trêve, une heure sans progrès ou la tombée de la nuit ne suffisent pas : tant qu'un moyen reste, la partie continue.
+
+Quand l'arbitre arrête la partie, il le dit dans le compte rendu des deux camps, avec ses raisons en deux ou trois phrases, puis il fait le compte ci-dessous. S'il voit la fin venir sans qu'elle soit acquise, il peut en avertir l'attaquant (« ce qui vous reste pour prendre le château »), sans rien révéler de ce que son camp ignore.
 
 | Élément | Points pour les Noirs |
 |---|---|

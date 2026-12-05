@@ -1,0 +1,131 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 18,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — troisième heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T02:44:29.335Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "v-scorpions-donjon",
+        "nom": "Scorpions du Donjon Rouge",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3432,
+          "y": 1224,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "retenir-tir",
+        "libelle": "Retenir le tir jusqu'au signal",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3432,
+        "y": 1224,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : Vhagar est partie et l'ennemi l'a vu ; le leurre de la cour ne sert plus. Interdire à un dragon de se poser dans le château. Répartir les huit engins en deux groupes masqués, feux éteints : quatre couvrant les cours et la barbacane, quatre couvrant Maegor et la tour de la Main. Ne rien tirer de loin dans le noir : attendre qu'une bête descende pour se poser ou brûler, allumer les pots à feu d'un coup et lâcher la salve du groupe à courte portée, sur la bête la plus basse. Recharger et tirer encore tant qu'elle est au sol.",
+      "condition": "Si une tour ou la courtine brûle, sauver servants et engins sous les voûtes et reprendre le tir depuis Maegor. Ne pas tirer sur un dragon qui reste haut au-dessus de la baie.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v-hightower",
+        "nom": "Hommes des Hightower",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "un chevalier de la maison Hightower",
+        "position": {
+          "x": 3470,
+          "y": 1240,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 41,
+            "distance_texte": "40 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 40 m au nord-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Envoyer un parlementaire porter la réponse de la Main",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4728,
+        "y": 840,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "quai-royal",
+          "nom": "Le quai royal"
+        },
+        "repere": {
+          "nom": "Le mole royal",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le quai royal — Le mole royal"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-escadre-2",
+        "nom": "Escadre du centre"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Gagner des heures : chaque heure sans assaut rapproche l'ost du roi. Un chevalier et le héraut, bannière blanche et torches, sortent par la muraille de mer (jamais par la ville basse ni la Gadoue) vers les nefs du quai royal. Message à la princesse : Vhagar a quitté la ville, comme elle l'exigeait ; la Main propose une trêve jusqu'à l'aube et, au lever du jour, une entrevue sous la muraille de mer pour régler le sort du château et de ceux qui s'y trouvent, sans feu ni sang. Demander sa réponse écrite et l'attendre.",
+      "condition": "Si on tire sur la bannière ou si un dragon plonge, les envoyés rentrent aussitôt. S'ils sont retenus à bord, ils ne savent rien d'autre que ce message ; ils ne disent rien du roi ni des enfants.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

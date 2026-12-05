@@ -1,0 +1,256 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 18,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — troisième heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-05T02:51:05.840Z",
+  "avertissements": [
+    "L'ordre 2 : trajet estimé à 1 h 43, plus long que le tour."
+  ],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "escadre-2",
+        "nom": "Escadre du centre",
+        "type": "escadre",
+        "categorie": "navires",
+        "commandant": "lord Corlys Velaryon",
+        "position": {
+          "x": 4728,
+          "y": 840,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "quai-royal",
+            "nom": "Le quai royal"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le quai royal — Le mole royal"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Débarquer au port, hors de portée",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3860,
+        "y": 480,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le bureau du maître de port",
+          "distance_m": 174,
+          "distance_texte": "150 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "Le port et ses hangars — 150 m au sud-ouest de : Le bureau du maître de port"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 940,
+        "duree_h": 0.1,
+        "distance_texte": "950 m",
+        "duree_texte": "6 min",
+        "vitesse_texte": "9 km/h en ligne droite",
+        "depart": {
+          "x": 4728,
+          "y": 840,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "quai-royal",
+            "nom": "Le quai royal"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le quai royal — Le mole royal"
+        },
+        "arrivee": {
+          "x": 3860,
+          "y": 480,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le bureau du maître de port",
+            "distance_m": 174,
+            "distance_texte": "150 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le port et ses hangars — 150 m au sud-ouest de : Le bureau du maître de port"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [
+          "La destination est à terre : l'arbitre comprendra un accostage au plus près."
+        ],
+        "points": [
+          [4728, 840], [3860, 480]
+        ]
+      },
+      "quand": "immédiatement",
+      "but": "Mettre à terre de nuit les deux bandes de Lamarck au port, hors de portée du rempart de la Gadoue, prêtes à monter aux échelles quand un dragon aura fait taire la porte ; faire crier que Vhagar a fui et que les conditions de la reine tiennent toujours",
+      "condition": "Débarquer à plus de 350 m de la porte de la Gadoue, sans torches ; ne pas monter au rempart sans ordre ; garder les marins à bord pour la manœuvre ; si la Gadoue sort en force, tenir le quai sous le couvert des nefs, et rembarquer si cela tourne mal",
+      "transmission": {
+        "mode": "messager",
+        "porteur": "barque",
+        "depart": {
+          "x": 6499,
+          "y": 765
+        },
+        "distance_m": 1773,
+        "duree_h": 0.3,
+        "distance_texte": "1,8 km",
+        "duree_texte": "18 min",
+        "dans_le_tour": true,
+        "texte": "par barque, depuis le chef (avec Syrax)",
+        "points": [
+          [6499, 765], [4728, 840]
+        ]
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n-debarq-1",
+        "nom": "Hommes d'armes de Peyredragon",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "ser Alfred Broome",
+        "position": {
+          "x": 5000,
+          "y": 2100,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 570,
+            "distance_texte": "550 m",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 550 m à l'est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "contourner",
+        "libelle": "Contourner",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3264,
+        "y": 2040,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rhaenys",
+          "nom": "La colline de Rhaenys"
+        },
+        "repere": {
+          "nom": "La Fosse aux Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La colline de Rhaenys — La Fosse aux Dragons"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "rues",
+        "distance_m": 2231,
+        "duree_h": 1.72,
+        "distance_texte": "2,2 km",
+        "duree_texte": "1 h 43",
+        "vitesse_texte": "1,2 km/h par les artères (moins vite par rues et ruelles), 3 km/h hors des voies",
+        "depart": {
+          "x": 5000,
+          "y": 2100,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 570,
+            "distance_texte": "550 m",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 550 m à l'est de : La porte de Fer"
+        },
+        "arrivee": {
+          "x": 3264,
+          "y": 2040,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rhaenys",
+            "nom": "La colline de Rhaenys"
+          },
+          "repere": {
+            "nom": "La Fosse aux Dragons",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La colline de Rhaenys — La Fosse aux Dragons"
+        },
+        "rues": [
+          "La rue de Fer"
+        ],
+        "portes": [
+          "La porte de Fer"
+        ],
+        "avertissements": [
+          "L'unité part de l'eau : trajet à terre compté depuis sa position, sans le débarquement.",
+          "Cet axe franchit La porte de Fer : il suppose la porte ouverte ou forcée.",
+          "Trajet estimé plus long que le tour (environ une heure)."
+        ],
+        "points": [
+          [5000, 2100], [4440, 1992], [4436, 1992], [4411, 1989], [4402, 1988], [4394, 1987], [4386, 1986], [4378, 1985], [4375, 1985], [4371, 1984], [4364, 1984], [4357, 1983], [4349, 1982], [4348, 1982], [4341, 1981], [4334, 1980], [4325, 1979], [4317, 1978], [4310, 1977], [4308, 1977], [4302, 1976], [4294, 1975], [4286, 1974], [4282, 1973], [4278, 1973], [4270, 1972], [4263, 1971], [4255, 1970], [4248, 1969], [4243, 1969], [4241, 1969], [4228, 1967], [4220, 1966], [4212, 1966], [4211, 1965], [4204, 1964], [4195, 1961], [4187, 1959], [4181, 1958], [4172, 1955], [4158, 1950], [4152, 1947], [4145, 1944], [4138, 1941], [4131, 1937], [4128, 1935], [4124, 1933], [4117, 1928], [4111, 1924], [4110, 1924], [4103, 1919], [4097, 1914], [4092, 1908], [4089, 1905], [4086, 1903], [4082, 1898], [4075, 1894], [4068, 1890], [4065, 1888], [4061, 1886], [4054, 1883], [4047, 1880], [4046, 1879], [4039, 1877], [4036, 1876], [4030, 1875], [4014, 1871], [4007, 1869], [4000, 1867], [3993, 1866], [3992, 1866], [3986, 1865], [3979, 1864], [3969, 1863], [3964, 1868], [3956, 1876], [3950, 1882], [3945, 1887], [3939, 1892], [3931, 1895], [3924, 1899], [3916, 1902], [3914, 1902], [3909, 1904], [3886, 1907], [3885, 1907], [3878, 1908], [3870, 1908], [3865, 1908], [3862, 1908], [3860, 1908], [3854, 1908], [3846, 1907], [3838, 1906], [3830, 1905], [3822, 1904], [3814, 1902], [3812, 1902], [3806, 1900], [3798, 1898], [3790, 1896], [3782, 1894], [3774, 1891], [3766, 1888], [3759, 1885], [3752, 1883], [3752, 1882], [3745, 1879], [3739, 1876], [3732, 1872], [3729, 1870], [3725, 1868], [3718, 1864], [3717, 1864], [3711, 1860], [3705, 1856], [3699, 1852], [3693, 1848], [3692, 1848], [3684, 1842], [3679, 1839], [3672, 1834], [3667, 1830], [3665, 1829], [3658, 1823], [3657, 1822], [3651, 1817], [3645, 1812], [3639, 1807], [3635, 1804], [3633, 1802], [3627, 1797], [3621, 1792], [3614, 1786], [3611, 1783], [3608, 1780], [3602, 1775], [3597, 1770], [3593, 1766], [3591, 1765], [3585, 1759], [3578, 1753], [3573, 1748], [3567, 1743], [3562, 1738], [3557, 1733], [3553, 1729], [3546, 1722], [3540, 1717], [3535, 1711], [3528, 1704], [3522, 1698], [3517, 1693], [3512, 1688], [3509, 1685], [3507, 1683], [3504, 1680], [3501, 1686], [3499, 1692], [3496, 1696], [3495, 1699], [3492, 1704], [3491, 1705], [3487, 1712], [3487, 1713], [3483, 1720], [3478, 1730], [3473, 1738], [3472, 1738], [3470, 1743], [3469, 1745], [3465, 1751], [3464, 1754], [3463, 1757], [3461, 1760], [3459, 1763], [3456, 1769], [3456, 1770], [3455, 1771], [3452, 1776], [3448, 1783], [3445, 1788], [3441, 1796], [3441, 1797], [3438, 1801], [3437, 1804], [3433, 1809], [3430, 1816], [3427, 1823], [3422, 1831], [3422, 1832], [3421, 1833], [3418, 1838], [3416, 1843], [3415, 1844], [3411, 1851], [3410, 1852], [3407, 1859], [3405, 1862], [3400, 1871], [3399, 1873], [3393, 1883], [3389, 1891], [3388, 1893], [3385, 1898], [3382, 1904], [3381, 1907], [3379, 1910], [3369, 1928], [3365, 1935], [3362, 1941], [3358, 1947], [3355, 1954], [3350, 1962], [3348, 1967], [3346, 1970], [3345, 1974], [3344, 1975], [3340, 1980], [3340, 1981], [3337, 1987], [3336, 1988], [3330, 1999], [3324, 2011], [3324, 2012], [3321, 2018], [3317, 2022], [3316, 2024], [3316, 2026], [3313, 2029], [3311, 2036], [3308, 2041], [3306, 2043], [3300, 2055], [3292, 2052], [3291, 2051], [3283, 2048], [3270, 2043], [3264, 2040]
+        ]
+      },
+      "quand": "immédiatement",
+      "but": "Contourner la ville par le nord, entrer par la porte des Dragons et rejoindre les Piper à la Fosse aux Dragons, pour être sur la ligne de départ de l'assaut général du Donjon Rouge",
+      "condition": "Passer au large du quartier en feu de la porte de Fer et à plus de 350 m des remparts encore tenus ; à la Fosse, attendre le signal de la reine sans attaquer ; ni feu ni pillage ; si la colonne se perd de nuit, se rallier à la porte des Dragons et demander un guide aux hommes du prince",
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "sous la main du chef : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    }
+  ]
+}
