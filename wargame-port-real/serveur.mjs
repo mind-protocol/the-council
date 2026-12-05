@@ -10,7 +10,7 @@ import path from 'node:path';
 import os from 'node:os';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { creerRattacheur } from './page/geo.js';
 import { traiterTranscription, prechaufferVoix } from './voix/voix.mjs';
@@ -354,16 +354,86 @@ function etatDuTour(partie, ech) {
 // supprimer l'entrée (ou le fichier).
 const REL_LANCEMENTS = path.join('etat', 'lancements.json');
 const cleLancement = (t) => [t.ech, deux(t.tour), t.quoi, t.siege || ''].filter(Boolean).join('|');
+// Chaque démarrage du serveur a son identifiant : une entrée sans `fin` qui en porte un autre est un ORPHELIN,
+// un agent lancé avant une relance. Son numéro de processus (`pid`) dit s'il travaille encore.
+const BOOT = crypto.randomUUID().slice(0, 8);
+const unVivant = (pid) => { if (!pid) return false; try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+// Sous Windows l'agent est lancé à travers une invite de commandes, qui meurt avec le serveur alors que l'agent,
+// lui, continue : on retient donc aussi les processus qu'elle a engendrés (`pids`), relevés peu après le départ.
+const tousLesPids = (e) => [e.pid, ...(e.pids || [])].filter(Boolean);
+const vivant = (e) => tousLesPids(e).some(unVivant);
+function descendance(pid) {
+  return new Promise((ok) => {
+    if (process.platform !== 'win32') return ok([]);
+    const p = spawn('powershell', ['-NoProfile', '-Command', 'Get-CimInstance Win32_Process | ForEach-Object { "$($_.ProcessId) $($_.ParentProcessId)" }'], { windowsHide: true });
+    let sortie = '';
+    p.stdout.on('data', (d) => { sortie += d; });
+    p.on('error', () => ok([]));
+    p.on('close', () => {
+      const enfants = new Map();
+      for (const l of sortie.split(/\r?\n/)) { const [a, b] = l.trim().split(' ').map(Number); if (a && b) enfants.set(b, [...(enfants.get(b) || []), a]); }
+      const tous = [], aVoir = [pid];
+      while (aVoir.length) for (const f of enfants.get(aVoir.pop()) || []) if (!tous.includes(f)) { tous.push(f); aVoir.push(f); }
+      ok(tous);
+    });
+  });
+}
+function tuer(pid) {
+  try {
+    if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { windowsHide: true });
+    else process.kill(pid);
+  } catch { /* déjà mort */ }
+}
 function dejaLance(t, minutes) {
   const e = (lireOuNul(REL_LANCEMENTS) || {})[cleLancement(t)];
   if (!e) return false;
   if (e.fin) return true;                                   // fait, ou échoué : on ne relance pas tout seul
-  return Date.now() - Date.parse(e.debut) < (minutes + 2) * 60000;   // encore en cours (peut-être lancé avant un redémarrage)
+  const dansLesTemps = Date.now() - Date.parse(e.debut) < (minutes + 2) * 60000;
+  if (e.serveur === BOOT || !e.pid) return dansLesTemps;    // lancé par ce serveur, ou sans pid connu : on patiente
+  // Un orphelin d'avant la relance. S'il travaille encore, on le laisse finir : sa feuille sera recueillie.
+  if (vivant(e) && dansLesTemps) return true;
+  tousLesPids(e).filter(unVivant).forEach(tuer);
+  if (t.quoi === 'ia') {
+    try {
+      recueillirIA(t, e.debut);
+      noterLancement(t, { fin: new Date().toISOString(), ok: true, repris: BOOT });
+      console.log(`  reprise : feuille de ${t.siege} (tour ${t.tour}) recueillie après la relance`);
+      return true;
+    } catch (err) { console.log(`  reprise : ${err.message}`); }
+  }
+  console.log(`  reprise : ${t.quoi}${t.siege ? ' ' + t.siege : ''} du tour ${t.tour} interrompu par la relance, relancé`);
+  oublierLancement(t);
+  return false;
 }
 function noterLancement(t, champs) {
   const r = lireOuNul(REL_LANCEMENTS) || {};
-  r[cleLancement(t)] = { ...(r[cleLancement(t)] || {}), ...champs };
+  r[cleLancement(t)] = { ...(r[cleLancement(t)] || {}), ...champs, ...(champs.debut ? { serveur: BOOT, pid: null, pids: [] } : {}) };
   ecrireJson(REL_LANCEMENTS, r);
+}
+function oublierLancement(t) {
+  const r = lireOuNul(REL_LANCEMENTS) || {};
+  delete r[cleLancement(t)];
+  ecrireJson(REL_LANCEMENTS, r);
+}
+// L'arbitre lancé avant une relance a peut-être fini seul (il avance le tour lui-même) : ce que le serveur fait
+// d'habitude après lui (instantané, commentaire, ouverture du chef des armées) reste alors à faire.
+// Rend true s'il travaille encore : on n'ouvre pas le tour suivant dans son dos.
+function solderArbitreOrphelin(ech, tour) {
+  const t = { quoi: 'mj', ech, tour: tour - 1 };
+  const e = (lireOuNul(REL_LANCEMENTS) || {})[cleLancement(t)];
+  if (!e || e.fin || e.serveur === BOOT) return false;
+  const lanceur = lireOuNul('lanceur.json') || {};
+  if (vivant(e) && Date.now() - Date.parse(e.debut) < ((lanceur.mj?.minutes || 40) + 2) * 60000) return true;
+  tousLesPids(e).filter(unVivant).forEach(tuer);
+  noterLancement(t, { fin: new Date().toISOString(), ok: true, repris: BOOT });
+  console.log(`  reprise : l'arbitre avait fini le tour ${t.tour} pendant la relance`);
+  apresArbitre(t);
+  return false;
+}
+function apresArbitre(t) {
+  // une copie de l'état après chaque tour résolu : de quoi revenir en arrière ou reporter l'état ailleurs
+  try { prendreApresTour(t.ech, t.tour); } catch (err) { console.error(`  instantané manqué : ${err.message}`); }
+  commenter('apres', t.ech, t.tour); ouvrirConseils(t.ech, t.tour);
 }
 
 // Appelé au démarrage, à chaque feuille rendue, après chaque lancement, et de temps en temps.
@@ -375,6 +445,7 @@ function suivreLeTour(ech) {
   ecrireJson(relTour(ech), { ...e, ecrit_le: new Date().toISOString() });
   if (!e.lanceur_actif || ech !== partie.echelle) return;   // seule l'échelle active de la partie se joue
   const lanceur = lireOuNul('lanceur.json') || {};
+  if (solderArbitreOrphelin(ech, e.tour)) return;
   const sieges = Object.keys(partie.sieges);
   for (const s of sieges) {
     if (estHumain(partie, s) || e.rendues[s]) continue;
@@ -399,7 +470,7 @@ function lancerIA(t) {
     noterLancement(t, { fin: new Date().toISOString(), ...champs });
     try { ecrireJson(relTour(t.ech), { ...etatDuTour(lirePartie(), t.ech), ecrit_le: new Date().toISOString() }); suivreLeTour(t.ech); } catch (err) { console.error(err.message); }
   };
-  iasEnCours.set(t.siege, jouerIA(t).then(() => fini({ ok: true }), (e) => {
+  iasEnCours.set(t.siege, jouerIA(t, (champs) => noterLancement(t, champs)).then(() => fini({ ok: true }), (e) => {
     console.error(`  échec (ia, ${t.siege}) : ${e.message}`);
     erreurs.push({ quand: new Date().toISOString(), quoi: 'ia', siege: t.siege, message: e.message.slice(0, 400) });
     fini({ ok: false, message: e.message.slice(0, 400) });
@@ -430,16 +501,13 @@ async function avancerLaFile() {
   const suivi = t.quoi === 'ia' || t.quoi === 'mj';
   if (suivi) noterLancement(t, { debut: enCours.depuis, fin: null });
   try {
-    if (t.quoi === 'ia') await jouerIA(t);
-    if (t.quoi === 'mj') await resoudreMJ(t);
+    const surDepart = (champs) => noterLancement(t, champs);
+    if (t.quoi === 'ia') await jouerIA(t, surDepart);
+    if (t.quoi === 'mj') await resoudreMJ(t, surDepart);
     if (t.quoi === 'question') await repondreMJ(t);
     if (t.quoi === 'conseil') await repondreConseil(t);
     if (suivi) noterLancement(t, { fin: new Date().toISOString(), ok: true });
-    if (t.quoi === 'mj') {
-      // une copie de l'état après chaque tour résolu : de quoi revenir en arrière ou reporter l'état ailleurs
-      try { prendreApresTour(t.ech, t.tour); } catch (err) { console.error(`  instantané manqué : ${err.message}`); }
-      commenter('apres', t.ech, t.tour); ouvrirConseils(t.ech, t.tour);
-    }
+    if (t.quoi === 'mj') apresArbitre(t);
   } catch (e) {
     if (suivi) noterLancement(t, { fin: new Date().toISOString(), ok: false, message: e.message.slice(0, 400) });
     console.error(`  échec (${t.quoi}) : ${e.message}`);
@@ -458,7 +526,7 @@ const ATELIER = path.join(os.tmpdir(), 'wargame-port-real', crypto.createHash('s
 const PROJET = RACINE.replaceAll('\\', '/');
 
 // Lance une commande de lanceur.json, le prompt sur l'entrée standard. Rend la sortie standard.
-function lancer(conf, prompt, cwd, marques) {
+function lancer(conf, prompt, cwd, marques, surDepart) {
   return new Promise((ok, ko) => {
     const args = [];
     for (const a of conf.arguments || []) {
@@ -469,13 +537,18 @@ function lancer(conf, prompt, cwd, marques) {
     const p = win
       ? spawn([conf.commande, ...args.map((a) => `"${a.replaceAll('"', '\\"')}"`)].join(' '), { cwd, shell: true, windowsHide: true })
       : spawn(conf.commande, args, { cwd });
+    let clos = false;
+    if (surDepart && p.pid) {
+      try { surDepart({ pid: p.pid }); } catch { /* le registre attendra */ }
+      for (const s of [3, 20, 60]) setTimeout(() => { if (!clos) descendance(p.pid).then((pids) => { if (!clos && pids.length) surDepart({ pids }); }).catch(() => {}); }, s * 1000).unref();
+    }
     let sortie = '', err = '';
-    const garde = setTimeout(() => { p.kill(); ko(new Error(`délai dépassé (${conf.minutes || 20} min)`)); }, (conf.minutes || 20) * 60000);
+    const garde = setTimeout(() => { tuer(p.pid); ko(new Error(`délai dépassé (${conf.minutes || 20} min)`)); }, (conf.minutes || 20) * 60000);
     p.stdout.on('data', (d) => { sortie += d; });
     p.stderr.on('data', (d) => { err += d; });
-    p.on('error', (e) => { clearTimeout(garde); ko(e); });
+    p.on('error', (e) => { clos = true; clearTimeout(garde); ko(e); });
     p.on('close', (code) => {
-      clearTimeout(garde);
+      clos = true; clearTimeout(garde);
       if (code === 0) ok(sortie.trim()); else ko(new Error(`la commande s'est arrêtée avec le code ${code} : ${(err || sortie).trim().slice(-300)}`));
     });
     p.stdin.end(prompt);
@@ -521,7 +594,7 @@ function remplirBac(siege, ech, tour) {
   return { bac, camp };
 }
 
-async function jouerIA({ siege, ech, tour }) {
+async function jouerIA({ siege, ech, tour }, surDepart) {
   const lanceur = lireJson('lanceur.json');
   const { bac, camp } = remplirBac(siege, ech, tour);
   const prompt = fs.readFileSync(abs('prompts', 'ia-adverse.md'), 'utf8')
@@ -529,9 +602,17 @@ async function jouerIA({ siege, ech, tour }) {
     .replaceAll('{{rendre}}', "écris-la dans le fichier `feuille.json`, à la racine de ton dossier de travail : un objet JSON `{ \"ordres\": [ … ] }`, chaque ordre avec `unite` (identifiant du pion), `verbe` (`{\"id\": …, \"libelle\": …}` ou un texte libre), `lieu` (`{\"x\": …, \"y\": …}`), `cible` facultative (`{\"genre\": \"observation\" | \"force\", \"id\": …, \"nom\": …}`), `quand`, `but`, `condition`. La table la vérifie et l'enregistre à ta place.")
     + `\n\n---\nTon dossier de travail ne contient que ce que tu as le droit de lire, aux chemins du tableau ci-dessus. Échelle : ${ech}.\n`;
   console.log(`  IA : ${siege} joue le tour ${tour} dans ${bac}`);
-  await lancer(lanceur.ia, prompt, bac, { projet: PROJET, bac: bac.replaceAll('\\', '/') });
+  await lancer(lanceur.ia, prompt, bac, { projet: PROJET, bac: bac.replaceAll('\\', '/') }, surDepart);
+  recueillirIA({ siege, ech, tour });
+}
+// Lit la feuille que l'IA a laissée dans son bac et l'enregistre. `depuis` (une date) : n'accepter qu'une feuille
+// écrite après, pour reprendre le travail d'une IA lancée avant une relance du serveur.
+function recueillirIA({ siege, ech, tour }, depuis) {
+  const bac = path.join(ATELIER, `bac-${siege}`), camp = lirePartie().sieges[siege].camp;
+  const fichier = path.join(bac, 'feuille.json');
+  if (depuis && !(fs.existsSync(fichier) && fs.statSync(fichier).mtimeMs > Date.parse(depuis))) throw new Error(`pas de feuille de ${siege} depuis ${depuis}`);
   let corps;
-  try { corps = JSON.parse(fs.readFileSync(path.join(bac, 'feuille.json'), 'utf8')); } catch { throw new Error(`l'IA de ${siege} n'a pas rendu de feuille.json lisible`); }
+  try { corps = JSON.parse(fs.readFileSync(fichier, 'utf8')); } catch { throw new Error(`l'IA de ${siege} n'a pas rendu de feuille.json lisible`); }
   const [code, rep] = enregistrerFeuille(siege, ech, { ...corps, tour });
   if (code !== 200) throw new Error(`feuille de l'IA refusée : ${rep.erreur}`);
   const carnet = path.join(bac, 'ia', `carnet-${camp}.md`);
@@ -545,21 +626,21 @@ function sessionMJ() {
   const neuf = { id: crypto.randomUUID(), cree_le: new Date().toISOString() };
   return { ...neuf, reprise: '--session-id', neuve: true };
 }
-async function appelerMJ(message) {
+async function appelerMJ(message, surDepart) {
   const lanceur = lireJson('lanceur.json');
   const s = sessionMJ();
   const cwd = path.join(ATELIER, 'mj');
   fs.mkdirSync(cwd, { recursive: true });
   const entete = `DOSSIER DU PROJET : ${PROJET}\nTous les chemins de ce texte sont relatifs à ce dossier. Les dés se lancent par : node ${PROJET}/outils/de.mjs …\n\n`;
-  const sortie = await lancer(lanceur.mj, entete + message, cwd, { projet: PROJET, session: s.id, reprise: s.reprise });
+  const sortie = await lancer(lanceur.mj, entete + message, cwd, { projet: PROJET, session: s.id, reprise: s.reprise }, surDepart);
   if (s.neuve) ecrireJson(path.join('mj', 'session.json'), { id: s.id, cree_le: s.cree_le });
   return sortie;
 }
-async function resoudreMJ({ ech, tour }) {
+async function resoudreMJ({ ech, tour }, surDepart) {
   console.log(`  MJ : résolution du tour ${tour} (${ech})`);
   const prompt = fs.readFileSync(abs('prompts', 'mj.md'), 'utf8').replaceAll('{{tour}}', deux(tour))
     + `\n\n---\nÉchelle : ${ech}. Le tour, la phase et le moment s'avancent dans partie.json (echelles.${ech}), pas ailleurs.\n`;
-  const sortie = await appelerMJ(prompt);
+  const sortie = await appelerMJ(prompt, surDepart);
   fs.mkdirSync(abs('mj'), { recursive: true });
   fs.appendFileSync(abs('mj', 'reponses.md'), `\n## Tour ${deux(tour)} (${ech}) — ${new Date().toISOString()}\n\n${sortie}\n`);
 }
