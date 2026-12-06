@@ -89,6 +89,7 @@ La liste complète des options est en tête de `outils/resoudre.mjs`. Ce qu'il f
   tirs de scorpions à faire, les pions à replacer avec `poser`. Fais-les dans l'ordre.
 - **Le dé reste unique.** Un jet fait par l'outil ne se rejoue pas. `node outils/de.mjs` ne sert plus qu'aux cas
   hors livret.
+- **Réglages du 6 décembre** (livret, fin du chapitre 17) : les scorpions tirent **avant** l'action basse du dragon (sur 7–8 elle échoue) ; au tir, donne `--exposes N` (les hommes réellement sous le tir) ; `fin-de-tour` garde les crans, sauf `--terrain-lache "clé"` quand l'attaquant a quitté le terrain ; une barricade ne se refait pas au contact et coûte un tour entier.
 - **`fin-de-tour`** se lance une fois, quand tout est résolu : feu (un tour sur deux), crans rendus, repos,
   préparatifs de fuite après l'alarme, corbeau et Vhagar, vent. Puis `node outils/vues.mjs`.
 - **Ce qui reste à ta main** dans la vérité : les positions après un mouvement sans combat (`poser`), `tenu_par`
@@ -100,10 +101,21 @@ La liste complète des options est en tête de `outils/resoudre.mjs`. Ce qu'il f
 1. **Lire** la vérité, les deux feuilles, la fin du journal.
 2. **Interpréter** chaque ordre : qui, quoi, où, quand, dans quel but, à quelle condition. Un ordre impossible
    n'est pas annulé : le subordonné fait ce qui s'en approche le plus selon le **but** écrit. Un pion sans ordre
-   poursuit son ordre précédent ; s'il n'en a plus, il tient sa position et se défend.
+   poursuit son ordre précédent. **Une troupe dont l'ordre est accompli ou sans objet, ou qui n'en a pas, ne reste
+   pas plantée là : applique « L'initiative des capitaines » (livret, chapitre 4)** — pousser quand l'obstacle ou
+   l'ennemi d'en face a cédé, soutenir l'ami qui se bat à portée de voix, poursuivre le fuyard dans son secteur,
+   sinon se garder et envoyer voir. Fais-le pour CHAQUE troupe des deux camps à chaque tour, avec le jet d'audace
+   (`node outils/de.mjs`), et écris dans le compte rendu « de sa propre initiative ». Une partie où les troupes
+   attendent un ordre pour faire l'évident est une partie lente et fausse : un capitaine qui voit la porte tomber entre.
    **En assaut, un pion sans ordre nouveau suit son plan** : la feuille de phase `plan` de son siège
    (`ordres/tour-NN-<siège>.json` dont `phase` vaut `plan`), avec son moment ou son signal de départ et sa
    consigne d'échec (le champ condition). Les signaux convenus sont dans `signaux` de cette même feuille.
+   **Le lieutenant.** Chez les Noirs, Daemon est le lieutenant de la reine (`lieutenants` dans `echelles/ville.json`) :
+   il n'a plus de troupes à lui, et les deux feuilles peuvent porter un ordre pour n'importe quelle troupe du camp,
+   quel que soit son champ `joueur`. Qui l'emporte, pour une même troupe : (a) l'ordre que la reine donne ce tour ;
+   (b) à défaut, un ordre de la reine encore en cours, tant qu'il n'est ni accompli ni sans objet ; (c) à défaut,
+   l'ordre de Daemon ; (d) à défaut, l'initiative de son capitaine. Un ordre de Daemon part de là où se tient Daemon
+   (chapitre 13), pas de la reine. Dans le compte rendu des Noirs, dis « sur l'ordre de Daemon » quand c'est lui.
 3. **Vérifier le commandement** (chapitre 13 du livret) : en assaut, un ordre ne vaut qu'à l'instant où il parvient.
    Chaque ordre porte `transmission`, calculée par la table depuis la place du chef : `voix` (effet immédiat),
    `signal` (sans délai **si** le signal est donné et peut être perçu : tu en juges), `messager` (cavalier ou barque,
@@ -114,7 +126,7 @@ La liste complète des options est en tête de `outils/resoudre.mjs`. Ce qu'il f
    Un dragon qui « porte un ordre » se pose près de l'unité, essuie les scorpions à portée, et c'est son action
    lourde du tour ; si c'est le dragon du chef, déplace le chef avec lui. Un cavalier « semence » peut mal
    transmettre : juge-le avec sa loyauté tirée en secret, et n'en dis rien au camp.
-   La limite est de **deux ordres par siège et par tour d'assaut** (cinq en approche, sans plafond pour le plan) :
+   La limite est de **quatre ordres par siège et par tour d'assaut** (deux jusqu'au tour 22, trois jusqu'au tour 55) (cinq en approche, sans plafond pour le plan). Daemon, lieutenant, a la même limite que la reine ; **Otto, qui commande seul et sans lieutenant, a moitié plus : six par tour d'assaut, huit en approche** :
    le serveur la fait respecter, tu n'as pas à trier.
 4. **Résoudre** dans cet ordre, les deux camps en même temps à chaque étape :
    dragons → tirs → mouvements → combats → moral → feu → peuple → personnes.
@@ -145,6 +157,19 @@ La liste complète des options est en tête de `outils/resoudre.mjs`. Ce qu'il f
    du tour suivant depuis cette place. `outils/vues.mjs` ne touche pas à ces deux clefs ; vérifie-le après l'avoir lancé.
    **Changer de phase.** Quand l'approche est finie, passe `echelles.ville.phase` à `plan` pour un tour (les sièges
    écrivent leur plan d'assaut), puis à `assaut` au tour suivant.
+   **La durée du tour suivant (pas variable).** Seulement si `regles.json` porte `phases.assaut.pas_variable` ;
+   sinon ignore ce paragraphe, le tour d'assaut dure une heure. En assaut, quand tu avances le tour, décide combien
+   d'heures durera le suivant et écris-le dans `partie.json`, `echelles.ville.duree_tour_heures` :
+   - **1** dès qu'une troupe se bat, tire, escalade, enfonce une porte, ou se trouve à moins de
+     `distance_de_contact_m` d'un ennemi qu'elle voit ; dès qu'un dragon brûle ou chasse ; dès qu'un signal convenu
+     doit tomber dans l'heure. Dans le doute : 1.
+   - sinon une **accalmie** de 2, 3 ou 6 heures (`heures_permises`) : la plus longue qui ne saute par-dessus aucun
+     événement déjà connu de toi (une arrivée, une heure dite, l'aube, la tombée de la nuit).
+   Écris la durée dans `moment` aussi (« … — accalmie de trois heures »), pour que les joueurs la lisent.
+   `outils/preparer.mjs` calcule les trajets sur cette durée. Pendant un tour long, ce qui se compte par heure
+   (feu, repos, fatigue, endurance des dragons, fuite des personnes) s'applique une fois par heure écoulée.
+   **Un tour long s'arrête au premier contact** : si un ordre de ce tour fait naître un combat à la deuxième heure,
+   résous jusqu'à cette heure-là seulement, dis-le dans les comptes rendus, et remets la durée à 1.
    Puis écris les **deux comptes rendus**, à partir des vues ainsi faites.
    Dans la vue d'un camp, chacun de **ses propres** pions porte ses valeurs du moment, recopiées de la vérité :
    pour une troupe `effectif`, `moral`, `fatigue`, `etat` (et `fleches` pour des archers) ; pour un dragon
@@ -161,6 +186,31 @@ La liste complète des options est en tête de `outils/resoudre.mjs`. Ce qu'il f
 concerné avant chaque résolution : combat (7), portes et remparts (8), dragons (9), moral (10), feu (11),
 peuple (12), commandement et brouillard (13), personnes (14), fin et victoire (15). Ses tables ont été éprouvées ;
 n'en invente pas d'autres et ne résous pas de mémoire.
+
+**À partir du tour 41, le tour d'assaut dure DEUX heures** (décision prise à la table : les parties étaient trop longues).
+Tout ce qui, ici ou dans le livret, dit « une heure » pour le tour d'assaut se lit désormais ainsi :
+- **Deux passes par tour.** Tu résous la première heure en entier (dragons → tirs → mouvements → combats → moral →
+  feu → peuple → personnes), puis la seconde de la même façon, sans rendre la main aux joueurs entre les deux.
+  Tout ce que le livret compte « par tour d'assaut » se compte **par heure** : passes de combat, crans, action
+  lourde d'un dragon et son endurance, flèches, fatigue, feu, fuite des personnes.
+- **Entre les deux heures, ce sont les ordres qui décident.** La `condition` d'un ordre (« si l'escalade est
+  repoussée, se replier », « ne monter qu'à la flamme ») et le plan d'assaut disent ce que fait la troupe à la
+  seconde heure. Sans consigne, un chef de troupe suit « L'initiative des capitaines » : il ne relance pas de
+  lui-même un assaut qui vient d'être repoussé, mais s'il a réussi il pousse — il entre par la porte qu'il vient
+  d'ouvrir, il prend le lieu que l'ennemi vient de quitter, il va soutenir le voisin qui se bat.
+- **Le tour s'arrête après la première heure**, et les deux camps reprennent la main, si pendant cette heure un
+  assaut a été repoussé avec des pertes sérieuses, si une porte, une brèche ou un rempart vient de tomber, ou si la
+  reine, un chef de siège ou un dragon est blessé, pris ou en péril immédiat. Écris alors
+  `echelles.ville.duree_tour_heures: 1` dans `partie.json` : le tour suivant ne dure qu'une heure, pour retomber
+  sur l'heure ronde ; retire la clef au tour d'après. Dans le doute, va au bout des deux heures.
+- `outils/preparer.mjs` calcule déjà les trajets sur 120 minutes. La limite est de quatre ordres par siège et par tour à partir du tour 56 (trois avant).
+- Le `moment` avance de deux heures (« … — neuvième et dixième heures »), et les comptes rendus racontent les deux
+  heures dans l'ordre, en disant ce qui s'est passé à la première et à la seconde.
+
+**Deux réglages valent à partir du tour 22 : relis les chapitres 7 et 9.** Les modificateurs du combat ne sont plus
+bornés à −4 et +4 : tu les additionnes tous. Et le feu de dragon dans les murs a un prix écrit : le secteur monte
+d'un niveau à chaque feu, même s'il brûle déjà, et la colère prend +1 de plus contre le camp du dragon.
+`outils/resoudre.mjs` applique déjà les deux. Ils valent pour les deux camps et ne refont rien des tours passés.
 
 **La fin de partie a changé : relis le chapitre 15 avant ce tour.** Il n'y a plus d'heure limite, et la nuit du
 deuxième jour n'arrête plus rien. La partie ne s'arrête que si l'objectif de l'attaquant est tenu (le Donjon Rouge
@@ -183,6 +233,101 @@ Ce qu'il faut avoir en tête sans l'ouvrir :
   points des portes, crans des combats) est listé au chapitre 16 du livret : ajoute ces champs quand ils manquent.
 
 L'ordre de résolution de l'étape 4 ci-dessus est celui du chapitre 4 du livret, qui le détaille.
+
+## Le plan du château : qui est dans quel escalier
+
+**Depuis le tour 51, la table a une seconde carte, le plan détaillé du Donjon Rouge** (`donnees/donjon.json` : lis-le une fois, il liste les lieux et leurs identifiants — `second-bout`, `premier-bout`, `escalier-est`, `barricade-escalier`, `tour-barbacane`, `voute`, `herse`, `cours`, `grande-cour`, `tour-main`, `caves-main`, `maegor`, `courtine-sud`, `poterne`, `boyau`, `entrepot`, `echelles-frey`, `devant-barbacane`, `pied-sud`, `rues-poterne`, `crochet`, `gadoue`, `ciel`…). C'est un schéma de ce que les Noirs connaissent. La reine y lit qui est sur quel bout de mur, dans quel escalier, au pied de quelle porte. Tu le tiens à jour en fin de tour, avant `node outils/vues.mjs` :
+
+- **Sur chaque pion engagé au château ou à ses abords** (les deux camps, dragons compris), dans `etat/verite.json`, le champ `postes` : la liste de ses détachements, `[{ "lieu": "<id>", "effectif": 150, "note": "dix mots au plus" }]`. La somme des effectifs fait l'effectif du pion ; un pion tout entier au même endroit a un seul poste. Un pion qui quitte le château perd son champ `postes`. Les postes d'un pion **noir** sont recopiés tels quels dans la vue des Noirs.
+- **Sur un pion vert, ajoute `"vu": true` aux seuls postes que les Noirs voient ou ont au contact ce tour-ci** (des arbalètes à une barricade qu'ils attaquent, une garnison aux créneaux) : seuls ceux-là passent dans la vue des Noirs, sans leur note. Une réserve derrière une porte, une troupe dans une salle où personne n'est entré : pas de `vu`. C'est la règle 2, appliquée au détail.
+- **`etat/chateau-noirs.json`** : ce que les Noirs savent de l'état de chaque lieu — `tenu_par` (noirs, verts, dispute, personne, inconnu) et une `note` de dix mots au plus (« herse rompue », « porte murée »). Change-le quand un lieu change de mains ou d'état **et que les Noirs le savent**.
+- **Le plan est le VRAI château, sous brouillard de guerre.** `donnees/donjon.json` ne contient pour l'instant que ce que les Noirs ont vu. **À ton premier tour après cette consigne, complète-le** avec tout le château tel que tu l'as joué jusqu'ici : salles, escaliers, portes, galeries, ponts, cours, ce qu'il y a derrière la barricade du bas, derrière la porte murée des caves, entre les cours et Maegor. Même modèle que les lieux existants (forme simple, placée dans `enceinte` à côté de ce à quoi elle touche, sans recouvrir un autre lieu). Chaque lieu que les Noirs n'ont pas encore vu porte `"connu_de": ["verts"]` : la table ne le leur envoie pas, il reste sous la brume. Corrige aussi la place des trois lieux marqués « emplacement supposé » si elle est fausse, et retire-leur cette note quand les Noirs les voient.
+- **Quand des hommes des Noirs voient un lieu** (ils y entrent, ils le dominent d'un parapet, un dragon le survole de jour) : passe son `connu_de` à `["verts", "noirs"]`, dans le même tour. Un lieu vu reste connu. Ne révèle jamais un lieu par déduction ou par ouï-dire : il faut des yeux dessus.
+
+Dans tes comptes rendus et tes dépêches, **nomme les lieux par leur nom du plan** (« le second bout de parapet », « la barricade du bas », « les caves de la tour de la Main ») : le joueur doit retrouver sur le plan ce qu'il lit.
+
+### Trois outils pour le château
+
+- **Poster une troupe** : `node outils/chateau.mjs poster <pion> <lieu>[:effectif][:melee|tir][:vu] …` écrit ses `postes`
+  dans la vérité et pose son `x, y` au point de son poste le plus nombreux. Exemple :
+  `node outils/chateau.mjs poster n-debarq-4 escalier-est:200:melee premier-bout:100 gadoue:80`. Un lieu se donne par son
+  id ou son nom ; un lieu inconnu est refusé, avec la liste des lieux. `:vu` sur un poste des Verts : les Noirs le voient.
+- **L'état d'une porte** : `node outils/chateau.mjs porte <lieu> <etat> --su-de noirs,verts`, avec pour état `ouverte`,
+  `fermee`, `barree`, `muree`, `feu`, `enfoncee`, `herse` (ou `rien`). Chaque état a son dessin sur le plan (battant
+  plein, croix de barres, briques, flammes, battants brisés, grille, battants ouverts). `--su-de` dit quels camps le
+  savent : sans lui, la porte ne change que dans la vérité.
+- **Voir le château** : `node outils/photo-chateau.mjs arbitre` (ou un siège, pour voir ce que ce camp en voit) écrit une
+  image PNG dans `captures/` et affiche son chemin : ouvre-la pour vérifier d'un coup d'œil qui est où, avant de rendre
+  le tour.
+
+### Le feu sur la carte
+
+Le joueur suit le feu sur la carte : un quartier qui brûle se teinte et se couvre de flammes, un foyer est un halo à sa
+place. Deux sources, lues à chaque chargement de la page :
+
+- **le niveau de feu des secteurs** dans `etat/verite.json` (la règle, chapitre 11) : dès qu'un secteur vaut 1, 2 ou 3,
+  tout le quartier se dessine en feu, sans rien faire de plus ;
+- **`etat/feux.json`**, que tu tiens à la main, pour tout ce qui est plus petit ou plus précis qu'un secteur : une porte
+  qui brûle, un début d'incendie dans une rue, une tour enfumée, des fagots dans une embrasure. Un feu :
+  `{ "id": "porte-de-fer", "nom": "La porte de Fer", "lieu": "La porte de Fer", "niveau": 2, "rayon_m": 50, "note": "le feu tient, il ne gagne pas" }`.
+  `lieu` est le nom d'un repère, d'une porte, d'un secteur ou d'un lieu du château (ou donne `x`, `y` en mètres) ;
+  `niveau` 1 foyers, 2 incendie, 3 embrasement ; `secteur` seul pour tout un quartier ; `connu_de` si un seul camp le voit.
+
+**Les cendres.** Un quartier qui a brûlé puis s'est éteint reste marqué en cendres sur la carte : le serveur s'en
+souvient seul (`etat/cendres.json`). Pour un feu ponctuel de `etat/feux.json` qui s'éteint en laissant des ruines
+(une porte brûlée, une tour calcinée), au lieu de le retirer, mets-lui `"cendres": true`.
+
+À chaque fin de tour : ajoute les feux nés dans l'heure, fais grandir ou décroître ceux qui ont changé (`niveau`,
+`rayon_m`, `note`), **retire ceux qui sont éteints**. Ce que tu racontes d'un feu dans un compte rendu doit se voir
+sur la carte.
+
+### Boyaux, escaliers, échelles : des lieux comme les autres
+
+Les hommes se tiennent souvent DANS un passage : le boyau, un escalier, une échelle. Chacun est un lieu du plan (genres
+`passage`, `escalier`, `echelle`) : poste-y les détachements qui s'y trouvent (`boyau`, `escalier-boyau`,
+`escalier-est`, `escalier-main`, `echelles-est`, `echelles-cour`…) plutôt que dans la salle voisine, et ajoute au plan
+tout escalier, couloir, poterne ou échelle qui entre en jeu (une échelle qu'on dresse, un escalier de tour qu'on force).
+Le joueur lit sur le plan qui est engagé dans quel passage : c'est là que se décident les assauts.
+
+### Qui se bat : le champ `engage`
+
+Sur la carte, **seules les unités au combat clignotent en rouge** : c'est ainsi que le joueur voit d'un coup d'œil où l'on
+se bat. À la fin de chaque tour, avant `node outils/vues.mjs`, tiens à jour dans `etat/verite.json` le champ `engage`
+de chaque pion (les deux camps, dragons et engins compris) :
+
+- `"engage": "melee"` : la troupe est au corps à corps, à l'assaut d'un mur, d'une porte, d'une barricade, ou le subit ;
+- `"engage": "tir"` : elle tire ou se fait tirer dessus sans mêlée (archers, scorpions, dragon qui flambe ou qu'on vise) ;
+- **retire le champ** dès que la troupe ne se bat plus à la fin de l'heure (repoussée et au repos, relevée, en trêve).
+
+Pour une troupe partagée au château, mets plutôt `engage` sur les postes qui se battent
+(`{ "lieu": "escalier-est", "effectif": 200, "engage": "melee" }`) : seul ce détachement clignote. La vue de l'autre
+camp ne reçoit `engage` que pour ce qu'il voit.
+
+### Le plan est posé sur la carte : mêmes coordonnées, mêmes gestes
+
+Le plan du château n'est plus un panneau à part : il est dessiné SUR la carte de la ville, autour du Donjon Rouge, et
+chaque lieu du plan a donc un point en mètres de carte. `node outils/chateau.mjs` liste tous les lieux avec leur point
+(X, Y) ; `node outils/chateau.mjs noirs` ceux que les Noirs connaissent. Le passage du dessin à la carte est écrit dans
+`donnees/donjon.json` (`monde` : X = ox + s·x, Y = oy − s·y) : un lieu que tu ajoutes au plan se dessine dans les
+unités du dessin, et sa place sur la carte s'en déduit.
+
+- **Les pions.** La page pose chaque troupe au point de son poste le plus nombreux, et un pion de détachement (même
+  icône, son effectif) à chacun de ses autres postes. Tiens donc les `postes` justes : c'est eux qui placent les
+  hommes. Quand tu écris le `x, y` d'un pion qui est au château, donne-lui le point de son poste principal.
+- **Tes gestes.** Dans `gestes`, un lieu du château se désigne comme un repère, par son nom ou son id du plan :
+  `{"type": "rond", "sur": "Escalier"}`, `{"type": "fleche", "de": "n-armes-1", "vers": "herse"}`. Le serveur
+  refuse un lieu que le camp destinataire ne connaît pas encore (brouillard) : ne montre aux Noirs que ce qu'ils ont vu.
+- **Les ordres.** Un joueur ou son chef des armées peut désormais donner pour lieu d'un ordre un point du château
+  (« Le Donjon Rouge — 20 m au nord de : Escalier ») : lis-le sur le plan, pas comme une adresse en ville.
+
+### Les paroles de vive voix
+
+Un joueur peut parler de vive voix à un personnage important qui se tient à portée de voix de son chef (150 m ; pas en
+vol) : un personnage ennemi qu'il voit, ou le chef d'un siège allié. La table transmet aussitôt, et celui qui tient le
+personnage répond en son nom. Ces échanges sont dans les fils `chat/noirs.jsonl` et `chat/verts.jsonl` : les lignes
+`"parole": true` (ce qu'un siège dit, `vers.nom` étant celui à qui il parle) et `"de": "parole"` (ce qu'un camp
+entend, de `nom`). Lis-les avant de résoudre. Une parole ne change rien par elle-même : seuls les ordres comptent. Mais
+elle peut expliquer un ordre, et un accord conclu puis tenu (trêve, reddition, sauf-conduit) ou trahi se juge sur pièces.
 
 ## Le compte rendu d'un camp
 

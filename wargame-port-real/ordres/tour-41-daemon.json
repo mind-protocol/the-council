@@ -1,0 +1,191 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 41,
+  "phase": "assaut",
+  "moment": "Troisième jour, la nuit — deuxième heure de la nuit",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T17:29:18.182Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "n-armes-1",
+        "nom": "Hommes d'armes de Daemon",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "Daemon Targaryen, quand il est à pied",
+        "position": {
+          "x": 3530,
+          "y": 1295,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 121,
+            "distance_texte": "100 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 100 m au nord-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Envoyer 80 hommes d'élite, haches, poutre et mantelets, forcer par le mur la porte de la tour côté barbacane",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3590,
+        "y": 1265,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 163,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-donjon",
+        "nom": "Garnison du Donjon Rouge"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : la poussée s'est brisée sur la porte barrée de la tour, côté barbacane ; les Frey sont à bout. 80 hommes choisis, frais, montent par les échelles des Frey avec haches, une poutre courte et des huis en mantelets contre les meurtrières, se mettent sous ser Alfred Broome et enfoncent cette porte à la deuxième heure, pour prendre la tour, le haut de la barbacane et faire taire les assommoirs. Le gros reste devant la brèche, grand bruit, et entre dès les trois sonneries longues.",
+      "condition": "1re heure : préparer, monter, reconnaître la porte. 2e heure : enfoncer. Si haches et poutre échouent : fagots et poix au pied de cette seule porte pour l'enfumer et la brûler, rien d'autre. Si rejetés ou 30 pertes : revenir derrière la barricade et tenir avec Broome. Le gros n'entre pas sous des assommoirs servis. Quartier à qui se rend ; aucun mal au roi ni aux siens ; ni pillage. Si le château offre d'ouvrir : cesser.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n-armes-2",
+        "nom": "Hommes d'armes des Frey",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Frey (proposition)",
+        "position": {
+          "x": 3610,
+          "y": 1255,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 181,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Passer le bout de mur à Broome et aux Lamarck, redescendre se reposer au pied des échelles",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3655,
+        "y": 1335,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 169,
+          "distance_texte": "150 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon"
+      },
+      "cible": {
+        "genre": "force",
+        "id": "n-debarq-1",
+        "nom": "Hommes d'armes de Peyredragon"
+      },
+      "axe": null,
+      "quand": "quand la condition est remplie",
+      "but": "Les Frey ont tenu le mur un jour et une nuit, ils sont très las : la reine a envoyé Broome et deux cents Lamarck frais pour les relever. Dès que les Lamarck sont au pied des échelles et que Broome tient les deux barricades, les Frey lui remettent le bout de mur, redescendent par paquets, en silence, et se reposent à couvert au pied des échelles, qu'ils gardent. Cent des moins las restent en haut jusqu'à ce que la relève soit complète. Laisser les échelles libres pour les 80 hommes du prince.",
+      "condition": "Ne jamais dégarnir une barricade avant que la relève y soit. Si la garnison sort des tours pendant la relève : tout le monde tient le mur, trompe aux Nerbosc. Si Broome et les Lamarck sont rejetés à la deuxième heure : les recueillir, remonter tenir les quarante pas. Si le mur est perdu : garder le pied et les échelles, barricades de l'est tenues.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n-eclaireurs",
+        "nom": "Coureurs du Conflans",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "un sergent de coureurs (proposition)",
+        "position": {
+          "x": 3398,
+          "y": 897,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 58,
+            "distance_texte": "60 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le marché aux poissons — 60 m à l'ouest de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Amener les capitaines de l'ost du camp au Crochet, y établir leur poste ; coureurs de liaison",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3500,
+        "y": 1420,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le coude de la Geôle",
+          "id": "coude-geole",
+          "distance_m": 122,
+          "distance_texte": "100 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le Crochet — 100 m au nord-est de : Le coude de la Geôle"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Les enfants sont à bord : les coureurs n'ont plus rien à garder là. Chaque ordre des capitaines arrive du camp du nord une demi-heure trop tard, c'est ce qui a coûté la poussée. Les vingt vedettes du camp escortent tout de suite les capitaines de l'ost jusqu'à une maison à couvert du Crochet, derrière les hommes de Daemon, hors de portée d'arc : le commandement s'y tient désormais. Les quarante autres font la liaison à pied entre ce poste, Broome sur le mur, les Frey, les Nerbosc, les Piper et la reine à la Gadoue.",
+      "condition": "Les Levées de Harrenhal gardent le camp et le train, un sergent y commande. Passer par la porte des Dragons et la colline, loin de la porte de Fer et de la foule. Dix coureurs écoutent de nuit le pied du mur nord et de la barbacane : tout bruit de sortie est rapporté aux Piper et au poste. Les coureurs ne se battent pas.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

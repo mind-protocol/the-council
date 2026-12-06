@@ -16,8 +16,8 @@ Ce tour-ci est le tour **{{tour}}**. Tu rends **une** feuille d'ordres, puis tu 
 
 | Tu peux lire | Pourquoi |
 |---|---|
-| `partie.json` | le tour, la phase et le moment en cours (`echelles.ville`) |
-| `regles.json` | les phases, la durée d'un tour, les verbes proposés, les vitesses |
+| `partie.json` | le tour, la phase et le moment en cours (`echelles.ville`) ; si `duree_tour_heures` y figure, ce tour d'assaut dure ce nombre d'heures (accalmie) et s'arrêtera au premier contact |
+| `regles.json` | les phases, la durée d'un tour, les verbes proposés, les vitesses. **À partir du tour indiqué par `phases.assaut.duree_des_le_tour`, un tour d'assaut dure deux heures** : l'arbitre résout deux passes sans te rendre la main, donc écris dans la `condition` de chaque ordre ce que la troupe fait à la seconde heure si la première tourne mal |
 | `donnees/` (secteurs, repères, rues, relief) | la carte est la même pour tout le monde |
 | `donnees/types-pions.json` | ce que vaut un type de troupe ou un dragon, en général |
 | `etat/vue-{{camp}}.json` | **ta** situation : tes pions, et ce que ton camp a observé de l'ennemi |
@@ -44,7 +44,7 @@ faits ont été tirés au sort : joue la situation qu'on te montre, pas l'histoi
 ## Ce que tu as le droit de faire
 
 - Rendre **une feuille d'ordres**, dans la limite de la phase en cours (`phases.<phase>.limite_ordres` dans
-  `regles.json` ; la phase est dans `partie.json`) : **cinq ordres** par tour d'approche, **deux** par tour d'assaut,
+  `regles.json` ; la phase est dans `partie.json`) : **cinq ordres** par tour d'approche, **quatre** par tour d'assaut (moitié plus pour un siège qui commande seul son camp, sans lieutenant ; le chiffre exact de ce tour t'est redonné à la fin de ce texte),
   et pour le plan d'assaut (phase `plan`) **un ordre par unité, sans plafond**.
 - N'ordonner qu'à **tes propres pions**, tels qu'ils figurent dans ta vue.
 - Écrire dans ton carnet `ia/carnet-{{camp}}.md` (le serveur le reprend après ton tour et te le rend au suivant).
@@ -53,7 +53,9 @@ Rien d'autre. Tu ne modifies aucun fichier d'état, tu ne déplaces aucun pion, 
 tu ne déclenches pas l'arbitre, tu n'écris pas à l'autre joueur en dehors d'un ordre de parole
 (sommation, offre, parlementaire) que l'arbitre portera ou non.
 
-Un pion qui ne reçoit pas d'ordre **continue sur son ordre précédent**. Cinq ordres pour quinze pions,
+Un pion qui ne reçoit pas d'ordre **continue sur son ordre précédent** ; son ordre accompli, son capitaine agit de lui-même
+(livret, « L'initiative des capitaines ») : il pousse quand l'ennemi d'en face cède, soutient le voisin qui se bat,
+sinon se garde. Si tu veux qu'une troupe ne bouge pas quoi qu'il arrive, écris-le (« tenir », ou dans la condition). Cinq ordres pour quinze pions,
 c'est voulu : choisis ce qui compte ce tour-ci.
 
 ## Un ordre
@@ -103,7 +105,7 @@ Les mêmes contraintes valent pour toi que pour l'humain d'en face.
   les comptes rendus et tes feuilles passées disent de ce qui a été convenu.
 - **Ne change pas de plan sans fait nouveau.** Pendant l'assaut, tu ne déplaces l'effort principal que si ta vue
   ou un compte rendu apporte un fait qui le justifie, et tu le dis dans le `but`.
-- **Deux ordres par tour d'assaut**, pas plus. Choisis ce qui ne peut pas attendre.
+- **Trois ordres par tour d'assaut**, pas plus (c'était deux jusqu'au tour 22). Choisis ce qui ne peut pas attendre.
 - **Ton chef est quelque part** (pour les Verts : ser Otto, à la tour de la Main ; `partie.json` le dit, ta vue
   le corrige dans `chefs`). Un ordre à une unité qu'il a sous la main — même secteur, ou à moins de 150 m — prend
   effet tout de suite. **Tout autre ordre part par messager** et ne prend effet qu'à son arrivée, souvent au tour

@@ -1,0 +1,137 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 22,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — septième heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T03:44:01.635Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "v-hightower",
+        "nom": "Hommes des Hightower",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "un chevalier de la maison Hightower",
+        "position": {
+          "x": 3470,
+          "y": 1240,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 41,
+            "distance_texte": "40 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 40 m au nord-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Envoyer un second héraut au capitaine Velaryon du port, avec une offre écrite de la Main",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3960,
+        "y": 560,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le bureau du maître de port",
+          "distance_m": 46,
+          "distance_texte": "50 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "Le port et ses hangars — 50 m au sud-ouest de : Le bureau du maître de port"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-n-debarq-3",
+        "nom": "Troupe débarquée au port"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Gagner la nuit par la parole. Un héraut, bannière blanche et lanterne, porte au capitaine Velaryon une lettre scellée de la Main pour la princesse : ser Otto offre de rencontrer son envoyé au môle royal à la troisième heure du jour pour arrêter par écrit les conditions de la ville, porte de la Gadoue comprise ; d'ici là, trêve : nul n'avance, ni les siens au port ni les Frey rue du Fleuve, et nous ne frappons pas. Il laisse entendre que la porte peut s'obtenir sans sang si l'on attend l'écrit. Rien sur les personnes : le roi est en Maegor, auprès de sa mère. Le gros des Hightower reste au chât",
+      "condition": "Si on lui refuse le passage ou si la troupe du port marche, il rentre au château par la poterne sans passer par le marché aux poissons. S'il reçoit une réponse, il la rapporte aussitôt à la tour de la Main ; il ne promet rien de lui-même et ne signe rien.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v-patrouille",
+        "nom": "Patrouille montée du Guet",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "un sergent du Guet",
+        "position": {
+          "x": 3350,
+          "y": 780,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "Le carrefour des Marées",
+            "id": "carrefour-marees",
+            "distance_m": 47,
+            "distance_texte": "50 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "La porte de la Gadoue — 50 m à l'ouest de : Le carrefour des Marées"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3230,
+        "y": 860,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "Le coin des Fours",
+          "id": "coin-fours",
+          "distance_m": 115,
+          "distance_texte": "100 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "La porte de la Gadoue — 100 m au sud-ouest de : Le coin des Fours"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-n-armes-2",
+        "nom": "Hommes d'armes des Frey"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Savoir si les Frey ou d'autres bannières contournent la barricade de ser Gwayne par les rues au nord de la rue du Fleuve, et ce qui les suit de l'ouest. Deux pelotons à pied d'œil au nord-ouest du carrefour des Marées, sans combattre ni se laisser prendre ; le troisième reste aux flancs de Gwayne. Tout mouvement tournant est crié à ser Gwayne d'abord, puis à la tour de la Main par un cavalier qui monte par l'ouest de la colline, pas par le marché. Ne fouiller aucune maison, ne s'arrêter nulle part à l'est du carrefour.",
+      "condition": "Si une colonne ennemie tourne Gwayne par le nord, le prévenir sur-le-champ pour qu'il se replie en ordre vers la barbacane avant d'être coupé ; la patrouille se retire alors devant elle sans combat et rentre au château.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

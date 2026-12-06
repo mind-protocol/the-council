@@ -72,7 +72,7 @@ et dans la liste ; sur la carte, un bord coloré signale un pion en mauvais éta
 On ne commande pas toutes les heures. La règle est au chapitre 13 de `regles/livret.md` ; voici ce que fait la table.
 
 - **Limite par phase**, lue dans `echelles/ville.json` (`phases.<phase>.limite_ordres`) : 5 ordres par siège en
-  approche, **2 en assaut**, sans plafond pour le plan. La feuille l'affiche et le serveur la fait respecter,
+  approche, **3 en assaut**, sans plafond pour le plan. La feuille l'affiche et le serveur la fait respecter,
   pour l'IA comme pour les humains.
 - **Le plan d'assaut** est une phase à part, `plan`, entre l'approche et l'assaut (le MJ met `echelles.ville.phase`
   à `plan` pour un tour). Chaque siège y donne un ordre par unité, avec les verbes de l'assaut, et écrit sous sa

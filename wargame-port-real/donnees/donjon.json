@@ -1,0 +1,1069 @@
+{
+  "_lisez_moi": "Le plan détaillé du Donjon Rouge, tel que le camp des Noirs le connaît par ses comptes rendus (tours 33 à 50). C'est un SCHÉMA : les voisinages sont justes, les distances et les formes ne le sont pas. Unités du dessin : celles de `vue` (x vers la droite, y vers le bas, le nord en haut). Un lieu : id (c'est lui qu'on écrit dans les `postes` des pions), nom, genre (dehors, cour, batiment, cave, passage, mur, escalier, tour, porte), forme (rect [x,y,l,h], cercle [cx,cy,r] ou ligne [[x,y]…]), etiquette [x,y] et ancre (start|middle|end) pour le nom, jetons [x,y] pour le premier jeton de troupe (les suivants s'empilent dessous), sans_nom, note (dite une fois pour toutes). Les lieux marqués « emplacement supposé » sont connus de nom mais pas situés. Pour un lieu nouveau (une salle, un escalier découvert) : l'ajouter ici. Lu par GET /api/chateau et dessiné par page/chateau.js. BROUILLARD : le plan est le VRAI château ; `enceinte` [x,y,l,h] est couverte de brume, et chaque lieu se dessine par-dessus pour qui le connaît. `connu_de` : [\"verts\"] pour un lieu que les Noirs n'ont pas encore vu (il ne leur est pas envoyé du tout), [\"verts\",\"noirs\"] ou absent quand ils l'ont vu. DESSIN : `enceinte_poly` [[x,y]…] donne le tracé de l'enceinte (la brume le remplit). Genres en plus : barricade (hachurée). Options d'un lieu en rect : `tourelles` (rayon des tourelles d'angle), `fosse` (largeur du fossé autour) ; `forme.poly` [[x,y]…] pour une salle ou une cour qui n'est pas un rectangle. Un mur est une `ligne` (dessinée épaisse, avec ses créneaux), une tour un `cercle`, un escalier un rect (ses marches sont tracées), un souterrain une `ligne` de genre passage. SUR LA CARTE : le plan est posé sur la carte de la ville ; `monde` {origine [ox,oy], echelle s} donne le passage du dessin aux mètres de la carte : X = ox + s·x, Y = oy − s·y. Chaque lieu a donc des coordonnées de carte (`node outils/chateau.mjs` les liste) : c'est là que se tient un détachement posté dans ce lieu, et c'est ce point que désigne un geste ou un ordre qui cite le lieu par son nom. Un lieu `hors_plan` n'est pas dessiné (il est ailleurs en ville) : `monde` [X,Y] donne alors sa place sur la carte ; `ailleurs` : sans place fixe (le ciel), le détachement reste où est son pion. CIRCULATIONS : les hommes se tiennent souvent DANS un passage ; chacun est un lieu où poster un détachement. Genres : passage (un boyau ou un couloir souterrain, `ligne`, dessiné comme un couloir en pointillé), escalier (rect, ses marches sont tracées ; `niveau: \"sous\"` s'il est sous terre), echelle (`ligne` du pied au sommet, dessinée avec ses barreaux). PORTES : `etat` d'un lieu de genre porte = ouverte, fermee, barree, muree, feu, enfoncee ou herse ; chacun a son dessin. `node outils/chateau.mjs porte <lieu> <etat> --su-de <camps>` l'écrit ; ce qu'un camp en sait est dans etat/chateau-<camp>.json (lieux.<id>.etat). Sans `etat`, la page le devine dans la note ou le nom.",
+  "vue": [
+    0,
+    0,
+    1000,
+    700
+  ],
+  "nord": "le nord est en haut — plan à main levée, pas à l'échelle",
+  "lieux": [
+    {
+      "id": "ciel",
+      "nom": "Au-dessus du château",
+      "genre": "dehors",
+      "forme": {
+        "rect": [
+          300,
+          4,
+          260,
+          72
+        ]
+      },
+      "jetons": [
+        430,
+        36
+      ],
+      "ailleurs": true,
+      "hors_plan": true
+    },
+    {
+      "id": "crochet",
+      "nom": "Toits du Crochet",
+      "genre": "dehors",
+      "forme": {
+        "rect": [
+          30,
+          40,
+          210,
+          70
+        ]
+      },
+      "monde": [
+        3374,
+        1502
+      ],
+      "hors_plan": true
+    },
+    {
+      "id": "rues-poterne",
+      "nom": "Rues de la poterne",
+      "genre": "dehors",
+      "forme": {
+        "rect": [
+          100,
+          296,
+          170,
+          90
+        ]
+      }
+    },
+    {
+      "id": "entrepot",
+      "nom": "Entrepôt de la rive, sa cave",
+      "genre": "dehors",
+      "forme": {
+        "rect": [
+          30,
+          596,
+          200,
+          72
+        ]
+      },
+      "note": "porte basse ouverte",
+      "monde": [
+        3408,
+        906
+      ],
+      "hors_plan": true
+    },
+    {
+      "id": "pied-sud",
+      "nom": "Pied de la courtine sud",
+      "genre": "dehors",
+      "forme": {
+        "rect": [
+          390,
+          606,
+          250,
+          86
+        ]
+      }
+    },
+    {
+      "id": "gadoue",
+      "nom": "Vers la Gadoue et le quai",
+      "genre": "dehors",
+      "forme": {
+        "rect": [
+          716,
+          606,
+          210,
+          60
+        ]
+      },
+      "monde": [
+        3295,
+        700
+      ],
+      "hors_plan": true
+    },
+    {
+      "id": "echelles-frey",
+      "nom": "Pied des échelles",
+      "genre": "dehors",
+      "forme": {
+        "rect": [
+          866,
+          112,
+          126,
+          116
+        ]
+      }
+    },
+    {
+      "id": "devant-barbacane",
+      "nom": "Devant la barbacane",
+      "genre": "dehors",
+      "forme": {
+        "rect": [
+          878,
+          286,
+          114,
+          74
+        ]
+      }
+    },
+    {
+      "id": "cours",
+      "nom": "Les cours",
+      "genre": "cour",
+      "forme": {
+        "rect": [
+          478,
+          214,
+          208,
+          172
+        ]
+      }
+    },
+    {
+      "id": "grande-cour",
+      "nom": "La grande cour",
+      "genre": "cour",
+      "forme": {
+        "rect": [
+          478,
+          396,
+          208,
+          122
+        ]
+      },
+      "note": "Vhagar à terre"
+    },
+    {
+      "id": "tour-main",
+      "nom": "Tour de la Main",
+      "genre": "batiment",
+      "forme": {
+        "rect": [
+          330,
+          138,
+          134,
+          72
+        ]
+      },
+      "tourelles": 7
+    },
+    {
+      "id": "caves-main",
+      "nom": "Ses caves",
+      "genre": "cave",
+      "forme": {
+        "rect": [
+          330,
+          214,
+          134,
+          76
+        ]
+      },
+      "niveau": "sous"
+    },
+    {
+      "id": "maegor",
+      "nom": "Maegor",
+      "genre": "batiment",
+      "forme": {
+        "rect": [
+          330,
+          400,
+          134,
+          112
+        ]
+      },
+      "fosse": 9,
+      "tourelles": 8
+    },
+    {
+      "id": "boyau",
+      "nom": "Le boyau",
+      "genre": "passage",
+      "forme": {
+        "ligne": [
+          [
+            312,
+            838
+          ],
+          [
+            292,
+            700
+          ],
+          [
+            264,
+            560
+          ],
+          [
+            258,
+            410
+          ],
+          [
+            266,
+            318
+          ],
+          [
+            282,
+            278
+          ],
+          [
+            296,
+            275
+          ]
+        ]
+      },
+      "note": "taillé dans le roc, deux hommes de front",
+      "au_point": [
+        260,
+        470
+      ]
+    },
+    {
+      "id": "escalier-sud",
+      "nom": "Escalier de la courtine sud",
+      "genre": "escalier",
+      "forme": { "rect": [520, 540, 30, 20] },
+      "etiquette": [535, 536],
+      "jetons": [535, 550],
+      "note": "descend du parapet sud vers la grande cour"
+    },
+    {
+      "id": "echelles-sud",
+      "nom": "Échelles de la courtine sud",
+      "genre": "echelle",
+      "forme": { "rect": [400, 584, 40, 18] },
+      "etiquette": [420, 610],
+      "jetons": [420, 593],
+      "note": "dressées par les Lamarck, montées par les marins"
+    },
+    {
+      "id": "voutes-pied-est",
+      "nom": "Sous la pierre, au pied de la courtine de l'est",
+      "genre": "batiment",
+      "forme": {
+        "rect": [
+          520,
+          192,
+          100,
+          20
+        ]
+      },
+      "etiquette": [
+        570,
+        205
+      ],
+      "jetons": [
+        570,
+        202
+      ],
+      "sans_nom": true,
+      "note": "rez-de-chaussée voûtés et porches à vingt pas de la barricade",
+      "connu_de": [
+        "verts",
+        "noirs"
+      ]
+    },
+    {
+      "id": "seconde-barricade",
+      "nom": "Seconde barricade",
+      "genre": "barricade",
+      "forme": {
+        "rect": [
+          480,
+          192,
+          36,
+          20
+        ]
+      },
+      "jetons": [
+        498,
+        202
+      ],
+      "sans_nom": true,
+      "note": "en retrait de la barricade du bas, peaux mouillées",
+      "connu_de": [
+        "verts",
+        "noirs"
+      ]
+    },
+    {
+      "id": "escalier-caves",
+      "nom": "Escalier des caves",
+      "genre": "escalier",
+      "forme": {
+        "rect": [
+          466,
+          196,
+          10,
+          30
+        ]
+      },
+      "jetons": [
+        471,
+        211
+      ],
+      "sans_nom": true,
+      "note": "porte du haut murée de pierres et de terre",
+      "connu_de": [
+        "verts"
+      ]
+    },
+    {
+      "id": "salle-assommoirs",
+      "nom": "Salle des assommoirs",
+      "genre": "batiment",
+      "forme": {
+        "rect": [
+          740,
+          280,
+          90,
+          18
+        ]
+      },
+      "etiquette": [
+        785,
+        276
+      ],
+      "jetons": [
+        785,
+        289
+      ],
+      "note": "au-dessus de la voûte, pierres, poix, poutres",
+      "connu_de": [
+        "verts",
+        "noirs"
+      ]
+    },
+    {
+      "id": "voute-barricade",
+      "nom": "Barricade de la voûte",
+      "genre": "barricade",
+      "forme": {
+        "rect": [
+          687,
+          300,
+          7,
+          48
+        ]
+      },
+      "jetons": [
+        690,
+        324
+      ],
+      "sans_nom": true,
+      "note": "derrière la herse : étais, chariots, pavés, tonneaux",
+      "connu_de": [
+        "verts",
+        "noirs"
+      ]
+    },
+    {
+      "id": "seconde-porte",
+      "nom": "Seconde porte",
+      "genre": "porte",
+      "forme": {
+        "rect": [
+          560,
+          387,
+          40,
+          8
+        ]
+      },
+      "etiquette": [
+        580,
+        384
+      ],
+      "jetons": [
+        580,
+        391
+      ],
+      "note": "entre les cours et la grande cour",
+      "connu_de": [
+        "verts",
+        "noirs"
+      ]
+    },
+    {
+      "id": "pont-maegor",
+      "nom": "Pont-levis de Maegor",
+      "genre": "porte",
+      "forme": {
+        "rect": [
+          462,
+          442,
+          20,
+          24
+        ]
+      },
+      "etiquette": [
+        471,
+        442
+      ],
+      "jetons": [
+        471,
+        453
+      ],
+      "note": "sur le fossé ; levé à la nuit tombante",
+      "connu_de": [
+        "verts",
+        "noirs"
+      ]
+    },
+    {
+      "id": "mur-nord",
+      "nom": "Mur du nord",
+      "genre": "mur",
+      "forme": {
+        "ligne": [
+          [
+            300,
+            130
+          ],
+          [
+            500,
+            98
+          ],
+          [
+            700,
+            116
+          ]
+        ]
+      },
+      "etiquette": [
+        612,
+        94
+      ]
+    },
+    {
+      "id": "mur-ouest",
+      "nom": "Mur de l'ouest",
+      "genre": "mur",
+      "forme": {
+        "ligne": [
+          [
+            300,
+            130
+          ],
+          [
+            284,
+            250
+          ],
+          [
+            290,
+            340
+          ],
+          [
+            298,
+            550
+          ]
+        ]
+      },
+      "sans_nom": true
+    },
+    {
+      "id": "courtine-sud",
+      "nom": "Courtine sud",
+      "genre": "mur",
+      "forme": {
+        "ligne": [
+          [
+            298,
+            550
+          ],
+          [
+            490,
+            586
+          ],
+          [
+            682,
+            566
+          ]
+        ]
+      },
+      "etiquette": [
+        596,
+        560
+      ],
+      "jetons": [
+        450,
+        548
+      ]
+    },
+    {
+      "id": "courtine-est",
+      "nom": "Courtine de l'est",
+      "genre": "mur",
+      "forme": {
+        "ligne": [
+          [
+            700,
+            116
+          ],
+          [
+            704,
+            256
+          ],
+          [
+            700,
+            480
+          ],
+          [
+            682,
+            566
+          ]
+        ]
+      },
+      "sans_nom": true
+    },
+    {
+      "id": "second-bout",
+      "nom": "Second bout de parapet",
+      "genre": "mur",
+      "forme": {
+        "ligne": [
+          [
+            700,
+            138
+          ],
+          [
+            703,
+            232
+          ]
+        ]
+      },
+      "etiquette": [
+        714,
+        132
+      ],
+      "ancre": "start",
+      "jetons": [
+        790,
+        152
+      ]
+    },
+    {
+      "id": "premier-bout",
+      "nom": "Premier bout de mur",
+      "genre": "mur",
+      "forme": {
+        "ligne": [
+          [
+            703,
+            366
+          ],
+          [
+            700,
+            460
+          ]
+        ]
+      },
+      "etiquette": [
+        714,
+        384
+      ],
+      "ancre": "start",
+      "jetons": [
+        790,
+        412
+      ]
+    },
+    {
+      "id": "escalier-est",
+      "nom": "Escalier de la courtine",
+      "genre": "escalier",
+      "forme": {
+        "rect": [
+          628,
+          150,
+          64,
+          40
+        ]
+      },
+      "etiquette": [
+        692,
+        144
+      ],
+      "ancre": "end",
+      "jetons": [
+        612,
+        206
+      ]
+    },
+    {
+      "id": "barricade-escalier",
+      "nom": "Barricade du bas",
+      "genre": "barricade",
+      "forme": {
+        "rect": [
+          478,
+          150,
+          144,
+          40
+        ]
+      },
+      "etiquette": [
+        486,
+        144
+      ],
+      "ancre": "start",
+      "jetons": [
+        550,
+        172
+      ]
+    },
+    {
+      "id": "tour-barbacane",
+      "nom": "Tour côté barbacane",
+      "genre": "tour",
+      "forme": {
+        "cercle": [
+          704,
+          256,
+          21
+        ]
+      },
+      "etiquette": [
+        732,
+        252
+      ],
+      "ancre": "start",
+      "jetons": [
+        806,
+        272
+      ],
+      "note": "étai remaçonné, deux portes barrées"
+    },
+    {
+      "id": "tour-sud-est",
+      "nom": "Tour du sud-est",
+      "genre": "tour",
+      "forme": {
+        "cercle": [
+          700,
+          480,
+          19
+        ]
+      },
+      "etiquette": [
+        726,
+        484
+      ],
+      "ancre": "start",
+      "jetons": [
+        790,
+        506
+      ]
+    },
+    {
+      "id": "voute",
+      "nom": "Voûte de la barbacane",
+      "genre": "porte",
+      "forme": {
+        "rect": [
+          712,
+          302,
+          146,
+          44
+        ]
+      },
+      "etiquette": [
+        783,
+        297
+      ],
+      "jetons": [
+        783,
+        330
+      ]
+    },
+    {
+      "id": "herse",
+      "nom": "Herse",
+      "genre": "porte",
+      "forme": {
+        "rect": [
+          695,
+          300,
+          14,
+          48
+        ]
+      },
+      "etiquette": [
+        684,
+        322
+      ],
+      "ancre": "end"
+    },
+    {
+      "id": "porte-enfoncee",
+      "nom": "Porte enfoncée",
+      "genre": "porte",
+      "forme": {
+        "rect": [
+          858,
+          300,
+          12,
+          48
+        ]
+      },
+      "sans_nom": true
+    },
+    {
+      "id": "poterne",
+      "nom": "Poterne de l'ouest",
+      "genre": "porte",
+      "forme": {
+        "rect": [
+          281,
+          318,
+          16,
+          44
+        ]
+      },
+      "etiquette": [
+        306,
+        312
+      ],
+      "ancre": "start"
+    },
+    {
+      "id": "t-nw",
+      "nom": "Tour de l'enceinte",
+      "genre": "tour",
+      "forme": {
+        "cercle": [
+          300,
+          130,
+          16
+        ]
+      },
+      "sans_nom": true
+    },
+    {
+      "id": "t-n",
+      "nom": "Tour de l'enceinte",
+      "genre": "tour",
+      "forme": {
+        "cercle": [
+          500,
+          98,
+          14
+        ]
+      },
+      "sans_nom": true
+    },
+    {
+      "id": "t-ne",
+      "nom": "Tour de l'enceinte",
+      "genre": "tour",
+      "forme": {
+        "cercle": [
+          700,
+          116,
+          16
+        ]
+      },
+      "sans_nom": true
+    },
+    {
+      "id": "t-se",
+      "nom": "Tour de l'enceinte",
+      "genre": "tour",
+      "forme": {
+        "cercle": [
+          682,
+          566,
+          16
+        ]
+      },
+      "sans_nom": true
+    },
+    {
+      "id": "t-s",
+      "nom": "Tour de l'enceinte",
+      "genre": "tour",
+      "forme": {
+        "cercle": [
+          490,
+          586,
+          14
+        ]
+      },
+      "sans_nom": true
+    },
+    {
+      "id": "t-sw",
+      "nom": "Tour de l'enceinte",
+      "genre": "tour",
+      "forme": {
+        "cercle": [
+          298,
+          550,
+          16
+        ]
+      },
+      "sans_nom": true
+    },
+    {
+      "id": "t-o",
+      "nom": "Tour de l'enceinte",
+      "genre": "tour",
+      "forme": {
+        "cercle": [
+          284,
+          250,
+          14
+        ]
+      },
+      "sans_nom": true
+    },
+    {
+      "id": "t-barb-n",
+      "nom": "Tour de la barbacane",
+      "genre": "tour",
+      "forme": {
+        "cercle": [
+          866,
+          296,
+          12
+        ]
+      },
+      "sans_nom": true
+    },
+    {
+      "id": "t-barb-s",
+      "nom": "Tour de la barbacane",
+      "genre": "tour",
+      "forme": {
+        "cercle": [
+          866,
+          352,
+          12
+        ]
+      },
+      "sans_nom": true
+    },
+    {
+      "id": "salle-trone",
+      "nom": "Salle du Trône",
+      "signe": "♛",
+      "genre": "batiment",
+      "forme": {
+        "rect": [
+          322,
+          300,
+          146,
+          86
+        ]
+      },
+      "note": "le Trône de Fer — emplacement supposé"
+    },
+    {
+      "id": "escalier-boyau",
+      "nom": "Escalier du boyau",
+      "genre": "escalier",
+      "niveau": "sous",
+      "forme": {
+        "rect": [
+          294,
+          266,
+          30,
+          18
+        ]
+      },
+      "note": "du boyau aux caves de la tour de la Main"
+    },
+    {
+      "id": "porte-ferree",
+      "nom": "Porte ferrée",
+      "genre": "porte",
+      "niveau": "sous",
+      "forme": {
+        "rect": [
+          324,
+          263,
+          8,
+          24
+        ]
+      },
+      "note": "ouvre sur les caves",
+      "petite": true,
+      "etat": "ouverte"
+    },
+    {
+      "id": "escalier-main",
+      "nom": "Escalier des caves",
+      "genre": "escalier",
+      "forme": {
+        "rect": [
+          436,
+          196,
+          22,
+          36
+        ]
+      },
+      "note": "des caves à la tour, porte du haut murée"
+    },
+    {
+      "id": "echelles-est",
+      "nom": "Échelles des Frey",
+      "genre": "echelle",
+      "forme": {
+        "ligne": [
+          [
+            708,
+            172
+          ],
+          [
+            768,
+            172
+          ]
+        ]
+      },
+      "note": "du pied du mur au parapet"
+    },
+    {
+      "id": "echelles-cour",
+      "nom": "Échelles de la cour",
+      "genre": "echelle",
+      "forme": {
+        "ligne": [
+          [
+            694,
+            204
+          ],
+          [
+            650,
+            204
+          ]
+        ]
+      },
+      "note": "du parapet à la cour"
+    },
+    {
+      "id": "porte-main",
+      "nom": "Porte de la tour de la Main",
+      "genre": "porte",
+      "petite": true,
+      "forme": {
+        "rect": [
+          460,
+          162,
+          10,
+          22
+        ]
+      },
+      "note": "emplacement supposé"
+    },
+    {
+      "id": "portes-trone",
+      "nom": "Portes de la salle du Trône",
+      "genre": "porte",
+      "forme": {
+        "rect": [
+          464,
+          328,
+          12,
+          30
+        ]
+      },
+      "note": "emplacement supposé"
+    },
+    {
+      "id": "degres-trone",
+      "nom": "Degrés du Trône",
+      "genre": "escalier",
+      "forme": {
+        "rect": [
+          476,
+          324,
+          20,
+          38
+        ]
+      },
+      "note": "de la cour aux portes"
+    }
+  ],
+  "enceinte": [
+    300,
+    110,
+    400,
+    450
+  ],
+  "enceinte_poly": [
+    [
+      300,
+      130
+    ],
+    [
+      500,
+      98
+    ],
+    [
+      700,
+      116
+    ],
+    [
+      704,
+      256
+    ],
+    [
+      700,
+      480
+    ],
+    [
+      682,
+      566
+    ],
+    [
+      490,
+      586
+    ],
+    [
+      298,
+      550
+    ],
+    [
+      290,
+      340
+    ],
+    [
+      284,
+      250
+    ]
+  ],
+  "monde": {
+    "origine": [
+      3172.5,
+      1473.1
+    ],
+    "echelle": 0.715
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 46,
+  "phase": "assaut",
+  "moment": "Quatrième jour, l'aube — dixième heure de la nuit et première heure du jour (le soleil se lève entre les deux)",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T17:58:11.349Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "n-archers-1",
+        "nom": "Archers des Nerbosc",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Nerbosc (proposition)",
+        "position": {
+          "x": 3424,
+          "y": 1527,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le puits du Crochet",
+            "id": "puits-crochet",
+            "distance_m": 56,
+            "distance_texte": "60 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Crochet — 60 m au nord-est de : Le puits du Crochet"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Préparer le tir de l'aube : au signal de la reine, faire taire le couronnement de la tour et le parapet de l'est",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3590,
+        "y": 1265,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 163,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-hightower",
+        "nom": "Hommes des Hightower"
+      },
+      "axe": null,
+      "quand": "au signal convenu",
+      "but": "Le château remet sa réponse à midi alors que la parole de la reine tombe au soleil levé : c'est elle qui tranche, nous devons être prêts. Arcs bandés au petit jour, les 150 du Conflans avec vous. À la flamme de Syrax ou sur ordre de la reine : tir visé et nourri sur le couronnement de la tour côté barbacane, ses meurtrières et le parapet de l'est, pour clouer la garnison face à l'est et la détourner du reste du château. Compter les flèches : garder deux heures.",
+      "condition": "Sans flamme ni ordre : ne pas tirer, la trêve tient. Tirer sans attendre si la garnison sort ou tire sur le bout de mur, ou si l'on entend un combat DANS le château. Jamais sur la courtine sud, sur un parlementaire, sur une bannière blanche, ni sur Maegor. Bannière blanche ou porte ouverte : arcs débandés. Seconde heure : si les nôtres paraissent sur la tour ou dans la cour, cesser et allonger le tir sur ce qui se masse contre eux ; s'il ne reste que deux heures de flèches, tir compté seulement.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n-armes-1",
+        "nom": "Hommes d'armes de Daemon",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "Daemon Targaryen, quand il est à pied",
+        "position": {
+          "x": 3530,
+          "y": 1295,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 121,
+            "distance_texte": "100 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 100 m au nord-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "À la flamme de Syrax, démonstration bruyante au bout de mur et à la brèche ; entrer seulement si la garnison se retourne",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3590,
+        "y": 1265,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 163,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-donjon",
+        "nom": "Garnison du Donjon Rouge"
+      },
+      "axe": null,
+      "quand": "au signal convenu",
+      "but": "Fixer à l'est le plus de défenseurs possible pendant que l'effort de la reine se fait ailleurs. À la flamme de Syrax ou sur ordre de la reine : trompes, cris, bélier montré à la brèche, mantelets poussés, crocs à l'étai, comme pour un assaut, SANS se jeter sous la poix ni payer l'étai. Si la garnison quitte la tour ou le parapet (combat entendu dans le château, défenseurs qui courent vers les cours) : alors pousser à fond, prendre la tour et le haut de la barbacane, ouvrir la porte aux Frey et à ser Alfred.",
+      "condition": "Sans flamme ni ordre : tenir, ne pas frapper la tour, la trêve tient. Si l'on entend un combat dans le château sans flamme : commencer la démonstration de soi-même. Arrêter le simulacre à vingt pertes, garder le bruit et le mur. Bannière blanche ou porte ouverte : entrer en ordre, quartier à tous, ni pillage ni mal au roi et aux siens. Seconde heure : si rien ne cède, tenir le mur et relancer le bruit par à-coups ; si les nôtres sont dans la cour, les rejoindre par la barbacane ; si la garnison sort : tenir, sonner, appeler les Frey.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n-armes-2",
+        "nom": "Hommes d'armes des Frey",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Frey (proposition)",
+        "position": {
+          "x": 3610,
+          "y": 1255,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 181,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "À la flamme de Syrax, dresser les échelles plus au nord sur la courtine de l'est : fausse escalade, vraie si le parapet ",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3640,
+        "y": 1300,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 177,
+          "distance_texte": "200 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Le Donjon Rouge — 200 m à l'ouest de : Le sommet d'Aegon"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-donjon",
+        "nom": "Garnison du Donjon Rouge"
+      },
+      "axe": null,
+      "quand": "au signal convenu",
+      "but": "Étirer la garnison le long de la courtine de l'est pour qu'elle ne puisse ni se masser contre le bout de mur ni courir à l'intérieur. À la flamme de Syrax ou sur ordre de la reine : les cent prêts dressent des échelles à cent pas au nord du bout de mur, à grand bruit, sous le tir des Nerbosc, sans monter tant que le parapet est garni ; cent autres épaississent le bout de mur derrière les hommes du prince. Si le parapet se vide en face : monter pour de bon et descendre vers l'escalier de la cour et la barbacane.",
+      "condition": "Sans flamme ni ordre : ne pas bouger, la trêve tient ; reprendre seulement les portages en silence. Si les engins des cours tirent sur les échelles : se plaquer au pied du mur, ne pas insister. Arrêter à vingt pertes. Si la garnison sort contre le bout de mur : y monter tout de suite. Bannière blanche ou porte ouverte : entrer en ordre derrière ser Alfred, quartier à tous, aucun pillage. Seconde heure : si les nôtres tiennent la barbacane ou la cour, entrer par là ; sinon garder échelles et pied de mur, le reste au repos.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

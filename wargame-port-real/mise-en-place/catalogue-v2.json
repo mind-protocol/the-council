@@ -1,0 +1,109 @@
+{
+  "_lisez_moi": "Le barème de la seconde partie (page/selection.html, outils/selection-serveur.mjs). Engendré par outils/roster-v2.mjs, sauf `budget` qui se règle ici à la main et que le script reprend s'il existe. Les prix des types sont dans donnees/types-pions-v2.json. Rien ici ne décrit l'armée choisie par un camp : elle est dans mise-en-place/v2/composition-<camp>.json.",
+  "budget": {
+    "_": "en points. Départ : les budgets de la première partie (outils/composer.mjs prix).",
+    "noirs": 424,
+    "verts": 338
+  },
+  "roles": {
+    "attaquant": "noirs",
+    "defenseur": "verts"
+  },
+  "prix": {
+    "dragon_par_taille_carree": 4
+  },
+  "dragons": {
+    "_": "Un dragon est unique. `obligatoire` : le chef du siège le monte, on ne peut pas le laisser. Prix : 4 × taille².",
+    "noirs": [
+      {
+        "id": "syrax",
+        "nom": "Syrax",
+        "taille": 3,
+        "cavalier": "Rhaenyra Targaryen",
+        "joueur": "rhaenyra",
+        "prix": 36,
+        "obligatoire": true,
+        "depart": {
+          "x": 6800,
+          "y": 900
+        }
+      },
+      {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "taille": 3,
+        "cavalier": "Daemon Targaryen",
+        "joueur": "daemon",
+        "prix": 36,
+        "obligatoire": true,
+        "depart": {
+          "x": 3100,
+          "y": 4900
+        }
+      },
+      {
+        "id": "vermithor",
+        "nom": "Vermithor",
+        "taille": 4,
+        "cavalier": "Hugh le Marteau",
+        "joueur": "rhaenyra",
+        "prix": 64,
+        "obligatoire": false
+      },
+      {
+        "id": "aile-d-argent",
+        "nom": "Aile-d'Argent",
+        "taille": 4,
+        "cavalier": "Ulf le Blanc",
+        "joueur": "rhaenyra",
+        "prix": 64,
+        "obligatoire": false
+      },
+      {
+        "id": "fumee-des-mers",
+        "nom": "Fumée-des-Mers",
+        "taille": 2,
+        "cavalier": "Addam Velaryon",
+        "joueur": "rhaenyra",
+        "prix": 16,
+        "obligatoire": false
+      },
+      {
+        "id": "voleur-de-moutons",
+        "nom": "Voleur-de-Moutons",
+        "taille": 3,
+        "cavalier": "Orties",
+        "joueur": "daemon",
+        "prix": 36,
+        "obligatoire": false
+      }
+    ],
+    "verts": [
+      {
+        "id": "vhagar",
+        "nom": "Vhagar",
+        "taille": 5,
+        "cavalier": "Aemond Targaryen",
+        "joueur": "otto",
+        "prix": 100,
+        "obligatoire": false,
+        "a_confirmer": true
+      },
+      {
+        "id": "dreamfyre",
+        "nom": "Dreamfyre",
+        "taille": 3,
+        "cavalier": "Helaena Targaryen",
+        "joueur": "otto",
+        "prix": 36,
+        "obligatoire": false,
+        "a_confirmer": true
+      }
+    ]
+  },
+  "atouts": {
+    "_": "Otages, porte fêlée, espions… À venir : la page leur garde un onglet, vide pour le moment.",
+    "noirs": [],
+    "verts": []
+  }
+}

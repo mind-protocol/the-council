@@ -1,0 +1,192 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 38,
+  "phase": "assaut",
+  "moment": "Troisième jour, le soir — treizième heure",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T17:04:22.503Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "n-armes-2",
+        "nom": "Hommes d'armes des Frey",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Frey (proposition)",
+        "position": {
+          "x": 3610,
+          "y": 1255,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 181,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3610,
+        "y": 1255,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 181,
+          "distance_texte": "200 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : la reine a retenu l'escalade des Lamarck jusqu'à la nuit noire et à une nouvelle flamme de Syrax, et la reine Alicent demande la trêve de la nuit. Les Frey ne montent pas seuls de jour : les deux cents du mur retirent les échelles à couvert des maisons les plus proches, hors des tirs, et attendent. À la flamme de la reine, ils montent d'un seul élan à l'est de la barbacane, en même temps que les Lamarck au sud, pour couper la garnison en deux. Les deux cents des barricades restent face à la foule, sans la frapper.",
+      "condition": "Si un pied est déjà pris sur le mur à l'arrivée de l'ordre : le tenir, s'y barricader, prévenir la reine. Sinon redescendre. Pas de flamme, pas d'escalade. Ne pas tirer le premier. Si la foule charge les barricades : la contenir d'abord. À la montée : deux élans rejetés ou cinquante hommes perdus, revenir à couvert. Quartier à qui se rend ; ni feu ni pillage ; aucun mal au roi ni aux siens.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n-archers-1",
+        "nom": "Archers des Nerbosc",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Nerbosc (proposition)",
+        "position": {
+          "x": 3424,
+          "y": 1527,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le puits du Crochet",
+            "id": "puits-crochet",
+            "distance_m": 56,
+            "distance_texte": "60 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Crochet — 60 m au nord-est de : Le puits du Crochet"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Cesser le tir, garder les flèches pour l'escalade de nuit",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3424,
+        "y": 1527,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le puits du Crochet",
+          "id": "puits-crochet",
+          "distance_m": 56,
+          "distance_texte": "60 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le Crochet — 60 m au nord-est de : Le puits du Crochet"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-donjon",
+        "nom": "Garnison du Donjon Rouge"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Cinq heures de flèches restent et l'escalade est remise à la nuit, à la flamme de Syrax. Cesser les volées, rester aux toits, repérer de jour les créneaux et les escaliers de la barbacane et du mur de l'est. À la flamme : tirer sur le haut de la barbacane et du mur de l'est pour couvrir la montée des Frey, et lever le tir dès que les nôtres touchent le haut.",
+      "condition": "Avant la flamme, ne tirer que sur une sortie de la garnison ou sur des engins qu'on tourne contre les nôtres. Ne jamais tirer sur la foule ni sur une bannière blanche. Si la reine accorde la trêve : arcs débandés jusqu'à nouvel ordre.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n-armes-1",
+        "nom": "Hommes d'armes de Daemon",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "Daemon Targaryen, quand il est à pied",
+        "position": {
+          "x": 3530,
+          "y": 1295,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 121,
+            "distance_texte": "100 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 100 m au nord-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Fixer la barbacane par une fausse attaque bruyante à la brèche",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3530,
+        "y": 1295,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 121,
+          "distance_texte": "100 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le Donjon Rouge — 100 m au nord-est de : Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-donjon",
+        "nom": "Garnison du Donjon Rouge"
+      },
+      "axe": null,
+      "quand": "au signal convenu",
+      "but": "D'ici la nuit : rester hors des assommoirs, reposer les hommes, faire manger. À la flamme de Syrax, quand Lamarck et Frey montent : grand bruit à la brèche, trompes, cris, pavois poussés sous la voûte, pour retenir à la barbacane les défenseurs qui iraient aux échelles. N'entrer vraiment que si les escaliers se dégarnissent ou si les Frey ouvrent par le haut ; alors prendre la barbacane et s'y arrêter.",
+      "condition": "Pas de flamme, pas d'attaque. Ne pas s'engager sous les assommoirs tant qu'ils sont servis. Trente hommes perdus sans gain : cesser et reprendre le couvert. Si la garnison sort par la brèche : la recevoir et la refouler. Quartier à qui se rend ; ni feu ni pillage ; aucun mal au roi ni aux siens.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

@@ -77,7 +77,20 @@ Le compte ne démarre que lorsqu'un corbeau part réellement : il faut un ordre 
 10. **Horloges** : corbeau, Vhagar, fatigue, heure du jour.
 11. **Écrire l'état**, puis **rendre les comptes rendus** (chapitre 16).
 
-Un pion sans ordre nouveau poursuit son ordre précédent. Un pion sans aucun ordre tient sa position et se défend.
+Un pion sans ordre nouveau poursuit son ordre précédent.
+
+**Le lieutenant.** Un siège peut être le lieutenant d'un autre (Daemon, pour la reine). Il n'a alors plus de troupes à lui : le chef comme le lieutenant peuvent donner un ordre à toute troupe de leurs deux commandements. Le lieutenant s'occupe des troupes que le chef laisse sans rien à faire. Pour une même troupe, l'ordre du chef passe toujours avant celui du lieutenant, y compris un ordre du chef encore en cours et non accompli ; l'initiative des capitaines ne joue que pour les troupes qu'aucun des deux n'a ordonnées.
+
+**L'initiative des capitaines.** Une troupe n'attend pas les bras croisés qu'on lui écrive. Quand son ordre est accompli, devenu sans objet, ou qu'elle n'en a aucun, son capitaine agit de lui-même, dans l'esprit du **but** de son dernier ordre et du plan d'assaut, avec ce qu'il voit. À chaque tour, l'arbitre choisit pour elle, dans cet ordre de préférence :
+
+1. **Pousser.** L'obstacle devant elle vient de céder (porte enfoncée, brèche, mur pris, barricade emportée) ou l'ennemi qui lui faisait face a reculé, s'est débandé ou est parti : elle avance et prend le terrain libéré, jusqu'au prochain obstacle défendu ou jusqu'à l'objectif suivant du plan.
+2. **Soutenir.** Une troupe amie se bat à portée de voix (200 m), ou dans le même lieu du château : elle la rejoint, la relève si elle est épuisée, ou la couvre de ses traits.
+3. **Poursuivre.** Un ennemi en déroute passe à sa portée : elle le poursuit dans son secteur, sans en sortir.
+4. **Se garder.** Rien de tout cela : elle se met en défense, se repose par moitiés, envoie des coureurs voir ce qu'il y a devant, et rend compte de ce qu'ils ont vu.
+
+Elle ne reste immobile que si son ordre le dit (« tenir », « garder », « ne pas bouger », une `condition` qui l'interdit), si elle est épuisée ou ébranlée, ou si elle ignore tout de ce qui se passe (sous terre, coupée de tout).
+
+Bornes : l'initiative ne mène jamais plus loin que le secteur voisin ou le lieu voisin du château ; elle ne contredit jamais un ordre écrit ni sa `condition` ; elle ne relance pas un assaut qui vient d'être repoussé ; elle n'engage ni la reine, ni un chef de siège, ni un dragon (un dragonnier sans ordre se tient hors de portée des engins et garde sa bête). L'audace dépend de la troupe : sur 2d6 + `experience`, **8 ou plus** elle pousse ou soutient franchement ; en dessous, elle fait la même chose à moitié (elle avance d'un lieu et s'arrête, n'envoie qu'un détachement) ; les levées et les troupes qui ont perdu plus du tiers des leurs ne font que se garder. Cela vaut pour les deux camps. Le compte rendu dit toujours qu'une troupe a agi **de sa propre initiative**, et pourquoi.
 
 ## 5. Le mouvement
 
@@ -111,9 +124,11 @@ Un pion qui tire désigne une cible à portée et en vue. Jet : 2d6 + force de t
 | Total | Effet sur la cible |
 |---|---|
 | 6 ou moins | Rien |
-| 7–8 | 2 % de pertes |
-| 9–10 | 4 % de pertes ; elle attaque à −1 ce tour |
-| 11+ | 6 % de pertes ; test de moral |
+| 7–8 | 3 % de pertes |
+| 9–10 | 6 % de pertes ; elle attaque à −1 ce tour |
+| 11+ | 9 % de pertes ; test de moral |
+
+Les pertes se comptent sur **les hommes réellement exposés au tir** (ceux qui sont au mur, sur l'échelle, dans la rue battue), pas sur tout le pion : `--exposes N`.
 
 Les archers ont de quoi tirer douze tours ; ensuite il faut un tour au camp ou au train.
 
@@ -137,13 +152,13 @@ Un combat oppose les pions au contact sur un même passage. Il se résout une fo
 
 | Rapport | Moins de 0,4 | 0,4 à 0,8 | 0,8 à 1,25 | 1,25 à 1,75 | 1,75 à 2,5 | 2,5 à 3,5 | 3,5 et plus |
 |---|---|---|---|---|---|---|---|
-| Colonne | Échec d'office (R, pertes 20/2) | 1:2 | 1:1 | 3:2 | 2:1 | 3:1 | 4:1 |
+| Colonne | Échec d'office (R, pertes 40/4) | 1:2 | 1:1 | 3:2 | 2:1 | 3:1 | 4:1 |
 
-**Étape 3 — Les modificateurs au jet** (ils s'additionnent, bornés à −4 et +4) :
+**Étape 3 — Les modificateurs au jet** (ils s'additionnent, sans plafond vers le haut : un assaut bien entouré vaut tout ce qu'il a réuni. **Vers le bas, le total ne descend pas sous −4** : un assaut mal engagé reste jouable. La table se lit « 2 ou moins » et « 12 ou plus » aux extrêmes) :
 
 | Circonstance | Modificateur |
 |---|---|
-| Défenseur sur un rempart attaqué à l'échelle | −3 |
+| Défenseur sur un rempart attaqué à l'échelle | −2 |
 | Défenseur derrière une barricade ou dans une porte | −2 |
 | Attaque en montée, ou depuis un bateau | −1 |
 | Qualité : par point d'écart en faveur de l'attaquant | +1 (−1 dans l'autre sens) |
@@ -161,13 +176,13 @@ Un combat oppose les pions au contact sur un même passage. Il se résout une fo
 
 | 2d6 | 1:2 | 1:1 | 3:2 | 2:1 | 3:1 | 4:1 et plus |
 |---|---|---|---|---|---|---|
-| 2 ou moins | 20/2 R | 15/3 R | 15/4 R | 12/5 R | 10/5 B | 8/6 B |
-| 3–4 | 15/3 R | 12/4 R | 12/5 B | 10/6 B | 8/8 B | 6/10 P |
-| 5–6 | 12/4 R | 10/5 B | 10/6 B | 8/8 P | 6/10 P | 5/12 P |
-| 7 | 10/5 B | 10/6 B | 8/8 P | 6/10 P | 5/12 P | 4/15 P+ |
-| 8–9 | 10/6 B | 8/8 P | 6/10 P | 5/12 P | 4/15 P+ | 3/18 P+ |
-| 10–11 | 8/8 P | 6/10 P | 5/12 P+ | 4/15 P+ | 3/18 E | 2/20 E |
-| 12 ou plus | 6/10 P | 5/12 P+ | 4/15 P+ | 3/18 E | 2/20 E | 2/25 E |
+| 2 ou moins | 40/4 R | 30/6 R | 30/8 R | 24/10 R | 20/10 B | 16/12 B |
+| 3–4 | 30/6 R | 24/8 R | 24/10 B | 20/12 B | 16/16 B | 12/20 P |
+| 5–6 | 24/8 R | 20/10 B | 20/12 B | 16/16 P | 12/20 P | 10/24 P |
+| 7 | 20/10 B | 20/12 B | 16/16 P | 12/20 P | 10/24 P | 8/30 P+ |
+| 8–9 | 20/12 B | 16/16 P | 12/20 P | 10/24 P | 8/30 P+ | 6/36 P+ |
+| 10–11 | 16/16 P | 12/20 P | 10/24 P+ | 8/30 P+ | 6/36 E | 4/40 E |
+| 12 ou plus | 12/20 P | 10/24 P+ | 8/30 P+ | 6/36 E | 4/40 E | 4/50 E |
 
 | Effet | Sens |
 |---|---|
@@ -177,11 +192,11 @@ Un combat oppose les pions au contact sur un même passage. Il se résout une fo
 | **P+** Percée | Le défenseur perd le passage et teste son moral à −2 |
 | **E** Enfoncé | Le défenseur est en déroute sans test |
 
-Les pertes comptent tués et hors de combat ; un tiers sont des morts. Un chef nommé à l'avant est touché sur un double 1 de son camp ou un double 6 du camp adverse : jette 1d6, 1–2 tué, 3–4 blessé et hors de combat, 5–6 égratigné.
+Les pertes comptent tués et hors de combat ; la moitié sont des morts. Un chef nommé à l'avant est touché sur un double 1 de son camp ou un double 6 du camp adverse : jette 1d6, 1–2 tué, 3–4 blessé et hors de combat, 5–6 égratigné.
 
-**Prendre un passage.** Chaque P vaut un cran, chaque P+ deux, un défenseur ébranlé en cède un de plus. Au troisième cran, le défenseur est chassé du passage : il se replie en ordre dans le secteur voisin de son choix, et l'attaquant entre. Un R ou un tour sans combat rend un cran au défenseur.
+**Prendre un passage.** Chaque P vaut un cran, chaque P+ deux, un défenseur ébranlé en cède un de plus. Au troisième cran, le défenseur est chassé du passage : il se replie en ordre dans le secteur voisin de son choix, et l'attaquant entre. Un R rend un cran au défenseur. **Les crans restent acquis tant que l'attaquant tient le terrain gagné**, même un tour sans combat ; il n'en rend un que s'il lâche ce terrain (`fin-de-tour --terrain-lache`).
 
-**Poursuite.** Une troupe en déroute qui n'a pas d'issue se rend. Si elle en a une, elle perd encore 10 % si l'ennemi la poursuit avec des chevaliers ou un dragon.
+**Poursuite.** Une troupe en déroute qui n'a pas d'issue se rend. Si elle en a une, elle perd encore 20 % si l'ennemi la poursuit avec des chevaliers ou un dragon.
 
 ## 8. Portes, remparts, barricades
 
@@ -196,9 +211,9 @@ Les pertes comptent tués et hors de combat ; un tiers sont des morts. Un chef n
 
 Un pion qui sert le bélier subit le tir du rempart à +2.
 
-**L'escalade** demande des échelles. C'est un combat du chapitre 7 avec le modificateur −3. Un rempart sans défenseur se franchit en un tour sans combat.
+**L'escalade** demande des échelles. C'est un combat du chapitre 7 avec le modificateur −2. Un rempart sans défenseur se franchit en un tour sans combat.
 
-**Une barricade** se monte en un tour par un pion ou par la milice. Elle se détruit en la prenant, ou par le feu.
+**Une barricade** se monte en un tour entier par un pion ou par la milice, qui ne fait rien d'autre ce tour-là. Elle ne se monte ni ne se refait **au contact de l'ennemi** : il faut un passage en arrière, hors de la mêlée. Étayer une porte ou combler une voûte obéit à la même règle. Elle se détruit en la prenant, ou par le feu. Brûlée par un dragon dans les murs, elle coûte le prix du feu (chapitre 9).
 
 ## 9. Les dragons
 
@@ -206,7 +221,7 @@ Un pion qui sert le bélier subit le tir du rempart à +2.
 
 **Endurance.** Chaque action lourde coûte 1 point d'endurance. À 0, le dragon doit se poser et se reposer deux tours entiers pour récupérer 2 points. Un dragon qui se nourrit (deux tours, posé, près de bétail) récupère tout.
 
-**Les scorpions.** Chaque batterie à moins de 350 m tire sur un dragon qui agit bas (brûler, supprimer, intimider, se poser). Jet : 2d6 + (engins ÷ 2) − taille du dragon.
+**Les scorpions.** Chaque batterie à moins de 350 m tire sur un dragon qui agit bas (brûler, supprimer, intimider, se poser). Jet : 2d6 + (engins ÷ 2) − la moitié de la taille du dragon (arrondie au-dessus). **Les scorpions tirent avant que l'action basse ne prenne effet.**
 
 | Circonstance | Modificateur |
 |---|---|
@@ -217,14 +232,15 @@ Un pion qui sert le bélier subit le tir du rempart à +2.
 
 | Total | Effet |
 |---|---|
-| 10 ou moins | Manqué |
-| 11–12 | 1 blessure |
-| 13+ | 2 blessures |
+| 6 ou moins | Manqué |
+| 7–8 | Le dragon rompt : son action basse échoue (l'endurance reste dépensée), sans blessure |
+| 9–10 | 1 blessure |
+| 11+ | 2 blessures |
 | Double 6 naturel | En plus : le cavalier est touché (1d6 : 1–2 tué, 3–4 blessé, 5–6 indemne) |
 
 **Blessures.** Chaque blessure retire 1 à l'endurance maximale et 1 au feu. Un dragon qui a autant de blessures que sa taille est abattu, ou s'enfuit et ne revient pas (au choix de l'arbitre selon l'endroit). Un dragon dont le cavalier meurt en vol devient incontrôlable : il attaque ce qui l'a blessé, puis s'éloigne.
 
-**Supprimer une défense.** Le dragon passe ; la batterie ou le pion sur le rempart visé ne tire pas et ne compte pas ce tour (jet 2d6 + feu : 8+). La batterie est détruite sur 11+.
+**Supprimer une défense.** Le dragon passe ; la batterie ou le pion sur le rempart visé ne tire pas et ne compte pas ce tour (jet 2d6 + feu : 10+). La batterie est détruite sur 13+.
 
 **Brûler un point.**
 
@@ -236,7 +252,13 @@ Un pion qui sert le bélier subit le tir du rempart à +2.
 | Navire à quai, escadre | 1d6 nefs perdues ; test de moral |
 | Bâtiment, quartier | Le secteur prend feu au niveau 2 |
 
-**Intimider sans brûler.** Le dragon passe bas et rugit. Toute troupe de qualité 1 ou 2 en dessous teste son moral. Donne +1 au combat ami. Ne met pas le feu.
+**Le prix du feu dans les murs.** Chaque fois qu'un dragon brûle une troupe dans les rues ou sur un rempart, une barricade, un bâtiment ou un quartier **à l'intérieur des remparts** :
+- le secteur **monte d'un niveau de feu**, même s'il brûle déjà (au moins le niveau de la table ci-dessus). Un premier feu donne des foyers ; un second dans le même secteur donne l'incendie : le secteur devient infranchissable et toute troupe qui s'y trouve sort ou perd 10 %, **les amis comme les ennemis** ;
+- la colère du secteur prend **+1 de plus**, contre le camp du dragon, en sus de la colère due au niveau de feu (chapitre 11).
+
+Un dragon peut donc appuyer un assaut une fois par secteur ; le brûler deux fois ferme le passage à ses propres hommes. Hors les murs, seule la table s'applique.
+
+**Intimider sans brûler.** Le dragon passe bas et rugit. Toute troupe de **qualité 1** en dessous teste son moral ; derrière un rempart ou une barricade, elle teste à +2 au lieu de +1. Donne +1 au combat ami **si le dragon reste bas tout le tour** : il essuie alors le tir des scorpions à portée. Ne met pas le feu.
 
 **Duel de dragons.** Chacun : 2d6 + (2 × taille) + expérience − blessures. Plusieurs dragons contre un : on prend le meilleur et on lui ajoute la taille de chaque autre. Les blessures du camp nombreux vont au meilleur.
 
@@ -251,11 +273,11 @@ Un pion qui sert le bélier subit le tir du rempart à +2.
 
 Un dragon abattu au-dessus de la ville tombe dans un secteur tiré au hasard parmi les voisins : feu de niveau 2 et colère +2. Son cavalier survit sur 10+.
 
-**Dragon posé.** Il ne peut être attaqué que par une troupe au contact : elle perd 15 % et inflige 1 blessure sur 10+ (8+ si le cavalier est à terre).
+**Dragon posé.** Une troupe au contact peut l'attaquer : elle perd 15 % et inflige 1 blessure sur 10+ (8+ si le cavalier est à terre). D'autres dragons peuvent aussi fondre sur lui : c'est un duel, où l'assaillant prend **+2 de surprise la première fois seulement, et seulement si le dragon posé n'est pas gardé** (ni batterie amie à moins de 350 m, ni veille ordonnée). **Les batteries amies à moins de 350 m tirent sur les assaillants** avant le duel.
 
 ## 10. Le moral
 
-**Quand tester** : effet R ou P+ subi ; effet P subi avec des pertes cumulées au-delà de la moitié du seuil de rupture ; pertes cumulées au-delà du seuil de rupture (alors à chaque tour) ; feu de dragon reçu ; chef tué ou pris ; voisin en déroute à vue ; manteaux d'or qui voient Daemon en personne leur parler ou les charger.
+**Quand tester** : effet R ou P+ subi ; effet P subi avec des pertes cumulées au-delà de la moitié du seuil de rupture ; pertes cumulées au-delà du seuil de rupture (alors à chaque tour) ; feu de dragon reçu ; chef tué ou pris ; voisin en déroute à vue (**un seul test par tour**, et seulement si le voisin qui fuit est de qualité égale ou supérieure à celle de la troupe : une milice qui lâche n'emporte pas le Guet) ; manteaux d'or qui voient Daemon en personne leur parler ou les charger.
 
 **Le test** : 2d6, réussi si le total est inférieur ou égal au moral actuel.
 
@@ -272,7 +294,7 @@ Un dragon abattu au-dessus de la ville tombe dans un secteur tiré au hasard par
 |---|---|
 | Réussi | Rien |
 | Raté de 1 à 3 | **Ébranlé** : recule d'un passage, moral −1, n'attaque pas au prochain tour |
-| Raté de 4 ou plus | **Déroute** : fuit vers son issue, moral −3, ne combat plus tant qu'il n'est pas rallié |
+| Raté de 4 ou plus | **Déroute** : fuit vers son issue, moral −3, ne combat plus tant qu'il n'est pas rallié. **Une troupe qui n'a encore perdu personne ne part pas en déroute : elle n'est qu'ébranlée** |
 
 **Rallier** : un chef nommé au contact, hors de vue de l'ennemi, un tour entier, puis test de moral réussi.
 
@@ -328,7 +350,9 @@ La somme des colères en fin de partie pèse dans la victoire (chapitre 15).
 
 ## 13. Commandement et brouillard
 
-**On ne commande pas toutes les heures.** En approche, un siège donne jusqu'à cinq ordres par tour, sans délai : on a le temps de se parler. En assaut, il n'en donne que **deux par tour**, et un ordre n'existe pour une troupe qu'à l'instant où il lui parvient. Les limites se lisent dans `echelles/ville.json` (`phases.<phase>.limite_ordres`) et valent pour les deux camps.
+**Le tour d'assaut ne dure pas toujours une heure** (réglage pour les parties à venir, actif seulement si `regles.json` porte `phases.assaut.pas_variable`). Quand personne ne se bat ni ne va se battre dans l'heure, l'arbitre annonce une accalmie de deux, trois ou six heures : le tour suivant couvre ce temps d'un coup, les trajets se comptent sur toute sa durée, et il s'arrête au premier contact. Dès qu'on se bat, on revient à l'heure.
+
+**On ne commande pas toutes les heures.** En approche, un siège donne jusqu'à cinq ordres par tour, sans délai : on a le temps de se parler. En assaut, il n'en donne que **quatre par tour** (deux jusqu'au tour 22, trois jusqu'au tour 55 ; réglages des 5 et 6 décembre), et un ordre n'existe pour une troupe qu'à l'instant où il lui parvient. Les limites se lisent dans `echelles/ville.json` (`phases.<phase>.limite_ordres`) et valent pour les deux camps. **Un lieutenant a la même limite que son chef. Un siège qui commande seul tout son camp, sans lieutenant (Otto), a droit à moitié plus, arrondi au-dessus : six ordres par tour d'assaut, huit en approche** (`ordres_sans_lieutenant`, réglage du 6 décembre).
 
 **Le plan d'assaut.** Avant le premier tour d'assaut, la partie passe par une phase `plan` (un tour, sans durée) : chaque siège rend un plan, **un ordre par unité, sans plafond**, avec objectif, axe, moment ou signal de départ, et consigne en cas d'échec (le champ condition). Le plan nomme aussi les **signaux convenus** (trompe, bannière, feu de dragon) et ce que chacun déclenche. Pendant l'assaut, **une unité sans ordre nouveau suit son plan** : elle part au moment ou au signal écrit, poursuit vers son objectif, et applique sa consigne d'échec. L'arbitre ouvre la phase `plan` quand l'approche est finie, puis la phase `assaut`.
 
@@ -466,3 +490,18 @@ L'historique des réglages faits avant la première partie. Les décisions prise
 - Ce qui se comptait en heures a été doublé en tours pour garder la même durée : délais du corbeau et de Vhagar, repos et repas des dragons, flèches des archers, préparation et test de fuite, feu (un jet tous les deux tours), apaisement d'un quartier.
 - Ce qui s'accélère avec le combat, à surveiller en jeu : un dragon fait une action lourde par heure et non plus par deux heures ; la fatigue monte d'un point par heure de combat.
 - Le mouvement se calcule sur une heure : une colonne fait en un tour la moitié du chemin d'avant.
+
+**Réglage du 5 décembre, à partir du tour 41** (décision prise à la table) : le tour d'assaut dure deux heures. L'arbitre résout deux passes d'une heure à la suite ; ce que le livret compte par tour d'assaut se compte par heure ; la limite reste de trois ordres par siège et par tour (quatre à partir du tour 56 : réglage du 6 décembre ci-dessous). Le tour s'arrête après la première heure si un assaut est repoussé avec des pertes sérieuses, si un passage tombe, ou si la reine, un chef ou un dragon est en péril. Raison : trente tours d'une heure faisaient une partie épuisante.
+
+**Réglage du 6 décembre, à partir du tour 56** (décision prise à la table) : en assaut, un siège donne **quatre ordres par tour** au lieu de trois, pour les deux camps. Raison : tout se joue désormais dans l'enceinte du Donjon Rouge, où les troupes sont à portée de voix et un messager met quelques minutes ; et le tour dure deux heures depuis le tour 41, si bien que trois ordres ne laissaient commander que moitié moins souvent qu'avant.
+
+**Réglages du 5 décembre** (décision de la joueuse, en cours de partie, à partir du tour 22) :
+- Combat : les modificateurs au jet ne sont plus bornés à −4 et +4. Raison : le plafond effaçait la différence entre un bon plan et un plan complet (relève, appui, flanc et dragon réunis faisaient +6, comptés +4).
+- Dragons : le feu dans les murs a un prix écrit (le secteur monte d'un niveau à chaque feu, colère +1 de plus contre le camp du dragon). Raison : le +2 du dragon qui brûle n'avait pour frein que le jugement de l'arbitre.
+
+**Réglages après la première partie** (6 décembre ; analyse dans `analyse/partie-1.md`). Constat : 13 combats en 69 tours, 6 % de pertes chez l'assaillant, des déroutes en chaîne sans un coup, aucun dragon blessé par un scorpion, aucune progression dans les combats de lieu du château. Chiffres calculés, non éprouvés en partie.
+- Dragons : l'intimidation ne fait tester que la qualité 1 (avant : 1 et 2), à +2 derrière un mur ; son +1 au combat demande de rester bas sous les scorpions. Supprimer : 10+ et destruction à 13+ (avant : 8+ et 11+). Dragon posé attaqué par des dragons : +2 la première fois et s'il n'est pas gardé ; les batteries voisines tirent sur les assaillants.
+- Scorpions : on retranche la moitié de la taille (avant : la taille) ; 7–8 le dragon rompt, 9–10 une blessure, 11+ deux (avant : 11–12 et 13+). Ils tirent avant l'action basse.
+- Pertes : table de combat doublée ; tir à 3, 6 et 9 % des hommes exposés (avant : 2, 4, 6 % du pion) ; poursuite à 20 % (avant : 10) ; la moitié des pertes sont des morts (avant : un tiers).
+- Assaut : échelle à −2 (avant : −3) ; le total des malus ne descend pas sous −4 ; les crans restent acquis tant que l'attaquant tient le terrain ; une barricade coûte un tour entier et ne se monte pas au contact.
+- Moral : une troupe intacte ne peut être qu'ébranlée ; un voisin en déroute ne fait tester qu'une fois par tour, et seulement s'il est de qualité égale ou supérieure.

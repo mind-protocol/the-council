@@ -1,0 +1,358 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 33,
+  "phase": "assaut",
+  "moment": "Troisième jour, l'après-midi — huitième heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-05T16:35:14.736Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Rhaenyra Targaryen",
+        "position": {
+          "x": 6499,
+          "y": 765,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 1773,
+            "distance_texte": "1,8 km",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,8 km à l'est de : Le mole royal"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Donner le signal de l'assaut général",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 5200,
+        "y": 1500,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "baie",
+          "nom": "La baie de la Néra"
+        },
+        "repere": {
+          "nom": "Le quai royal",
+          "distance_m": 718,
+          "distance_texte": "700 m",
+          "direction": "au nord-est"
+        },
+        "texte": "La baie de la Néra — 700 m au nord-est de : Le quai royal"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 1493,
+        "duree_h": 0.01,
+        "distance_texte": "1,5 km",
+        "duree_texte": "1 min",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 6499,
+          "y": 765,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 1773,
+            "distance_texte": "1,8 km",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,8 km à l'est de : Le mole royal"
+        },
+        "arrivee": {
+          "x": 5200,
+          "y": 1500,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai royal",
+            "distance_m": 718,
+            "distance_texte": "700 m",
+            "direction": "au nord-est"
+          },
+          "texte": "La baie de la Néra — 700 m au nord-est de : Le quai royal"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [6499, 765], [5200, 1500]
+        ]
+      },
+      "quand": "immédiatement",
+      "but": "Revenir haut au-dessus de la baie, en vue de la ville, et donner d'un jet de flamme en plein ciel le signal de l'assaut général sur le Donjon Rouge : les échelles de ser Alfred Broome, le bélier et les arcs du prince, les dragons partent à cette flamme",
+      "condition": "Rester haut et à plus de 350 m de tout rempart ; la flamme donnée, repartir vers le large à l'est sans suivre le combat",
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "le chef en personne : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "aile-d-argent",
+        "nom": "Aile-d'Argent",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Ulf le Blanc",
+        "position": {
+          "x": 3652,
+          "y": 1211,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 180,
+            "distance_texte": "200 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Donjon Rouge — 200 m au sud-ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "intimider",
+        "libelle": "Intimider sans brûler",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3432,
+        "y": 1224,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-donjon",
+        "nom": "Garnison du Donjon Rouge"
+      },
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 220,
+        "duree_h": 0,
+        "distance_texte": "200 m",
+        "duree_texte": "moins d'une minute",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 3652,
+          "y": 1211,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 180,
+            "distance_texte": "200 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Donjon Rouge — 200 m au sud-ouest de : Le sommet d'Aegon"
+        },
+        "arrivee": {
+          "x": 3432,
+          "y": 1224,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [3652, 1211], [3432, 1224]
+        ]
+      },
+      "quand": "au signal convenu",
+      "but": "À la flamme de Syrax, passer bas et sans brûler sur la courtine et la barbacane du Donjon Rouge, juste devant les échelles, pour que la garnison lâche pied",
+      "condition": "Pas une flamme sur le château ; une ou deux passes, puis reprendre de la hauteur ; remonter si un trait la touche ; si l'ordre arrive après la flamme, passer aussitôt",
+      "transmission": {
+        "mode": "signal",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "au signal convenu : part sans délai si le signal est donné et peut être perçu (le MJ en juge)",
+        "points": []
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "vermithor",
+        "nom": "Vermithor",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Hugh le Marteau",
+        "position": {
+          "x": 3607,
+          "y": 1183,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 180,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "chasser-dragon",
+        "libelle": "Chasser un dragon adverse",
+        "libre": false,
+        "lourd": true
+      },
+      "lieu": {
+        "x": 3432,
+        "y": 1224,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-vhagar",
+        "nom": "Vhagar"
+      },
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 180,
+        "duree_h": 0,
+        "distance_texte": "200 m",
+        "duree_texte": "moins d'une minute",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 3607,
+          "y": 1183,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 180,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+        },
+        "arrivee": {
+          "x": 3432,
+          "y": 1224,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [3607, 1183], [3432, 1224]
+        ]
+      },
+      "quand": "au signal convenu",
+      "but": "À la flamme de Syrax, repiquer sur Vhagar à terre dans la grande cour du Donjon Rouge, pour l'achever ou l'empêcher de défendre la porte pendant que le bélier et les échelles donnent",
+      "condition": "Une passe sur Vhagar seul, jamais sur Maegor, les appartements ni les tours ; reprendre de la hauteur aussitôt ; rompre s'il est touché ; ne pas brûler la barbacane où montent les nôtres ; si l'ordre arrive après la flamme, piquer aussitôt",
+      "transmission": {
+        "mode": "signal",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "au signal convenu : part sans délai si le signal est donné et peut être perçu (le MJ en juge)",
+        "points": []
+      },
+      "porte_ordre": null
+    }
+  ]
+}

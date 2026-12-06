@@ -1,0 +1,193 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 33,
+  "phase": "assaut",
+  "moment": "Troisième jour, l'après-midi — huitième heure",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T16:32:36.177Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "voleur-de-moutons",
+        "nom": "Voleur-de-Moutons",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Orties",
+        "position": {
+          "x": 3605,
+          "y": 1205,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 174,
+            "distance_texte": "150 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Rompre, se poser au camp du nord et souffler",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3150,
+        "y": 5250,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 2238,
+          "distance_texte": "2,2 km",
+          "direction": "au nord"
+        },
+        "texte": "La plaine du nord — 2,2 km au nord de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : Vhagar est à terre et ne vole plus, et Voleur-de-Moutons est à bout de souffle. Un dragon épuisé qui pique encore sous huit scorpions est un dragon perdu, et il est irremplaçable. Quitter le ciel du château par le nord, haut, hors de portée des engins, se poser derrière les chariots du camp du nord auprès des capitaines, boire, manger, souffler une heure ou deux. Elle reviendra fraîche pour ce que la reine voudra.",
+      "condition": "Si la reine ordonne autre chose, la reine prime. Si elle est déjà engagée dans une passe avec Vermithor, la finir, remonter, puis venir se poser : pas de seconde passe. Ne se poser ni dans la ville ni près de la Fosse (Dreamfyre).",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n-archers-1",
+        "nom": "Archers des Nerbosc",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Nerbosc (proposition)",
+        "position": {
+          "x": 3424,
+          "y": 1527,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le puits du Crochet",
+            "id": "puits-crochet",
+            "distance_m": 56,
+            "distance_texte": "60 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Crochet — 60 m au nord-est de : Le puits du Crochet"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Tirer sur les servants des scorpions du château quand nos dragons piquent, et alors seulement",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3500,
+        "y": 1400,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le coude de la Geôle",
+          "id": "coude-geole",
+          "distance_m": 113,
+          "distance_texte": "100 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le Crochet — 100 m au nord-est de : Le coude de la Geôle"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-scorpions-donjon",
+        "nom": "Scorpions du Donjon Rouge"
+      },
+      "axe": null,
+      "quand": "quand la condition est remplie",
+      "but": "Fait nouveau : la trêve est rompue, la reine fait achever Vhagar et les huit scorpions tirent ensemble sur le premier dragon qui pique. Protéger nos dragons : glisser les meilleures bandes, par les maisons de pierre, à moins de deux cents pas des engins de la courtine et de la cour (toits, lucarnes, vue plongeante), et dès qu'un des nôtres pique ou qu'un scorpion tire, abattre ou faire baisser la tête aux servants. Rien d'autre : ni la garnison aux créneaux si elle ne tire pas, ni Maegor, ni les tours. Flèches comptées.",
+      "condition": "Tant qu'aucun dragon ne pique et que le château ne tire pas : tir retenu, à couvert. Si Vhagar crache vers la rue ou si la garnison riposte en force : dans la pierre, puis reprendre. Ne jamais tirer quand un de nos dragons est dans la cour même. Pas d'assaut sans la flamme de Syrax.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n-armes-2",
+        "nom": "Hommes d'armes des Frey",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Frey (proposition)",
+        "position": {
+          "x": 3435,
+          "y": 918,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 28,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le marché aux poissons — Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "sommer",
+        "libelle": "Sommer ou parlementer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3344,
+        "y": 714,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La place des Entrepôts",
+          "id": "place-entrepots",
+          "distance_m": 30,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La place des Entrepôts"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-guet-gadoue",
+        "nom": "Guet de la porte de la Gadoue"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : Vhagar gît dans la cour, il ne volera plus, et la troupe des tours de la Gadoue flotte. Faire redire par les trois officiers du Guet, à voix haute, pour les hommes et non pour ser Gwayne seul : Vhagar est tombé, nul ne viendra, la garantie jurée tient ; quiconque sort sans armes est libre, nourri, et garde son manteau ; ser Gwayne sort avec les honneurs et son épée. Obtenir que les tours se vident ou se rendent sans un coup, pour ne plus avoir cinq cents hommes armés dans notre dos. Tenir voûte, escalier et rues pendant ce temps, à couvert.",
+      "condition": "Aucune menace, aucune arme tirée, la garantie n'est jamais retirée. Ceux qui sortent : désarmés, menés aux Vance au quartier de la mer. Si Gwayne fait tirer ou sort en armes : tenir la voûte et l'escalier avec les Lamarck, garder le quai, prévenir la reine par les barques. Si refus : se retirer, redire à la fin de l'heure.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

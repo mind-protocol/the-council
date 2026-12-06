@@ -19,7 +19,11 @@ const a = arguments_();
 const j = charger();
 const tour = nombre(a.tour, j.tour);
 const deux = String(tour).padStart(2, '0');
-const DUREE = j.phase === 'assaut' ? 60 : 720; // minutes
+// minutes ; en assaut, l'arbitre peut avoir allongé ce tour (partie.json, echelles.ville.duree_tour_heures)
+// sinon la durée réglée dans echelles/ville.json (phases.assaut.duree_tour_heures, à partir du tour duree_des_le_tour)
+const ASSAUT = lireOuNul('echelles/ville.json')?.phases?.assaut || {};
+const HEURES = Number(j.partie.echelles?.ville?.duree_tour_heures) || (tour >= (ASSAUT.duree_des_le_tour || 1) ? Number(ASSAUT.duree_tour_heures) || 1 : 1);
+const DUREE = j.phase === 'assaut' ? 60 * HEURES : 720;
 const CAPACITE = { ruelle: 70, rue: 140, porte: 120, artere: 290, quai: 290 };
 const L = [];
 const dire = (t = '') => L.push(t);
@@ -73,6 +77,7 @@ function sauts(de, vers) { // nombre de secteurs entre deux lieux, sans égard a
 
 // ------------------------------------------------------------------ où est celui qui ordonne
 const sieges = j.partie.sieges || {};
+const LIEUTENANTS = lireOuNul('echelles/' + (j.partie.echelle || 'ville') + '.json')?.lieutenants || {};
 function lieuDuChef(siege) {
   const nom = new RegExp(`\\b${siege}\\b`, 'i'); // « daemon » dans « Daemon Targaryen », « otto » dans « ser Otto Hightower »
   const p = j.verite.pions.find((x) => nom.test(x.cavalier || '')) || j.verite.pions.find((x) => nom.test(x.nom || '') && x.type === 'personne') || j.verite.pions.find((x) => nom.test(x.chef || ''));
@@ -93,7 +98,7 @@ for (const siege of Object.keys(sieges)) {
   feuilles++;
   const ordres = f.ordres || [];
   const ici = lieuDuChef(siege);
-  if (ordres.length > 5) dire(`**INVALIDE : ${ordres.length} ordres, cinq au plus.** Les cinq premiers comptent.`);
+  // (la limite d'ordres dépend de la phase et du siège : le serveur l'a déjà fait respecter en recevant la feuille)
   dire(`Celui qui ordonne se trouve à : ${ici || 'lieu inconnu (à toi de dire)'}.`);
   ordres.forEach((o, i) => {
     const ids = [].concat(o.unite?.id || o.qui || []).filter(Boolean);
@@ -108,7 +113,7 @@ for (const siege of Object.keys(sieges)) {
       const p = j.verite.pions.find((x) => x.id === id);
       if (!p) { dire(`- **INVALIDE : pion inconnu « ${id} »**`); continue; }
       const fp = fiche(j, p);
-      const aLui = sieges[siege].camp === 'verts' ? p.camp === 'verts' : p.joueur === siege;
+      const aLui = sieges[siege].camp === 'verts' ? p.camp === 'verts' : p.joueur === siege || LIEUTENANTS[siege] === p.joueur || LIEUTENANTS[p.joueur] === siege;      // un lieutenant et son chef commandent les troupes l'un de l'autre
       if (!aLui) dire(`- **INVALIDE : ${p.nom} n'obéit pas à ce siège** (camp ${p.camp}, joueur ${p.joueur || '—'})`);
       const etat = [p.effectif !== undefined ? `${p.effectif} hommes` : null, p.moral !== undefined ? `moral ${p.moral}` : null, p.fatigue ? `fatigue ${p.fatigue}` : null, p.etat && p.etat !== 'en ordre' ? p.etat : null, p.endurance !== undefined ? `endurance ${p.endurance}/${p.endurance_max}` : null, p.a_bord_de ? `à bord de ${p.a_bord_de}` : null].filter(Boolean).join(', ');
       dire(`- **${p.nom}** (${p.type}) à ${p.secteur}${etat ? ' — ' + etat : ''}`);

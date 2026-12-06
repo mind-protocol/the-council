@@ -1,0 +1,197 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 43,
+  "phase": "assaut",
+  "moment": "Troisième jour, la nuit — cinquième heure de la nuit, jusqu'à la mi-nuit (une heure seulement)",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T17:40:55.818Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "n-armes-1",
+        "nom": "Hommes d'armes de Daemon",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "Daemon Targaryen, quand il est à pied",
+        "position": {
+          "x": 3530,
+          "y": 1295,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 121,
+            "distance_texte": "100 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 100 m au nord-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Garder la trêve de la reine ; relever les hommes du mur et préparer en silence l'entrée de la mi-nuit",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3590,
+        "y": 1265,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 163,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-hightower",
+        "nom": "Hommes des Hightower"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "La reine a accordé la trêve jusqu'à la mi-nuit : on la tient, pas un trait, pas un coup. Fait nouveau : le bois est tombé, derrière ce n'est qu'un étai de pierres et de poutres, puis une barricade gardée. Cette heure sert à être prêts : cent hommes frais du gros montent sans bruit relever les soixante du mur, avec crocs, gaffes, haches, pavois et huis mouillés contre la poix. Sous ser Alfred, ils se tiennent à couvert, hors de l'axe de la porte. À la mi-nuit, sans reddition, c'est ser Alfred qui donne l'entrée, sur l'ordre de la reine : nous suivons.",
+      "condition": "Si le château tire, sort ou maçonne : la trêve est rompue par lui, le dire à ser Alfred et reprendre sur son ordre. Si le château ouvre ou hisse la bannière blanche : ne pas bouger, entrer en ordre derrière ser Alfred, quartier à tous, aucun mal au roi ni aux siens, ni pillage. Ne jamais se masser devant la porte sous les engins. Le gros reste devant la brèche, hors des assommoirs, et n'entre qu'aux trois sonneries longues. Si la relève ne peut monter sans bruit : laisser les soixante et tenir les cent au pied des échelles.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n-archers-1",
+        "nom": "Archers des Nerbosc",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Nerbosc (proposition)",
+        "position": {
+          "x": 3424,
+          "y": 1527,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le puits du Crochet",
+            "id": "puits-crochet",
+            "distance_m": 56,
+            "distance_texte": "60 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Crochet — 60 m au nord-est de : Le puits du Crochet"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Rester arcs débandés pendant la trêve ; se poster pour couvrir la tour côté barbacane dès la mi-nuit",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3580,
+        "y": 1270,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 155,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-hightower",
+        "nom": "Hommes des Hightower"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Tenir la trêve de la reine : aucun tir avant la mi-nuit. Pendant cette heure, cent des meilleurs arcs gagnent sans bruit les lucarnes qui voient le couronnement de la tour côté barbacane, ses meurtrières et le haut de la barbacane ; repérer à la lueur des braises où l'on sert poix, pierres et arbalètes. À la mi-nuit, si ser Alfred reprend l'attaque (trompe des Frey ou feu à la porte), tir lent et visé sur ces seuls points pour que nul n'y serve : une heure de flèches au plus, en garder deux pour l'aube.",
+      "condition": "Si le château rompt la trêve avant la mi-nuit (tir, sortie d'une tour contre le mur) : tirer aussitôt sur ceux qui sortent. Si la bannière blanche est hissée ou si le château ouvre : ne pas tirer du tout. Ne jamais tirer vers le bout de mur où sont les nôtres ; cesser net aux trois sonneries longues. Si rien ne se montre : garder les flèches.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n-armes-3",
+        "nom": "Hommes d'armes des Piper et des Vance",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Piper (proposition)",
+        "position": {
+          "x": 3455,
+          "y": 1515,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le carrefour des Cuisines",
+            "id": "carrefour-cuisines",
+            "distance_m": 69,
+            "distance_texte": "70 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Crochet — 70 m au sud-ouest de : Le carrefour des Cuisines"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Resserrer l'embuscade de la poterne de l'ouest pour l'heure de trêve : prendre vivants ceux qui sortent",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3360,
+        "y": 1240,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 32,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "Le Crochet — La place des Officiers"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-garde-royale",
+        "nom": "Garde Royale et escorte du roi"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Le château n'a envoyé ni septon ni dame : la trêve peut couvrir une sortie du roi ou des siens avant la mi-nuit. Les deux cents veillent ensemble cette heure-ci, sans torches ni bruit, en entente avec lord Celtigar : cent à cent pas de la poterne de l'ouest, cent en second rideau sur les rues qui en descendent vers le Crochet et le fleuve. Laisser sortir, refermer derrière, prendre vivants et sans mal tous ceux qui sortent, surtout litière, femmes, hommes pansés ou encapuchonnés. Prévenir aussitôt les capitaines et la reine.",
+      "condition": "Ne pas rompre la trêve : ne rien tenter contre la poterne ni le mur, ne pas tirer les premiers. Si c'est une sortie en force contre nous : tenir avec Celtigar, trompe, ne pas poursuivre dans la poterne. Si un parlementaire sort sous bannière blanche : le recevoir avec honneur et le mener à lord Celtigar pour la reine. Si rien n'est sorti à la mi-nuit : reprendre la veille par moitiés, relève toutes les heures.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

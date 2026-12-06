@@ -1,0 +1,366 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 26,
+  "phase": "assaut",
+  "moment": "Troisième jour, le lever du soleil — première heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-05T05:02:55.376Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Rhaenyra Targaryen",
+        "position": {
+          "x": 6499,
+          "y": 765,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 1773,
+            "distance_texte": "1,8 km",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,8 km à l'est de : Le mole royal"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Se tenir haut au-dessus du port",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4150,
+        "y": 330,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le mole des marchands",
+          "distance_m": 160,
+          "distance_texte": "150 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Le port et ses hangars — 150 m au nord-ouest de : Le mole des marchands"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 2389,
+        "duree_h": 0.02,
+        "distance_texte": "2,4 km",
+        "duree_texte": "1 min",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 6499,
+          "y": 765,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 1773,
+            "distance_texte": "1,8 km",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,8 km à l'est de : Le mole royal"
+        },
+        "arrivee": {
+          "x": 4150,
+          "y": 330,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole des marchands",
+            "distance_m": 160,
+            "distance_texte": "150 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le port et ses hangars — 150 m au nord-ouest de : Le mole des marchands"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [6499, 765], [4150, 330]
+        ]
+      },
+      "quand": "immédiatement",
+      "but": "Venir haut au-dessus de l'escadre du centre, devant le port, pour avoir lord Corlys, les deux bandes de Lamarck et Vermithor à la voix de la reine pendant la négociation",
+      "condition": "Rester haut et à plus de 350 m de la Gadoue et de tout rempart ; ne pas se poser ; si Vhagar reparaît ou si un engin tire, filer vers le large à l'est",
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "le chef en personne : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "escadre-2",
+        "nom": "Escadre du centre",
+        "type": "escadre",
+        "categorie": "navires",
+        "commandant": "lord Corlys Velaryon",
+        "position": {
+          "x": 4150,
+          "y": 330,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole des marchands",
+            "distance_m": 160,
+            "distance_texte": "150 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le port et ses hangars — 150 m au nord-ouest de : Le mole des marchands"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Écrire et porter les garanties de la reine",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3384,
+        "y": 612,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-p-otto",
+        "nom": "ser Otto Hightower"
+      },
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 816,
+        "duree_h": 0.09,
+        "distance_texte": "800 m",
+        "duree_texte": "5 min",
+        "vitesse_texte": "9 km/h en ligne droite",
+        "depart": {
+          "x": 4150,
+          "y": 330,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole des marchands",
+            "distance_m": 160,
+            "distance_texte": "150 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le port et ses hangars — 150 m au nord-ouest de : Le mole des marchands"
+        },
+        "arrivee": {
+          "x": 3384,
+          "y": 612,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [
+          "La destination est à terre : l'arbitre comprendra un accostage au plus près."
+        ],
+        "points": [
+          [4150, 330], [3384, 612]
+        ]
+      },
+      "quand": "immédiatement",
+      "but": "Lord Corlys écrit sous le sceau de la reine, et jure pour elle, ses garanties : vie et sûreté pour le roi, qui reste alité en Maegor sous la garde de la reine, pour les reines Alicent et Helaena, les enfants royaux, la garnison et le Guet ; en retour, avant la troisième heure du jour, herse levée, engins débandés, porte de la Gadoue ouverte, enfants rendus à leur mère sous notre garde. Il fait porter l'écrit sous bannière blanche à la poterne de la Gadoue et devant la barbacane",
+      "condition": "Ne rien promettre de plus que ce qui est écrit ; si le héraut est reçu à coups de traits, il revient sans insister ; recevoir avec honneur tout envoyé de la Main et faire prévenir la reine aussitôt ; passé la troisième heure sans porte ouverte, la trêve de fait cesse",
+      "transmission": {
+        "mode": "messager",
+        "porteur": "barque",
+        "depart": {
+          "x": 6499,
+          "y": 765
+        },
+        "distance_m": 2389,
+        "duree_h": 0.4,
+        "distance_texte": "2,4 km",
+        "duree_texte": "24 min",
+        "dans_le_tour": true,
+        "texte": "par barque, depuis le chef (avec Syrax)",
+        "points": [
+          [6499, 765], [4150, 330]
+        ]
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n-debarq-1",
+        "nom": "Hommes d'armes de Peyredragon",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "ser Alfred Broome",
+        "position": {
+          "x": 3655,
+          "y": 1335,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 169,
+            "distance_texte": "150 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3655,
+        "y": 1335,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 169,
+          "distance_texte": "150 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "rues",
+        "distance_m": 42,
+        "duree_h": 0.07,
+        "distance_texte": "40 m",
+        "duree_texte": "4 min",
+        "vitesse_texte": "1,2 km/h par les artères (moins vite par rues et ruelles), 3 km/h hors des voies",
+        "depart": {
+          "x": 3655,
+          "y": 1335,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 169,
+            "distance_texte": "150 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon"
+        },
+        "arrivee": {
+          "x": 3655,
+          "y": 1335,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 169,
+            "distance_texte": "150 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [3655, 1335], [3636, 1327], [3655, 1335]
+        ]
+      },
+      "quand": "immédiatement",
+      "but": "Tenir les barricades devant la barbacane sans monter : l'ordre d'escalade est suspendu tant qu'on parlemente ; les échelles ne vont à la courtine qu'à la flamme de Syrax en plein ciel, et non plus sur le silence des scorpions",
+      "condition": "Ne pas sortir des barricades, ne pas tirer le premier ; si la garnison sort ou tire sur les nôtres, tenir avec les hommes du prince et faire prévenir la reine ; laisser passer tout parlementaire sous bannière blanche",
+      "transmission": {
+        "mode": "messager",
+        "porteur": "barque",
+        "depart": {
+          "x": 6499,
+          "y": 765
+        },
+        "distance_m": 2901,
+        "duree_h": 0.48,
+        "distance_texte": "2,9 km",
+        "duree_texte": "29 min",
+        "dans_le_tour": true,
+        "texte": "par barque, depuis le chef (avec Syrax)",
+        "points": [
+          [6499, 765], [3655, 1335]
+        ]
+      },
+      "porte_ordre": null
+    }
+  ]
+}

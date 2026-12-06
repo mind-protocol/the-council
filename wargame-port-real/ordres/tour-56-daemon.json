@@ -1,0 +1,189 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 56,
+  "phase": "assaut",
+  "moment": "Quatrième jour, la nuit — deuxième et troisième heures de la nuit",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-06T14:44:30.890Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "voleur-de-moutons",
+        "nom": "Voleur-de-Moutons",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Orties",
+        "position": {
+          "x": 3365,
+          "y": 1485,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le puits du Crochet",
+            "id": "puits-crochet",
+            "distance_m": 19,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — Le puits du Crochet"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Rester posée et sellée au Crochet ; ne piquer sur Vhagar qu'en second, si Vermithor pique le premier",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3432,
+        "y": 1224,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-vhagar",
+        "nom": "Vhagar"
+      },
+      "axe": null,
+      "quand": "au signal : Vermithor descend sur Vhagar dans la grande cour",
+      "but": "La reine a demandé Voleur-de-Moutons avec Vermithor pour achever Vhagar ; les capitaines la donnent, mais en second seulement. Vermithor n'est pas descendu à la première heure, on ne sait pourquoi : Orties n'ira pas seule sous les quatre engins de Maegor. Si Vermithor pique, elle décolle aussitôt et frappe Vhagar au sol par l'autre flanc, du côté opposé à Maegor, une passe, puis remonte. Vhagar seul pour cible. Je le dis à la reine : frapper cette nuit rompt le pourparler de l'aube, c'est à elle de trancher.",
+      "condition": "Si Vermithor ne descend pas des deux heures : ne pas décoller, rester au repos, sellée. Jamais de flamme sur Maegor, la salle du Trône, la barbacane, les murs ou les cours où sont les nôtres. Rompre au premier trait qui la touche et revenir se poser au Crochet. Si Vhagar prend l'air : le combattre haut, loin des engins, avec Vermithor, jamais seule ; s'il fuit la ville, le suivre de loin et dire où il va. Si un ordre de la reine dit trêve : ne pas bouger.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n-archers-1",
+        "nom": "Archers des Nerbosc",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Nerbosc (proposition)",
+        "position": {
+          "x": 3424,
+          "y": 1527,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le puits du Crochet",
+            "id": "puits-crochet",
+            "distance_m": 56,
+            "distance_texte": "60 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Crochet — 60 m au nord-est de : Le puits du Crochet"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Veiller sans tirer : pas une flèche de la nuit sauf sortie de Maegor ; la moitié dort ; refaire les carquois",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3424,
+        "y": 1527,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le puits du Crochet",
+          "id": "puits-crochet",
+          "distance_m": 56,
+          "distance_texte": "60 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le Crochet — 60 m au nord-est de : Le puits du Crochet"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "La Main dit que tout sang versé avant l'aube rompt le pourparler : aucune flèche des hommes du prince ne doit en être la cause. Les cent arcs du parapet veillent la cour derrière leurs pavois, relevés par moitiés toutes les deux heures ; les autres Nerbosc et les cent cinquante du Conflans dorment au Crochet, hors de vue. Faire monter du train les flèches attendues et les répartir : les carquois sont presque vides et il faut des arcs garnis à l'aube, que la reine traite ou qu'elle entre.",
+      "condition": "Ne tirer que si Maegor fait une sortie en armes ou tire le premier sur les nôtres : alors couvrir la barricade du bas, tir compté, jamais vers les fenêtres de Maegor. Si les dragons frappent Vhagar dans la cour : se coucher derrière le parapet, ne pas tirer sur le dragon ni sur son cavalier. Quiconque sort sous bannière blanche : le laisser passer, le faire dire au poste. Si la charrette de flèches n'est pas là à la seconde heure : envoyer dix hommes la chercher à la porte des Dragons.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n-armes-1",
+        "nom": "Hommes d'armes de Daemon",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "Daemon Targaryen, quand il est à pied",
+        "position": {
+          "x": 3530,
+          "y": 1295,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 121,
+            "distance_texte": "100 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 100 m au nord-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Tenir tours, barbacane et barricade ; aider les Lamarck à vider la voûte et lever la herse ; dormir par moitiés",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3610,
+        "y": 1255,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 181,
+          "distance_texte": "200 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Garder sans bruit ce qui est pris et avoir, avant l'aube, une vraie porte ouverte : les vingt du bélier aident du dehors les Lamarck à dégager la voûte, puis à soulever la herse tordue au levier et à l'étayer haute. Tour côté barbacane et salle des assommoirs restent garnies. Tout le reste dort par moitiés derrière la barricade du bas et sur le parapet, pour que la bande ne soit plus ébranlée au jour. Personne dans la grande cour ni à découvert des créneaux de Maegor : la reine peut y faire frapper Vhagar cette nuit.",
+      "condition": "Ne pas frapper ni tirer le premier ; n'approcher ni Maegor, ni Vhagar, ni la tour de la Main. Si les dragons piquent sur Vhagar : tous sous la pierre, loin de la cour, jusqu'à ce qu'ils soient remontés ; si Vhagar se traîne vers nous, lui céder la place sans le combattre. Si Maegor fait une sortie : la recevoir à la barricade et aux tours, rejeter sans poursuivre, le faire dire au poste. À la seconde heure, si la herse ne se lève pas : l'étayer, ne pas la briser au bélier de nuit. Bannière blanche ou ordre de la reine : rester en place, quartier à tous.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

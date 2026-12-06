@@ -4,6 +4,8 @@
 //
 //   node outils/installer-partie.mjs            n'écrit que ce qui manque
 //   node outils/installer-partie.mjs --force    réécrit tout (la partie repart du tour 1)
+//   … --de prochaine    prend les armées dans mise-en-place/prochaine/ (écrites par outils/composer.mjs)
+//   … --veille          la partie commence à la veille de l'assaut : phase « plan », sans approche
 //
 // Après cela, c'est le MJ qui tient etat/ et qui avance le tour dans partie.json.
 import fs from 'node:fs';
@@ -24,8 +26,14 @@ function ecrire(rel, objet, refaire = force) {
 }
 
 const SIEGE_VERT = 'otto';
-const noirs = lire('mise-en-place/pions-noirs.json');
-const verts = lire('mise-en-place/pions-verts.json');
+const iDe = process.argv.indexOf('--de');
+const SOURCE = iDe > 0 ? `mise-en-place/${process.argv[iDe + 1]}` : 'mise-en-place';
+const veille = process.argv.includes('--veille');
+const noirs = lire(`${SOURCE}/pions-noirs.json`);
+const verts = lire(`${SOURCE}/pions-verts.json`);
+// qui tient quel siège, et le mode : on garde ce que la partie précédente avait réglé
+const avant = fs.existsSync(path.join(RACINE, 'partie.json')) ? lire('partie.json') : null;
+const tenu = (siege, defaut) => avant?.sieges?.[siege]?.tenu_par || defaut;
 const types = lire('donnees/types-pions.json');
 const familleDe = {};
 for (const [famille, liste] of Object.entries(types)) if (!famille.startsWith('_'))
@@ -37,16 +45,16 @@ ecrire('partie.json', {
   id: 'prise-de-port-real',
   nom: 'La prise de Port-Réal',
   variante: "Le complot des manteaux d'or a été découvert et purgé : les portes ne s'ouvriront pas seules.",
-  mode: 'ia',
+  mode: avant?.mode || 'ia',
   echelle: 'ville',
   echelles: {
-    ville: { phase: 'approche', tour: 1, moment: "Premier jour, l'aube" },
+    ville: veille ? { phase: 'plan', tour: 1, moment: lire('mise-en-place/catalogue.json').veille.moment } : { phase: 'approche', tour: 1, moment: "Premier jour, l'aube" },
     theatre: { phase: 'campagne', tour: 1, moment: 'Avant le départ' },
   },
   sieges: {
-    rhaenyra: { nom: 'Rhaenyra Targaryen', role: 'La reine, la flotte Velaryon et les dragons de Peyredragon', camp: 'noirs', couleur: '#a3182b', tenu_par: 'humain', chef: { pion: 'syrax' } },
-    daemon: { nom: 'Daemon Targaryen', role: "Le prince consort, l'ost des Conflans et Caraxès", camp: 'noirs', couleur: '#c2571a', tenu_par: 'humain', chef: { pion: 'caraxes' } },
-    [SIEGE_VERT]: { nom: 'Ser Otto Hightower', role: 'La Main du roi : le Guet, le Donjon Rouge, toute la défense', camp: 'verts', couleur: '#2f6b45', tenu_par: 'ia', chef: { x: 3450, y: 1230, lieu: 'la tour de la Main, au Donjon Rouge' } },
+    rhaenyra: { nom: 'Rhaenyra Targaryen', role: 'La reine, la flotte Velaryon et les dragons de Peyredragon', camp: 'noirs', couleur: '#a3182b', tenu_par: tenu('rhaenyra', 'humain'), chef: { pion: 'syrax' } },
+    daemon: { nom: 'Daemon Targaryen', role: "Le prince consort, l'ost des Conflans et Caraxès", camp: 'noirs', couleur: '#c2571a', tenu_par: tenu('daemon', 'humain'), chef: { pion: 'caraxes' } },
+    [SIEGE_VERT]: { nom: 'Ser Otto Hightower', role: 'La Main du roi : le Guet, le Donjon Rouge, toute la défense', camp: 'verts', couleur: '#2f6b45', tenu_par: tenu(SIEGE_VERT, 'ia'), chef: { x: 3450, y: 1230, lieu: 'la tour de la Main, au Donjon Rouge' } },
   },
 }, tout);
 

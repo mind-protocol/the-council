@@ -1,0 +1,136 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 20,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — cinquième heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T03:21:57.282Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "v-patrouille",
+        "nom": "Patrouille montée du Guet",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "un sergent du Guet",
+        "position": {
+          "x": 3413,
+          "y": 954,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 69,
+            "distance_texte": "70 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le marché aux poissons — 70 m au nord-ouest de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "patrouiller",
+        "libelle": "Patrouiller",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3330,
+        "y": 760,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "Le carrefour des Marées",
+          "id": "carrefour-marees",
+          "distance_m": 70,
+          "distance_texte": "70 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "La porte de la Gadoue — 70 m à l'ouest de : Le carrefour des Marées"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-n-eclaireurs",
+        "nom": "Coureurs ennemis dans la ville basse"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : des coureurs noirs sont cachés en ville basse. Empêcher un coup de main sur la porte de la Gadoue par l'intérieur. Par petits pelotons toujours en mouvement, tenir les rues entre l'entrée ouest du quartier et l'arrière de la porte ; arrêter tout homme armé ou porteur de message ; dix cavaliers vont voir à l'ouest s'il vient une troupe derrière le cavalier pris. Dire au capitaine de la Gadoue de garder la herse, les barres et l'escalier côté ville, et à la Levée de veiller face à l'ouest. Quatre cavaliers montent le prisonnier au château.",
+      "condition": "Ne fouiller AUCUNE maison, ne stationner nulle part, pas de cris ni de torches : on tient les rues, on ne retourne pas le quartier. Si une troupe ennemie entre par l'ouest, prévenir la Levée et la Gadoue, puis la Main, sans combattre.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v-hightower",
+        "nom": "Hommes des Hightower",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "un chevalier de la maison Hightower",
+        "position": {
+          "x": 3470,
+          "y": 1240,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 41,
+            "distance_texte": "40 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 40 m au nord-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Envoyer un héraut et deux hommes, bannière blanche et lanterne, répondre à la sommation du dragon auprès de la troupe dé",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3960,
+        "y": 560,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le bureau du maître de port",
+          "distance_m": 46,
+          "distance_texte": "50 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "Le port et ses hangars — 50 m au sud-ouest de : Le bureau du maître de port"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-n-debarq-3",
+        "nom": "Troupe débarquée au port"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Gagner des heures sans rien céder. Le héraut sort par la poterne de la Gadoue, refermée derrière lui, et dit au chef ennemi : la Main a entendu la sommation ; elle demande les conditions de la princesse par écrit, avec garanties pour le Guet, la garnison et les habitants, et propose de les recevoir au môle royal à la troisième heure du jour ; d'ici là, que nul n'avance ni ne tire, des deux côtés. Il ne dit rien des personnes royales : « le roi est en Maegor, auprès de sa mère ». Le reste des Hightower ne bouge pas.",
+      "condition": "Si on tire sur lui, si le dragon replonge ou si l'ennemi marche sur la porte, il rentre aussitôt ; la poterne ne se rouvre que pour lui seul. Il dit au capitaine de la Gadoue que c'est une ruse pour gagner l'aube : on tient la porte, on n'ouvre à personne.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

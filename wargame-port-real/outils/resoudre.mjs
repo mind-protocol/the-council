@@ -84,6 +84,9 @@ const TABLE = [ // [pertes att %, pertes déf %, effet] par colonne
   [[8, 8, 'P'], [6, 10, 'P'], [5, 12, 'P+'], [4, 15, 'P+'], [3, 18, 'E'], [2, 20, 'E']],    // 10–11
   [[6, 10, 'P'], [5, 12, 'P+'], [4, 15, 'P+'], [3, 18, 'E'], [2, 20, 'E'], [2, 25, 'E']],   // 12 ou plus
 ];
+// Réglages du 6 décembre (après la première partie) : la table donne les pertes d'origine, on les double à la lecture ;
+// les malus cumulés de l'attaquant ne descendent pas sous −4.
+const FACTEUR_PERTES = 2, PLANCHER_MALUS = -4;
 const ligneTable = (t) => (t <= 2 ? 0 : t <= 4 ? 1 : t <= 6 ? 2 : t === 7 ? 3 : t <= 9 ? 4 : t <= 11 ? 5 : 6);
 const EFFET = { R: 'Repoussé', B: 'Bloqué', P: 'Progression', 'P+': 'Percée', E: 'Enfoncé' };
 
@@ -114,7 +117,7 @@ function combat(j) {
   // les modificateurs
   const mods = [];
   const m = (n, pourquoi) => { if (n) mods.push([n, pourquoi]); };
-  if (passage === 'escalade') m(-3, 'défenseur sur un rempart attaqué à l\'échelle');
+  if (passage === 'escalade') m(-2, 'défenseur sur un rempart attaqué à l\'échelle');
   if (passage === 'porte') m(-2, 'défenseur dans une porte');
   if (a.barricade) m(-2, 'défenseur derrière une barricade');
   if (a.montee) m(-1, 'attaque en montée');
@@ -140,16 +143,18 @@ function combat(j) {
     if (att.some((p) => p.type === 'manteaux-d-or')) m(1, 'manteaux d\'or dans leurs rues (attaquant)');
   }
   m(nombre(a.mod), 'modificateur donné par le MJ');
-  const brut = mods.reduce((s, x) => s + x[0], 0), mod = Math.max(-4, Math.min(4, brut));
+  const brut = mods.reduce((s, x) => s + x[0], 0);
+  const mod = Math.max(PLANCHER_MALUS, brut);   // sans plafond vers le haut ; plancher à −4 vers le bas
   for (const [n, pourquoi] of mods) dire(j, `  ${signe(n)}  ${pourquoi}`);
-  dire(j, `  modificateur total ${signe(brut)}${brut !== mod ? ` borné à ${signe(mod)}` : ''}`);
+  dire(j, `  modificateur total ${signe(mod)}${brut < mod ? ` (somme ${signe(brut)}, ramenée au plancher de ${PLANCHER_MALUS})` : ''}`);
 
   let pa, pd, effet, d = null;
-  if (rapport < 0.4) { [pa, pd, effet] = [20, 2, 'R']; dire(j, '  rapport sous 0,4 : échec d\'office, sans jet'); }
+  if (rapport < 0.4) { [pa, pd, effet] = [20 * FACTEUR_PERTES, 2 * FACTEUR_PERTES, 'R']; dire(j, '  rapport sous 0,4 : échec d\'office, sans jet'); }
   else {
     const col = rapport < 0.8 ? 0 : rapport < 1.25 ? 1 : rapport < 1.75 ? 2 : rapport < 2.5 ? 3 : rapport < 3.5 ? 4 : 5;
     d = jet(j, '2d6', mod, `combat ${a.lieu || passage}, colonne ${COLONNES[col]}`);
     [pa, pd, effet] = TABLE[ligneTable(d.total)][col];
+    pa *= FACTEUR_PERTES; pd *= FACTEUR_PERTES;
     dire(j, `  colonne ${COLONNES[col]}, total ${d.total} → pertes ${pa} % / ${pd} % des engagés, effet ${effet} (${EFFET[effet]})`);
   }
 
@@ -217,11 +222,14 @@ function tir(j) {
   dire(j, `TIR — ${t.nom} sur ${c.nom} (portée utile ${ft.tir.portee_m} m : à toi de vérifier la distance et la vue)`);
   for (const [n, p] of mods) dire(j, `  ${signe(n)}  ${p}`);
   const d = jet(j, '2d6', mods.reduce((s, x) => s + x[0], 0), `tir de ${t.nom} sur ${c.nom}`);
-  const p = d.total >= 11 ? 6 : d.total >= 9 ? 4 : d.total >= 7 ? 2 : 0;
+  const p = d.total >= 11 ? 9 : d.total >= 9 ? 6 : d.total >= 7 ? 3 : 0;
   if (t.fleches !== undefined) { t.fleches -= 1; changer(j, `${t.nom} : flèches pour ${t.fleches} tour(s)`); }
   if (!p) { dire(j, '  sans effet'); return; }
-  const base = c.effectif ?? 0, perte = pct(base, p);
-  if (c.effectif !== undefined) { c.effectif -= perte; changer(j, `${c.nom} : −${perte} hommes (${p} %) → ${c.effectif}`); }
+  // les pertes se comptent sur les hommes réellement exposés au tir (--exposes N), pas sur le pion entier
+  const exposes = nombre(a.exposes) > 0 ? Math.min(c.effectif ?? 0, nombre(a.exposes)) : (c.effectif ?? 0);
+  const base = exposes, perte = pct(base, p);
+  if (c.effectif !== undefined) { c.effectif -= perte; changer(j, `${c.nom} : −${perte} hommes (${p} % de ${base} exposés) → ${c.effectif}`); }
+  if (!(nombre(a.exposes) > 0)) dire(j, '  (pertes comptées sur tout le pion : donne --exposes N si une partie seulement est sous le tir)');
   dire(j, `  ${p} % de pertes — tir d'appui RÉUSSI (donne --appui-tir au combat ami contre cette cible)`);
   if (d.total >= 9 && d.total <= 10) ensuite(j, `${c.nom} attaque à −1 ce tour : si elle attaque, ajoute --gene-par-tir à son combat.`);
   if (d.total >= 11) ensuite(j, `test de moral dû — ${c.nom} : node outils/resoudre.mjs moral --pion ${c.id}`);
@@ -282,7 +290,10 @@ function moral(j) {
   const ecart = d.total - seuil;
   if (ecart <= 0) { dire(j, '  TIENT'); return; }
   if (a.reddition) { p.etat = 'rendu'; changer(j, `${p.nom} : SE REND`); return; }
-  if (ecart <= 3) {
+  // une troupe qui n'a encore perdu personne ne part pas en déroute : elle n'est qu'ébranlée
+  const intacte = pertesCumulees(p) <= 0;
+  if (ecart > 3 && intacte) dire(j, `  raté de ${ecart}, mais la troupe est intacte : ébranlée seulement`);
+  if (ecart <= 3 || intacte) {
     p.moral = Math.max(0, p.moral - 1); p.etat = 'ébranlé';
     changer(j, `${p.nom} : ÉBRANLÉ (raté de ${ecart}), moral ${p.moral} — recule d'un passage, n'attaque pas au prochain tour`);
     const c = a.lieu && j.verite.combats[a.lieu];
@@ -290,7 +301,7 @@ function moral(j) {
   } else {
     p.moral = Math.max(0, p.moral - 3); p.etat = 'en déroute';
     changer(j, `${p.nom} : EN DÉROUTE (raté de ${ecart}), moral ${p.moral} — fuit vers son issue, ne combat plus tant qu'il n'est pas rallié`);
-    ensuite(j, `replace-le vers son issue (poser …) ; sans issue, il se rend. Les voisins qui le voient fuir testent leur moral.`);
+    ensuite(j, `replace-le vers son issue (poser …) ; sans issue, il se rend. Un voisin qui le voit fuir ne teste que s'il est de qualité égale ou inférieure à lui, et une seule fois par tour.`);
   }
 }
 
@@ -300,20 +311,32 @@ function scorpions(j) {
   dire(j, `SCORPIONS — ${b.nom} (${b.engins} engins) sur ${d.nom} (taille ${d.taille})`);
   if (b.etat === 'détruite' || !b.engins) { dire(j, '  batterie détruite : pas de tir'); return; }
   if (b.supprime_au_tour === j.tour) { dire(j, '  batterie supprimée ce tour : pas de tir'); return; }
-  const mods = [[Math.floor(b.engins / 2), 'engins ÷ 2'], [-d.taille, 'taille du dragon']];
+  const mods = [[Math.floor(b.engins / 2), 'engins ÷ 2'], [-Math.ceil(d.taille / 2), 'moitié de la taille du dragon']];
   if (a['vise-batterie']) mods.push([1, 'le dragon vise cette batterie même']);
   if (a.surprise) mods.push([-2, 'batterie surprise']);
   if (a.fumee) mods.push([-2, 'fumée ou nuit']);
   for (const [n, pq] of mods) dire(j, `  ${signe(n)}  ${pq}`);
-  const r = jet(j, '2d6', mods.reduce((s, x) => s + x[0], 0), `scorpions de ${b.nom} sur ${d.nom} : 11–12 une blessure, 13+ deux`);
-  const n = r.total >= 13 ? 2 : r.total >= 11 ? 1 : 0;
-  if (n) blesser(j, d, n); else dire(j, '  manqué');
+  const r = jet(j, '2d6', mods.reduce((s, x) => s + x[0], 0), `scorpions de ${b.nom} sur ${d.nom} : 7–8 le dragon rompt, 9–10 une blessure, 11+ deux`);
+  const n = r.total >= 11 ? 2 : r.total >= 9 ? 1 : 0;
+  if (n) blesser(j, d, n);
+  else if (r.total >= 7) { dire(j, `  ${d.nom} ROMPT : son action basse de ce tour échoue (l'endurance reste dépensée), sans blessure`); ensuite(j, `${d.nom} a rompu sous les traits : annule l'effet de son action basse de ce tour (brûler, supprimer, intimider, se poser).`); }
+  else dire(j, '  manqué');
   if (r.naturel === 12) {
     const c = jet(j, '1d6', 0, `double 6 : ${d.cavalier || 'le cavalier'} est touché — 1–2 tué, 3–4 blessé, 5–6 indemne`);
     dire(j, `  CAVALIER : ${c.total <= 2 ? 'TUÉ' : c.total <= 4 ? 'blessé' : 'indemne'}`);
     if (c.total <= 2) { d.etat_cavalier = 'mort'; changer(j, `${d.nom} : cavalier mort, le dragon devient incontrôlable (il attaque ce qui l'a blessé, puis s'éloigne)`); }
     else if (c.total <= 4) { d.etat_cavalier = 'blessé'; changer(j, `${d.nom} : cavalier blessé`); }
   }
+}
+// Le prix du feu dans les murs (chapitre 9) : le secteur monte d'un niveau même s'il brûle déjà, et la colère
+// prend +1 de plus contre le camp du dragon. Hors les murs, la table seule s'applique.
+function feuDeDragon(j, sid, niveau, d) {
+  if (!secteurCarte(j, sid)?.dedans) return mettreFeu(j, sid, niveau, camp(d));
+  const s = etatSecteur(j, sid);
+  mettreFeu(j, sid, Math.min(3, Math.max(niveau, s.feu + 1)), camp(d));
+  s.colere = Math.min(6, s.colere + 1); s.contre = camp(d);
+  changer(j, `secteur ${sid} : feu de dragon dans les murs, colère +1 → ${s.colere} contre les ${s.contre}`);
+  if (s.feu >= 2) ensuite(j, `le secteur ${sid} brûle au niveau ${s.feu} : infranchissable, toute troupe dedans sort ou perd 10 % — les amis aussi.`);
 }
 function dragon(j) {
   const d = pion(j, a.dragon);
@@ -323,10 +346,10 @@ function dragon(j) {
   if (a.action === 'supprimer') {
     if (!cible) throw new Error('--cible : la batterie ou le pion sur le rempart.');
     actionLourde(j, d);
-    const r = jet(j, '2d6', d.feu, `${d.nom} supprime ${cible.nom} : 8+ supprimé, 11+ batterie détruite`);
-    if (r.total >= 8) { cible.supprime_au_tour = j.tour; changer(j, `${cible.nom} : supprimé ce tour (ne tire pas, ne compte pas)`); }
-    if (r.total >= 11 && cible.engins !== undefined) { cible.etat = 'détruite'; cible.engins = 0; changer(j, `${cible.nom} : batterie DÉTRUITE`); }
-    if (r.total < 8) dire(j, '  la défense tient');
+    const r = jet(j, '2d6', d.feu, `${d.nom} supprime ${cible.nom} : 10+ supprimé, 13+ batterie détruite`);
+    if (r.total >= 10) { cible.supprime_au_tour = j.tour; changer(j, `${cible.nom} : supprimé ce tour (ne tire pas, ne compte pas)`); }
+    if (r.total >= 13 && cible.engins !== undefined) { cible.etat = 'détruite'; cible.engins = 0; changer(j, `${cible.nom} : batterie DÉTRUITE`); }
+    if (r.total < 10) dire(j, '  la défense tient');
   } else if (a.action === 'bruler') {
     actionLourde(j, d);
     if (cible && cible.nefs !== undefined) {
@@ -336,16 +359,16 @@ function dragon(j) {
     } else if (cible) {
       const p = d.feu * (a['a-decouvert'] ? 4 : 2), perte = pct(cible.effectif, p);
       cible.effectif -= perte; changer(j, `${cible.nom} : −${perte} hommes (${p} %) → ${cible.effectif}`);
-      if (!a['a-decouvert']) mettreFeu(j, cible.secteur, 1, camp(d));
+      if (!a['a-decouvert']) feuDeDragon(j, cible.secteur, 1, d);
       ensuite(j, `test de moral dû — ${cible.nom} : node outils/resoudre.mjs moral --pion ${cible.id} --mod ${a['a-decouvert'] ? -Math.floor(d.feu / 2) : -1}`);
       ensuite(j, `au combat ami contre ${cible.nom} ce tour : --dragon-brule`);
-    } else if (sid) mettreFeu(j, sid, 2, camp(d));
+    } else if (sid) feuDeDragon(j, sid, 2, d);
     else throw new Error('--cible ou --secteur.');
   } else if (a.action === 'intimider') {
     if (!sid) throw new Error('--secteur.');
     if (secteurCarte(j, sid)?.dedans) { const s = etatSecteur(j, sid); s.colere = Math.min(6, s.colere + 1); s.contre = camp(d); changer(j, `secteur ${sid} : colère ${s.colere} contre les ${s.contre}`); }
-    for (const p of j.verite.pions) if (p.secteur === sid && p.camp !== d.camp && p.effectif && (fiche(j, p).qualite || 3) <= 2 && p.etat !== 'en déroute') ensuite(j, `test de moral dû — ${p.nom} (qualité basse sous le dragon) : node outils/resoudre.mjs moral --pion ${p.id}`);
-    ensuite(j, `au combat ami dans ce secteur ce tour : --dragon-intimide`);
+    for (const p of j.verite.pions) if (p.secteur === sid && p.camp !== d.camp && p.effectif && (fiche(j, p).qualite || 3) <= 1 && p.etat !== 'en déroute') ensuite(j, `test de moral dû — ${p.nom} (qualité 1 sous le dragon) : node outils/resoudre.mjs moral --pion ${p.id}  (derrière un rempart ou une barricade : --abri --mod 1, soit +2)`);
+    ensuite(j, `au combat ami dans ce secteur ce tour : --dragon-intimide, seulement si le dragon reste bas tout le tour (il essuie alors les scorpions à portée)`);
   } else throw new Error('--action : supprimer, bruler ou intimider.');
   if (a.action !== 'supprimer' || cible?.engins === undefined) ensuite(j, `les scorpions à moins de 350 m tirent sur ${d.nom} : node outils/resoudre.mjs scorpions --batterie <id> --dragon ${d.id}`);
   else if (cible.etat !== 'détruite') ensuite(j, `cette batterie tire d'abord (--vise-batterie), les autres à moins de 350 m aussi : node outils/resoudre.mjs scorpions --batterie ${cible.id} --dragon ${d.id} --vise-batterie`);
@@ -436,8 +459,13 @@ const SOUS_LE_VENT = { nord: [0, -1], est: [-1, 0], 'sud-est': [-0.7, 0.7], oues
 function finDeTour(j) {
   const v = j.verite, t = v.tirages || {};
   dire(j, `FIN DU TOUR ${j.tour}`);
-  // les passages où l'on ne s'est pas battu ce tour rendent un cran
-  for (const [cle, c] of Object.entries(v.combats)) if (c.tour < j.tour) { c.crans -= 1; if (c.crans <= 0) delete v.combats[cle]; changer(j, `passage « ${cle} » : pas de combat ce tour, un cran rendu au défenseur (${Math.max(0, c.crans)})`); }
+  // réglage du 6 décembre : les crans restent acquis tant que l'attaquant tient le terrain gagné ; ils ne sont rendus
+  // que pour les passages qu'il a lâchés (--terrain-lache "clé du passage", plusieurs séparés par des virgules)
+  const laches = liste(a['terrain-lache']);
+  for (const [cle, c] of Object.entries(v.combats)) if (c.tour < j.tour) {
+    if (laches.includes(cle)) { c.crans -= 1; if (c.crans <= 0) delete v.combats[cle]; changer(j, `passage « ${cle} » : terrain lâché par l'attaquant, un cran rendu au défenseur (${Math.max(0, c.crans)})`); }
+    else dire(j, `  passage « ${cle} » : pas de combat ce tour, ${c.crans} cran(s) gardé(s) (si l'attaquant a quitté le terrain : --terrain-lache "${cle}")`);
+  }
   // le feu, un tour sur deux
   if (j.tour % 2 === 0) {
     const combattu = liste(a['feu-combattu']);

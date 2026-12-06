@@ -169,12 +169,17 @@ function observation(camp, p, vu, ancienne) {
     age: texteAge(0), age_heures: 0, vu_au_tour: tour,
     certitude: contact ? 'confirmé' : 'probable',
     x: p.x, y: p.y, secteur: p.secteur,
+    // le détail au château : seuls les postes que l'arbitre a marqués « vu » passent à l'autre camp, sans leur note
+    ...(Array.isArray(p.postes) && p.postes.some((q) => q.vu) ? { postes: p.postes.filter((q) => q.vu).map((q) => ({ lieu: q.lieu, effectif: q.effectif ?? null, ...(q.engage ? { engage: q.engage } : {}) })) } : {}),
+    ...(p.engage ? { engage: p.engage } : {}),      // au combat (« melee ») ou au tir (« tir ») : cela se voit
   };
 }
 
 function vieillir(o) {
   const age = (o.age_heures || 0) + dureeTour;
   const v = { ...o, age_heures: age, age: texteAge(age) };
+  delete v.engage;      // on ne sait plus si une troupe perdue de vue se bat encore
+  delete v.postes;      // le détail au château ne vaut qu'à l'instant où on le voit
   if (o.vu_au_tour == null) return v;            // savoir d'avant la bataille : il vieillit, sans plus
   if (v.certitude === 'confirmé') v.certitude = 'probable';
   const sansNouvelle = o.vu_au_tour == null ? null : age;

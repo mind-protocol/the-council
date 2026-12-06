@@ -1,0 +1,182 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 55,
+  "phase": "assaut",
+  "moment": "Quatrième jour, la nuit — première heure de la nuit (une heure seulement)",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-06T14:34:43.414Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "v-donjon",
+        "nom": "Garnison du Donjon Rouge",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "le capitaine de la garnison",
+        "position": {
+          "x": 3657,
+          "y": 1237,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 166,
+            "distance_texte": "150 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir le rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3440,
+        "y": 1250,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 27,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Tenir Maegor cette nuit sans rien dépenser : le fossé, le pont levé et la pierre font le travail. Un tiers aux créneaux, deux tiers dorment, relève à chaque heure ; les Hightower font de même sur l'est et le sud, sous le même capitaine. Guetteurs sur les quatre faces, l'oreille au fossé : échelles, fascines, planches, grappins. Pierres, poix et eau bouillante prêtes au-dessus du pont et des angles. Les traits sont comptés : on ne tire qu'à coup sûr, sur qui franchit le fossé. Le capitaine me rend avant la fin de l'heure le compte exact des vivres, de l'eau (puits, citernes) et des traits.",
+      "condition": "Si l'ennemi tente le fossé ou le pont : tout le monde aux créneaux, pierres d'abord, traits ensuite, trois torches agitées vers moi. Si un dragon descend bas : sous la pierre, sauf les servants des scorpions qui tirent s'il vient se poser sur Maegor. Si un parlementaire paraît sous bannière blanche : ne pas tirer, me prévenir, le pont reste levé. Aucune sortie, pour quelque raison que ce soit, pas même vers Vhagar. Si rien ne bouge : dormir, c'est l'ordre.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v-garde-royale",
+        "nom": "Garde Royale et escorte du roi",
+        "type": "garde-royale",
+        "categorie": "colonne",
+        "commandant": "ser Willis Fell",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Garder Maegor du dedans : passages, treuil du pont, puits, chambre des reines",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3440,
+        "y": 1250,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 27,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "L'ennemi connaît des passages (il est entré par les caves de la tour de la Main) : je ne veux pas être pris par-dessous. Ser Willis refait lui-même cette nuit le tour de toutes les caves, puits, égouts et portes dérobées de Maegor ; ce qui est barré est contre-barré et écouté (un homme, une lanterne masquée, un seau d'eau posé pour voir trembler la sape). Dix hommes au treuil et aux chaînes du pont, que nul n'approche sans mon mot. Quatre hommes au puits. Le reste à la porte des reines et de la chambre du roi, où n'entrent qu'Alicent, ser Willis et moi.",
+      "condition": "Si l'on entend travailler derrière une porte barrée : ne pas ouvrir, entasser pierres et futailles, y mettre dix hommes, me prévenir. Si l'ennemi débouche dans Maegor : le contenir dans l'escalier, étroit, à l'épée, et appeler la garnison ; les reines montent à l'étage le plus haut. Si le pont est forcé : la Garde Royale tient la porte intérieure le temps que je fasse montrer la bannière blanche. Ne quitter Maegor sous aucun prétexte.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "p-otto",
+        "nom": "ser Otto Hightower",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3450,
+          "y": 1230,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 19,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "parlementer",
+        "libelle": "Parlementer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3440,
+        "y": 1250,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 27,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Garder la nuit calme et tenir l'ennemi dans l'attente de l'aube. Du haut de la porte de Maegor, lanterne et bannière blanche, un héraut redit aux hommes d'en face, pour leurs chefs : la Main n'a pas reçu de réponse ; elle tient sa parole de rencontrer à l'aube, devant le pont, la princesse ou son envoyé, avec la reine Alicent ; elle demande trêve des armes jusque-là, et, pour gage de bonne foi, la preuve écrite de la main d'un septon que les enfants royaux sont saufs. Qu'on ne tire pas la nuit : tout sang versé d'ici l'aube rompt le pourparler.",
+      "condition": "Rien signer, rien livrer, nul n'entre, le pont reste levé. Ne rien dire du roi (souffrant, en Maegor, gardé), de l'or, d'aucun secours, d'aucune date hors l'aube. Si un envoyé répond : l'écouter du mur, faire répéter ses termes, en accepter l'examen, renvoyer la réponse à la rencontre de l'aube. S'il exige une réponse dans la nuit : demander les termes par écrit scellé, monté au bout d'une corde, et que le conseil en délibère. S'il menace du feu : rappeler que le roi, les reines et le trône sont dans ces murs. Si l'ennemi attaque : rentrer la bannière et défendre.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

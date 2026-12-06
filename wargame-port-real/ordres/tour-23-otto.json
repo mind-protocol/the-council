@@ -1,0 +1,133 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 23,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — huitième heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T04:03:10.038Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "v-guet-reserve-1",
+        "nom": "Réserve du Guet, 1re bande",
+        "type": "manteaux-d-or",
+        "categorie": "colonne",
+        "commandant": "ser Gwayne Hightower",
+        "position": {
+          "x": 3413,
+          "y": 958,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 72,
+            "distance_texte": "70 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le marché aux poissons — 70 m au nord-ouest de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "se-replier",
+        "libelle": "Se replier",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3397,
+        "y": 780,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "Le carrefour des Marées",
+          "id": "carrefour-marees",
+          "distance_m": 1,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — Le carrefour des Marées"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Sortir la bande du marché aux poissons et la reformer derrière la porte de la Gadoue, au carrefour des Marées, sous les arcs du rempart : avec les deux Guets de la porte, cela fait le seul corps en ordre qui me reste hors du château, et il doit couvrir le dos de la porte face aux Frey. Ser Gwayne emmène ceux qui le suivent, sans tambour ni torches, et ne laisse aucun traînard armé au marché. En passant, il dit au chevalier de la Levée de ne pas se faire tuer pour une barricade : devant une troupe en force, la Levée cède et rentre chez elle.",
+      "condition": "Si les hommes ne se rallient pas, Gwayne part avec ceux qui marchent et renvoie les autres chez eux vers l'ouest, pas au marché. Si les Frey attaquent en force, il se serre sur les ouvrages de la porte avec le capitaine ; pas de bataille de rues vers l'est. Il ne remonte pas au château sans ordre écrit.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v-scorpions-donjon",
+        "nom": "Scorpions du Donjon Rouge",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3450,
+          "y": 1290,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 68,
+            "distance_texte": "70 m",
+            "direction": "au nord"
+          },
+          "texte": "Le Donjon Rouge — 70 m au nord de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "tirer-colonne",
+        "libelle": "Tirer sur une colonne",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3410,
+        "y": 1380,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le coude de la Geôle",
+          "id": "coude-geole",
+          "distance_m": 28,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "Le Crochet — Le coude de la Geôle"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-n-armes-1",
+        "nom": "Colonne d'hommes d'armes avec un bélier"
+      },
+      "axe": null,
+      "quand": "quand la condition est remplie",
+      "but": "Briser le bélier avant qu'il touche la porte de la barbacane : c'est lui qui décide de l'heure où le château tombe. Les quatre engins des cours tirent à traits enflammés sur le bélier et ses porteurs dès qu'ils sortent du couvert et entrent à bonne portée, puis sur la tête de colonne. Les quatre engins de Maegor gardent le ciel et ne tirent que sur les dragons. La garnison tient la courtine et la barbacane, portes closes, sans sortie.",
+      "condition": "Départ du tir : le bélier à découvert à moins de 200 m. Si un dragon plonge sur la batterie, deux engins se retournent contre lui et les deux autres restent sur le bélier. Si la colonne ne sort pas du couvert, retenir le tir et ménager les traits.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

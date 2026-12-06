@@ -10,6 +10,7 @@
   "genre_fond": "ville",
   "genre_graphe": "rues",
   "fichiers": {
+    "chateau": "donnees/donjon.json",
     "fond": "donnees/fond.json",
     "bati": "donnees/bati.json",
     "reperes": "donnees/reperes.json",
@@ -31,6 +32,10 @@
     7600,
     5400
   ],
+  "_lieutenants": "Un siège lieutenant d'un autre (ici Daemon, lieutenant de la reine) n'a plus de troupes à lui : les deux sièges commandent toutes les troupes des deux. Le lieutenant donne des ordres aux troupes restées sans rien à faire ; un ordre du chef passe toujours avant le sien.",
+  "lieutenants": { "daemon": "rhaenyra" },
+  "_ordres_sans_lieutenant": "Un siège qui n'a pas de lieutenant et n'en est pas un (Otto) donne plus d'ordres par tour : la limite de la phase est multipliée par ce facteur, arrondie au-dessus. Le lieutenant a la même limite que son chef.",
+  "ordres_sans_lieutenant": 1.5,
   "limite_ordres": 5,
   "phases": {
     "approche": {
@@ -66,17 +71,24 @@
     },
     "assaut": {
       "nom": "L'assaut",
-      "duree_tour_heures": 1,
-      "duree_tour_texte": "environ une heure",
+      "pas_variable": {
+        "_": "Quand personne ne se bat, l'arbitre peut faire durer le tour suivant plus d'une heure. Il l'écrit dans partie.json : echelles.ville.duree_tour_heures. Absent ou 1 : le tour dure une heure.",
+        "heures_permises": [1, 2, 3, 6],
+        "distance_de_contact_m": 400
+      },
+      "duree_tour_heures": 2,
+      "duree_des_le_tour": 41,
+      "duree_tour_texte": "environ deux heures",
       "moments": [
         "immédiatement",
         "au signal convenu",
         "à la mi-tour",
+        "à la deuxième heure",
         "en fin de tour",
         "dès que la voie est ouverte",
         "quand la condition est remplie"
       ],
-      "limite_ordres": 2
+      "limite_ordres": 4
     }
   },
   "_vitesses": "Vitesses de repli, en km/h, utilisées seulement quand le type du pion n'en donne pas dans donnees/types-pions.json (vitesse_kmh). PROVISOIRE.",
@@ -1739,6 +1751,8 @@
   },
   "_conseiller": "Le chef des armées (nom interne : conseiller). modes : les trois façons de travailler avec lui (les noms et les aides se changent ici) ; defaut : le mode au départ ; delai_s : combien de secondes de calme après un changement fait à la main dans la feuille avant qu'il ne prenne la parole. objectif : le repère où se posent, sur la carte, ses paroles qui ne désignent aucun lieu.",
   "conseiller": {
+    "fin_de_tour": false,
+    "reponse_breve": true,
     "defaut": "conseiller",
     "delai_s": 12,
     "modes": {

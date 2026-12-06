@@ -1,0 +1,74 @@
+{
+  "_lisez_moi": "Les scènes peintes de la partie, chacune liée à la bulle de l'arbitre qu'elle illustre. Pour replacer une image : retrouver la dépêche par camp + tour + rang (c'est le nom de son fichier source, comptes-rendus/en-cours/tour-<tour>-<camp>-<rang>.json), puis la bulle par `passage` (une phrase de la dépêche, recopiée telle quelle) ou, quand il est donné, par `geste` (le numéro [n] qui suit directement cette phrase dans le texte). `quand` est l'heure du fichier au moment du relevé : il sert à la page (data-quand) mais change si le fichier est réécrit ; ne pas s'y fier seul. Images peintes par outils/peindre-scenes.mjs (Ideogram v3, style réaliste) ; `scene` est l'identifiant de la description dans ce script.",
+  "partie": "prise-de-port-real",
+  "camp": "noirs",
+  "dossier": "images/scenes",
+  "scenes": [
+    {
+      "scene": "heraut",
+      "image": "heraut.png",
+      "titre": "Le héraut de la Main, avant le soleil",
+      "tour": 46,
+      "moment": "Quatrième jour, dixième heure de la nuit",
+      "bulle": {
+        "de": "mj",
+        "genre": "depeche",
+        "rang": 1,
+        "zone": "Le Donjon Rouge",
+        "source": "comptes-rendus/en-cours/tour-46-noirs-1.json",
+        "quand": "2026-12-06T12:57:20.857Z",
+        "passage": "Dixième heure de la nuit, avant le soleil : le héraut de la Main a répondu à votre écrit, du haut de la courtine sud."
+      }
+    },
+    {
+      "scene": "boyau",
+      "image": "boyau.png",
+      "titre": "Le serrurier à la porte ferrée, en haut du passage",
+      "tour": 47,
+      "moment": "Quatrième jour, troisième heure du jour",
+      "bulle": {
+        "de": "mj",
+        "genre": "depeche",
+        "rang": 2,
+        "zone": "Le passage et la tour de la Main",
+        "source": "comptes-rendus/en-cours/tour-47-noirs-2.json",
+        "quand": "2026-12-06T13:05:21.650Z",
+        "passage": "Troisième heure, à votre flamme : sous le bruit des murs, le serrurier a ouvert sans bruit la porte de chêne ferrée en haut du passage."
+      }
+    },
+    {
+      "scene": "dragon",
+      "image": "dragon.png",
+      "titre": "Aile-d'Argent passe bas sur la courtine de l'est",
+      "tour": 47,
+      "moment": "Quatrième jour, troisième heure du jour",
+      "bulle": {
+        "de": "mj",
+        "genre": "depeche",
+        "rang": 3,
+        "zone": "Les murs du Donjon Rouge",
+        "source": "comptes-rendus/en-cours/tour-47-noirs-3.json",
+        "quand": "2026-12-06T13:05:24.662Z",
+        "geste": 1,
+        "passage": "Troisième heure, à la flamme : Aile-d'Argent a passé deux fois bas sur la courtine de l'est, les engins de Maegor l'ont manquée"
+      }
+    },
+    {
+      "scene": "belier",
+      "image": "belier.png",
+      "titre": "Le bélier des hommes du prince contre la herse",
+      "tour": 48,
+      "moment": "Quatrième jour, quatrième heure du jour",
+      "bulle": {
+        "de": "mj",
+        "genre": "depeche",
+        "rang": 2,
+        "zone": "La courtine de l'est et la barbacane",
+        "source": "comptes-rendus/en-cours/tour-48-noirs-2.json",
+        "quand": "2026-12-06T13:12:59.978Z",
+        "geste": 2,
+        "passage": "À la barbacane, le bélier des hommes du prince a battu la herse sous mantelets mouillés ; elle plie, elle tient ; six hommes perdus sous les assommoirs"
+      }
+    }
+  ]
+}

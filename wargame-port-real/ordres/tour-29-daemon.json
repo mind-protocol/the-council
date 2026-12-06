@@ -1,0 +1,196 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 29,
+  "phase": "assaut",
+  "moment": "Troisième jour, le matin — quatrième heure",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T15:44:54.462Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "n-armes-2",
+        "nom": "Hommes d'armes des Frey",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Frey (proposition)",
+        "position": {
+          "x": 3309,
+          "y": 698,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La place des Entrepôts",
+            "id": "place-entrepots",
+            "distance_m": 33,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La place des Entrepôts"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Tenir la Gadoue avec les Lamarck et faire parler les officiers du Guet à la levée avant que les Lamarck n'aillent à la m",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3309,
+        "y": 698,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La place des Entrepôts",
+          "id": "place-entrepots",
+          "distance_m": 33,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La place des Entrepôts"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-milice-3",
+        "nom": "Levée des faubourgs"
+      },
+      "axe": null,
+      "quand": "dès réception",
+      "but": "Garder la porte ouverte et la parole jurée : deux cents hommes à la voûte et à l'escalier, pas un geste contre le Guet des tours ni ses engins. La reine envoie les Lamarck garder la maison des enfants : leur donner un guide, et faire marcher devant eux, sous bannière blanche, les trois officiers du Guet dire à la levée que la Main a ouvert la Gadoue, que la trêve tient jusqu'à midi et qu'on rentre chez soi sans dommage. Les cent hommes prêts suivent les Lamarck en soutien, derrière eux, et ferment les rues vers le château et la muraille de mer.",
+      "condition": "Si la levée refuse ou tire : s'arrêter, ne pas forcer les barricades, cerner de loin, laisser parler les officiers, rendre compte aux Lamarck et à la reine. Si on sort les enfants : leur couper la rue, les prendre vivants sans un coup sur eux, vie sauve aux gardiens qui rendent l'épée. Si le Guet des tours rebande ses engins ou ferme la porte : tenir la voûte, sommer ser Gwayne au nom de son serment, prévenir la reine. Ni feu ni pillage.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n-eclaireurs",
+        "nom": "Coureurs du Conflans",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "un sergent de coureurs (proposition)",
+        "position": {
+          "x": 3398,
+          "y": 897,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 58,
+            "distance_texte": "60 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le marché aux poissons — 60 m à l'ouest de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Garder toutes les issues de la maison pendant l'entrée des Lamarck et les guider jusqu'à elle",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3497,
+        "y": 967,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 79,
+          "distance_texte": "80 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le marché aux poissons — 80 m au nord-est de : Le marché aux poissons"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-p-maelor",
+        "nom": "le prince Maelor"
+      },
+      "axe": null,
+      "quand": "dès réception",
+      "but": "Les Lamarck entrent par la Gadoue et viennent garder la maison : c'est l'instant où l'on tentera de sortir les enfants, par une cour, un toit ou une cave. Ne lâcher aucune issue, surtout celles qui mènent au château et à la muraille de mer. Envoyer deux coureurs au-devant des Lamarck, à la Gadoue, leur dire la maison, ses issues, le nombre des gardiens et où sont les barricades de la levée, puis les guider par la rue la moins gardée. Dire ce que fait la levée : tient-elle, se défait-elle ?",
+      "condition": "Ne pas se battre, ne rien tenter sur la maison. Si on emmène les enfants : les suivre sans les lâcher, deux coureurs aux Frey et aux Lamarck dire par où. Si un poste est découvert : se dérober, un autre reprend la veille. Si la trace est perdue : le dire aussitôt aux Frey, aux Lamarck et aux gens de Mysaria.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n-armes-1",
+        "nom": "Hommes d'armes de Daemon",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "Daemon Targaryen, quand il est à pied",
+        "position": {
+          "x": 3600,
+          "y": 1290,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 180,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Tenir la trêve jusqu'à midi, faire veiller la poterne et les issues du château, préparer la remise",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3600,
+        "y": 1290,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 180,
+          "distance_texte": "200 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-p-otto",
+        "nom": "ser Otto Hightower"
+      },
+      "axe": null,
+      "quand": "dès réception, jusqu'à midi",
+      "but": "Le château est promis à midi : que personne n'en sorte d'ici là, ni le roi, ni la Main, ni le trésor. Faire dire au septon et au chevalier, pas comptés, par quelle poterne ils sont entrés ; y mettre des guetteurs cachés, hors de portée, et le dire aux postes des Piper et aux barques pour le côté de la mer. Leur faire redire tout ce qu'ils ont vu en Maegor (gardes, engins, l'homme couché) et le porter à la reine. Trêve tenue : aucun tir, aucun pas vers le mur. Préparer la remise : herse levée, engins débandés, garnison sans armes dans la cour, entrée en bon ordre.",
+      "condition": "Pas d'assaut sans la flamme de Syrax. Si quelqu'un sort par la poterne ou la mer : le suivre, l'arrêter hors de vue du mur s'il est peu escorté, vivant et sans mal, sinon rendre compte aussitôt à la reine. Si le château tire le premier : à couvert, les Nerbosc répondent sur les servants, rendre compte. Si midi passe sans que la herse se lève : ne pas attaquer, le faire savoir à la reine. Bûcher de la porte du Roi ou Vhagar : tous à couvert.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

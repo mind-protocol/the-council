@@ -1,0 +1,135 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 23,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — huitième heure",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T04:03:03.828Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "n-armes-1",
+        "nom": "Hommes d'armes de Daemon",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "Daemon Targaryen, quand il est à pied",
+        "position": {
+          "x": 3406,
+          "y": 1446,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le puits du Crochet",
+            "id": "puits-crochet",
+            "distance_m": 65,
+            "distance_texte": "70 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Crochet — 70 m au sud-est de : Le puits du Crochet"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Occuper les barricades abandonnées devant la barbacane",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3420,
+        "y": 1380,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le coude de la Geôle",
+          "id": "coude-geole",
+          "distance_m": 34,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "Le Crochet — Le coude de la Geôle"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : les barricades devant la barbacane sont vides, quatorze cents hommes ont fui sans combat. Les occuper tout de suite, avant que le Guet se rallie, et les retourner face au château et face au quartier de la mer : c'est le terrain que le plan de la reine voulait enlever, il se prend sans un mort. Y amener le bélier à couvert, faire des mantelets avec le bois des barricades, les Nerbosc sur les toits pour tenir la courtine sous leurs flèches. Ser Alfred Broome garde son aile ; les Piper restent le soutien. Ne pas se jeter sur la porte de la barbacane sous huit scorpions à pots à feu",
+      "condition": "Si les scorpions ou la courtine rendent les barricades intenables : revenir à couvert des maisons au bas du Crochet, sans rompre, en gardant le bélier. Si les hérauts de la reine crient la trêve : rester sur les barricades, ne pas tirer le premier. Si le Guet revient en nombre du quartier de la mer : le recevoir derrière les barricades, les Piper en recueil. Quartier à qui se rend ; ni feu ni pillage ; ne pas descendre vers le marché aux poissons.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n-armes-2",
+        "nom": "Hommes d'armes des Frey",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Frey (proposition)",
+        "position": {
+          "x": 3200,
+          "y": 700,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La place des Entrepôts",
+            "id": "place-entrepots",
+            "distance_m": 140,
+            "distance_texte": "150 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "La porte de la Gadoue — 150 m à l'ouest de : La place des Entrepôts"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Occuper la barricade abandonnée et sommer la garnison de la Gadoue",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3320,
+        "y": 660,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La place des Entrepôts",
+          "id": "place-entrepots",
+          "distance_m": 31,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La place des Entrepôts"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-guet-gadoue",
+        "nom": "Guet de la porte de la Gadoue"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : la barricade de la rue du Fleuve est abandonnée et ses trois cents manteaux d'or ont fui ; le plan de la reine dit de l'enlever si le Guet est en déroute. Avancer en ordre, sans courir, occuper la barricade et le carrefour derrière la porte, tenir le pied de l'escalier du rempart, à couvert des maisons et hors de l'enfilade des scorpions. La garnison de la Gadoue (quelque 450 hommes) est alors coupée du château, qui n'a plus personne dehors. Ne pas monter au rempart, ne pas frapper les premiers : faire crier par un héraut, au nom de la reine, que les barricades du château sont t",
+      "condition": "Si le rempart tire : reculer à couvert de cent pas dans la rue du Fleuve et tenir, sans escalade. Si la porte s'ouvre ou si le rempart se vide : tenir la porte de l'intérieur et faire entrer la 1re bande de Lamarck, sans la dépasser. Si le Guet se rallie et revient du marché aux poissons : le recevoir derrière la barricade retournée ; débordés, se replier par la rue du Fleuve sur la porte du Roi avec les prisonniers. Ne pas entrer au marché aux poissons, aucun mal aux enfants royaux ; quartier à qui se rend ; ni feu ni pillage.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

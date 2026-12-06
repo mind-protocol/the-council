@@ -1,0 +1,186 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 34,
+  "phase": "assaut",
+  "moment": "Troisième jour, l'après-midi — neuvième heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T16:40:48.323Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "v-hightower",
+        "nom": "Hommes des Hightower",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "un chevalier de la maison Hightower",
+        "position": {
+          "x": 3470,
+          "y": 1240,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 41,
+            "distance_texte": "40 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 40 m au nord-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Murer le passage de la barbacane derrière les vantaux, et tenir la nasse de la cour",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3530,
+        "y": 1285,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 115,
+          "distance_texte": "100 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le Donjon Rouge — 100 m au nord-est de : Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Rendre le bélier inutile : la porte peut céder, le passage ne doit pas s'ouvrir. Cent cinquante hommes comblent tout de suite la voûte derrière les vantaux et la herse : chariots renversés et chargés de pierres, pavés de la cour, madriers, tonneaux de terre, sur toute la hauteur qu'on pourra, les étais noyés dedans. Les cent autres gardent la barricade en fer à cheval et la seconde porte, arbalètes pointées sur la voûte. Tenir des jours, pas une heure.",
+      "condition": "Si les vantaux cèdent avant que le comblement soit haut : les travailleurs se retirent derrière la barricade, on tire dans la voûte sur tout ce qui franchit, on ne contre-attaque pas au-dehors. Si l'ennemi prend pied dans la cour malgré tout : repli en ordre sur la seconde porte, puis sur Maegor, pont levé ; la Main et la reine Alicent d'abord. Aucune sortie.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v-donjon",
+        "nom": "Garnison du Donjon Rouge",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "le capitaine de la garnison",
+        "position": {
+          "x": 3657,
+          "y": 1237,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 166,
+            "distance_texte": "150 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3540,
+        "y": 1295,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 129,
+          "distance_texte": "150 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le Donjon Rouge — 150 m au nord-est de : Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-n-armes-1",
+        "nom": "Hommes d'armes de Daemon"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Casser ou arrêter le bélier, puisque la poix glisse sur ses peaux. Du haut de la barbacane : faire tomber du lourd sur son toit (meules, pierres de créneau descellées, poutres ferrées) pour crever la charpente ; descendre des chaînes et des crocs pour saisir la tête du bélier et la relever ; pendre des sacs de laine et des matelas devant les vantaux pour amortir les coups ; puis, le toit crevé, y jeter poix et feu. Les arbalétriers tirent sur les fenêtres d'où l'on vise les servants des engins. Relever les hommes par moitiés : il faut durer.",
+      "condition": "Si les échelles reviennent : les rejeter comme à la huitième heure, sans dégarnir la barbacane ni les cinquante hommes de la poterne de l'ouest. Si la porte cède : rester sur la courtine et tirer d'en haut dans la voûte et sur la colonne ; ne descendre que sur mon ordre. Si la courtine est prise : repli sur Maegor, pas de dernier carré dans les cours. Aucune sortie.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "vhagar",
+        "nom": "Vhagar",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Aemond Targaryen",
+        "position": {
+          "x": 3619,
+          "y": 1164,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 196,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Se traîner à terre jusqu'à la cour derrière la barbacane et s'y coucher face à la voûte",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3500,
+        "y": 1265,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 79,
+          "distance_texte": "80 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le Donjon Rouge — 80 m au nord-est de : Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Vhagar ne vole plus et ne crache plus : qu'il serve de seconde porte. Il gagne à terre, par les cours, l'arrière de la barbacane et se couche gueule vers la voûte, derrière le comblement des Hightower, sans gêner leur travail. Quiconque franchira la porte trouvera la plus grande bête du monde dans un boyau de pierre : griffes, gueule, et le peu de feu qui lui reviendrait gardé pour la voûte seule. Le prince Aemond le mène, puis met pied à terre et se tient à couvert derrière la barricade, auprès de la Main : sa vie passe avant celle de la bête.",
+      "condition": "S'il ne peut pas se traîner jusque-là, qu'il reste où il est et se refasse. Si des dragons piquent sur lui : il se défend au sol, le prince ne remonte pas ; les scorpions tirent à bout portant comme ordonné. Si la cour est perdue : le prince suit la Main en Maegor et laisse Vhagar. Ne brûler ni la ville ni les nefs.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

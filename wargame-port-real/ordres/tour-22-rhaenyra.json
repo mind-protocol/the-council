@@ -1,0 +1,243 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 22,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — septième heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-05T03:56:02.508Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Rhaenyra Targaryen",
+        "position": {
+          "x": 6499,
+          "y": 765,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 1773,
+            "distance_texte": "1,8 km",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,8 km à l'est de : Le mole royal"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Donner le signal de l'assaut général",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 5200,
+        "y": 1500,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "baie",
+          "nom": "La baie de la Néra"
+        },
+        "repere": {
+          "nom": "Le quai royal",
+          "distance_m": 718,
+          "distance_texte": "700 m",
+          "direction": "au nord-est"
+        },
+        "texte": "La baie de la Néra — 700 m au nord-est de : Le quai royal"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 1493,
+        "duree_h": 0.01,
+        "distance_texte": "1,5 km",
+        "duree_texte": "1 min",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 6499,
+          "y": 765,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 1773,
+            "distance_texte": "1,8 km",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,8 km à l'est de : Le mole royal"
+        },
+        "arrivee": {
+          "x": 5200,
+          "y": 1500,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai royal",
+            "distance_m": 718,
+            "distance_texte": "700 m",
+            "direction": "au nord-est"
+          },
+          "texte": "La baie de la Néra — 700 m au nord-est de : Le quai royal"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [6499, 765], [5200, 1500]
+        ]
+      },
+      "quand": "immédiatement",
+      "but": "Venir haut au-dessus de la baie, en vue de la ville, et donner d'un jet de flamme en plein ciel le signal convenu de l'assaut général sur le Donjon Rouge : Aile-d'Argent, ser Alfred Broome et les hommes du prince partent à cette flamme",
+      "condition": "Rester haut et à plus de 350 m de tout rempart ; la flamme donnée, repartir vers le large à l'est sans suivre le combat ; si Vhagar reparaît, filer vers le large sans se retourner",
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "le chef en personne : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "vermithor",
+        "nom": "Vermithor",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Hugh le Marteau",
+        "position": {
+          "x": 6489,
+          "y": 675,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 1769,
+            "distance_texte": "1,8 km",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,8 km à l'est de : Le mole royal"
+        }
+      },
+      "verbe": {
+        "id": "supprimer-defense",
+        "libelle": "Supprimer une défense",
+        "libre": false,
+        "lourd": true
+      },
+      "lieu": {
+        "x": 3432,
+        "y": 1224,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-scorpions-donjon",
+        "nom": "Scorpions du Donjon Rouge"
+      },
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 3106,
+        "duree_h": 0.03,
+        "distance_texte": "3,1 km",
+        "duree_texte": "2 min",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 6489,
+          "y": 675,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 1769,
+            "distance_texte": "1,8 km",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,8 km à l'est de : Le mole royal"
+        },
+        "arrivee": {
+          "x": 3432,
+          "y": 1224,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [6489, 675], [3432, 1224]
+        ]
+      },
+      "quand": "immédiatement",
+      "but": "Au moment de la flamme de Syrax, faire taire les scorpions et le rempart de la barbacane du Donjon Rouge, pour que le bélier et les colonnes du nord arrivent au pied du château et qu'Aile-d'Argent passe sous moins de traits",
+      "condition": "Les ouvrages extérieurs seuls : jamais Maegor, ni les appartements, ni les tours ; une ou deux passes puis reprendre de la hauteur ; ne pas brûler les rues où marchent les nôtres ; rompre s'il est touché ; si Vhagar reparaît, remonter et couvrir la reine",
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "sous la main du chef : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    }
+  ]
+}

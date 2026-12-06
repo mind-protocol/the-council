@@ -67,6 +67,7 @@
         <label><input type="checkbox" data-calque="secteurs" checked> Secteurs</label>
         <label><input type="checkbox" data-calque="reperes" checked> Repères</label>
         <label><input type="checkbox" data-calque="observations" checked> Ennemi</label>
+        <label title="Un disque autour de chaque troupe, à la mesure de sa force ; les disques d'un même camp se fondent"><input type="checkbox" data-calque="puissance" checked> Puissance</label>
         <label><input type="checkbox" data-calque="feuille" checked> Ordres</label>
       </div>
       <div class="groupe calques" id="groupe-dire" hidden>
@@ -125,12 +126,12 @@
 
       <div class="champ">
         <label class="etiquette" for="but">But</label>
-        <div class="valeur"><textarea id="but" rows="2" maxlength="600" placeholder="Dans quel but ? (ce que l'unité doit obtenir)"></textarea></div>
+        <div class="valeur"><textarea id="but" rows="2" maxlength="4000" placeholder="Dans quel but ? (ce que l'unité doit obtenir)"></textarea></div>
       </div>
 
       <div class="champ">
         <label class="etiquette" for="condition">Condition</label>
-        <div class="valeur"><textarea id="condition" rows="2" maxlength="600" placeholder="Facultatif : si… alors…"></textarea></div>
+        <div class="valeur"><textarea id="condition" rows="2" maxlength="4000" placeholder="Facultatif : si… alors…"></textarea></div>
       </div>
 
       <div id="manque" class="manque" hidden></div>
@@ -171,5 +172,6 @@
 <script type="module" src="/page/voix.js"></script>
 <script type="module" src="/page/dire.js"></script>
 <script type="module" src="/page/debug.js"></script>
+
 </body>
 </html>

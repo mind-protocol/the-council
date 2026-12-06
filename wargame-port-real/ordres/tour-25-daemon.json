@@ -1,0 +1,192 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 25,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — dixième heure, la dernière avant l'aube",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T04:25:08.207Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "n-armes-1",
+        "nom": "Hommes d'armes de Daemon",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "Daemon Targaryen, quand il est à pied",
+        "position": {
+          "x": 3600,
+          "y": 1290,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 180,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Transmettre à ser Alfred Broome l'ordre de la reine, et régler la conduite du bélier pour l'aube",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3600,
+        "y": 1290,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 180,
+          "distance_texte": "200 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "force",
+        "id": "n-debarq-1",
+        "nom": "Hommes d'armes de Peyredragon"
+      },
+      "axe": null,
+      "quand": "dès réception, puis à l'aube",
+      "but": "Fait nouveau : le canot de la reine n'a pas joint ser Alfred Broome, qui est à soixante pas de vous. Lui porter de vive voix, dès réception, l'ordre que la reine lui destinait, mot pour mot : « Dès que les scorpions des cours se taisent, porter les échelles à la courtine, à côté de la barbacane, sous le tir des Nerbosc ; ne pas quitter les barricades tant que ces engins tirent ; si deux escalades sont rejetées ou si les pertes passent le quart, revenir ; quartier à qui se rend, ni feu ni pillage. » Pour vous : finir avant le jour de couvrir le toit du bélier de peaux mouillées et de terre cont",
+      "condition": "Si le château ouvre ou envoie quelqu'un : recevoir avec honneur, entrer en ordre, tenir la barbacane, quartier à tous, la personne du roi et des siens sacrée, ni feu ni pillage, prévenir la reine. Si un dragon des nôtres descend sur la barbacane : rester derrière les barricades jusqu'à ce qu'il ait repris de la hauteur. Si le bélier prend feu ou si un homme sur cinq tombe : le ramener sous les mantelets et tenir les barricades. Si le Guet revient du quartier de la mer : le recevoir derrière les barricades avec les Piper.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n-archers-1",
+        "nom": "Archers des Nerbosc",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Nerbosc (proposition)",
+        "position": {
+          "x": 3424,
+          "y": 1527,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le puits du Crochet",
+            "id": "puits-crochet",
+            "distance_m": 56,
+            "distance_texte": "60 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Crochet — 60 m au nord-est de : Le puits du Crochet"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Se rapprocher de nuit et battre à l'aube les servants des scorpions des cours",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3500,
+        "y": 1420,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le coude de la Geôle",
+          "id": "coude-geole",
+          "distance_m": 122,
+          "distance_texte": "100 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le Crochet — 100 m au nord-est de : Le coude de la Geôle"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-scorpions-donjon",
+        "nom": "Scorpions du Donjon Rouge"
+      },
+      "axe": null,
+      "quand": "mouvement cette heure ; tir au premier jour, le délai de la reine expiré",
+      "but": "Aile-d'Argent a rompu, son cavalier blessé : les quatre scorpions des cours tirent toujours et ce sont eux qui arrêtent le bélier et les échelles. Les faire taire avec les arcs plutôt qu'avec un dragon. Pendant la dernière heure de nuit, gagner sans bruit et sans lumière les toits repérés d'où l'on bat ces quatre engins à moins de cent cinquante pas, en restant à couvert. Au premier jour, dès qu'on distingue les servants, si le château n'a ni ouvert ni répondu : tout le tir sur les servants des quatre scorpions des cours et sur ceux qui portent les pots à feu, jusqu'à ce que les engins se tais",
+      "condition": "Ne pas tirer avant le jour, ni pendant que le héraut parle, ni sur un envoyé, ni si une bannière blanche sort du château. Jamais de flèches à feu : rien ne doit brûler. Si les scorpions de Maegor ou les pots à feu rendent les toits intenables ou y mettent le feu : descendre, sauver les arcs, reprendre le tir de plus loin et aider à éteindre. Garder un tiers des flèches pour couvrir une retraite.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n-chevaliers-1",
+        "nom": "Lances du Conflans",
+        "type": "chevaliers",
+        "categorie": "cavalerie",
+        "commandant": "un chevalier banneret des Mallister (proposition)",
+        "position": {
+          "x": 1908,
+          "y": 654,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-roi",
+            "nom": "La porte du Roi"
+          },
+          "repere": {
+            "nom": "La porte du Roi",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte du Roi — La porte du Roi"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Guetter Vhagar et tout secours par le sud-ouest, et préparer un feu d'alerte",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1908,
+        "y": 654,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-roi",
+          "nom": "La porte du Roi"
+        },
+        "repere": {
+          "nom": "La porte du Roi",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte du Roi — La porte du Roi"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement, et toute la matinée",
+      "but": "Vhagar, blessé, a filé vers le sud-ouest par-delà la Néra, et la Main gagne du temps : je crois qu'elle attend un secours au jour. Je veux que la reine, en l'air sur Syrax, le sache avant qu'il soit sur elle. Tout en tenant la porte du Roi : des guetteurs sur le plus haut du rempart et de la tour, tournés vers le sud et l'ouest, ciel et route ; trente lances passées sur la rive sud par l'escadre du fleuve si elle le veut bien, en vedettes à une lieue sur la route de l'ouest. Préparer sur la tour un grand bûcher à fumée épaisse : l'allumer si un dragon ennemi ou une troupe en marche paraît, et ",
+      "condition": "N'allumer que sur chose vue, pas sur un bruit. Si Vhagar vient sur la porte : hommes sous la voûte et dans les casemates, personne sur le rempart, ne rien tenter contre lui. Si une troupe ennemie se présente : barrer la porte, tenir, rendre compte ; ne pas sortir charger.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

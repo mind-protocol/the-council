@@ -1,0 +1,195 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 42,
+  "phase": "assaut",
+  "moment": "Troisième jour, la nuit — quatrième et cinquième heures de la nuit",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-05T17:34:57.583Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "n-armes-1",
+        "nom": "Hommes d'armes de Daemon",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "Daemon Targaryen, quand il est à pied",
+        "position": {
+          "x": 3530,
+          "y": 1295,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 121,
+            "distance_texte": "100 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 100 m au nord-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Mettre le feu à la porte de la tour côté barbacane, puis l'abattre et entrer à la deuxième heure",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3590,
+        "y": 1265,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 163,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-hightower",
+        "nom": "Hommes des Hightower"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : la porte est fendue mais on la double de pierres, et le château demande le silence des armes jusqu'à la mi-nuit pour finir de murer. Sauf ordre contraire de la reine, on ne s'arrête pas. Les 80 du mur, sous ser Alfred : fagots et poix contre cette seule porte, la brûler à la 1re heure, hommes retirés derrière les mantelets, dispersés, hors du tir des cours. À la 2e heure, abattre ce qui reste à la poutre et aux haches, prendre la tour, le haut de la barbacane, faire taire les assommoirs, trois sonneries longues. Le gros entre alors par la brèche.",
+      "condition": "Si la reine ou ser Alfred fait sonner la trêve, ou si le château offre d'ouvrir : cesser aussitôt, garder le mur. Si derrière le bois il y a un mur plein : ne pas s'y user, entretenir le feu pour enfumer la tour, sommer ses hommes de se rendre (vie sauve), tenir la barricade. Arrêt à 30 pertes de plus. Ne jamais rester massés devant la porte sous les engins. Le gros n'entre pas sous des assommoirs servis. Quartier à qui se rend ; aucun mal au roi ni aux siens ; ni pillage.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n-archers-1",
+        "nom": "Archers des Nerbosc",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Nerbosc (proposition)",
+        "position": {
+          "x": 3424,
+          "y": 1527,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le puits du Crochet",
+            "id": "puits-crochet",
+            "distance_m": 56,
+            "distance_texte": "60 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Crochet — 60 m au nord-est de : Le puits du Crochet"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Tir visé et compté sur le haut de la tour côté barbacane et ses meurtrières, à la lueur du feu",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3580,
+        "y": 1270,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 155,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-hightower",
+        "nom": "Hommes des Hightower"
+      },
+      "axe": null,
+      "quand": "à la deuxième heure",
+      "but": "Couvrir l'entrée des hommes du prince dans la tour : quand la porte brûle et que la poutre reprend, les meilleurs arcs tirent, à la lueur du feu, sur le couronnement de la tour côté barbacane, ses meurtrières tournées vers le mur et le haut de la barbacane, pour que personne n'y serve arbalètes, pierres ni assommoirs. Tir lent et visé : une heure de flèches au plus, en garder deux pour l'aube.",
+      "condition": "Ne tirer que sur ce qu'on voit, jamais vers le bout de mur où sont les nôtres. Cesser net aux trois sonneries longues (les nôtres sont dans la tour) ou si la trêve est sonnée. Si la garnison sort d'une tour contre le mur : tirer sur elle sans attendre l'heure. Si rien ne se montre : ne pas tirer, garder les flèches.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n-armes-2",
+        "nom": "Hommes d'armes des Frey",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine des Frey (proposition)",
+        "position": {
+          "x": 3610,
+          "y": 1255,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 181,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Fournir fagots, poix, une seconde poutre et des mantelets au mur ; cent hommes prêts à monter en second",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3610,
+        "y": 1255,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 181,
+          "distance_texte": "200 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": {
+        "genre": "force",
+        "id": "n-armes-1",
+        "nom": "Hommes d'armes de Daemon"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Nourrir l'attaque de la porte sans y user les Frey : du pied des échelles, monter aux hommes du prince fagots, poix, eau, une seconde poutre et des huis en mantelets pris aux maisons ; descendre les blessés. Cent des moins las se tiennent prêts au pied : aux trois sonneries longues ils montent tenir le bout de mur et la barricade côté barbacane, pour que tous les hommes de Broome suivent dans la tour. Le reste dort par moitié et garde les échelles.",
+      "condition": "Si la garnison sort d'une tour ou si Broome est rejeté : monter recueillir et tenir les quarante pas, trompe aux Nerbosc. Si la trêve est sonnée : cesser les portages, garder les échelles, dormir par moitié. Si le mur est perdu : tenir le pied, les échelles et les barricades de l'est. Ne pas entrer dans les cours.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

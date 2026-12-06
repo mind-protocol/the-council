@@ -48,6 +48,7 @@ export class Carte {
     this.gSecteurs = svg('g', { class: 'secteurs' }, this.gMonde);
     this.gTraces = svg('g', { class: 'traces' }, this.gMonde);
     this.gEtiquettes = svg('g', { class: 'etiquettes' }, this.calque);
+    this.gNoms = svg('g', { class: 'noms' }, this.calque);      // les noms des pions, sous tous les pions (voir nomDerriere)
     this.gObservations = svg('g', { class: 'observations' }, this.calque);
     this.gPions = svg('g', { class: 'pions' }, this.calque);
     this.gDessus = svg('g', { class: 'dessus' }, this.calque);
@@ -286,12 +287,22 @@ export class Carte {
     return m;
   }
   deplacerMarque(m, x, y) { m.x = x; m.y = y; this._placer(m); }
-  retirerMarque(m) { this.marques.delete(m); m.el.remove(); m.fil?.remove(); }
+  retirerMarque(m) { this.marques.delete(m); m.el.remove(); m.fil?.remove(); m.jumeau?.remove(); }
+  // Le nom d'un pion sort de son groupe et va dans la couche des noms, dessinée sous tous les pions : un nom ne
+  // recouvre plus le pion voisin. Il suit la marque (place, taille, visibilité) ; `genre` sert au style.
+  nomDerriere(m, genre) {
+    const nom = m.el.querySelector('text.nom');
+    if (!nom) return;
+    m.jumeau = svg('g', { class: 'nom-detache ' + genre }, this.gNoms);
+    m.jumeau.append(nom);
+    this._placer(m);
+  }
   _placer(m) {
     if (!this.L) return;
     let [sx, sy] = this.versEcran(m.x, m.y);
     const vu = m.visible ? m.visible(this.vue.k) : true;
     m.el.style.display = vu ? '' : 'none';
+    if (m.jumeau) m.jumeau.style.display = vu ? '' : 'none';
     const d = m.ancre != null ? this.decalages.get(String(m.ancre)) : null;
     if (m.ecart) {
       // un pion écarté garde un fil jusqu'à sa vraie place
@@ -303,7 +314,12 @@ export class Carte {
       } else if (m.fil) m.fil.style.display = 'none';
     }
     if (d) { sx += d[0]; sy += d[1]; }
-    if (vu) m.el.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})` + (m.ecart && this.taillePion < 1 ? ` scale(${this.taillePion.toFixed(3)})` : ''));
+    if (vu) {
+      // m.echelle : la taille propre d'un pion (un personnage est plus petit qu'une troupe, un dragon plus gros) ; son nom garde la taille commune
+      const ici = `translate(${sx.toFixed(1)},${sy.toFixed(1)})`, e = m.ecart ? this.taillePion : 1, eP = e * (m.echelle || 1);
+      m.el.setAttribute('transform', ici + (eP !== 1 ? ` scale(${eP.toFixed(3)})` : ''));
+      m.jumeau?.setAttribute('transform', ici + (e !== 1 ? ` scale(${e.toFixed(3)})` : '') + (m.echelle ? ` translate(0,${((m.echelle - 1) * 20).toFixed(1)})` : ''));
+    }
   }
 
   // Les pions ne s'empilent pas : ceux qui se recouvriraient à l'écran sont écartés les uns des autres, un fil
@@ -322,19 +338,28 @@ export class Carte {
     // de 55 % (toute la carte) à 100 % (six fois plus près)
     this.taillePion = Math.max(0.55, Math.min(1, 0.55 + 0.45 * Math.log(kP * 1.6 / this.kMin()) / Math.log(6)));
     this.decalages.clear();
-    const D = this.ecartMin * this.taillePion, P = [];
+    const D0 = this.ecartMin * this.taillePion, P = [];
     for (const m of this.marques) {
-      if (!m.ecart || m.ancre == null) continue;
+      if (!m.ecart || m.ancre == null || (m.visible && !m.visible(this.vue.k))) continue;      // un pion caché à ce zoom n'écarte personne
       const x = m.x * kP, y = -m.y * kP;
-      P.push({ cle: String(m.ancre), x0: x, y0: y, x, y });
+      // e : la taille propre du pion (un personnage, plus petit, se serre davantage) ; enclos : la salle dont il ne sort pas
+      const c = m.enclos, e = m.echelle || 1, demi = 20 * this.taillePion * e;
+      P.push({ cle: String(m.ancre), x0: x, y0: y, x, y, e, demi, enclos: c ? [c[0] * kP, -c[3] * kP, c[2] * kP, -c[1] * kP] : null });
     }
-    if (P.length < 2) return;
+    const tenir = (p) => {      // ramène un pion dans sa salle (au centre si elle est plus étroite que lui)
+      const c = p.enclos; if (!c) return;
+      p.x = c[2] - c[0] < 2 * p.demi ? (c[0] + c[2]) / 2 : Math.max(c[0] + p.demi, Math.min(c[2] - p.demi, p.x));
+      p.y = c[3] - c[1] < 2 * p.demi ? (c[1] + c[3]) / 2 : Math.max(c[1] + p.demi, Math.min(c[3] - p.demi, p.y));
+    };
+    for (const p of P) tenir(p);
+    if (P.length < 2) { for (const p of P) { const dx = p.x - p.x0, dy = p.y - p.y0; if (Math.hypot(dx, dy) > 1) this.decalages.set(p.cle, [dx, dy]); } return; }
     P.sort((a, b) => (a.cle < b.cle ? -1 : 1));      // un ordre fixe : le même empilement s'ouvre toujours pareil
     for (let tour = 0; tour < 24; tour++) {
       let bouge = false;
       for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
         const a = P[i], b = P[j];
         let dx = b.x - a.x, dy = b.y - a.y;
+        const D = D0 * (a.e + b.e) / 2;      // deux petits pions se touchent de plus près que deux gros
         if (Math.abs(dx) >= D || Math.abs(dy) >= D) continue;
         let dist = Math.hypot(dx, dy);
         if (dist < 0.5) { const ang = (i * 2.4 + j) % (2 * Math.PI); dx = Math.cos(ang); dy = Math.sin(ang); dist = 1; }
@@ -343,6 +368,7 @@ export class Carte {
         a.x -= dx / dist * pas; a.y -= dy / dist * pas; b.x += dx / dist * pas; b.y += dy / dist * pas;
         bouge = true;
       }
+      for (const p of P) tenir(p);
       if (!bouge) break;
     }
     for (const p of P) { const dx = p.x - p.x0, dy = p.y - p.y0; if (Math.hypot(dx, dy) > 1) this.decalages.set(p.cle, [dx, dy]); }

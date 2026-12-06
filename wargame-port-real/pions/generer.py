@@ -18,6 +18,17 @@ CAMPS = {
     "noirs": {"fond": "#1b1b20", "fond2": "#2a2a31", "bord": "#b3261e", "encre": "#ece5d3", "bande": "#b3261e", "texte": "#fff4e6"},
     "verts": {"fond": "#1d3a29", "fond2": "#28503a", "bord": "#c9a227", "encre": "#f1e8cc", "bande": "#c9a227", "texte": "#1a1a12"},
 }
+# Le ciel : les dragons et ce qui les abat (les batteries de scorpions) portent une teinte voisine de celle du camp,
+# pour qu'on sépare d'un coup d'œil la bataille de l'air de celle du sol. Les mêmes teintes que les taches de la carte.
+CIEL = {
+    "noirs": {"bord": "#c2408f", "bande": "#c2408f"},
+    "verts": {"bord": "#1c86a8", "bande": "#1c86a8", "texte": "#f3fbff"},
+}
+# Les personnes clés : une troisième teinte par camp, ni celle du sol ni celle du ciel.
+GENS = {
+    "noirs": {"bord": "#8a5cd6", "bande": "#8a5cd6"},
+    "verts": {"bord": "#b7cf3f", "bande": "#b7cf3f", "texte": "#1a1a12"},
+}
 OR = "#d9a92b"
 BLANC = "#f6f4ec"
 FEU = "#e8742a"
@@ -332,9 +343,10 @@ PERSONNES = [
 ]
 
 
-def pion(camp, nom, icone, forme="carre"):
-    """Un pion de 120 × 120. `forme` : carre (troupe), rond (personne), losange (dragon)."""
-    c = CAMPS[camp]
+def pion(camp, nom, icone, forme="carre", ciel=False, gens=False):
+    """Un pion de 120 × 120. `forme` : carre (troupe), rond (personne), losange (dragon, batterie de scorpions).
+    `ciel` : aux teintes du ciel (CIEL) plutôt qu'à celles du camp."""
+    c = {**CAMPS[camp], **(CIEL[camp] if ciel else GENS[camp] if gens else {})}
     taille = 11.5 if len(nom) <= 14 else (10 if len(nom) <= 17 else 9)
     serre = 'textLength="96" lengthAdjust="spacingAndGlyphs" ' if (forme == "losange" and len(nom) > 12) else ""
     if forme == "rond":
@@ -352,7 +364,7 @@ def pion(camp, nom, icone, forme="carre"):
         cadre = (f'<rect x="3" y="3" width="114" height="114" rx="13" fill="{c["fond"]}" stroke="{c["bord"]}" stroke-width="5"/>'
                  f'<rect x="10" y="10" width="100" height="100" rx="8" fill="{c["fond2"]}" stroke="{c["bord"]}" stroke-width="1" opacity="0.9"/>')
         bande = f'<path d="M5.5 90 H114.5 V104 a10.5 10.5 0 0 1 -10.5 10.5 H16 a10.5 10.5 0 0 1 -10.5 -10.5 Z" fill="{c["bande"]}"/>'
-        ty, ix, iy, k = 106.4, 24, 12, 1.14
+        ty, ix, iy, k = 106.4, 18.7, 6.5, 1.29      # icône agrandie de 13 % : une armée se reconnaît de loin
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="{nom}">\n'
             f'<title>{nom}</title>\n{cadre}\n{bande}\n'
             f'<g transform="translate({ix} {iy}) scale({k})">{icone}</g>\n'
@@ -371,23 +383,26 @@ def main():
     for camp, ident, nom, typ, fn in TROUPES:
         c = CAMPS[camp]
         rel = f"{camp}/{ident}.svg"
-        ecrire(os.path.join(ICI, rel), pion(camp, nom, fn(c["encre"], c["bord"], c["fond2"])))
+        if fn is i_scorpions:   # une batterie se bat contre le ciel : losange et teinte du ciel, comme un dragon
+            ecrire(os.path.join(ICI, rel), pion(camp, nom, fn(c["encre"], CIEL[camp]["bord"], c["fond2"]), "losange", ciel=True))
+        else:
+            ecrire(os.path.join(ICI, rel), pion(camp, nom, fn(c["encre"], c["bord"], c["fond2"])))
         index.append({"id": f"{camp}:{ident}", "camp": camp, "famille": "troupe", "type": typ, "nom": nom, "fichier": rel})
     for camp, ident, nom, couleur, chaine in DRAGONS:
         c = CAMPS[camp]
         rel = f"dragons/{ident}.svg"
-        ecrire(os.path.join(ICI, rel), pion(camp, nom, i_dragon(couleur, c["bord"] if camp == "verts" else "#ece5d3", c["fond2"], chaine), "losange"))
+        ecrire(os.path.join(ICI, rel), pion(camp, nom, i_dragon(couleur, CIEL[camp]["bord"] if camp == "verts" else "#ece5d3", c["fond2"], chaine), "losange", ciel=True))
         index.append({"id": f"dragon:{ident}", "camp": camp, "famille": "dragon", "type": "dragon-enchaine" if chaine else "dragon",
                       "nom": nom, "couleur": couleur, "fichier": rel})
     for camp, ident, nom, fn in PERSONNES:
         c = CAMPS[camp]
         rel = f"personnes/{ident}.svg"
-        ecrire(os.path.join(ICI, rel), pion(camp, nom, fn(c["encre"], c["bord"], c["fond2"]), "rond"))
+        ecrire(os.path.join(ICI, rel), pion(camp, nom, fn(c["encre"], GENS[camp]["bord"], c["fond2"]), "rond", gens=True))
         index.append({"id": f"personne:{ident}", "camp": camp, "famille": "personne", "type": "tresor" if ident == "tresor" else "personne",
                       "nom": nom, "fichier": rel})
 
     ecrire(os.path.join(ICI, "index.json"), json.dumps({
-        "_lisez_moi": "Un SVG par pion, 120 × 120. Carré = troupe, engin ou navire ; losange = dragon ; rond = personne. "
+        "_lisez_moi": "Un SVG par pion, 120 × 120. Carré = troupe ou navire ; losange aux teintes du ciel = dragon ou batterie de scorpions ; rond = personne. "
                       "Engendré par generer.py : ne rien écrire ici à la main.",
         "camps": {k: {"fond": v["fond"], "bord": v["bord"]} for k, v in CAMPS.items()},
         "pions": index}, ensure_ascii=False, indent=1) + "\n")

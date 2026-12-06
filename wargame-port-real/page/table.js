@@ -6,6 +6,8 @@ import { Carte, svg } from './carte.js';
 import { Reseau, ReseauLiaisons } from './trajets.js';
 import { creerRattacheur, texteLieu, dureeEnTexte, normaliserSecteur } from './geo.js';
 import { traduire, rendreHtml } from './etats.js';
+import { poserChateau, pointLieu } from './chateau.js';
+import { poserFeux } from './feu.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -19,7 +21,11 @@ const lire = async (url, options) => {
   if (!r.ok) throw new Error(j.erreur || `Erreur ${r.status}`);
   return j;
 };
-const envoyer = (url, methode, corps) => lire(url, { method: methode, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
+// ?photo=chateau : la page sert à prendre une image (outils/photo-chateau.mjs) : la carte seule, cadrée sur le château,
+// tous les noms affichés, et rien n'est écrit au serveur.
+const PHOTO = params.get('photo') || '';
+if (PHOTO) document.documentElement.classList.add('photo');
+const envoyer = (url, methode, corps) => PHOTO ? Promise.resolve({}) : lire(url, { method: methode, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
 const signaler = (e) => $('accueil').insertAdjacentHTML('beforeend', `<p class="manque">${esc(e.message)}</p>`);
 
 if (!siege) accueil().catch((e) => { $('accueil').hidden = false; signaler(e); });
@@ -66,16 +72,36 @@ async function demarrer() {
   const phase = cfg.phases[partie.phase] || Object.values(cfg.phases)[0];
   const dureeTour = km ? phase.duree_tour_jours : phase.duree_tour_heures;
   // La limite d'ordres se lit par phase ; 0 = sans plafond (le plan d'assaut : un ordre par unité).
-  const limitePhase = phase.limite_ordres ?? cfg.limite_ordres ?? 5;
+  const limitePhase = (phase.limite_ordres ?? cfg.limite_ordres ?? 5) ? (etat.limite_ordres < 80 ? etat.limite_ordres : phase.limite_ordres ?? cfg.limite_ordres ?? 5) : 0;      // le serveur donne la limite de ce siège (un siège sans lieutenant en a moitié plus)
   const limite = limitePhase || Infinity;
   const enAssaut = partie.phase === 'assaut', enPlan = partie.phase === 'plan';
-  const rattacher = creerRattacheur({ secteurs, reperes, anneau: fond.rempart?.anneau || null, eau: fond.region?.eau_polygones || null, unite: cfg.unites.distance });
+  // &plan=<nom> : aperçu d'un autre plan du château (donnees/<nom>.json), sans état ni troupes — pour préparer la prochaine partie.
+  const planEssai = (/^[a-z0-9-]+$/.exec(params.get('plan') || '') || [])[0];
+  if (planEssai) document.documentElement.dataset.planEssai = planEssai;      // l'aperçu masque les pions de la partie en cours (style.css)
+  const dChateau = km ? null : planEssai ? await lire(`/donnees/${planEssai}.json`).then((plan) => ({ plan, lieux: {}, troupes: [] })).catch(() => null) : await lire(api('chateau')).catch(() => null);
+  for (const l of dChateau?.plan?.lieux || []) l.point ??= pointLieu(dChateau.plan, l);
+  const rattacher = creerRattacheur({ secteurs, reperes: [...reperes, ...(dChateau?.plan?.monde ? dChateau.plan.lieux : []).filter((l) => l.point && !l.sans_nom && !l.ailleurs).map((l) => ({ nom: l.nom, x: l.point[0], y: l.point[1], genre: 'chateau', importance: 1, id: null }))], anneau: fond.rempart?.anneau || null, eau: fond.region?.eau_polygones || null, unite: cfg.unites.distance });
   const reseau = cfg.genre_graphe === 'liaisons' ? new ReseauLiaisons(graphe, reperes, cfg) : new Reseau(graphe, fond, cfg);
   const carte = new Carte($('carte'), { fond, bati, bornes, genre: cfg.genre_fond, zoomMax: cfg.zoom_max || 8, graphe });
   const Z = cfg.facteur_zoom || 1;   // les seuils d'affichage sont écrits pour la ville (pixels par mètre)
   const couleurDe = (j) => etat.sieges[j]?.couleur || '#555';
   // Certains types ont une catégorie à eux (éclaireurs, barques) : verbes, groupe et forme en dépendent.
   for (const f of etat.forces) if (cfg.categorie_des_types?.[f.type]) f.categorie = cfg.categorie_des_types[f.type];
+  // Le plan du château est posé sur la carte (page/chateau.js) : une troupe qui y a des « postes » se tient au point
+  // de son poste principal (le plus nombreux) ; ses autres détachements ont chacun leur pion, visible de près.
+  const postesDe = new Map();      // id du pion ou de l'observation -> { chef, autres }
+  {
+    const lieuxCh = new Map((dChateau?.plan?.lieux || []).map((l) => [l.id, l]));
+    for (const t of dChateau?.plan?.monde ? dChateau.troupes || [] : []) {
+      const cible = t.genre === 'force' ? etat.forces.find((f) => f.id === t.id) : etat.observations.find((o) => o.id === t.id);
+      if (!cible || cible.a_bord_de || cible.x == null) continue;
+      const places = t.postes.map((p) => ({ ...p, nom_lieu: lieuxCh.get(p.lieu)?.nom || p.lieu, niveau: lieuxCh.get(p.lieu)?.niveau || 'surface', point: lieuxCh.get(p.lieu)?.point || [cible.x, cible.y] }));
+      if (!places.length) continue;
+      const chef = places.reduce((a, b) => ((b.effectif || 0) > (a.effectif || 0) ? b : a));
+      cible.x = chef.point[0]; cible.y = chef.point[1];
+      postesDe.set(cible.id, { chef, autres: places.filter((p) => p !== chef) });
+    }
+  }
   const forces = new Map(etat.forces.map((f) => [f.id, f]));
   const mesForces = etat.forces.filter((f) => f.a_moi);
   const observations = new Map(etat.observations.map((o) => [o.id, o]));
@@ -86,6 +112,8 @@ async function demarrer() {
   const racine = document.documentElement.style;
   racine.setProperty('--moi', arbitre ? '#555' : couleurDe(siege));
   racine.setProperty('--ennemi', couleurAdverse);
+  // le chiffre d'effectif est légèrement teinté au camp : rouge pour les Noirs, vert pour les Verts
+  racine.setProperty('--chiffre-obs', campAdverse === 'verts' ? '#b9f0c4' : '#ffb9b0');
   racine.setProperty('--vert', couleurAdverse);
   $('nom-partie').textContent = partie.nom;
   $('phase').textContent = `${cfg.nom} — ${phase.nom}, tour ${partie.tour} (${phase.duree_tour_texte}) — ${partie.moment || ''}`;
@@ -151,6 +179,9 @@ async function demarrer() {
     return lignes;
   }
 
+  // Les lieux précis (fourches, carrefours, croisées, petites places : importance 1 et 2) ne montrent que leur point ;
+  // leur nom paraît quand le pointeur passe à moins de 50 pixels.
+  const reperesDiscrets = [];
   for (const r of reperes) {
     if (r.genre === 'mer' || r.genre === 'sortie') continue;
     const porte = r.genre === 'porte', imp = r.importance ?? 1;
@@ -159,7 +190,9 @@ async function demarrer() {
     m.el.setAttribute('class', `repere i${imp}${porte ? ' porte' : ''}`);
     if (porte) svg('rect', { x: -5, y: -5, width: 10, height: 10, transform: 'rotate(45)' }, m.el);
     else svg('circle', { r: imp >= 3 ? 3.5 : 2.5 }, m.el);
-    svg('text', { x: 9, y: 4 }, m.el).textContent = r.nom;
+    const nomR = svg('text', { x: 9, y: 4 }, m.el);
+    nomR.textContent = r.nom;
+    if (!porte && imp < 3 && !PHOTO) { nomR.style.display = 'none'; reperesDiscrets.push({ m, nomR, pres: false }); }
   }
 
   // ------------------------------------------------------------- pions
@@ -178,6 +211,8 @@ async function demarrer() {
   FORMES.eclaireurs = '<rect class="corps" x="-17" y="-12" width="34" height="24" rx="2"/><path class="signe" d="M-17 12L17-12"/><circle class="signe plein" cx="-8" cy="-5" r="3"/>';
   FORMES.barques = '<rect class="corps" x="-17" y="-12" width="34" height="24" rx="12"/><path class="signe" d="M-9 2H9L6 7H-6Z"/><circle class="signe plein" cy="-5" r="3"/>';
   const T = 40; // côté d'un pion dessiné, en pixels
+  // Une troupe au sol (ni dragon ni personne) : c'est elle qui porte la teinte de son siège.
+  const troupeDe = (f) => !!f.joueur && !!f.dessin && !/^(dragons|personnes)[/]/.test(f.dessin);
   const corpsPion = (o, forme) => (o.dessin
     ? `<rect x="${-T / 2}" y="${-T / 2}" width="${T}" height="${T}" fill="transparent"/><image href="/pions/${esc(o.dessin)}" x="${-T / 2}" y="${-T / 2}" width="${T}" height="${T}"/>`
     : FORMES[forme] || FORMES.colonne);
@@ -230,23 +265,42 @@ async function demarrer() {
     const bord = (passagers.get(f.id) || []).map((p) => `${p.nom} (${p.effectif_texte})`).join(' ; ');
     return `<strong>${esc(f.nom)}</strong><span class="type">${esc(f.type_nom)}</span>`
       + [f.commandant, f.effectif_texte, f.etat].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join('')
+      + (f.combat ? `<span class="combat">${MOT_COMBAT[f.combat]}</span>` : '')
       + (bord ? `<span>À bord : ${esc(bord)}</span>` : '')
       + (particularites(f) ? `<span>👁️ ${esc(particularites(f))}</span>` : '')
       + (equipDe(f).length ? `<span>${esc(texteEquip(f))}</span>` : porteEngins(f) ? '<span class="note">sans engin de siège</span>' : '')
       + (tr?.etat?.length ? `<span class="pastilles">${rendreHtml(tr.etat)}</span>` : '')
       + (f.a_moi || arbitre ? '' : `<span class="note">Aux ordres de ${esc(etat.sieges[f.joueur]?.nom || f.joueur || '—')}</span>`);
   };
-  const bulleObs = (o) => `<strong>${esc(o.titre)}</strong><span class="type">Observation — ${esc(o.certitude)}</span>`
+  const bulleObs = (o) => `<strong>${esc(o.titre)}</strong><span class="type">Observation — ${esc(o.certitude)}${o.vu_au_tour != null && o.age_heures ? `, vue il y a ${esc(o.age)}` : ''}</span>`
     + `<span>${esc(o.estimation)}</span><span class="note">${esc(o.source)}${o.age ? ', il y a ' + esc(o.age) : ''}</span>`;
 
+  // Au combat : l'arbitre l'écrit sur le pion (`engage` : « melee » ou « tir »), ou sur un de ses postes au château.
+  // À défaut, on le lit dans la posture. Seules ces unités clignotent en rouge sur la carte.
+  const POSTURE_COMBAT = /(^|[^a-zà-ÿ])(au contact|aux prises|en mêlée|au combat|à l'assaut|donne l'assaut|sous le tir|sous les traits|tire|tirent|charge|chargent)(?![a-zà-ÿ])/i;
+  const engageDe = (o, posture) => {
+    const e = String(o?.engage || '').toLowerCase();
+    if (e) return /tir/.test(e) ? 'tir' : 'melee';
+    if ((posture || '').length > 90) return null;      // un long récit cite des combats passés ou voisins : on ne devine pas
+    const m = POSTURE_COMBAT.exec(posture || '');
+    return m ? (/tir|trait/i.test(m[2]) ? 'tir' : 'melee') : null;
+  };
+  const MOT_COMBAT = { melee: '⚔️ Au combat', tir: '🏹 Au tir' };
+  function marquerCombat(el, genre) { if (genre) el.classList.add('au-combat', 'combat-' + genre); }
+  // La taille d'un pion dit ce qu'il est : un personnage est nettement plus petit qu'une troupe, un dragon un peu plus gros.
+  const ECHELLE_PION = { personne: 0.62, agents: 0.8, dragon: 1.22 };
+  const REDUCTION_PION = 0.92;      // tous les pions sont un peu plus petits sur la carte (leur icône, elle, a grossi dans pions/generer.py)
+  const echellePion = (genre) => REDUCTION_PION * (ECHELLE_PION[genre] || 1);
+  const aNom = new Set();      // les marques dont le nom ne paraît qu'au survol
   const pions = new Map();
   const passagers = new Map(); // navire -> pions à son bord
   for (const f of etat.forces) if (f.a_bord_de) passagers.set(f.a_bord_de, [...(passagers.get(f.a_bord_de) || []), f]);
   for (const f of etat.forces) {
     if (!f.lieu || f.a_bord_de) continue; // une troupe embarquée se choisit dans la liste
     const m = carte.marque(carte.gPions, f.x, f.y);
-    m.ecart = true; m.ancre = f.id;
-    m.el.setAttribute('class', `pion ${f.a_moi ? 'mien' : 'autre'}`);
+    m.ecart = true; m.ancre = f.id; m.echelle = echellePion(f.categorie);
+    m.el.setAttribute('class', `pion ${f.a_moi ? 'mien' : 'autre'}${(f.camp || etat.camp) === 'verts' ? ' camp-verts' : ''}`);      // camp-verts : chiffre d'effectif vert (rouge pour les Noirs)
+    if (troupeDe(f)) m.el.setAttribute('data-siege', f.joueur);      // les troupes d'un siège se reconnaissent à leur teinte (style.css)
     m.el.setAttribute('data-prise', '1');
     m.el.setAttribute('tabindex', '0');
     m.el.setAttribute('role', 'button');
@@ -262,39 +316,324 @@ async function demarrer() {
       + equipDe(f).map((e, i) => `<g class="engin" transform="translate(${-T / 2 - 9},${-T / 2 + 9 + i * 17})"><title>${esc(e.nom + (e.permet ? ' : ' + e.permet : ''))}</title><circle r="8.5"/><text y="4">${esc(e.emoji)}</text></g>`).join('')
       + `<text class="nom" y="${T / 2 + 22}">${esc(f.nom)}</text><g class="ordres-donnes" transform="translate(${T / 2 - 2},${-T / 2 + 2})"></g>`;
     const nom = m.el.querySelector('text.nom');
-    m.nomVisible = (k) => { nom.style.display = k / Z > 0.3 || m.el.classList.contains('choisi') || m.survol ? '' : 'none'; };
+    carte.nomDerriere(m, 'de-pion');
+    // le nom ne se montre qu'au survol (le pointeur à moins d'une trentaine de pixels du pion : voir « nomsAuSurvol ») ou quand le pion est choisi
+    m.nomVisible = () => { nom.style.display = m.el.classList.contains('choisi') || m.survol ? '' : 'none'; };
+    aNom.add(m);
     m.el.addEventListener('pointerenter', () => { m.survol = true; m.nomVisible(carte.vue.k); });
-    m.el.addEventListener('pointerleave', () => { m.survol = false; m.nomVisible(carte.vue.k); });
+    // (la sortie du pion ne cache pas le nom : c'est la distance au pointeur qui décide, voir nomsAuSurvol)
+    // un pion qui a des postes au château : c'est le poste qui dit s'il se bat, quand l'arbitre l'a précisé
+    { const pd = postesDe.get(f.id), parPoste = pd && [pd.chef, ...pd.autres].some((p) => p.engage);
+      f.combat = parPoste ? engageDe(pd.chef) || null : engageDe(f.fiche, f.etat);
+      marquerCombat(m.el, f.combat); }
     pions.set(f.id, m);
     brancherPion(m.el, f);
     brancherBulle(m.el, () => bulleForce(f));
   }
   const marquesObs = new Map();
+  // ------------------------------------------------ l'aplat de puissance
+  // Chaque troupe occupe une surface exactement proportionnelle à sa puissance (effectif × mêlée du type), et aucune
+  // surface n'en recouvre une autre. Toutes les troupes s'étendent ensemble, à la même vitesse, case par case sur une
+  // grille : chacune prend les cases libres les plus proches d'elle jusqu'à avoir son compte. Deux troupes amies qui
+  // se touchent se fondent en une tache ; là où une tache rencontre l'ennemi, elle s'arrête : c'est le front.
+  if (!km) {
+    const PAS = 10, M2_PAR_POINT = 125;          // mètres par case ; mètres carrés par point de puissance
+    const melee = (type) => types?.troupes?.[type]?.melee || 2;
+    // Deux batailles, deux calques : le sol (les troupes), et le ciel (les dragons et ce qui les abat, les batteries
+    // de scorpions). Chacun a ses taches et ses fronts, dans une teinte voisine de celle du camp.
+    const sol = [], ciel = [];
+    const DRAGON = (taille) => 80 * taille ** 2, BATTERIE = (engins) => 250 * engins;
+    for (const p of etat.forces) {
+      if (p.x == null || p.a_bord_de || /abattu|rendu|déroute|détruit/i.test(p.etat || '')) continue;
+      const camp = p.camp === 'verts' ? 1 : 0;
+      if (p.categorie === 'dragon') ciel.push({ x: p.x, y: p.y, camp, force: DRAGON(p.fiche?.taille || 3) });
+      else if (p.fiche?.engins) ciel.push({ x: p.x, y: p.y, camp, force: BATTERIE(p.fiche.engins) });
+      else if (p.effectif) sol.push({ x: p.x, y: p.y, camp, force: p.effectif * melee(p.type) });
+    }
+    for (const o of etat.observations) {
+      if (o.x == null || !o.lieu) continue;
+      const adverse = etat.camp === 'verts' ? 0 : 1;
+      if (o.genre === 'engin') {
+        const e = /(\d+)\s*engins/i.exec(o.estimation || '');
+        if (e && !/hors d'usage|abandonn|détruit/i.test(o.estimation)) ciel.push({ x: o.x, y: o.y, camp: adverse, force: BATTERIE(Number(e[1])) });
+        continue;
+      }
+      if (o.genre === 'dragon') { if (!/sans cavalier|abattu/i.test(o.estimation || '')) ciel.push({ x: o.x, y: o.y, camp: adverse, force: DRAGON(3) }); continue; }
+      const est = /(\d[\d\s]*)\s*hommes/i.exec(o.estimation || '');
+      const n = est ? Number(est[1].replace(/\D/g, '')) : 0;
+      if (!n || /désarmés|rendu/i.test(o.estimation)) continue;
+      const type = (/\/([a-z0-9-]+)\.svg$/.exec(o.dessin || '') || [])[1];
+      sol.push({ x: o.x, y: o.y, camp: adverse, force: n * melee(type) });
+    }
+    const gPuissance = svg('g', { class: 'puissance' }, carte.gMonde);
+    carte.gMonde.insertBefore(gPuissance, carte.gTraces);
+    const peindre = (sources, teintes, classe) => {
+      if (!sources.length) return;
+      const MARGE = 600;
+      const x0 = Math.min(...sources.map((u) => u.x)) - MARGE, y0 = Math.min(...sources.map((u) => u.y)) - MARGE;
+      const L = Math.ceil((Math.max(...sources.map((u) => u.x)) + MARGE - x0) / PAS), H = Math.ceil((Math.max(...sources.map((u) => u.y)) + MARGE - y0) / PAS);
+      const a_qui = new Int16Array(L * H).fill(-1);
+      // un tas binaire de (distance, case, troupe) : la plus petite distance sort la première, donc tout le monde avance de front
+      const tas = [];
+      const pousser = (d, c, u) => { let i = tas.length; tas.push([d, c, u]); while (i) { const p = (i - 1) >> 1; if (tas[p][0] <= d) break; [tas[p], tas[i]] = [tas[i], tas[p]]; i = p; } };
+      const tirer = () => {
+        const tete = tas[0], dernier = tas.pop();
+        if (tas.length) { tas[0] = dernier; let i = 0; for (;;) { let k = i; const g = 2 * i + 1, dr = g + 1; if (g < tas.length && tas[g][0] < tas[k][0]) k = g; if (dr < tas.length && tas[dr][0] < tas[k][0]) k = dr; if (k === i) break; [tas[k], tas[i]] = [tas[i], tas[k]]; i = k; } }
+        return tete;
+      };
+      sources.forEach((u, i) => {
+        u.reste = Math.max(1, Math.round((u.force * M2_PAR_POINT) / (PAS * PAS)));
+        u.vu = new Uint8Array(L * H);
+        u.cx = (u.x - x0) / PAS; u.cy = (u.y - y0) / PAS;
+        const c = Math.floor(u.cy) * L + Math.floor(u.cx);
+        u.vu[c] = 1; pousser(0, c, i);
+      });
+      while (tas.length) {
+        const [, c, i] = tirer(), u = sources[i];
+        if (!u.reste) continue;
+        const occupant = a_qui[c];
+        if (occupant === -1) { a_qui[c] = i; u.reste--; }
+        else if (sources[occupant].camp !== u.camp) continue;        // l'ennemi tient la case : on ne passe pas
+        const cx = c % L, cy = (c - cx) / L;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nx = cx + dx, ny = cy + dy;
+          if (nx < 0 || ny < 0 || nx >= L || ny >= H) continue;
+          const n = ny * L + nx;
+          if (u.vu[n]) continue;
+          u.vu[n] = 1;
+          pousser(Math.hypot(nx + 0.5 - u.cx, ny + 0.5 - u.cy), n, i);
+        }
+      }
+      for (const u of sources) u.vu = null;
+      // le tracé : on adoucit la grille (trois flous), puis on en tire des contours vectoriels, nets à tout zoom.
+      // Un point est rouge si le rouge y domine le vert et le vide, vert de même : les deux contours se confondent
+      // le long du front, sans trou ni recouvrement.
+      const flou = (src) => {
+        let a = src;
+        for (let passe = 0; passe < 3; passe++) {
+          const h = new Float32Array(L * H), v = new Float32Array(L * H);
+          for (let y = 0; y < H; y++) for (let x = 0; x < L; x++) { const c = y * L + x; h[c] = (a[c] + a[x > 0 ? c - 1 : c] + a[x < L - 1 ? c + 1 : c]) / 3; }
+          for (let y = 0; y < H; y++) for (let x = 0; x < L; x++) { const c = y * L + x; v[c] = (h[c] + h[y > 0 ? c - L : c] + h[y < H - 1 ? c + L : c]) / 3; }
+          a = v;
+        }
+        return a;
+      };
+      const plein = [new Float32Array(L * H), new Float32Array(L * H)];
+      for (let c = 0; c < L * H; c++) if (a_qui[c] !== -1) plein[sources[a_qui[c]].camp][c] = 1;
+      const doux = plein.map(flou);
+      const contour = (k) => {
+        const moi = doux[k], autre = doux[1 - k];
+        const phi = (c) => moi[c] - Math.max(autre[c], 1 - moi[c] - autre[c]);
+        const points = new Map(), liens = new Map();
+        const lier = (a, b) => { (liens.get(a) || liens.set(a, []).get(a)).push(b); (liens.get(b) || liens.set(b, []).get(b)).push(a); };
+        const monde = (gx, gy) => [x0 + (gx + 0.5) * PAS, y0 + (gy + 0.5) * PAS];
+        for (let y = 0; y < H - 1; y++) for (let x = 0; x < L - 1; x++) {
+          const c = y * L + x, hg = phi(c), hd = phi(c + 1), bd = phi(c + L + 1), bg = phi(c + L);
+          const cas = (hg > 0 ? 8 : 0) | (hd > 0 ? 4 : 0) | (bd > 0 ? 2 : 0) | (bg > 0 ? 1 : 0);
+          if (cas === 0 || cas === 15) continue;
+          const T = c * 2, B = (c + L) * 2, G = c * 2 + 1, D = (c + 1) * 2 + 1;
+          if (!points.has(T) && (hg > 0) !== (hd > 0)) points.set(T, monde(x + hg / (hg - hd), y));
+          if (!points.has(B) && (bg > 0) !== (bd > 0)) points.set(B, monde(x + bg / (bg - bd), y + 1));
+          if (!points.has(G) && (hg > 0) !== (bg > 0)) points.set(G, monde(x, y + hg / (hg - bg)));
+          if (!points.has(D) && (hd > 0) !== (bd > 0)) points.set(D, monde(x + 1, y + hd / (hd - bd)));
+          for (const [a, b] of { 1: [[G, B]], 2: [[B, D]], 3: [[G, D]], 4: [[T, D]], 5: [[T, D], [G, B]], 6: [[T, B]], 7: [[T, G]], 8: [[T, G]], 9: [[T, B]], 10: [[T, G], [B, D]], 11: [[T, D]], 12: [[G, D]], 13: [[B, D]], 14: [[G, B]] }[cas]) lier(a, b);
+        }
+        // on enchaîne les segments en boucles, puis on arrondit chaque boucle (deux passes de Chaikin)
+        const vus = new Set(); let d = '';
+        for (const depart of liens.keys()) {
+          if (vus.has(depart)) continue;
+          let boucle = [], avant = -1, ici = depart;
+          while (ici !== undefined && !vus.has(ici)) { vus.add(ici); boucle.push(points.get(ici)); const suite = liens.get(ici).find((n) => n !== avant && !vus.has(n)); avant = ici; ici = suite; }
+          if (boucle.length < 4) continue;
+          for (let passe = 0; passe < 2; passe++) {
+            const n = boucle.length, lisse = [];
+            for (let i = 0; i < n; i++) { const p = boucle[i], q = boucle[(i + 1) % n]; lisse.push([0.75 * p[0] + 0.25 * q[0], 0.75 * p[1] + 0.25 * q[1]], [0.25 * p[0] + 0.75 * q[0], 0.25 * p[1] + 0.75 * q[1]]); }
+            boucle = lisse;
+          }
+          d += 'M' + boucle.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z';
+        }
+        return d;
+      };
+      teintes.forEach((teinte, k) => { const d = contour(k); if (d) svg('path', { class: 'tache ' + classe, d, fill: teinte, stroke: teinte, 'fill-rule': 'evenodd' }, gPuissance); });
+    };
+    peindre(sol, ['#8f1626', '#2f6b45'], 'sol');
+    peindre(ciel, ['#c2408f', '#1c86a8'], 'ciel');
+  }
+
   for (const o of etat.observations) {
     if (!o.lieu) continue;
     const m = carte.marque(carte.gObservations, o.x, o.y);
-    m.ecart = true; m.ancre = o.id;
+    m.ecart = true; m.ancre = o.id; m.echelle = echellePion(o.genre);
     const certitude = o.certitude.normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase();
-    m.el.setAttribute('class', `obs ${certitude}`);
+    // hors de combat : l'arbitre l'écrit dans la posture (prisonniers, déroute, engins abandonnés ou détruits)
+    const horsCombat = /prisonnier|désarmé|rendu|déroute|dispersé|abandonn|hors d'usage|détruit/i.test(o.estimation || '');
+    m.el.setAttribute('class', `obs ${certitude}${horsCombat ? ' hors-combat' : ''}`);
     m.el.setAttribute('data-prise', '1');
     m.el.setAttribute('tabindex', '0');
     m.el.setAttribute('role', 'button');
     m.el.setAttribute('aria-label', `Observation : ${o.titre}, ${o.certitude}`);
     const doute = o.certitude === 'douteux' || o.certitude === 'rumeur' ? `<text class="doute" x="${T / 2 - 4}" y="${-T / 2 + 6}">?</text>` : '';
+    // l'effectif estimé, lu dans l'estimation (« environ 260 hommes », « 6 engins ») : ~ quand ce n'est pas un compte sûr
+    const est = /(environ\s+)?(\d[\d\s]*)\s*(hommes|engins|nefs)/i.exec(o.estimation || '');
+    const nEst = est ? Number(est[2].replace(/\D/g, '')) : 0;
+    const flou = est && (est[1] || o.certitude !== 'confirmé');
+    const effectifObs = nEst ? `<g class="effectif" transform="translate(0,${T / 2 - 3})"><rect x="-17" y="-7" width="34" height="13" rx="3"/><text y="3.5">${est[3].toLowerCase() === 'hommes' ? '' : '×'}${flou ? '~' : ''}${abrege(nEst)}</text></g>` : '';
     m.el.innerHTML = (o.dessin ? `<rect class="voile" x="${-T / 2 - 2}" y="${-T / 2 - 2}" width="${T + 4}" height="${T + 4}" rx="5"/>` : '')
-      + corpsPion(o, o.genre) + doute + `<text class="nom" y="${T / 2 + 14}">${esc(o.titre)}</text>`;
+      + corpsPion(o, o.genre) + effectifObs + doute + (horsCombat ? `<g class="drapeau" transform="translate(${-T / 2 + 2},${-T / 2 + 2})"><title>Hors de combat</title><circle r="7"/><path d="M-2.5 4V-4H3.5L2 -1.5L3.5 1H-2.5"/></g>` : '') + `<text class="nom" y="${T / 2 + 14}">${esc(o.titre)}</text>`;
     const nom = m.el.querySelector('text.nom');
+    carte.nomDerriere(m, 'de-obs' + (horsCombat ? ' hors-combat' : ''));
     m.afficherNom = (oui) => { nom.style.display = oui ? '' : 'none'; };
+    m.nomVisible = () => m.afficherNom(!!m.survol);
+    aNom.add(m);
     m.afficherNom(false);
+    { const pd = postesDe.get(o.id), parPoste = pd && [pd.chef, ...pd.autres].some((p) => p.engage);
+      o.combat = horsCombat ? null : parPoste ? engageDe(pd.chef) : engageDe(o, (o.estimation || '').split(' — ').pop());
+      marquerCombat(m.el, o.combat); }
     marquesObs.set(o.id, m);
     brancherBulle(m.el, () => bulleObs(o));
     m.el.addEventListener('click', () => choisirObservation(o));
     m.el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisirObservation(o); } });
-    m.el.addEventListener('pointerenter', () => m.afficherNom(true));
-    m.el.addEventListener('pointerleave', () => m.afficherNom(carte.vue.k / Z > 0.45));
+    m.el.addEventListener('pointerenter', () => { m.survol = true; m.afficherNom(true); });
   }
+  // ------------------------------------------------ le château : son plan, et les détachements à leurs postes
+  const SEUIL_POSTES = 0.9;      // pixels par mètre à partir desquels chaque détachement a son pion
+  const majPostes = [];
+  let planChateau = null;
+  if (dChateau?.plan?.monde) {
+    planChateau = poserChateau({ carte, svg, d: dChateau, Z });
+    for (const [id, pd] of postesDe) {
+      const f = forces.get(id), o = f ? null : observations.get(id), parent = f ? pions.get(id) : marquesObs.get(id);
+      if (!parent) continue;
+      parent.el.dataset.niveau = pd.chef.niveau;      // le niveau où se tient le pion : la vue de l'autre niveau l'estompe (style.css)
+      pd.autres.forEach((p, i) => {
+        const m = carte.marque(f ? carte.gPions : carte.gObservations, p.point[0], p.point[1], (k) => k / Z >= SEUIL_POSTES);
+        m.ecart = true; m.ancre = `${id}#${i}`; m.echelle = echellePion(f ? f.categorie : o.genre);
+        m.el.setAttribute('class', (f ? `pion ${f.a_moi ? 'mien' : 'autre'}${(f.camp || etat.camp) === 'verts' ? ' camp-verts' : ''}` : parent.el.getAttribute('class')) + ' detachement');
+        if (f && troupeDe(f)) m.el.setAttribute('data-siege', f.joueur);
+        m.el.setAttribute('data-prise', '1'); m.el.dataset.niveau = p.niveau;
+        if (f) m.el.style.setProperty('--c', couleurDe(f.joueur));
+        m.el.innerHTML = (o?.dessin ? `<rect class="voile" x="${-T / 2 - 2}" y="${-T / 2 - 2}" width="${T + 4}" height="${T + 4}" rx="5"/>` : '') + corpsPion(f || o, f ? f.categorie : o.genre)
+          + (p.effectif ? `<g class="effectif" transform="translate(0,${T / 2 - 3})"><rect x="-15" y="-7" width="30" height="13" rx="3"/><text y="3.5">${abrege(p.effectif)}</text></g>` : '')
+          + `<text class="nom" y="${T / 2 + (f ? 22 : 14)}">${esc(f ? f.nom : o.titre)}</text>`;
+        { const nomD = m.el.querySelector('text.nom'); m.nomVisible = () => { nomD.style.display = m.survol ? '' : 'none'; }; m.nomVisible(); aNom.add(m); }
+        carte.nomDerriere(m, f ? 'de-pion' : 'de-obs');
+        brancherBulle(m.el, () => (f ? bulleForce(f) : bulleObs(o)) + `<span class="note">Détachement${p.effectif ? ' de ' + p.effectif : ''} : ${esc(p.nom_lieu)}${p.note ? ' — ' + esc(p.note) : ''}</span>`);
+        m.el.addEventListener('click', () => { if (o) choisirObservation(o); else if (f.a_moi) choisirUnite(id); });
+        marquerCombat(m.el, [pd.chef, ...pd.autres].some((q) => q.engage) ? engageDe(p) : (f || o).combat);
+      });
+      // de près, le pion principal ne compte que les hommes de son poste ; de loin, toute la troupe
+      const t = f && pd.autres.length && pd.chef.effectif ? parent.el.querySelector('.effectif text') : null;
+      if (t) majPostes.push((pres) => { t.textContent = abrege(pres ? pd.chef.effectif : f.effectif); });
+    }
+  }
+  // Le fil rouge : chaque troupe engagée est reliée à l'ennemi engagé le plus proche, s'il est à portée (mêlée : 260 m ;
+  // tir : 700 m). De près, le fil part du détachement qui se bat ; de loin, du pion de la troupe.
+  const gFils = svg('g', { class: 'fils-combat' }, carte.gTraces);
+  const PORTEE_FIL = { melee: 260, tir: 700 };
+  function tracerFils(pres) {
+    gFils.replaceChildren();
+    const pts = [];
+    const ajouter = (c, cote) => {
+      if (c.x == null || c.a_bord_de) return;
+      const pd = postesDe.get(c.id), places = pd ? [pd.chef, ...pd.autres] : [], parPoste = places.some((q) => q.engage);
+      if (pres && pd) { for (const p of places) { const g = parPoste ? engageDe(p) : c.combat; if (g) pts.push({ x: p.point[0], y: p.point[1], cote, genre: g }); } }
+      else { const g = c.combat || (parPoste ? engageDe(places.find((q) => q.engage)) : null); if (g) pts.push({ x: c.x, y: c.y, cote, genre: g }); }
+    };
+    for (const f of etat.forces) ajouter(f, f.camp || etat.camp || 'nous');
+    for (const o of etat.observations) ajouter(o, campAdverse);
+    const faits = new Set();
+    for (const a of pts) {
+      let b = null, dm = Infinity;
+      for (const q of pts) {
+        if (q.cote === a.cote) continue;
+        const d = Math.hypot(q.x - a.x, q.y - a.y);
+        if (d < dm && d <= Math.max(PORTEE_FIL[a.genre], PORTEE_FIL[q.genre])) { dm = d; b = q; }
+      }
+      if (!b || dm < 2) continue;
+      const cle = [[a.x, a.y].join(','), [b.x, b.y].join(',')].sort().join('|');
+      if (faits.has(cle)) continue;
+      faits.add(cle);
+      const tir = a.genre === 'tir' && b.genre === 'tir';
+      svg('line', { class: 'fil-combat' + (tir ? ' fil-tir' : ''), x1: a.x, y1: a.y, x2: b.x, y2: b.y }, gFils);
+    }
+  }
+  majPostes.push(tracerFils); tracerFils(false);
+  // Les noms au survol : celui de chaque pion dont le pointeur est à moins de RAYON_NOM pixels du bord.
+  const RAYON_NOM = 50, RAYON_DETAIL = 50;
+  const nomsAuSurvol = (sx, sy) => {
+    for (const m of aNom) {
+      let pres = false;
+      if (sx != null && m.el.style.display !== 'none') {
+        const [px, py] = carte.versEcran(m.x, m.y), d = m.ancre != null ? carte.decalages.get(String(m.ancre)) : null;
+        const demi = (T / 2) * (m.ecart ? carte.taillePion : 1) * (m.echelle || 1);
+        pres = Math.hypot(sx - px - (d ? d[0] : 0), sy - py - (d ? d[1] : 0)) <= demi + RAYON_NOM;
+      }
+      if (pres !== !!m.survol) { m.survol = pres; m.nomVisible(); }
+    }
+  };
+  // de même le détail d'un lieu du château (« des caves à la tour, porte du haut murée ») : à moins de RAYON_DETAIL pixels de son nom
+  const detailsAuSurvol = (sx, sy) => {
+    // le nom d'un lieu et son détail ne paraissent que si le pointeur est à moins de RAYON_DETAIL pixels du lieu ou de son étiquette
+    for (const m of planChateau?.noms || []) {
+      let pres = false;
+      if (sx != null && m.el.style.display !== 'none') {
+        const [px, py] = carte.versEcran(m.x, m.y), [lx, ly] = carte.versEcran(m.ptLieu[0], m.ptLieu[1]);
+        pres = Math.min(Math.hypot(sx - px, sy - py), Math.hypot(sx - lx, sy - ly)) <= RAYON_DETAIL;
+      }
+      if (pres !== !!m.detail) { m.detail = pres; for (const t of m.el.querySelectorAll('text')) t.style.display = pres ? '' : 'none'; }
+    }
+  };
+  const reperesAuSurvol = (sx, sy) => {
+    for (const d of reperesDiscrets) {
+      let pres = false;
+      if (sx != null && d.m.el.style.display !== 'none') { const [px, py] = carte.versEcran(d.m.x, d.m.y); pres = Math.hypot(sx - px, sy - py) <= RAYON_DETAIL; }
+      if (pres !== d.pres) { d.pres = pres; d.nomR.style.display = pres ? '' : 'none'; }
+    }
+  };
+  carte.on('survol', (x, y) => { const p = carte.versEcran(x, y); nomsAuSurvol(...p); detailsAuSurvol(...p); reperesAuSurvol(...p); });
+  // Le pointeur a quitté la carte (vers un panneau, la barre d'outils posée dessus, ou hors de la fenêtre) : plus rien n'est survolé.
+  // On le constate sur le document entier : la sortie de #carte seule ne se déclenche pas toujours (outils et bulles posés par-dessus).
+  const finSurvol = () => { nomsAuSurvol(null, null); detailsAuSurvol(null, null); bulle.hidden = true; };
+  $('carte').addEventListener('pointerleave', finSurvol);
+  document.addEventListener('pointermove', (e) => {
+    const r = $('carte').getBoundingClientRect();
+    const dehors = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom || !(e.target instanceof Element && e.target.closest('#carte'));
+    if (dehors) finSurvol();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', finSurvol);
+  window.addEventListener('blur', finSurvol);
+  // Un personnage ne sort pas de la salle où il se tient : en s'écartant de ses voisins, son pion reste entre ses murs.
+  if (dChateau?.plan?.monde) {
+    const [ox, oy] = dChateau.plan.monde.origine, sc = dChateau.plan.monde.echelle;
+    const salles = dChateau.plan.lieux.filter((l) => l.forme?.rect && !l.hors_plan && ['batiment', 'cour', 'cave'].includes(l.genre))
+      .map((l) => { const [x, y, w, h] = l.forme.rect; return { id: l.id, c: [ox + sc * x, oy - sc * (y + h), ox + sc * (x + w), oy - sc * y] }; });
+    const salleDe = (m, poste) => {
+      const parPoste = poste && salles.find((s) => s.id === poste);
+      if (parPoste) return parPoste.c;
+      let mieux = null, dMin = 45;      // dans une salle, ou à moins de 45 m de son mur
+      for (const s of salles) {
+        const dx = Math.max(s.c[0] - m.x, 0, m.x - s.c[2]), dy = Math.max(s.c[1] - m.y, 0, m.y - s.c[3]), d = Math.hypot(dx, dy);
+        if (d < dMin) { dMin = d; mieux = s.c; }
+      }
+      return mieux;
+    };
+    for (const o of etat.observations) { const m = marquesObs.get(o.id); if (m && o.genre === 'personne') m.enclos = salleDe(m, postesDe.get(o.id)?.chef.lieu); }
+    for (const f of etat.forces) { const m = pions.get(f.id); if (m && f.categorie === 'personne') m.enclos = salleDe(m, postesDe.get(f.id)?.chef.lieu); }
+    carte.ecarter();
+  }
+  // le feu dans la ville : quartiers qui brûlent et foyers posés par l'arbitre (page/feu.js)
+  if (!km) poserFeux({ carte, svg, feux: etat.feux, secteurs, brancherBulle });
+  if (PHOTO) {      // la photo : tout le donjon dans le cadre, chaque pion avec son nom
+    const cadrerPhoto = () => { if (planChateau?.cadre) carte.cadrer(...planChateau.cadre, 30); for (const m of aNom) { m.survol = true; m.nomVisible(); } for (const m of planChateau?.noms || []) m.el.querySelector('text').style.display = ''; document.documentElement.dataset.photo = 'prete'; };
+    setTimeout(cadrerPhoto, 600); setTimeout(cadrerPhoto, 2500);
+  }
+  let presChateau = null;
   carte.on('vue', (v) => {
-    for (const m of marquesObs.values()) m.afficherNom(v.k / Z > 0.45);
+    const pres = v.k / Z >= SEUIL_POSTES;
+    if (pres !== presChateau) { presChateau = pres; for (const maj of majPostes) maj(pres); if (postesDe.size) carte.ecarter(); }
+  });
+  carte.on('vue', (v) => {
+    for (const m of marquesObs.values()) m.nomVisible();
     for (const m of pions.values()) m.nomVisible(v.k);
   });
 
@@ -872,7 +1211,7 @@ async function demarrer() {
     $('avertissements').innerHTML = avertissementsFeuille().map((a) => `<p>${esc(a)}</p>`).join('');
     // ce qui reste à décider : nos unités que ni la feuille ni un ordre en cours ne touchent
     const servies = new Set(ordres.map((o) => o.unite)), enCours = etat.ordres_en_cours || {};
-    const libres = [...forces.values()].filter((f) => f.a_moi && !servies.has(f.id) && !enCours[f.id]);
+    const libres = [...forces.values()].filter((f) => f.a_moi && !servies.has(f.id) && !enCours[f.id] && !etat.ordres_allies?.[f.id]);      // ni ordre de nous, ni ordre de notre lieutenant
     elSansOrdre.hidden = !libres.length;
     elSansOrdre.innerHTML = libres.length ? `<span>Sans ordre (${libres.length}) :</span> ` + libres.map((f) => `<button type="button" data-unite="${esc(f.id)}" title="Choisir cette unité">${esc(f.nom)}</button>`).join(' ') : '';
     for (const [id, m] of pions) m.el.classList.toggle('sans-ordre', libres.some((f) => f.id === id));
@@ -1016,11 +1355,11 @@ async function demarrer() {
     pastilles.push(m);
   }
   // L'emoji du verbe, posé au bout de la flèche : on lit l'ordre sans ouvrir la feuille.
-  function etiquetteVerbe(point, emoji, classe, titre) {
+  function etiquetteVerbe(point, emoji, classe, titre, attend) {
     if (!emoji) return;
     const m = carte.marque(carte.gDessus, point[0], point[1]);
     m.el.setAttribute('class', 'emoji-ordre ' + classe);
-    m.el.innerHTML = `<title>${esc(titre)}</title><circle cx="15" cy="-15" r="11"/><text x="15" y="-10">${esc(emoji)}</text>`;
+    m.el.innerHTML = `<title>${esc(titre)}</title><circle cx="15" cy="-15" r="11"/><text x="15" y="-10">${esc(emoji)}</text>${attend ? '<text class="sablier" x="29" y="-20">⏳</text>' : ''}`;
     pastilles.push(m);
   }
   function majCarte() {
@@ -1054,12 +1393,23 @@ async function demarrer() {
     const compte = new Map();
     // les ordres des tours précédents qui courent encore (en pâle), sauf pour un pion qui en reçoit un nouveau
     const renouveles = new Set((verrou ? verrou.ordres.map((o) => o.unite.id) : ordres.map((o) => o.unite)));
-    if (!arbitre) for (const [id, o] of Object.entries(etat.ordres_en_cours || {})) {
+    // Ceux du siège, et ceux des autres sièges du camp (à leur couleur). Un ordre qui attend un signal ou une condition
+    // porte un sablier ; une unité déjà rendue à son lieu garde l'icône de ce qu'elle y fait, sans flèche.
+    // (avec un lieutenant, une même troupe peut avoir un ordre de chaque siège : on montre le plus récent, le nôtre à égalité)
+    const courants = new Map(Object.entries(etat.ordres_allies || {}));
+    for (const [id, o] of Object.entries(etat.ordres_en_cours || {})) { const a = courants.get(id); if (!a || (o.tour ?? 0) >= (a.tour ?? 0)) courants.set(id, o); }
+    if (!arbitre) for (const [id, o] of courants) {
       const t = !renouveles.has(id) && traceDe(id, o);
-      if (!t) continue;
-      svg('path', { class: 'trace-ordre ancien', d: chemin(t) }, gTracesOrdres);
-      pointe(t, 'ancien');
-      etiquetteVerbe(t[t.length - 1], emojiDe(o.verbe, forces.get(id)), 'ancien', `En cours depuis le tour ${o.tour} : ${o.verbe.libelle}`);
+      if (!t || /abattu|rendu|déroute/i.test(forces.get(id)?.etat || '')) continue;
+      const f = forces.get(id), allie = o.siege && o.siege !== siege, couleur = allie ? couleurDe(o.siege) : null;
+      const attend = /signal|condition/i.test(typeof o.quand === 'string' ? o.quand : '');
+      const a = t[0], b = t[t.length - 1], arrive = Math.hypot(b[0] - a[0], b[1] - a[1]) < (km ? 2 : 80);
+      const classe = 'ancien' + (allie ? ' allie' : '') + (attend ? ' attend' : '');
+      if (!arrive) {
+        svg('path', { class: 'trace-ordre ' + classe + ' f-' + flecheDe(o.verbe, f), d: chemin(t), style: couleur ? `stroke:${couleur}` : null }, gTracesOrdres);
+        pointe(t, 'ancien', couleur);
+      }
+      etiquetteVerbe(b, emojiDe(o.verbe, f), classe, `${f?.nom || id}${allie ? ' (' + (etat.sieges[o.siege]?.nom || o.siege) + ')' : ''} — ${attend ? 'attend : ' + o.quand + ' — ' : ''}${o.verbe.libelle}${o.but ? ' : ' + o.but : ''} (ordre du tour ${o.tour})`, attend);
     }
     const dessiner = (liste, couleur, idDe) => liste.forEach((o, i) => {
       if (!couleur && cours.modif === i) return; // en cours de modification : dessiné comme ordre en cours
@@ -1229,17 +1579,39 @@ async function demarrer() {
   let destinataire = 'conseiller', conseillerOffert = false, dernierFil = [], sorts = {}, modeConseil = null;
   const choix = document.createElement('div');
   choix.id = 'choix-destinataire'; choix.hidden = true;
-  choix.innerHTML = '<span>Vous écrivez à :</span><label class="vers-conseiller"><input type="radio" name="destinataire" value="conseiller" checked> votre chef des armées</label><label class="vers-arbitre"><input type="radio" name="destinataire" value="mj"> l\'arbitre <small>(ce message seulement)</small></label>';
+  choix.innerHTML = '<span>Vous écrivez à :</span><label class="vers-conseiller"><input type="radio" name="destinataire" value="conseiller" checked> votre chef des armées</label><label class="vers-arbitre"><input type="radio" name="destinataire" value="mj"> l\'arbitre <small>(ce message seulement)</small></label>'
+    + '<label class="vers-parole" hidden><input type="radio" name="destinataire" value="parole"> de vive voix, à <select id="choix-interlocuteur" aria-label="Personnage à portée de voix"></select></label><small class="sans-voix" hidden></small>';
   $('question').prepend(choix);
+  // De vive voix : les personnages importants à portée de voix de notre chef (le serveur les donne avec le fil).
+  let voix = { interlocuteurs: [] };
+  function majVoix(p) {
+    voix = p || { interlocuteurs: [] };
+    const sel = $('choix-interlocuteur'), garde = sel.value, l = voix.interlocuteurs || [];
+    sel.innerHTML = l.map((q) => `<option value="${esc(q.id)}">${esc(q.nom)} (${q.distance_m} m)</option>`).join('');
+    if (l.some((q) => q.id === garde)) sel.value = garde;
+    choix.querySelector('.vers-parole').hidden = !l.length;
+    const s = choix.querySelector('.sans-voix');
+    s.hidden = !!l.length || !p;
+    s.textContent = l.length || !p ? '' : `De vive voix : personne à portée (${voix.portee_m} m)${voix.empeche ? ' — ' + voix.empeche : ''}.`;
+    if (!l.length && destinataire === 'parole') destinataire = 'conseiller';
+  }
   // Le destinataire courant se lit avant d'envoyer : couleur du champ, texte d'invite, libellé du bouton.
   function majDestinataire() {
+    const versParole = destinataire === 'parole', nomP = versParole ? (voix.interlocuteurs || []).find((q) => q.id === $('choix-interlocuteur').value)?.nom || 'ce personnage' : '';
     const versConseil = conseillerOffert && destinataire === 'conseiller';
     for (const r of choix.querySelectorAll('input')) r.checked = r.value === destinataire;
+    $('question').classList.toggle('vers-parole', versParole);
+    if (versParole) {
+      $('texte-question').placeholder = `À ${nomP}, de vive voix : il ou elle vous entend, et vous répondra ici`;
+      $('question').querySelector('button[type=submit]').textContent = `Parler à ${nomP}`;
+      $('question').classList.remove('vers-arbitre');
+      return;
+    }
     $('texte-question').placeholder = versConseil ? 'À votre chef des armées : « ferme la ville à l\'ouest, sans entrer sous les scorpions »' : "À l'arbitre : une question de règle, de terrain, ou sur ce que votre camp sait";
     $('question').querySelector('button[type=submit]').textContent = versConseil ? 'Dire au chef des armées' : "Écrire à l'arbitre";
     $('question').classList.toggle('vers-arbitre', !versConseil);
   }
-  choix.addEventListener('change', (e) => { destinataire = e.target.value; majDestinataire(); });
+  choix.addEventListener('change', (e) => { destinataire = e.target.tagName === 'SELECT' ? 'parole' : e.target.value; majDestinataire(); });
   // Les trois modes d'écoute du conseiller (noms et aides : echelles/<id>.json, clé « conseiller »).
   const barreModes = document.createElement('div');
   barreModes.id = 'modes-conseiller'; barreModes.hidden = true;
@@ -1428,9 +1800,9 @@ async function demarrer() {
     const liste = dernierFil, vivantes = propositionsVivantes();
     $('messages').innerHTML = liste.length ? liste.map((m) => {
       const conseil = m.fil === 'conseiller';
-      const qui = m.de === 'mj' ? (m.compte_rendu ? `L'arbitre — compte rendu du tour ${m.tour}` : m.depeche ? `L'arbitre — tour ${m.tour}${m.zone ? ' — ' + m.zone : ''}` : "L'arbitre") : m.de === 'commentateur' ? `Le commentateur — ${m.moment === 'avant' ? 'avant' : 'après'} le tour ${m.tour}` : m.de === 'conseiller' ? 'Le chef des armées' : m.de === 'table' ? 'La table'
+      const qui = m.de === 'parole' ? `${m.nom}${m.a ? ' → ' + m.a : ''}, de vive voix` : m.parole ? `${etat.sieges[m.de]?.nom || m.de}${m.au_nom_de ? ' (' + m.au_nom_de + ')' : ''} → ${m.vers?.nom || '?'}, de vive voix` : m.de === 'mj' ? (m.compte_rendu ? `L'arbitre — compte rendu du tour ${m.tour}` : m.depeche ? `L'arbitre — tour ${m.tour}${m.zone ? ' — ' + m.zone : ''}` : "L'arbitre") : m.de === 'commentateur' ? `Le commentateur — ${m.moment === 'avant' ? 'avant' : 'après'} le tour ${m.tour}` : m.de === 'conseiller' ? 'Le chef des armées' : m.de === 'table' ? 'La table'
         : (etat.sieges[m.de]?.nom || m.de) + (conseil ? ' → le chef des armées' : " → l'arbitre");
-      const classe = m.de === 'mj' ? (m.compte_rendu ? 'compte-rendu de-arbitre' : 'de-arbitre') : m.de === 'commentateur' ? 'du-commentateur' : m.de === 'conseiller' ? 'du-conseiller' : m.de === 'table' ? 'de-table' : 'de-moi ' + (conseil ? 'vers-conseiller' : 'vers-arbitre');
+      const classe = m.de === 'parole' ? 'de-personnage' + (m.silence ? ' silence' : '') : m.parole ? 'de-moi vers-parole' : m.de === 'mj' ? (m.compte_rendu ? 'compte-rendu de-arbitre' : 'de-arbitre') : m.de === 'commentateur' ? 'du-commentateur' : m.de === 'conseiller' ? 'du-conseiller' : m.de === 'table' ? 'de-table' : 'de-moi ' + (conseil ? 'vers-conseiller' : 'vers-arbitre');
       const ajoutees = m.carte?.ajouter || [];
       const encore = ajoutees.filter((pr) => vivantes.get(pr.id) === pr && !sorts[pr.id]);
       const props = ajoutees.length ? `<div class="propositions"><span class="pose">${inscritSeul(m) ? `⚔ ${ajoutees.length > 1 ? 'Ses ordres, inscrits' : 'Son ordre, inscrit'} dans la feuille (« ↶ Annuler » ou un mot pour corriger) :` : `${ajoutees.length} proposition${ajoutees.length > 1 ? 's posées' : ' posée'} sur la carte, au-dessus de ${ajoutees.length > 1 ? 'nos unités' : "l'unité"} :`}</span>${ajoutees.map((pr) => htmlProposition(pr, vivantes.get(pr.id) === pr)).join('')}`
@@ -1452,6 +1824,13 @@ async function demarrer() {
   function dessinerGestes(message, anime) {
     const liste = message?.gestes || [];
     const points = [];
+    // un geste du tour en cours sur une troupe postée au château suit son pion (posé à son poste principal), où que le serveur l'ait noté
+    const recaler = (r) => {
+      if (!r || r.poste || (r.genre !== 'unite' && r.genre !== 'observation') || !postesDe.has(r.id)) return;
+      const c = r.genre === 'unite' ? forces.get(r.id) : etat.observations.find((o) => o.id === r.id);
+      if (c?.x != null) { r.x = c.x; r.y = c.y; }
+    };
+    if (message?.tour == null || message.tour === partie.tour) for (const g of liste) { recaler(g.de); recaler(g.vers); recaler(g.sur); }
     liste.forEach((g, i) => {
       const delai = anime ? `animation-delay:${(i * 0.55).toFixed(2)}s` : '';
       const cl = `geste ton-${g.ton || 'info'}${anime ? ' arrive' : ''}`;
@@ -1584,17 +1963,29 @@ async function demarrer() {
   // le joueur : ✓ d'accord, ✗ non, 🎙 une réponse, ou → pour passer. Les réponses partent ensemble à la fin.
   let deroule = null;
   const fileDeroules = [];      // les messages arrivés pendant un déroulé : ils se jouent ensuite, dans l'ordre
+  // Ce que ce poste a vraiment vu de l'arbitre : un message compte comme lu quand on arrive à son dernier passage
+  // (ou qu'on quitte par Échap), pas quand il arrive. La page se recharge au changement de tour, souvent au milieu
+  // d'une présentation : au retour, elle reprend au premier message non lu.
+  const cleVu = `wpr-compte-rendu-${siege}`;
+  const deLArbitre = (m) => m?.de === (arbitre ? 'commentateur' : 'mj');
+  const noterVu = (quand) => { try { if (quand && quand > (localStorage.getItem(cleVu) || '')) localStorage.setItem(cleVu, quand); } catch { /* stockage refusé */ } };
+  // Au donjon : quand ce qu'on montre tient (presque) tout dans le château, on cadre plus serré, et la présentation
+  // finie laisse la vue sur le château entier plutôt que sur la ville.
+  const dansChateau = ([x, y], marge = 130) => { const c = planChateau?.cadre; return !!c && x >= c[0] - marge && x <= c[2] + marge && y >= c[1] - marge && y <= c[3] + marge; };
+  const auChateau = (pts, part = 1) => pts.length > 0 && pts.filter((q) => dansChateau(q)).length >= pts.length * part;
+  const pointsDe = (message) => { const pts = paroles.map((p) => [p.x, p.y]); for (const g of message?.gestes || []) for (const r of [g.de, g.vers, g.sur, ...(g.secteurs || [])]) if (r && r.x != null) pts.push([r.x, r.y]); return pts; };
   function montrerPassage(i) {
     if (!deroule) return;
     if (i >= paroles.length) return finirDeroule(true);
     i = Math.max(0, i); deroule.i = i;
+    if (i === paroles.length - 1 && deLArbitre(deroule.message)) noterVu(deroule.message.quand);
     const p = paroles[i], seg = p.seg, pts = [[p.x, p.y]];
     // la lecture à voix haute (page/dire.js) : la bulle courante, et la suivante pour qu'elle soit prête
     document.dispatchEvent(new CustomEvent('parole-courante', { detail: { texte: seg.phrases.join(' '), suivant: paroles[i + 1]?.seg.phrases.join(' ') || '', el: p.el, de: deroule.message.de } }));
     paroles.forEach((q, k) => q.el.classList.toggle('courante', k === i));
     for (const el of document.querySelectorAll('#zone-carte [data-n]')) el.classList.toggle('courant', seg.ns.includes(Number(el.dataset.n)));
     for (const g of deroule.message.gestes || []) if (seg.ns.includes(g.n)) for (const r of [g.de, g.vers, g.sur, ...(g.secteurs || [])]) if (r) pts.push([r.x, r.y]);
-    const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]), m = Math.max(km ? 30 : 380, (Math.max(...xs) - Math.min(...xs)) * 0.45, (Math.max(...ys) - Math.min(...ys)) * 0.45);
+    const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]), pres = !km && auChateau(pts), m = Math.max(km ? 18 : pres ? 75 : 200, (Math.max(...xs) - Math.min(...xs)) * (pres ? 0.22 : 0.3), (Math.max(...ys) - Math.min(...ys)) * (pres ? 0.22 : 0.3));      // la marge autour de ce dont parle la bulle
     glisserVers(Math.min(...xs) - m, Math.min(...ys) - m, Math.max(...xs) + m, Math.max(...ys) + m, true);
     const r = deroule.reactions.get(i), fin = i === paroles.length - 1, n = [...deroule.reactions.values()].length;
     const dit = r ? `<span class="reaction">${r.avis === 'oui' ? "✓ d'accord" : r.avis === 'non' ? '✗ non' : ''}${r.texte ? ' « ' + esc(r.texte) + ' »' : ''}</span>` : '';
@@ -1633,6 +2024,7 @@ async function demarrer() {
   async function finirDeroule(envoyerReponses) {
     if (!deroule) return;
     const { message, reactions } = deroule, lignes = [], montre = [];
+    if (deLArbitre(message)) noterVu(envoyerReponses ? message.quand : dernierFil.filter(deLArbitre).at(-1)?.quand);      // Échap : tout est tenu pour lu
     for (const [i, r] of [...reactions.entries()].sort((a, b) => a[0] - b[0])) {
       const seg = paroles[i]?.seg; if (!seg) continue;
       const extrait = seg.phrases.join(' ').replace(/\s*\[\d+\]/g, '');
@@ -1649,6 +2041,7 @@ async function demarrer() {
     const suivant = envoyerReponses ? fileDeroules.shift() : (fileDeroules.length = 0, null);      // Échap vide la file
     if (suivant) return allumer(suivant, undefined);
     allumer(message, 'garder');
+    if (!km && planChateau?.cadre && (postesDe.size > 0 || auChateau(pointsDe(message), 0.6))) glisserVers(planChateau.cadre[0] - 20, planChateau.cadre[1] - 20, planChateau.cadre[2] + 20, planChateau.cadre[3] + 20, true);      // des troupes sont postées au donjon : la présentation finie, on reste sur le château
   }
   // Le déroulé se commande aux flèches : → suite, ← retour, ↑ d'accord, ↓ non, Entrée suite, Échap quitter.
   // (Sauf pendant qu'on écrit : un champ non vide garde ses flèches.)
@@ -1763,6 +2156,7 @@ async function demarrer() {
     const points = gestesEffaces ? [] : dessinerGestes(message, recadrer === undefined);
     const jouer = !gestesEffaces && (recadrer === undefined || recadrer === 'toujours') && presentable(message);
     if (!gestesEffaces) { dessinerParoles(message, recadrer === undefined, jouer); for (const p of paroles) points.push([p.x, p.y]); }
+    if (jouer && !deroule && deLArbitre(message)) noterVu(message.quand);      // rien à dérouler : montré, donc lu
     if (deroule) return;      // le déroulé cadre lui-même, passage par passage
     const classer = (el, ton) => { if (!el) return; const cl = ['brille', 'ton-' + ton]; el.classList.add(...cl); elementsAllumes.push([el, cl]); };
     const anneau = (x, y, ton) => {
@@ -1799,8 +2193,8 @@ async function demarrer() {
     if (points.length) {
       const dehors = points.some(([x, y]) => { const [sx, sy] = carte.versEcran(x, y); return sx < 30 || sy < 60 || sx > carte.L - 30 || sy > carte.H - 30; });
       if (dehors || recadrer === 'toujours') {
-        const xs = points.map((q) => q[0]), ys = points.map((q) => q[1]), m = Math.max(350, (Math.max(...xs) - Math.min(...xs)) * 0.25);
-        glisserVers(Math.min(...xs) - m, Math.min(...ys) - m, Math.max(...xs) + m, Math.max(...ys) + m);
+        const xs = points.map((q) => q[0]), ys = points.map((q) => q[1]), pres = !km && auChateau(points), m = pres ? Math.max(75, (Math.max(...xs) - Math.min(...xs)) * 0.22) : Math.max(350, (Math.max(...xs) - Math.min(...xs)) * 0.25);      // au donjon : plus serré
+        glisserVers(Math.min(...xs) - m, Math.min(...ys) - m, Math.max(...xs) + m, Math.max(...ys) + m, pres);
       }
     }
   }
@@ -1828,7 +2222,7 @@ async function demarrer() {
       if (msg !== messageAllume || gestesEffaces) allumer(msg, 'garder');
       const ns = (renvoi.dataset.gestes || renvoi.dataset.geste || '').split(',').map(Number), pts = [];
       for (const g of msg.gestes || []) if (ns.includes(g.n)) for (const r of [g.de, g.vers, g.sur, ...(g.secteurs || [])]) if (r) pts.push([r.x, r.y]);
-      if (pts.length) { const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]), mg = Math.max(350, (Math.max(...xs) - Math.min(...xs)) * 0.3); glisserVers(Math.min(...xs) - mg, Math.min(...ys) - mg, Math.max(...xs) + mg, Math.max(...ys) + mg); }
+      if (pts.length) { const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]), pres = !km && auChateau(pts), mg = pres ? Math.max(75, (Math.max(...xs) - Math.min(...xs)) * 0.22) : Math.max(350, (Math.max(...xs) - Math.min(...xs)) * 0.3); glisserVers(Math.min(...xs) - mg, Math.min(...ys) - mg, Math.max(...xs) + mg, Math.max(...ys) + mg, pres); }
       for (const n of ns) vifGeste(n, true);
       return;
     }
@@ -1865,13 +2259,14 @@ async function demarrer() {
     $('fil-camp').textContent = arbitre ? '· la tribune' : `· camp des ${f.camp}`;
     $('question').hidden = arbitre;
     conseillerOffert = !!f.conseiller;
+    majVoix(f.parole);
     choix.hidden = !conseillerOffert;
     barreModes.hidden = !conseillerOffert || lectureSeule();
     if (!conseillerOffert) destinataire = 'mj';
     majDestinataire();
     if (conseillerOffert && (modeConseil !== f.mode || !Object.keys(modesOfferts).length)) { modesOfferts = f.modes || {}; modeConseil = f.mode; dessinerModes(); }
-    const quoi = { mj: "L'arbitre résout le tour", ia: "L'IA adverse joue", question: "L'arbitre répond à une question", conseil: 'Le chef des armées réfléchit' }[f.occupe_a] || "L'arbitre est occupé";
-    $('etat-fil').textContent = f.mj_occupe ? `${quoi}…` + (f.occupe_a === 'conseil' ? '' : ' votre demande attendra son tour.')
+    const quoi = { mj: "L'arbitre résout le tour", ia: "L'IA adverse joue", question: "L'arbitre répond à une question", conseil: 'Le chef des armées réfléchit', parole: 'On vous a entendu, la réponse vient' }[f.occupe_a] || "L'arbitre est occupé";
+    $('etat-fil').textContent = f.mj_occupe ? `${quoi}…` + (f.occupe_a === 'conseil' || f.occupe_a === 'parole' ? '' : ' votre demande attendra son tour.')
       : f.lanceur_actif ? '' : 'Lancement automatique coupé (lanceur.json) : la demande est notée dans le fil, la réponse viendra quand on le lancera.';
     if (f.messages.length === nbMessages) return;
     // Ce qui vient d'arriver et se joue sur la carte, dans l'ordre : les dépêches de l'arbitre (zone par zone), son
@@ -1879,21 +2274,26 @@ async function demarrer() {
     const dejaLa = new Set(dernierFil.map((m) => m.quand)), premiere = nbMessages < 0;
     const aDepeches = (t) => f.messages.some((m) => m.depeche && m.tour === t);
     const seJoue = (m) => presentable(m) && !(m.compte_rendu && aDepeches(m.tour));
-    let nouveaux = premiere ? [] : f.messages.filter((m) => !dejaLa.has(m.quand) && seJoue(m));
+    let nouveaux = premiere || PHOTO ? [] : f.messages.filter((m) => !dejaLa.has(m.quand) && seJoue(m));
     const chefs = nouveaux.filter((m) => m.de === 'conseiller');
     nouveaux = nouveaux.filter((m) => m.de !== 'conseiller' || m === chefs.at(-1));
     // l'arbitre : ce que ce poste n'a pas encore vu se joue une fois (la page se recharge au changement de tour)
-    {
-      const cleVu = `wpr-compte-rendu-${siege}`, mjs = f.messages.filter((m) => m.de === (arbitre ? 'commentateur' : 'mj') && seJoue(m));
-      let vu = null; try { vu = localStorage.getItem(cleVu); if (mjs.length) localStorage.setItem(cleVu, mjs.at(-1).quand); } catch { /* stockage refusé */ }
-      if (premiere && mjs.length) nouveaux = vu ? mjs.filter((m) => m.quand > vu) : mjs.filter((m) => m.tour === mjs.at(-1).tour);
+    if (premiere) {
+      const mjs = f.messages.filter((m) => deLArbitre(m) && seJoue(m));
+      let vu = null; try { vu = localStorage.getItem(cleVu); } catch { /* stockage refusé */ }
+      if (mjs.length) nouveaux = vu ? mjs.filter((m) => m.quand > vu) : mjs.filter((m) => m.tour === mjs.at(-1).tour);
     }
+    if (PHOTO) nouveaux = [];      // en photo, aucun compte rendu ne se déroule sur la carte
     nbMessages = f.messages.length;
     dernierFil = f.messages;
     sorts = { ...(f.sorts || {}), ...sorts };
     inscrireOrdresDuChef();
     dessinerFil();
     $('messages').scrollTop = $('messages').scrollHeight;
+    if (premiere && nouveaux.length && !PHOTO) {      // au rechargement, le fil s'ouvre sur le premier message non lu
+      const li = [...$('messages').querySelectorAll('li[data-quand]')].find((x) => x.dataset.quand === nouveaux[0].quand);
+      if (li) $('messages').scrollTop = Math.max(0, li.offsetTop - $('messages').offsetTop - 6);
+    }
     const dernier = dernierDuConseiller();
     if (nouveaux.length) {
       if (deroule) fileDeroules.push(...nouveaux);      // on n'interrompt pas un déroulé : la suite attend son tour
@@ -1943,7 +2343,7 @@ async function demarrer() {
     const texte = $('texte-question').value.trim();
     if (!texte) return;
     $('question').querySelector('button').disabled = true;
-    try { await envoyer(api('chat'), 'POST', { texte, a: conseillerOffert ? destinataire : 'mj', montre: montres.filter((r) => texte.includes(`« ${r.nom} »`)).map((r) => ({ genre: r.genre, id: r.id })) }); montres = []; $('texte-question').value = ''; destinataire = 'conseiller'; await majFil(); }
+    try { await envoyer(api('chat'), 'POST', { texte, a: destinataire === 'parole' ? 'parole' : conseillerOffert ? destinataire : 'mj', vers: $('choix-interlocuteur').value, montre: montres.filter((r) => texte.includes(`« ${r.nom} »`)).map((r) => ({ genre: r.genre, id: r.id })) }); montres = []; $('texte-question').value = ''; if (destinataire !== 'parole') destinataire = 'conseiller'; await majFil(); }
     catch (err) { $('etat-fil').textContent = err.message; }
     $('question').querySelector('button').disabled = false;
   });
