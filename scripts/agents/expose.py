@@ -105,3 +105,4 @@ from agents.mj_conflits_cli import main as coordonner_mj_main  # noqa: E402,F401
 from agents import pnjpj  # noqa: E402,F401
 from agents import economie_lumina  # noqa: E402,F401
 from agents.pnjpj import main as pnjpj_main  # noqa: E402,F401
+from agents import lancer_cycle, messager_mjs  # noqa: E402,F401 — facades scripts/lancer_cycle.py, scripts/messager_mjs.py

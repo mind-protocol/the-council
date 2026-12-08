@@ -1,0 +1,640 @@
+{
+  "id": "affaire-diplomatic-virtuoso",
+  "titre": "Les affaires de diplomatic-virtuoso",
+  "sous_titre": "L'ambassade auprès de Charles Quint — être celui qui sait ce que pense le Rialto",
+  "type": "affaire",
+  "tenu_par": "diplomatic-virtuoso",
+  "acteur_id": "diplomatic-virtuoso",
+  "prive": true,
+  "pages": [
+    "Une affaire durable par PNJ qui porte une stratégie. Plusieurs fins peuvent y coexister. Les catégories décrivent les dimensions à peindre, pas huit objectifs obligatoires. Ce cahier de simulation n’est pas la preuve d’un carnet physiquement fabriqué.",
+    "Je peux établir en préparation les détails ordinaires, personnes secondaires, objets, lieux, habitudes et ressources plausibles nécessaires à mon implantation, sans contredire le canon ni les faits acquis. Je marque chaque ajout comme peint. Un ajout conséquent doit avoir une provenance, des limites, des liens et des conséquences cohérents ; je ne fais pas surgir le moyen décisif qui efface mon problème. Un autre personnage reçoit sa fiche et sa propre session avant toute parole, décision ou action jouée.",
+    "Établi, peint, hypothèse, inconnu sont des statuts distincts. Peindre un état initial n’accomplit pas une action future. Fabriquer pendant le jeu exige matériaux, outils, compétence et durée ; une issue dépendant d’autrui reste ouverte. Mes croyances restent distinctes de la réalité, même si ma session contribue à préparer le monde.",
+    "Les adresses C.1, V.1, K.1 et P.1 sont locales à ce cahier. Ne pas inventer de numéro global ; utiliser les outils d’adressage si un contexte global est nécessaire. Les trous ci-dessous sont écrits par moi ; ils ne remplacent pas les trous calculés du graphe."
+  ],
+  "tables": [
+    {
+      "titre": "Ouverture",
+      "colonnes": [
+        "Champ",
+        "Contenu"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Porteur",
+            "diplomatic-virtuoso"
+          ]
+        },
+        {
+          "cellules": [
+            "Périmètre",
+            "L'ambassade auprès de Charles Quint : être élu par le Sénat orateur auprès de l'Empereur — ou second d'une ambassade — en étant l'homme qui sait, avant tout autre, ce que pense le Rialto, et sans qu'aucune nouvelle de Venise sorte par une porte étrangère."
+          ]
+        },
+        {
+          "cellules": [
+            "État de préparation",
+            "Affaire adoptée le 2 mars 1525. Le mémoire aux Savi sur la place après Pavie est le premier pas ; mon secrétaire attend mes ordres pour écouter trois soirs. Personne ne sait encore que je brigue."
+          ]
+        },
+        {
+          "cellules": [
+            "Registre compagnon",
+            "registre-etats-diplomatic-virtuoso"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Dimensions à peindre",
+      "colonnes": [
+        "Catégorie",
+        "Ce que je pose",
+        "Statut",
+        "Source ou provenance",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "fins-et-doctrine",
+            "Servir la République où elle se joue désormais : à la cour de l'Empereur, qui tient l'Italie depuis Pavie. Honorer la maison Barbaro sans lui coûter plus qu'elle ne veut. Que ce qui se sait à Venise reste à Venise.",
+            "peint",
+            "projets.md (diplomatic-virtuoso) ; personnages.json (objectifs)",
+            "C.3 ; C.5"
+          ]
+        },
+        {
+          "cellules": [
+            "personnes-et-relations",
+            "Mon secrétaire, homme sûr. Mes amis aux Pregadi. Les Savi du Conseil. Mon frère aîné, qui tient le palais et la bourse de la famille. Le comptoir des Principautés (italia), à surveiller (-20). Niccolò Zen (trade4fun), courtier du Rialto, rien de plus que l'affaire.",
+            "établi",
+            "relations.json (diplomatic-virtuoso↔italia, ↔trade4fun) ; joueur.md",
+            "K.1 ; K.5 ; V.2"
+          ]
+        },
+        {
+          "cellules": [
+            "pouvoir-et-acces",
+            "Voix au Grand Conseil ; des amis aux Pregadi ; deux fois secrétaire d'ambassade : je sais écrire une dépêche que le Sénat lit jusqu'au bout. Je ne siège pas moi-même au Sénat.",
+            "établi",
+            "joueur.md",
+            "V.1 ; K.5"
+          ]
+        },
+        {
+          "cellules": [
+            "moyens-materiels",
+            "Ma bourse à moi, hors des biens de la famille ; mon revenu ; ma maison de la riva dei Brentatori, dont les murs sont aux Dix.",
+            "établi",
+            "maisons.json casa-barbaro (or, revenus_lune) ; relations.json diplomatic-virtuoso↔consigliodeidieci ; joueur.md",
+            "M.1 ; M.2 ; M.4"
+          ]
+        },
+        {
+          "cellules": [
+            "savoirs-et-secrets",
+            "La loi défend à un patricien de parler des affaires de l'État avec un agent étranger. Après Pavie, le Sénat cherchera qui envoyer à l'Empereur. Les aubergistes et les courtiers entendent les marchands de Terre Ferme avant le Sénat.",
+            "établi",
+            "intentions.json ; joueur.md",
+            "V.2 ; K.2"
+          ]
+        },
+        {
+          "cellules": [
+            "engagements-et-temps",
+            "Écoute de trois soirs, 6 ducats au plus ; mémoire aux Savi avant la prochaine séance des Pregadi ; deux scrivani, 2 ducats.",
+            "établi",
+            "intentions.json (barbaro-ecoute, barbaro-memoire)",
+            "P.1 ; P.2"
+          ]
+        },
+        {
+          "cellules": [
+            "strategie-et-alternatives",
+            "Devenir indispensable avant d'être candidat : un mémoire par quinzaine, exact, chiffré, sourcé par des gens qui n'ont jamais parlé à un étranger ; laisser ensuite des amis proposer mon nom quand le Sénat élira.",
+            "peint",
+            "ma décision du 2 mars",
+            "Stratégie et alternatives"
+          ]
+        },
+        {
+          "cellules": [
+            "zones-a-peindre",
+            "Qui, au Rialto, entend les Lombards le premier ; qui tient des chiffres de prix ; ce que la famille avancera ; qui le Sénat a déjà en tête.",
+            "inconnu",
+            "à chercher",
+            "T.1 ; T.2 ; T.3 ; T.4"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🎯 États cibles",
+      "colonnes": [
+        "N°",
+        "L'état visé",
+        "Ce qui doit être vrai",
+        "La preuve",
+        "Jour dû",
+        "Importance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1",
+            "Le mémoire lu",
+            "Les Savi reçoivent mon mémoire sur la place après Pavie avant la séance des Pregadi et en demandent un second.",
+            "Une demande d'un Savio, écrite ou dite.",
+            "15 mars 1525",
+            "1"
+          ]
+        },
+        {
+          "cellules": [
+            "C.2",
+            "Le correspondant de la place",
+            "Un mémoire par quinzaine, que les Savi attendent ; mes sources nommées dans mon seul carnet, aucune qui ait parlé au comptoir.",
+            "Dix mémoires remis.",
+            "Saint-Michel 1525",
+            "1"
+          ]
+        },
+        {
+          "cellules": [
+            "C.3",
+            "Élu orateur auprès de l'Empereur",
+            "Le Sénat m'élit à l'ambassade, ordinaire ou extraordinaire, auprès de Charles Quint, ou comme second d'une ambassade.",
+            "La parte d'élection.",
+            "Fin 1526",
+            "1 — la fin"
+          ]
+        },
+        {
+          "cellules": [
+            "C.4",
+            "Les moyens de l'ambassade",
+            "La maison Barbaro s'engage à avancer ce que l'ambassade coûtera au-delà de la provision du Sénat.",
+            "Promesse de mon frère.",
+            "Noël 1525",
+            "2"
+          ]
+        },
+        {
+          "cellules": [
+            "C.5",
+            "L'honneur de la maison (ce que je défends)",
+            "Aucune faute contre la loi des étrangers ; aucune dénonciation contre moi aux Dix ; aucune de mes sources compromise avec le comptoir.",
+            "",
+            "permanent",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🔒 Verrous",
+      "colonnes": [
+        "N°",
+        "Le verrou",
+        "Bloque",
+        "La preuve"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "V.1",
+            "Le Sénat : il élit les anciens, les riches et les déjà connus ; je suis cadet, je n'y siège pas, et d'autres ont déjà servi l'Empereur.",
+            "C.3",
+            "peint — institution"
+          ]
+        },
+        {
+          "cellules": [
+            "V.2",
+            "La loi des étrangers et le Conseil des Dix : je ne puis parler au comptoir des Principautés (italia), qui écoute toute la place ; toute source qui lui parle aussi me salit.",
+            "C.1 ; C.2 ; C.5",
+            "joueur.md ; intentions.json"
+          ]
+        },
+        {
+          "cellules": [
+            "V.3",
+            "Les sources : je n'ai ni aubergiste, ni batelier, ni courtier à moi. Ceux qui entendent les Lombards ne me connaissent pas ; Zen (trade4fun) sert tout le monde.",
+            "C.1 ; C.2",
+            "relations.json diplomatic-virtuoso↔trade4fun (0)"
+          ]
+        },
+        {
+          "cellules": [
+            "V.4",
+            "Les chiffres : un mémoire de diplomate sans prix du grain ni des changes est une opinion ; il me faut quelqu'un qui compte.",
+            "C.2",
+            "trou T.2"
+          ]
+        },
+        {
+          "cellules": [
+            "V.5",
+            "La bourse : une ambassade coûte plus que la provision du Sénat ; ma bourse n'y suffit pas ; la famille décide.",
+            "C.3 ; C.4",
+            "maisons.json casa-barbaro (or)"
+          ]
+        },
+        {
+          "cellules": [
+            "V.6",
+            "Les rivaux de l'information : un bureau de courtage qui ferait commerce des nouvelles du Rialto vendrait à n'importe qui ce que je veux porter seul au Sénat.",
+            "C.2",
+            "peint — crainte ; projets.md"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🗝️ Clefs",
+      "colonnes": [
+        "N°",
+        "La clef",
+        "Ouvre",
+        "Prix et limites"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "K.1",
+            "Le secrétaire aux auberges : payer qui parle, peu, sans dire pour qui.",
+            "V.3",
+            "Prix : 6 ducats les trois soirs. Limite : un secrétaire reconnu fait taire les tables."
+          ]
+        },
+        {
+          "cellules": [
+            "K.2",
+            "Des informateurs à moi : un aubergiste qui loge les Lombards, un batelier qui les débarque, payés au mois et liés par la discrétion.",
+            "V.3 ; C.2",
+            "Prix : quelques ducats le mois. Limite : je dois m'assurer qu'ils ne vendent pas aussi au comptoir ; leur accord est à eux."
+          ]
+        },
+        {
+          "cellules": [
+            "K.3",
+            "Un calculateur du Rialto pour les chiffres du mémoire.",
+            "V.4",
+            "Prix : son nom tu ou cité. Limite : un homme qui vend ses tables les vend aussi aux autres."
+          ]
+        },
+        {
+          "cellules": [
+            "K.4",
+            "La dénonciation : si le comptoir envoie des nouvelles de Venise au dehors, le dire aux Dix par une dénonciation signée.",
+            "V.2 ; V.6",
+            "Prix : une signature dans la bocca di leone, des ennemis. Limite : il faut une preuve, sinon c'est moi qu'on soupçonne."
+          ]
+        },
+        {
+          "cellules": [
+            "K.5",
+            "Les amis aux Pregadi : qu'ils lisent, citent, puis proposent.",
+            "V.1 ; C.3",
+            "Prix : mes voix au Grand Conseil pour leurs propres élections. Limite : on ne m'élira que s'ils y gagnent."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "⚔️ Actions",
+      "colonnes": [
+        "N°",
+        "L'action",
+        "Réalise",
+        "Dépend de",
+        "Qui",
+        "Où",
+        "La preuve",
+        "État",
+        "Jour dû",
+        "Jour fait",
+        "Note"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "P.1",
+            "Envoyer mon secrétaire écouter trois soirs les auberges de Dorsoduro et les courtiers du Rialto ; payer qui parle, 6 ducats au plus ; noter qui a l'air d'écrire au dehors.",
+            "K.1 ; V.3",
+            "",
+            "Le secrétaire",
+            "dorsoduro",
+            "Ses notes.",
+            "prévue",
+            "5 mars 1525",
+            "",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "P.2",
+            "Rédiger le mémoire sur la place après Pavie et le remettre aux Savi du Conseil.",
+            "C.1",
+            "P.1",
+            "Marcantonio",
+            "palazzo-ducale",
+            "La remise.",
+            "prévue",
+            "8 mars 1525",
+            "",
+            "Sur les seules dépêches officielles si l'écoute ne donne rien, et je le dis."
+          ]
+        },
+        {
+          "cellules": [
+            "P.3",
+            "Choisir dans les notes du secrétaire un aubergiste et un batelier qui entendent les Lombards ; leur faire offrir un gage au mois, sans mon nom.",
+            "K.2 ; C.2",
+            "P.1",
+            "Le secrétaire",
+            "dorsoduro",
+            "Deux réponses.",
+            "prévue",
+            "20 mars 1525",
+            "",
+            "Une offre ; leur réponse est à eux."
+          ]
+        },
+        {
+          "cellules": [
+            "P.4",
+            "Faire chercher qui, au Rialto, tient des tables de prix du froment, et lui demander une page de chiffres pour le second mémoire.",
+            "K.3 ; V.4",
+            "P.2",
+            "Le secrétaire",
+            "san-polo",
+            "Un nom ; une page.",
+            "prévue",
+            "22 mars 1525",
+            "",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "P.5",
+            "Sonder mon frère sur ce que la maison avancera pour une ambassade.",
+            "C.4",
+            "",
+            "Marcantonio",
+            "dorsoduro",
+            "Sa réponse.",
+            "prévue",
+            "2 avril 1525",
+            "",
+            "Au palais de la famille, hors table."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Stratégie et alternatives",
+      "colonnes": [
+        "Fin",
+        "Approche",
+        "Pourquoi",
+        "Alternative",
+        "Changer si",
+        "Moyens engagés"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "L'ambassade (C.1-C.3)",
+            "Être lu avant d'être candidat : mémoires exacts, chiffrés, aux sources propres ; laisser les amis proposer.",
+            "Le Sénat se méfie de qui brigue et élit qui lui est devenu nécessaire.",
+            "Viser d'abord un poste de provéditeur ou de secrétaire d'une ambassade extraordinaire.",
+            "Le Sénat élit un autre avant l'été : je deviens le correspondant qu'il consulte pendant son ambassade.",
+            "Ma bourse, mon secrétaire, mes voix."
+          ]
+        },
+        {
+          "cellules": [
+            "L'honneur et les portes (C.5)",
+            "Ne jamais toucher au comptoir ; le faire surveiller par d'autres.",
+            "Une seule faute contre la loi des étrangers m'interdit toute ambassade.",
+            "Dénoncer le comptoir si la preuve vient.",
+            "La preuve est faible, ou mes propres sources y ont touché.",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Moyens disponibles",
+      "colonnes": [
+        "Référence",
+        "Nature",
+        "Accès réel",
+        "Quantité ou portée",
+        "Limites",
+        "Provenance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "M.1",
+            "Argent à moi",
+            "Hors des biens de la famille.",
+            "Selon maisons.json casa-barbaro (or).",
+            "Ne paie pas une ambassade.",
+            "maisons.json casa-barbaro ; joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.2",
+            "Revenu",
+            "Chaque mois.",
+            "Selon maisons.json casa-barbaro (revenus_lune).",
+            "",
+            "maisons.json"
+          ]
+        },
+        {
+          "cellules": [
+            "M.3",
+            "Mon secrétaire",
+            "À mon service.",
+            "Un homme sûr.",
+            "Un seul ; on peut le reconnaître.",
+            "joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.4",
+            "Ma maison de la riva dei Brentatori",
+            "Occupée.",
+            "Une maison modeste ; murs aux Dix.",
+            "",
+            "lieux.json casa-pescador-riva-dei-brentatori ; relations.json diplomatic-virtuoso↔consigliodeidieci"
+          ]
+        },
+        {
+          "cellules": [
+            "M.5",
+            "Ma voix et mes amis",
+            "Grand Conseil ; Pregadi.",
+            "Une voix ; quelques amis.",
+            "On paie une voix par une voix.",
+            "joueur.md"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Trous de préparation",
+      "colonnes": [
+        "Trou",
+        "Catégorie",
+        "Ce qui en dépend",
+        "Traitement",
+        "Qui",
+        "Échéance",
+        "État",
+        "Résultat"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "T.1 — Qui entend les Lombards le premier",
+            "chercher",
+            "C.2 ; K.2",
+            "P.1 ; P.3.",
+            "Le secrétaire",
+            "20 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.2 — Un homme qui tienne les chiffres de la place",
+            "chercher",
+            "V.4 ; K.3",
+            "P.4.",
+            "Le secrétaire",
+            "22 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.3 — Ce que la famille avancera",
+            "obtenir",
+            "C.4 ; V.5",
+            "P.5 ; l'issue est à mon frère.",
+            "Marcantonio",
+            "2 avril 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.4 — Qui le Sénat a déjà en tête pour l'Empereur",
+            "chercher",
+            "C.3 ; V.1",
+            "Par mes amis aux Pregadi.",
+            "Marcantonio",
+            "Pâques 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.5 — Qui écrit au dehors depuis la place",
+            "chercher",
+            "C.5 ; K.4",
+            "P.1 ; écoute continue.",
+            "Le secrétaire",
+            "Saint-Marc 1525",
+            "ouvert",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Connaissances et croyances",
+      "colonnes": [
+        "Sujet",
+        "Ce que je crois",
+        "Source reçue",
+        "Ce que j’ignore",
+        "Référence de réalité"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Pavie",
+            "Le roi de France est pris, l'Empereur tient l'Italie ; le Sénat devra lui envoyer des hommes qui savent ce que pense la place.",
+            "Les dépêches officielles sur ma table.",
+            "Ce que le Sénat décidera, et quand.",
+            "flux.jsonl (ouverture du 2 mars) ; projets.md (canon 1525)"
+          ]
+        },
+        {
+          "cellules": [
+            "Le comptoir des Principautés",
+            "Une ambassade qui ne dit pas son nom ; il écoute tout le monde au Rialto.",
+            "Ce qu'on en dit au Grand Conseil.",
+            "Ce qu'il écrit au dehors, à qui, et quand.",
+            "intentions.json ; italia"
+          ]
+        },
+        {
+          "cellules": [
+            "Les aubergistes et les courtiers",
+            "Ils entendent les marchands de Terre Ferme avant le Sénat.",
+            "Mes années d'ambassade.",
+            "Lesquels, et à qui ils vendent déjà.",
+            "intentions.json"
+          ]
+        },
+        {
+          "cellules": [
+            "Niccolò Zen",
+            "Un courtier du Rialto parmi d'autres.",
+            "Le Rialto.",
+            "Ses affaires, ses clients.",
+            "relations.json diplomatic-virtuoso↔trade4fun"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Résultats et révisions",
+      "colonnes": [
+        "Date",
+        "Fait ou découverte",
+        "Preuve",
+        "Ce que je change",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "2 mars 1525",
+            "Adoption de l'affaire : l'ambassade auprès de Charles Quint.",
+            "Les dépêches de Pavie ; la loi des étrangers.",
+            "Le mémoire aux Savi n'est plus une fin mais le premier d'une suite ; je me fais des sources à moi avant de briguer.",
+            "C.1 ; C.2 ; C.3 ; C.4 ; C.5 ; P.1-P.5"
+          ]
+        }
+      ]
+    }
+  ]
+}

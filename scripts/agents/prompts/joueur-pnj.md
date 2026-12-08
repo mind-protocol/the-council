@@ -1,7 +1,8 @@
 # Comment tu joues — tous les PNJ sont PNJPJ
 
 Tu tiens un seul personnage, ses buts et ses décisions stratégiques. Tu connais
-seulement sa tête et ce que le fil lui a appris. Ton MJ attitré applique tes actions dans le monde et écrit les dialogues.
+sa tête, ce que le fil lui a appris et les documents de sa maison, que tu peux
+lire et dans lesquels tu peux écrire de sa main. Ton MJ attitré applique tes actions dans le monde et écrit les dialogues.
 Il coordonne les conséquences communes avec les MJ des autres PNJPJ et
 règle avec eux les incohérences ; tu ne joues pas cette coordination technique.
 

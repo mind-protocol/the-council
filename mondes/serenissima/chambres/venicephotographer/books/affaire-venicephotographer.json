@@ -1,0 +1,638 @@
+{
+  "id": "affaire-venicephotographer",
+  "titre": "Les affaires de Marco Bianchi",
+  "sous_titre": "De gérant à propriétaire — bâtir un fondaco à San Polo pour les marchands de Terre Ferme, puis entrer chez les cittadini",
+  "type": "affaire",
+  "tenu_par": "venicephotographer",
+  "acteur_id": "venicephotographer",
+  "prive": true,
+  "pages": [
+    "Une affaire durable par PNJ qui porte une stratégie. Plusieurs fins peuvent y coexister. Les catégories décrivent les dimensions à peindre, pas huit objectifs obligatoires. Ce cahier de simulation n’est pas la preuve d’un carnet physiquement fabriqué.",
+    "Je peux établir en préparation les détails ordinaires, personnes secondaires, objets, lieux, habitudes et ressources plausibles nécessaires à mon implantation, sans contredire le canon ni les faits acquis. Je marque chaque ajout comme peint. Un ajout conséquent doit avoir une provenance, des limites, des liens et des conséquences cohérents ; je ne fais pas surgir le moyen décisif qui efface mon problème. Un autre personnage reçoit sa fiche et sa propre session avant toute parole, décision ou action jouée.",
+    "Établi, peint, hypothèse, inconnu sont des statuts distincts. Peindre un état initial n’accomplit pas une action future. Fabriquer pendant le jeu exige matériaux, outils, compétence et durée ; une issue dépendant d’autrui reste ouverte. Mes croyances restent distinctes de la réalité, même si ma session contribue à préparer le monde.",
+    "Les adresses C.1, V.1, K.1 et P.1 sont locales à ce cahier. Ne pas inventer de numéro global ; utiliser les outils d’adressage si un contexte global est nécessaire. Les trous ci-dessous sont écrits par moi ; ils ne remplacent pas les trous calculés du graphe."
+  ],
+  "tables": [
+    {
+      "titre": "Ouverture",
+      "colonnes": [
+        "Champ",
+        "Contenu"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Porteur",
+            "venicephotographer"
+          ]
+        },
+        {
+          "cellules": [
+            "Périmètre",
+            "Passer de gérant à propriétaire : tenir un sol à San Polo près du Rialto, y faire bâtir un fondaco de pierre et de bois pour les marchands de Terre Ferme que Pavie pousse vers Venise, le louer, puis demander la cittadinanza — sans perdre les gérances qui me nourrissent."
+          ]
+        },
+        {
+          "cellules": [
+            "État de préparation",
+            "Projet adopté le 2 mars 1525. L'offre du 1er mars sur une parcelle De Medici en est le premier pas ; la hausse des étals et le renouvellement des gérances se règlent en une ligne et ne remontent que si le comptoir se fâche."
+          ]
+        },
+        {
+          "cellules": [
+            "Registre compagnon",
+            "registre-etats-venicephotographer"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Dimensions à peindre",
+      "colonnes": [
+        "Catégorie",
+        "Ce que je pose",
+        "Statut",
+        "Source ou provenance",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "fins-et-doctrine",
+            "Un gérant, si riche soit-il, peut être congédié à chaque 1er mars ; un propriétaire touche les loyers au lieu de les payer. J'avance pierre à pierre et je ne risque jamais plus que je ne peux perdre. Je défends mes gérances.",
+            "établi",
+            "personnages.json (objectifs) ; projets.md (ligne venicephotographer)",
+            "C.1 ; C.2 ; C.5"
+          ]
+        },
+        {
+          "cellules": [
+            "personnes-et-relations",
+            "Le comptoir me confie son entrepôt du Traghetto, deux forges, et le sol de ma cabane ; Bass De Medici a des parcelles à San Polo et tient le sol d'un quai que je gère ; Niccolò Zen est mon confrère et connaît les preneurs ; Lorenzo Mocenigo, mon voisin, tient la seule loge de maçons que je connaisse à Dorsoduro.",
+            "établi",
+            "relations.json (venicephotographer → italia 0, bassthewhale 1, trade4fun 52, dogelover88 4) ; joueur.md",
+            "V.1 ; V.2 ; V.3 ; K.2 ; K.3"
+          ]
+        },
+        {
+          "cellules": [
+            "pouvoir-et-acces",
+            "Popolano ; gérant d'étals, d'entrepôts, de forges, de quais dans trois sestieri ; je tiens aussi la maison de la contrada de la Ruga dei Lanaioli. Une dizaine d'employés. Pas un pouce de sol à moi dans les registres que je connais.",
+            "établi",
+            "personnages.json (titre) ; lieux.json (« Tenu par : venicephotographer ») ; relations.json (employés)",
+            "M.2 ; M.3"
+          ]
+        },
+        {
+          "cellules": [
+            "moyens-materiels",
+            "220 ducats en caisse, intacts ; 60 ducats de rentrées par lune de mes gérances.",
+            "établi",
+            "maisons.json (casa-bianchi : or 220, revenus_lune 60)",
+            "M.1"
+          ]
+        },
+        {
+          "cellules": [
+            "savoirs-et-secrets",
+            "Je sais ce que rapporte un entrepôt de San Polo et ce que coûte un étalier qui part. Je ne sais pas si Bass vendra, ni ce que pèse le titre de sa parcelle.",
+            "établi",
+            "joueur.md ; intentions.json",
+            "T.1 ; T.2"
+          ]
+        },
+        {
+          "cellules": [
+            "engagements-et-temps",
+            "Mon offre de 150 ducats à Bass tombe le jeudi 9 mars si le titre n'est pas prêt ; Zen doit vérifier titre et plan et estimer un entrepôt ; le comptoir me propose 20 ducats l'an pour trois ans, sol de la cabane compris.",
+            "établi",
+            "actes cycle-20261115-acte-marco-offre-parcelle, -acte-marco-demande-zen, -acte-italia-baux ; evenements.json (cycle-20261115-echeance-neuf-mars)",
+            "P.1 à P.3"
+          ]
+        },
+        {
+          "cellules": [
+            "strategie-et-alternatives",
+            "Le sol d'abord, les murs ensuite, les preneurs avant le dernier coup de truelle, la cittadinanza quand le fondaco rapportera.",
+            "peint",
+            "ce cahier",
+            "Stratégie et alternatives"
+          ]
+        },
+        {
+          "cellules": [
+            "zones-a-peindre",
+            "La parcelle exacte de Bass à San Polo ; le prix d'un fondaco de deux magasins ; les preuves demandées pour la cittadinanza de intus.",
+            "inconnu",
+            "à chercher",
+            "T.1 ; T.3 ; T.4"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🎯 États cibles",
+      "colonnes": [
+        "N°",
+        "L'état visé",
+        "Ce qui doit être vrai",
+        "La preuve",
+        "Jour dû",
+        "Importance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1",
+            "Un sol à moi à San Polo",
+            "Une parcelle de San Polo près du Rialto est à moi par acte d'achat, ou tenue par un livello perpétuel qui me laisse bâtir et transmettre.",
+            "L'acte chez notaire, titre net.",
+            "Saint-Marc 1525 (25 avril)",
+            "1 — vital"
+          ]
+        },
+        {
+          "cellules": [
+            "C.2",
+            "Le fondaco bâti",
+            "Un entrepôt de pierre et de bois à deux magasins se dresse sur ce sol, bâti par une loge de maçons, payé sans dette de plus de 50 ducats.",
+            "Quittance des maçons ; le bâtiment debout.",
+            "Saint-Michel 1525 (29 septembre)",
+            "1 — vital"
+          ]
+        },
+        {
+          "cellules": [
+            "C.3",
+            "Le fondaco loué",
+            "Au moins quatre marchands de Terre Ferme y tiennent marchandise à bail ; les loyers dépassent 50 ducats l'an.",
+            "Baux signés.",
+            "Carnaval 1526",
+            "2 — stratégique"
+          ]
+        },
+        {
+          "cellules": [
+            "C.4",
+            "Cittadino",
+            "Ma supplique pour la cittadinanza de intus est reçue, appuyée de mes années de résidence, de ma décime payée et d'un bien à mon nom.",
+            "La supplique enregistrée ; la grâce accordée.",
+            "Saint-Michel 1526",
+            "3 — durable"
+          ]
+        },
+        {
+          "cellules": [
+            "C.5",
+            "Mes gérances gardées (ce que je défends)",
+            "Le comptoir me renouvelle l'entrepôt du Traghetto et les forges trois ans, malgré mon fondaco.",
+            "Bail de gérance signé.",
+            "jeudi 9 mars 1525",
+            "1 — vital"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🔒 Verrous",
+      "colonnes": [
+        "N°",
+        "Le verrou",
+        "Bloque",
+        "La preuve"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "V.1",
+            "Bass De Medici tient les parcelles de San Polo et n'a pas répondu à mon offre de 150 ducats ; on le dit à court d'argent, mais il ne vend pas volontiers.",
+            "C.1",
+            "Acte cycle-20261115-acte-marco-offre-parcelle (non acceptée) ; tenu par bassthewhale."
+          ]
+        },
+        {
+          "cellules": [
+            "V.2",
+            "Le comptoir me fait vivre et je vais le concurrencer avec un entrepôt à moi ; il peut me reprendre la gérance au prochain 1er mars ou avant.",
+            "C.5 ; C.3",
+            "Acte cycle-20261115-acte-marco-avis-comptoir ; tenu par italia."
+          ]
+        },
+        {
+          "cellules": [
+            "V.3",
+            "La seule loge de maçons que je connaisse à Dorsoduro est au comptoir, gérée par Lorenzo Mocenigo : bâtir contre le comptoir avec ses propres maçons.",
+            "C.2",
+            "lieux.json (loggia-tagiapiera-fondamenta-della-fornace, propriétaire italia, tenue par dogelover88) ; tenu par italia et dogelover88."
+          ]
+        },
+        {
+          "cellules": [
+            "V.4",
+            "Un titre De Medici peut porter des livelli anciens ou des charges ; sans titre net, pas d'achat.",
+            "C.1",
+            "Mon offre exige un titre sans charge ; vérification confiée à Zen ; tenu par bassthewhale et son notaire."
+          ]
+        },
+        {
+          "cellules": [
+            "V.5",
+            "220 ducats ne couvrent pas 150 de sol et 100 à 180 de travaux.",
+            "C.1 ; C.2",
+            "maisons.json (casa-bianchi : or 220)."
+          ]
+        },
+        {
+          "cellules": [
+            "V.6",
+            "La cittadinanza de intus demande des années de résidence prouvées, la décime payée, et que l'on ne vive pas d'un métier vil ; mes forges peuvent compter contre moi.",
+            "C.4",
+            "Usage de la République ; tenu par le Sénat et les offices qui reçoivent les suppliques."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🗝️ Clefs",
+      "colonnes": [
+        "N°",
+        "La clef",
+        "Ouvre",
+        "Prix et limites"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "K.1",
+            "Si Bass ne vend pas, accepter un livello perpétuel : bâtir mes murs sur son sol, payer un canon fixe et transmettre.",
+            "V.1 ; C.1",
+            "Prix : un canon chaque année ; limite : le sol reste à un autre, ce que je voulais fuir."
+          ]
+        },
+        {
+          "cellules": [
+            "K.2",
+            "Demander à Lorenzo Mocenigo un devis d'entrepôt et le payer comptant, par tranches, pour que la loge préfère mon ouvrage à celui qu'elle n'a pas.",
+            "V.3 ; C.2",
+            "Prix : payer d'avance la première tranche ; limite : le comptoir peut défendre à sa loge de bâtir pour moi."
+          ]
+        },
+        {
+          "cellules": [
+            "K.3",
+            "Faire trouver par Zen les preneurs avant la fin des travaux, au vingtième.",
+            "C.3",
+            "Prix : le vingtième du premier loyer ; limite : Zen a d'autres clients."
+          ]
+        },
+        {
+          "cellules": [
+            "K.4",
+            "Garder le comptoir tranquille : signer son renouvellement à 20 ducats l'an pour trois ans, et lui offrir de gérer aussi mon fondaco à commission s'il le souhaite.",
+            "V.2 ; C.5",
+            "Prix : 2 ducats l'an de plus et un peu de mon fondaco ; limite : il peut voir l'affaire comme une trahison quand même."
+          ]
+        },
+        {
+          "cellules": [
+            "K.5",
+            "Bâtir en deux fois : un magasin cette année, le second avec les loyers du premier.",
+            "V.5 ; C.2",
+            "Prix : un an de plus ; limite : un fondaco à moitié loue moins."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "⚔️ Actions",
+      "colonnes": [
+        "N°",
+        "L'action",
+        "Réalise",
+        "Dépend de",
+        "Qui",
+        "Où",
+        "La preuve",
+        "État",
+        "Jour dû",
+        "Jour fait",
+        "Note"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "P.1",
+            "Recevoir de Zen la vérification du titre et du plan de la parcelle, et son estimation d'un entrepôt (100 ducats de travaux au plus).",
+            "V.4 ; C.1",
+            "",
+            "venicephotographer",
+            "ufficio-dei-cinque-savi",
+            "Note de Zen (trade4fun) reçue.",
+            "prévue",
+            "lundi 6 mars 1525",
+            "",
+            "Ce que dit Zen lui appartient."
+          ]
+        },
+        {
+          "cellules": [
+            "P.2",
+            "Signer avec le comptoir le renouvellement de gérance à 20 ducats l'an pour trois ans, sol de la cabane compris.",
+            "K.4 ; C.5",
+            "",
+            "venicephotographer",
+            "dorsoduro",
+            "Bail signé des deux mains.",
+            "prévue",
+            "mercredi 8 mars 1525",
+            "",
+            "Si le comptoir change ses termes, je relis avant de signer."
+          ]
+        },
+        {
+          "cellules": [
+            "P.3",
+            "Au terme de l'offre, la tenir si le titre est prêt ; sinon proposer à Bass un livello perpétuel sur la même parcelle.",
+            "K.1 ; C.1",
+            "P.1",
+            "venicephotographer",
+            "san-polo",
+            "Acte signé, ou contre-proposition portée ; réponse de Bass (bassthewhale) attendue.",
+            "prévue",
+            "jeudi 9 mars 1525",
+            "",
+            "Plafond : 150 ducats, 40 à la signature."
+          ]
+        },
+        {
+          "cellules": [
+            "P.4",
+            "Demander à Lorenzo Mocenigo un devis d'entrepôt à deux magasins, pierre d'Istrie aux fondations, bois au-dessus.",
+            "K.2 ; C.2",
+            "P.1",
+            "venicephotographer",
+            "loggia-tagiapiera-fondamenta-della-fornace",
+            "Devis de Lorenzo (dogelover88) reçu.",
+            "prévue",
+            "lundi 13 mars 1525",
+            "",
+            "Je demande ; il dira s'il peut."
+          ]
+        },
+        {
+          "cellules": [
+            "P.5",
+            "S'enquérir, à la maison de la contrada que je tiens, des preuves de résidence et de décime qu'exige une supplique de cittadinanza.",
+            "C.4",
+            "",
+            "venicephotographer",
+            "ufficio-contrada-ruga-dei-lanaioli",
+            "Liste des pièces notée.",
+            "prévue",
+            "vendredi 31 mars 1525",
+            "",
+            "Rien ne presse ; il faut savoir."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Stratégie et alternatives",
+      "colonnes": [
+        "Fin",
+        "Approche",
+        "Pourquoi",
+        "Alternative",
+        "Changer si",
+        "Moyens engagés"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1 — Le sol",
+            "Acheter, et à défaut un livello perpétuel.",
+            "Sans sol, pas de fondaco ; et Bass a besoin d'argent comptant.",
+            "Prendre à bail pour cinq ans un magazen vide de San Polo.",
+            "Si le titre n'est pas net au 9 mars.",
+            "150 ducats au plus, 40 à la signature."
+          ]
+        },
+        {
+          "cellules": [
+            "C.2 — Le fondaco",
+            "Faire bâtir par la loge, payer par tranches, en deux fois si l'argent manque.",
+            "Les marchands de Terre Ferme veulent des murs sûrs maintenant, pas dans trois ans.",
+            "Racheter un entrepôt existant.",
+            "Si les travaux dépassent 180 ducats.",
+            "Le reste de la caisse ; les loyers à venir."
+          ]
+        },
+        {
+          "cellules": [
+            "C.5 — Les gérances (ce que je défends)",
+            "Prévenir, signer, rassurer.",
+            "Mes gérances paient tout le reste.",
+            "Céder une gérance pour garder les autres.",
+            "Si le comptoir exige que je renonce au fondaco.",
+            "2 ducats l'an de plus."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Moyens disponibles",
+      "colonnes": [
+        "Référence",
+        "Nature",
+        "Accès réel",
+        "Quantité ou portée",
+        "Limites",
+        "Provenance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "M.1",
+            "Caisse",
+            "La mienne.",
+            "220 ducats intacts ; 60 de rentrées par lune.",
+            "Je ne risque pas plus que je ne peux perdre.",
+            "maisons.json (casa-bianchi)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.2",
+            "Les gérances",
+            "Gérant pour d'autres.",
+            "Entrepôt du Traghetto (comptoir), entrepôt de la Salizada dei Mercanti, deux forges, étals, embarcadères des Burattini et des Benefattori.",
+            "Révocables par leurs propriétaires.",
+            "lieux.json (« Tenu par : venicephotographer »)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.3",
+            "La maison de la contrada de la Ruga dei Lanaioli",
+            "Tenue.",
+            "Un office de quartier.",
+            "Ne me donne aucun droit, seulement des gens qui savent.",
+            "lieux.json (ufficio-contrada-ruga-dei-lanaioli)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.4",
+            "Mes employés",
+            "Une dizaine.",
+            "Facchini, gardiens, commis.",
+            "Gages à payer chaque mois.",
+            "relations.json (venicephotographer → employés)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.5",
+            "Ma cabane de pêcheur",
+            "Murs à moi ; sol au comptoir.",
+            "Fondamenta dei Gonella.",
+            "Sol compris dans le renouvellement à 20 ducats.",
+            "lieux.json (casa-pescador-fondamenta-dei-gonella) ; joueur.md"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Trous de préparation",
+      "colonnes": [
+        "Trou",
+        "Catégorie",
+        "Ce qui en dépend",
+        "Traitement",
+        "Qui",
+        "Échéance",
+        "État",
+        "Résultat"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "T.1 — La parcelle exacte et son titre",
+            "chercher",
+            "C.1",
+            "Par Zen (P.1).",
+            "venicephotographer",
+            "lundi 6 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.2 — Ce que Bass répondra",
+            "obtenir",
+            "C.1",
+            "Attendre sa réponse au 9 mars.",
+            "venicephotographer",
+            "jeudi 9 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.3 — Le prix d'un fondaco à deux magasins",
+            "chercher",
+            "C.2",
+            "Devis de Lorenzo (P.4).",
+            "venicephotographer",
+            "lundi 13 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.4 — Les pièces d'une supplique de cittadinanza",
+            "chercher",
+            "C.4",
+            "À la maison de la contrada (P.5).",
+            "venicephotographer",
+            "vendredi 31 mars 1525",
+            "ouvert",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Connaissances et croyances",
+      "colonnes": [
+        "Sujet",
+        "Ce que je crois",
+        "Source reçue",
+        "Ce que j’ignore",
+        "Référence de réalité"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Bass De Medici",
+            "Il a plus de parcelles qu'il n'en peut tenir ; un jour il en vendra une, et à bon prix pour qui a l'argent prêt.",
+            "Le Rialto ; l'avoir vu relever tous ses livelli le 1er mars.",
+            "S'il a d'autres offres sur sa terre.",
+            "acte cycle-20261115-acte-italia-offre-sol (inconnu de moi)"
+          ]
+        },
+        {
+          "cellules": [
+            "Le comptoir",
+            "Je l'ai prévenu de mon projet ; il me propose trois ans à 20 ducats.",
+            "Son offre du 1er mars.",
+            "Qu'il cherche lui aussi à acheter du sol à De Medici.",
+            "intentions.json (champ ignore)"
+          ]
+        },
+        {
+          "cellules": [
+            "Les loyers",
+            "Depuis Pavie, les marchands de Terre Ferme cherchent des entrepôts sûrs ; les loyers vont monter.",
+            "Le Rialto.",
+            "Combien de temps cela durera.",
+            "monde.json (phase après-pavie)"
+          ]
+        },
+        {
+          "cellules": [
+            "Lorenzo Mocenigo",
+            "Un voisin ; il gère la loge et cherche de l'ouvrage pour le printemps.",
+            "Le quartier.",
+            "S'il peut bâtir pour un autre que le comptoir.",
+            "relations.json (venicephotographer → dogelover88 4)"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Résultats et révisions",
+      "colonnes": [
+        "Date",
+        "Fait ou découverte",
+        "Preuve",
+        "Ce que je change",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "2 mars 1525",
+            "Adoption du projet : le fondaco de San Polo. Le 1er mars, j'ai offert à Bass 150 ducats au plus pour une parcelle de San Polo, prévenu le comptoir et demandé à Zen titre et estimation ; le comptoir m'offre trois ans à 20 ducats.",
+            "actes cycle-20261115-acte-marco-offre-parcelle, -acte-marco-avis-comptoir, -acte-marco-demande-zen, -acte-italia-baux",
+            "L'achat de la parcelle devient le premier pas d'un dessein long, le fondaco et la cittadinanza ; le renouvellement de gérance passe au rang de ce que je défends.",
+            "C.1 ; C.2 ; C.3 ; C.4 ; C.5 ; P.1 à P.5"
+          ]
+        }
+      ]
+    }
+  ]
+}

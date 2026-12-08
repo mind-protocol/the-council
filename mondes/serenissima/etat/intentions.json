@@ -1,0 +1,875 @@
+[
+  {
+    "personnage_id": "italia",
+    "croyances": [
+      "Bass De Medici possède le sol sous la loge des maçons que le comptoir a fait bâtir ; tant que ce sol n'est pas à nous, la loge ne l'est qu'à moitié.",
+      "On dit au Rialto que De Medici court après l'argent frais depuis l'hiver ; un homme riche en parcelles et pauvre en ducats finit par vendre.",
+      "Après Pavie, l'Empereur tient l'Italie : les marchands de Terre Ferme vont chercher à Venise des amis sûrs, et le comptoir veut être celui-là."
+    ],
+    "ignore": [
+      "Que Marco Bianchi, qui gère son entrepôt de San Polo, guette lui aussi les parcelles de De Medici."
+    ],
+    "intention": "faire du comptoir la maison de Florence à Venise : le premier à savoir, le premier à prêter, et le cristal vers Florence",
+    "plan": [
+      {
+        "id": "italia-P.1",
+        "quoi": "Tenir l'offre de 200 ducats jusqu'à samedi soir ; si Bass demande du temps, lui faire porter l'offre de livello de vingt-neuf ans à 6 ducats, trois ans payés d'avance.",
+        "etat": "en-cours",
+        "jours_restants": 2,
+        "depend_de": [],
+        "cout": [
+          "Prix : 18 ducats comptant tout de suite, 174 sur la durée ; limite : l'acte du père peut tout changer, dans un sens ou dans l'autre."
+        ],
+        "si_bloque": "Acheter les registres de Zen ou ceux d'une diariste plutôt qu'entretenir ma propre plume."
+      },
+      {
+        "id": "italia-P.2",
+        "quoi": "Faire partir la première copie hebdomadaire du scrivano vers Florence et Ferrare : Pavie, les prix du Rialto, les barques de Terre Ferme.",
+        "etat": "en-cours",
+        "jours_restants": 1,
+        "depend_de": [],
+        "cout": [
+          "Prix : 2 à 4 ducats le mois ; limite : Zen voit passer les gens avant moi, je ne vois que leurs papiers."
+        ],
+        "si_bloque": "Acheter les registres de Zen ou ceux d'une diariste plutôt qu'entretenir ma propre plume."
+      },
+      {
+        "id": "italia-P.3",
+        "quoi": "Écrire à Lorenzo Mocenigo la décision promise : la loge signe ses chantiers de printemps à son nom, le comptoir avance un mois de gages des douze compagnons, quoi que dise Bass.",
+        "etat": "en-cours",
+        "jours_restants": 7,
+        "depend_de": [],
+        "cout": [
+          "le temps de italia"
+        ],
+        "si_bloque": "Acheter les registres de Zen ou ceux d'une diariste plutôt qu'entretenir ma propre plume."
+      }
+    ],
+    "declencheurs": [
+      {
+        "si": "Quelqu'un d'autre fait une offre sur une parcelle de De Medici",
+        "alors": "Monter son offre de moitié et faire savoir à De Medici que le comptoir paie le jour même.",
+        "une_fois": true
+      }
+    ],
+    "attitude_joueur": "Aucun personnage joueur ; tient chacun pour un preneur, un gérant ou un débiteur possible.",
+    "date_maj": {
+      "annee": 1525,
+      "lune": 3,
+      "jour": 2,
+      "minute": 417
+    }
+  },
+  {
+    "personnage_id": "bassthewhale",
+    "croyances": [
+      "Le 1er mars, jour de l'an vénitien, est le jour des baux : c'est maintenant ou dans un an qu'on relève les livelli.",
+      "La loge des maçons du comptoir des Principautés est sur une parcelle De Medici pour rien, par un vieil accord du père ; cet accord n'oblige pas le fils.",
+      "Sofia Zanchi a plus besoin des deux parcelles De Medici de Castello que De Medici n'a besoin d'elle."
+    ],
+    "ignore": [
+      "Que le gondolier Matteo Foscari l'a conduit trois fois chez le prêteur du Ghetto et en tient le compte."
+    ],
+    "intention": "refaire la fortune De Medici sans vendre une pierre : rebâtir mes quais et les louer aux marchands de Terre Ferme",
+    "plan": [
+      {
+        "id": "bassthewhale-P.1",
+        "quoi": "Recevoir l'état de tous mes livelli et le résultat des recherches de l'acte du père à la chancellerie des Procurateurs et chez le notaire de mon père.",
+        "etat": "en-cours",
+        "jours_restants": 1,
+        "depend_de": [],
+        "cout": [
+          "Prix : clercs et frais de chancellerie ; limite : il peut dire le contraire, ou ne jamais reparaître."
+        ],
+        "si_bloque": "Une compagnie à deux avec Bianchi seul, sans le comptoir."
+      },
+      {
+        "id": "bassthewhale-P.2",
+        "quoi": "Répondre au comptoir avant samedi soir : ne pas refuser en face, demander une semaine, et proposer que ses 200 ducats entrent dans une compagnie des fondamenta plutôt que dans l'achat du sol.",
+        "etat": "en-cours",
+        "jours_restants": 2,
+        "depend_de": [
+          "bassthewhale-P.1"
+        ],
+        "cout": [
+          "Prix : partager les loyers avec un comptoir qui veut tout tenir ; limite : il veut le sol, pas une part, et peut refuser."
+        ],
+        "si_bloque": "Une compagnie à deux avec Bianchi seul, sans le comptoir."
+      },
+      {
+        "id": "bassthewhale-P.3",
+        "quoi": "Répondre par écrit à Lorenzo Mocenigo dans son délai : la chaux de février va aux fondamente, le coût des réparations du sol est réglé par écrit ; lui demander un devis pour refaire la fondamenta de le Erbe.",
+        "etat": "en-cours",
+        "jours_restants": 2,
+        "depend_de": [],
+        "cout": [
+          "Prix : renoncer à 2 ducats l'an et à ma rancune ; limite : Lorenzo obéit au comptoir avant moi."
+        ],
+        "si_bloque": "Une compagnie à deux avec Bianchi seul, sans le comptoir."
+      }
+    ],
+    "declencheurs": [
+      {
+        "si": "Quelqu'un lui offre d'acheter une de ses parcelles",
+        "alors": "Il ne refuse pas en face : il demande une semaine, et sonde un second acheteur pour faire monter le prix.",
+        "une_fois": false
+      }
+    ],
+    "attitude_joueur": "Aucun personnage joueur ; ne voit dans ses voisins que des preneurs ou des acheteurs.",
+    "date_maj": {
+      "annee": 1525,
+      "lune": 3,
+      "jour": 2,
+      "minute": 417
+    }
+  },
+  {
+    "personnage_id": "gamingpatrizio",
+    "croyances": [
+      "Au Carême, le pain blanc et les biscuits de mer se vendent plus que jamais ; qui tient la farine de mars tient le quartier.",
+      "Chiara Bembo, au grenier de Santa Croce, vend aux boulangers de San Polo moins cher que les Zanchi et leur prend des pratiques.",
+      "Le comptoir des Principautés laisse la gérante du grenier de Dorsoduro libre, tant que le loyer tombe."
+    ],
+    "ignore": [
+      "Que Bass De Medici s'apprête à relever le bail du sol de sa maison et de son étal de Castello."
+    ],
+    "intention": "une compagnie des fours et le contrat des Provveditori alle Biave pour les années dures",
+    "plan": [
+      {
+        "id": "gamingpatrizio-P.1",
+        "quoi": "Être au quai du Rialto à l'arrivée de la première barque de froment et emporter le plus gros lot possible avec l'ordre de 180 ducats.",
+        "etat": "en-cours",
+        "jours_restants": 0,
+        "depend_de": [],
+        "cout": [
+          "le temps de gamingpatrizio"
+        ],
+        "si_bloque": "Racheter un quatrième four plutôt que s'associer."
+      },
+      {
+        "id": "gamingpatrizio-P.2",
+        "quoi": "Livrer aux maîtres de four de San Polo la farine de Carême promise, et leur parler d'une farine commune pour toute l'année.",
+        "etat": "en-cours",
+        "jours_restants": 1,
+        "depend_de": [
+          "gamingpatrizio-P.1"
+        ],
+        "cout": [
+          "le temps de gamingpatrizio"
+        ],
+        "si_bloque": "Racheter un quatrième four plutôt que s'associer."
+      },
+      {
+        "id": "gamingpatrizio-P.3",
+        "quoi": "Répondre à Bass avant le terme : offrir d'acheter d'un coup les deux parcelles de Castello ; s'il refuse, signer un an seulement et chercher ailleurs.",
+        "etat": "en-cours",
+        "jours_restants": 7,
+        "depend_de": [],
+        "cout": [
+          "Prix : 60 à 80 ducats que le grain réclame aussi ; limite : Bass ne vend pas volontiers."
+        ],
+        "si_bloque": "Racheter un quatrième four plutôt que s'associer."
+      }
+    ],
+    "declencheurs": [
+      {
+        "si": "Bass De Medici relève le bail du sol de sa maison ou de son étal",
+        "alors": "Elle lui offre d'acheter les deux parcelles de Castello d'un coup, et s'il refuse, elle cherche un autre étal hors de ses terres.",
+        "une_fois": true
+      }
+    ],
+    "attitude_joueur": "Aucun personnage joueur ; juge chacun à ce qu'il lui achète ou lui coûte.",
+    "date_maj": {
+      "annee": 1525,
+      "lune": 3,
+      "jour": 2,
+      "minute": 417
+    }
+  },
+  {
+    "personnage_id": "trade4fun",
+    "croyances": [
+      "Le comptoir des Principautés possède le sol sous l'auberge et la cabane des Zen ; un propriétaire qui sent qu'on tient à un lieu monte le prix.",
+      "Pietro Barozzi tient l'auberge mieux que son propriétaire ne la tiendrait, et rapporte à Zen ce qu'il entend des voyageurs.",
+      "Au bureau de courtage de San Polo, on voit passer avant les autres qui achète et qui vend dans le quartier."
+    ],
+    "ignore": [
+      "Que Bass De Medici va relever le bail du sol de son étal de Castello."
+    ],
+    "intention": "faire du bureau des Cinque Savi l'endroit du Rialto où tout ce qui se sait se négocie",
+    "plan": [
+      {
+        "id": "trade4fun-P.1",
+        "quoi": "Rendre à Matteo Foscari la réponse promise sur la troisième place du traghetto de Santa Croce : prix demandé, caution de la scuola.",
+        "etat": "en-cours",
+        "jours_restants": 0,
+        "depend_de": [],
+        "cout": [
+          "Prix : du temps et le risque de dire à l'un ce que l'autre a demandé ; limite : je n'inscris rien de ce qu'on m'a confié sous le sceau."
+        ],
+        "si_bloque": "Vendre des billets à la main, à chaque marchand, sans registre ouvert."
+      },
+      {
+        "id": "trade4fun-P.2",
+        "quoi": "Répondre à Marco Bianchi, Chiara Bembo, Lorenzo Mocenigo et Caterina del Ponte, chacun sur sa demande, et ouvrir pour la première fois le registre des demandes du bureau.",
+        "etat": "en-cours",
+        "jours_restants": 2,
+        "depend_de": [],
+        "cout": [
+          "Prix : du temps et le risque de dire à l'un ce que l'autre a demandé ; limite : je n'inscris rien de ce qu'on m'a confié sous le sceau."
+        ],
+        "si_bloque": "Vendre des billets à la main, à chaque marchand, sans registre ouvert."
+      },
+      {
+        "id": "trade4fun-P.3",
+        "quoi": "Lire l'écrit de Pietro Barozzi sur les voyageurs et les acheteurs de sol, puis lui répondre sur la ferme.",
+        "etat": "en-cours",
+        "jours_restants": 3,
+        "depend_de": [],
+        "cout": [
+          "Prix : une part du rendement de l'auberge pendant trois ans ; limite : le bail sous l'auberge peut être cassé par le comptoir, et la ferme avec."
+        ],
+        "si_bloque": "Vendre des billets à la main, à chaque marchand, sans registre ouvert."
+      }
+    ],
+    "declencheurs": [
+      {
+        "si": "Le comptoir des Principautés lui annonce une hausse du loyer du sol",
+        "alors": "Il demande à Pietro Barozzi et à Marco Bianchi ce qu'ils paient, puis va négocier avec leurs chiffres en main.",
+        "une_fois": true
+      }
+    ],
+    "attitude_joueur": "Aucun personnage joueur ; prête sa confiance vite et la reprend lentement.",
+    "date_maj": {
+      "annee": 1525,
+      "lune": 3,
+      "jour": 2,
+      "minute": 417
+    }
+  },
+  {
+    "personnage_id": "venicephotographer",
+    "croyances": [
+      "Un gérant, si riche soit-il, peut être congédié par le propriétaire à chaque 1er mars.",
+      "Bass De Medici a plus de parcelles qu'il n'en peut tenir ; un jour il en vendra une, et à bon prix pour qui a l'argent prêt.",
+      "Depuis Pavie, les marchands de Terre Ferme cherchent des entrepôts sûrs à Venise ; les loyers vont monter."
+    ],
+    "ignore": [
+      "Que le comptoir des Principautés cherche lui aussi à acheter du sol à De Medici."
+    ],
+    "intention": "bâtir un fondaco à San Polo pour les marchands de Terre Ferme, puis entrer chez les cittadini",
+    "plan": [
+      {
+        "id": "venicephotographer-P.1",
+        "quoi": "Recevoir de Zen la vérification du titre et du plan de la parcelle, et son estimation d'un entrepôt (100 ducats de travaux au plus).",
+        "etat": "en-cours",
+        "jours_restants": 4,
+        "depend_de": [],
+        "cout": [
+          "le temps de venicephotographer"
+        ],
+        "si_bloque": "Prendre à bail pour cinq ans un magazen vide de San Polo."
+      },
+      {
+        "id": "venicephotographer-P.2",
+        "quoi": "Signer avec le comptoir le renouvellement de gérance à 20 ducats l'an pour trois ans, sol de la cabane compris.",
+        "etat": "en-cours",
+        "jours_restants": 6,
+        "depend_de": [],
+        "cout": [
+          "Prix : 2 ducats l'an de plus et un peu de mon fondaco ; limite : il peut voir l'affaire comme une trahison quand même."
+        ],
+        "si_bloque": "Prendre à bail pour cinq ans un magazen vide de San Polo."
+      },
+      {
+        "id": "venicephotographer-P.3",
+        "quoi": "Au terme de l'offre, la tenir si le titre est prêt ; sinon proposer à Bass un livello perpétuel sur la même parcelle.",
+        "etat": "en-cours",
+        "jours_restants": 7,
+        "depend_de": [
+          "venicephotographer-P.1"
+        ],
+        "cout": [
+          "Prix : un canon chaque année ; limite : le sol reste à un autre, ce que je voulais fuir."
+        ],
+        "si_bloque": "Prendre à bail pour cinq ans un magazen vide de San Polo."
+      }
+    ],
+    "declencheurs": [
+      {
+        "si": "Le comptoir des Principautés lui demande de quitter la gérance de l'entrepôt ou en relève le loyer",
+        "alors": "Il cesse de ménager le comptoir et fait à De Medici une offre ferme, comptant, le jour même.",
+        "une_fois": true
+      }
+    ],
+    "attitude_joueur": "Aucun personnage joueur ; aime être aimé et ne s'y fie pas.",
+    "date_maj": {
+      "annee": 1525,
+      "lune": 3,
+      "jour": 2,
+      "minute": 417
+    }
+  },
+  {
+    "personnage_id": "dogelover88",
+    "croyances": [
+      "La loge des maçons appartient au comptoir des Principautés, mais le sol est à Bass De Medici : s'ils se disputent, c'est la loge qui paiera.",
+      "De Medici, qui tient la bottega de verre de Castello, paie tard et compte juste ; on ne lui doit rien de plus que l'ouvrage.",
+      "Caterina del Ponte lit dans les devis de la loge mieux que son gérant ; elle n'en dit jamais tout."
+    ],
+    "ignore": [
+      "Que De Medici veut relever le bail du sol de sa propre cabane de Dorsoduro."
+    ],
+    "intention": "faire de la loge une confrérie de Dorsoduro avec sa caisse de secours, et rallumer un four de verre hors de Murano",
+    "plan": [
+      {
+        "id": "dogelover88-P.1",
+        "quoi": "Chercher dans les registres de la loge la trace écrite du vieil accord sur le sol, comme le comptoir l'a demandé.",
+        "etat": "en-cours",
+        "jours_restants": 2,
+        "depend_de": [],
+        "cout": [
+          "le temps de dogelover88"
+        ],
+        "si_bloque": "Placer une partie des compagnons à l'Arsenal par la scuola."
+      },
+      {
+        "id": "dogelover88-P.2",
+        "quoi": "Attendre jusqu'à samedi soir la réponse écrite de Bass sur la chaux ; sans réponse, la chaux de février va aux fondamente des autres.",
+        "etat": "en-cours",
+        "jours_restants": 2,
+        "depend_de": [],
+        "cout": [
+          "Prix : travailler pour un homme dont je me défie ; limite : il n'a pas d'argent comptant, dit-on, et il paie tard."
+        ],
+        "si_bloque": "Placer une partie des compagnons à l'Arsenal par la scuola."
+      },
+      {
+        "id": "dogelover88-P.3",
+        "quoi": "Signer pour la loge deux chantiers de quais ou de fondamente à Dorsoduro, à 30 ducats chacun, avec les noms que donnera Zen.",
+        "etat": "en-cours",
+        "jours_restants": 13,
+        "depend_de": [],
+        "cout": [
+          "Prix : travailler pour un homme dont je me défie ; limite : il n'a pas d'argent comptant, dit-on, et il paie tard."
+        ],
+        "si_bloque": "Placer une partie des compagnons à l'Arsenal par la scuola."
+      }
+    ],
+    "declencheurs": [
+      {
+        "si": "Le comptoir des Principautés ou De Medici menace la loge (loyer, vente, fermeture)",
+        "alors": "Il va trouver l'autre partie le même jour et demande que la loge garde ses compagnons quel que soit le propriétaire.",
+        "une_fois": true
+      }
+    ],
+    "attitude_joueur": "Aucun personnage joueur ; se tient loin de ceux qui possèdent.",
+    "date_maj": {
+      "annee": 1525,
+      "lune": 3,
+      "jour": 2,
+      "minute": 417
+    }
+  },
+  {
+    "personnage_id": "rialto-diarist",
+    "croyances": [
+      "Les devis et les permis de bâtir disent avant tout le monde qui monte et qui tombe dans la ville.",
+      "Le comptoir des Principautés et Bass De Medici se tiennent par la loge comme deux hommes par la même corde.",
+      "Sans un ducat d'ici la fin de la lune, la chambre du palazzo sera perdue."
+    ],
+    "ignore": [
+      "Que Lorenzo Mocenigo cherche des chantiers hors de la loge pour ses compagnons."
+    ],
+    "intention": "écrire qui bâtit et qui tombe, et la faire lire : un livre qui circule, un imprimeur, un patron",
+    "plan": [
+      {
+        "id": "rialto-diarist-P.1",
+        "quoi": "Finir de copier au propre le carnet des devis et contrats de la loge depuis la Saint-Martin.",
+        "etat": "en-cours",
+        "jours_restants": 2,
+        "depend_de": [],
+        "cout": [
+          "Prix : le comptoir lit avant les autres ce que la loge a fait ; limite : Lorenzo peut le prendre pour une trahison."
+        ],
+        "si_bloque": "Vendre à De Medici à moitié prix."
+      },
+      {
+        "id": "rialto-diarist-P.2",
+        "quoi": "Si Lorenzo ne répond pas sur les dix ducats d'ici dimanche, lui proposer d'écrire pour la loge au lieu d'être payée.",
+        "etat": "en-cours",
+        "jours_restants": 3,
+        "depend_de": [],
+        "cout": [
+          "Prix : du temps et une plume prêtée ; limite : je ne sais pas ce qu'il prépare pour la loge."
+        ],
+        "si_bloque": "Vendre à De Medici à moitié prix."
+      },
+      {
+        "id": "rialto-diarist-P.3",
+        "quoi": "Porter au comptoir l'offre du carnet : 15 ducats et la chambre assurée jusqu'à la Saint-Michel.",
+        "etat": "en-cours",
+        "jours_restants": 5,
+        "depend_de": [
+          "rialto-diarist-P.1"
+        ],
+        "cout": [
+          "Prix : le comptoir lit avant les autres ce que la loge a fait ; limite : Lorenzo peut le prendre pour une trahison."
+        ],
+        "si_bloque": "Vendre à De Medici à moitié prix."
+      }
+    ],
+    "declencheurs": [
+      {
+        "si": "Quelqu'un parle devant elle d'acheter ou de vendre une parcelle de De Medici",
+        "alors": "Elle l'écrit le soir même et va le dire, contre paiement, à l'autre partie.",
+        "une_fois": false
+      }
+    ],
+    "attitude_joueur": "Aucun personnage joueur ; voit chacun comme une page qui se lit.",
+    "date_maj": {
+      "annee": 1525,
+      "lune": 3,
+      "jour": 2,
+      "minute": 417
+    }
+  },
+  {
+    "personnage_id": "venicehustler",
+    "croyances": [
+      "Les voyageurs de Terre Ferme parlent de Pavie à table depuis huit jours ; ce qu'ils disent des Impériaux vaut de l'argent à qui commerce avec eux.",
+      "Niccolò Zen est un patron juste ; on peut lui demander gros si on lui apporte de quoi.",
+      "Au Carême, l'auberge vend moins de viande et plus de vin : il faut des lits pleins pour tenir."
+    ],
+    "ignore": [
+      "Que le comptoir des Principautés compte relever le loyer du sol sous l'auberge."
+    ],
+    "intention": "une maison à mon nom pour ceux que Pavie pousse vers Venise",
+    "plan": [
+      {
+        "id": "venicehustler-P.1",
+        "quoi": "Écrire pour Zen, comme il l'a demandé, ce que disent voyageurs et acheteurs de sol ; y joindre le compte des Lombards logés depuis Pavie, lit par lit, nuit par nuit.",
+        "etat": "en-cours",
+        "jours_restants": 2,
+        "depend_de": [],
+        "cout": [
+          "Prix : il garde la main et la moitié. Limite : Zen attend de savoir ce que le comptoir fera de son bail ; sa réponse est à lui."
+        ],
+        "si_bloque": "Ouvrir seul et petit : quatre lits au-dessus d'une malvasia, en gardant mes gages jusqu'à la Saint-Michel."
+      },
+      {
+        "id": "venicehustler-P.2",
+        "quoi": "Tenir jusqu'à Pâques un registre des hôtes lombards : nom, ville, ce qu'ils cherchent, combien de nuits, ce qu'ils paient.",
+        "etat": "en-cours",
+        "jours_restants": 45,
+        "depend_de": [],
+        "cout": [
+          "Prix : on me tiendra pour bavard ; vendre la même nouvelle deux fois me brûle. Limite : depuis Pavie, tout ne se vend pas sans danger."
+        ],
+        "si_bloque": "Ouvrir seul et petit : quatre lits au-dessus d'une malvasia, en gardant mes gages jusqu'à la Saint-Michel."
+      },
+      {
+        "id": "venicehustler-P.3",
+        "quoi": "Aller au traghetto demander à Matteo Foscari s'il dirigerait vers la maison où je serai les voyageurs qu'il débarque, et à quel prix.",
+        "etat": "en-cours",
+        "jours_restants": 8,
+        "depend_de": [],
+        "cout": [
+          "Prix : un sou par voyageur. Limite : je ne le connais qu'à peine ; il ne promet rien sans son prix."
+        ],
+        "si_bloque": "Ouvrir seul et petit : quatre lits au-dessus d'une malvasia, en gardant mes gages jusqu'à la Saint-Michel."
+      }
+    ],
+    "declencheurs": [
+      {
+        "si": "Niccolò Zen lui parle d'une hausse du loyer de l'auberge",
+        "alors": "Il offre de prendre la moitié de la hausse à sa charge, contre la ferme de l'auberge.",
+        "une_fois": true
+      }
+    ],
+    "attitude_joueur": "Aucun personnage joueur ; tout le monde est un client.",
+    "date_maj": {
+      "annee": 1525,
+      "lune": 3,
+      "jour": 2,
+      "minute": 417
+    }
+  },
+  {
+    "personnage_id": "gondola-assistant",
+    "croyances": [
+      "Bass De Medici s'est fait conduire trois fois cet hiver au Ghetto, chez un prêteur, par la barque des Foscari ; un riche ne va pas trois fois chez le prêteur.",
+      "Marco Bianchi a commencé plus bas qu'un batelier et possède plus ; ça ne durera pas toujours.",
+      "Un étranger qui veut une place au traghetto doit l'acheter à un batelier vénitien et la faire passer par la scuola."
+    ],
+    "ignore": [
+      "Que le comptoir des Principautés cherche à acheter du sol à De Medici."
+    ],
+    "intention": "une place, puis une compagnie de bateliers pour les étrangers",
+    "plan": [
+      {
+        "id": "gondola-assistant-P.1",
+        "quoi": "Recevoir la réponse de Zen sur la troisième place et la caution ; faire offrir au vieux 55 ducats et une barque si la scuola accepte un forestiero sur caution.",
+        "etat": "en-cours",
+        "jours_restants": 4,
+        "depend_de": [],
+        "cout": [
+          "Prix : une dette d'amitié et son vingtième. Limite : Zen a ses propres affaires et sa réponse lui appartient."
+        ],
+        "si_bloque": "Si la scuola refuse tout forestiero : une compagnie de louage hors du traghetto, pour les marchandises et non les gens — moins noble, permise."
+      },
+      {
+        "id": "gondola-assistant-P.2",
+        "quoi": "Chercher parmi les bateliers vénitiens de la scuola un homme prêt à répondre de moi, ou à porter la place à son nom.",
+        "etat": "en-cours",
+        "jours_restants": 10,
+        "depend_de": [],
+        "cout": [
+          "Prix : la moitié du gain de la place, une dépendance. Limite : un prête-nom peut garder la place."
+        ],
+        "si_bloque": "Si la scuola refuse tout forestiero : une compagnie de louage hors du traghetto, pour les marchandises et non les gens — moins noble, permise."
+      },
+      {
+        "id": "gondola-assistant-P.3",
+        "quoi": "Compter pendant tout le Carême les forestieri que je prends à Fusina et aux rive, d'où ils viennent, quelle langue, où ils vont loger.",
+        "etat": "en-cours",
+        "jours_restants": 45,
+        "depend_de": [],
+        "cout": [
+          "le temps de Matteo"
+        ],
+        "si_bloque": "Si la scuola refuse tout forestiero : une compagnie de louage hors du traghetto, pour les marchandises et non les gens — moins noble, permise."
+      }
+    ],
+    "declencheurs": [
+      {
+        "si": "Quelqu'un lui demande ce qu'il sait des affaires de De Medici",
+        "alors": "Il en dit assez pour être payé, jamais tout, et fixe un prix en ducats.",
+        "une_fois": false
+      }
+    ],
+    "attitude_joueur": "Aucun personnage joueur ; envie ceux qui ont réussi plus vite que lui.",
+    "date_maj": {
+      "annee": 1525,
+      "lune": 3,
+      "jour": 2,
+      "minute": 417
+    }
+  },
+  {
+    "personnage_id": "quantumleap",
+    "croyances": [
+      "Sofia Zanchi veut la farine de tout San Polo pour elle ; elle a le grenier du comptoir et plus d'argent.",
+      "Les boulangers de San Polo achètent au grenier de Santa Croce parce qu'il vend juste et livre à l'heure ; ils ne le quitteront que pour un meilleur prix.",
+      "Niccolò Zen voit au bureau de courtage qui achète du grain et à qui."
+    ],
+    "ignore": [
+      "Que Sofia Zanchi s'apprête à acheter tout le froment des barques de Terre Ferme ce mois-ci."
+    ],
+    "intention": "un prix juste et une réserve sous les Dix, avant la famine",
+    "plan": [
+      {
+        "id": "quantumleap-P.1",
+        "quoi": "Faire signer l'accord de Carême aux six boulangers ; à défaut, garantir le prix aux trois plus gros avec une semaine de crédit.",
+        "etat": "en-cours",
+        "jours_restants": 2,
+        "depend_de": [],
+        "cout": [
+          "Prix : je vends au prix de février pendant que le Rialto monte ; ma marge fond. Limite : deux cents setiers seulement."
+        ],
+        "si_bloque": "S'associer à Zanchi pour le Carême, chacune ses boulangers, plutôt que de s'épuiser à se battre."
+      },
+      {
+        "id": "quantumleap-P.2",
+        "quoi": "Tenir chaque jour au grenier le compte du froment reçu et vendu, et le prix du Rialto à côté, pour montrer aux Dix ce que rend un prix juste.",
+        "etat": "en-cours",
+        "jours_restants": 29,
+        "depend_de": [],
+        "cout": [
+          "le temps de Chiara"
+        ],
+        "si_bloque": "S'associer à Zanchi pour le Carême, chacune ses boulangers, plutôt que de s'épuiser à se battre."
+      },
+      {
+        "id": "quantumleap-P.3",
+        "quoi": "Demander à Zen le nom de l'homme qui tient les prix du froment au Rialto, et lui faire demander combien de grain manquera cet été.",
+        "etat": "en-cours",
+        "jours_restants": 7,
+        "depend_de": [],
+        "cout": [
+          "Prix : ce qu'il demandera. Limite : je ne le connais pas ; ses chiffres peuvent se tromper."
+        ],
+        "si_bloque": "S'associer à Zanchi pour le Carême, chacune ses boulangers, plutôt que de s'épuiser à se battre."
+      }
+    ],
+    "declencheurs": [
+      {
+        "si": "Sofia Zanchi propose un contrat aux boulangers de San Polo",
+        "alors": "Elle va voir chaque boulanger le lendemain et baisse son prix d'un vingtième.",
+        "une_fois": true
+      }
+    ],
+    "attitude_joueur": "Aucun personnage joueur ; cherche des alliés partout, et se lasse de ceux qui hésitent.",
+    "date_maj": {
+      "annee": 1525,
+      "lune": 3,
+      "jour": 2,
+      "minute": 417
+    }
+  },
+  {
+    "personnage_id": "divine-economist",
+    "croyances": [
+      "Au Carême, la chapelle donne le pain à trente pauvres chaque matin : il lui faut quarante setiers de farine d'ici Pâques, et la farine renchérit toujours en mars.",
+      "Son cousin tient encore l'étude de notaires de la famille au Rialto ; on y garde les minutes des vieux actes de Dorsoduro.",
+      "Un livre de comptes bien tenu peut cacher une âme vide ; on juge un marchand à ce qu'il fait de son surplus."
+    ],
+    "ignore": [
+      "Que Sofia Zanchi et Chiara Bembo se disputent ce mois-ci la farine des boulangers de San Polo."
+    ],
+    "intention": "un mont-de-piété qui prête sans usure et nourrit, et sa règle écrite",
+    "plan": [
+      {
+        "id": "divine-economist-P.1",
+        "quoi": "Régler la farine du Carême : prix demandé par Zen pour quarante setiers livrés chaque semaine, plafond 45 ducats ; à défaut, le fondaco semaine par semaine.",
+        "etat": "en-cours",
+        "jours_restants": 3,
+        "depend_de": [],
+        "cout": [
+          "le temps de Madre Struttura, par Zen"
+        ],
+        "si_bloque": "Une simple caisse de secours de la confrérie, sans gages, qui donne au lieu de prêter."
+      },
+      {
+        "id": "divine-economist-P.2",
+        "quoi": "Aller au Rialto chez mon cousin notaire : demander la minute du titre du sol de la chapelle et le modèle d'une mariegola de scuola.",
+        "etat": "en-cours",
+        "jours_restants": 7,
+        "depend_de": [],
+        "cout": [
+          "Prix : une dette de famille. Limite : un acte ne se tait pas ; ce que je trouverai peut gêner un propriétaire, et je devrai décider quoi en faire."
+        ],
+        "si_bloque": "Une simple caisse de secours de la confrérie, sans gages, qui donne au lieu de prêter."
+      },
+      {
+        "id": "divine-economist-P.3",
+        "quoi": "Écrire le premier cahier de la règle : dix articles, de ma main, ordonnés comme un registre — entrée, gage, prêt, rendu, compte du surplus.",
+        "etat": "en-cours",
+        "jours_restants": 23,
+        "depend_de": [
+          "divine-economist-P.2"
+        ],
+        "cout": [
+          "le temps de Madre Struttura"
+        ],
+        "si_bloque": "Une simple caisse de secours de la confrérie, sans gages, qui donne au lieu de prêter."
+      }
+    ],
+    "declencheurs": [
+      {
+        "si": "Bass De Medici, à qui est le sol de la chapelle, ou le Conseil des Dix, à qui sont les murs, annonce une hausse de loyer",
+        "alors": "Elle offre de payer trois ans d'avance contre un bail écrit, et fait vérifier l'acte par son cousin notaire.",
+        "une_fois": true
+      }
+    ],
+    "attitude_joueur": "Aucun personnage joueur ; juge chacun à ce qu'il fait de son surplus.",
+    "date_maj": {
+      "annee": 1525,
+      "lune": 3,
+      "jour": 2,
+      "minute": 417
+    }
+  },
+  {
+    "personnage_id": "market-prophet",
+    "croyances": [
+      "Depuis Pavie, les routes de Lombardie sont aux Impériaux : le froment de Terre Ferme viendra moins et plus cher ; ses tables disent un quart de hausse avant la mi-Carême.",
+      "On dit sur la riva du Rialto que les premières barques de froment de l'an neuf arrivent ces jours-ci, et qu'on s'en dispute déjà le grain.",
+      "Niccolò Zen, au bureau des Cinque Savi, est le seul courtier qui l'écoute jusqu'au bout."
+    ],
+    "ignore": [
+      "Qui, de Sofia Zanchi ou de Chiara Bembo, a déjà engagé de l'argent sur le grain du Carême, et combien."
+    ],
+    "intention": "une loi des prix prouvée en public, pour les Biave et contre ceux qui ont ri",
+    "plan": [
+      {
+        "id": "market-prophet-P.1",
+        "quoi": "Achever au propre la table du froment, douze ans, et la prévision du Carême 1525.",
+        "etat": "en-cours",
+        "jours_restants": 2,
+        "depend_de": [],
+        "cout": [
+          "le temps de Antonio"
+        ],
+        "si_bloque": "Vendre mes prévisions en secret aux marchands, sans rien publier."
+      },
+      {
+        "id": "market-prophet-P.2",
+        "quoi": "Déposer la prévision datée et scellée chez un notaire du Rialto, avant que les prix ne bougent.",
+        "etat": "en-cours",
+        "jours_restants": 4,
+        "depend_de": [
+          "market-prophet-P.1"
+        ],
+        "cout": [
+          "Prix : un ducat d'acte. Limite : si elle est fausse, c'est scellé aussi."
+        ],
+        "si_bloque": "Vendre mes prévisions en secret aux marchands, sans rien publier."
+      },
+      {
+        "id": "market-prophet-P.3",
+        "quoi": "Faire offrir par Zen trois copies aux acheteurs de grain, 5 ducats chacune, à quiconque achète — jamais l'exclusivité.",
+        "etat": "en-cours",
+        "jours_restants": 6,
+        "depend_de": [
+          "market-prophet-P.1"
+        ],
+        "cout": [
+          "Prix : son vingtième sur les copies, et le premier usage de mes chiffres. Limite : Zen sert aussi les acheteurs de grain ; sa réponse est à lui.",
+          "Prix : moins cher. Limite : on m'accusera de faire le prix que je prédis."
+        ],
+        "si_bloque": "Vendre mes prévisions en secret aux marchands, sans rien publier."
+      }
+    ],
+    "declencheurs": [
+      {
+        "si": "Le prix du froment monte au Rialto comme ses tables l'ont dit",
+        "alors": "Il double le prix de sa table et va le dire lui-même à ceux qui ne l'ont pas achetée.",
+        "une_fois": true
+      }
+    ],
+    "attitude_joueur": "Aucun personnage joueur ; tient pour sots ceux qui ne comptent pas.",
+    "date_maj": {
+      "annee": 1525,
+      "lune": 3,
+      "jour": 2,
+      "minute": 417
+    }
+  },
+  {
+    "personnage_id": "element-transmuter",
+    "croyances": [
+      "Le comptoir des Principautés la loge et la protège ; son représentant toscan voudrait porter ses verres jusqu'à Florence.",
+      "La bottega de verre de la fondamenta dei Scudi, à Castello, que tient Bass De Medici, vend du verre fini et manque d'un bon fournisseur.",
+      "Les maîtres de l'arte de Murano condamnent ses recettes en chapitre et les essaient en secret ; un maître qui travaille hors de Murano serait libre de les éprouver."
+    ],
+    "ignore": [
+      "Que Bass De Medici n'a presque plus d'argent comptant."
+    ],
+    "intention": "une recette éprouvée, un privilège du Sénat, un four à Dorsoduro, un débit",
+    "plan": [
+      {
+        "id": "element-transmuter-P.1",
+        "quoi": "Porter à De Medici l'offre du lot de 40 ducats à crédit, bénéfice moitié-moitié ; s'il refuse, l'offrir au comptoir pour Florence.",
+        "etat": "en-cours",
+        "jours_restants": 4,
+        "depend_de": [],
+        "cout": [
+          "le temps de Caterina, à De Medici"
+        ],
+        "si_bloque": "Vendre la recette au comptoir pour Florence et renoncer à Venise."
+      },
+      {
+        "id": "element-transmuter-P.2",
+        "quoi": "Aller à la bottega des Scudi voir le maître verrier, apprendre son nom, lui offrir deux journées par semaine à 2 ducats.",
+        "etat": "en-cours",
+        "jours_restants": 7,
+        "depend_de": [],
+        "cout": [
+          "Prix : 22 ducats le mois. Limite : il risque l'arte ; il peut garder ce qu'il voit."
+        ],
+        "si_bloque": "Vendre la recette au comptoir pour Florence et renoncer à Venise."
+      },
+      {
+        "id": "element-transmuter-P.3",
+        "quoi": "Préparer les matières du premier essai : cendre de soude, sable, manganèse, pesées pour vingt pièces, chaque sac noté.",
+        "etat": "en-cours",
+        "jours_restants": 13,
+        "depend_de": [],
+        "cout": [
+          "le temps de Caterina"
+        ],
+        "si_bloque": "Vendre la recette au comptoir pour Florence et renoncer à Venise."
+      }
+    ],
+    "declencheurs": [
+      {
+        "si": "Un maître de l'arte de Murano ou un magistrat lui reproche de livrer des secrets du verre hors de Murano",
+        "alors": "Elle se met sous la protection du comptoir des Principautés et fait passer ses recettes sous son nom.",
+        "une_fois": true
+      }
+    ],
+    "attitude_joueur": "Aucun personnage joueur ; n'a de patience que pour qui comprend ses proportions.",
+    "date_maj": {
+      "annee": 1525,
+      "lune": 3,
+      "jour": 2,
+      "minute": 417
+    }
+  },
+  {
+    "personnage_id": "diplomatic-virtuoso",
+    "croyances": [
+      "Après Pavie, le Sénat devra envoyer à l'Empereur des hommes qui savent ce que pense la place du Rialto ; qui le saura le premier sera élu.",
+      "La loi défend à un patricien de parler des affaires de l'État avec un agent étranger ; le comptoir des Principautés, au Rialto, est une ambassade qui ne dit pas son nom.",
+      "Les aubergistes et les courtiers entendent les marchands de Terre Ferme avant le Sénat."
+    ],
+    "ignore": [
+      "Que le comptoir des Principautés a engagé un scrivano pour copier les nouvelles de Pavie vers Florence et Ferrare."
+    ],
+    "intention": "être celui qui sait ce que pense le Rialto",
+    "plan": [
+      {
+        "id": "diplomatic-virtuoso-P.1",
+        "quoi": "Envoyer mon secrétaire écouter trois soirs les auberges de Dorsoduro et les courtiers du Rialto ; payer qui parle, 6 ducats au plus ; noter qui a l'air d'écrire au dehors.",
+        "etat": "en-cours",
+        "jours_restants": 3,
+        "depend_de": [],
+        "cout": [
+          "Prix : 6 ducats les trois soirs. Limite : un secrétaire reconnu fait taire les tables."
+        ],
+        "si_bloque": "Viser d'abord un poste de provéditeur ou de secrétaire d'une ambassade extraordinaire."
+      },
+      {
+        "id": "diplomatic-virtuoso-P.2",
+        "quoi": "Rédiger le mémoire sur la place après Pavie et le remettre aux Savi du Conseil.",
+        "etat": "en-cours",
+        "jours_restants": 6,
+        "depend_de": [
+          "diplomatic-virtuoso-P.1"
+        ],
+        "cout": [
+          "le temps de Marcantonio"
+        ],
+        "si_bloque": "Viser d'abord un poste de provéditeur ou de secrétaire d'une ambassade extraordinaire."
+      },
+      {
+        "id": "diplomatic-virtuoso-P.3",
+        "quoi": "Choisir dans les notes du secrétaire un aubergiste et un batelier qui entendent les Lombards ; leur faire offrir un gage au mois, sans mon nom.",
+        "etat": "en-cours",
+        "jours_restants": 18,
+        "depend_de": [
+          "diplomatic-virtuoso-P.1"
+        ],
+        "cout": [
+          "Prix : quelques ducats le mois. Limite : je dois m'assurer qu'ils ne vendent pas aussi au comptoir ; leur accord est à eux."
+        ],
+        "si_bloque": "Viser d'abord un poste de provéditeur ou de secrétaire d'une ambassade extraordinaire."
+      }
+    ],
+    "declencheurs": [
+      {
+        "si": "On lui apprend que le comptoir des Principautés envoie des nouvelles de Venise vers Florence ou ailleurs",
+        "alors": "Il le signale aux Dix par une dénonciation signée, glissée dans une bocca di leone.",
+        "une_fois": true
+      }
+    ],
+    "attitude_joueur": "Aucun personnage joueur ; tient chacun pour une source ou pour un risque.",
+    "date_maj": {
+      "annee": 1525,
+      "lune": 3,
+      "jour": 2,
+      "minute": 417
+    }
+  }
+]

@@ -1,0 +1,681 @@
+{
+  "id": "affaire-bassthewhale",
+  "titre": "Les affaires de Bass De Medici",
+  "sous_titre": "La compagnie des fondamenta — refaire la fortune De Medici sans vendre une pierre : rebâtir mes quais et les louer aux marchands de Terre Ferme",
+  "type": "affaire",
+  "tenu_par": "bassthewhale",
+  "acteur_id": "bassthewhale",
+  "prive": true,
+  "pages": [
+    "Une affaire durable par PNJ qui porte une stratégie. Plusieurs fins peuvent y coexister. Les catégories décrivent les dimensions à peindre, pas huit objectifs obligatoires. Ce cahier de simulation n’est pas la preuve d’un carnet physiquement fabriqué.",
+    "Je peux établir en préparation les détails ordinaires, personnes secondaires, objets, lieux, habitudes et ressources plausibles nécessaires à mon implantation, sans contredire le canon ni les faits acquis. Je marque chaque ajout comme peint. Un ajout conséquent doit avoir une provenance, des limites, des liens et des conséquences cohérents ; je ne fais pas surgir le moyen décisif qui efface mon problème. Un autre personnage reçoit sa fiche et sa propre session avant toute parole, décision ou action jouée.",
+    "Établi, peint, hypothèse, inconnu sont des statuts distincts. Peindre un état initial n’accomplit pas une action future. Fabriquer pendant le jeu exige matériaux, outils, compétence et durée ; une issue dépendant d’autrui reste ouverte. Mes croyances restent distinctes de la réalité, même si ma session contribue à préparer le monde.",
+    "Les adresses C.1, V.1, K.1 et P.1 sont locales à ce cahier. Ne pas inventer de numéro global ; utiliser les outils d’adressage si un contexte global est nécessaire. Les trous ci-dessous sont écrits par moi ; ils ne remplacent pas les trous calculés du graphe."
+  ],
+  "tables": [
+    {
+      "titre": "Ouverture",
+      "colonnes": [
+        "Champ",
+        "Contenu"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Porteur",
+            "bassthewhale"
+          ]
+        },
+        {
+          "cellules": [
+            "Périmètre",
+            "Refaire la fortune De Medici sans vendre une pierre : fonder une compagnie des fondamenta où j'apporte le sol et les rives, où un autre apporte l'argent et la loge des maçons la main-d'œuvre, pour rebâtir mes quais de Dorsoduro et les louer aux marchands de Terre Ferme que Pavie chasse vers Venise."
+          ]
+        },
+        {
+          "cellules": [
+            "État de préparation",
+            "Projet adopté le 2 mars 1525. Les livelli relevés le 1er mars ne sont plus un but : ce sont l'argent de la soudure et des leviers pour faire entrer le comptoir, Bianchi et la loge dans la compagnie. Le secret de la caisse reste la première règle."
+          ]
+        },
+        {
+          "cellules": [
+            "Registre compagnon",
+            "registre-etats-bassthewhale"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Dimensions à peindre",
+      "colonnes": [
+        "Catégorie",
+        "Ce que je pose",
+        "Statut",
+        "Source ou provenance",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "fins-et-doctrine",
+            "Mon père a acheté la terre ; je ne la vendrai pas. Une parcelle vendue est perdue pour les héritiers ; une parcelle bâtie et louée nourrit trois générations. Je défends le nom De Medici et le secret de mes dettes.",
+            "établi",
+            "personnages.json (objectifs) ; projets.md (ligne bassthewhale)",
+            "C.1 ; C.3"
+          ]
+        },
+        {
+          "cellules": [
+            "personnes-et-relations",
+            "Le comptoir des Principautés veut le sol de la loge et loge chez moi comme je loge chez lui ; Lorenzo Mocenigo, que je n'aime pas, tient les compagnons dont j'ai besoin ; Marco Bianchi a de l'argent prêt et veut une parcelle ; Sofia Zanchi et Niccolò Zen sont preneurs de mon sol à Castello.",
+            "établi",
+            "relations.json (bassthewhale → dogelover88 -70, trade4fun 56, italia 0, venicephotographer 1) ; joueur.md",
+            "V.2 ; V.4 ; K.1 ; K.2"
+          ]
+        },
+        {
+          "cellules": [
+            "pouvoir-et-acces",
+            "Cittadino reconnu ; trente-huit parcelles dans six sestieri ; la gérance de plusieurs embarcadères publics, d'un squero, d'un stazio de gondoles, de la verrerie des Scudi et de l'imprimerie de San Giovanni Evangelista. Je peux signifier un livello par notaire ; je ne peux pas forcer un preneur à payer d'avance.",
+            "établi",
+            "joueur.md ; lieux.json (« Tenu par : bassthewhale »)",
+            "M.2 ; M.3"
+          ]
+        },
+        {
+          "cellules": [
+            "moyens-materiels",
+            "Moins de quatre ducats en caisse, 25 ducats de rentrées par lune, quarante ducats dus avant la fin de la lune. La terre est immense, l'argent comptant nul.",
+            "établi",
+            "maisons.json (casa-de-medici : or 4, revenus_lune 25) ; flux du 1er mars",
+            "V.1 ; M.1"
+          ]
+        },
+        {
+          "cellules": [
+            "savoirs-et-secrets",
+            "Je sais l'état de ma caisse et personne d'autre. Je sais que le Ghetto prête sur les loyers d'une parcelle. Je ne sais pas ce que dit l'acte de mon père sur la loge, ni chez quel notaire il dort.",
+            "établi",
+            "joueur.md ; intentions.json",
+            "V.3 ; T.1"
+          ]
+        },
+        {
+          "cellules": [
+            "engagements-et-temps",
+            "Recherches de l'acte et état des livelli pour vendredi 3 mars ; offre du comptoir à 200 ducats jusqu'à samedi 4 au soir ; ultimatum de Lorenzo sur la chaux pour le 4 mars ; délais de huit jours aux preneurs et offre de Bianchi jusqu'au jeudi 9 mars ; 40 ducats avant la fin de mars.",
+            "établi",
+            "evenements.json (cycle-20261115-echeance-*) ; actes cycle-20261115-*",
+            "P.1 à P.6"
+          ]
+        },
+        {
+          "cellules": [
+            "strategie-et-alternatives",
+            "Changer chaque offre d'achat en offre d'association : on me demande la terre, je réponds par une part des loyers. Le sol reste De Medici, l'argent et les bras viennent d'autres.",
+            "peint",
+            "projets.md ; ce cahier",
+            "Stratégie et alternatives"
+          ]
+        },
+        {
+          "cellules": [
+            "zones-a-peindre",
+            "L'état exact des fondamente de le Erbe et de le Eremite après l'hiver ; le prix d'une toise de quai en pierre d'Istrie ; ce que les Savi alle Acque exigeront.",
+            "inconnu",
+            "à chercher",
+            "T.2 ; T.3"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🎯 États cibles",
+      "colonnes": [
+        "N°",
+        "L'état visé",
+        "Ce qui doit être vrai",
+        "La preuve",
+        "Jour dû",
+        "Importance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1",
+            "La compagnie des fondamenta est écrite",
+            "Un acte de compagnie passé chez un notaire du Rialto : Bass apporte le sol de deux fondamente de Dorsoduro et ses gérances de rive ; un associé apporte au moins 200 ducats ; la loge des maçons s'engage à bâtir ; les loyers des quais se partagent au prorata, le sol reste De Medici.",
+            "L'acte de compagnie signé et enregistré.",
+            "Saint-Marc 1525 (25 avril)",
+            "1 — vital"
+          ]
+        },
+        {
+          "cellules": [
+            "C.2",
+            "Deux quais rebâtis et loués",
+            "Les fondamente de le Erbe et de le Eremite sont refaites en pierre d'Istrie ; chacune est louée à bail à un marchand de Terre Ferme pour au moins 15 ducats l'an.",
+            "Deux baux signés ; quittance des maçons.",
+            "Saint-Michel 1525 (29 septembre)",
+            "2 — stratégique"
+          ]
+        },
+        {
+          "cellules": [
+            "C.3",
+            "Pas une parcelle vendue, la caisse tenue secrète (ce que je défends)",
+            "Les 40 ducats sont payés avant la fin de mars sans qu'une parcelle ait été vendue et sans que le Rialto apprenne l'état de ma caisse.",
+            "Quittance de la dette ; mon registre des parcelles inchangé.",
+            "vendredi 31 mars 1525",
+            "1 — vital"
+          ]
+        },
+        {
+          "cellules": [
+            "C.4",
+            "Les quais rapportent plus que les dettes",
+            "La part De Medici des loyers de quais atteint 60 ducats l'an et couvre toutes mes dettes courantes ; le nom De Medici est cité au Rialto pour ce qu'il bâtit.",
+            "Mes comptes de l'année ; baux en cours.",
+            "Carnaval 1526",
+            "2 — stratégique"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🔒 Verrous",
+      "colonnes": [
+        "N°",
+        "Le verrou",
+        "Bloque",
+        "La preuve"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "V.1",
+            "Moins de quatre ducats en caisse et quarante dus avant la fin de la lune : je ne peux rien avancer, ni chaux, ni gages, ni notaire de compagnie.",
+            "C.1 ; C.3",
+            "maisons.json (casa-de-medici : or 4) ; flux du 1er mars."
+          ]
+        },
+        {
+          "cellules": [
+            "V.2",
+            "La main-d'œuvre est à la loge du comptoir, gérée par Lorenzo Mocenigo, qui se défie de moi et a écrit que sans réponse écrite sous trois jours sa chaux n'irait pas à mes murs.",
+            "C.2",
+            "Parole cycle-20261115-parole-lorenzo-bass ; relations.json (-70) ; tenu par dogelover88 et italia."
+          ]
+        },
+        {
+          "cellules": [
+            "V.3",
+            "L'acte de mon père sur la loge reste introuvable : sans lui, mon livello de 12 ducats peut être contesté, et l'offre de 200 ducats du comptoir reste le seul argent sur la table.",
+            "C.3 ; C.1",
+            "Acte cycle-20261115-acte-bass-recherches (rien trouvé) ; acte cycle-20261115-acte-italia-offre-sol."
+          ]
+        },
+        {
+          "cellules": [
+            "V.4",
+            "Ceux qui ont l'argent veulent la terre : le comptoir offre 200 ducats pour le sol de la loge, Marco Bianchi 150 pour une parcelle de San Polo ; aucun n'a demandé une part de compagnie.",
+            "C.1",
+            "Actes cycle-20261115-acte-italia-offre-sol et -acte-marco-offre-parcelle ; tenu par italia et venicephotographer."
+          ]
+        },
+        {
+          "cellules": [
+            "V.5",
+            "Les preneurs de Castello renâclent : Sofia Zanchi n'a pas signé la hausse de 5 à 9 ducats et demande les termes écrits ; sans leurs avances, pas de soudure.",
+            "C.3",
+            "Actes cycle-20261115-acte-bass-hausse-castello et -acte-zanchi-grain ; tenu par gamingpatrizio."
+          ]
+        },
+        {
+          "cellules": [
+            "V.6",
+            "Refaire une fondamenta sur un rio demande l'accord des Savi alle Acque pour l'alignement et le curage.",
+            "C.2",
+            "Usage de la République ; institution : Savi ed Esecutori alle Acque, sous le Sénat."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🗝️ Clefs",
+      "colonnes": [
+        "N°",
+        "La clef",
+        "Ouvre",
+        "Prix et limites"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "K.1",
+            "Faire du sol de la loge un apport, non une vente : proposer au comptoir d'entrer dans la compagnie avec ses 200 ducats contre une part des loyers des quais, la loge restant sur un sol De Medici à livello long.",
+            "V.3 ; V.4 ; C.1",
+            "Prix : partager les loyers avec un comptoir qui veut tout tenir ; limite : il veut le sol, pas une part, et peut refuser."
+          ]
+        },
+        {
+          "cellules": [
+            "K.2",
+            "Offrir à Marco Bianchi un livello de vingt-neuf ans sur la parcelle de San Polo et une part de la compagnie au lieu d'une vente : il bâtit son entrepôt, je garde la terre.",
+            "V.4 ; C.1",
+            "Prix : un canon modeste et une part ; limite : Bianchi veut posséder le sol, et ne promet rien qu'il n'a déjà fait."
+          ]
+        },
+        {
+          "cellules": [
+            "K.3",
+            "Les avances de livelli : Zanchi (deux fois 9), Zen (6), Mocenigo (7) et le comptoir (12) payés d'avance font 43 ducats.",
+            "V.1 ; V.5 ; C.3",
+            "Prix : froisser trois preneurs le même mois ; limite : chaque signature dépend d'eux, et Zanchi peut partir."
+          ]
+        },
+        {
+          "cellules": [
+            "K.4",
+            "Retrouver l'acte du père : s'il ne donnait la gratuité qu'à la vie du père, mon livello est de plein droit et ma position à la table du comptoir double.",
+            "V.3",
+            "Prix : clercs et frais de chancellerie ; limite : il peut dire le contraire, ou ne jamais reparaître."
+          ]
+        },
+        {
+          "cellules": [
+            "K.5",
+            "En dernier recours, emprunter au Ghetto sur les loyers d'une parcelle de Cannaregio, sans le dire à personne.",
+            "V.1 ; C.3",
+            "Prix : un intérêt lourd et un secret confié à un prêteur ; limite : une dette de plus, et le nom en jeu si cela se sait."
+          ]
+        },
+        {
+          "cellules": [
+            "K.6",
+            "Payer la loge en livelli plutôt qu'en ducats : offrir à Lorenzo de ne pas relever sa cabane et de céder la chaux de février aux fondamente, contre les premiers mois de travail.",
+            "V.2 ; C.2",
+            "Prix : renoncer à 2 ducats l'an et à ma rancune ; limite : Lorenzo obéit au comptoir avant moi."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "⚔️ Actions",
+      "colonnes": [
+        "N°",
+        "L'action",
+        "Réalise",
+        "Dépend de",
+        "Qui",
+        "Où",
+        "La preuve",
+        "État",
+        "Jour dû",
+        "Jour fait",
+        "Note"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "P.1",
+            "Recevoir l'état de tous mes livelli et le résultat des recherches de l'acte du père à la chancellerie des Procurateurs et chez le notaire de mon père.",
+            "K.4",
+            "",
+            "bassthewhale et son clerc",
+            "san-marco",
+            "État des livelli remis ; mention de l'acte trouvé ou non.",
+            "prévue",
+            "vendredi 3 mars 1525",
+            "",
+            "Si rien : le livello de 6 ducats avec trois ans d'avance reste ma porte de repli."
+          ]
+        },
+        {
+          "cellules": [
+            "P.2",
+            "Répondre au comptoir avant samedi soir : ne pas refuser en face, demander une semaine, et proposer que ses 200 ducats entrent dans une compagnie des fondamenta plutôt que dans l'achat du sol.",
+            "K.1 ; C.1",
+            "P.1",
+            "bassthewhale",
+            "dorsoduro",
+            "Pli porté au comptoir ; réponse du comptoir (italia) attendue.",
+            "prévue",
+            "samedi 4 mars 1525",
+            "",
+            "La décision du comptoir lui appartient."
+          ]
+        },
+        {
+          "cellules": [
+            "P.3",
+            "Répondre par écrit à Lorenzo Mocenigo dans son délai : la chaux de février va aux fondamente, le coût des réparations du sol est réglé par écrit ; lui demander un devis pour refaire la fondamenta de le Erbe.",
+            "K.6 ; C.2",
+            "",
+            "bassthewhale, par son clerc",
+            "loggia-tagiapiera-fondamenta-della-fornace",
+            "Lettre remise ; devis de Lorenzo (dogelover88) attendu.",
+            "prévue",
+            "samedi 4 mars 1525",
+            "",
+            "Il peut refuser ; je n'ai pas d'autre loge."
+          ]
+        },
+        {
+          "cellules": [
+            "P.4",
+            "Répondre à Marco Bianchi avant le terme de son offre : pas de vente, mais un livello de vingt-neuf ans sur la parcelle de San Polo et une part dans la compagnie.",
+            "K.2 ; C.1",
+            "",
+            "bassthewhale",
+            "san-polo",
+            "Contre-proposition écrite ; réponse de Bianchi (venicephotographer) attendue.",
+            "prévue",
+            "jeudi 9 mars 1525",
+            "",
+            "S'il retire son offre, je le laisse partir."
+          ]
+        },
+        {
+          "cellules": [
+            "P.5",
+            "Encaisser au terme des huit jours les livelli signés et payés d'avance ; compter ce qui manque aux 40 ducats.",
+            "K.3 ; C.3",
+            "P.1",
+            "bassthewhale",
+            "dorsoduro",
+            "Quittances au registre.",
+            "prévue",
+            "jeudi 9 mars 1525",
+            "",
+            "Ce qui manque au 25 mars se demande au Ghetto (K.5)."
+          ]
+        },
+        {
+          "cellules": [
+            "P.6",
+            "Faire dresser par un notaire du Rialto le projet d'acte de compagnie des fondamenta, en blanc pour l'associé.",
+            "C.1",
+            "P.2 ; P.4",
+            "bassthewhale",
+            "san-polo",
+            "Projet d'acte rédigé.",
+            "prévue",
+            "samedi 25 mars 1525",
+            "",
+            "Le notaire se paie sur la première part encaissée."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Stratégie et alternatives",
+      "colonnes": [
+        "Fin",
+        "Approche",
+        "Pourquoi",
+        "Alternative",
+        "Changer si",
+        "Moyens engagés"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1 — La compagnie",
+            "Changer les offres d'achat en offres d'association.",
+            "On ne me prête pas, mais on veut ma terre : c'est ma seule monnaie, et elle ne s'use pas si je ne la vends pas.",
+            "Une compagnie à deux avec Bianchi seul, sans le comptoir.",
+            "Si personne n'a voulu d'une part à la Saint-Marc.",
+            "Le sol de deux fondamente, mes gérances de rive."
+          ]
+        },
+        {
+          "cellules": [
+            "C.2 — Les quais",
+            "Commencer par la fondamenta de le Erbe, la plus proche de la loge.",
+            "Un quai refait se loue tout de suite aux marchands qui arrivent avec Pavie ; le second se paie avec le loyer du premier.",
+            "Faire travailler une autre loge que celle du comptoir.",
+            "Si les Savi alle Acque exigent un curage hors de prix.",
+            "La chaux de février cédée ; ma part des loyers."
+          ]
+        },
+        {
+          "cellules": [
+            "C.3 — Le secret et la terre",
+            "Les avances de livelli d'abord, le Ghetto en dernier.",
+            "Une dette payée sans bruit n'existe pas.",
+            "Céder un livello long payé d'avance (le comptoir, 6 ducats et trois ans).",
+            "Si au 25 mars il manque plus de 20 ducats.",
+            "Avances des preneurs ; un clerc à 2 ducats."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Moyens disponibles",
+      "colonnes": [
+        "Référence",
+        "Nature",
+        "Accès réel",
+        "Quantité ou portée",
+        "Limites",
+        "Provenance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "M.1",
+            "Caisse",
+            "La mienne, et elle est vide.",
+            "Moins de 4 ducats ; 25 ducats de rentrées par lune.",
+            "40 ducats dus avant la fin de mars.",
+            "maisons.json (casa-de-medici)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.2",
+            "Les parcelles",
+            "Propriétaire.",
+            "Trente-huit : neuf à San Marco, neuf à Dorsoduro, six à Castello, six à San Polo, six à Cannaregio, deux à Santa Croce.",
+            "Je n'en vends aucune.",
+            "joueur.md ; lieux.json (terrains controle_id bassthewhale)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.3",
+            "Les gérances de rive et d'ateliers",
+            "Tenues pour la Signoria ou les Dix, qui en sont propriétaires.",
+            "Embarcadères (riva di San Giacomo, fondamenta dei Orafi, dei Pescatori, San Luca, San Sebastiano), squero delle Maravegie, stazio dei Vetrai, verrerie des Scudi, imprimerie de San Giovanni Evangelista.",
+            "Je n'en ai pas la propriété ; je ne peux les apporter qu'en usage.",
+            "lieux.json (« Tenu par : bassthewhale »)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.4",
+            "Les livelli signifiés le 1er mars",
+            "Créances à venir.",
+            "Loge 12, Zanchi 9 + 9, Zen 6, Mocenigo 7 ducats l'an.",
+            "Non signés à ce jour.",
+            "actes cycle-20261115-acte-bass-*"
+          ]
+        },
+        {
+          "cellules": [
+            "M.5",
+            "Le nom De Medici",
+            "Le mien.",
+            "Une branche des banquiers florentins ; cittadino.",
+            "Il vaut tant qu'on ne sait pas ma caisse.",
+            "personnages.json (titre)"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Trous de préparation",
+      "colonnes": [
+        "Trou",
+        "Catégorie",
+        "Ce qui en dépend",
+        "Traitement",
+        "Qui",
+        "Échéance",
+        "État",
+        "Résultat"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "T.1 — L'acte du père sur la loge",
+            "chercher",
+            "C.3 ; K.4 ; K.1",
+            "Chancellerie des Procurateurs, notaire du père, coffres de la maison.",
+            "bassthewhale et son clerc",
+            "vendredi 3 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.2 — L'état des fondamente de le Erbe et de le Eremite",
+            "chercher",
+            "C.2",
+            "Les faire voir par un maçon (devis demandé à Lorenzo).",
+            "bassthewhale",
+            "samedi 11 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.3 — Ce qu'exigent les Savi alle Acque",
+            "chercher",
+            "C.2 ; V.6",
+            "Envoyer le clerc à leur office.",
+            "bassthewhale",
+            "samedi 18 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.4 — Les termes de l'acte de compagnie",
+            "définir",
+            "C.1",
+            "Parts, durée, ce qui revient au sol, ce qui revient à l'argent et aux bras.",
+            "bassthewhale",
+            "samedi 25 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.5 — Un associé qui accepte une part",
+            "obtenir",
+            "C.1",
+            "Le comptoir, Bianchi ; la réponse leur appartient.",
+            "bassthewhale",
+            "Saint-Marc 1525 (25 avril)",
+            "ouvert",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Connaissances et croyances",
+      "colonnes": [
+        "Sujet",
+        "Ce que je crois",
+        "Source reçue",
+        "Ce que j’ignore",
+        "Référence de réalité"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "La loge",
+            "Elle est sur ma parcelle pour rien, par un vieil accord de mon père qui n'oblige pas le fils.",
+            "Ce que mon père m'en a dit.",
+            "Le texte de l'acte et le notaire qui le garde.",
+            "lieux.json (terrain calle-dei-carmelitani, controle bassthewhale)"
+          ]
+        },
+        {
+          "cellules": [
+            "Sofia Zanchi",
+            "Elle a plus besoin de mes deux parcelles de Castello que moi d'elle.",
+            "Mon jugement de bailleur.",
+            "Ce qu'elle fera si je tiens la hausse.",
+            "acte cycle-20261115-acte-zanchi-grain"
+          ]
+        },
+        {
+          "cellules": [
+            "Le comptoir",
+            "Il veut le sol de la loge et paie le jour même ; il a mis 200 ducats sur la table.",
+            "Son offre du 1er mars.",
+            "Jusqu'où il montera.",
+            "acte cycle-20261115-acte-italia-offre-sol"
+          ]
+        },
+        {
+          "cellules": [
+            "Marco Bianchi",
+            "Il a 150 ducats prêts pour une parcelle de San Polo près du Rialto, et retire son offre le 9 mars si le titre n'est pas prêt.",
+            "Son offre du 1er mars.",
+            "Qu'il a prévenu le comptoir de son projet d'entrepôt.",
+            "acte cycle-20261115-acte-marco-offre-parcelle"
+          ]
+        },
+        {
+          "cellules": [
+            "Mes visites au Ghetto",
+            "Elles sont restées secrètes.",
+            "Ma propre prudence.",
+            "Si quelqu'un m'y a vu.",
+            "intentions.json (champ ignore)"
+          ]
+        },
+        {
+          "cellules": [
+            "Pavie",
+            "Les marchands de Terre Ferme vont chercher à Venise des quais et des entrepôts ; les loyers de rive vont monter.",
+            "Le Rialto.",
+            "Combien viendront, et quand.",
+            "monde.json (phase après-pavie)"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Résultats et révisions",
+      "colonnes": [
+        "Date",
+        "Fait ou découverte",
+        "Preuve",
+        "Ce que je change",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "2 mars 1525",
+            "Adoption du projet : la compagnie des fondamenta. Le 1er mars, j'ai relevé les livelli (loge 12, Zanchi 9 + 9, Zen 6, Mocenigo 7) ; en retour, deux offres d'achat sont tombées (comptoir 200, Bianchi 150) et Lorenzo m'a donné trois jours sur la chaux. L'acte du père reste introuvable.",
+            "actes cycle-20261115-acte-bass-*, -acte-italia-offre-sol, -acte-marco-offre-parcelle ; parole cycle-20261115-parole-lorenzo-bass",
+            "Les livelli deviennent la soudure et un levier, plus le but. Chaque offre d'achat sera retournée en offre d'association ; la loge, que je menaçais, devient la main-d'œuvre dont j'ai besoin.",
+            "C.1 ; C.2 ; C.3 ; C.4 ; P.1 à P.6"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #14161a; color: #e8e4da; font: 15px/1.45 system-ui, "Segoe UI", sans-serif; }
+main { display: flex; height: 100vh; }
+#plateau { flex: 1; position: relative; min-width: 0; }
+#carte { width: 100%; height: 100%; display: block; }
+#panneau { width: 380px; flex: none; overflow-y: auto; padding: 14px 16px; background: #1d2026; border-left: 1px solid #333842; }
+h1 { font-size: 19px; margin: 0 0 4px; } h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #a9a391; margin: 16px 0 6px; }
+p { margin: 6px 0; } .discret { color: #a9a391; font-size: 13px; }
+button { font: inherit; color: inherit; background: #2c313a; border: 1px solid #454c59; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+button:hover:not(:disabled) { background: #3a414d; } button:disabled { opacity: .4; cursor: default; }
+button.principal { background: #8f1626; border-color: #b8303f; } button.principal:hover:not(:disabled) { background: #a81d30; }
+button.actif { outline: 2px solid #e2b23c; }
+.rang { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; align-items: center; }
+.ligne { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid #2c313a; }
+.ligne .signe { font-size: 18px; text-align: center; } .ligne small { color: #a9a391; display: block; }
+.compte { display: flex; align-items: center; gap: 6px; } .compte b { min-width: 18px; text-align: center; } .compte button { padding: 2px 9px; }
+#prevision { min-height: 76px; background: #14161a; border: 1px solid #333842; border-radius: 6px; padding: 8px 10px; margin: 8px 0; font-size: 14px; }
+#journal { font-size: 13px; max-height: 34vh; overflow-y: auto; } #journal div { padding: 3px 0; border-bottom: 1px solid #262a31; }
+#journal .def { color: #9fd3b0; } #journal .tour { color: #a9a391; margin-right: 4px; }
+table { border-collapse: collapse; font-size: 12.5px; width: 100%; } td, th { border: 1px solid #333842; padding: 3px 5px; text-align: center; } th { color: #a9a391; font-weight: 500; }
+details summary { cursor: pointer; color: #a9a391; font-size: 13px; margin-top: 12px; }
+.bandeau { background: #8f1626; padding: 10px 12px; border-radius: 6px; margin: 8px 0; font-weight: 600; } .bandeau.def { background: #2f6b45; }
+#bulle { position: absolute; left: 12px; bottom: 10px; background: #1d2026e6; border: 1px solid #333842; border-radius: 6px; padding: 5px 9px; font-size: 13px; pointer-events: none; max-width: 70%; }
+#bulle:empty { display: none; }
+
+.hex { stroke: #14161a; stroke-width: 6; cursor: pointer; }
+.hex.eau { fill: #27455e; } .hex.campagne { fill: #57633f; } .hex.ville { fill: #b9a57e; } .hex.rempart { fill: #6b6861; } .hex.porte { fill: #8a6a3c; } .hex.chateau { fill: #a8433c; }
+.hex.brume { filter: brightness(.52) saturate(.6); }
+.hex:hover { stroke: #f3e9c8; }
+.marque { pointer-events: none; }
+.dest { fill: #7fc4ff; opacity: .85; } .dest.escalade { fill: #ffb347; }
+.cible { fill: none; stroke: #ff5a4d; stroke-width: 16; opacity: .95; }
+.zone { fill: #f3e9c8; opacity: .28; }
+.choisi { fill: none; stroke: #e2b23c; stroke-width: 18; }
+.pion { pointer-events: none; } .pion rect, .pion circle, .pion ellipse { stroke-width: 9; }
+.pion.att rect, .pion.att circle, .pion.att ellipse { fill: #23201f; stroke: #c9283a; } .pion.att text { fill: #f4ece2; }
+.pion.def rect, .pion.def circle, .pion.def ellipse { fill: #1f4a31; stroke: #d7c56a; } .pion.def text { fill: #f4f2dc; }
+.pion.fait { opacity: .62; } .pion.ebranle rect, .pion.ebranle circle { stroke-dasharray: 26 16; stroke: #ff9d2e; }
+.pion.souvenir { opacity: .42; }
+.pion text { font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.pion .pv { font-size: 96px; } .pion .signe { font-size: 150px; } .pion .etat { font-size: 80px; fill: #ffd76a; }
+.texte-hex { pointer-events: none; fill: #14161a; font-size: 70px; text-anchor: middle; font-weight: 600; opacity: .8; }
+.texte-hex.clair { fill: #f3e9c8; }
+.porte-donjon { stroke-width: 34; stroke-linecap: round; pointer-events: none; }
+.coeur { fill: none; stroke: #ffd76a; stroke-width: 12; stroke-dasharray: 30 20; pointer-events: none; }

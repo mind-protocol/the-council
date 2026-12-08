@@ -1,0 +1,32 @@
+{
+  "_lisez_moi": "Tous les chiffres du jeu. On peut les changer ici sans toucher au code ; relancer ensuite « node essais.mjs » pour voir l'effet sur l'équilibre.",
+  "tours": 10,
+  "budget": { "att": 40, "def": 30 },
+  "porte_solidite": 3,
+  "types": {
+    "milice":     { "nom": "Milice",     "signe": "M",  "cout": 2,  "pv": 5, "force": 2, "mouv": 2, "vision": 2, "camps": ["att", "def"], "craintif": true },
+    "infanterie": { "nom": "Infanterie", "signe": "⚔",  "cout": 4,  "pv": 6, "force": 3, "mouv": 2, "vision": 2, "camps": ["att", "def"] },
+    "cavalerie":  { "nom": "Cavalerie",  "signe": "♞",  "cout": 5,  "pv": 5, "force": 4, "mouv": 4, "vision": 3, "camps": ["att", "def"], "monte": true },
+    "archers":    { "nom": "Archers",    "signe": "➶",  "cout": 3,  "pv": 4, "force": 1, "mouv": 2, "vision": 2, "camps": ["att", "def"], "tir": { "portee": 2, "degats": 1, "cibles": "tout" } },
+    "sapeurs":    { "nom": "Sapeurs",    "signe": "⚒",  "cout": 2,  "pv": 3, "force": 1, "mouv": 2, "vision": 2, "camps": ["att"], "sape": true },
+    "scorpions":  { "nom": "Scorpions",  "signe": "✛",  "cout": 3,  "pv": 2, "force": 1, "mouv": 1, "vision": 2, "camps": ["att", "def"], "tir": { "portee": 2, "degats": 2, "cibles": "ciel-eau" } },
+    "escadre":    { "nom": "Escadre",    "signe": "⛵", "cout": 2,  "pv": 3, "force": 0, "mouv": 6, "vision": 2, "camps": ["att"], "nef": true },
+    "dragon":     { "nom": "Dragon",     "signe": "🐉", "cout": 10, "pv": 6, "force": 0, "mouv": 8, "vision": 3, "camps": ["att", "def"], "vol": true, "max": 2 }
+  },
+  "combat": {
+    "seuils": [0.5, 1, 1.5, 2, 3],
+    "resultats": [
+      { "nom": "Repoussé", "att": 2, "def": 0 },
+      { "nom": "Échec",    "att": 1, "def": 0 },
+      { "nom": "Mêlée",    "att": 1, "def": 1 },
+      { "nom": "Avantage", "att": 1, "def": 2 },
+      { "nom": "Percée",   "att": 0, "def": 2, "recul": true },
+      { "nom": "Déroute",  "att": 0, "def": 3, "recul": true, "ebranle": true }
+    ],
+    "crans": { "mur": -3, "mur_avec_sapeurs": -2, "porte": -2, "retranche": -1, "depuis_bateau": -1, "ebranle": 1, "flanc_par_unite": 1, "flanc_max": 2 }
+  },
+  "dragon": { "brulure": 2, "contre_dragon": 2, "riposte_dragon": 1, "brulure_porte": 1, "feu_amer": 3 },
+  "belier": { "normal": 1, "sapeurs": 2 },
+  "reddition": { "pv": 2, "pv_si_ebranle": 3 },
+  "rempart_portee_bonus": 1
+}

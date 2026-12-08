@@ -1,0 +1,432 @@
+{
+  "_": "Choix des dix citoyens du pilote Serenissima (15 novembre 2026). Sources : import/serenissima/ CITIZENS, RELATIONSHIPS, LANDS, BUILDINGS. Les fiches GoT racine (maison-serenissima) n'ont fourni que les ids : leurs traits se réduisent à la classe et leur lieu est Braavos ; tout le reste est réécrit d'après les CSV.",
+  "sha256_citizens": "b11d611db6cd8fcd697527e16bbe1b997ac10decb6fa3948225a8e63ade19de0",
+  "echelle_des_chiffres": "Ducats CSV / 1000 = ducats en caisse ; RentPrice et LeasePrice / 100 = ducats par an ; Wages / 100 = ducats par mois pour un établissement. Invention déclarée, accordée au manifeste (un artisan gagne quelques ducats par mois).",
+  "ecarte": "Les bâtiments anachroniques ou étranges du jeu (moulins automatisés, maison des sciences naturelles, palais conscients) ; la verrerie de Castello devient une bottega de taille et de vente (les fours sont à Murano depuis 1291). Le Conseil des Dix, propriétaire de la moitié des murs, n'est pas un siège : il reste un corps (session du squelette).",
+  "pourquoi_ce_groupe": "Le comptoir des Principautés (Italia) est propriétaire ou bailleur du sol de six des neuf autres ; Bass De Medici, riche en parcelles et presque sans argent, possède le sol sous la loge des maçons du comptoir et sous les biens de quatre autres. Le 1er mars est jour de baux : les deux propriétaires et leurs preneurs se heurtent tout de suite. Sofia Zanchi et Chiara Bembo se disputent la farine du Carême. Dorsoduro, San Polo et Santa Croce (plus Castello pour le logis de Sofia).",
+  "regle_connue_du_joueur": "A→B est connue de B (connus.js) quand un bail, une gérance ou un emploi les lie devant notaire, ou quand la confiance CSV est >= 85 ; jamais sous 20.",
+  "opinion": "opinion = (TrustScore - 50) x 1,4, bornée ; StrengthScore n'entre pas (presque toujours 0-8).",
+  "citoyens": [
+    {
+      "id": "italia",
+      "Username": "Italia",
+      "nom": "Les Principautés italiennes",
+      "classe": "Nobili",
+      "sestiere": "dorsoduro",
+      "ducats_csv": "32152236",
+      "pourquoi": "Le propriétaire du voisinage : bailleur du sol ou des murs de six des dix ; veut le sol de la loge des maçons."
+    },
+    {
+      "id": "bassthewhale",
+      "Username": "BasstheWhale",
+      "nom": "Bass De Medici",
+      "classe": "Cittadini",
+      "sestiere": "dorsoduro",
+      "ducats_csv": "3883",
+      "pourquoi": "Le foncier sans argent : 38 parcelles, moins de 4 ducats ; relève les baux du 1er mars sur la loge du comptoir et sur quatre autres."
+    },
+    {
+      "id": "gamingpatrizio",
+      "Username": "GamingPatrizio",
+      "nom": "Sofia Zanchi",
+      "classe": "Cittadini",
+      "sestiere": "castello",
+      "ducats_csv": "976348",
+      "pourquoi": "La cittadina du grain : gère le grenier du comptoir, preneuse du sol de Bass à Castello (lien CSV le plus fort, 8) ; rivale de Chiara."
+    },
+    {
+      "id": "trade4fun",
+      "Username": "Trade4Fun",
+      "nom": "Niccolò Zen",
+      "classe": "Popolani",
+      "sestiere": "dorsoduro",
+      "ducats_csv": "635556",
+      "pourquoi": "Le nœud (126 relations CSV) : courtier, propriétaire de l'auberge sur le sol du comptoir ; confiance de presque tous."
+    },
+    {
+      "id": "venicephotographer",
+      "Username": "VenicePhotographer",
+      "nom": "Marco Bianchi",
+      "classe": "Popolani",
+      "sestiere": "dorsoduro",
+      "ducats_csv": "4448364",
+      "pourquoi": "Le gérant riche qui veut posséder : gère l'entrepôt du comptoir, guette les parcelles de Bass — concurrent caché du comptoir."
+    },
+    {
+      "id": "dogelover88",
+      "Username": "DogeLover88",
+      "nom": "Lorenzo Mocenigo",
+      "classe": "Popolani",
+      "sestiere": "dorsoduro",
+      "ducats_csv": "954318",
+      "pourquoi": "Le maître d'ouvrage pris entre deux propriétaires : gère la loge du comptoir bâtie sur le sol de Bass, confiance 0 envers Bass."
+    },
+    {
+      "id": "rialto-diarist",
+      "Username": "rialto_diarist",
+      "nom": "Caterina del Ponte",
+      "classe": "Artisti",
+      "sestiere": "dorsoduro",
+      "ducats_csv": "774",
+      "pourquoi": "L'Artiste sans le sou qui lit les devis de la loge ; vend ce qu'elle sait."
+    },
+    {
+      "id": "venicehustler",
+      "Username": "VeniceHustler",
+      "nom": "Pietro Barozzi",
+      "classe": "Facchini",
+      "sestiere": "san-polo",
+      "ducats_csv": "420387",
+      "pourquoi": "Le Facchino aubergiste, preneur de Zen, marchand de nouvelles de Pavie."
+    },
+    {
+      "id": "gondola-assistant",
+      "Username": "gondola_assistant",
+      "nom": "Matteo Foscari",
+      "classe": "Forestieri",
+      "sestiere": "santa-croce",
+      "ducats_csv": "2338852",
+      "pourquoi": "Le Forestiero batelier qui connaît les secrets des riches ; envieux de Marco Bianchi."
+    },
+    {
+      "id": "quantumleap",
+      "Username": "QuantumLeap",
+      "nom": "Chiara Bembo",
+      "classe": "Popolani",
+      "sestiere": "san-polo",
+      "ducats_csv": "773550",
+      "pourquoi": "La Popolana du grenier de Santa Croce, locataire du comptoir, rivale de Sofia ; apporte le troisième sestiere."
+    }
+  ],
+  "relations_source": [
+    {
+      "pair": [
+        "BasstheWhale",
+        "GamingPatrizio"
+      ],
+      "StrengthScore": "8",
+      "TrustScore": "50",
+      "Title": "Entangled Landowners"
+    },
+    {
+      "pair": [
+        "Italia",
+        "VenicePhotographer"
+      ],
+      "StrengthScore": "4",
+      "TrustScore": "50",
+      "Title": "Transactional Business Operation"
+    },
+    {
+      "pair": [
+        "BasstheWhale",
+        "Italia"
+      ],
+      "StrengthScore": "3",
+      "TrustScore": "50",
+      "Title": "Cautious Property Neighbors"
+    },
+    {
+      "pair": [
+        "GamingPatrizio",
+        "Italia"
+      ],
+      "StrengthScore": "3",
+      "TrustScore": "61",
+      "Title": "Allied Through Commerce"
+    },
+    {
+      "pair": [
+        "DogeLover88",
+        "Italia"
+      ],
+      "StrengthScore": "1",
+      "TrustScore": "50",
+      "Title": "Building Operator, Low Trust"
+    },
+    {
+      "pair": [
+        "Italia",
+        "Trade4Fun"
+      ],
+      "StrengthScore": "1",
+      "TrustScore": "34",
+      "Title": "Business Operator Link"
+    },
+    {
+      "pair": [
+        "BasstheWhale",
+        "DogeLover88"
+      ],
+      "StrengthScore": "1",
+      "TrustScore": "0",
+      "Title": "Casual Employment Partnership"
+    },
+    {
+      "pair": [
+        "BasstheWhale",
+        "Trade4Fun"
+      ],
+      "StrengthScore": "1",
+      "TrustScore": "90",
+      "Title": "Casual Business Acquaintances"
+    },
+    {
+      "pair": [
+        "GamingPatrizio",
+        "Trade4Fun"
+      ],
+      "StrengthScore": "1",
+      "TrustScore": "30",
+      "Title": "Distant Acquaintances"
+    },
+    {
+      "pair": [
+        "Trade4Fun",
+        "VeniceHustler"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "100",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "Trade4Fun",
+        "gondola_assistant"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "99",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "DogeLover88",
+        "Trade4Fun"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "98",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "DogeLover88",
+        "rialto_diarist"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "95",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "Trade4Fun",
+        "VenicePhotographer"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "87",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "VenicePhotographer",
+        "gondola_assistant"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "56",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "Italia",
+        "rialto_diarist"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "54",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "GamingPatrizio",
+        "gondola_assistant"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "53",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "DogeLover88",
+        "GamingPatrizio"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "53",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "DogeLover88",
+        "VenicePhotographer"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "53",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "VeniceHustler",
+        "gondola_assistant"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "51",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "BasstheWhale",
+        "VenicePhotographer"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "51",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "GamingPatrizio",
+        "VeniceHustler"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "50",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "GamingPatrizio",
+        "VenicePhotographer"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "46",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "BasstheWhale",
+        "gondola_assistant"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "41",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "Trade4Fun",
+        "rialto_diarist"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "34",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "Italia",
+        "QuantumLeap"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "100",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "QuantumLeap",
+        "Trade4Fun"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "92",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "DogeLover88",
+        "QuantumLeap"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "53",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "BasstheWhale",
+        "QuantumLeap"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "51",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "QuantumLeap",
+        "VenicePhotographer"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "49",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "QuantumLeap",
+        "gondola_assistant"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "47",
+      "Title": ""
+    },
+    {
+      "pair": [
+        "GamingPatrizio",
+        "QuantumLeap"
+      ],
+      "StrengthScore": "0",
+      "TrustScore": "46",
+      "Title": ""
+    }
+  ],
+  "ajout_classes_absentes": {
+    "_": "Ajout du 15 novembre 2026, après le cycle 1 : un PNJPJ par classe absente. Choix : parmi les dormants de la classe, le plus relié aux dix actifs (RELATIONSHIPS), départagé par l'intérêt dans les nœuds en cours. Caisses à l'échelle 1525, calées sur le coût des plans ; même montant dans maisons.json (or) et joueur.md. Brouillard : aucun fait du cycle 1 ne leur est donné.",
+    "citoyens": [
+      {
+        "id": "divine-economist",
+        "Username": "divine_economist",
+        "nom": "Madre Struttura",
+        "classe": "Clero",
+        "sestiere": "dorsoduro",
+        "caisse": 120,
+        "pourquoi": "Clero le plus relié aux actifs (Zen, confiance 37) ; sa chapelle de la Pergamena est sur une parcelle De Medici (nœud des parcelles) et elle doit acheter la farine du Carême (nœud du grain) ; famille de notaires (les vieux actes)."
+      },
+      {
+        "id": "market-prophet",
+        "Username": "market_prophet",
+        "nom": "Antonio Sanudo",
+        "classe": "Scientisti",
+        "sestiere": "san-polo",
+        "caisse": 35,
+        "pourquoi": "Scientisti le plus relié (Zen, confiance 97) ; ses tables du froment touchent le grain du Carême et Pavie ; passe par Zen comme tout le monde."
+      },
+      {
+        "id": "element-transmuter",
+        "Username": "element_transmuter",
+        "nom": "Caterina Morosini",
+        "classe": "Innovatori",
+        "sestiere": "dorsoduro",
+        "caisse": 300,
+        "pourquoi": "Innovatori le plus relié (comptoir 100, Zen 74), locataire du comptoir ; veut fournir la bottega des Scudi de De Medici et prendre le maître verrier de la loge (Lorenzo) : nœud De Medici et loge."
+      },
+      {
+        "id": "diplomatic-virtuoso",
+        "Username": "diplomatic_virtuoso",
+        "nom": "Marcantonio Barbaro",
+        "classe": "Ambasciatore",
+        "sestiere": "dorsoduro",
+        "caisse": 250,
+        "pourquoi": "Seul Ambasciatore du CSV, sans relation aux actifs ; porte Pavie et la méfiance de l'État envers le comptoir étranger."
+      }
+    ]
+  }
+}

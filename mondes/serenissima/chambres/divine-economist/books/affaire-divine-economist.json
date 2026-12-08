@@ -1,0 +1,649 @@
+{
+  "id": "affaire-divine-economist",
+  "titre": "Les affaires de divine-economist",
+  "sous_titre": "La confrérie de la Pergamena — un mont-de-piété qui prête sans usure et nourrit, et sa règle écrite",
+  "type": "affaire",
+  "tenu_par": "divine-economist",
+  "acteur_id": "divine-economist",
+  "prive": true,
+  "pages": [
+    "Une affaire durable par PNJ qui porte une stratégie. Plusieurs fins peuvent y coexister. Les catégories décrivent les dimensions à peindre, pas huit objectifs obligatoires. Ce cahier de simulation n’est pas la preuve d’un carnet physiquement fabriqué.",
+    "Je peux établir en préparation les détails ordinaires, personnes secondaires, objets, lieux, habitudes et ressources plausibles nécessaires à mon implantation, sans contredire le canon ni les faits acquis. Je marque chaque ajout comme peint. Un ajout conséquent doit avoir une provenance, des limites, des liens et des conséquences cohérents ; je ne fais pas surgir le moyen décisif qui efface mon problème. Un autre personnage reçoit sa fiche et sa propre session avant toute parole, décision ou action jouée.",
+    "Établi, peint, hypothèse, inconnu sont des statuts distincts. Peindre un état initial n’accomplit pas une action future. Fabriquer pendant le jeu exige matériaux, outils, compétence et durée ; une issue dépendant d’autrui reste ouverte. Mes croyances restent distinctes de la réalité, même si ma session contribue à préparer le monde.",
+    "Les adresses C.1, V.1, K.1 et P.1 sont locales à ce cahier. Ne pas inventer de numéro global ; utiliser les outils d’adressage si un contexte global est nécessaire. Les trous ci-dessous sont écrits par moi ; ils ne remplacent pas les trous calculés du graphe."
+  ],
+  "tables": [
+    {
+      "titre": "Ouverture",
+      "colonnes": [
+        "Champ",
+        "Contenu"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Porteur",
+            "divine-economist"
+          ]
+        },
+        {
+          "cellules": [
+            "Périmètre",
+            "La confrérie de la Pergamena : fonder à Dorsoduro une scuola de dévotion qui tienne un mont-de-piété — prêter sur gage aux pauvres sans usure et les nourrir — et écrire la règle qui la fonde et oblige ceux qui viendront après moi."
+          ]
+        },
+        {
+          "cellules": [
+            "État de préparation",
+            "Affaire adoptée le 2 mars 1525. Le Carême presse : la farine des trente pauvres reste l'affaire du jour, demandée par Zen ou prise au fondaco ; elle devient la première preuve de la confrérie, pas son but. Rien n'est écrit encore."
+          ]
+        },
+        {
+          "cellules": [
+            "Registre compagnon",
+            "registre-etats-divine-economist"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Dimensions à peindre",
+      "colonnes": [
+        "Catégorie",
+        "Ce que je pose",
+        "Statut",
+        "Source ou provenance",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "fins-et-doctrine",
+            "Le surplus ordonné : qu'un livre de comptes serve des âmes. Un mont où le pauvre engage son manteau sans perdre sa maison, une table qui ne dépende pas de l'humeur d'un donateur, et une règle écrite qui oblige après moi. J'ai vu un homme tenir des livres sans faute et mourir vide ; je ne fonderai rien qui ne rende compte.",
+            "peint",
+            "projets.md (divine-economist) ; joueur.md ; personnages.json (objectifs)",
+            "C.1 ; C.2 ; C.3"
+          ]
+        },
+        {
+          "cellules": [
+            "personnes-et-relations",
+            "Antonio Vendramin (barbarigocadet), qui tient la chapelle pour moi, à gages, sans grande chaleur (-17). Niccolò Zen (trade4fun), courtier du quartier, dont je me méfie (-18). Bass De Medici (bassthewhale), à qui est le sol de la chapelle. Mon cousin, notaire au Rialto, qui tient l'étude de la famille. Les trente pauvres du Carême. Les fidèles de tous les ordres qui viennent confesser leurs comptes.",
+            "établi",
+            "relations.json (divine-economist↔barbarigocadet, ↔trade4fun) ; joueur.md ; intentions.json",
+            "K.1 ; K.2 ; V.3"
+          ]
+        },
+        {
+          "cellules": [
+            "pouvoir-et-acces",
+            "Aucun office. Une chapelle dont les murs sont aux Dix et le sol à De Medici ; une parole écoutée ; par mon cousin, l'accès aux minutes des vieux actes de Dorsoduro.",
+            "établi",
+            "joueur.md ; lieux.json cappella-sottoportego-della-pergamena",
+            "V.2 ; V.3 ; K.2"
+          ]
+        },
+        {
+          "cellules": [
+            "moyens-materiels",
+            "Le coffre de la chapelle, aumônes et rentes de mes anciens placements ; aucune terre ; aucun loyer à payer hors l'entretien.",
+            "établi",
+            "maisons.json cappella-della-pergamena (or, revenus_lune) ; joueur.md",
+            "M.1 ; M.2"
+          ]
+        },
+        {
+          "cellules": [
+            "savoirs-et-secrets",
+            "Je sais tenir des comptes comme un notaire et confesser sur un livre de comptes. Je sais que des monts-de-piété prêtent sur gage en Terre Ferme — Padoue, Vicence, Vérone — et que la ville n'en a point : elle s'en remet aux banchi du Ghetto. Je ne sais pas ce que les vieux actes disent du sol de la chapelle.",
+            "peint",
+            "joueur.md ; usage historique",
+            "V.1 ; T.2"
+          ]
+        },
+        {
+          "cellules": [
+            "engagements-et-temps",
+            "Le pain des trente pauvres chaque matin jusqu'à Pâques (16 avril 1525) : quarante setiers, plafond 45 ducats. Un marchand bienfaiteur à trouver pour le quart du prix.",
+            "établi",
+            "intentions.json (struttura-farine, struttura-bienfaiteur)",
+            "C.5 ; P.1"
+          ]
+        },
+        {
+          "cellules": [
+            "strategie-et-alternatives",
+            "Écrire d'abord la règle, parce qu'on ne fonde rien sur une bonne humeur ; réunir ensuite douze confrères qui la jurent et mettent un fonds ; demander la licence aux Dix ; ouvrir enfin un mont petit, sur petits gages, qui complète les banchi au lieu de les combattre.",
+            "peint",
+            "ma décision du 2 mars",
+            "Stratégie et alternatives"
+          ]
+        },
+        {
+          "cellules": [
+            "zones-a-peindre",
+            "Qui écrirait la règle avec moi d'une main que le peuple lit ; une terre ou un local sûr pour garder les gages ; une boulangerie ou un grenier qui ferait le pain des pauvres à l'année.",
+            "inconnu",
+            "à chercher",
+            "T.1 ; T.3 ; T.4"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🎯 États cibles",
+      "colonnes": [
+        "N°",
+        "L'état visé",
+        "Ce qui doit être vrai",
+        "La preuve",
+        "Jour dû",
+        "Importance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1",
+            "La règle écrite",
+            "Une mariegola de la confrérie de la Pergamena : qui y entre, ce qu'on prête, sur quel gage, à quel intérêt — aucun, ou un sou pour les frais —, comment on rend compte chaque année du surplus.",
+            "Le livre de la règle, signé des premiers confrères.",
+            "La Sensa (Ascension), 25 mai 1525",
+            "1"
+          ]
+        },
+        {
+          "cellules": [
+            "C.2",
+            "La confrérie licenciée",
+            "Le Conseil des Dix accorde à la confrérie le droit de se réunir et de tenir une caisse ; le Patriarcat reconnaît son autel.",
+            "Licence des Dix ; acte du Patriarcat.",
+            "Saint-Michel 1525",
+            "1"
+          ]
+        },
+        {
+          "cellules": [
+            "C.3",
+            "Le mont ouvert",
+            "Un fonds de deux cents ducats au moins, prêté sur gages aux pauvres de Dorsoduro, sans usure, avec un registre ouvert aux confrères.",
+            "Premier prêt inscrit au registre du mont.",
+            "Carême 1526",
+            "1"
+          ]
+        },
+        {
+          "cellules": [
+            "C.4",
+            "La table des pauvres à l'année",
+            "Le pain des pauvres assuré par contrat d'année avec une boulangère ou un grenier, et non plus semaine par semaine.",
+            "Contrat écrit.",
+            "Pâques 1526",
+            "2"
+          ]
+        },
+        {
+          "cellules": [
+            "C.5",
+            "Mes trente pauvres nourris jusqu'à Pâques (ce que je défends)",
+            "Le pain chaque matin du Carême, sans réduire la distribution.",
+            "Le registre de distribution.",
+            "16 avril 1525",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🔒 Verrous",
+      "colonnes": [
+        "N°",
+        "Le verrou",
+        "Bloque",
+        "La preuve"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "V.1",
+            "La République ne veut pas de mont-de-piété dans la ville : elle fait prêter aux pauvres par les banchi du Ghetto, sous la condotta que le Sénat leur accorde. Un mont chrétien concurrent touche à cette condotta et au revenu qu'elle rapporte.",
+            "C.3",
+            "peint — usage historique (Venise sans monte di pietà en ville)"
+          ]
+        },
+        {
+          "cellules": [
+            "V.2",
+            "Le Conseil des Dix : aucune scuola ne se réunit ni ne tient caisse sans sa licence ; il se méfie des confréries nouvelles.",
+            "C.2",
+            "peint — institution"
+          ]
+        },
+        {
+          "cellules": [
+            "V.3",
+            "Le lieu : le sol de la chapelle est à Bass De Medici (bassthewhale), les murs aux Dix ; un mont qui garde des gages a besoin d'un lieu sûr, et je n'ai aucun titre écrit.",
+            "C.3",
+            "joueur.md ; lieux.json cappella-sottoportego-della-pergamena"
+          ]
+        },
+        {
+          "cellules": [
+            "V.4",
+            "Les prêteurs et usuriers de la ville, chrétiens comme ceux du Ghetto, qui perdent des pratiques si le mont prête à rien.",
+            "C.3",
+            "projets.md (menace : les usuriers)"
+          ]
+        },
+        {
+          "cellules": [
+            "V.5",
+            "Le pain : la farine renchérit en mars ; je ne connais aucune boulangère ni aucun grenier de confiance ; le courtier du quartier ne m'inspire pas.",
+            "C.4 ; C.5",
+            "intentions.json ; relations.json divine-economist↔trade4fun"
+          ]
+        },
+        {
+          "cellules": [
+            "V.6",
+            "La plume : une règle que d'autres liront demande une main publique, qui écrive pour le peuple et non pour les notaires.",
+            "C.1",
+            "trou T.1"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🗝️ Clefs",
+      "colonnes": [
+        "N°",
+        "La clef",
+        "Ouvre",
+        "Prix et limites"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "K.1",
+            "Un don de terre de De Medici : une parcelle ou un livello gratuit pour le mont, contre son nom au premier rang des bienfaiteurs et une messe perpétuelle.",
+            "V.3",
+            "Prix : sa vanité nourrie, ma chapelle liée à un nom. Limite : je ne sais rien de ses moyens ni de son humeur ; sa réponse est à lui."
+          ]
+        },
+        {
+          "cellules": [
+            "K.2",
+            "Mon cousin notaire : les minutes des vieux actes pour établir ce que dit le titre du sol de la chapelle, et la forme d'une mariegola.",
+            "V.3 ; C.1",
+            "Prix : une dette de famille. Limite : un acte ne se tait pas ; ce que je trouverai peut gêner un propriétaire, et je devrai décider quoi en faire."
+          ]
+        },
+        {
+          "cellules": [
+            "K.3",
+            "Un mont petit, sur petits gages, réservé aux pauvres de la paroisse : qui complète la condotta au lieu de la combattre — l'argument à porter devant le Sénat et les Dix.",
+            "V.1 ; V.4",
+            "Prix : un mont modeste. Limite : les Dix et le Patriarcat peuvent dire non quand même."
+          ]
+        },
+        {
+          "cellules": [
+            "K.4",
+            "Une boulangère ou un grenier qui fait le pain des pauvres contre le registre des bienfaiteurs et une messe.",
+            "V.5 ; C.4",
+            "Prix : un quart du prix rendu en honneur. Limite : je n'en connais aucun."
+          ]
+        },
+        {
+          "cellules": [
+            "K.5",
+            "Une écrivaine du quartier : on parle d'une diariste logée à la loge des maçons de Dorsoduro, qui écrit pour être lue.",
+            "V.6 ; C.1",
+            "Prix : ses gages, et son regard. Limite : une plume qui écrit tout écrira aussi sur moi."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "⚔️ Actions",
+      "colonnes": [
+        "N°",
+        "L'action",
+        "Réalise",
+        "Dépend de",
+        "Qui",
+        "Où",
+        "La preuve",
+        "État",
+        "Jour dû",
+        "Jour fait",
+        "Note"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "P.1",
+            "Régler la farine du Carême : prix demandé par Zen pour quarante setiers livrés chaque semaine, plafond 45 ducats ; à défaut, le fondaco semaine par semaine.",
+            "C.5",
+            "",
+            "Madre Struttura, par Zen",
+            "cappella-sottoportego-della-pergamena",
+            "Prix reçu.",
+            "prévue",
+            "5 mars 1525",
+            "",
+            "Le quotidien ; ne remonte que s'il menace les trente."
+          ]
+        },
+        {
+          "cellules": [
+            "P.2",
+            "Aller au Rialto chez mon cousin notaire : demander la minute du titre du sol de la chapelle et le modèle d'une mariegola de scuola.",
+            "K.2 ; C.1",
+            "",
+            "Madre Struttura",
+            "san-polo",
+            "Copies demandées.",
+            "prévue",
+            "9 mars 1525",
+            "",
+            "T.2."
+          ]
+        },
+        {
+          "cellules": [
+            "P.3",
+            "Écrire le premier cahier de la règle : dix articles, de ma main, ordonnés comme un registre — entrée, gage, prêt, rendu, compte du surplus.",
+            "C.1",
+            "P.2",
+            "Madre Struttura",
+            "cappella-sottoportego-della-pergamena",
+            "Le cahier.",
+            "prévue",
+            "25 mars 1525 (Annonciation)",
+            "",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "P.4",
+            "Demander par écrit à Bass De Medici s'il donnerait à la confrérie une terre ou un livello gratuit pour le mont, contre le premier rang au registre des bienfaiteurs.",
+            "K.1 ; V.3",
+            "P.3",
+            "Madre Struttura, à De Medici",
+            "dorsoduro",
+            "Sa réponse.",
+            "prévue",
+            "2 avril 1525",
+            "",
+            "Une demande ; la décision est à lui."
+          ]
+        },
+        {
+          "cellules": [
+            "P.5",
+            "Réunir après Pâques les fidèles qui confessent leurs comptes à la chapelle ; leur lire la règle et demander qui la jurera et ce qu'il mettra au fonds.",
+            "C.1 ; C.2",
+            "P.3",
+            "Madre Struttura",
+            "cappella-sottoportego-della-pergamena",
+            "Liste des confrères et promesses de fonds.",
+            "prévue",
+            "23 avril 1525",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Stratégie et alternatives",
+      "colonnes": [
+        "Fin",
+        "Approche",
+        "Pourquoi",
+        "Alternative",
+        "Changer si",
+        "Moyens engagés"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "La confrérie et son mont (C.1-C.3)",
+            "La règle d'abord, les confrères ensuite, la licence enfin ; un mont petit qui ne combat pas la condotta.",
+            "Ce qui n'est pas écrit meurt avec moi. Un mont qui menace le revenu de la République sera fermé avant d'ouvrir.",
+            "Une simple caisse de secours de la confrérie, sans gages, qui donne au lieu de prêter.",
+            "Les Dix refusent la licence : alors une caisse de secours sous un autel existant, et la règle gardée pour un temps meilleur.",
+            "Le coffre de la chapelle, ma parole, mes fidèles."
+          ]
+        },
+        {
+          "cellules": [
+            "Le pain (C.4, C.5)",
+            "Faire d'un marchand de grain un bienfaiteur.",
+            "Celui qui donne le quart apprend ce qu'est un surplus bien employé.",
+            "Payer le prix entier et réduire à vingt pauvres si la farine flambe.",
+            "La farine dépasse le plafond.",
+            "45 ducats au plus jusqu'à Pâques."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Moyens disponibles",
+      "colonnes": [
+        "Référence",
+        "Nature",
+        "Accès réel",
+        "Quantité ou portée",
+        "Limites",
+        "Provenance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "M.1",
+            "Le coffre de la chapelle",
+            "À moi, sous ma clef.",
+            "Selon maisons.json cappella-della-pergamena (or).",
+            "Le pain du Carême en prend jusqu'à 45 ducats.",
+            "maisons.json cappella-della-pergamena ; joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.2",
+            "Aumônes et rentes",
+            "Chaque mois.",
+            "Selon maisons.json cappella-della-pergamena (revenus_lune).",
+            "Irrégulières.",
+            "maisons.json"
+          ]
+        },
+        {
+          "cellules": [
+            "M.3",
+            "La chapelle du sottoportego della Pergamena",
+            "J'y prêche et j'y confesse.",
+            "Une chapelle, un autel, un registre des bienfaiteurs.",
+            "Murs aux Dix, sol à De Medici ; tenue au jour le jour par Antonio Vendramin.",
+            "lieux.json cappella-sottoportego-della-pergamena ; relations.json barbarigocadet"
+          ]
+        },
+        {
+          "cellules": [
+            "M.4",
+            "Ma parole et mes fidèles",
+            "Chaque jour.",
+            "Des gens de tous les ordres.",
+            "Une parole n'est pas un fonds.",
+            "joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.5",
+            "L'étude du cousin notaire",
+            "Par la famille.",
+            "Les minutes des vieux actes de Dorsoduro.",
+            "Une faveur, pas un droit.",
+            "intentions.json ; joueur.md"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Trous de préparation",
+      "colonnes": [
+        "Trou",
+        "Catégorie",
+        "Ce qui en dépend",
+        "Traitement",
+        "Qui",
+        "Échéance",
+        "État",
+        "Résultat"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "T.1 — Une main qui écrive la règle pour être lue",
+            "chercher",
+            "C.1 ; V.6",
+            "Demander dans le quartier ; hypothèse : la diariste de la loge.",
+            "Madre Struttura",
+            "25 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.2 — Ce que disent les vieux actes du sol de la chapelle",
+            "chercher",
+            "V.3 ; K.2",
+            "P.2.",
+            "Madre Struttura, son cousin",
+            "9 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.3 — Un lieu sûr pour garder les gages",
+            "obtenir",
+            "C.3 ; V.3",
+            "P.4 ; ou une pièce sous la chapelle.",
+            "Madre Struttura",
+            "Saint-Michel 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.4 — Une boulangère ou un grenier de confiance",
+            "chercher",
+            "C.4 ; V.5",
+            "Par mes fidèles, non par le courtier.",
+            "Madre Struttura",
+            "16 avril 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.5 — Comment les Dix accordent une licence de scuola",
+            "chercher",
+            "C.2",
+            "Par mon cousin.",
+            "Madre Struttura",
+            "Ascension 1525",
+            "ouvert",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Connaissances et croyances",
+      "colonnes": [
+        "Sujet",
+        "Ce que je crois",
+        "Source reçue",
+        "Ce que j’ignore",
+        "Référence de réalité"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "La farine du Carême",
+            "Il me faut quarante setiers d'ici Pâques et la farine renchérit toujours en mars.",
+            "Mes registres des années passées.",
+            "Qui vend la farine au plus juste ce mois-ci, et à quel prix.",
+            "intentions.json"
+          ]
+        },
+        {
+          "cellules": [
+            "Mon cousin notaire",
+            "Il tient encore l'étude de la famille au Rialto ; on y garde les minutes des vieux actes de Dorsoduro.",
+            "La famille.",
+            "Ce que ces minutes contiennent précisément.",
+            "intentions.json ; projets.md (secrets)"
+          ]
+        },
+        {
+          "cellules": [
+            "Les monts-de-piété",
+            "La Terre Ferme en a ; la ville s'en remet aux banchi du Ghetto et ne veut pas de concurrent.",
+            "Ce qu'on sait dans une famille de notaires.",
+            "Qui, au Sénat, défend la condotta et qui la combattrait.",
+            "usage historique"
+          ]
+        },
+        {
+          "cellules": [
+            "Niccolò Zen",
+            "Un courtier qui compte son vingtième et rien d'autre.",
+            "Ma propre expérience.",
+            "Ce qu'il fait de son surplus.",
+            "relations.json divine-economist↔trade4fun"
+          ]
+        },
+        {
+          "cellules": [
+            "Bass De Medici",
+            "Le sol de la chapelle est à lui ; un nom florentin qui aime qu'on le voie donner.",
+            "Bruit de Dorsoduro — hypothèse.",
+            "Ses moyens.",
+            "joueur.md ; bassthewhale"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Résultats et révisions",
+      "colonnes": [
+        "Date",
+        "Fait ou découverte",
+        "Preuve",
+        "Ce que je change",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "2 mars 1525",
+            "Adoption de l'affaire : la confrérie de la Pergamena et son mont.",
+            "Trente pauvres au sottoportego ce matin ; le coffre et le registre.",
+            "Le pain du Carême n'est plus le but mais la première preuve ; j'écris la règle avant de demander quoi que ce soit.",
+            "C.1 ; C.2 ; C.3 ; C.4 ; C.5 ; P.1-P.5"
+          ]
+        }
+      ]
+    }
+  ]
+}

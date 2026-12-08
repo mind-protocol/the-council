@@ -161,7 +161,7 @@ def tete(base, qui):
     commun = io.open(COMMUN, encoding="utf-8").read()
     local = os.path.join(base, "prompts", "pnj.md")
     contexte = io.open(local, encoding="utf-8").read() if os.path.isfile(local) else ""
-    return s + "\n\n" + commun + "\n\n" + contexte, connus
+    return s + "\n\n" + commun + "\n\n" + contexte + __import__("agents.perception_pilote", fromlist=["documents"]).documents(base, qui), connus  # les documents de sa maison, comme un depeche
 
 
 # ---------------------------------------------------------------- le serveur
@@ -332,7 +332,7 @@ def contexte_session(base, qui, session_id=None):
     """Identite durable ; le pas-de-tir reste hors du depot et de ses secrets."""
     cle = os.path.normcase(os.path.realpath(base)) + "\n" + qui
     sid = str(uuid.UUID(session_id)) if session_id else str(uuid.uuid5(
-        uuid.NAMESPACE_URL, "le-conseil2/joueur-pnj/" + cle))
+        uuid.NAMESPACE_URL, "le-conseil2/joueur-pnj/" + cle + os.environ.get("LE_CONSEIL_PILOTE_GENERATION", "")))  # generation du monde : memoire neuve (lancer_cycle --memoire-neuve)
     dossier = os.path.join(tempfile.gettempdir(), "le-conseil2-joueur-pnj", sid)
     os.makedirs(dossier, exist_ok=True)
     return sid, dossier
@@ -345,7 +345,7 @@ def appeler_claude(sys_txt, msg, modele, timeout=300, session_id=None, cwd=None)
     f = os.path.join(vide, "systeme.md")
     with io.open(f, "w", encoding="utf-8") as fichier:
         fichier.write(sys_txt)
-    cmd = ["claude", "-p", "--tools", "", "--output-format", "json",
+    cmd = ["claude", "-p", "--tools", "Read,Write,Edit", "--dangerously-skip-permissions", "--output-format", "json",
            "--json-schema", json.dumps(SCHEMA), "--system-prompt-file", f, "--model", modele]
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     kw = {"creationflags": 0x08000000} if os.name == "nt" else {}
@@ -392,7 +392,7 @@ def appeler_moteur(qui, sys_txt, msg, timeout=300, recherche=False, preuve_dir=N
     consigne = ("\n\nREPONDS UNIQUEMENT par un objet JSON sur une ligne, sans texte autour, "
                 "avec les cles pourquoi, mode (agir ou dire), texte (une à cinq "
                 "actions stratégiques numérotées, conditionnels permis), a_qui. "
-                "N'ouvre aucun fichier : tout ce que tu sais est ici.")
+                "Tu peux lire et écrire les documents de ta maison (voir ton manuel), et aucun autre fichier.")
     if recherche:
         consigne = ("\n\nRecherche sur le Web autorisée et nécessaire avant toute assertion nouvelle. "
                     "Utilise la recherche et ouvre les sources primaires. Ne lis pas l'état privé du jeu. "

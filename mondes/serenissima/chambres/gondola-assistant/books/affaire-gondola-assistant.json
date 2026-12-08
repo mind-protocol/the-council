@@ -1,0 +1,622 @@
+{
+  "id": "affaire-gondola-assistant",
+  "titre": "Les affaires de gondola-assistant",
+  "sous_titre": "Le traghetto des forestieri — une place, puis une compagnie de bateliers pour les étrangers",
+  "type": "affaire",
+  "tenu_par": "gondola-assistant",
+  "acteur_id": "gondola-assistant",
+  "prive": true,
+  "pages": [
+    "Une affaire durable par PNJ qui porte une stratégie. Plusieurs fins peuvent y coexister. Les catégories décrivent les dimensions à peindre, pas huit objectifs obligatoires. Ce cahier de simulation n’est pas la preuve d’un carnet physiquement fabriqué.",
+    "Je peux établir en préparation les détails ordinaires, personnes secondaires, objets, lieux, habitudes et ressources plausibles nécessaires à mon implantation, sans contredire le canon ni les faits acquis. Je marque chaque ajout comme peint. Un ajout conséquent doit avoir une provenance, des limites, des liens et des conséquences cohérents ; je ne fais pas surgir le moyen décisif qui efface mon problème. Un autre personnage reçoit sa fiche et sa propre session avant toute parole, décision ou action jouée.",
+    "Établi, peint, hypothèse, inconnu sont des statuts distincts. Peindre un état initial n’accomplit pas une action future. Fabriquer pendant le jeu exige matériaux, outils, compétence et durée ; une issue dépendant d’autrui reste ouverte. Mes croyances restent distinctes de la réalité, même si ma session contribue à préparer le monde.",
+    "Les adresses C.1, V.1, K.1 et P.1 sont locales à ce cahier. Ne pas inventer de numéro global ; utiliser les outils d’adressage si un contexte global est nécessaire. Les trous ci-dessous sont écrits par moi ; ils ne remplacent pas les trous calculés du graphe."
+  ],
+  "tables": [
+    {
+      "titre": "Ouverture",
+      "colonnes": [
+        "Champ",
+        "Contenu"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Porteur",
+            "gondola-assistant"
+          ]
+        },
+        {
+          "cellules": [
+            "Périmètre",
+            "Le traghetto des forestieri : une place à moi au traghetto de Santa Croce d'ici Pâques 1525, puis une compagnie de bateliers qui prenne les étrangers à Fusina et aux rive et les conduise par la ville, admise par la scuola des traghetti avant le Carnaval 1526 — sans jamais vendre mon silence au rabais."
+          ]
+        },
+        {
+          "cellules": [
+            "État de préparation",
+            "Affaire adoptée le 2 mars 1525. Zen s'enquiert pour moi du prix de la troisième place et de la caution de la scuola ; il a promis sa réponse avant la Marangona du 2 mars. Aucun ducat versé, aucune barque en gage."
+          ]
+        },
+        {
+          "cellules": [
+            "Registre compagnon",
+            "registre-etats-gondola-assistant"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Dimensions à peindre",
+      "colonnes": [
+        "Catégorie",
+        "Ce que je pose",
+        "Statut",
+        "Source ou provenance",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "fins-et-doctrine",
+            "Une place sûre que personne ne puisse me reprendre parce que je suis né ailleurs. Puis faire de mon défaut une force : les étrangers veulent un batelier qui compare les ports, parle leur langue et se tait sur ce qu'il entend.",
+            "peint",
+            "projets.md (gondola-assistant) ; personnages.json (objectifs)",
+            "C.1 ; C.2 ; C.3"
+          ]
+        },
+        {
+          "cellules": [
+            "personnes-et-relations",
+            "Niccolò Zen (trade4fun), ami (69) : mon entremetteur. Pietro Barozzi (venicehustler), connaissance : il tient l'auberge de Zen et voit les voyageurs. Bass De Medici (bassthewhale), client (-13) : je l'ai conduit trois fois au Ghetto cet hiver. Le vieux de la troisième place, qui tousse depuis la Toussaint. Les gens de mer étrangers que je connais : Sicile, Dalmatie, Albanie, Bosphore, Ionie.",
+            "établi",
+            "relations.json (gondola-assistant↔trade4fun, ↔venicehustler, ↔bassthewhale, ↔sicily-mariner, ↔dalmatian-trader…) ; fil 1525.3.1",
+            "K.2 ; K.3 ; V.4"
+          ]
+        },
+        {
+          "cellules": [
+            "pouvoir-et-acces",
+            "Aucun. Je ne suis pas de la scuola ; un forestiero n'y entre que par achat d'une place, caution, et un Vénitien qui répond de lui.",
+            "établi",
+            "fil 1525.3.1 ; intentions.json",
+            "V.1"
+          ]
+        },
+        {
+          "cellules": [
+            "moyens-materiels",
+            "Mon argent caché, deux barques et une gondole de louage, le revenu du louage. Pas de terre, pas de murs.",
+            "établi",
+            "maisons.json casa-foscari-barcaioli (or, revenus_lune) ; joueur.md",
+            "M.1 ; M.2 ; M.3"
+          ]
+        },
+        {
+          "cellules": [
+            "savoirs-et-secrets",
+            "Les trois visites de De Medici au prêteur du Ghetto. Je n'en ai rien dit. Ce silence est ma réputation et la seule monnaie qui ne s'use pas tant qu'on ne la dépense pas.",
+            "établi",
+            "intentions.json ; fil 1525.3.1 ; projets.md (secrets)",
+            "C.4 ; M.5"
+          ]
+        },
+        {
+          "cellules": [
+            "engagements-et-temps",
+            "Réponse de Zen sur la place attendue le 2 mars. Le chapitre de la scuola : date à apprendre. Si le vieux meurt avant de vendre, la place retourne à la scuola qui la donne à qui elle veut.",
+            "peint",
+            "acte cycle-20261115-acte-matteo-demande-place ; paroles.json cycle-20261115-parole-zen-matteo",
+            "P.1 ; T.1"
+          ]
+        },
+        {
+          "cellules": [
+            "strategie-et-alternatives",
+            "Acheter la place par un Vénitien qui répond pour moi ; grouper trois ou quatre bateliers étrangers sous une caution commune ; demander à la scuola une station pour les forestieri, avec un nom du Livre d'or derrière.",
+            "peint",
+            "ma décision du 2 mars",
+            "Stratégie et alternatives"
+          ]
+        },
+        {
+          "cellules": [
+            "zones-a-peindre",
+            "Le gastaldo de la scuola et ce qu'il prend ; quel patricien voudrait d'une compagnie de bateliers étrangers ; où et quand débarquent les Lombards.",
+            "inconnu",
+            "à chercher",
+            "T.1 ; T.3 ; T.4"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🎯 États cibles",
+      "colonnes": [
+        "N°",
+        "L'état visé",
+        "Ce qui doit être vrai",
+        "La preuve",
+        "Jour dû",
+        "Importance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1",
+            "Ma place au traghetto de Santa Croce",
+            "La troisième place achetée et inscrite — à mon nom, ou au nom d'un Vénitien qui me la laisse et me la rendra.",
+            "Inscription au registre de la scuola des traghetti.",
+            "Pâques 1525 (16 avril)",
+            "1 — la place sûre"
+          ]
+        },
+        {
+          "cellules": [
+            "C.2",
+            "La compagnie des forestieri",
+            "Quatre barques au moins, dont deux à moi, qui prennent les étrangers à Fusina et aux rive de Santa Croce, sous une caution commune et un tarif dit d'avance.",
+            "Accord écrit entre bateliers ; station tenue tout l'été.",
+            "Saint-Michel 1525",
+            "2"
+          ]
+        },
+        {
+          "cellules": [
+            "C.3",
+            "Admise par la scuola",
+            "Le chapitre de la scuola des traghetti reconnaît la compagnie — une station, un tarif — et la délibération passe à la magistrature qui approuve ses statuts.",
+            "Délibération inscrite dans la mariegola.",
+            "Carnaval 1526",
+            "1"
+          ]
+        },
+        {
+          "cellules": [
+            "C.4",
+            "Mon silence intact (ce que je défends)",
+            "Ce que je sais des riches que j'ai conduits ne sort de moi ni sans prix ni sous la menace ; on me tient pour le batelier qui se tait.",
+            "Personne ne me cite comme source.",
+            "permanent",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🔒 Verrous",
+      "colonnes": [
+        "N°",
+        "Le verrou",
+        "Bloque",
+        "La preuve"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "V.1",
+            "La scuola des traghetti de Santa Croce : elle seule admet un batelier, et un forestiero n'y entre que par caution et par un Vénitien qui répond de lui ; ses statuts sont approuvés par la Giustizia Vecchia.",
+            "C.1 ; C.3",
+            "fil 1525.3.1 ; acte cycle-20261115-acte-matteo-demande-place"
+          ]
+        },
+        {
+          "cellules": [
+            "V.2",
+            "Le vieux de la troisième place et ses héritiers : rien n'est à vendre tant qu'il n'a pas dit son prix.",
+            "C.1",
+            "Zen s'enquiert ; réponse non connue."
+          ]
+        },
+        {
+          "cellules": [
+            "V.3",
+            "Aucune protection patricienne : depuis Pavie, une compagnie de bateliers étrangers sans un nom du Livre d'or derrière elle passe pour une troupe d'espions. Je n'ai pas ce patricien.",
+            "C.2 ; C.3",
+            "peint ; trou T.3"
+          ]
+        },
+        {
+          "cellules": [
+            "V.4",
+            "Bass De Medici (bassthewhale) : s'il apprend que je sais, il peut me fermer les rive de ses sols et me faire passer pour un maître chanteur auprès des patriciens que je conduis.",
+            "C.4 ; C.2",
+            "relations.json gondola-assistant↔bassthewhale (-13)"
+          ]
+        },
+        {
+          "cellules": [
+            "V.5",
+            "L'argent : la place coûte presque tout ce que j'ai ; il ne reste rien pour la caution de la compagnie ni pour une troisième barque.",
+            "C.2",
+            "maisons.json casa-foscari-barcaioli (or) ; intentions.json (60 ducats et une barque)"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🗝️ Clefs",
+      "colonnes": [
+        "N°",
+        "La clef",
+        "Ouvre",
+        "Prix et limites"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "K.1",
+            "Un Vénitien prête-nom : inscrire la place au nom d'un batelier vénitien qui répond de moi ou me reverse la moitié.",
+            "V.1 ; C.1",
+            "Prix : la moitié du gain de la place, une dépendance. Limite : un prête-nom peut garder la place."
+          ]
+        },
+        {
+          "cellules": [
+            "K.2",
+            "Zen comme entremetteur auprès du vieux et de la scuola.",
+            "V.2 ; V.1",
+            "Prix : une dette d'amitié et son vingtième. Limite : Zen a ses propres affaires et sa réponse lui appartient."
+          ]
+        },
+        {
+          "cellules": [
+            "K.3",
+            "Les voyageurs de Barozzi : ses Lombards prennent mes barques, mes barques mènent les débarqués à sa porte.",
+            "C.2",
+            "Prix : un sou par tête, dans un sens ou dans l'autre. Limite : Barozzi n'est qu'une connaissance."
+          ]
+        },
+        {
+          "cellules": [
+            "K.4",
+            "Servir un patricien qui veut savoir d'où viennent les étrangers : je conduis, je me tais, et son nom couvre la compagnie.",
+            "V.3 ; C.3",
+            "Prix : je deviens son homme et mon silence devient sa propriété. Limite : je n'ai pas ce patricien."
+          ]
+        },
+        {
+          "cellules": [
+            "K.5",
+            "Me taire, et le faire savoir à De Medici sans menace : mes barques à moitié prix pour ses courses discrètes.",
+            "V.4 ; C.4",
+            "Prix : des courses à perte. Limite : il peut entendre une menace là où je n'en mets pas."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "⚔️ Actions",
+      "colonnes": [
+        "N°",
+        "L'action",
+        "Réalise",
+        "Dépend de",
+        "Qui",
+        "Où",
+        "La preuve",
+        "État",
+        "Jour dû",
+        "Jour fait",
+        "Note"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "P.1",
+            "Recevoir la réponse de Zen sur la troisième place et la caution ; faire offrir au vieux 55 ducats et une barque si la scuola accepte un forestiero sur caution.",
+            "K.2 ; C.1",
+            "",
+            "Matteo, par Zen",
+            "santa-croce",
+            "Réponse du vieux.",
+            "prévue",
+            "6 mars 1525",
+            "",
+            "Plafond 60 ducats et une barque."
+          ]
+        },
+        {
+          "cellules": [
+            "P.2",
+            "Chercher parmi les bateliers vénitiens de la scuola un homme prêt à répondre de moi, ou à porter la place à son nom.",
+            "K.1 ; V.1",
+            "",
+            "Matteo",
+            "santa-croce",
+            "Un nom et un prix.",
+            "prévue",
+            "12 mars 1525",
+            "",
+            "T.2."
+          ]
+        },
+        {
+          "cellules": [
+            "P.3",
+            "Compter pendant tout le Carême les forestieri que je prends à Fusina et aux rive, d'où ils viennent, quelle langue, où ils vont loger.",
+            "C.2",
+            "",
+            "Matteo",
+            "santa-croce",
+            "Le compte, tenu à la craie sur la barque.",
+            "prévue",
+            "16 avril 1525",
+            "",
+            "T.4 ; la demande de la compagnie."
+          ]
+        },
+        {
+          "cellules": [
+            "P.4",
+            "Demander à Pietro Barozzi si les Lombards de l'auberge prendraient mes barques, et à quel prix il me les envoie.",
+            "K.3",
+            "",
+            "Matteo, à Barozzi",
+            "locanda-della-misericordia",
+            "Réponse de Barozzi.",
+            "prévue",
+            "10 mars 1525",
+            "",
+            "Une demande ; la réponse est à lui."
+          ]
+        },
+        {
+          "cellules": [
+            "P.5",
+            "Proposer à De Medici, en le conduisant, mes barques pour ses courses discrètes, à moitié prix, sans un mot du Ghetto.",
+            "K.5 ; C.4",
+            "",
+            "Matteo, à De Medici",
+            "dorsoduro",
+            "Réponse de De Medici.",
+            "prévue",
+            "15 mars 1525",
+            "",
+            "S'il me rabroue, je garde ce que je sais et j'attends."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Stratégie et alternatives",
+      "colonnes": [
+        "Fin",
+        "Approche",
+        "Pourquoi",
+        "Alternative",
+        "Changer si",
+        "Moyens engagés"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "La place et la compagnie (C.1, C.2, C.3)",
+            "La place par un Vénitien qui répond de moi ; la compagnie par l'alliance avec ceux qui logent les étrangers ; l'admission par un patricien qui y trouve son compte.",
+            "Un forestiero ne force pas une scuola : il y entre sous la caution d'un autre, et il faut que d'autres y gagnent.",
+            "Si la scuola refuse tout forestiero : une compagnie de louage hors du traghetto, pour les marchandises et non les gens — moins noble, permise.",
+            "Le vieux meurt avant de vendre et la scuola donne la place : chercher une autre place, à San Polo ou au Rialto.",
+            "Mon argent, mes barques, mes bras."
+          ]
+        },
+        {
+          "cellules": [
+            "Mon silence (C.4)",
+            "Ne rien dire ; ne laisser deviner que ce qui me fait payer pour des courses.",
+            "Un batelier qui parle n'est plus pris par personne.",
+            "Vendre une part de ce que je sais à qui en offre un prix, sans tout dire.",
+            "On me menace, ou ma place dépend d'un homme qui veut savoir.",
+            "Ma réputation."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Moyens disponibles",
+      "colonnes": [
+        "Référence",
+        "Nature",
+        "Accès réel",
+        "Quantité ou portée",
+        "Limites",
+        "Provenance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "M.1",
+            "Argent comptant",
+            "Caché, à moi seul.",
+            "Selon maisons.json casa-foscari-barcaioli (or).",
+            "La place en prend presque tout.",
+            "maisons.json casa-foscari-barcaioli ; joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.2",
+            "Deux barques et une gondole de louage",
+            "À moi, amarrées à Santa Croce.",
+            "Trois bateaux.",
+            "Une barque peut partir en gage pour la place.",
+            "joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.3",
+            "Le louage",
+            "Chaque jour.",
+            "Selon maisons.json casa-foscari-barcaioli (revenus_lune).",
+            "Tombe l'hiver et pendant les fêtes.",
+            "maisons.json"
+          ]
+        },
+        {
+          "cellules": [
+            "M.4",
+            "Les gens de mer étrangers",
+            "Connaissances sur les quais.",
+            "Une dizaine de marins et marchands de Sicile, Dalmatie, Albanie, Grèce, Bosphore.",
+            "Faibles liens ; aucun ne répond de moi.",
+            "relations.json"
+          ]
+        },
+        {
+          "cellules": [
+            "M.5",
+            "Ce que je sais de De Medici",
+            "Dans ma tête.",
+            "Trois courses au Ghetto, chez un prêteur, cet hiver.",
+            "Se dépense une seule fois.",
+            "intentions.json ; fil 1525.3.1"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Trous de préparation",
+      "colonnes": [
+        "Trou",
+        "Catégorie",
+        "Ce qui en dépend",
+        "Traitement",
+        "Qui",
+        "Échéance",
+        "État",
+        "Résultat"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "T.1 — Le prix de la place, la caution et la date du chapitre",
+            "chercher",
+            "C.1 ; V.1 ; V.2",
+            "Par Zen (P.1).",
+            "Matteo, Zen",
+            "6 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.2 — Un Vénitien qui réponde de moi",
+            "chercher",
+            "K.1",
+            "Parmi les bateliers de la scuola (P.2).",
+            "Matteo",
+            "12 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.3 — Un patricien protecteur",
+            "chercher",
+            "V.3 ; K.4",
+            "Parmi ceux que je conduis ; hypothèse : un homme du Sénat qui veut savoir ce que disent les étrangers.",
+            "Matteo",
+            "Saint-Jean 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.4 — Où et quand débarquent les Lombards",
+            "produire",
+            "C.2",
+            "Mon compte du Carême (P.3).",
+            "Matteo",
+            "16 avril 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.5 — La réponse de De Medici",
+            "obtenir",
+            "K.5 ; C.4",
+            "P.5 ; l'issue est à lui.",
+            "De Medici",
+            "15 mars 1525",
+            "ouvert",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Connaissances et croyances",
+      "colonnes": [
+        "Sujet",
+        "Ce que je crois",
+        "Source reçue",
+        "Ce que j’ignore",
+        "Référence de réalité"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Bass De Medici",
+            "Un riche ne va pas trois fois chez le prêteur : il manque d'argent comptant, et il ne veut pas qu'on le sache.",
+            "Mes propres courses, cet hiver.",
+            "Pourquoi il lui faut cet argent, et qui d'autre le sait.",
+            "intentions.json ; projets.md (secrets) ; bassthewhale"
+          ]
+        },
+        {
+          "cellules": [
+            "La scuola des traghetti",
+            "Un étranger doit acheter sa place à un batelier vénitien et la faire passer par la scuola.",
+            "Usage du traghetto.",
+            "Ce que le gastaldo prend, et si la scuola a déjà refusé un forestiero.",
+            "fil 1525.3.1"
+          ]
+        },
+        {
+          "cellules": [
+            "Marco Bianchi",
+            "Il a commencé plus bas qu'un batelier et possède plus ; ça ne durera pas toujours.",
+            "Ce que je vois sur les quais.",
+            "Ses affaires.",
+            "relations.json gondola-assistant↔venicephotographer"
+          ]
+        },
+        {
+          "cellules": [
+            "Un patricien protecteur",
+            "Depuis Pavie, quelqu'un au Sénat voudra savoir d'où viennent les étrangers et ce qu'ils disent.",
+            "Mon flair de batelier — hypothèse.",
+            "Qui.",
+            "projets.md (diplomatic-virtuoso cherche des informateurs)"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Résultats et révisions",
+      "colonnes": [
+        "Date",
+        "Fait ou découverte",
+        "Preuve",
+        "Ce que je change",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "2 mars 1525",
+            "Adoption de l'affaire : le traghetto des forestieri.",
+            "Zen s'est chargé de s'enquérir de la troisième place (1er mars).",
+            "La place n'est plus une fin mais la première marche ; je compte les étrangers et je cherche un nom qui me couvre.",
+            "C.1 ; C.2 ; C.3 ; C.4 ; P.1-P.5"
+          ]
+        }
+      ]
+    }
+  ]
+}

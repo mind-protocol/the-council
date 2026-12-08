@@ -27,6 +27,8 @@ python -m unittest discover -s scripts/tests -p "test_*.py"
 | `test_partie_gestes.py` | les gestes du joueur : ce qu'une carte posée sur une carte devient au grand livre, le renfort au lieu du doublon, la reprise qui gèle, les refus en clair — sur une COPIE jetable du même duel, parce que ce module écrit |
 | `test_partie_blocage_retourner.py` | deux règles alignées le 3.9 : un blocage sans pièce est refusé ; un retournement change le camp de la pièce visée et rend ce qu'on y a mis, gelé un tour |
 | `test_partie_tour.py` | le passage du tour et les cinq règles du 3.9 : la réponse à un ❓ ne compte pas, la parade tient un tour puis la frappe tombe (sauf `tranche` avant), les états constatables sont listés, un état vrai libère sa place au deck, chaque camp a sa racine et le trône se lit sur les deux, un camp muet trois tours est signalé |
+| `test_lancer_cycle.py` | le lanceur de cycle PNJPJ sur monde jetable : à sec sans effet, collecte et scellement, reprise après un pilote en échec, refus en pause et à la racine, modèle par rôle sans fuite ni écriture de la config globale, mémoire neuve durable, scènes en files (disjointes en parallèle, une file dans l'ordre), coûts filtrés par session de MJ |
+| `test_messager_mjs.py` | le message de la régie aux MJ attitrés : déposé sans aucun réveil, injecté au réveil par `notes_exterieures`, ciblage `--qui`, redépôt sans doublon, retrait qui garde la trace, à sec sans dépôt |
 | `essai_occupation.py` | 30 cas d'occupation et d'invariants, sur un `etat/` jetable |
 
 **Rien ne touche le vrai dépôt.** `essai_occupation.py` détourne `occupation.ETAT`

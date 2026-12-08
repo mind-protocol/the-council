@@ -1,0 +1,610 @@
+{
+  "id": "affaire-quantumleap",
+  "titre": "Les affaires de quantumleap",
+  "sous_titre": "Le grenier des pauvres de San Polo — un prix juste et une réserve sous les Dix, avant la famine",
+  "type": "affaire",
+  "tenu_par": "quantumleap",
+  "acteur_id": "quantumleap",
+  "prive": true,
+  "pages": [
+    "Une affaire durable par PNJ qui porte une stratégie. Plusieurs fins peuvent y coexister. Les catégories décrivent les dimensions à peindre, pas huit objectifs obligatoires. Ce cahier de simulation n’est pas la preuve d’un carnet physiquement fabriqué.",
+    "Je peux établir en préparation les détails ordinaires, personnes secondaires, objets, lieux, habitudes et ressources plausibles nécessaires à mon implantation, sans contredire le canon ni les faits acquis. Je marque chaque ajout comme peint. Un ajout conséquent doit avoir une provenance, des limites, des liens et des conséquences cohérents ; je ne fais pas surgir le moyen décisif qui efface mon problème. Un autre personnage reçoit sa fiche et sa propre session avant toute parole, décision ou action jouée.",
+    "Établi, peint, hypothèse, inconnu sont des statuts distincts. Peindre un état initial n’accomplit pas une action future. Fabriquer pendant le jeu exige matériaux, outils, compétence et durée ; une issue dépendant d’autrui reste ouverte. Mes croyances restent distinctes de la réalité, même si ma session contribue à préparer le monde.",
+    "Les adresses C.1, V.1, K.1 et P.1 sont locales à ce cahier. Ne pas inventer de numéro global ; utiliser les outils d’adressage si un contexte global est nécessaire. Les trous ci-dessous sont écrits par moi ; ils ne remplacent pas les trous calculés du graphe."
+  ],
+  "tables": [
+    {
+      "titre": "Ouverture",
+      "colonnes": [
+        "Champ",
+        "Contenu"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Porteur",
+            "quantumleap"
+          ]
+        },
+        {
+          "cellules": [
+            "Périmètre",
+            "Le grenier des pauvres de San Polo : faire du grenier de la corte della Munizion, que je gère pour les Dix, le grenier qui vend aux boulangers et aux pauvres de San Polo à un prix juste annoncé d'avance, avec une réserve reconnue qui ne sort qu'en disette — avant la prochaine année de faim."
+          ]
+        },
+        {
+          "cellules": [
+            "État de préparation",
+            "Affaire adoptée le 2 mars 1525. L'accord de Carême est proposé aux boulangers, signatures voulues avant le 4 mars ; la première barque de froment arrive ce matin au Rialto et je ne sais pas encore qui en emporte le grain. Quarante ducats prêts, non engagés."
+          ]
+        },
+        {
+          "cellules": [
+            "Registre compagnon",
+            "registre-etats-quantumleap"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Dimensions à peindre",
+      "colonnes": [
+        "Catégorie",
+        "Ce que je pose",
+        "Statut",
+        "Source ou provenance",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "fins-et-doctrine",
+            "Ne dépendre d'aucun patron et garder les boulangers de San Polo. Le grenier des pauvres est la forme durable de mon accord de Carême : un prix dit d'avance, une réserve pour les mauvaises années, l'autorité des Dix derrière moi plutôt que l'argent d'une marchande.",
+            "peint",
+            "projets.md (quantumleap) ; personnages.json (objectifs)",
+            "C.1 ; C.2 ; C.3"
+          ]
+        },
+        {
+          "cellules": [
+            "personnes-et-relations",
+            "Niccolò Zen (trade4fun), ami et courtier (59). Sofia Zanchi (gamingpatrizio), concurrente au grain (-6). Le comptoir des Principautés (italia), propriétaire de ma maison (70). Bass De Medici (bassthewhale), bailleur du sol de mon quai. Le Conseil des Dix, propriétaire des murs du grenier et bailleur de son sol (70). Les six boulangers de San Polo.",
+            "établi",
+            "relations.json (quantumleap↔trade4fun, ↔gamingpatrizio, ↔italia, ↔bassthewhale, ↔consigliodeidieci)",
+            "V.1 ; V.3 ; K.2"
+          ]
+        },
+        {
+          "cellules": [
+            "pouvoir-et-acces",
+            "Gérante, pas propriétaire : je vends le grain du grenier sous l'autorité des Dix. Le commerce du grain, les permis et le prix du pain sont aux Provveditori alle Biave, où une popolana n'entre pas.",
+            "établi",
+            "joueur.md ; lieux.json granaio-della-munizion",
+            "V.2 ; V.3"
+          ]
+        },
+        {
+          "cellules": [
+            "moyens-materiels",
+            "Ma caisse ; mes gages de gérante ; une boulangerie à moi tenue par d'autres ; une place de quai à San Polo.",
+            "établi",
+            "maisons.json casa-bembo-granai (or, revenus_lune) ; joueur.md",
+            "M.1 ; M.2 ; M.3 ; M.4"
+          ]
+        },
+        {
+          "cellules": [
+            "savoirs-et-secrets",
+            "Ma place sur les quais me fait voir les cours avant les autres ; Zen voit qui achète du grain et à qui.",
+            "établi",
+            "intentions.json ; fil 1525.3.1",
+            "K.2"
+          ]
+        },
+        {
+          "cellules": [
+            "engagements-et-temps",
+            "Accord de Carême proposé : livraison à heure fixe, prix bloqué jusqu'à Pâques, achat chez moi seule, acompte d'une semaine. Le comptoir me propose un bail de trois ans sur ma maison, à accepter ou non.",
+            "établi",
+            "actes.json cycle-20261115-acte-chiara-accord ; actes.json cycle-20261115-acte-italia-baux",
+            "P.1 ; M.5"
+          ]
+        },
+        {
+          "cellules": [
+            "strategie-et-alternatives",
+            "Tenir les boulangers par l'accord de Carême, puis par un contrat d'année ; prouver aux Dix, chiffres en main, que le grenier rend en vendant juste ; atteler une charité qui nourrit des pauvres ; obtenir une réserve.",
+            "peint",
+            "ma décision du 2 mars",
+            "Stratégie et alternatives"
+          ]
+        },
+        {
+          "cellules": [
+            "zones-a-peindre",
+            "Qui, aux Biave ou aux Dix, écoute une gérante ; qui tient au Rialto les prix du froment d'année en année ; quelle chapelle distribuerait le pain des pauvres.",
+            "inconnu",
+            "à chercher",
+            "T.1 ; T.2 ; T.3"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🎯 États cibles",
+      "colonnes": [
+        "N°",
+        "L'état visé",
+        "Ce qui doit être vrai",
+        "La preuve",
+        "Jour dû",
+        "Importance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1",
+            "Les boulangers de San Polo liés à l'année",
+            "Les six boulangers engagés par écrit, au-delà de Pâques, à prendre leur farine au grenier de la Munizion.",
+            "Accords signés.",
+            "Saint-Jean 1525 (24 juin)",
+            "1 — ce que je défends"
+          ]
+        },
+        {
+          "cellules": [
+            "C.2",
+            "Le prix juste, affiché",
+            "Un prix de la farine fixé chaque mois pour les boulangers et pour les pauvres de San Polo, annoncé d'avance, et tenu même quand le Rialto monte.",
+            "Le tableau du prix à la porte du grenier, tenu six mois.",
+            "Saint-Michel 1525",
+            "1"
+          ]
+        },
+        {
+          "cellules": [
+            "C.3",
+            "La réserve des pauvres sous les Dix",
+            "Les Dix, ou les Provveditori alle Biave, reconnaissent au grenier une réserve de grain qui ne sort qu'en disette, et le droit de la reconstituer après la moisson.",
+            "Une parte ou un ordre écrit.",
+            "Carnaval 1526",
+            "1"
+          ]
+        },
+        {
+          "cellules": [
+            "C.4",
+            "La charité attelée",
+            "Une chapelle ou une confrérie distribue, sur bons, le pain des pauvres fait de la farine du grenier.",
+            "Une convention écrite.",
+            "Pâques 1526",
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🔒 Verrous",
+      "colonnes": [
+        "N°",
+        "Le verrou",
+        "Bloque",
+        "La preuve"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "V.1",
+            "Sofia Zanchi (gamingpatrizio) : plus d'argent que moi, le grenier du comptoir à Dorsoduro, trois fours ; elle peut offrir mieux aux boulangers et emporter le grain des barques.",
+            "C.1 ; C.2",
+            "relations.json quantumleap↔gamingpatrizio ; intentions.json"
+          ]
+        },
+        {
+          "cellules": [
+            "V.2",
+            "Les Provveditori alle Biave : ils tiennent le commerce du grain, les permis et le prix ; ils achètent la réserve publique à leur manière et ne reçoivent pas une gérante popolana.",
+            "C.3",
+            "peint — institution"
+          ]
+        },
+        {
+          "cellules": [
+            "V.3",
+            "Le Conseil des Dix, propriétaire des murs : il attend un loyer et un grenier qui rende, pas une œuvre ; un prix juste qui rogne le revenu se discute chez eux.",
+            "C.2 ; C.3",
+            "relations.json quantumleap↔consigliodeidieci ; joueur.md (loyer 27 ducats l'an)"
+          ]
+        },
+        {
+          "cellules": [
+            "V.4",
+            "L'argent : ma caisse ne fait pas une réserve ; deux cents setiers coûtent plus que je n'ai si le froment monte.",
+            "C.3",
+            "maisons.json casa-bembo-granai (or)"
+          ]
+        },
+        {
+          "cellules": [
+            "V.5",
+            "La prévision : sans savoir quand le grain manquera, je ne sais ni combien garder ni quand vendre.",
+            "C.3",
+            "trou T.2"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🗝️ Clefs",
+      "colonnes": [
+        "N°",
+        "La clef",
+        "Ouvre",
+        "Prix et limites"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "K.1",
+            "L'accord de Carême tenu, puis prolongé à l'année.",
+            "V.1 ; C.1",
+            "Prix : je vends au prix de février pendant que le Rialto monte ; ma marge fond. Limite : deux cents setiers seulement."
+          ]
+        },
+        {
+          "cellules": [
+            "K.2",
+            "Zen au bureau de courtage : savoir qui achète, retenir les barques avec arrhes.",
+            "V.1 ; V.4",
+            "Prix : son vingtième et des arrhes. Limite : il est le courtier de tout le monde."
+          ]
+        },
+        {
+          "cellules": [
+            "K.3",
+            "Un homme qui prévoit les prix : on dit qu'un maître d'abaque du Rialto tient le prix du froment depuis des années.",
+            "V.5",
+            "Prix : ce qu'il demandera. Limite : je ne le connais pas ; ses chiffres peuvent se tromper."
+          ]
+        },
+        {
+          "cellules": [
+            "K.4",
+            "La charité comme bouclier : un grenier qui nourrit les pauvres d'une chapelle se défend mieux devant les Dix qu'un grenier qui gagne. On parle d'une religieuse de Dorsoduro, au sottoportego della Pergamena, qui nourrit trente pauvres au Carême.",
+            "V.3 ; C.4",
+            "Prix : vendre une part à prix coûtant. Limite : il faut une chapelle qui veuille ; je ne la connais pas."
+          ]
+        },
+        {
+          "cellules": [
+            "K.5",
+            "Une voix au Sénat ou aux Biave : un patricien qui porte la supplique.",
+            "V.2",
+            "Prix : ce qu'il demandera. Limite : je n'en ai aucun."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "⚔️ Actions",
+      "colonnes": [
+        "N°",
+        "L'action",
+        "Réalise",
+        "Dépend de",
+        "Qui",
+        "Où",
+        "La preuve",
+        "État",
+        "Jour dû",
+        "Jour fait",
+        "Note"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "P.1",
+            "Faire signer l'accord de Carême aux six boulangers ; à défaut, garantir le prix aux trois plus gros avec une semaine de crédit.",
+            "K.1 ; C.1",
+            "",
+            "Chiara",
+            "forno-rio-tera-dei-magazzini",
+            "Signatures.",
+            "prévue",
+            "4 mars 1525",
+            "",
+            "Si Zanchi leur offre un contrat : je baisse d'un vingtième le lendemain."
+          ]
+        },
+        {
+          "cellules": [
+            "P.2",
+            "Tenir chaque jour au grenier le compte du froment reçu et vendu, et le prix du Rialto à côté, pour montrer aux Dix ce que rend un prix juste.",
+            "C.2 ; V.3",
+            "",
+            "Chiara",
+            "granaio-della-munizion",
+            "Le registre de mars.",
+            "prévue",
+            "31 mars 1525",
+            "",
+            "La preuve avant la supplique."
+          ]
+        },
+        {
+          "cellules": [
+            "P.3",
+            "Demander à Zen le nom de l'homme qui tient les prix du froment au Rialto, et lui faire demander combien de grain manquera cet été.",
+            "K.3 ; V.5",
+            "",
+            "Chiara, à Zen",
+            "ufficio-dei-cinque-savi",
+            "Un nom.",
+            "prévue",
+            "9 mars 1525",
+            "",
+            "T.2."
+          ]
+        },
+        {
+          "cellules": [
+            "P.4",
+            "Aller voir la religieuse de la Pergamena : lui offrir la farine des pauvres au prix du grenier, contre ses bons et son nom devant les Dix.",
+            "K.4 ; C.4",
+            "P.1",
+            "Chiara",
+            "cappella-sottoportego-della-pergamena",
+            "Sa réponse.",
+            "prévue",
+            "15 mars 1525",
+            "",
+            "Une offre ; sa réponse est à elle."
+          ]
+        },
+        {
+          "cellules": [
+            "P.5",
+            "Écrire aux gardiens de la corte della Munizion, pour les Dix, un mémoire d'une page : le grenier vend juste, paie son loyer, et pourrait tenir une réserve des pauvres.",
+            "C.3 ; V.3",
+            "P.2",
+            "Chiara",
+            "granaio-della-munizion",
+            "Le mémoire porté.",
+            "prévue",
+            "10 avril 1525",
+            "",
+            "Avant la moisson."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Stratégie et alternatives",
+      "colonnes": [
+        "Fin",
+        "Approche",
+        "Pourquoi",
+        "Alternative",
+        "Changer si",
+        "Moyens engagés"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Le grenier des pauvres (C.1-C.3)",
+            "Les boulangers d'abord, la preuve en chiffres ensuite, la charité pour bouclier, les Dix pour autorité.",
+            "Je n'ai pas l'argent de Zanchi ; j'ai la confiance des boulangers et le toit des Dix. Un grenier qui nourrit les pauvres est plus dur à absorber qu'un grenier qui gagne.",
+            "S'associer à Zanchi pour le Carême, chacune ses boulangers, plutôt que de s'épuiser à se battre.",
+            "Les boulangers passent chez Zanchi malgré l'accord, ou les Dix réclament le loyer en hausse.",
+            "Ma caisse, mes gages, le grenier, ma boulangerie."
+          ]
+        },
+        {
+          "cellules": [
+            "Ne dépendre d'aucun patron",
+            "Ne pas prendre l'argent d'un seul marchand pour la réserve.",
+            "Celui qui paie la réserve la vend quand il veut.",
+            "Accepter une avance d'un bienfaiteur pieux, sans droit sur le grain.",
+            "La famine arrive avant la réserve.",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Moyens disponibles",
+      "colonnes": [
+        "Référence",
+        "Nature",
+        "Accès réel",
+        "Quantité ou portée",
+        "Limites",
+        "Provenance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "M.1",
+            "Argent comptant",
+            "En caisse.",
+            "Selon maisons.json casa-bembo-granai (or) ; 40 ducats mis de côté pour le froment.",
+            "Ne fait pas une réserve.",
+            "maisons.json casa-bembo-granai ; actes.json cycle-20261115-acte-chiara-accord"
+          ]
+        },
+        {
+          "cellules": [
+            "M.2",
+            "Gages de gérante",
+            "Chaque mois.",
+            "6 ducats et demi le mois.",
+            "Tiennent à la gérance des Dix.",
+            "joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.3",
+            "Le grenier de la corte della Munizion",
+            "Je le gère.",
+            "Un grenier de Santa Croce ; loyer 27 ducats l'an.",
+            "Murs et sol aux Dix.",
+            "lieux.json granaio-della-munizion ; joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.4",
+            "Ma boulangerie et ma place de quai",
+            "À moi, tenue par d'autres ; quai sur le sol De Medici.",
+            "Un four ; une place de quai.",
+            "Le quai dépend du bail De Medici.",
+            "lieux.json forno-rio-tera-dei-magazzini ; relations.json quantumleap↔bassthewhale"
+          ]
+        },
+        {
+          "cellules": [
+            "M.5",
+            "Ma maison d'artisan",
+            "Louée au comptoir.",
+            "17 ducats et demi l'an ; renouvellement proposé à 19 ducats pour trois ans.",
+            "À décider.",
+            "joueur.md ; actes.json cycle-20261115-acte-italia-baux"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Trous de préparation",
+      "colonnes": [
+        "Trou",
+        "Catégorie",
+        "Ce qui en dépend",
+        "Traitement",
+        "Qui",
+        "Échéance",
+        "État",
+        "Résultat"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "T.1 — Qui, aux Biave ou chez les Dix, lit le mémoire d'une gérante",
+            "chercher",
+            "C.3 ; V.2",
+            "Par les gardiens de la Munizion.",
+            "Chiara",
+            "1er avril 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.2 — Combien de grain manquera, et quand",
+            "chercher",
+            "C.3 ; V.5",
+            "P.3.",
+            "Chiara",
+            "9 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.3 — Une chapelle qui distribuerait le pain",
+            "obtenir",
+            "C.4",
+            "P.4 ; l'issue est à elle.",
+            "Chiara",
+            "15 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.4 — Qui a emporté le grain de la première barque",
+            "chercher",
+            "V.1",
+            "Zen, la riva du Rialto.",
+            "Chiara",
+            "3 mars 1525",
+            "ouvert",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Connaissances et croyances",
+      "colonnes": [
+        "Sujet",
+        "Ce que je crois",
+        "Source reçue",
+        "Ce que j’ignore",
+        "Référence de réalité"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Sofia Zanchi",
+            "Elle veut la farine de tout San Polo ; elle a le grenier du comptoir et plus d'argent.",
+            "Les quais ; ce que disent les boulangers.",
+            "Combien elle a engagé sur le grain de ce mois, et quand.",
+            "intentions.json ; gamingpatrizio"
+          ]
+        },
+        {
+          "cellules": [
+            "Les boulangers de San Polo",
+            "Ils achètent chez moi parce que je vends juste et livre à l'heure ; ils ne partiront que pour un meilleur prix.",
+            "Vingt ans de quais.",
+            "Ce que Zanchi leur a promis.",
+            "fil 1525.3.1"
+          ]
+        },
+        {
+          "cellules": [
+            "Le froment de Terre Ferme",
+            "Les barques sont attendues cette semaine ; depuis Pavie le grain viendra moins.",
+            "Zen ; la riva.",
+            "Combien de barques viendront avant la moisson.",
+            "evenements.json cycle-20261115-barque-froment"
+          ]
+        },
+        {
+          "cellules": [
+            "La religieuse de la Pergamena",
+            "On dit qu'elle nourrit trente pauvres au Carême et qu'elle compte comme un notaire.",
+            "Bruit de Dorsoduro — hypothèse.",
+            "Son nom, ses moyens, si elle a déjà un fournisseur.",
+            "divine-economist"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Résultats et révisions",
+      "colonnes": [
+        "Date",
+        "Fait ou découverte",
+        "Preuve",
+        "Ce que je change",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "2 mars 1525",
+            "Adoption de l'affaire : le grenier des pauvres de San Polo.",
+            "Accord de Carême proposé le 1er mars ; première barque attendue ce matin.",
+            "L'accord de Carême n'est plus une fin mais le premier anneau ; je compte pour les Dix et je cherche une chapelle et une prévision.",
+            "C.1 ; C.2 ; C.3 ; C.4 ; P.1-P.5"
+          ]
+        }
+      ]
+    }
+  ]
+}

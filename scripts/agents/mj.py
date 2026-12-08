@@ -278,7 +278,7 @@ def appeler_mj(de, mot, verbe, modele=None, minutes=MINUTES, refs=None,
     monde_cle = str(uuid.uuid5(SEL, os.path.normcase(os.path.dirname(ETAT))))
     session = identifiant_de_session(responsable)
     with file_mj.attendre(session) as ticket:
-        with file_mj.attendre("monde-" + monde_cle):
+        with (__import__("contextlib").nullcontext() if verbe == "SCENE_CYCLE_STRATEGIQUE" and os.environ.get("LE_CONSEIL_SCENES_PARALLELES") == "1" else file_mj.attendre("monde-" + monde_cle)):  # files de scenes disjointes (lancer_cycle)
             if refs is not None and verbe == "JOUEUR":
                 if not _filtrer_actions_refs(_actions_en_attente(de), refs):
                     return ""  # la ref a déjà été traitée, ne rejoue pas le message

@@ -1,0 +1,394 @@
+{
+  "_": "Les journées des dix citoyens du pilote, mars 1525 (jour vers 6 h 30, nuit vers 18 h ; Carême). Une bande = {de, a, salle} en minutes 0-1439. Les salles sont des ids de chemins.json : un id de sestiere y désigne son campo principal ; trois postes sont des bâtiments de lieux.json (ufficio-dei-cinque-savi, locanda-della-misericordia, granaio-della-munizion) et le Rialto (ponte-di-rialto). INVENTÉ ET DÉCLARÉ : tous les horaires, les logements de Matteo Foscari (Santa Croce) et du comptoir des Principautés (Dorsoduro). Fichier technique, hors docs/schema.md.",
+  "peremption_minutes": 240,
+  "modeles": {
+    "patron": {
+      "nom": "La journée d'un possédant",
+      "bandes": [
+        {
+          "de": 0,
+          "a": 390,
+          "salle": "@dortoir",
+          "pourquoi": "le sommeil"
+        },
+        {
+          "de": 390,
+          "a": 480,
+          "salle": "@dortoir",
+          "pourquoi": "la messe basse, le lever, les lettres"
+        },
+        {
+          "de": 480,
+          "a": 720,
+          "salle": "@poste",
+          "pourquoi": "les affaires, les visites, le notaire"
+        },
+        {
+          "de": 720,
+          "a": 840,
+          "salle": "@dortoir",
+          "pourquoi": "le dîner de Carême"
+        },
+        {
+          "de": 840,
+          "a": 1080,
+          "salle": "@poste",
+          "pourquoi": "les affaires de l'après-midi"
+        },
+        {
+          "de": 1080,
+          "a": 1440,
+          "salle": "@dortoir",
+          "pourquoi": "le souper, les comptes, le lit"
+        }
+      ]
+    },
+    "marchand": {
+      "nom": "La journée d'un marchand",
+      "bandes": [
+        {
+          "de": 0,
+          "a": 360,
+          "salle": "@dortoir",
+          "pourquoi": "le sommeil"
+        },
+        {
+          "de": 360,
+          "a": 420,
+          "salle": "@dortoir",
+          "pourquoi": "le lever"
+        },
+        {
+          "de": 420,
+          "a": 720,
+          "salle": "@poste",
+          "ferme": true,
+          "pourquoi": "la marchandise, les livraisons, le comptoir"
+        },
+        {
+          "de": 720,
+          "a": 810,
+          "salle": "@poste",
+          "pourquoi": "le dîner"
+        },
+        {
+          "de": 810,
+          "a": 1080,
+          "salle": "@poste",
+          "pourquoi": "les comptes, les visites"
+        },
+        {
+          "de": 1080,
+          "a": 1440,
+          "salle": "@dortoir",
+          "pourquoi": "le souper, le lit"
+        }
+      ]
+    },
+    "ouvrier": {
+      "nom": "La journée d'un maître d'ouvrage",
+      "bandes": [
+        {
+          "de": 0,
+          "a": 360,
+          "salle": "@dortoir",
+          "pourquoi": "le sommeil"
+        },
+        {
+          "de": 360,
+          "a": 390,
+          "salle": "@dortoir",
+          "pourquoi": "la Marangona sonne, on descend"
+        },
+        {
+          "de": 390,
+          "a": 720,
+          "salle": "@poste",
+          "ferme": true,
+          "pourquoi": "l'ouvrage"
+        },
+        {
+          "de": 720,
+          "a": 780,
+          "salle": "@poste",
+          "pourquoi": "le pain et l'oignon"
+        },
+        {
+          "de": 780,
+          "a": 1050,
+          "salle": "@poste",
+          "ferme": true,
+          "pourquoi": "l'ouvrage, jusqu'à la cloche"
+        },
+        {
+          "de": 1050,
+          "a": 1440,
+          "salle": "@dortoir",
+          "pourquoi": "la soupe, le lit"
+        }
+      ]
+    },
+    "artiste": {
+      "nom": "La journée d'une diariste",
+      "bandes": [
+        {
+          "de": 0,
+          "a": 420,
+          "salle": "@dortoir",
+          "pourquoi": "le sommeil, tard venu"
+        },
+        {
+          "de": 420,
+          "a": 660,
+          "salle": "@poste",
+          "pourquoi": "les registres de la loge"
+        },
+        {
+          "de": 660,
+          "a": 900,
+          "salle": "@ailleurs",
+          "pourquoi": "le Rialto, les marches, les oreilles"
+        },
+        {
+          "de": 900,
+          "a": 1440,
+          "salle": "@dortoir",
+          "pourquoi": "l'écriture à la chandelle"
+        }
+      ]
+    },
+    "aubergiste": {
+      "nom": "La journée d'un aubergiste",
+      "bandes": [
+        {
+          "de": 0,
+          "a": 60,
+          "salle": "@poste",
+          "pourquoi": "les derniers buveurs"
+        },
+        {
+          "de": 60,
+          "a": 480,
+          "salle": "@dortoir",
+          "pourquoi": "le sommeil"
+        },
+        {
+          "de": 480,
+          "a": 600,
+          "salle": "@ailleurs",
+          "pourquoi": "le marché, le vin, le poisson de Carême"
+        },
+        {
+          "de": 600,
+          "a": 1440,
+          "salle": "@poste",
+          "pourquoi": "l'auberge, la salle, les lits"
+        }
+      ]
+    },
+    "batelier": {
+      "nom": "La journée d'un batelier",
+      "bandes": [
+        {
+          "de": 0,
+          "a": 330,
+          "salle": "@dortoir",
+          "pourquoi": "le sommeil"
+        },
+        {
+          "de": 330,
+          "a": 720,
+          "salle": "@poste",
+          "ferme": true,
+          "pourquoi": "les courses du matin"
+        },
+        {
+          "de": 720,
+          "a": 780,
+          "salle": "@poste",
+          "pourquoi": "le pain à la riva"
+        },
+        {
+          "de": 780,
+          "a": 1110,
+          "salle": "@ailleurs",
+          "pourquoi": "les courses sur le Canal Grande"
+        },
+        {
+          "de": 1110,
+          "a": 1440,
+          "salle": "@dortoir",
+          "pourquoi": "les barques amarrées, le lit"
+        }
+      ]
+    }
+  },
+  "gens": {
+    "italia": {
+      "modele": "patron",
+      "dortoir": {
+        "salle": "dorsoduro",
+        "lieu": "Le comptoir des Principautés, Dorsoduro, Venise"
+      },
+      "poste": {
+        "salle": "dorsoduro",
+        "lieu": "Le comptoir des Principautés, Dorsoduro, Venise"
+      }
+    },
+    "bassthewhale": {
+      "modele": "patron",
+      "dortoir": {
+        "salle": "dorsoduro",
+        "lieu": "Sa maison de marchand, Dorsoduro, Venise"
+      },
+      "poste": {
+        "salle": "san-marco",
+        "lieu": "Chez les notaires de San Marco, Venise"
+      }
+    },
+    "gamingpatrizio": {
+      "modele": "marchand",
+      "dortoir": {
+        "salle": "castello",
+        "lieu": "Sa maison de marchand, Castello, Venise"
+      },
+      "poste": {
+        "salle": "san-polo",
+        "lieu": "Ses boulangeries de San Polo, Venise"
+      }
+    },
+    "trade4fun": {
+      "modele": "marchand",
+      "dortoir": {
+        "salle": "dorsoduro",
+        "lieu": "Sa cabane de pêcheur, Dorsoduro, Venise"
+      },
+      "poste": {
+        "salle": "ufficio-dei-cinque-savi",
+        "lieu": "Le bureau de courtage de la calle dei Cinque Savi, San Polo, Venise"
+      }
+    },
+    "venicephotographer": {
+      "modele": "marchand",
+      "dortoir": {
+        "salle": "dorsoduro",
+        "lieu": "Sa cabane de pêcheur, Dorsoduro, Venise"
+      },
+      "poste": {
+        "salle": "san-polo",
+        "lieu": "L'entrepôt de la fondamenta del Traghetto, San Polo, Venise"
+      }
+    },
+    "dogelover88": {
+      "modele": "ouvrier",
+      "dortoir": {
+        "salle": "dorsoduro",
+        "lieu": "Sa cabane de pêcheur, Dorsoduro, Venise"
+      },
+      "poste": {
+        "salle": "dorsoduro",
+        "lieu": "La loge des maçons de la fondamenta della Fornace, Dorsoduro, Venise"
+      }
+    },
+    "rialto-diarist": {
+      "modele": "artiste",
+      "dortoir": {
+        "salle": "dorsoduro",
+        "lieu": "La loge des maçons de la fondamenta della Fornace, Dorsoduro, Venise"
+      },
+      "poste": {
+        "salle": "dorsoduro",
+        "lieu": "La loge des maçons de la fondamenta della Fornace, Dorsoduro, Venise"
+      },
+      "ailleurs": {
+        "salle": "ponte-di-rialto",
+        "lieu": "Le Rialto, Venise"
+      }
+    },
+    "venicehustler": {
+      "modele": "aubergiste",
+      "dortoir": {
+        "salle": "san-polo",
+        "lieu": "Sa cabane louée, San Polo, Venise"
+      },
+      "poste": {
+        "salle": "locanda-della-misericordia",
+        "lieu": "L'auberge de la calle de la Misericordia, Dorsoduro, Venise"
+      },
+      "ailleurs": {
+        "salle": "san-polo",
+        "lieu": "Le marché du Rialto, San Polo, Venise"
+      }
+    },
+    "gondola-assistant": {
+      "modele": "batelier",
+      "dortoir": {
+        "salle": "santa-croce",
+        "lieu": "Son logis près du traghetto, Santa Croce, Venise"
+      },
+      "poste": {
+        "salle": "santa-croce",
+        "lieu": "Le traghetto de Santa Croce, Venise"
+      },
+      "ailleurs": {
+        "salle": "ponte-di-rialto",
+        "lieu": "Sur le Canal Grande, vers le Rialto, Venise"
+      }
+    },
+    "quantumleap": {
+      "modele": "marchand",
+      "dortoir": {
+        "salle": "san-polo",
+        "lieu": "Sa maison d'artisan, San Polo, Venise"
+      },
+      "poste": {
+        "salle": "granaio-della-munizion",
+        "lieu": "Le grenier de la corte della Munizion, Santa Croce, Venise"
+      }
+    },
+    "divine-economist": {
+      "modele": "patron",
+      "dortoir": {
+        "salle": "dorsoduro",
+        "lieu": "La chapelle du sottoportego della Pergamena, Dorsoduro, Venise"
+      },
+      "poste": {
+        "salle": "dorsoduro",
+        "lieu": "La chapelle du sottoportego della Pergamena, Dorsoduro, Venise"
+      }
+    },
+    "market-prophet": {
+      "modele": "marchand",
+      "dortoir": {
+        "salle": "san-polo",
+        "lieu": "Sa chambre près du Rialto, San Polo, Venise"
+      },
+      "poste": {
+        "salle": "ponte-di-rialto",
+        "lieu": "Le Rialto, sous les portiques des changeurs, Venise"
+      }
+    },
+    "element-transmuter": {
+      "modele": "marchand",
+      "dortoir": {
+        "salle": "dorsoduro",
+        "lieu": "Sa cabane de la fondamenta del Leone Bianco, Dorsoduro, Venise"
+      },
+      "poste": {
+        "salle": "dorsoduro",
+        "lieu": "Sa cabane de la fondamenta del Leone Bianco, Dorsoduro, Venise"
+      }
+    },
+    "diplomatic-virtuoso": {
+      "modele": "patron",
+      "dortoir": {
+        "salle": "dorsoduro",
+        "lieu": "Sa maison de la riva dei Brentatori, Dorsoduro, Venise"
+      },
+      "poste": {
+        "salle": "palazzo-ducale",
+        "lieu": "Le Palais ducal, San Marco, Venise"
+      }
+    }
+  }
+}

@@ -1,0 +1,664 @@
+{
+  "id": "affaire-trade4fun",
+  "titre": "Les affaires de Niccolò Zen",
+  "sous_titre": "La bourse des nouvelles — faire du bureau des Cinque Savi l'endroit du Rialto où tout ce qui se sait se négocie",
+  "type": "affaire",
+  "tenu_par": "trade4fun",
+  "acteur_id": "trade4fun",
+  "prive": true,
+  "pages": [
+    "Une affaire durable par PNJ qui porte une stratégie. Plusieurs fins peuvent y coexister. Les catégories décrivent les dimensions à peindre, pas huit objectifs obligatoires. Ce cahier de simulation n’est pas la preuve d’un carnet physiquement fabriqué.",
+    "Je peux établir en préparation les détails ordinaires, personnes secondaires, objets, lieux, habitudes et ressources plausibles nécessaires à mon implantation, sans contredire le canon ni les faits acquis. Je marque chaque ajout comme peint. Un ajout conséquent doit avoir une provenance, des limites, des liens et des conséquences cohérents ; je ne fais pas surgir le moyen décisif qui efface mon problème. Un autre personnage reçoit sa fiche et sa propre session avant toute parole, décision ou action jouée.",
+    "Établi, peint, hypothèse, inconnu sont des statuts distincts. Peindre un état initial n’accomplit pas une action future. Fabriquer pendant le jeu exige matériaux, outils, compétence et durée ; une issue dépendant d’autrui reste ouverte. Mes croyances restent distinctes de la réalité, même si ma session contribue à préparer le monde.",
+    "Les adresses C.1, V.1, K.1 et P.1 sont locales à ce cahier. Ne pas inventer de numéro global ; utiliser les outils d’adressage si un contexte global est nécessaire. Les trous ci-dessous sont écrits par moi ; ils ne remplacent pas les trous calculés du graphe."
+  ],
+  "tables": [
+    {
+      "titre": "Ouverture",
+      "colonnes": [
+        "Champ",
+        "Contenu"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Porteur",
+            "trade4fun"
+          ]
+        },
+        {
+          "cellules": [
+            "Périmètre",
+            "Faire du bureau de courtage de la calle dei Cinque Savi la bourse des nouvelles du Rialto : un registre tenu chaque matin où s'inscrivent les barques attendues, les prix, les arrivées de voyageurs et les offres de sol et d'entrepôt, que les marchands paient pour lire et pour y inscrire — en gardant mon auberge et ma neutralité."
+          ]
+        },
+        {
+          "cellules": [
+            "État de préparation",
+            "Projet adopté le 2 mars 1525. Le 1er mars, six personnes sont venues me demander quelque chose : c'est déjà la bourse, sans registre. Le sol de l'auberge reste à défendre, mais il cesse d'être le but."
+          ]
+        },
+        {
+          "cellules": [
+            "Registre compagnon",
+            "registre-etats-trade4fun"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Dimensions à peindre",
+      "colonnes": [
+        "Catégorie",
+        "Ce que je pose",
+        "Statut",
+        "Source ou provenance",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "fins-et-doctrine",
+            "Celui par qui passent les contrats finit par savoir avant les autres ; celui qui sait avant les autres peut vendre la lecture au lieu de la donner. La bourse doit rester neutre : le jour où une maison la tient, elle ne vaut plus rien. Je défends mon auberge et ma neutralité.",
+            "peint",
+            "projets.md (ligne trade4fun) ; personnages.json (objectifs)",
+            "C.1 ; C.3 ; C.4"
+          ]
+        },
+        {
+          "cellules": [
+            "personnes-et-relations",
+            "Pietro Barozzi tient mon auberge et me rapporte ce que disent les voyageurs ; Matteo Foscari et Lorenzo Mocenigo sont des amis ; Marco Bianchi un confrère ; Antonio Sanudo calcule les prix de la place ; le comptoir possède le sol de l'auberge et le bureau, et je m'en méfie ; Caterina del Ponte aussi.",
+            "établi",
+            "relations.json (trade4fun → venicehustler 70, gondola-assistant 69, dogelover88 67, venicephotographer 52, market-prophet 66, italia -22, rialto-diarist -22)",
+            "V.1 ; V.5 ; V.6 ; K.2 ; K.3"
+          ]
+        },
+        {
+          "cellules": [
+            "pouvoir-et-acces",
+            "Popolano ; courtier qui fait écrire et témoigner les accords ; gérant du bureau des Cinque Savi au Rialto et d'un étal à Dorsoduro. Je connais beaucoup de monde et ne commande à personne.",
+            "établi",
+            "personnages.json (titre) ; lieux.json (ufficio-dei-cinque-savi, banco-calle-dei-notai tenus par trade4fun)",
+            "M.3"
+          ]
+        },
+        {
+          "cellules": [
+            "moyens-materiels",
+            "110 ducats en caisse, 20 de rentrées par lune ; l'auberge de la calle della Misericordia (murs à moi, sol au comptoir) ; ma cabane ; un étal à Castello sur le sol De Medici.",
+            "établi",
+            "maisons.json (casa-zen : or 110, revenus_lune 20) ; lieux.json",
+            "M.1 ; M.2"
+          ]
+        },
+        {
+          "cellules": [
+            "savoirs-et-secrets",
+            "Je sais qui a demandé quoi le 1er mars : Bianchi veut une parcelle de San Polo et un estimatif d'entrepôt, Foscari une place au traghetto de Santa Croce, Chiara Bembo les barques de froment, Lorenzo trois noms de voisins qui cherchent des maçons, Caterina del Ponte qui paie pour un renseignement. Chacun ne sait que sa propre demande.",
+            "établi",
+            "actes cycle-20261115-acte-marco-demande-zen, -acte-matteo-demande-place, -acte-chiara-accord, -acte-lorenzo-demandes, -acte-caterina-zen",
+            "K.4 ; Connaissances"
+          ]
+        },
+        {
+          "cellules": [
+            "engagements-et-temps",
+            "Réponse due à Matteo avant la Marangona du 2 mars ; écrit de Barozzi attendu sous trois jours (4 mars) ; réponse du comptoir et de Bass à mes demandes de bail non venue ; proposition du comptoir pour l'auberge (12 mois, dépôt 30, sans sous-location) à accepter ou non.",
+            "établi",
+            "paroles cycle-20261115-parole-zen-matteo ; acte cycle-20261115-acte-zen-demandes ; acte cycle-20261115-acte-italia-baux",
+            "P.1 à P.3"
+          ]
+        },
+        {
+          "cellules": [
+            "strategie-et-alternatives",
+            "Répondre à tous, inscrire tout, et vendre la lecture ; faire de chaque rival un abonné plutôt qu'un ennemi.",
+            "peint",
+            "ce cahier",
+            "Stratégie et alternatives"
+          ]
+        },
+        {
+          "cellules": [
+            "zones-a-peindre",
+            "Ce que les marchands de Terre Ferme paieraient pour lire ; ce que pense l'office de la Messetaria d'un registre payant ; qui est Marcantonio Barbaro pour le Rialto.",
+            "inconnu",
+            "à chercher",
+            "T.2 ; T.3 ; T.4"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🎯 États cibles",
+      "colonnes": [
+        "N°",
+        "L'état visé",
+        "Ce qui doit être vrai",
+        "La preuve",
+        "Jour dû",
+        "Importance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1",
+            "La table des nouvelles ouverte",
+            "Chaque matin avant la cloche du Rialto, au bureau des Cinque Savi, un registre tenu par mon commis porte les barques attendues, les prix du froment et du sel, les arrivées de voyageurs et les offres de sol et d'entrepôt ; on vient le lire.",
+            "Le registre tenu sans interruption depuis son premier matin ; une dizaine de lecteurs par jour.",
+            "Saint-Marc 1525 (25 avril)",
+            "1 — vital"
+          ]
+        },
+        {
+          "cellules": [
+            "C.2",
+            "Le toit assuré",
+            "L'auberge de la calle della Misericordia est à l'abri : sol racheté ou bail écrit d'au moins trois ans ; la gérance du bureau confirmée par écrit pour trois ans.",
+            "Actes signés avec le comptoir.",
+            "Saint-Michel 1525 (29 septembre)",
+            "1 — vital"
+          ]
+        },
+        {
+          "cellules": [
+            "C.3",
+            "Les abonnés",
+            "Au moins douze maisons — marchands de Terre Ferme, changeurs, boulangers — paient un ducat par mois pour lire et inscrire.",
+            "Le registre des abonnements.",
+            "Carnaval 1526",
+            "2 — stratégique"
+          ]
+        },
+        {
+          "cellules": [
+            "C.4",
+            "La neutralité tenue (ce que je défends)",
+            "Aucune maison — ni le comptoir, ni un patricien — ne peut se dire maîtresse de la table ; le comptoir et ses rivaux y lisent au même prix.",
+            "Liste des abonnés où figurent des maisons opposées.",
+            "Carnaval 1526",
+            "2 — stratégique"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🔒 Verrous",
+      "colonnes": [
+        "N°",
+        "Le verrou",
+        "Bloque",
+        "La preuve"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "V.1",
+            "Le comptoir possède le sol de l'auberge et les murs du bureau ; il me propose douze mois seulement, un dépôt de 30 ducats et pas de sous-location.",
+            "C.2 ; C.1",
+            "Acte cycle-20261115-acte-italia-baux ; lieux.json (ufficio-dei-cinque-savi, propriétaire italia) ; tenu par italia."
+          ]
+        },
+        {
+          "cellules": [
+            "V.2",
+            "Le comptoir est la maison des princes de la péninsule : ce qu'il entend, il le garde ou l'envoie dehors ; il voudra être le premier à savoir, pas un abonné parmi d'autres.",
+            "C.4 ; C.1",
+            "Mon jugement (relations.json trade4fun → italia -22) ; tenu par italia."
+          ]
+        },
+        {
+          "cellules": [
+            "V.3",
+            "Un patricien qui brigue une ambassade voudrait savoir ce que pense le Rialto et le faire sien ; on dit que Marcantonio Barbaro est de ceux-là.",
+            "C.4",
+            "Rumeur du Rialto (hypothèse) ; tenu par diplomatic-virtuoso."
+          ]
+        },
+        {
+          "cellules": [
+            "V.4",
+            "Un registre payant de nouvelles au Rialto peut passer pour un marché parallèle aux yeux de la Messetaria, et les nouvelles de l'Empereur intéressent les Dix.",
+            "C.1 ; C.3",
+            "Usage de la place ; tenu par le Consiglio dei Dieci et les offices du Rialto."
+          ]
+        },
+        {
+          "cellules": [
+            "V.5",
+            "Pietro Barozzi veut la ferme de l'auberge, payée en partie en nouvelles ; tant que je ne réponds pas, ma meilleure source attend.",
+            "C.1",
+            "Acte cycle-20261115-acte-pietro-ferme ; parole cycle-20261115-parole-zen-pietro ; tenu par venicehustler."
+          ]
+        },
+        {
+          "cellules": [
+            "V.6",
+            "Antonio Sanudo veut prouver ses tables en public : ce qu'il affiche gratis, je ne peux pas le vendre.",
+            "C.3",
+            "relations.json (trade4fun → market-prophet 66, « calculateur des prix ») ; tenu par market-prophet."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🗝️ Clefs",
+      "colonnes": [
+        "N°",
+        "La clef",
+        "Ouvre",
+        "Prix et limites"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "K.1",
+            "Faire du comptoir le premier abonné plutôt que le maître : lui offrir la lecture du registre en échange d'un bail de trois ans sur l'auberge et la gérance confirmée.",
+            "V.1 ; V.2 ; C.2",
+            "Prix : il lit tout le premier jour ; limite : il peut vouloir l'exclusivité, ce qui tue la bourse."
+          ]
+        },
+        {
+          "cellules": [
+            "K.2",
+            "Accepter la ferme de Barozzi avec la déduction en nouvelles qu'il propose : son écrit de chaque semaine devient la colonne des voyageurs.",
+            "V.5 ; C.1",
+            "Prix : une part du rendement de l'auberge pendant trois ans ; limite : le bail sous l'auberge peut être cassé par le comptoir, et la ferme avec."
+          ]
+        },
+        {
+          "cellules": [
+            "K.3",
+            "Afficher les tables de Sanudo au bureau, à son nom, en échange de mes registres de contrats : il gagne la preuve publique, je gagne les lecteurs.",
+            "V.6 ; C.1",
+            "Prix : mes registres ouverts à un calculateur ; limite : ce qui est affiché ne se vend plus, seule la primeur se vend."
+          ]
+        },
+        {
+          "cellules": [
+            "K.4",
+            "Répondre aux six demandes reçues et inscrire chacune au registre : chaque réponse rendue est une ligne de la bourse et une dette de gratitude.",
+            "C.1 ; C.3",
+            "Prix : du temps et le risque de dire à l'un ce que l'autre a demandé ; limite : je n'inscris rien de ce qu'on m'a confié sous le sceau."
+          ]
+        },
+        {
+          "cellules": [
+            "K.5",
+            "Se mettre en règle avec la Messetaria : payer le droit sur chaque contrat conclu par la table.",
+            "V.4",
+            "Prix : une part de chaque courtage ; limite : ne protège pas des Dix."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "⚔️ Actions",
+      "colonnes": [
+        "N°",
+        "L'action",
+        "Réalise",
+        "Dépend de",
+        "Qui",
+        "Où",
+        "La preuve",
+        "État",
+        "Jour dû",
+        "Jour fait",
+        "Note"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "P.1",
+            "Rendre à Matteo Foscari la réponse promise sur la troisième place du traghetto de Santa Croce : prix demandé, caution de la scuola.",
+            "K.4 ; C.1",
+            "",
+            "trade4fun",
+            "ufficio-dei-cinque-savi",
+            "Réponse donnée ; ligne inscrite au registre.",
+            "prévue",
+            "jeudi 2 mars 1525",
+            "",
+            "Avant la Marangona, comme promis."
+          ]
+        },
+        {
+          "cellules": [
+            "P.2",
+            "Répondre à Marco Bianchi, Chiara Bembo, Lorenzo Mocenigo et Caterina del Ponte, chacun sur sa demande, et ouvrir pour la première fois le registre des demandes du bureau.",
+            "K.4 ; C.1",
+            "",
+            "trade4fun",
+            "ufficio-dei-cinque-savi",
+            "Quatre réponses données ; registre ouvert.",
+            "prévue",
+            "samedi 4 mars 1525",
+            "",
+            "À Caterina : le bureau achète à la ligne ce qui se vérifie."
+          ]
+        },
+        {
+          "cellules": [
+            "P.3",
+            "Lire l'écrit de Pietro Barozzi sur les voyageurs et les acheteurs de sol, puis lui répondre sur la ferme.",
+            "K.2 ; C.1",
+            "L'écrit promis sous trois jours",
+            "trade4fun",
+            "locanda-della-misericordia",
+            "Écrit reçu ; réponse donnée à Barozzi (venicehustler).",
+            "prévue",
+            "dimanche 5 mars 1525",
+            "",
+            "Pas de ferme signée avant que le bail sous l'auberge soit relu."
+          ]
+        },
+        {
+          "cellules": [
+            "P.4",
+            "Répondre au comptoir sur l'auberge : contre-proposer trois ans au loyer actuel, dépôt de 30 accepté, et lui offrir la lecture de la table.",
+            "K.1 ; C.2",
+            "",
+            "trade4fun",
+            "dorsoduro",
+            "Contre-proposition remise ; réponse du comptoir (italia) attendue.",
+            "prévue",
+            "mercredi 8 mars 1525",
+            "",
+            "Le comptoir décide ; s'il tient douze mois, je signe douze mois."
+          ]
+        },
+        {
+          "cellules": [
+            "P.5",
+            "Aller trouver Antonio Sanudo au Rialto : lui proposer d'afficher ses prix au bureau chaque lundi, à son nom.",
+            "K.3 ; C.1",
+            "",
+            "trade4fun",
+            "san-polo",
+            "Proposition faite ; réponse de Sanudo (market-prophet) attendue.",
+            "prévue",
+            "lundi 6 mars 1525",
+            "",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "P.6",
+            "Premier matin de la table : registre lu à voix haute à l'ouverture du bureau, avant la cloche du Rialto.",
+            "C.1",
+            "P.2 ; P.3 ; P.5",
+            "trade4fun et son commis",
+            "ufficio-dei-cinque-savi",
+            "Registre du premier matin.",
+            "prévue",
+            "lundi 20 mars 1525",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Stratégie et alternatives",
+      "colonnes": [
+        "Fin",
+        "Approche",
+        "Pourquoi",
+        "Alternative",
+        "Changer si",
+        "Moyens engagés"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1 — La table des nouvelles",
+            "Tenir chaque matin un registre de ce qui se demande et se sait, nourri par Barozzi, Sanudo et les demandes reçues.",
+            "On vient déjà me demander ; il suffit d'écrire et de faire payer la lecture.",
+            "Vendre des billets à la main, à chaque marchand, sans registre ouvert.",
+            "Si le comptoir menace de reprendre le bureau.",
+            "Un commis ; mon temps."
+          ]
+        },
+        {
+          "cellules": [
+            "C.2 — Le toit",
+            "Échanger la lecture de la table contre un bail long.",
+            "Le comptoir veut savoir ; je n'ai que ça à lui donner qu'il n'a pas.",
+            "Signer douze mois et racheter le sol plus tard.",
+            "Si le comptoir exige l'exclusivité de la table.",
+            "Le dépôt de 30 ducats."
+          ]
+        },
+        {
+          "cellules": [
+            "C.4 — La neutralité",
+            "Faire payer tout le monde au même prix.",
+            "Une bourse tenue par une maison est un espion ; une bourse neutre est une place.",
+            "Se donner à un patron (le comptoir) contre protection.",
+            "Si un abonné exige qu'on taise une nouvelle.",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Moyens disponibles",
+      "colonnes": [
+        "Référence",
+        "Nature",
+        "Accès réel",
+        "Quantité ou portée",
+        "Limites",
+        "Provenance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "M.1",
+            "Caisse",
+            "La mienne.",
+            "110 ducats ; 20 de rentrées par lune.",
+            "30 iront en dépôt au comptoir si je signe.",
+            "maisons.json (casa-zen)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.2",
+            "L'auberge de la calle della Misericordia",
+            "Murs à moi ; sol au comptoir.",
+            "Une auberge que tient Pietro Barozzi.",
+            "Bail du sol proposé à douze mois, sans sous-location.",
+            "lieux.json (locanda-della-misericordia) ; acte cycle-20261115-acte-italia-baux"
+          ]
+        },
+        {
+          "cellules": [
+            "M.3",
+            "Le bureau des Cinque Savi",
+            "Gérant.",
+            "Un office au Rialto.",
+            "Au comptoir, qui peut me le reprendre.",
+            "lieux.json (ufficio-dei-cinque-savi)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.4",
+            "Mes gens et mes connaissances",
+            "Amitiés.",
+            "Barozzi, Foscari, Mocenigo, Bianchi, Bembo ; plus de cent noms du Rialto.",
+            "Ils me confient leurs demandes, pas leurs secrets.",
+            "relations.json (source trade4fun)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.5",
+            "Étals",
+            "Propriétaire à Castello ; gérant à Dorsoduro.",
+            "Deux étals.",
+            "Sol de Castello relevé de 5 à 6 ducats par Bass.",
+            "lieux.json (banco-fondamenta-san-domenego, banco-calle-dei-notai) ; acte cycle-20261115-acte-bass-hausse-zen"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Trous de préparation",
+      "colonnes": [
+        "Trou",
+        "Catégorie",
+        "Ce qui en dépend",
+        "Traitement",
+        "Qui",
+        "Échéance",
+        "État",
+        "Résultat"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "T.1 — Le texte du bail sous l'auberge : le comptoir peut-il casser une sous-location ?",
+            "chercher",
+            "C.2 ; K.2",
+            "Relire l'acte chez le notaire qui l'a passé.",
+            "trade4fun",
+            "samedi 4 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.2 — Ce que les marchands de Terre Ferme paieraient pour lire",
+            "chercher",
+            "C.3",
+            "Le demander à trois d'entre eux au bureau.",
+            "trade4fun",
+            "samedi 18 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.3 — Ce qu'en dira la Messetaria",
+            "chercher",
+            "V.4",
+            "Demander à un courtier ancien comment l'office traite les registres.",
+            "trade4fun",
+            "samedi 18 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.4 — Qui est Marcantonio Barbaro pour le Rialto, et qui lui rapporte",
+            "chercher",
+            "V.3 ; C.4",
+            "Écouter au bureau.",
+            "trade4fun",
+            "Saint-Marc 1525 (25 avril)",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.5 — Le commis qui tiendra le registre",
+            "définir",
+            "C.1",
+            "Choisir parmi mes employés un homme qui sait écrire vite.",
+            "trade4fun",
+            "samedi 18 mars 1525",
+            "ouvert",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Connaissances et croyances",
+      "colonnes": [
+        "Sujet",
+        "Ce que je crois",
+        "Source reçue",
+        "Ce que j’ignore",
+        "Référence de réalité"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Le comptoir",
+            "Il possède le sol de l'auberge et de ma cabane ; un propriétaire qui sent qu'on tient à un lieu monte le prix ; il m'offre douze mois.",
+            "Sa proposition du 1er mars.",
+            "S'il tient lui-même une plume qui écrit les nouvelles.",
+            "acte cycle-20261115-acte-italia-baux ; acte cycle-20261115-acte-italia-scrivano (inconnu de moi)"
+          ]
+        },
+        {
+          "cellules": [
+            "Pietro Barozzi",
+            "Il tient l'auberge mieux que moi et me rapporte ce qu'il entend des voyageurs.",
+            "Des années de service.",
+            "Ce qu'il veut pour lui au-delà de la ferme.",
+            "relations.json (trade4fun → venicehustler 70)"
+          ]
+        },
+        {
+          "cellules": [
+            "Bass De Medici",
+            "Un bailleur raisonnable : il ne m'a relevé que d'un ducat, avec un mot de bonne foi.",
+            "Son acte du 1er mars.",
+            "Pourquoi il relève tout le monde le même jour.",
+            "acte cycle-20261115-acte-bass-hausse-zen"
+          ]
+        },
+        {
+          "cellules": [
+            "Le bureau",
+            "On y voit passer avant les autres qui achète et qui vend dans le quartier.",
+            "Mes années de courtage.",
+            "",
+            "lieux.json (ufficio-dei-cinque-savi)"
+          ]
+        },
+        {
+          "cellules": [
+            "Pavie",
+            "Les marchands de Terre Ferme ont peur pour leurs marchandises et cherchent des entrepôts à Venise.",
+            "Le Rialto.",
+            "Combien viendront.",
+            "monde.json (phase après-pavie)"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Résultats et révisions",
+      "colonnes": [
+        "Date",
+        "Fait ou découverte",
+        "Preuve",
+        "Ce que je change",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "2 mars 1525",
+            "Adoption du projet : la bourse des nouvelles. Le 1er mars, j'ai demandé au comptoir le prix du sol ou neuf ans de bail, à Bass une prolongation, chargé Barozzi d'écrire sous trois jours, lancé le relevé des marchands en quête d'entrepôt. En retour, le comptoir m'offre douze mois sans sous-location ; Bianchi, Foscari, Bembo, Mocenigo et Caterina del Ponte sont venus me demander quelque chose.",
+            "actes cycle-20261115-acte-zen-demandes, -acte-italia-baux, -acte-marco-demande-zen, -acte-matteo-demande-place, -acte-chiara-accord, -acte-lorenzo-demandes, -acte-caterina-zen, -acte-pietro-ferme",
+            "Les demandes deviennent la matière de la bourse ; le bail de l'auberge devient une monnaie d'échange contre la lecture de la table.",
+            "C.1 ; C.2 ; C.3 ; C.4 ; P.1 à P.6"
+          ]
+        }
+      ]
+    }
+  ]
+}

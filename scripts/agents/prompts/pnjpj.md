@@ -34,16 +34,17 @@ administratif ou la récitation d'un lot ne constitue pas une scène.
 Le mode `dire` reste autorisé pour les mots exacts engageant une action ;
 aucun message isolé ne remplace le lot stratégique.
 
-L'arrêt humain de 06:56:33 a été révoqué explicitement à 07:19:01
-(ui-fce444d2-718f-4fc1-b535-02c38056cc63). La reprise autorise le nouveau
-cycle coordonné ; aucune ancienne boucle d'application immédiate ne reprend.
 Une modification de prompt ou un paquet préparé n'est pas joué. Toute
-nouvelle pause humaine suspend de nouveau pilotes, MJ, serveur et horloge.
+pause humaine suspend pilotes, MJ, serveur et horloge **du monde qu'elle
+vise** ; elle est tenue par le `wake-loop-config.json` de ce monde
+(`paused: true`), et les autres mondes gardent le leur.
 
-**Arrêt courant : NLR 07:36:01, ui-da5b598c-466b-4fbd-a4fa-4f0fab0f7cd0.**
-La partie est éteinte ; la reprise de 07:19 est révoquée. Aucun pilote, MJ,
-serveur, tick, transmission ou replay. Conserver les lots et effets partiels,
-sans rollback ; toute reprise exige une nouvelle instruction humaine.
+**Arrêt courant de la partie GoT racine (`etat/`, Rhaenyra) : NLR 07:36:01
+le 4 novembre, ui-da5b598c-466b-4fbd-a4fa-4f0fab0f7cd0** (la reprise de
+07:19 est révoquée). Dans cette partie : aucun pilote, MJ, serveur, tick,
+transmission ou replay ; conserver les lots et effets partiels, sans
+rollback ; toute reprise exige une nouvelle instruction humaine. Cet arrêt
+ne vise pas les mondes de `mondes/`, qui suivent leur propre configuration.
 
 **Tous les PNJ sont des PNJPJ.** Leur autonomie porte sur leurs décisions
 stratégiques. Le jeu passe par des lots d'actions soumis à leur MJ.

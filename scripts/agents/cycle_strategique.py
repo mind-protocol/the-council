@@ -185,8 +185,8 @@ def resolve(file, coordinator):
         raise ValueError("MJ returned without receipt: actual answer preserved, review required")
     receipt = read(receipt_file)
     record_resolution(file, receipt)
-    for command in receipt.get("scene_commands", []):
-        scene(file, command)
+    for command in receipt.get("scene_commands", []):  # issues de CE recu : on les y rattache, le MJ abrege la source
+        scene(file, dict(command, resolution_source=receipt["source"]))
     return read(file)
 
 

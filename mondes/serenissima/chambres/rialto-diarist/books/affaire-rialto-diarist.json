@@ -1,0 +1,656 @@
+{
+  "id": "affaire-rialto-diarist",
+  "titre": "Les affaires de Caterina del Ponte",
+  "sous_titre": "La chronique de Dorsoduro — écrire qui bâtit et qui tombe, et la faire lire : un livre qui circule, un imprimeur, un patron",
+  "type": "affaire",
+  "tenu_par": "rialto-diarist",
+  "acteur_id": "rialto-diarist",
+  "prive": true,
+  "pages": [
+    "Une affaire durable par PNJ qui porte une stratégie. Plusieurs fins peuvent y coexister. Les catégories décrivent les dimensions à peindre, pas huit objectifs obligatoires. Ce cahier de simulation n’est pas la preuve d’un carnet physiquement fabriqué.",
+    "Je peux établir en préparation les détails ordinaires, personnes secondaires, objets, lieux, habitudes et ressources plausibles nécessaires à mon implantation, sans contredire le canon ni les faits acquis. Je marque chaque ajout comme peint. Un ajout conséquent doit avoir une provenance, des limites, des liens et des conséquences cohérents ; je ne fais pas surgir le moyen décisif qui efface mon problème. Un autre personnage reçoit sa fiche et sa propre session avant toute parole, décision ou action jouée.",
+    "Établi, peint, hypothèse, inconnu sont des statuts distincts. Peindre un état initial n’accomplit pas une action future. Fabriquer pendant le jeu exige matériaux, outils, compétence et durée ; une issue dépendant d’autrui reste ouverte. Mes croyances restent distinctes de la réalité, même si ma session contribue à préparer le monde.",
+    "Les adresses C.1, V.1, K.1 et P.1 sont locales à ce cahier. Ne pas inventer de numéro global ; utiliser les outils d’adressage si un contexte global est nécessaire. Les trous ci-dessous sont écrits par moi ; ils ne remplacent pas les trous calculés du graphe."
+  ],
+  "tables": [
+    {
+      "titre": "Ouverture",
+      "colonnes": [
+        "Champ",
+        "Contenu"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Porteur",
+            "rialto-diarist"
+          ]
+        },
+        {
+          "cellules": [
+            "Périmètre",
+            "Écrire la chronique de Dorsoduro — qui bâtit, qui achète, qui tombe, depuis la Saint-Martin — et la faire lire : des copies qui circulent chez les marchands, puis un imprimeur, et un patron qui paie sans acheter le droit de rayer une page."
+          ]
+        },
+        {
+          "cellules": [
+            "État de préparation",
+            "Projet adopté le 2 mars 1525. Vendre le carnet des devis au plus offrant n'est plus le but : c'est le moyen de garder la chambre jusqu'à ce que la chronique trouve son patron. Le reste — la bourse vide, le loyer — se règle par ce seul moyen ou ne se règle pas."
+          ]
+        },
+        {
+          "cellules": [
+            "Registre compagnon",
+            "registre-etats-rialto-diarist"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Dimensions à peindre",
+      "colonnes": [
+        "Catégorie",
+        "Ce que je pose",
+        "Statut",
+        "Source ou provenance",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "fins-et-doctrine",
+            "Les devis disent avant tout le monde qui monte et qui tombe ; un journal qu'on garde pour soi ne vaut que ce qu'on le vend, une chronique qu'on lit fait la réputation de qui l'écrit. Je défends ma voix et mon indépendance : aucun patron n'achète le droit de rayer.",
+            "peint",
+            "projets.md (ligne rialto-diarist) ; personnages.json (objectifs)",
+            "C.1 ; C.3 ; C.4"
+          ]
+        },
+        {
+          "cellules": [
+            "personnes-et-relations",
+            "Lorenzo Mocenigo me loge à la loge et me fait confiance ; le comptoir possède la loge ; Niccolò Zen, je m'en méfie. Je ne connais personne d'autre qui compte, sinon de vue et de nom.",
+            "établi",
+            "relations.json (rialto-diarist → dogelover88 63, italia 6, trade4fun -22) ; joueur.md (connus)",
+            "V.2 ; V.4"
+          ]
+        },
+        {
+          "cellules": [
+            "pouvoir-et-acces",
+            "Aucun rang ; une place à la loge et l'œil sur ses registres ; une chambre dans un palazzo de Dorsoduro dont les murs sont aux Dix et que je ne paie plus que de promesses.",
+            "établi",
+            "joueur.md ; relations.json (rialto-diarist → consigliodeidieci, « propriétaire des murs »)",
+            "V.1"
+          ]
+        },
+        {
+          "cellules": [
+            "moyens-materiels",
+            "Moins d'un ducat ; le journal, le carnet de la veille, les copies des devis de la loge depuis la Saint-Martin en cours de mise au propre.",
+            "établi",
+            "maisons.json (casa-del-ponte : or 1, revenus_lune 2) ; intentions.json (caterina-carnet)",
+            "M.1 ; M.2 ; M.3"
+          ]
+        },
+        {
+          "cellules": [
+            "savoirs-et-secrets",
+            "J'ai lu les devis de la loge depuis la Saint-Martin : qui a commandé, où, pour combien. J'étais sur le seuil quand le clerc de De Medici a porté le pli au comptoir, devant Lorenzo. Je ne sais ni ce que disait le pli, ni ce que le comptoir a offert.",
+            "établi",
+            "projets.md (secrets qui circulent) ; fil du 1er mars (loge, 10h02)",
+            "M.2 ; Connaissances"
+          ]
+        },
+        {
+          "cellules": [
+            "engagements-et-temps",
+            "Dix ducats d'avance demandés à Lorenzo le 1er mars au soir, sans réponse ; question posée à Zen sur qui paie ce genre de renseignement, sans réponse ; chambre perdue si rien ne rentre avant la fin de mars.",
+            "établi",
+            "actes cycle-20261115-acte-caterina-avance, -acte-caterina-zen ; flux du 1er mars",
+            "P.1 ; P.2"
+          ]
+        },
+        {
+          "cellules": [
+            "strategie-et-alternatives",
+            "Vendre le moins possible pour vivre, écrire le plus possible pour durer ; un patron qui paie la chronique entière plutôt qu'un acheteur qui paie une page.",
+            "peint",
+            "ce cahier",
+            "Stratégie et alternatives"
+          ]
+        },
+        {
+          "cellules": [
+            "zones-a-peindre",
+            "Qui tient l'imprimerie de San Giovanni Evangelista ; ce que coûte un in-quarto de quarante feuillets ; qui garde la chapelle de la Pergamena.",
+            "inconnu",
+            "à chercher",
+            "T.2 ; T.3 ; T.4"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🎯 États cibles",
+      "colonnes": [
+        "N°",
+        "L'état visé",
+        "Ce qui doit être vrai",
+        "La preuve",
+        "Jour dû",
+        "Importance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1",
+            "Le premier cahier de la chronique",
+            "Un cahier au propre de quarante feuillets, « Chronique de Dorsoduro, de la Saint-Martin aux Cendres », raconte qui a bâti, commandé, acheté et perdu dans le sestiere.",
+            "Le cahier achevé, cousu.",
+            "Pâques 1525 (16 avril)",
+            "1 — vital"
+          ]
+        },
+        {
+          "cellules": [
+            "C.2",
+            "Un patron",
+            "Une pension écrite d'au moins deux ducats le mois, ou le gîte assuré, payée par le comptoir, une religieuse ou un marchand, contre la chronique et non contre mon silence.",
+            "L'engagement écrit du patron.",
+            "Saint-Jean 1525 (24 juin)",
+            "1 — vital"
+          ]
+        },
+        {
+          "cellules": [
+            "C.3",
+            "La chronique lue",
+            "Douze copies circulent chez des marchands et des confréries, ou cent exemplaires sortent d'une imprimerie.",
+            "Copies placées, ou le privilège et le tirage.",
+            "Carnaval 1526",
+            "2 — stratégique"
+          ]
+        },
+        {
+          "cellules": [
+            "C.4",
+            "Ma voix et mon toit (ce que je défends)",
+            "La chambre est payée jusqu'à la Saint-Michel, et aucun contrat ne donne à qui me paie le droit de rayer une page.",
+            "Quittance du loyer ; la clause écrite.",
+            "vendredi 31 mars 1525",
+            "1 — vital"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🔒 Verrous",
+      "colonnes": [
+        "N°",
+        "Le verrou",
+        "Bloque",
+        "La preuve"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "V.1",
+            "Moins d'un ducat et une chambre perdue si rien ne rentre avant la fin de mars ; sans toit, pas de chandelle, pas d'écriture.",
+            "C.4 ; C.1",
+            "maisons.json (casa-del-ponte : or 1) ; flux du 1er mars ; les murs sont au Consiglio dei Dieci."
+          ]
+        },
+        {
+          "cellules": [
+            "V.2",
+            "Mes sources sont les registres de la loge, et c'est Lorenzo qui les tient ; il n'a pas mis la main à sa bourse et peut fermer les registres.",
+            "C.1 ; C.4",
+            "Fil du 1er mars (arrière-salle, 16h45) ; acte cycle-20261115-acte-caterina-avance ; tenu par dogelover88."
+          ]
+        },
+        {
+          "cellules": [
+            "V.3",
+            "Imprimer à Venise demande un imprimeur qui accepte un livre sur des vivants et, pour être protégé, un privilège du Collegio ; ce qui touche les affaires de l'État intéresse les Dix.",
+            "C.3",
+            "Usage de la République ; tenu par le Consiglio dei Dieci et l'imprimeur, que je ne connais pas."
+          ]
+        },
+        {
+          "cellules": [
+            "V.4",
+            "Le comptoir, premier patron possible, possède la loge que je décris et se dispute avec De Medici : il voudra acheter mes pages sur la loge, et peut-être mon silence sur le reste.",
+            "C.2 ; C.4",
+            "acte cycle-20261115-acte-italia-offre-sol (inconnu de moi) ; croyance (intentions.json) ; tenu par italia."
+          ]
+        },
+        {
+          "cellules": [
+            "V.5",
+            "Tous ceux dont j'écris les affaires peuvent me fermer leurs portes — et Bass De Medici le premier, si la chronique raconte le pli qu'il a fait porter au comptoir le jour des baux.",
+            "C.3",
+            "Projets.md (menace) ; tenu par bassthewhale et les autres."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🗝️ Clefs",
+      "colonnes": [
+        "N°",
+        "La clef",
+        "Ouvre",
+        "Prix et limites"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "K.1",
+            "Vendre au comptoir le carnet des devis pour 15 ducats et la chambre assurée jusqu'à la Saint-Michel — le carnet, pas la chronique.",
+            "V.1 ; C.4",
+            "Prix : le comptoir lit avant les autres ce que la loge a fait ; limite : Lorenzo peut le prendre pour une trahison."
+          ]
+        },
+        {
+          "cellules": [
+            "K.2",
+            "Offrir à Lorenzo, au lieu de dix ducats, d'écrire la règle de sa loge et ce qu'il voudra faire d'elle : la chronique a besoin de lui, lui de quelqu'un qui écrit.",
+            "V.2 ; C.1",
+            "Prix : du temps et une plume prêtée ; limite : je ne sais pas ce qu'il prépare pour la loge."
+          ]
+        },
+        {
+          "cellules": [
+            "K.3",
+            "Chercher un patron hors des deux qui se disputent la loge : une religieuse du quartier qui nourrit des pauvres, un marchand qui veut être nommé dans la chronique.",
+            "V.4 ; C.2",
+            "Prix : écrire aussi ce qu'ils veulent qu'on écrive ; limite : je ne les connais pas encore."
+          ]
+        },
+        {
+          "cellules": [
+            "K.4",
+            "Faire circuler des copies à la main avant d'imprimer : douze copies payées un ducat chacune.",
+            "V.3 ; C.3",
+            "Prix : des nuits de copie ; limite : une copie se recopie sans moi."
+          ]
+        },
+        {
+          "cellules": [
+            "K.5",
+            "Demander le prix d'un in-quarto à l'imprimerie de San Giovanni Evangelista, sans dire de quoi il parle.",
+            "V.3 ; C.3",
+            "Prix : rien qu'une visite ; limite : je ne sais pas qui la tient."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "⚔️ Actions",
+      "colonnes": [
+        "N°",
+        "L'action",
+        "Réalise",
+        "Dépend de",
+        "Qui",
+        "Où",
+        "La preuve",
+        "État",
+        "Jour dû",
+        "Jour fait",
+        "Note"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "P.1",
+            "Finir de copier au propre le carnet des devis et contrats de la loge depuis la Saint-Martin.",
+            "K.1 ; C.1",
+            "",
+            "rialto-diarist",
+            "loggia-tagiapiera-fondamenta-della-fornace",
+            "Carnet au propre achevé.",
+            "prévue",
+            "samedi 4 mars 1525",
+            "",
+            "Trois nuits de chandelle."
+          ]
+        },
+        {
+          "cellules": [
+            "P.2",
+            "Si Lorenzo ne répond pas sur les dix ducats d'ici dimanche, lui proposer d'écrire pour la loge au lieu d'être payée.",
+            "K.2 ; C.1",
+            "La réponse de Lorenzo (dogelover88)",
+            "rialto-diarist",
+            "loggia-tagiapiera-fondamenta-della-fornace",
+            "Proposition faite ; réponse de Lorenzo attendue.",
+            "prévue",
+            "dimanche 5 mars 1525",
+            "",
+            "La réponse est à lui."
+          ]
+        },
+        {
+          "cellules": [
+            "P.3",
+            "Porter au comptoir l'offre du carnet : 15 ducats et la chambre assurée jusqu'à la Saint-Michel.",
+            "K.1 ; C.4",
+            "P.1",
+            "rialto-diarist",
+            "dorsoduro",
+            "Offre faite ; réponse du comptoir (italia) attendue.",
+            "prévue",
+            "mardi 7 mars 1525",
+            "",
+            "S'il refuse, De Medici à moitié prix."
+          ]
+        },
+        {
+          "cellules": [
+            "P.4",
+            "Commencer le premier cahier de la chronique : la Saint-Martin, les devis de l'hiver, le jour des baux et le clerc de De Medici sur le seuil.",
+            "C.1",
+            "P.1",
+            "rialto-diarist",
+            "dorsoduro",
+            "Les premiers feuillets écrits.",
+            "prévue",
+            "lundi 13 mars 1525",
+            "",
+            "Ma page à moi reste à moi."
+          ]
+        },
+        {
+          "cellules": [
+            "P.5",
+            "Aller à l'imprimerie de San Giovanni Evangelista demander le prix d'un in-quarto de quarante feuillets.",
+            "K.5 ; C.3",
+            "",
+            "rialto-diarist",
+            "stamperia-san-giovanni",
+            "Prix entendu ; nom de qui tient la presse.",
+            "prévue",
+            "samedi 18 mars 1525",
+            "",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "P.6",
+            "Aller voir la chapelle du sottoportego della Pergamena et offrir ma plume à qui la garde.",
+            "K.3 ; C.2",
+            "",
+            "rialto-diarist",
+            "cappella-sottoportego-della-pergamena",
+            "Réponse de la gardienne (divine-economist) entendue.",
+            "prévue",
+            "dimanche 12 mars 1525",
+            "",
+            "Je n'offre pas mes devis, j'offre d'écrire."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Stratégie et alternatives",
+      "colonnes": [
+        "Fin",
+        "Approche",
+        "Pourquoi",
+        "Alternative",
+        "Changer si",
+        "Moyens engagés"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.4 — La chambre (ce que je défends)",
+            "Vendre le carnet des devis, pas la chronique.",
+            "Le carnet vaut quelque chose aujourd'hui ; la chronique vaudra plus demain si j'ai encore un toit.",
+            "Vendre à De Medici à moitié prix.",
+            "Si Lorenzo me ferme les registres.",
+            "Le carnet."
+          ]
+        },
+        {
+          "cellules": [
+            "C.2 — Le patron",
+            "Chercher hors des deux qui se disputent la loge.",
+            "Un patron qui veut la loge veut aussi mon silence.",
+            "Accepter le comptoir avec une clause écrite.",
+            "Si personne d'autre ne paie avant la Saint-Jean.",
+            "Ma plume."
+          ]
+        },
+        {
+          "cellules": [
+            "C.3 — La chronique lue",
+            "Copies à la main d'abord, presse ensuite.",
+            "Une copie se vend tout de suite ; une presse demande un privilège.",
+            "Lire la chronique à voix haute chez un marchand.",
+            "Si un imprimeur accepte sans privilège.",
+            "Des nuits de copie."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Moyens disponibles",
+      "colonnes": [
+        "Référence",
+        "Nature",
+        "Accès réel",
+        "Quantité ou portée",
+        "Limites",
+        "Provenance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "M.1",
+            "Bourse",
+            "La mienne.",
+            "Moins d'un ducat ; 2 de rentrées par lune.",
+            "Rien.",
+            "maisons.json (casa-del-ponte)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.2",
+            "Ce que j'ai lu",
+            "Ma mémoire et mes copies.",
+            "Les devis et contrats de la loge depuis la Saint-Martin.",
+            "Si Lorenzo ferme les registres, je reconstitue de mémoire.",
+            "projets.md (secrets) ; intentions.json (caterina-carnet)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.3",
+            "Le journal",
+            "Le mien.",
+            "Des années d'entrées au Rialto et à Dorsoduro.",
+            "Une seule copie.",
+            "joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.4",
+            "Ma place à la loge",
+            "Logée par la loge.",
+            "Une place, l'œil sur les registres.",
+            "La loge est au comptoir.",
+            "joueur.md ; relations.json (dogelover88 → rialto-diarist 63)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.5",
+            "La chambre du palazzo",
+            "Occupée, non payée.",
+            "Une chambre à Dorsoduro.",
+            "Perdue si rien ne rentre avant la fin de mars.",
+            "joueur.md ; relations.json (rialto-diarist → consigliodeidieci)"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Trous de préparation",
+      "colonnes": [
+        "Trou",
+        "Catégorie",
+        "Ce qui en dépend",
+        "Traitement",
+        "Qui",
+        "Échéance",
+        "État",
+        "Résultat"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "T.1 — Ce que le comptoir paierait pour le carnet",
+            "obtenir",
+            "C.4",
+            "Le lui proposer (P.3).",
+            "rialto-diarist",
+            "mardi 7 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.2 — Qui tient l'imprimerie de San Giovanni Evangelista, et son prix",
+            "chercher",
+            "C.3",
+            "Y aller (P.5).",
+            "rialto-diarist",
+            "samedi 18 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.3 — Qui garde la chapelle de la Pergamena",
+            "chercher",
+            "C.2",
+            "Y aller (P.6).",
+            "rialto-diarist",
+            "dimanche 12 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.4 — Ce qu'exige un privilège d'impression",
+            "chercher",
+            "C.3 ; V.3",
+            "Le demander à l'imprimeur.",
+            "rialto-diarist",
+            "samedi 18 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.5 — Le premier cahier",
+            "produire",
+            "C.1",
+            "Quarante feuillets, à la chandelle.",
+            "rialto-diarist",
+            "Pâques 1525 (16 avril)",
+            "ouvert",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Connaissances et croyances",
+      "colonnes": [
+        "Sujet",
+        "Ce que je crois",
+        "Source reçue",
+        "Ce que j’ignore",
+        "Référence de réalité"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "La loge, le comptoir et De Medici",
+            "Ils se tiennent par la loge comme deux hommes par la même corde ; le jour des baux, le clerc de De Medici est venu par la fondamenta, pas par le comptoir.",
+            "Ce que j'ai vu sur le seuil le 1er mars.",
+            "Ce que disait le pli ; ce que le comptoir a offert.",
+            "actes cycle-20261115-acte-bass-livello-loge, -acte-italia-offre-sol"
+          ]
+        },
+        {
+          "cellules": [
+            "Lorenzo Mocenigo",
+            "Il me fait confiance, mais dix ducats sont deux mois de gages pour quatre compagnons.",
+            "L'arrière-salle, le 1er mars au soir.",
+            "Qu'il cherche des chantiers hors de la loge pour ses compagnons.",
+            "intentions.json (champ ignore)"
+          ]
+        },
+        {
+          "cellules": [
+            "Niccolò Zen",
+            "Il sait qui paie au Rialto ; je ne lui ai confié ni devis ni loge.",
+            "Ma question du 1er mars.",
+            "Ce qu'il fera de ma question.",
+            "acte cycle-20261115-acte-caterina-zen"
+          ]
+        },
+        {
+          "cellules": [
+            "Ma chambre",
+            "Perdue sans un ducat d'ici la fin de la lune.",
+            "Mon hôte.",
+            "Que les murs sont aux Dix compte-t-il pour mon hôte ?",
+            "relations.json (rialto-diarist → consigliodeidieci)"
+          ]
+        },
+        {
+          "cellules": [
+            "Les devis",
+            "Les devis et les permis de bâtir disent avant tout le monde qui monte et qui tombe.",
+            "Ma pratique depuis la Saint-Martin.",
+            "Ce que les commandes de ce printemps diront, avant qu'elles soient signées.",
+            "intentions.json (croyances)"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Résultats et révisions",
+      "colonnes": [
+        "Date",
+        "Fait ou découverte",
+        "Preuve",
+        "Ce que je change",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "2 mars 1525",
+            "Adoption du projet : la chronique de Dorsoduro. Le 1er mars, j'ai vu le clerc de De Medici porter son pli au comptoir dans la loge, demandé à Lorenzo dix ducats d'avance sans les obtenir, et demandé à Zen qui paie au Rialto.",
+            "fil du 1er mars ; actes cycle-20261115-acte-caterina-avance, -acte-caterina-zen",
+            "Le carnet des devis n'est plus qu'un moyen de garder la chambre ; la chronique devient le but, et le patron se cherche hors des deux qui se disputent la loge.",
+            "C.1 ; C.2 ; C.3 ; C.4 ; P.1 à P.6"
+          ]
+        }
+      ]
+    }
+  ]
+}

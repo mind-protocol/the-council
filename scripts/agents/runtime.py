@@ -702,7 +702,7 @@ def _commande_claude(prompt_systeme, modele, effort, add_dirs, tools,
     for outil in ("Read", "Grep", "Glob", "Bash", "Write", "Edit"):
         if outil not in outils:
             outils.append(outil)
-    commande = ["claude", "-p"]
+    commande = ["claude", "-p"] + (["--strict-mcp-config", "--disable-slash-commands"] if os.environ.get("LE_CONSEIL_CLAUDE_ISOLE") == "1" else [])  # sans MCP ni skills : ~300 000 jetons de moins par appel (mesure du 15.11)
     if prompt_systeme:
         commande += ["--system-prompt-file", prompt_systeme]
     for chemin in add_dirs:

@@ -16,7 +16,6 @@ elles aussi par la porte.
 
 | Module | Descendu de | Ce qu'il sait |
 |---|---|---|
-| `cycle_strategique.py` | `cycle_pnjpj.py` | staging hors canon : collecte privée trois jours, clôture de tous les participants, paquet de résolution MJ, reçu et scènes détaillées ; aucun réseau ni horloge ; pause explicite |
 | `depeche/` | `depecher.py` | appeler un homme — le prompt système liste les documents de sa maison ; `--contexte <N°>` isole la session et focalise le brief |
 | `runtime.py` | tous les appels LLM | porte basse commune aux fournisseurs : plafond global de 15 sessions actives ; le 16e wake-up attend un slot ; un CAST réserve avant de créer son worker ; les marqueurs associent PID et naissance du processus pour éliminer les faux actifs |
 | `runtime_gemini.py` | `runtime.py` (4.10) | l'appel `agy` : le manuel en `AGENTS.md` du pas-de-tir, relu à chaque appel ; pas de `--add-dir`, qui lui faisait lire l'`AGENTS.md` racine (90 ko) en plus |
@@ -84,6 +83,11 @@ réclamés par plan) n'ont qu'un point de contact dans `depeche/` : `brief.py`.
 `notes_exterieures.py` charge les conseils éditoriaux attribués déposés dans
 `chambres/mj-<id>/notes-exterieures/`, séparément du cahier personnel du MJ.
 Le dépôt ne réveille aucun modèle et ne crée aucun fait du monde.
+`messager_mjs.py` (façade `scripts/messager_mjs.py`) y dépose d'un geste un
+message de la régie chez tous les MJ attitrés d'un monde, ou ceux de `--qui` :
+auteur `regie`, cadrage dans `cadre_regie.py`. Aucun réveil — chaque MJ le lit
+à son prochain tour, puis à chaque tour jusqu'à `--retirer` ; `--liste` montre
+les messages actifs.
 `actions_traitees.py` reconnaît un reçu canonique réussi de routage sur la ref,
 le personnage et le chemin exacts ; les fichiers déjà rendus restent conservés
 mais ne sont pas regroupés comme nouvelles actions à rejouer. Sa lecture
@@ -99,6 +103,19 @@ Le contrat est `prompts/pnjpj.md` ; fonctionnement et reprise :
 `docs/mj-pnjpj.md`. Les tests `test_mj_pnjpj.py` tournent dans des mondes jetables,
 y compris un règlement entre processus réels avec fournisseur LLM simulé.
 
+`perception_pilote.py` donne au pilote (`joueur_pnj.py`) les droits d'un
+dépêché : son prompt système liste les documents de sa maison (`lecteurs`
+retire) ; il peut les lire, et écrire dans les livres de sa maison (œuvre,
+traité, registre — format dans le prompt). Rien d'autre ne s'écrit.
 `pnjpj.py` reconnaît le tag technique `tags: ["pnjpj"]` du roster, configure
 les sièges et prépare une tête initiale pour un pilote sans `joueur.md`.
 Façade : `scripts/pnjpj.py` ; tests : `test_tags_pnjpj.py`.
+
+`lancer_cycle.py` (façade `scripts/lancer_cycle.py`, qui pose `CONSEIL_MONDE`
+avant d'importer la porte) mène un cycle de `cycle_strategique.py` dans un monde
+de `mondes/` : à sec par défaut, `--vraiment` pour lancer ; collecte en
+parallèle, scellement, résolution et scènes sur demande, reprise d'un cycle.
+`cycle_mesures.py` choisit le modèle par rôle par l'environnement de l'appel
+(`LE_CONSEIL_FOURNISSEUR`, `LE_CONSEIL_<FOURNISSEUR>_MODELE`), jamais par
+`config.json`, et relève chaque appel de `compute` dans `<cycle>/mesures.jsonl`.
+Tests : `test_lancer_cycle.py` ; mode d'emploi : `docs/mj-pnjpj.md`, « Lancer un cycle ».

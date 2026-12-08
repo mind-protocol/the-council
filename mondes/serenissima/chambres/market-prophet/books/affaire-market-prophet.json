@@ -1,0 +1,655 @@
+{
+  "id": "affaire-market-prophet",
+  "titre": "Les affaires de market-prophet",
+  "sous_titre": "Les tables du Rialto — une loi des prix prouvée en public, pour les Biave et contre ceux qui ont ri",
+  "type": "affaire",
+  "tenu_par": "market-prophet",
+  "acteur_id": "market-prophet",
+  "prive": true,
+  "pages": [
+    "Une affaire durable par PNJ qui porte une stratégie. Plusieurs fins peuvent y coexister. Les catégories décrivent les dimensions à peindre, pas huit objectifs obligatoires. Ce cahier de simulation n’est pas la preuve d’un carnet physiquement fabriqué.",
+    "Je peux établir en préparation les détails ordinaires, personnes secondaires, objets, lieux, habitudes et ressources plausibles nécessaires à mon implantation, sans contredire le canon ni les faits acquis. Je marque chaque ajout comme peint. Un ajout conséquent doit avoir une provenance, des limites, des liens et des conséquences cohérents ; je ne fais pas surgir le moyen décisif qui efface mon problème. Un autre personnage reçoit sa fiche et sa propre session avant toute parole, décision ou action jouée.",
+    "Établi, peint, hypothèse, inconnu sont des statuts distincts. Peindre un état initial n’accomplit pas une action future. Fabriquer pendant le jeu exige matériaux, outils, compétence et durée ; une issue dépendant d’autrui reste ouverte. Mes croyances restent distinctes de la réalité, même si ma session contribue à préparer le monde.",
+    "Les adresses C.1, V.1, K.1 et P.1 sont locales à ce cahier. Ne pas inventer de numéro global ; utiliser les outils d’adressage si un contexte global est nécessaire. Les trous ci-dessous sont écrits par moi ; ils ne remplacent pas les trous calculés du graphe."
+  ],
+  "tables": [
+    {
+      "titre": "Ouverture",
+      "colonnes": [
+        "Champ",
+        "Contenu"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Porteur",
+            "market-prophet"
+          ]
+        },
+        {
+          "cellules": [
+            "Périmètre",
+            "Les tables du Rialto : établir que les prix de la place obéissent à des lois qu'on peut écrire — le froment d'abord, puis le vin et le sel —, les prouver en public par des prévisions datées et scellées, et les faire adopter par les Provveditori alle Biave avant la prochaine disette, que je prévois."
+          ]
+        },
+        {
+          "cellules": [
+            "État de préparation",
+            "Affaire adoptée le 2 mars 1525. La table du froment sur douze ans est presque au propre ; la prévision du Carême (un quart de hausse avant la mi-Carême) est le premier essai public. Elle peut être fausse : c'est précisément ce qu'une prévision scellée doit pouvoir montrer."
+          ]
+        },
+        {
+          "cellules": [
+            "Registre compagnon",
+            "registre-etats-market-prophet"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Dimensions à peindre",
+      "colonnes": [
+        "Catégorie",
+        "Ce que je pose",
+        "Statut",
+        "Source ou provenance",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "fins-et-doctrine",
+            "Que la vérité des nombres l'emporte sur l'opinion des riches. Mon terrain, ce sont les régularités de ce monde-ci : le prix du froment, ses manques, les retards des barques, ce qui échoue et pourquoi. Je les tiens pour des lois à découvrir ; une loi se prouve en public, à date fixe, ou elle n'est rien.",
+            "peint",
+            "projets.md (market-prophet) ; personnages.json (objectifs) ; caractère Scientisti",
+            "C.1 ; C.2 ; C.4"
+          ]
+        },
+        {
+          "cellules": [
+            "personnes-et-relations",
+            "Niccolò Zen (trade4fun), le seul courtier qui m'écoute jusqu'au bout (66). Mes élèves, fils de marchands du Rialto. Ceux qui ont ri de mon père — leurs noms, je les garde pour moi.",
+            "établi",
+            "relations.json (market-prophet↔trade4fun) ; joueur.md",
+            "K.2 ; V.1"
+          ]
+        },
+        {
+          "cellules": [
+            "pouvoir-et-acces",
+            "Aucun office. Maître d'abaque : mon autorité tient à l'exactitude de mes chiffres et au nombre de fils de marchands à qui j'ai appris à compter. Je n'entre ni aux Biave ni au Palais.",
+            "établi",
+            "joueur.md ; personnages.json (titre)",
+            "V.2 ; V.3"
+          ]
+        },
+        {
+          "cellules": [
+            "moyens-materiels",
+            "Ma bourse ; mes leçons ; douze ans de relevés ; une chambre louée près du Rialto.",
+            "établi",
+            "maisons.json casa-sanudo (or, revenus_lune) ; joueur.md",
+            "M.1 ; M.2 ; M.3"
+          ]
+        },
+        {
+          "cellules": [
+            "savoirs-et-secrets",
+            "Les régularités que je crois lire : la hausse de mars, le creux après la moisson, le saut quand une route se ferme. Pavie a fermé la Lombardie : mes tables disent un quart de hausse avant la mi-Carême. Je peux me tromper sur la forme de la loi ; je ne me trompe pas sur les relevés.",
+            "peint",
+            "intentions.json ; flux.jsonl (ouverture du 2 mars)",
+            "C.1 ; V.6"
+          ]
+        },
+        {
+          "cellules": [
+            "engagements-et-temps",
+            "Table au propre en deux nuits ; trois copies à 5 ducats par Zen ; dépôt scellé chez un notaire si personne n'achète. La mi-Carême tombe le 23 mars 1525.",
+            "établi",
+            "intentions.json (sanudo-table, sanudo-vendre)",
+            "P.1 ; P.2 ; P.3"
+          ]
+        },
+        {
+          "cellules": [
+            "strategie-et-alternatives",
+            "Une prévision par saison, scellée et datée avant l'événement, ouverte après devant témoins, l'écart noté même s'il me donne tort ; trois réussites et l'on ne pourra plus rire ; ensuite publier ; ensuite porter aux Biave.",
+            "peint",
+            "ma décision du 2 mars",
+            "Stratégie et alternatives"
+          ]
+        },
+        {
+          "cellules": [
+            "zones-a-peindre",
+            "Les quantités : entrées de barques à la douane, achats des Biave, stocks des fonteghi — que je n'ai pas. Un imprimeur. Un patricien qui lise.",
+            "inconnu",
+            "à chercher",
+            "T.1 ; T.3 ; T.4"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🎯 États cibles",
+      "colonnes": [
+        "N°",
+        "L'état visé",
+        "Ce qui doit être vrai",
+        "La preuve",
+        "Jour dû",
+        "Importance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1",
+            "La preuve publique du Carême",
+            "Une prévision datée et scellée chez un notaire du Rialto avant que les prix ne bougent, ouverte après la mi-Carême devant Zen et deux marchands, et comparée au prix du jour.",
+            "Le procès-verbal d'ouverture.",
+            "Ouverture le 27 mars 1525 (après la mi-Carême du 23)",
+            "1"
+          ]
+        },
+        {
+          "cellules": [
+            "C.2",
+            "Trois prévisions de suite, justes ou fausses mais publiques",
+            "Carême, moisson (juillet), Saint-Martin 1525 : trois plis scellés, trois ouvertures, l'écart écrit chaque fois.",
+            "Trois procès-verbaux.",
+            "Saint-Martin 1525 (11 novembre)",
+            "1"
+          ]
+        },
+        {
+          "cellules": [
+            "C.3",
+            "Les tables publiées",
+            "Un cahier imprimé : la table du froment, du vin et du sel sur douze ans, la règle qui en sort, et les prévisions passées, justes et fausses.",
+            "Un tirage chez une stamperia.",
+            "Carnaval 1526",
+            "2"
+          ]
+        },
+        {
+          "cellules": [
+            "C.4",
+            "Adoptées par les Provveditori alle Biave",
+            "Les Biave prennent mes tables pour régler leurs achats de réserve, et me demandent une prévision chaque saison — avant la disette que je crois voir venir.",
+            "Une commande ou un ordre écrit.",
+            "Saint-Michel 1526",
+            "1"
+          ]
+        },
+        {
+          "cellules": [
+            "C.5",
+            "Ma vérité et ma réputation (ce que je défends)",
+            "Aucune prévision ne sort sous mon nom sans date et sans sceau ; on ne m'attribue pas ce que d'autres spéculent.",
+            "",
+            "permanent",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🔒 Verrous",
+      "colonnes": [
+        "N°",
+        "Le verrou",
+        "Bloque",
+        "La preuve"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "V.1",
+            "Les quantités : mes relevés disent les prix, pas les sacs. Ce qui se traite passe au bureau de courtage de Zen (trade4fun) ; sans lui, mes tables restent aveugles sur les volumes et sur qui achète.",
+            "C.1 ; C.2",
+            "relations.json market-prophet↔trade4fun ; intentions.json"
+          ]
+        },
+        {
+          "cellules": [
+            "V.2",
+            "Les Provveditori alle Biave : patriciens, ils ne reçoivent pas un maître d'abaque ; ils achètent la réserve à leur heure et à leur manière.",
+            "C.4",
+            "peint — institution"
+          ]
+        },
+        {
+          "cellules": [
+            "V.3",
+            "Pas d'oreille au Sénat : sans un patricien qui porte mes tables au Palais, elles n'y entrent pas.",
+            "C.4",
+            "trou T.3"
+          ]
+        },
+        {
+          "cellules": [
+            "V.4",
+            "Une stamperia et une plume : je compte, je n'écris pas pour être lu ; il me faut un imprimeur et quelqu'un qui rende mes tables lisibles.",
+            "C.3",
+            "trou T.4"
+          ]
+        },
+        {
+          "cellules": [
+            "V.5",
+            "Ceux qui spéculent contre la prévision : un marchand qui a acheté à la hausse a intérêt à ce que je me taise, ou à m'acheter la prévision pour lui seul.",
+            "C.1 ; C.5",
+            "projets.md (menace)"
+          ]
+        },
+        {
+          "cellules": [
+            "V.6",
+            "Moi-même : ma certitude. Une loi tirée de douze ans peut ne pas tenir quand la guerre change les routes ; si je me trompe en public, ceux qui ont ri de mon père riront de moi.",
+            "C.2",
+            "mon défaut (arrogance) ; peint"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🗝️ Clefs",
+      "colonnes": [
+        "N°",
+        "La clef",
+        "Ouvre",
+        "Prix et limites"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "K.1",
+            "Le sceau du notaire : déposer avant, ouvrir après, devant témoins — la preuve ne dépend plus de ma parole.",
+            "V.5 ; C.1",
+            "Prix : un ducat d'acte. Limite : si elle est fausse, c'est scellé aussi."
+          ]
+        },
+        {
+          "cellules": [
+            "K.2",
+            "Zen, témoin et source : qu'il signe l'ouverture et me dise, sans noms s'il le faut, combien de grain s'est traité.",
+            "V.1",
+            "Prix : son vingtième sur les copies, et le premier usage de mes chiffres. Limite : Zen sert aussi les acheteurs de grain ; sa réponse est à lui."
+          ]
+        },
+        {
+          "cellules": [
+            "K.3",
+            "Vendre la même table à tous les acheteurs, jamais l'exclusivité à un seul.",
+            "V.5",
+            "Prix : moins cher. Limite : on m'accusera de faire le prix que je prédis."
+          ]
+        },
+        {
+          "cellules": [
+            "K.4",
+            "Un patricien qui veut savoir ce que pense la place : mes tables lui donnent des chiffres que personne d'autre n'a.",
+            "V.3 ; C.4",
+            "Prix : il s'en fera honneur. Limite : je n'en connais aucun."
+          ]
+        },
+        {
+          "cellules": [
+            "K.5",
+            "Une plume publique et un imprimeur pour le cahier.",
+            "V.4 ; C.3",
+            "Prix : le tirage, quelques ducats. Limite : je ne connais ni l'un ni l'autre."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "⚔️ Actions",
+      "colonnes": [
+        "N°",
+        "L'action",
+        "Réalise",
+        "Dépend de",
+        "Qui",
+        "Où",
+        "La preuve",
+        "État",
+        "Jour dû",
+        "Jour fait",
+        "Note"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "P.1",
+            "Achever au propre la table du froment, douze ans, et la prévision du Carême 1525.",
+            "C.1",
+            "",
+            "Antonio",
+            "san-polo",
+            "La table.",
+            "prévue",
+            "4 mars 1525",
+            "",
+            "Si elle n'est pas finie : la seule prévision."
+          ]
+        },
+        {
+          "cellules": [
+            "P.2",
+            "Déposer la prévision datée et scellée chez un notaire du Rialto, avant que les prix ne bougent.",
+            "K.1 ; C.1",
+            "P.1",
+            "Antonio",
+            "ponte-di-rialto",
+            "L'acte de dépôt.",
+            "prévue",
+            "6 mars 1525",
+            "",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "P.3",
+            "Faire offrir par Zen trois copies aux acheteurs de grain, 5 ducats chacune, à quiconque achète — jamais l'exclusivité.",
+            "K.2 ; K.3",
+            "P.1",
+            "Antonio, par Zen",
+            "ufficio-dei-cinque-savi",
+            "Copies vendues ou non.",
+            "prévue",
+            "8 mars 1525",
+            "",
+            "L'entremise de Zen, au vingtième."
+          ]
+        },
+        {
+          "cellules": [
+            "P.4",
+            "Relever chaque matin, à la même heure, le prix du froment sur la riva, jusqu'à la mi-Carême.",
+            "C.1",
+            "",
+            "Antonio",
+            "ponte-di-rialto",
+            "Les colonnes de mars.",
+            "prévue",
+            "23 mars 1525",
+            "",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "P.5",
+            "Demander à Zen d'assister à l'ouverture du pli avec deux marchands, et d'en signer le procès-verbal.",
+            "C.1 ; K.2",
+            "P.2 ; P.4",
+            "Antonio, à Zen",
+            "ufficio-dei-cinque-savi",
+            "Réponse de Zen.",
+            "prévue",
+            "20 mars 1525",
+            "",
+            "Une demande ; la réponse est à lui."
+          ]
+        },
+        {
+          "cellules": [
+            "P.6",
+            "Écrire et sceller la seconde prévision : le froment après la moisson 1525, compte tenu de la guerre de Lombardie.",
+            "C.2",
+            "P.5",
+            "Antonio",
+            "san-polo",
+            "Le pli scellé.",
+            "prévue",
+            "15 juin 1525",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Stratégie et alternatives",
+      "colonnes": [
+        "Fin",
+        "Approche",
+        "Pourquoi",
+        "Alternative",
+        "Changer si",
+        "Moyens engagés"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Les tables reconnues (C.1-C.4)",
+            "Des prévisions scellées et ouvertes en public, saison après saison ; publier ensuite ; porter enfin aux Biave par un patricien.",
+            "On ne croit pas un maître d'abaque ; on croit un pli scellé qui avait raison. Trois fois de suite, et ceux qui ont ri se taisent.",
+            "Vendre mes prévisions en secret aux marchands, sans rien publier.",
+            "La mi-Carême me donne tort de plus d'un vingtième : je publie l'écart, je cherche la cause — route, barques, achat d'un seul —, et je corrige la loi au lieu de la défendre. C'est la seule règle que je m'impose contre moi-même ; je ne suis pas sûr de la tenir.",
+            "Mes relevés, ma bourse, mes nuits."
+          ]
+        },
+        {
+          "cellules": [
+            "Ma vérité (C.5)",
+            "Jamais de prévision sans date ni sceau.",
+            "Un chiffre sans date se plie à n'importe quel intérêt.",
+            "Se taire plutôt que de vendre à un seul.",
+            "Un marchand m'offre plus pour l'exclusivité qu'un an de leçons.",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Moyens disponibles",
+      "colonnes": [
+        "Référence",
+        "Nature",
+        "Accès réel",
+        "Quantité ou portée",
+        "Limites",
+        "Provenance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "M.1",
+            "Argent comptant",
+            "À moi.",
+            "Selon maisons.json casa-sanudo (or).",
+            "Peu ; un tirage imprimé le mangerait.",
+            "maisons.json casa-sanudo ; joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.2",
+            "Leçons d'abaque",
+            "Chaque mois.",
+            "Selon maisons.json casa-sanudo (revenus_lune).",
+            "Les élèves partent l'été.",
+            "maisons.json ; joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.3",
+            "Mes registres de prix",
+            "Dans ma chambre.",
+            "Douze ans : froment, vin, sel au Rialto.",
+            "Des prix, pas des quantités.",
+            "joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.4",
+            "Ma chambre près du Rialto",
+            "Louée.",
+            "Une pièce, une table, la chandelle.",
+            "",
+            "joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.5",
+            "Mes élèves",
+            "Fils de marchands.",
+            "Quelques familles du Rialto.",
+            "Ils répètent ce que je dis, en bien comme en mal.",
+            "joueur.md"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Trous de préparation",
+      "colonnes": [
+        "Trou",
+        "Catégorie",
+        "Ce qui en dépend",
+        "Traitement",
+        "Qui",
+        "Échéance",
+        "État",
+        "Résultat"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "T.1 — Les quantités : barques, setiers, acheteurs",
+            "chercher",
+            "V.1 ; C.1",
+            "Par Zen ; par la riva.",
+            "Antonio",
+            "20 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.2 — La forme de la loi du froment",
+            "produire",
+            "C.1 ; C.2",
+            "La table au propre (P.1), puis l'écart de mars.",
+            "Antonio",
+            "27 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.3 — Un patricien qui lise des chiffres",
+            "chercher",
+            "V.3 ; K.4",
+            "Par les pères de mes élèves.",
+            "Antonio",
+            "Saint-Jean 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.4 — Un imprimeur et une plume",
+            "chercher",
+            "V.4 ; C.3",
+            "Les stamperie de la Merceria ; on dit qu'il y a des diaristes qui vendent leurs feuilles.",
+            "Antonio",
+            "Saint-Michel 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.5 — Le témoignage de Zen",
+            "obtenir",
+            "C.1",
+            "P.5 ; l'issue est à Zen.",
+            "Zen",
+            "20 mars 1525",
+            "ouvert",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Connaissances et croyances",
+      "colonnes": [
+        "Sujet",
+        "Ce que je crois",
+        "Source reçue",
+        "Ce que j’ignore",
+        "Référence de réalité"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Le froment après Pavie",
+            "Les routes de Lombardie sont aux Impériaux : le froment de Terre Ferme viendra moins et plus cher ; un quart de hausse avant la mi-Carême.",
+            "Mes tables et la nouvelle de Pavie.",
+            "Si la Signoria fera venir du grain par mer et cassera la hausse.",
+            "intentions.json ; projets.md (canon 1525)"
+          ]
+        },
+        {
+          "cellules": [
+            "Les barques de l'an neuf",
+            "On dit sur la riva qu'elles arrivent ces jours-ci et qu'on s'en dispute déjà le grain.",
+            "Bruit de la riva.",
+            "Qui a déjà engagé de l'argent sur le grain du Carême, et combien.",
+            "evenements.json cycle-20261115-barque-froment"
+          ]
+        },
+        {
+          "cellules": [
+            "Niccolò Zen",
+            "Le seul courtier qui m'écoute jusqu'au bout.",
+            "Années de commerce.",
+            "Pour qui d'autre il travaille ce mois-ci.",
+            "relations.json market-prophet↔trade4fun"
+          ]
+        },
+        {
+          "cellules": [
+            "Ma loi",
+            "Les prix suivent des lois ; l'écart vient des hommes qui ne comptent pas.",
+            "Douze ans de relevés.",
+            "Si la guerre n'a pas changé la loi elle-même.",
+            "mon défaut : certitude arrogante"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Résultats et révisions",
+      "colonnes": [
+        "Date",
+        "Fait ou découverte",
+        "Preuve",
+        "Ce que je change",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "2 mars 1525",
+            "Adoption de l'affaire : les tables du Rialto.",
+            "La table du froment presque au propre ; la prévision du Carême écrite.",
+            "La vente de la prévision n'est plus la fin mais la première preuve publique ; je scelle avant de vendre.",
+            "C.1 ; C.2 ; C.3 ; C.4 ; C.5 ; P.1-P.6"
+          ]
+        }
+      ]
+    }
+  ]
+}

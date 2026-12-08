@@ -89,6 +89,26 @@ avec séquence globale, transactions SQLite et déduplication des références
 d'action. Le lecteur `scripts/fil_boucle.py --racine <monde>` est en lecture seule.
 Un problème de journalisation est signalé sur stderr sans rejouer l'action.
 
+## Lancer un cycle
+
+`python scripts/lancer_cycle.py --monde <id>` montre le plan sans rien lancer ; `--vraiment` lance.
+Il crée `mondes/<id>/.agents-runtime/cycles/<horodatage>/`, copie `etat/` en `etat-depart`,
+pose le `wake-loop-config.json` du monde, collecte un lot par siège tagué (`--participants`
+pour restreindre), scelle, puis résout (`--jusqu-a resolution`) et joue les scènes (`scenes`).
+Le modèle se choisit par rôle : `--modele-pilote` (défaut `haiku`), `--modele-mj` (défaut :
+le moteur), passés par l'environnement de l'appel seul — la config globale n'est jamais réécrite.
+`--concurrence` (défaut 14, plafonnée sous les 15 sessions du moteur), `--coordinateur` (défaut : premier
+participant), `--reprendre <cycle.json>` après un pilote en échec, `--memoire-neuve` (nouvelle
+génération de pilotes : sessions neuves, durablement). Refus : partie racine, monde
+en pause, serveur du monde éteint. Chaque appel laisse une ligne dans `<cycle>/mesures.jsonl`
+(rôle, modèle, durée, jetons relus de `compute`, par session de MJ) et le total s'imprime à la fin.
+
+Les scènes se jouent en **files** : deux scènes qui partagent un personnage ou un MJ restent
+dans la même file, dans l'ordre de la résolution ; les files sans rien de commun tournent en
+même temps (`--concurrence`). Pour ces appels-là seulement, `mj.appeler_mj` ne prend pas le
+verrou du monde (`LE_CONSEIL_SCENES_PARALLELES`) : le flux et les horloges ont leurs verrous,
+les autres fichiers s'écrivent une entrée à la fois (`ajouter.py`).
+
 ## Vérification
 
 `scripts/tests/test_mj_pnjpj.py` couvre l'isolation des sessions, les réveils

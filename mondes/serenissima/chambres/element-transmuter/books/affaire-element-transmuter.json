@@ -1,0 +1,640 @@
+{
+  "id": "affaire-element-transmuter",
+  "titre": "Les affaires de element-transmuter",
+  "sous_titre": "Le cristal hors de Murano — une recette éprouvée, un privilège du Sénat, un four à Dorsoduro, un débit",
+  "type": "affaire",
+  "tenu_par": "element-transmuter",
+  "acteur_id": "element-transmuter",
+  "prive": true,
+  "pages": [
+    "Une affaire durable par PNJ qui porte une stratégie. Plusieurs fins peuvent y coexister. Les catégories décrivent les dimensions à peindre, pas huit objectifs obligatoires. Ce cahier de simulation n’est pas la preuve d’un carnet physiquement fabriqué.",
+    "Je peux établir en préparation les détails ordinaires, personnes secondaires, objets, lieux, habitudes et ressources plausibles nécessaires à mon implantation, sans contredire le canon ni les faits acquis. Je marque chaque ajout comme peint. Un ajout conséquent doit avoir une provenance, des limites, des liens et des conséquences cohérents ; je ne fais pas surgir le moyen décisif qui efface mon problème. Un autre personnage reçoit sa fiche et sa propre session avant toute parole, décision ou action jouée.",
+    "Établi, peint, hypothèse, inconnu sont des statuts distincts. Peindre un état initial n’accomplit pas une action future. Fabriquer pendant le jeu exige matériaux, outils, compétence et durée ; une issue dépendant d’autrui reste ouverte. Mes croyances restent distinctes de la réalité, même si ma session contribue à préparer le monde.",
+    "Les adresses C.1, V.1, K.1 et P.1 sont locales à ce cahier. Ne pas inventer de numéro global ; utiliser les outils d’adressage si un contexte global est nécessaire. Les trous ci-dessous sont écrits par moi ; ils ne remplacent pas les trous calculés du graphe."
+  ],
+  "tables": [
+    {
+      "titre": "Ouverture",
+      "colonnes": [
+        "Champ",
+        "Contenu"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Porteur",
+            "element-transmuter"
+          ]
+        },
+        {
+          "cellules": [
+            "Périmètre",
+            "Le cristal hors de Murano : faire éprouver ma recette par un vrai maître, obtenir du Sénat un privilège d'invention qui me la garde, tenir avec ce maître un four à Dorsoduro, et assurer à mon cristal un débit vers Florence et vers la bottega des Scudi."
+          ]
+        },
+        {
+          "cellules": [
+            "État de préparation",
+            "Affaire adoptée le 2 mars 1525. Deux démarches décidées, pas encore portées : un lot de cristal à crédit à offrir à la bottega des Scudi, et le maître qui y travaille à engager pour mes essais. Rien n'est cuit, rien n'est signé, le livre n'a pas quitté mes mains."
+          ]
+        },
+        {
+          "cellules": [
+            "Registre compagnon",
+            "registre-etats-element-transmuter"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Dimensions à peindre",
+      "colonnes": [
+        "Catégorie",
+        "Ce que je pose",
+        "Statut",
+        "Source ou provenance",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "fins-et-doctrine",
+            "Que ma recette existe hors de mon livre : un verre plus clair, plus dur, qui demande moins de bois. Pas un secret volé par l'arte en chapitre, mais un privilège à mon nom, un four où je mesure moi-même, et des pièces qu'on vend.",
+            "peint",
+            "projets.md (element-transmuter) ; personnages.json (objectifs)",
+            "C.1 ; C.2 ; C.3"
+          ]
+        },
+        {
+          "cellules": [
+            "personnes-et-relations",
+            "Le comptoir des Principautés (italia), mon bailleur et protecteur (70), qui voudrait porter mes verres à Florence. Bass De Medici (bassthewhale), qui tient la bottega des Scudi. Niccolò Zen (trade4fun), courtier (34). Le maître verrier de la bottega des Scudi, dont je ne sais que le métier. Les maîtres de l'arte de Murano, qui me condamnent et m'imitent.",
+            "établi",
+            "relations.json (element-transmuter↔italia, ↔bassthewhale, ↔trade4fun) ; intentions.json",
+            "K.1 ; K.4 ; V.1"
+          ]
+        },
+        {
+          "cellules": [
+            "pouvoir-et-acces",
+            "Aucun droit de fondre : les fours sont à Murano et à ses maîtres. Une protection de fait, celle du comptoir — qui est étranger.",
+            "établi",
+            "joueur.md ; fil d'ouverture",
+            "V.1 ; V.5"
+          ]
+        },
+        {
+          "cellules": [
+            "moyens-materiels",
+            "Ma bourse ; les rentes de mon négoce passé ; mon livre de recettes ; ma cabane du Leone Bianco, louée au comptoir.",
+            "établi",
+            "maisons.json casa-morosini-vetro (or, revenus_lune) ; joueur.md",
+            "M.1 ; M.2 ; M.3 ; M.4"
+          ]
+        },
+        {
+          "cellules": [
+            "savoirs-et-secrets",
+            "Les proportions : tant de cendre de soude, tant de sable de Vérone, le manganèse pour décolorer, et la moitié moins de bois au four. Ce que je sais des sels et des cendres, je le tiens des épices.",
+            "établi",
+            "flux.jsonl (ouverture du 2 mars) ; joueur.md",
+            "C.1 ; C.5"
+          ]
+        },
+        {
+          "cellules": [
+            "engagements-et-temps",
+            "Lot de 40 ducats à crédit à proposer à la bottega des Scudi, bénéfice moitié-moitié ; essais à 2 ducats la journée, deux jours la semaine, four loué 6 ducats le mois, si le maître accepte.",
+            "établi",
+            "intentions.json (morosini-scudi, morosini-maitre)",
+            "P.1 ; P.2"
+          ]
+        },
+        {
+          "cellules": [
+            "strategie-et-alternatives",
+            "D'abord une preuve cuite : vingt pièces de ma recette, faites par un maître, pesées et comparées. Ensuite le privilège ; ensuite le four. Un privilège sans pièce est refusé ; un four sans privilège est fermé par l'arte.",
+            "peint",
+            "ma décision du 2 mars",
+            "Stratégie et alternatives"
+          ]
+        },
+        {
+          "cellules": [
+            "zones-a-peindre",
+            "Existe-t-il un petit four toléré hors de Murano ; qui présente une supplique au Sénat ; ce que paie Florence ; le nom du maître des Scudi.",
+            "inconnu",
+            "à chercher",
+            "T.1 ; T.2 ; T.3"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🎯 États cibles",
+      "colonnes": [
+        "N°",
+        "L'état visé",
+        "Ce qui doit être vrai",
+        "La preuve",
+        "Jour dû",
+        "Importance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1",
+            "La recette éprouvée",
+            "Vingt pièces de cristal de ma recette soufflées par un vrai maître et comparées au cristallo de Murano : clarté, dureté, bois brûlé.",
+            "Les pièces et mon cahier de pesées.",
+            "Saint-Marc 1525 (25 avril)",
+            "1"
+          ]
+        },
+        {
+          "cellules": [
+            "C.2",
+            "Le privilège du Sénat",
+            "Une grâce du Sénat — un privilège d'invention comme la République en accorde depuis la loi de 1474 : dix ans, ma recette à moi seule, nul ne la cuit sans mon accord.",
+            "La parte du Sénat enregistrée.",
+            "Noël 1525",
+            "1"
+          ]
+        },
+        {
+          "cellules": [
+            "C.3",
+            "Le four de Dorsoduro",
+            "Un petit four tenu avec le maître verrier, hors de Murano, permis par le privilège ou toléré.",
+            "Le four allumé, le premier lot sorti.",
+            "Saint-Martin 1526",
+            "1"
+          ]
+        },
+        {
+          "cellules": [
+            "C.4",
+            "Le débit",
+            "Un lot par saison vers Florence par le comptoir, et la bottega des Scudi fournie régulièrement.",
+            "Deux contrats écrits.",
+            "Carnaval 1526",
+            "2"
+          ]
+        },
+        {
+          "cellules": [
+            "C.5",
+            "Mes recettes (ce que je défends)",
+            "Le livre ne quitte pas mes mains ; aucune proportion n'est écrite ailleurs ; le maître cuit sans voir les pesées entières.",
+            "",
+            "permanent",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🔒 Verrous",
+      "colonnes": [
+        "N°",
+        "Le verrou",
+        "Bloque",
+        "La preuve"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "V.1",
+            "L'arte di Murano : sa mariegola réserve à ses maîtres le droit de fondre et de souffler ; elle condamne mes recettes en chapitre et les essaie en secret ; elle s'opposera au privilège.",
+            "C.1 ; C.2 ; C.3",
+            "flux.jsonl (ouverture) ; intentions.json"
+          ]
+        },
+        {
+          "cellules": [
+            "V.2",
+            "La loi du verre : les fours ont été chassés de la ville pour le feu et rassemblés à Murano ; un maître qui porte l'art ou ses secrets hors de la République est poursuivi par le Conseil des Dix. Un four à Dorsoduro et un débit vers Florence touchent l'un et l'autre.",
+            "C.3 ; C.4",
+            "peint — usage historique"
+          ]
+        },
+        {
+          "cellules": [
+            "V.3",
+            "Le maître : il m'en faut un qui ose. Celui de la bottega des Scudi travaille aussi à Murano deux jours la semaine ; il risque l'arte en me servant ; son oui est à lui.",
+            "C.1 ; C.3",
+            "intentions.json (morosini-maitre)"
+          ]
+        },
+        {
+          "cellules": [
+            "V.4",
+            "Le Sénat : un privilège se demande par supplique et se vote ; je n'ai ni voix ni ami au Palais.",
+            "C.2",
+            "trou T.2"
+          ]
+        },
+        {
+          "cellules": [
+            "V.5",
+            "La protection du comptoir est étrangère : devant les Dix, une recette du verre sous l'aile d'un comptoir de Florence est une accusation, pas un bouclier.",
+            "C.2 ; C.4",
+            "peint ; relations.json element-transmuter↔italia"
+          ]
+        },
+        {
+          "cellules": [
+            "V.6",
+            "La bottega des Scudi n'est à De Medici que par tenue ; un lot à crédit dépend de sa parole et de sa bourse, dont je ne sais rien.",
+            "C.4",
+            "lieux.json fornace-dei-scudi ; relations.json element-transmuter↔bassthewhale"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🗝️ Clefs",
+      "colonnes": [
+        "N°",
+        "La clef",
+        "Ouvre",
+        "Prix et limites"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "K.1",
+            "Le maître des Scudi engagé à la journée, sur un four loué.",
+            "V.3 ; C.1",
+            "Prix : 22 ducats le mois. Limite : il risque l'arte ; il peut garder ce qu'il voit."
+          ]
+        },
+        {
+          "cellules": [
+            "K.2",
+            "Le privilège d'invention : supplique au Sénat avec les pièces, présentée par un patricien.",
+            "V.4 ; V.1 ; C.2",
+            "Prix : frais de chancellerie et un patricien obligé. Limite : l'arte s'y opposera ; il faut les pièces d'abord."
+          ]
+        },
+        {
+          "cellules": [
+            "K.3",
+            "Un petit four toléré hors de Murano — à émail, à perles — pour les essais, si la tolérance existe.",
+            "V.2",
+            "Prix : inconnu. Limite : hypothèse ; à vérifier (T.1)."
+          ]
+        },
+        {
+          "cellules": [
+            "K.4",
+            "Le comptoir pour Florence.",
+            "C.4",
+            "Prix : sa part. Limite : son nom me nuit devant le Sénat et les Dix (V.5)."
+          ]
+        },
+        {
+          "cellules": [
+            "K.5",
+            "Cuire à Murano même, la nuit, chez un maître qui loue son four.",
+            "V.1",
+            "Prix : 6 ducats le mois et mon secret à la merci d'un témoin. Limite : l'arte saura tôt ou tard."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "⚔️ Actions",
+      "colonnes": [
+        "N°",
+        "L'action",
+        "Réalise",
+        "Dépend de",
+        "Qui",
+        "Où",
+        "La preuve",
+        "État",
+        "Jour dû",
+        "Jour fait",
+        "Note"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "P.1",
+            "Porter à De Medici l'offre du lot de 40 ducats à crédit, bénéfice moitié-moitié ; s'il refuse, l'offrir au comptoir pour Florence.",
+            "C.4",
+            "",
+            "Caterina, à De Medici",
+            "fornace-dei-scudi",
+            "Sa réponse.",
+            "prévue",
+            "6 mars 1525",
+            "",
+            "Une offre ; la décision est à lui."
+          ]
+        },
+        {
+          "cellules": [
+            "P.2",
+            "Aller à la bottega des Scudi voir le maître verrier, apprendre son nom, lui offrir deux journées par semaine à 2 ducats.",
+            "K.1 ; V.3",
+            "",
+            "Caterina",
+            "fornace-dei-scudi",
+            "Sa réponse.",
+            "prévue",
+            "9 mars 1525",
+            "",
+            "Je ne lui montre pas le livre."
+          ]
+        },
+        {
+          "cellules": [
+            "P.3",
+            "Préparer les matières du premier essai : cendre de soude, sable, manganèse, pesées pour vingt pièces, chaque sac noté.",
+            "C.1 ; C.5",
+            "",
+            "Caterina",
+            "casa-pescador-fondamenta-del-leone-bianco",
+            "Les sacs pesés et notés.",
+            "prévue",
+            "15 mars 1525",
+            "",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "P.4",
+            "Faire chercher par Zen la forme d'une supplique de privilège et le nom d'un patricien qui en présente.",
+            "K.2 ; V.4",
+            "",
+            "Caterina, à Zen",
+            "ufficio-dei-cinque-savi",
+            "Une forme et un nom.",
+            "prévue",
+            "20 mars 1525",
+            "",
+            "Pas par le comptoir (V.5)."
+          ]
+        },
+        {
+          "cellules": [
+            "P.5",
+            "Premier essai au four loué, avec le maître : vingt pièces, comparées au cristallo de Murano.",
+            "C.1",
+            "P.2 ; P.3",
+            "Caterina et le maître",
+            "fornace-dei-scudi",
+            "Les pièces.",
+            "prévue",
+            "25 avril 1525",
+            "",
+            "Four loué à Murano si celui des Scudi ne peut fondre."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Stratégie et alternatives",
+      "colonnes": [
+        "Fin",
+        "Approche",
+        "Pourquoi",
+        "Alternative",
+        "Changer si",
+        "Moyens engagés"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Le cristal hors de Murano (C.1-C.3)",
+            "La preuve cuite d'abord, le privilège ensuite par un patricien vénitien, le four enfin sous la couverture du privilège.",
+            "Sans pièce, pas de privilège ; sans privilège, l'arte et les Dix ferment le four ; sans four, la recette reste du papier.",
+            "Vendre la recette au comptoir pour Florence et renoncer à Venise.",
+            "L'arte me dénonce aux Dix pour secrets du verre : je me mets sous la protection du comptoir et fais passer mes recettes sous son nom.",
+            "Ma bourse, mon livre, mes nuits."
+          ]
+        },
+        {
+          "cellules": [
+            "Le débit (C.4)",
+            "La bottega des Scudi pour Venise, le comptoir pour Florence.",
+            "Deux débouchés valent mieux qu'un seul maître.",
+            "Un marchand de la Merceria.",
+            "De Medici ne paie pas son lot.",
+            "40 ducats de matière avancés."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Moyens disponibles",
+      "colonnes": [
+        "Référence",
+        "Nature",
+        "Accès réel",
+        "Quantité ou portée",
+        "Limites",
+        "Provenance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "M.1",
+            "Argent comptant",
+            "À moi.",
+            "Selon maisons.json casa-morosini-vetro (or).",
+            "Un four et un privilège coûtent plus que des essais.",
+            "maisons.json casa-morosini-vetro ; joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.2",
+            "Rentes du négoce passé",
+            "Chaque mois.",
+            "Selon maisons.json casa-morosini-vetro (revenus_lune).",
+            "",
+            "maisons.json"
+          ]
+        },
+        {
+          "cellules": [
+            "M.3",
+            "Mon livre de recettes",
+            "Toujours sur moi.",
+            "Les proportions du cristal.",
+            "Ne se copie pas.",
+            "joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.4",
+            "Ma cabane du Leone Bianco",
+            "Louée au comptoir.",
+            "Un logis où peser et noter, pas fondre.",
+            "Le comptoir est mon bailleur.",
+            "lieux.json casa-pescador-fondamenta-del-leone-bianco ; relations.json"
+          ]
+        },
+        {
+          "cellules": [
+            "M.5",
+            "La protection du comptoir",
+            "De fait.",
+            "Un nom étranger qui veut mes verres pour Florence.",
+            "Une arme à double tranchant (V.5).",
+            "relations.json element-transmuter↔italia"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Trous de préparation",
+      "colonnes": [
+        "Trou",
+        "Catégorie",
+        "Ce qui en dépend",
+        "Traitement",
+        "Qui",
+        "Échéance",
+        "État",
+        "Résultat"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "T.1 — Un petit four est-il toléré hors de Murano",
+            "chercher",
+            "C.3 ; K.3",
+            "Par Zen, par un maître.",
+            "Caterina",
+            "1er avril 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.2 — Un patricien qui présente la supplique",
+            "chercher",
+            "C.2 ; V.4",
+            "P.4.",
+            "Caterina",
+            "Saint-Jean 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.3 — Le nom et l'audace du maître des Scudi",
+            "chercher",
+            "V.3",
+            "P.2.",
+            "Caterina",
+            "9 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.4 — Vingt pièces d'épreuve",
+            "produire",
+            "C.1",
+            "P.3 ; P.5 : matière, four, maître, deux semaines.",
+            "Caterina et le maître",
+            "25 avril 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.5 — Ce que paie Florence",
+            "obtenir",
+            "C.4",
+            "Demande au comptoir ; l'issue est à lui.",
+            "Le comptoir",
+            "Saint-Jean 1525",
+            "ouvert",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Connaissances et croyances",
+      "colonnes": [
+        "Sujet",
+        "Ce que je crois",
+        "Source reçue",
+        "Ce que j’ignore",
+        "Référence de réalité"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Le comptoir des Principautés",
+            "Il me loge et me protège ; son représentant toscan voudrait porter mes verres jusqu'à Florence.",
+            "Ce qu'il m'a dit et fait.",
+            "Ce qu'il fera de mes recettes s'il les tient.",
+            "intentions.json ; relations.json"
+          ]
+        },
+        {
+          "cellules": [
+            "La bottega des Scudi",
+            "Elle vend du verre fini et manque d'un bon fournisseur ; De Medici la tient.",
+            "Ce que j'ai vu à Castello.",
+            "L'état de ses comptes.",
+            "lieux.json fornace-dei-scudi"
+          ]
+        },
+        {
+          "cellules": [
+            "L'arte de Murano",
+            "Les maîtres condamnent mes recettes en chapitre et les essaient en secret ; un maître hors de Murano serait libre de les éprouver.",
+            "Bruits de Murano ; mes anciens clients.",
+            "Qui, parmi eux, a déjà ma recette à moitié.",
+            "intentions.json"
+          ]
+        },
+        {
+          "cellules": [
+            "Le privilège d'invention",
+            "La République accorde depuis 1474 des privilèges à qui apporte un art nouveau et en fait la preuve.",
+            "Usage connu des marchands.",
+            "Si un privilège tient contre une arte.",
+            "usage historique"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Résultats et révisions",
+      "colonnes": [
+        "Date",
+        "Fait ou découverte",
+        "Preuve",
+        "Ce que je change",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "2 mars 1525",
+            "Adoption de l'affaire : le cristal hors de Murano.",
+            "Deux offres décidées, rien de cuit.",
+            "Le lot et le maître ne sont plus la fin mais la preuve qu'il faut au privilège ; tout passe par vingt pièces d'abord.",
+            "C.1 ; C.2 ; C.3 ; C.4 ; C.5 ; P.1-P.5"
+          ]
+        }
+      ]
+    }
+  ]
+}

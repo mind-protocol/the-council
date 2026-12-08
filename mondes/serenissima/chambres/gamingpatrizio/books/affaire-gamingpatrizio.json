@@ -1,0 +1,652 @@
+{
+  "id": "affaire-gamingpatrizio",
+  "titre": "Les affaires de Sofia Zanchi",
+  "sous_titre": "La maîtresse du pain — une compagnie des fours et le contrat des Provveditori alle Biave pour les années dures",
+  "type": "affaire",
+  "tenu_par": "gamingpatrizio",
+  "acteur_id": "gamingpatrizio",
+  "prive": true,
+  "pages": [
+    "Une affaire durable par PNJ qui porte une stratégie. Plusieurs fins peuvent y coexister. Les catégories décrivent les dimensions à peindre, pas huit objectifs obligatoires. Ce cahier de simulation n’est pas la preuve d’un carnet physiquement fabriqué.",
+    "Je peux établir en préparation les détails ordinaires, personnes secondaires, objets, lieux, habitudes et ressources plausibles nécessaires à mon implantation, sans contredire le canon ni les faits acquis. Je marque chaque ajout comme peint. Un ajout conséquent doit avoir une provenance, des limites, des liens et des conséquences cohérents ; je ne fais pas surgir le moyen décisif qui efface mon problème. Un autre personnage reçoit sa fiche et sa propre session avant toute parole, décision ou action jouée.",
+    "Établi, peint, hypothèse, inconnu sont des statuts distincts. Peindre un état initial n’accomplit pas une action future. Fabriquer pendant le jeu exige matériaux, outils, compétence et durée ; une issue dépendant d’autrui reste ouverte. Mes croyances restent distinctes de la réalité, même si ma session contribue à préparer le monde.",
+    "Les adresses C.1, V.1, K.1 et P.1 sont locales à ce cahier. Ne pas inventer de numéro global ; utiliser les outils d’adressage si un contexte global est nécessaire. Les trous ci-dessous sont écrits par moi ; ils ne remplacent pas les trous calculés du graphe."
+  ],
+  "tables": [
+    {
+      "titre": "Ouverture",
+      "colonnes": [
+        "Champ",
+        "Contenu"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Porteur",
+            "gamingpatrizio"
+          ]
+        },
+        {
+          "cellules": [
+            "Périmètre",
+            "Devenir la maîtresse du pain de San Polo et de Dorsoduro : lier mes trois fours et ceux d'autres maîtres en une compagnie qui tire sa farine du grenier de Pestrin, et obtenir des Provveditori alle Biave le contrat de fourniture pour les années de disette — sans laisser mes fours et mes gens à la merci du sol De Medici."
+          ]
+        },
+        {
+          "cellules": [
+            "État de préparation",
+            "Projet adopté le 2 mars 1525, à l'aube de la première barque de froment. L'achat du grain de Carême et la querelle des livelli de Castello passent du rang de but à celui de moyen ou de verrou ; le reste se règle au comptoir de la boulangerie sans remonter."
+          ]
+        },
+        {
+          "cellules": [
+            "Registre compagnon",
+            "registre-etats-gamingpatrizio"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Dimensions à peindre",
+      "colonnes": [
+        "Catégorie",
+        "Ce que je pose",
+        "Statut",
+        "Source ou provenance",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "fins-et-doctrine",
+            "Qui tient la farine tient le quartier, et qui tient le pain des années dures tient la ville. Je ne veux plus seulement vendre plus que Chiara Bembo : je veux que les Biave viennent à moi quand le froment manquera. Je défends mes trois fours et mes gens.",
+            "peint",
+            "projets.md (ligne gamingpatrizio) ; personnages.json (objectifs)",
+            "C.1 ; C.2 ; C.4"
+          ]
+        },
+        {
+          "cellules": [
+            "personnes-et-relations",
+            "Le comptoir me laisse libre au grenier de Pestrin tant que le loyer tombe ; Bass De Medici tient le sol de ma maison et de mon étal de Castello ; Chiara Bembo, au grenier de Santa Croce, me prend des pratiques ; Niccolò Zen, mon locataire, voit passer les barques au bureau ; Antonio Sanudo et Madre Struttura, je les connais de réputation seulement.",
+            "établi",
+            "relations.json (gamingpatrizio → italia 15, bassthewhale 0, trade4fun -28, quantumleap -6) ; joueur.md",
+            "V.1 ; V.3 ; V.4 ; V.5"
+          ]
+        },
+        {
+          "cellules": [
+            "pouvoir-et-acces",
+            "Cittadina ; maîtresse de trois fours, gérante d'un grenier du comptoir, tenancière d'un embarcadère à San Marco. Je n'ai aucune entrée aux Biave : ce sont des patriciens, et ils traitent avec ceux qu'on leur recommande.",
+            "peint",
+            "personnages.json (titre) ; lieux.json (riva-fondamenta-dei-camerlenghi tenue par gamingpatrizio)",
+            "V.2"
+          ]
+        },
+        {
+          "cellules": [
+            "moyens-materiels",
+            "340 ducats en caisse, dont 180 engagés sur la première barque ; 40 ducats de rentrées par lune ; trois fours ; la place du grenier de Pestrin ; quatre parcelles à moi ; un quai.",
+            "établi",
+            "maisons.json (casa-zanchi : or 340, revenus_lune 40) ; acte cycle-20261115-acte-zanchi-grain ; lieux.json",
+            "M.1 à M.5"
+          ]
+        },
+        {
+          "cellules": [
+            "savoirs-et-secrets",
+            "Je sais ce que coûte un setier de froment, combien de pains il donne et combien de jours un grenier tient. Je ne sais pas ce que prévoit Sanudo pour l'été, ni ce que Chiara Bembo a promis aux boulangers.",
+            "établi",
+            "personnages.json (manière) ; intentions.json",
+            "T.1 ; T.2"
+          ]
+        },
+        {
+          "cellules": [
+            "engagements-et-temps",
+            "Première barque de froment ce matin au Rialto ; farine de Carême promise aux maîtres de four de San Polo pour vendredi 3 mars ; hausse de Castello à signer ou refuser avant le jeudi 9 mars.",
+            "établi",
+            "evenements.json (cycle-20261115-barque-froment, -echeance-neuf-mars) ; acte cycle-20261115-acte-zanchi-grain",
+            "P.1 ; P.2 ; P.3"
+          ]
+        },
+        {
+          "cellules": [
+            "strategie-et-alternatives",
+            "D'abord le grain et les fours, ensuite la prévision et la charité, enfin les Biave : on ne demande pas un contrat d'État sans montrer un grenier plein et des pauvres nourris.",
+            "peint",
+            "ce cahier",
+            "Stratégie et alternatives"
+          ]
+        },
+        {
+          "cellules": [
+            "zones-a-peindre",
+            "Les maîtres de four de San Polo prêts à se lier ; la manière d'approcher l'office des Biave ; une caution.",
+            "inconnu",
+            "à chercher",
+            "T.3 ; T.4"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🎯 États cibles",
+      "colonnes": [
+        "N°",
+        "L'état visé",
+        "Ce qui doit être vrai",
+        "La preuve",
+        "Jour dû",
+        "Importance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1",
+            "La compagnie des fours",
+            "Un acte de compagnie lie mes trois fours et au moins deux autres maîtres de four de San Polo : farine commune tirée du grenier de Pestrin, prix du pain arrêté ensemble, comptes à la Saint-Michel.",
+            "L'acte signé chez notaire ; la farine livrée chaque semaine aux cinq fours.",
+            "Saint-Jean 1525 (24 juin)",
+            "1 — vital"
+          ]
+        },
+        {
+          "cellules": [
+            "C.2",
+            "Le contrat des Biave",
+            "Les Provveditori alle Biave me confient par écrit une part de la fourniture de pain ou de la garde du froment de San Polo et Dorsoduro pour le cas de disette.",
+            "Le contrat ou la commission scellée de l'office.",
+            "Carnaval 1526",
+            "1 — vital"
+          ]
+        },
+        {
+          "cellules": [
+            "C.3",
+            "Un grenier plein avant la soudure",
+            "Le grenier de Pestrin tient au moins 600 setiers de froment sous ma main avant la moisson.",
+            "Le compte du gardien du grenier.",
+            "fin juin 1525",
+            "2 — stratégique"
+          ]
+        },
+        {
+          "cellules": [
+            "C.4",
+            "Mes fours et mes gens à l'abri (ce que je défends)",
+            "Ma maison et mon étal de Castello ne dépendent plus d'un livello qu'on relève à volonté : rachetés, ou remplacés par un étal hors des terres De Medici.",
+            "Acte d'achat ou nouveau bail ailleurs.",
+            "Saint-Michel 1525 (29 septembre)",
+            "2 — stratégique"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🔒 Verrous",
+      "colonnes": [
+        "N°",
+        "Le verrou",
+        "Bloque",
+        "La preuve"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "V.1",
+            "Chiara Bembo, au grenier de Santa Croce, vend aux boulangers de San Polo moins cher que moi et me prend des pratiques ; une compagnie des fours se fera contre elle ou avec elle.",
+            "C.1 ; C.3",
+            "Croyance établie (intentions.json) ; evenements.json (cycle-20261115-barque-froment : ordre de Bembo sur la même barque) ; tenu par quantumleap."
+          ]
+        },
+        {
+          "cellules": [
+            "V.2",
+            "L'office des Provveditori alle Biave ne traite qu'avec des fournisseurs connus, sur caution, et sur une prévision chiffrée de la disette.",
+            "C.2",
+            "Usage de la République ; tenu par les Provveditori alle Biave et, pour la prévision, par Antonio Sanudo (market-prophet)."
+          ]
+        },
+        {
+          "cellules": [
+            "V.3",
+            "Le froment de Terre Ferme passe par les courtiers du Rialto ; Niccolò Zen voit les barques avant moi, et je me méfie de lui.",
+            "C.3",
+            "relations.json (gamingpatrizio → trade4fun -28) ; tenu par trade4fun."
+          ]
+        },
+        {
+          "cellules": [
+            "V.4",
+            "Bass De Medici relève le sol de ma maison et de mon étal de Castello de 5 à 9 ducats chacun : signer ou partir avant le 9 mars.",
+            "C.4",
+            "Acte cycle-20261115-acte-bass-hausse-castello ; tenu par bassthewhale."
+          ]
+        },
+        {
+          "cellules": [
+            "V.5",
+            "Vendre du pain aux pauvres à prix de faveur sans bénédiction fait de moi une accapareuse aux yeux des paroisses ; la légitimité de la charité est chez une religieuse comme Madre Struttura.",
+            "C.2",
+            "Usage des paroisses ; tenu par divine-economist."
+          ]
+        },
+        {
+          "cellules": [
+            "V.6",
+            "Le grenier de Pestrin est au comptoir : ma gérance est révocable à chaque 1er mars.",
+            "C.1 ; C.3",
+            "lieux.json (granaio-calle-del-pestrin, propriétaire italia, tenu par gamingpatrizio) ; tenu par italia."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "🗝️ Clefs",
+      "colonnes": [
+        "N°",
+        "La clef",
+        "Ouvre",
+        "Prix et limites"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "K.1",
+            "Acheter la prévision d'Antonio Sanudo : ses tables des prix du froment, pour montrer aux Biave que j'ai vu venir la disette avant eux.",
+            "V.2 ; C.2",
+            "Prix : quelques ducats et son nom cité ; limite : Sanudo veut publier, et ce qu'il me dit, d'autres le liront."
+          ]
+        },
+        {
+          "cellules": [
+            "K.2",
+            "Le pain des pauvres : fournir la chapelle de la Pergamena à prix coûtant pendant le Carême, pour que la charité porte mon nom quand les Biave chercheront à qui confier le pain.",
+            "V.5 ; C.2",
+            "Prix : un sac de farine par semaine, perdu ; limite : la religieuse décide seule de ce qu'elle accepte et de ce qu'elle demande ensuite."
+          ]
+        },
+        {
+          "cellules": [
+            "K.3",
+            "Faire de Zen mon courtier de grain attitré : le vingtième sur chaque barque contre la première vue des chargements.",
+            "V.3 ; C.3",
+            "Prix : le vingtième et ma méfiance ; limite : il sert aussi Chiara Bembo."
+          ]
+        },
+        {
+          "cellules": [
+            "K.4",
+            "Absorber plutôt que ruiner : proposer à Chiara Bembo d'entrer dans la compagnie des fours, son grenier de Santa Croce joint au mien.",
+            "V.1 ; C.1",
+            "Prix : partager San Polo ; limite : son grenier est aux Dix, et elle peut refuser."
+          ]
+        },
+        {
+          "cellules": [
+            "K.5",
+            "Offrir à Bass d'acheter d'un coup les deux parcelles de Castello ; à défaut, chercher un étal hors de ses terres.",
+            "V.4 ; C.4",
+            "Prix : 60 à 80 ducats que le grain réclame aussi ; limite : Bass ne vend pas volontiers."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "⚔️ Actions",
+      "colonnes": [
+        "N°",
+        "L'action",
+        "Réalise",
+        "Dépend de",
+        "Qui",
+        "Où",
+        "La preuve",
+        "État",
+        "Jour dû",
+        "Jour fait",
+        "Note"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "P.1",
+            "Être au quai du Rialto à l'arrivée de la première barque de froment et emporter le plus gros lot possible avec l'ordre de 180 ducats.",
+            "C.3",
+            "",
+            "gamingpatrizio",
+            "ponte-di-rialto",
+            "Lot porté au grenier de Pestrin, quittance du batelier.",
+            "prévue",
+            "jeudi 2 mars 1525",
+            "",
+            "Chiara Bembo a un ordre sur la même barque ; l'issue n'est pas à moi."
+          ]
+        },
+        {
+          "cellules": [
+            "P.2",
+            "Livrer aux maîtres de four de San Polo la farine de Carême promise, et leur parler d'une farine commune pour toute l'année.",
+            "C.1",
+            "P.1",
+            "gamingpatrizio",
+            "san-polo",
+            "Farine livrée ; noms de ceux qui écoutent.",
+            "prévue",
+            "vendredi 3 mars 1525",
+            "",
+            "Premier sondage de la compagnie."
+          ]
+        },
+        {
+          "cellules": [
+            "P.3",
+            "Répondre à Bass avant le terme : offrir d'acheter d'un coup les deux parcelles de Castello ; s'il refuse, signer un an seulement et chercher ailleurs.",
+            "K.5 ; C.4",
+            "Les termes écrits demandés le 1er mars",
+            "gamingpatrizio",
+            "castello",
+            "Offre écrite portée ; réponse de Bass (bassthewhale) attendue.",
+            "prévue",
+            "jeudi 9 mars 1525",
+            "",
+            "Plafond : 80 ducats pour les deux."
+          ]
+        },
+        {
+          "cellules": [
+            "P.4",
+            "Aller trouver Antonio Sanudo au Rialto et lui acheter sa prévision du prix du froment jusqu'à la moisson.",
+            "K.1 ; C.2",
+            "",
+            "gamingpatrizio",
+            "san-polo",
+            "Tables reçues ; prix payé.",
+            "prévue",
+            "samedi 11 mars 1525",
+            "",
+            "Il peut refuser de vendre ce qu'il veut publier."
+          ]
+        },
+        {
+          "cellules": [
+            "P.5",
+            "Porter à la chapelle du sottoportego della Pergamena l'offre d'un sac de farine par semaine pour ses pauvres jusqu'à Pâques.",
+            "K.2 ; C.2",
+            "",
+            "gamingpatrizio",
+            "cappella-sottoportego-della-pergamena",
+            "Offre faite ; réponse de Madre Struttura (divine-economist) attendue.",
+            "prévue",
+            "lundi 13 mars 1525",
+            "",
+            "Je ne demande rien en retour cette fois."
+          ]
+        },
+        {
+          "cellules": [
+            "P.6",
+            "Faire écrire par un notaire le projet d'acte de compagnie des fours et le montrer à deux maîtres de four.",
+            "C.1",
+            "P.2",
+            "gamingpatrizio",
+            "san-polo",
+            "Projet d'acte rédigé ; deux maîtres l'ont lu.",
+            "prévue",
+            "Pâques 1525 (16 avril)",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Stratégie et alternatives",
+      "colonnes": [
+        "Fin",
+        "Approche",
+        "Pourquoi",
+        "Alternative",
+        "Changer si",
+        "Moyens engagés"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "C.1 — La compagnie des fours",
+            "Lier d'abord ceux qui achètent déjà ma farine ; offrir à Bembo d'entrer avant de la combattre.",
+            "Cinq fours qui achètent ensemble font le prix du froment au quai ; trois seuls le subissent.",
+            "Racheter un quatrième four plutôt que s'associer.",
+            "Si Bembo emporte l'accord de Carême des boulangers de San Polo.",
+            "La farine de Pestrin ; deux visites par semaine."
+          ]
+        },
+        {
+          "cellules": [
+            "C.2 — Le contrat des Biave",
+            "Arriver devant l'office avec un grenier plein, une prévision de Sanudo et des pauvres nourris.",
+            "Les Biave cherchent qui tiendra le pain quand le froment manquera ; il faut être celle qu'ils trouvent sans chercher.",
+            "Passer par un patricien qui recommande.",
+            "Si la disette arrive avant que j'aie la caution.",
+            "Quelques ducats pour Sanudo ; un sac par semaine."
+          ]
+        },
+        {
+          "cellules": [
+            "C.4 — Mes fours (ce que je défends)",
+            "Acheter le sol de Castello ou partir.",
+            "Un livello qu'on relève chaque 1er mars est une corde au cou.",
+            "Signer un an et déménager l'étal.",
+            "Si Bass refuse de vendre.",
+            "80 ducats au plus."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Moyens disponibles",
+      "colonnes": [
+        "Référence",
+        "Nature",
+        "Accès réel",
+        "Quantité ou portée",
+        "Limites",
+        "Provenance"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "M.1",
+            "Caisse",
+            "La mienne.",
+            "340 ducats ; 40 de rentrées par lune.",
+            "180 engagés sur la première barque.",
+            "maisons.json (casa-zanchi) ; acte cycle-20261115-acte-zanchi-grain"
+          ]
+        },
+        {
+          "cellules": [
+            "M.2",
+            "Trois fours",
+            "Propriétaire ; tenus par d'autres maîtres.",
+            "Fours de la calle dei Albanesi, des Intagliatori, de la Scuola dei Laneri.",
+            "Les maîtres qui les tiennent ont leurs propres comptes.",
+            "lieux.json (forno-calle-dei-albanesi, forno-calle-dei-intagliatori, forno-calle-della-scuola-dei-laneri)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.3",
+            "Le grenier de Pestrin",
+            "Gérante pour le comptoir.",
+            "De la place ; 27 ducats l'an de loyer, 6 ducats par mois de gages.",
+            "Gérance révocable.",
+            "lieux.json (granaio-calle-del-pestrin) ; joueur.md"
+          ]
+        },
+        {
+          "cellules": [
+            "M.4",
+            "Maison, étal et quai",
+            "Murs à moi ; sol De Medici à Castello ; quai tenu à San Marco.",
+            "Maison du campiello dei Tagliapietra, étal du sottoportego dei Preti, embarcadère des Camerlenghi.",
+            "Sol de Castello relevé à 9 ducats.",
+            "lieux.json (casa-mercante-campiello-dei-tagliapietra, banco-sottoportego-dei-preti, riva-fondamenta-dei-camerlenghi)"
+          ]
+        },
+        {
+          "cellules": [
+            "M.5",
+            "Quatre parcelles",
+            "Propriétaire.",
+            "Deux à San Marco, une à San Polo, une à Dorsoduro, louées.",
+            "Les vendre coûterait des loyers.",
+            "joueur.md ; lieux.json (terrains controle gamingpatrizio)"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Trous de préparation",
+      "colonnes": [
+        "Trou",
+        "Catégorie",
+        "Ce qui en dépend",
+        "Traitement",
+        "Qui",
+        "Échéance",
+        "État",
+        "Résultat"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "T.1 — Ce que prévoit Sanudo pour le froment de l'été",
+            "obtenir",
+            "C.2 ; C.3",
+            "Le lui acheter (P.4).",
+            "gamingpatrizio",
+            "samedi 11 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.2 — Ce que Chiara Bembo a offert aux boulangers de San Polo",
+            "chercher",
+            "C.1 ; V.1",
+            "Le demander aux maîtres de four en livrant la farine.",
+            "gamingpatrizio",
+            "vendredi 3 mars 1525",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.3 — Les maîtres de four prêts à se lier",
+            "chercher",
+            "C.1",
+            "Sonder chaque four de San Polo.",
+            "gamingpatrizio",
+            "Pâques 1525 (16 avril)",
+            "ouvert",
+            ""
+          ]
+        },
+        {
+          "cellules": [
+            "T.4 — Comment l'office des Biave choisit ses fournisseurs, et quelle caution",
+            "chercher",
+            "C.2",
+            "Demander au gardien de grenier et aux boulangers anciens.",
+            "gamingpatrizio",
+            "Saint-Marc 1525 (25 avril)",
+            "ouvert",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Connaissances et croyances",
+      "colonnes": [
+        "Sujet",
+        "Ce que je crois",
+        "Source reçue",
+        "Ce que j’ignore",
+        "Référence de réalité"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "Le pain du Carême",
+            "Le pain blanc et le biscuit de mer se vendent plus que jamais ; qui tient la farine de mars tient le quartier.",
+            "Mes années de four.",
+            "Combien de barques viendront cette lune.",
+            "evenements.json (cycle-20261115-barque-froment)"
+          ]
+        },
+        {
+          "cellules": [
+            "Chiara Bembo",
+            "Elle vend moins cher et me prend des pratiques.",
+            "Ce que disent les boulangers.",
+            "Ce qu'elle leur a promis cette semaine, et avec quel argent.",
+            "acte cycle-20261115-acte-chiara-accord"
+          ]
+        },
+        {
+          "cellules": [
+            "Bass De Medici",
+            "Il relève mon sol de 5 à 9 ducats ; il croit que j'ai plus besoin de lui que lui de moi.",
+            "Son acte notarié du 1er mars.",
+            "Pourquoi il a besoin d'argent maintenant.",
+            "acte cycle-20261115-acte-bass-hausse-castello"
+          ]
+        },
+        {
+          "cellules": [
+            "Le comptoir",
+            "Il me laisse libre au grenier tant que le loyer tombe ; il est l'allié de ma maison.",
+            "Mes années de gérance.",
+            "Ce qu'il fera du grenier s'il lui faut de l'argent ailleurs.",
+            "relations.json (gamingpatrizio → italia 15)"
+          ]
+        },
+        {
+          "cellules": [
+            "La disette",
+            "Après Pavie, la Lombardie a faim et le froment de Terre Ferme se fera rare ; un jour l'office des Biave cherchera qui tient le pain.",
+            "Le Rialto.",
+            "Quand et combien.",
+            "projets.md (crises 1527-1528) — inconnu du personnage, qui n'a qu'un pressentiment"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Résultats et révisions",
+      "colonnes": [
+        "Date",
+        "Fait ou découverte",
+        "Preuve",
+        "Ce que je change",
+        "Renvois"
+      ],
+      "lignes": [
+        {
+          "cellules": [
+            "2 mars 1525",
+            "Adoption du projet : la maîtresse du pain. Le 1er mars, j'ai engagé 180 ducats sur la première barque, payé le gardien, promis la farine de Carême aux maîtres de San Polo ; Bass a relevé mon sol de Castello à 9 ducats.",
+            "actes cycle-20261115-acte-zanchi-grain, -acte-bass-hausse-castello ; evenements.json (cycle-20261115-barque-froment)",
+            "Le grain de mars devient la première pierre d'un grenier qui doit plaire aux Biave ; Castello passe au rang de ce que je défends, pas de ce que je poursuis.",
+            "C.1 ; C.2 ; C.3 ; C.4 ; P.1 à P.6"
+          ]
+        }
+      ]
+    }
+  ]
+}
