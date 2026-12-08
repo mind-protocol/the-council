@@ -1,0 +1,131 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 5,
+  "phase": "assaut",
+  "moment": "Deuxième jour, deuxième heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-04T17:14:07.917Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "v-donjon",
+        "nom": "Garnison du Donjon Rouge",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "le capitaine de la garnison",
+        "position": {
+          "x": 3432,
+          "y": 1224,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Allumer la fumée noire sur la tour de la Main (signal convenu : repli général sur le Donjon Rouge)",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3450,
+        "y": 1230,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 19,
+          "distance_texte": "20 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : le rempart de la Vieille Porte est à l'ennemi sans combat, son Guet s'est rendu à la voix de Daemon, huit cents hommes sont sur le mur et la porte des Dragons est fendue. Le mur du nord est perdu ; je ne veux pas que la 2e bande et le reste du Guet se fassent prendre ou retourner un par un sous Caraxès. La garnison allume donc tout de suite la fumée noire : tout le Guet du nord et de l'ouest (2e bande, détachement des Tonnelles, porte des Dragons et ses scorpions, portes des Dieux, du Lion et du Roi) décroche en ordre, sans attendre le contact, et se rallie à ser Gwayne devant l",
+      "condition": "Les scorpions du Donjon restent masqués et gardent leur consigne (une salve sur un dragon à moins de 150 m ou posé). Si une bande du Guet parle de Daemon ou hésite devant sa sommation, ser Gwayne la tient loin de la barbacane et ne lui confie aucune porte. Si l'ennemi arrive en force devant le château, le Guet du dehors recule sous les murs sans se faire massacrer, et la porte du château ne s'ouvre que pour Gwayne et ses trois cents.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "p-otto",
+        "nom": "ser Otto Hightower",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3450,
+          "y": 1230,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 19,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "parlementer",
+        "libelle": "Parlementer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1752,
+        "y": 2784,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-vieille",
+          "nom": "La Vieille Porte"
+        },
+        "repere": {
+          "nom": "La Vieille Porte",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La Vieille Porte — La Vieille Porte"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-caraxes",
+        "nom": "Caraxès (le prince Daemon)"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Gagner des heures devant le château par la parole. Mon héraut, drapeau blanc, avec deux cavaliers de la patrouille, va au-devant du prince Daemon à la Vieille Porte et demande que sa parole soit portée à la princesse. Il dit ceci : la Main retire le Guet des murs du nord pour épargner la ville ; elle demande en retour ni feu ni pillage dans les rues. Pour le Donjon Rouge, la Main et la reine Alicent offrent de traiter en personne à midi, à la barbacane, avec la princesse ou lord Corlys : sort du château, des personnes de la famille royale, du Guet, et du trésor de la Couronne, dont la cache n'",
+      "condition": "Si Daemon refuse de transmettre ou exige une reddition sur l'heure, le héraut répond que seule la reine Alicent peut la décider et demande une heure pour la lui porter. S'il est retenu, tant pis : les deux cavaliers rentrent me le dire. La bannière blanche n'est PAS hissée sur la tour de la Main tant que la princesse n'a pas accepté la trêve.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

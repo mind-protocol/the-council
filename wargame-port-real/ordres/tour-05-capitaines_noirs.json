@@ -1,0 +1,418 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 5,
+  "phase": "assaut",
+  "moment": "Premier jour, la nuit — quatrième heure de la nuit — accalmie de six heures",
+  "joueur": "capitaines_noirs",
+  "joueur_nom": "Les capitaines des Noirs",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T14:40:23.844Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "n2-hommes-d-armes-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1637,
+          "y": 352,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baraques-gue",
+            "nom": "Les baraques du gué"
+          },
+          "repere": {
+            "nom": "La porte du Roi",
+            "distance_m": 406,
+            "distance_texte": "400 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Les baraques du gué — 400 m au sud-ouest de : La porte du Roi"
+        }
+      },
+      "verbe": {
+        "id": "assaillir-porte",
+        "libelle": "Assaillir une porte",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1908,
+        "y": 654,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-roi",
+          "nom": "La porte du Roi"
+        },
+        "repere": {
+          "nom": "La porte du Roi",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte du Roi — La porte du Roi"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à l'aube du jour 2",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "moment",
+            "moment": "aube"
+          }
+        ]
+      },
+      "but": "J'exécute l'ordre de la reine reçu au tour 2 : ouvrir la porte du Roi au bélier et au trébuchet, puis pousser aussitôt vers les rues de la poterne au pied du Donjon Rouge pour prendre le Donjon et le roi vivant. L'attaque part à l'aube du jour 2 comme prescrit si la porte tient encore.",
+      "condition": "Si l'assaut au bélier est repoussé à la première heure, les hommes d'armes se replient à 400 m et laissent le trébuchet battre la porte avant un nouvel essai ; les archers couvrent leur repli.",
+      "suite": null,
+      "arret": "Si la bataille perd le quart de ses hommes (environ 750 sur 3 010), cesser l'assaut et se replier hors de tir à 400 m de la porte, aux baraques du gué. Pas de feu, pas de pillage, aucune violence contre les habitants. Si une troupe sort contre nous, lui faire face sans la poursuivre sous le rempart.",
+      "roles": "Hommes d'armes (1) et (2) portent les béliers à la porte. Archers (1) et (2) s'arrêtent à 150 m de la porte et couvrent par le tir pour faire baisser la tête au rempart et à la porte. Levées (1) et (2) suivent à 250 m derrière les hommes d'armes, prêtes à tenir la porte une fois ouverte. Hommes d'armes (3), capitaine de renom, restent en réserve aux baraques du gué (1450, 450) et n'avancent qu'à l",
+      "bataille": {
+        "id": "rhaenyra-bataille-1",
+        "nom": "Bataille 1",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "n2-hommes-d-armes-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "n2-levees-2",
+            "nom": "Levées (2)"
+          },
+          {
+            "id": "n2-hommes-d-armes-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "n2-archers-2",
+            "nom": "Archers (2)"
+          },
+          {
+            "id": "n2-archers-1",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "n2-hommes-d-armes-3",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "n2-trebuchet-1",
+            "nom": "Trébuchet"
+          },
+          {
+            "id": "n2-train-1",
+            "nom": "Train de bagages"
+          },
+          {
+            "id": "n2-levees-1",
+            "nom": "Levées (1)"
+          },
+          {
+            "id": "n2-septons-3",
+            "nom": "Septons et prêcheurs (3)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n2-coupe-jarrets-1",
+        "nom": "Coupe-jarrets (1)",
+        "type": "coupe-jarrets",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1752,
+          "y": 2770,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-vieille",
+            "nom": "La Vieille Porte"
+          },
+          "repere": {
+            "nom": "La Vieille Porte",
+            "distance_m": 14,
+            "distance_texte": "10 m",
+            "direction": null
+          },
+          "texte": "La Vieille Porte — La Vieille Porte"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2300,
+        "y": 2600,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "quartiers-nord",
+          "nom": "Les quartiers du nord"
+        },
+        "repere": {
+          "nom": "La place des Trois-Seaux",
+          "id": "trois-seaux",
+          "distance_m": 426,
+          "distance_texte": "450 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Les quartiers du nord — 450 m à l'ouest de : La place des Trois-Seaux"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu au tour 4 : la voie est libre, on porte la prédication dans les quartiers du nord, le quartier suivant après celui de la Vieille Porte, pour y tourner la colère contre les Verts. Les coupe-jarrets restent discrets et gardent les septons.",
+      "condition": "Si la troupe ennemie est faible et ne les a pas vus, de nuit, les coupe-jarrets peuvent la frapper par surprise pour sauver les septons ; sinon, repli sur la Vieille Porte.",
+      "suite": null,
+      "arret": "Ni feu, ni pillage, aucune violence contre les habitants. Ne pas dépasser les quartiers du nord vers la colline de Rhaenys. Si une troupe verte supérieure approche, les Coupe-jarrets (1) ramènent les septons sur la Vieille Porte, sans engager.",
+      "roles": "Coupe-jarrets (1) escorte les Septons (2) jusqu'à l'entrée ouest des quartiers du nord, sans se montrer, et se poste à leur garde dans les ruelles. Les Septons (1) et les Coupe-jarrets (2) ont leurs ordres propres (prêche aux Tavernes-Basses, garde de la Vieille Porte).",
+      "bataille": {
+        "id": "rhaenyra-bataille-2",
+        "nom": "Bataille 2",
+        "chef": "le capitaine des Coupe-jarrets",
+        "membres": [
+          {
+            "id": "n2-coupe-jarrets-1",
+            "nom": "Coupe-jarrets (1)"
+          },
+          {
+            "id": "n2-coupe-jarrets-2",
+            "nom": "Coupe-jarrets (2)"
+          },
+          {
+            "id": "n2-septons-1",
+            "nom": "Septons et prêcheurs (1)"
+          },
+          {
+            "id": "n2-septons-2",
+            "nom": "Septons et prêcheurs (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n2-septons-1",
+        "nom": "Septons et prêcheurs (1)",
+        "type": "septons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1760,
+          "y": 2740,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-vieille",
+            "nom": "La Vieille Porte"
+          },
+          "repere": {
+            "nom": "La Vieille Porte",
+            "distance_m": 45,
+            "distance_texte": "40 m",
+            "direction": "au sud"
+          },
+          "texte": "La Vieille Porte — 40 m au sud de : La Vieille Porte"
+        }
+      },
+      "verbe": {
+        "id": "proclamer",
+        "libelle": "Faire une proclamation",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1812,
+        "y": 2628,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-vieille",
+          "nom": "La Vieille Porte"
+        },
+        "repere": {
+          "nom": "Le carrefour des Tavernes-Basses",
+          "id": "tavernes-basses",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La Vieille Porte — Le carrefour des Tavernes-Basses"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : continuer de tourner la colère du quartier de la Vieille Porte contre les Verts, depuis le carrefour des Tavernes-Basses, quartier que nous tenons seuls et en ordre depuis le tour d'avant.",
+      "condition": "Si une troupe verte entre dans le quartier, se retirer sous la Vieille Porte auprès des Coupe-jarrets (2).",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "n2-coupe-jarrets-2",
+        "nom": "Coupe-jarrets (2)",
+        "type": "coupe-jarrets",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1665,
+          "y": 2746,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-vieille",
+            "nom": "La Vieille Porte"
+          },
+          "repere": {
+            "nom": "La Vieille Porte",
+            "distance_m": 95,
+            "distance_texte": "90 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "La Vieille Porte — 90 m au sud-ouest de : La Vieille Porte"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1752,
+        "y": 2784,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-vieille",
+          "nom": "La Vieille Porte"
+        },
+        "repere": {
+          "nom": "La Vieille Porte",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La Vieille Porte — La Vieille Porte"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise dans le sens de l'ordre : garder la Vieille Porte et son rempart, notre ligne de retraite et l'entrée de la ville pour les nôtres, et couvrir les Septons (1) aux Tavernes-Basses à 150 m.",
+      "condition": "Tenir quoi qu'il arrive sauf force très supérieure : alors repli sur le rempart, puis vers le bois de la Butte. Aucune violence contre les habitants.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "n2-eclaireurs-1",
+        "nom": "Éclaireurs à cheval (1)",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "",
+        "position": {
+          "x": 705,
+          "y": 1404,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-lion",
+            "nom": "Le faubourg du Lion"
+          },
+          "repere": {
+            "nom": "La porte du Lion",
+            "distance_m": 381,
+            "distance_texte": "400 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le faubourg du Lion — 400 m à l'ouest de : La porte du Lion"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 650,
+        "y": 1920,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-rose",
+          "nom": "Le faubourg de la Rose"
+        },
+        "repere": {
+          "nom": "La porte des Dieux",
+          "distance_m": 424,
+          "distance_texte": "400 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Le faubourg de la Rose — 400 m à l'ouest de : La porte des Dieux"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu au tour 2 : poursuivre la ronde des portes hors les murs (porte des Dieux, puis Vieille Porte, porte des Dragons, porte de Fer) pour intercepter toute personne de rang qui fuirait la ville et la ramener vivante au camp de la reine.",
+      "condition": "Jamais à moins de 350 m d'un mur (viser 400 m et plus). Si un groupe bien escorté sort : le suivre de loin et prévenir aussitôt la reine. Si de la cavalerie sort en nombre : l'éviter et prévenir la bataille 1. Si une troupe à pied sort : l'observer et la signaler, sans l'attaquer.",
+      "suite": null,
+      "arret": "Si un dragon descend sur nous : se disperser à couvert dans les fermes et les haies. N'attaquer aucune troupe en armes, ne faire aucun mal aux personnes royales, ne pas piller les faubourgs.",
+      "roles": "Éclaireurs (1) en tête, regard sur les portes et les chemins qui en sortent ; Éclaireurs (2) 100 m en arrière côté campagne, en soutien et pour porter l'alerte.",
+      "bataille": {
+        "id": "rhaenyra-bataille-3",
+        "nom": "Bataille 3",
+        "chef": "le capitaine des Éclaireurs à cheval",
+        "membres": [
+          {
+            "id": "n2-eclaireurs-1",
+            "nom": "Éclaireurs à cheval (1)"
+          },
+          {
+            "id": "n2-eclaireurs-2",
+            "nom": "Éclaireurs à cheval (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

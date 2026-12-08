@@ -8,8 +8,9 @@
   "echelles": {
     "ville": {
       "phase": "assaut",
-      "tour": 72,
-      "moment": "Cinquième jour, la nuit — huitième et neuvième heures de la nuit"
+      "tour": 13,
+      "moment": "Deuxième jour, septième heure du jour — accalmie de trois heures",
+      "duree_tour_heures": 3
     },
     "theatre": {
       "phase": "campagne",
@@ -28,16 +29,6 @@
         "pion": "syrax"
       }
     },
-    "daemon": {
-      "nom": "Daemon Targaryen",
-      "role": "Le prince consort, l'ost des Conflans et Caraxès",
-      "camp": "noirs",
-      "couleur": "#c2571a",
-      "tenu_par": "ia",
-      "chef": {
-        "pion": "caraxes"
-      }
-    },
     "otto": {
       "nom": "Ser Otto Hightower",
       "role": "La Main du roi : le Guet, le Donjon Rouge, toute la défense",
@@ -49,10 +40,31 @@
         "y": 1230,
         "lieu": "la tour de la Main, au Donjon Rouge"
       }
+    },
+    "capitaines_noirs": {
+      "nom": "Les capitaines des Noirs",
+      "role": "Les commandants de bataille du camp, joués par l'IA : chacun ne sait que ce que sa bataille voit",
+      "camp": "noirs",
+      "couleur": "#6b5a4a",
+      "tenu_par": "ia",
+      "etat_major": "rhaenyra",
+      "pose_par": "commandants",
+      "pose_au_tour": 1
+    },
+    "capitaines_verts": {
+      "nom": "Les capitaines des Verts",
+      "role": "Les commandants de bataille du camp, joués par l'IA : chacun ne sait que ce que sa bataille voit",
+      "camp": "verts",
+      "couleur": "#6b5a4a",
+      "tenu_par": "ia",
+      "etat_major": "otto",
+      "pose_par": "commandants",
+      "pose_au_tour": 1
     }
   },
-  "auto": {
-    "jusqu": 9999,
-    "depuis": "2026-12-06T16:49:04.815Z"
+  "composition": {
+    "ouverte": false,
+    "veille": false,
+    "installee_le": "2026-12-08T14:03:08.365Z"
   }
 }

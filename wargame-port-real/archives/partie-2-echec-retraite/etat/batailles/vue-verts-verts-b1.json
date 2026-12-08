@@ -1,0 +1,1276 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Garde de maison (2), qui commande « La garnison — le Donjon Rouge » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 37,
+  "bataille": {
+    "id": "verts-b1",
+    "nom": "La garnison — le Donjon Rouge",
+    "chef": "le capitaine des Garde de maison (2)",
+    "avec": "porte-vieille-garde",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "porte-vieille-garde",
+      "nom": "Garde de maison (2)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "x": 3568,
+      "y": 1372,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 200,
+          "vu": true
+        }
+      ]
+    },
+    {
+      "id": "porte-lion-garde",
+      "nom": "Garde de maison (4)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "x": 3641,
+      "y": 1420,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 200
+        }
+      ]
+    },
+    {
+      "id": "donjon-garde-ouest",
+      "nom": "Garde de maison (9)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 199,
+      "effectif_depart": 200,
+      "x": 3641,
+      "y": 1373,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "morts": 1,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 199
+        }
+      ]
+    },
+    {
+      "id": "donjon-garde-nord",
+      "nom": "Garde de maison (10)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 188,
+      "effectif_depart": 200,
+      "x": 3725,
+      "y": 1366,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "fleches": 10,
+      "morts": 8,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 188
+        }
+      ]
+    },
+    {
+      "id": "donjon-juree-porte",
+      "nom": "Garde jurée (1)",
+      "type": "garde-juree",
+      "joueur": "otto",
+      "effectif": 100,
+      "notes": "Ne teste jamais le moral, ne se rend pas : elle tient ou elle meurt sur place.",
+      "effectif_depart": 100,
+      "x": 3611,
+      "y": 1228,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 10,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 100
+        }
+      ]
+    },
+    {
+      "id": "donjon-juree-maegor",
+      "nom": "Garde jurée (2)",
+      "type": "garde-juree",
+      "joueur": "otto",
+      "effectif": 100,
+      "notes": "Ne teste jamais le moral, ne se rend pas : elle tient ou elle meurt sur place.",
+      "effectif_depart": 100,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "a ramené les enfants à Maegor par la poterne de l'ouest",
+      "a_bord_de": null,
+      "moral": 10,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 3588,
+      "y": 1309,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 100
+        }
+      ]
+    },
+    {
+      "id": "donjon-arbaletes-ouest",
+      "nom": "Arbalétriers (1)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "x": 3675,
+      "y": 1245,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 200
+        }
+      ]
+    },
+    {
+      "id": "garde-royale-1",
+      "nom": "Garde Royale et escorte (1)",
+      "type": "garde-royale",
+      "joueur": "otto",
+      "effectif": 30,
+      "effectif_depart": 30,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "auprès des enfants, à Maegor",
+      "a_bord_de": null,
+      "moral": 10,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 3690,
+      "y": 1201,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 30
+        }
+      ]
+    },
+    {
+      "id": "garde-royale-2",
+      "nom": "Garde Royale et escorte (2)",
+      "type": "garde-royale",
+      "joueur": "otto",
+      "effectif": 30,
+      "effectif_depart": 30,
+      "x": 3686,
+      "y": 1425,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 10,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 30
+        }
+      ]
+    },
+    {
+      "id": "scorpions-ouest",
+      "nom": "Batterie de scorpions (1)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 6,
+      "x": 3604,
+      "y": 1176,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "effectif": 24,
+      "effectif_depart": 24,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 24
+        }
+      ]
+    },
+    {
+      "id": "scorpions-centre",
+      "nom": "Batterie de scorpions (2)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 6,
+      "x": 3541,
+      "y": 1288,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "effectif": 24,
+      "effectif_depart": 24,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 24
+        }
+      ]
+    },
+    {
+      "id": "scorpions-est",
+      "nom": "Batterie de scorpions (3)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 6,
+      "x": 3570,
+      "y": 1206,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "effectif": 24,
+      "effectif_depart": 24,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 24
+        }
+      ]
+    },
+    {
+      "id": "macons-donjon",
+      "nom": "Maçons et charpentiers",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 150,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "occupe_au_tour": 37,
+      "x": 3631,
+      "y": 1324,
+      "postes": [
+        {
+          "lieu": "voute-barricade",
+          "effectif": 150
+        }
+      ]
+    },
+    {
+      "id": "seaux-donjon",
+      "nom": "Compagnie du guet et des seaux",
+      "type": "guet-et-seaux",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Baisse le feu de son secteur d'un niveau par tour ; un feu de niveau 3 ne cède que sur 8 ou plus (2d6).",
+      "effectif_depart": 200,
+      "x": 3766,
+      "y": 1390,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 200
+        }
+      ]
+    },
+    {
+      "id": "chasseurs-port",
+      "nom": "Chasseurs de dragons (1)",
+      "type": "chasseurs-de-dragons",
+      "joueur": "otto",
+      "effectif": 60,
+      "notes": "Contre un dragon posé à 150 m ou moins : 2d6 + 3 − taille du dragon, blessure sur 9 ou plus. Discrets.",
+      "effectif_depart": 60,
+      "x": 3676,
+      "y": 1290,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 60
+        }
+      ]
+    },
+    {
+      "id": "chasseurs-rosby",
+      "nom": "Chasseurs de dragons (2)",
+      "type": "chasseurs-de-dragons",
+      "joueur": "otto",
+      "effectif": 56,
+      "notes": "Contre un dragon posé à 150 m ou moins : 2d6 + 3 − taille du dragon, blessure sur 9 ou plus. Discrets.",
+      "effectif_depart": 60,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "rentrés par la poterne ; vus à 250 m de la dragonne au rempart du levant, ils se sont dérobés sans tirer",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "morts": 3,
+      "x": 3677,
+      "y": 1335,
+      "revenus": 2,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 56
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Garde de maison (2)",
+      "age": "1 jour",
+      "age_heures": 42,
+      "vu_au_tour": 23,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-voleur-de-moutons",
+      "pion": "voleur-de-moutons",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Voleur-de-Moutons",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Garde de maison (2)",
+      "age": "1 jour",
+      "age_heures": 42,
+      "vu_au_tour": 23,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-1",
+      "pion": "n2-hommes-d-armes-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (1)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Garde de maison (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-2",
+      "pion": "n2-hommes-d-armes-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (2)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Garde de maison (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-3",
+      "pion": "n2-hommes-d-armes-3",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (3)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Garde de maison (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-sapeurs-1",
+      "pion": "n2-sapeurs-1",
+      "pion_type": "sapeurs",
+      "genre": "troupe",
+      "titre": "Sapeurs",
+      "estimation": "Sapeurs : perdu de vue",
+      "source": "au contact : Garde de maison (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-coupe-jarrets-1",
+      "pion": "n2-coupe-jarrets-1",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets",
+      "estimation": "Coupe-jarrets — nombre incertain, de nuit — Le Crochet — en déroute : repoussés derrière la barbacane, refluent dans le noir jusqu'aux Rues de la poterne",
+      "source": "vu par : Garde de maison (9)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 36,
+      "certitude": "probable",
+      "x": 3305,
+      "y": 1229,
+      "secteur": "crochet"
+    },
+    {
+      "id": "obs-n2-chevaliers-1",
+      "pion": "n2-chevaliers-1",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances (1)",
+      "estimation": "Chevaliers et lances : perdu de vue",
+      "source": "au contact : Garde de maison (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-4",
+      "pion": "n2-hommes-d-armes-4",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (4)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Garde de maison (3)",
+      "age": "3 jours",
+      "age_heures": 64,
+      "vu_au_tour": 13,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-escadre-1",
+      "pion": "n2-escadre-1",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre : perdu de vue",
+      "source": "vu par : Garde de maison (2)",
+      "age": "2 jours",
+      "age_heures": 54,
+      "vu_au_tour": 17,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-coupe-jarrets-2",
+      "pion": "n2-coupe-jarrets-2",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets (2)",
+      "estimation": "Coupe-jarrets : perdu de vue",
+      "source": "au contact : Garde de maison (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 34,
+      "parti_au_tour": 34,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : le boyau est connu de l'ennemi. Il monte de la cave de l'entrepôt de la rive (porte basse ouverte, près de la Gadoue) jusqu'aux caves de la tour de la Main, et la porte ferrée du bas de l'escalier est OUVERTE. Une trentaine de coupe-jarrets repoussés par la Garde (5) ont fui vers ces caves. Cette heure, avant tout le reste : nettoyer les caves de la tour de la Main et l'escalier du boyau, fermer la porte ferrée, puis la faire murer par les maçons (ou une part d'entre eux) guidés par les gens de lord Larys, avec un poste ferme devant tant que le mur n'est pas pris. Le tiers du trésor caché dans ces caves et lord Larys, ser Tyland et moi-même sont à quelques pas : c'est ce que ce passage menace. Les enfants NE REVIENDRONT PAS par le boyau. Si leurs barques vers l'amont ne sont pas parties à la cinquième heure de la nuit, la Garde jurée (2) et la Garde Royale (1), qui sont av — LIMITE : Maegor n'est jamais dégarni. On ne poursuit pas dans le boyau au-delà de l'escalier : on ferme et on mure. La poterne de l'ouest ne s'ouvre que pour les enfants, le temps qu'ils passent. Personne d'autre ne sort. — DEVANT L'IMPRÉVU : 1) Coupe-jarrets introuvables dans les caves : la porte ferrée est fermée et murée quand même, et l'on fouille la tour de la Main, la cour et les magasins jusqu'au jour. 2) Ennemi en force dans le boyau : on tient l'escalier, on ferme et l'on mure derrière soi, et l'on me prévient. 3) Barbacane perdue : la Garde jurée (1) et la réserve tiennent la porte principale, comme dit ; les caves gardent leur poste quand même. 4) Les enfants arrivent à la poterne poursuivis : vous les prenez, vous refermez, la Garde (6) restée à la Gadoue n'entre pas. — COMPTE RENDU ATTENDU : Dès la fin de cette heure : les caves nettoyées ou non, la porte ferrée fermée et murée ou non, combien de coupe-jarrets pris ou tués, et s'ils ont dit par où ils sont entrés. Puis chaque heure : l'arrivée des enfants.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "porte-vieille-garde",
+          "nom": "Garde de maison (2)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3649,
+            "y": 1384,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "donjon-rouge",
+              "nom": "Le Donjon Rouge"
+            },
+            "repere": {
+              "nom": "Le sommet d'Aegon",
+              "distance_m": 195,
+              "distance_texte": "200 m",
+              "direction": "au nord-ouest"
+            },
+            "texte": "Le Donjon Rouge — 200 m au nord-ouest de : Le sommet d'Aegon"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3430,
+          "y": 1215,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 9,
+            "distance_texte": "10 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Fait nouveau : le boyau est connu de l'ennemi. Il monte de la cave de l'entrepôt de la rive (porte basse ouverte, près de la Gadoue) jusqu'aux caves de la tour de la Main, et la porte ferrée du bas de l'escalier est OUVERTE. Une trentaine de coupe-jarrets repoussés par la Garde (5) ont fui vers ces caves. Cette heure, avant tout le reste : nettoyer les caves de la tour de la Main et l'escalier du boyau, fermer la porte ferrée, puis la faire murer par les maçons (ou une part d'entre eux) guidés par les gens de lord Larys, avec un poste ferme devant tant que le mur n'est pas pris. Le tiers du trésor caché dans ces caves et lord Larys, ser Tyland et moi-même sont à quelques pas : c'est ce que ce passage menace. Les enfants NE REVIENDRONT PAS par le boyau. Si leurs barques vers l'amont ne sont pas parties à la cinquième heure de la nuit, la Garde jurée (2) et la Garde Royale (1), qui sont av",
+        "condition": "1) Coupe-jarrets introuvables dans les caves : la porte ferrée est fermée et murée quand même, et l'on fouille la tour de la Main, la cour et les magasins jusqu'au jour. 2) Ennemi en force dans le boyau : on tient l'escalier, on ferme et l'on mure derrière soi, et l'on me prévient. 3) Barbacane perdue : la Garde jurée (1) et la réserve tiennent la porte principale, comme dit ; les caves gardent leur poste quand même. 4) Les enfants arrivent à la poterne poursuivis : vous les prenez, vous refermez, la Garde (6) restée à la Gadoue n'entre pas.",
+        "suite": null,
+        "arret": "Maegor n'est jamais dégarni. On ne poursuit pas dans le boyau au-delà de l'escalier : on ferme et on mure. La poterne de l'ouest ne s'ouvre que pour les enfants, le temps qu'ils passent. Personne d'autre ne sort.",
+        "roles": "",
+        "message": {
+          "mission": "Fait nouveau : le boyau est connu de l'ennemi. Il monte de la cave de l'entrepôt de la rive (porte basse ouverte, près de la Gadoue) jusqu'aux caves de la tour de la Main, et la porte ferrée du bas de l'escalier est OUVERTE. Une trentaine de coupe-jarrets repoussés par la Garde (5) ont fui vers ces caves. Cette heure, avant tout le reste : nettoyer les caves de la tour de la Main et l'escalier du boyau, fermer la porte ferrée, puis la faire murer par les maçons (ou une part d'entre eux) guidés par les gens de lord Larys, avec un poste ferme devant tant que le mur n'est pas pris. Le tiers du trésor caché dans ces caves et lord Larys, ser Tyland et moi-même sont à quelques pas : c'est ce que ce passage menace. Les enfants NE REVIENDRONT PAS par le boyau. Si leurs barques vers l'amont ne sont pas parties à la cinquième heure de la nuit, la Garde jurée (2) et la Garde Royale (1), qui sont av",
+          "limite": "Maegor n'est jamais dégarni. On ne poursuit pas dans le boyau au-delà de l'escalier : on ferme et on mure. La poterne de l'ouest ne s'ouvre que pour les enfants, le temps qu'ils passent. Personne d'autre ne sort.",
+          "imprevu": "1) Coupe-jarrets introuvables dans les caves : la porte ferrée est fermée et murée quand même, et l'on fouille la tour de la Main, la cour et les magasins jusqu'au jour. 2) Ennemi en force dans le boyau : on tient l'escalier, on ferme et l'on mure derrière soi, et l'on me prévient. 3) Barbacane perdue : la Garde jurée (1) et la réserve tiennent la porte principale, comme dit ; les caves gardent leur poste quand même. 4) Les enfants arrivent à la poterne poursuivis : vous les prenez, vous refermez, la Garde (6) restée à la Gadoue n'entre pas.",
+          "compte_rendu": "Dès la fin de cette heure : les caves nettoyées ou non, la porte ferrée fermée et murée ou non, combien de coupe-jarrets pris ou tués, et s'ils ont dit par où ils sont entrés. Puis chaque heure : l'arrivée des enfants."
+        },
+        "bataille": {
+          "id": "verts-b1",
+          "nom": "La garnison — le Donjon Rouge",
+          "chef": "le capitaine des Garde de maison (2)",
+          "membres": [
+            {
+              "id": "porte-vieille-garde",
+              "nom": "Garde de maison (2)"
+            },
+            {
+              "id": "porte-lion-garde",
+              "nom": "Garde de maison (4)"
+            },
+            {
+              "id": "donjon-garde-ouest",
+              "nom": "Garde de maison (9)"
+            },
+            {
+              "id": "donjon-garde-nord",
+              "nom": "Garde de maison (10)"
+            },
+            {
+              "id": "donjon-juree-porte",
+              "nom": "Garde jurée (1)"
+            },
+            {
+              "id": "donjon-arbaletes-ouest",
+              "nom": "Arbalétriers (1)"
+            },
+            {
+              "id": "garde-royale-2",
+              "nom": "Garde Royale et escorte (2)"
+            },
+            {
+              "id": "scorpions-ouest",
+              "nom": "Batterie de scorpions (1)"
+            },
+            {
+              "id": "scorpions-centre",
+              "nom": "Batterie de scorpions (2)"
+            },
+            {
+              "id": "scorpions-est",
+              "nom": "Batterie de scorpions (3)"
+            },
+            {
+              "id": "macons-donjon",
+              "nom": "Maçons et charpentiers"
+            },
+            {
+              "id": "seaux-donjon",
+              "nom": "Compagnie du guet et des seaux"
+            },
+            {
+              "id": "chasseurs-port",
+              "nom": "Chasseurs de dragons (1)"
+            },
+            {
+              "id": "chasseurs-rosby",
+              "nom": "Chasseurs de dragons (2)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "donjon-juree-maegor",
+              "nom": "Garde jurée (2)"
+            },
+            {
+              "id": "garde-royale-1",
+              "nom": "Garde Royale et escorte (1)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 35,
+      "parti_au_tour": 35,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Ce qui compte d'abord : que le boyau soit FERMÉ, pas qu'il soit nettoyé. La Garde (10) tient l'Escalier du boyau sans descendre plus bas ; derrière elle, les maçons ferment et murent la Porte ferrée cette heure même, guidés par les gens de lord Larys, puis la Garde (10) remonte derrière le mur et garde Ses caves. Personne ne poursuit les coupe-jarrets dans le passage. Ensuite : la Poterne de l'ouest doit recevoir les enfants, qui peuvent arriver de la Gadoue par les rues à partir de la cinquième heure de la nuit avec la Garde jurée (2) et la Garde Royale (1), mot « Hautetour » / « Villevieille » ; la garde de la barbacane, qui tient la Poterne, est prévenue par moi. Postez une troupe sûre près de la Poterne de l'ouest pour les prendre et les conduire à Maegor. Maegor, le Pont-levis de Maegor et le Mur de l'ouest ne sont jamais dégarnis. Le Train (1) monte le tiers du trésor des caves de — LIMITE : Aucun homme au-delà de la Porte ferrée. Maegor jamais dégarni. La Poterne de l'ouest ne s'ouvre que pour les enfants, le temps qu'ils passent. Les maçons ne quittent pas les caves pour la barbacane tant que la Porte ferrée n'est pas murée. — DEVANT L'IMPRÉVU : 1) La Porte ferrée ne peut être fermée (ennemi trop fort dans l'escalier) : on mure plus haut, à l'entrée de Ses caves ou de l'Escalier des caves, et on tient le mur ; on me prévient aussitôt. 2) La barbacane tombe : la Garde jurée (1) tient la Herse et la Seconde porte, la réserve la soutient, les caves gardent leur poste quand même ; les scorpions tirent sur les chevaliers qui chargent par la voûte. 3) Les enfants arrivent poursuivis : on les prend, on referme, on ne sort pas derrière les poursuivants. 4) Dragon ennemi en vol : tout le monde sous la pierre, les scorpions servent. — COMPTE RENDU ATTENDU : À la voix, à la fin de cette heure : la Porte ferrée est-elle fermée, murée ? Combien de coupe-jarrets dans le boyau ? État de la porte de la barbacane. Puis aussitôt : l'arrivée des enfants à la Poterne.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "porte-vieille-garde",
+          "nom": "Garde de maison (2)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3715,
+            "y": 1312,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "donjon-rouge",
+              "nom": "Le Donjon Rouge"
+            },
+            "repere": {
+              "nom": "Le sommet d'Aegon",
+              "distance_m": 105,
+              "distance_texte": "100 m",
+              "direction": "à l'ouest"
+            },
+            "texte": "Le Donjon Rouge — 100 m à l'ouest de : Le sommet d'Aegon"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3407,
+          "y": 1276,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 58,
+            "distance_texte": "60 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le Crochet — 60 m au nord-ouest de : Le Donjon Rouge"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Ce qui compte d'abord : que le boyau soit FERMÉ, pas qu'il soit nettoyé. La Garde (10) tient l'Escalier du boyau sans descendre plus bas ; derrière elle, les maçons ferment et murent la Porte ferrée cette heure même, guidés par les gens de lord Larys, puis la Garde (10) remonte derrière le mur et garde Ses caves. Personne ne poursuit les coupe-jarrets dans le passage. Ensuite : la Poterne de l'ouest doit recevoir les enfants, qui peuvent arriver de la Gadoue par les rues à partir de la cinquième heure de la nuit avec la Garde jurée (2) et la Garde Royale (1), mot « Hautetour » / « Villevieille » ; la garde de la barbacane, qui tient la Poterne, est prévenue par moi. Postez une troupe sûre près de la Poterne de l'ouest pour les prendre et les conduire à Maegor. Maegor, le Pont-levis de Maegor et le Mur de l'ouest ne sont jamais dégarnis. Le Train (1) monte le tiers du trésor des caves de",
+        "condition": "1) La Porte ferrée ne peut être fermée (ennemi trop fort dans l'escalier) : on mure plus haut, à l'entrée de Ses caves ou de l'Escalier des caves, et on tient le mur ; on me prévient aussitôt. 2) La barbacane tombe : la Garde jurée (1) tient la Herse et la Seconde porte, la réserve la soutient, les caves gardent leur poste quand même ; les scorpions tirent sur les chevaliers qui chargent par la voûte. 3) Les enfants arrivent poursuivis : on les prend, on referme, on ne sort pas derrière les poursuivants. 4) Dragon ennemi en vol : tout le monde sous la pierre, les scorpions servent.",
+        "suite": null,
+        "arret": "Aucun homme au-delà de la Porte ferrée. Maegor jamais dégarni. La Poterne de l'ouest ne s'ouvre que pour les enfants, le temps qu'ils passent. Les maçons ne quittent pas les caves pour la barbacane tant que la Porte ferrée n'est pas murée.",
+        "roles": "",
+        "message": {
+          "mission": "Ce qui compte d'abord : que le boyau soit FERMÉ, pas qu'il soit nettoyé. La Garde (10) tient l'Escalier du boyau sans descendre plus bas ; derrière elle, les maçons ferment et murent la Porte ferrée cette heure même, guidés par les gens de lord Larys, puis la Garde (10) remonte derrière le mur et garde Ses caves. Personne ne poursuit les coupe-jarrets dans le passage. Ensuite : la Poterne de l'ouest doit recevoir les enfants, qui peuvent arriver de la Gadoue par les rues à partir de la cinquième heure de la nuit avec la Garde jurée (2) et la Garde Royale (1), mot « Hautetour » / « Villevieille » ; la garde de la barbacane, qui tient la Poterne, est prévenue par moi. Postez une troupe sûre près de la Poterne de l'ouest pour les prendre et les conduire à Maegor. Maegor, le Pont-levis de Maegor et le Mur de l'ouest ne sont jamais dégarnis. Le Train (1) monte le tiers du trésor des caves de",
+          "limite": "Aucun homme au-delà de la Porte ferrée. Maegor jamais dégarni. La Poterne de l'ouest ne s'ouvre que pour les enfants, le temps qu'ils passent. Les maçons ne quittent pas les caves pour la barbacane tant que la Porte ferrée n'est pas murée.",
+          "imprevu": "1) La Porte ferrée ne peut être fermée (ennemi trop fort dans l'escalier) : on mure plus haut, à l'entrée de Ses caves ou de l'Escalier des caves, et on tient le mur ; on me prévient aussitôt. 2) La barbacane tombe : la Garde jurée (1) tient la Herse et la Seconde porte, la réserve la soutient, les caves gardent leur poste quand même ; les scorpions tirent sur les chevaliers qui chargent par la voûte. 3) Les enfants arrivent poursuivis : on les prend, on referme, on ne sort pas derrière les poursuivants. 4) Dragon ennemi en vol : tout le monde sous la pierre, les scorpions servent.",
+          "compte_rendu": "À la voix, à la fin de cette heure : la Porte ferrée est-elle fermée, murée ? Combien de coupe-jarrets dans le boyau ? État de la porte de la barbacane. Puis aussitôt : l'arrivée des enfants à la Poterne."
+        },
+        "bataille": {
+          "id": "verts-b1",
+          "nom": "La garnison — le Donjon Rouge",
+          "chef": "le capitaine des Garde de maison (2)",
+          "membres": [
+            {
+              "id": "porte-vieille-garde",
+              "nom": "Garde de maison (2)"
+            },
+            {
+              "id": "porte-lion-garde",
+              "nom": "Garde de maison (4)"
+            },
+            {
+              "id": "donjon-garde-ouest",
+              "nom": "Garde de maison (9)"
+            },
+            {
+              "id": "donjon-garde-nord",
+              "nom": "Garde de maison (10)"
+            },
+            {
+              "id": "donjon-juree-porte",
+              "nom": "Garde jurée (1)"
+            },
+            {
+              "id": "donjon-arbaletes-ouest",
+              "nom": "Arbalétriers (1)"
+            },
+            {
+              "id": "garde-royale-2",
+              "nom": "Garde Royale et escorte (2)"
+            },
+            {
+              "id": "scorpions-ouest",
+              "nom": "Batterie de scorpions (1)"
+            },
+            {
+              "id": "scorpions-centre",
+              "nom": "Batterie de scorpions (2)"
+            },
+            {
+              "id": "scorpions-est",
+              "nom": "Batterie de scorpions (3)"
+            },
+            {
+              "id": "macons-donjon",
+              "nom": "Maçons et charpentiers"
+            },
+            {
+              "id": "seaux-donjon",
+              "nom": "Compagnie du guet et des seaux"
+            },
+            {
+              "id": "chasseurs-port",
+              "nom": "Chasseurs de dragons (1)"
+            },
+            {
+              "id": "chasseurs-rosby",
+              "nom": "Chasseurs de dragons (2)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "donjon-juree-maegor",
+              "nom": "Garde jurée (2)"
+            },
+            {
+              "id": "garde-royale-1",
+              "nom": "Garde Royale et escorte (1)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 37,
+      "parti_au_tour": 37,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Les enfants royaux sont à Maegor : bien fait. Désormais la garnison garde d'abord les personnes et le trésor. La Garde jurée (2), la Garde Royale (1) et la Garde Royale (2) restent collées au prince et à la princesse dans Maegor, avec la Garde (4) au Pont-levis de Maegor ; personne ne les en sort sans mon ordre écrit. La Garde (10) remonte de l'Escalier du boyau et redevient la réserve de la garnison aux Cours, prête à soutenir la Herse et la Seconde porte : la Porte ferrée est murée, un poste de vingt suffit à l'Escalier du boyau. Les maçons doublent le mur de la Porte ferrée, puis préparent derrière la Herse de quoi barrer la voûte si la barbacane tombe. Une flamme a jailli dans le ciel à la cinquième heure : c'est d'ordinaire l'annonce d'un assaut général ; il peut venir avant l'aube ou à l'aube. Chaque heure tenue rapproche l'ost. — LIMITE : Maegor, le Pont-levis de Maegor, le Mur de l'ouest et la Poterne de l'ouest ne sont jamais dégarnis. Personne ne rouvre la Porte ferrée. Aucune sortie au-delà d'un trait du mur. Les enfants ne quittent pas Maegor, sauf par mon ordre. — DEVANT L'IMPRÉVU : 1) La barbacane tombe : la Jurée (1) tient la Herse, la Garde (10) la Seconde porte, les scorpions tirent sur ce qui charge par la voûte, on brûle la voûte derrière soi. 2) L'ennemi prend pied dans les Cours ou la Grande cour : on lève le Pont-levis de Maegor, tout le monde de la garde des enfants dans Maegor, et vous me prévenez à l'instant. 3) Dragon ennemi en vol ou posé près des murs : tout le monde sous la pierre ; les Chasseurs de dragons tirent s'il se pose à moins de cent cinquante pas, jamais à découvert. — COMPTE RENDU ATTENDU : Dès l'arrivée de cette lettre : état de la Herse et de la Seconde porte, la Garde (10) est-elle remontée, pertes. Puis aussitôt si la barbacane tombe ou si un dragon se montre.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "porte-vieille-garde",
+          "nom": "Garde de maison (2)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3715,
+            "y": 1312,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "donjon-rouge",
+              "nom": "Le Donjon Rouge"
+            },
+            "repere": {
+              "nom": "Le sommet d'Aegon",
+              "distance_m": 105,
+              "distance_texte": "100 m",
+              "direction": "à l'ouest"
+            },
+            "texte": "Le Donjon Rouge — 100 m à l'ouest de : Le sommet d'Aegon"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3456,
+          "y": 1147,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "au sud"
+          },
+          "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Les enfants royaux sont à Maegor : bien fait. Désormais la garnison garde d'abord les personnes et le trésor. La Garde jurée (2), la Garde Royale (1) et la Garde Royale (2) restent collées au prince et à la princesse dans Maegor, avec la Garde (4) au Pont-levis de Maegor ; personne ne les en sort sans mon ordre écrit. La Garde (10) remonte de l'Escalier du boyau et redevient la réserve de la garnison aux Cours, prête à soutenir la Herse et la Seconde porte : la Porte ferrée est murée, un poste de vingt suffit à l'Escalier du boyau. Les maçons doublent le mur de la Porte ferrée, puis préparent derrière la Herse de quoi barrer la voûte si la barbacane tombe. Une flamme a jailli dans le ciel à la cinquième heure : c'est d'ordinaire l'annonce d'un assaut général ; il peut venir avant l'aube ou à l'aube. Chaque heure tenue rapproche l'ost.",
+        "condition": "1) La barbacane tombe : la Jurée (1) tient la Herse, la Garde (10) la Seconde porte, les scorpions tirent sur ce qui charge par la voûte, on brûle la voûte derrière soi. 2) L'ennemi prend pied dans les Cours ou la Grande cour : on lève le Pont-levis de Maegor, tout le monde de la garde des enfants dans Maegor, et vous me prévenez à l'instant. 3) Dragon ennemi en vol ou posé près des murs : tout le monde sous la pierre ; les Chasseurs de dragons tirent s'il se pose à moins de cent cinquante pas, jamais à découvert.",
+        "suite": null,
+        "arret": "Maegor, le Pont-levis de Maegor, le Mur de l'ouest et la Poterne de l'ouest ne sont jamais dégarnis. Personne ne rouvre la Porte ferrée. Aucune sortie au-delà d'un trait du mur. Les enfants ne quittent pas Maegor, sauf par mon ordre.",
+        "roles": "",
+        "message": {
+          "mission": "Les enfants royaux sont à Maegor : bien fait. Désormais la garnison garde d'abord les personnes et le trésor. La Garde jurée (2), la Garde Royale (1) et la Garde Royale (2) restent collées au prince et à la princesse dans Maegor, avec la Garde (4) au Pont-levis de Maegor ; personne ne les en sort sans mon ordre écrit. La Garde (10) remonte de l'Escalier du boyau et redevient la réserve de la garnison aux Cours, prête à soutenir la Herse et la Seconde porte : la Porte ferrée est murée, un poste de vingt suffit à l'Escalier du boyau. Les maçons doublent le mur de la Porte ferrée, puis préparent derrière la Herse de quoi barrer la voûte si la barbacane tombe. Une flamme a jailli dans le ciel à la cinquième heure : c'est d'ordinaire l'annonce d'un assaut général ; il peut venir avant l'aube ou à l'aube. Chaque heure tenue rapproche l'ost.",
+          "limite": "Maegor, le Pont-levis de Maegor, le Mur de l'ouest et la Poterne de l'ouest ne sont jamais dégarnis. Personne ne rouvre la Porte ferrée. Aucune sortie au-delà d'un trait du mur. Les enfants ne quittent pas Maegor, sauf par mon ordre.",
+          "imprevu": "1) La barbacane tombe : la Jurée (1) tient la Herse, la Garde (10) la Seconde porte, les scorpions tirent sur ce qui charge par la voûte, on brûle la voûte derrière soi. 2) L'ennemi prend pied dans les Cours ou la Grande cour : on lève le Pont-levis de Maegor, tout le monde de la garde des enfants dans Maegor, et vous me prévenez à l'instant. 3) Dragon ennemi en vol ou posé près des murs : tout le monde sous la pierre ; les Chasseurs de dragons tirent s'il se pose à moins de cent cinquante pas, jamais à découvert.",
+          "compte_rendu": "Dès l'arrivée de cette lettre : état de la Herse et de la Seconde porte, la Garde (10) est-elle remontée, pertes. Puis aussitôt si la barbacane tombe ou si un dragon se montre."
+        },
+        "bataille": {
+          "id": "verts-b1",
+          "nom": "La garnison — le Donjon Rouge",
+          "chef": "le capitaine des Garde de maison (2)",
+          "membres": [
+            {
+              "id": "porte-vieille-garde",
+              "nom": "Garde de maison (2)"
+            },
+            {
+              "id": "porte-lion-garde",
+              "nom": "Garde de maison (4)"
+            },
+            {
+              "id": "donjon-garde-ouest",
+              "nom": "Garde de maison (9)"
+            },
+            {
+              "id": "donjon-garde-nord",
+              "nom": "Garde de maison (10)"
+            },
+            {
+              "id": "donjon-juree-porte",
+              "nom": "Garde jurée (1)"
+            },
+            {
+              "id": "donjon-juree-maegor",
+              "nom": "Garde jurée (2)"
+            },
+            {
+              "id": "donjon-arbaletes-ouest",
+              "nom": "Arbalétriers (1)"
+            },
+            {
+              "id": "garde-royale-1",
+              "nom": "Garde Royale et escorte (1)"
+            },
+            {
+              "id": "garde-royale-2",
+              "nom": "Garde Royale et escorte (2)"
+            },
+            {
+              "id": "scorpions-ouest",
+              "nom": "Batterie de scorpions (1)"
+            },
+            {
+              "id": "scorpions-centre",
+              "nom": "Batterie de scorpions (2)"
+            },
+            {
+              "id": "scorpions-est",
+              "nom": "Batterie de scorpions (3)"
+            },
+            {
+              "id": "macons-donjon",
+              "nom": "Maçons et charpentiers"
+            },
+            {
+              "id": "seaux-donjon",
+              "nom": "Compagnie du guet et des seaux"
+            },
+            {
+              "id": "chasseurs-port",
+              "nom": "Chasseurs de dragons (1)"
+            },
+            {
+              "id": "chasseurs-rosby",
+              "nom": "Chasseurs de dragons (2)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "inutile : ton souverain est dans ton quartier, tu lui parles de vive voix",
+    "part": true,
+    "de_vive_voix": true,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": -1
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas.",
+    "lieux": [
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "boyau",
+        "nom": "Le boyau",
+        "genre": "passage",
+        "x": 3358,
+        "y": 1137
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  }
+}

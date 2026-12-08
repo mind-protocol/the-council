@@ -1,0 +1,98 @@
+{
+  "tour": 13,
+  "dernier": "f950c50c1cffeb690b443ec1b5058817adb5537f",
+  "a_message": false,
+  "rendus": {
+    "f950c50c1cffeb690b443ec1b5058817adb5537f": {
+      "ordres": [
+        {
+          "unite": "dr-macons",
+          "verbe": {
+            "id": "barricader",
+            "libelle": "Barricader une rue",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3358,
+            "y": 1137,
+            "chateau": "boyau"
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre reçu au t12 : murer Le boyau avant toute autre chose, pour fermer le passage par lequel l'ennemi peut venir sous le château. Ensuite, barricader la Seconde porte.",
+          "condition": "Ne quitter Le boyau qu'une fois le mur dressé. Si l'ennemi paraît dans le passage, se replier derrière la garde jurée à la Porte ferrée, sans combattre.",
+          "suite": {
+            "verbe": "barricader",
+            "lieu": {
+              "x": 3587,
+              "y": 1194,
+              "chateau": "seconde-porte"
+            },
+            "quand": "dès que le boyau est muré"
+          }
+        },
+        {
+          "unite": "dr-garde-royale-2",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3379,
+            "y": 1230,
+            "chateau": "poterne"
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre reçu au t12 : la Garde Royale (2) tient la Poterne de l'ouest et l'Escalier du boyau, avec la garde jurée à la Porte ferrée, contre un coup de main venu par-dessous ou par l'ouest.",
+          "roles": "Vingt à la Poterne de l'ouest, dix en haut de l'Escalier du boyau (3393, 1276), à portée de voix de la jurée.",
+          "condition": "Tenir sans sortir du château. Si l'ennemi paraît à la Poterne ou par une cave : tenir sur place et faire prévenir la Garde de maison (2) et ser Otto à la tour de la Main. Si un dragon passe : à couvert sous la voûte de la poterne."
+        },
+        {
+          "unite": "dr-garde-a",
+          "verbe": {
+            "id": "tenir-rempart",
+            "libelle": "Tenir un rempart",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3734,
+            "y": 1241,
+            "chateau": "voute"
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre reçu au t12 : garnir le Premier bout de mur et la Tour du sud-est avec des hommes de la Garde de maison (1), sans laisser vides la Voûte et la Herse. Aucun mur côté ville ne doit rester vide.",
+          "roles": "Cent hommes restent à la Voûte de la barbacane et à la Herse (3674, 1241). Cinquante montent au Premier bout de mur (3674, 1178). Cinquante montent à la Tour du sud-est (3673, 1130).",
+          "condition": "Si des échelles se dressent contre un mur : les hommes de ce mur tiennent, et la Voûte envoie du renfort sans dégarnir la Herse. Si un dragon ennemi passe : tout le monde à couvert sous la pierre, seule la batterie tire. Si la réserve de la ville reflue par la colline d'Aegon : on lui ouvre la Seconde porte, aux nôtres seulement."
+        },
+        {
+          "unite": "dr-garde-b",
+          "verbe": {
+            "id": "tenir-rempart",
+            "libelle": "Tenir un rempart",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3530,
+            "y": 1391,
+            "chateau": "mur-nord"
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute les ordres reçus aux t6 et t12 : la Garde de maison (2) tient le Mur du nord. Elle détache enfin quarante hommes sûrs pour garder Ses caves et l'Escalier des caves, ce qui n'avait pas encore été fait.",
+          "roles": "Cent soixante restent au Mur du nord. Quarante descendent à Ses caves (3456, 1293) et à l'Escalier des caves (3492, 1320), et ne quittent pas ce poste, même pour le mur.",
+          "condition": "Si l'ennemi paraît à la Poterne ou par une cave : cinquante hommes du mur descendent soutenir la jurée et la Garde Royale (2). Le Mur du nord garde toujours au moins cent hommes. Si un dragon passe : à couvert, seule la batterie tire."
+        }
+      ],
+      "rapport": {
+        "texte": "Reçu votre ordre du t12, je l'exécute. Le boyau n'est pas encore muré : les maçons y sont mis de nouveau, en premier, avant la Seconde porte. Postes : Garde de maison (1) à la Voûte et à la Herse, d'où partent cinquante hommes vers le Premier bout de mur et cinquante vers la Tour du sud-est. Garde de maison (2) au Mur du nord, quarante d'entre eux descendent à Ses caves et à l'Escalier des caves. Garde jurée à la Porte ferrée. Garde Royale (2) à la Poterne de l'ouest et à l'Escalier du boyau. Garde Royale (1) dans Maegor avec le roi. Arbalétriers sur la Courtine sud. Batterie sur la Tour côté barbacane, elle guette le ciel. Les chasseurs de dragons sont arrivés à La grande cour, d'après votre ordre du t11. Personne n'a de pertes, tous sont frais. Dans la baie, le Voleur-de-Moutons vole au-dessus de l'escadre ennemie, et dix nefs sont en panne près du quai royal. Aucun ennemi n'est au pied de nos murs.",
+        "intention": "Murer le boyau, puis barricader la Seconde porte. Garnir le Premier bout et la Tour du sud-est sur la Garde de maison (1), garder les caves avec quarante hommes de la Garde de maison (2), et tenir la Poterne et l'Escalier du boyau avec la Garde Royale (2). Les chasseurs restent cachés dans La grande cour, près de Maegor, comme vous l'aviez dit au t11 : je comprends que votre ordre du t12 de les garder sur Visenya a été écrit avant leur arrivée.",
+        "demande": "Les chasseurs sont dans La grande cour, près de Maegor et de Vhagar : les laissez-vous là, ou dois-je les renvoyer hors du château, sur la colline de Visenya ?",
+        "ordres": [
+          "dr-macons Barricader une rue — J'exécute l'ordre reçu au t12 : murer Le boyau avant toute autre chose, pour fermer le passage par lequel l'ennemi peut venir sous le château. Ensuite, barricader la Seconde porte.",
+          "dr-garde-royale-2 Tenir — J'exécute l'ordre reçu au t12 : la Garde Royale (2) tient la Poterne de l'ouest et l'Escalier du boyau, avec la garde jurée à la Porte ferrée, contre un coup de main venu par-dessous ou par l'ouest.",
+          "dr-garde-a Tenir un rempart — J'exécute l'ordre reçu au t12 : garnir le Premier bout de mur et la Tour du sud-est avec des hommes de la Garde de maison (1), sans laisser vides la Voûte et la Herse. Aucun mur côté ville ne doit rester vide.",
+          "dr-garde-b Tenir un rempart — J'exécute les ordres reçus aux t6 et t12 : la Garde de maison (2) tient le Mur du nord. Elle détache enfin quarante hommes sûrs pour garder Ses caves et l'Escalier des caves, ce qui n'avait pas encore été fait."
+        ]
+      }
+    }
+  }
+}

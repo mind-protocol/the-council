@@ -1,0 +1,1023 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Levées (1), qui commande « La réserve » pour les noirs : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "noirs",
+  "tour": 37,
+  "bataille": {
+    "id": "rhaenyra-reserve",
+    "nom": "La réserve",
+    "chef": "le capitaine des Levées (1)",
+    "avec": "n2-levees-1",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "n2-levees-1",
+      "nom": "Levées (1)",
+      "type": "levees",
+      "joueur": "rhaenyra",
+      "effectif": 365,
+      "morts": 42,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 450,
+      "secteur": "guilde",
+      "lieu": "La Guilde des Alchimistes — à la lisière du feu",
+      "posture": "fait la chaîne contre le feu de la Guilde, échelles laissées sous garde au Crochet",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 11,
+      "test_voisin_au_tour": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "x": 2900,
+      "y": 1950
+    },
+    {
+      "id": "n2-levees-2",
+      "nom": "Levées (2)",
+      "type": "levees",
+      "joueur": "rhaenyra",
+      "effectif": 450,
+      "effectif_depart": 450,
+      "x": 2420,
+      "y": 3640,
+      "secteur": "plaine-nord",
+      "lieu": "La plaine du nord — 450 m au sud de : La ferme des Clos",
+      "posture": "en patrouille",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "defense",
+        "rang": "cercle"
+      }
+    },
+    {
+      "id": "n2-coupe-jarrets-1",
+      "nom": "Coupe-jarrets (1)",
+      "type": "coupe-jarrets",
+      "joueur": "rhaenyra",
+      "effectif": 46,
+      "notes": "Discrets ; de nuit, invisibles tant qu'ils n'ont pas frappé. Mêlée 5 quand ils frappent par surprise.",
+      "effectif_depart": 80,
+      "secteur": "crochet",
+      "lieu": "en marche vers Le Donjon Rouge — 150 m au sud-ouest de : Le sommet d'Aegon",
+      "posture": "en déroute, ramenés au Crochet hors de vue des remparts",
+      "a_bord_de": null,
+      "moral": 2,
+      "fatigue": 1,
+      "etat": "en déroute",
+      "fleches": 11,
+      "morts": 18,
+      "x": 3374,
+      "y": 1502,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      }
+    },
+    {
+      "id": "n2-coupe-jarrets-2",
+      "nom": "Coupe-jarrets (2)",
+      "type": "coupe-jarrets",
+      "joueur": "rhaenyra",
+      "effectif": 53,
+      "notes": "Discrets ; de nuit, invisibles tant qu'ils n'ont pas frappé. Mêlée 5 quand ils frappent par surprise.",
+      "effectif_depart": 80,
+      "secteur": "guilde",
+      "lieu": "La Guilde des Alchimistes — côté château",
+      "posture": "couvrent la Guilde du côté du château",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      },
+      "morts": 13,
+      "x": 3050,
+      "y": 1800
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-vhagar",
+      "pion": "vhagar",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Vhagar",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Coupe-jarrets (1)",
+      "age": "1 jour",
+      "age_heures": 46,
+      "vu_au_tour": 21,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-porte-dragons-garde",
+      "pion": "porte-dragons-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (1)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "vu par : Coupe-jarrets (2)",
+      "age": "10 heures",
+      "age_heures": 10,
+      "vu_au_tour": 34,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-porte-vieille-garde",
+      "pion": "porte-vieille-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (2)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-porte-dieux-garde",
+      "pion": "porte-dieux-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (3)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "vu par : Coupe-jarrets (2)",
+      "age": "8 heures",
+      "age_heures": 8,
+      "vu_au_tour": 35,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-porte-lion-garde",
+      "pion": "porte-lion-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (4)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-porte-roi-garde",
+      "pion": "porte-roi-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (5)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-porte-fer-garde",
+      "pion": "porte-fer-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (7)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-reserve-marche",
+      "pion": "reserve-marche",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (8)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-donjon-garde-ouest",
+      "pion": "donjon-garde-ouest",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (9)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "vu par : Coupe-jarrets (2)",
+      "age": "8 heures",
+      "age_heures": 8,
+      "vu_au_tour": 35,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-donjon-garde-nord",
+      "pion": "donjon-garde-nord",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (10)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "vu par : Coupe-jarrets (2)",
+      "age": "8 heures",
+      "age_heures": 8,
+      "vu_au_tour": 35,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-donjon-juree-porte",
+      "pion": "donjon-juree-porte",
+      "pion_type": "garde-juree",
+      "genre": "troupe",
+      "titre": "Garde jurée (1)",
+      "estimation": "Garde jurée : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-donjon-arbaletes-ouest",
+      "pion": "donjon-arbaletes-ouest",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers (1)",
+      "estimation": "Arbalétriers : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-donjon-arbaletes-sud",
+      "pion": "donjon-arbaletes-sud",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers (2)",
+      "estimation": "Arbalétriers : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-garde-royale-2",
+      "pion": "garde-royale-2",
+      "pion_type": "garde-royale",
+      "genre": "troupe",
+      "titre": "Garde Royale et escorte (2)",
+      "estimation": "Garde Royale et escorte : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-scorpions-ouest",
+      "pion": "scorpions-ouest",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions (1)",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-scorpions-centre",
+      "pion": "scorpions-centre",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions (2)",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-scorpions-est",
+      "pion": "scorpions-est",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions (3)",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-macons-donjon",
+      "pion": "macons-donjon",
+      "pion_type": "macons",
+      "genre": "troupe",
+      "titre": "Maçons et charpentiers",
+      "estimation": "Maçons et charpentiers : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-seaux-donjon",
+      "pion": "seaux-donjon",
+      "pion_type": "guet-et-seaux",
+      "genre": "troupe",
+      "titre": "Compagnie du guet et des seaux",
+      "estimation": "Compagnie du guet et des seaux : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-chasseurs-port",
+      "pion": "chasseurs-port",
+      "pion_type": "chasseurs-de-dragons",
+      "genre": "troupe",
+      "titre": "Chasseurs de dragons (1)",
+      "estimation": "Chasseurs de dragons : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-chasseurs-rosby",
+      "pion": "chasseurs-rosby",
+      "pion_type": "chasseurs-de-dragons",
+      "genre": "troupe",
+      "titre": "Chasseurs de dragons (2)",
+      "estimation": "Chasseurs de dragons : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v-train-1",
+      "pion": "v-train-1",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages (1)",
+      "estimation": "Train de bagages : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v-train-2",
+      "pion": "v-train-2",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages (2)",
+      "estimation": "Train de bagages : perdu de vue",
+      "source": "au contact : Coupe-jarrets (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 32,
+      "parti_au_tour": 32,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Faites mettre les Levées (2), qui gardent les dragons, au sud de Caraxès, au poste du nord-ouest. Qu'elles éclairent pour voir si des troupes ou des tueurs de dragons approchent. — COMPTE RENDU ATTENDU : Dites-le aussitôt si les Levées (2) voient venir quelqu'un.",
+      "ordre": {
+        "rang": 4,
+        "unite": {
+          "id": "n2-levees-1",
+          "nom": "Levées (1)",
+          "type": "levees",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3836,
+            "y": 2515,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "rempart-levant",
+              "nom": "Le rempart du levant"
+            },
+            "repere": {
+              "nom": "Le sommet de Rhaenys",
+              "distance_m": 526,
+              "distance_texte": "550 m",
+              "direction": "à l'est"
+            },
+            "texte": "Le rempart du levant — 550 m à l'est de : Le sommet de Rhaenys"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Faites mettre les Levées (2), qui gardent les dragons, au sud de Caraxès, au poste du nord-ouest. Qu'elles éclairent pour voir si des troupes ou des tueurs de dragons approchent.",
+        "condition": "",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "message": {
+          "mission": "Faites mettre les Levées (2), qui gardent les dragons, au sud de Caraxès, au poste du nord-ouest. Qu'elles éclairent pour voir si des troupes ou des tueurs de dragons approchent.",
+          "limite": "",
+          "imprevu": "",
+          "compte_rendu": "Dites-le aussitôt si les Levées (2) voient venir quelqu'un."
+        },
+        "bataille": {
+          "id": "rhaenyra-reserve",
+          "nom": "La réserve",
+          "chef": "le capitaine des Levées (1)",
+          "membres": [
+            {
+              "id": "n2-levees-1",
+              "nom": "Levées (1)"
+            },
+            {
+              "id": "n2-coupe-jarrets-1",
+              "nom": "Coupe-jarrets (1)"
+            },
+            {
+              "id": "n2-coupe-jarrets-2",
+              "nom": "Coupe-jarrets (2)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "n2-levees-2",
+              "nom": "Levées (2)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 33,
+      "parti_au_tour": 33,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : C'est vous qui portez l'effort cette nuit : forcez la poterne de l'ouest, Coupe-jarrets en tête, pendant que le centre retient la garnison à la barbacane. Entrez, gagnez les cours et ouvrez une porte au centre. — LIMITE : La poterne gardée en force : vous n'insistez pas. — DEVANT L'IMPRÉVU : Si la poterne est gardée en force, tenez le Crochet et faites-le dire. Si vous êtes découverts avant d'entrer, repliez-vous au Crochet sans vous battre dans les rues. Si vous entrez sans résistance, ne vous dispersez pas : gagnez les cours d'un seul bloc. — COMPTE RENDU ATTENDU : Dès que la poterne est prise ou refusée, puis à chaque heure.",
+      "ordre": {
+        "rang": 3,
+        "unite": {
+          "id": "n2-levees-1",
+          "nom": "Levées (1)",
+          "type": "levees",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3369,
+            "y": 1229,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "donjon-rouge",
+              "nom": "Le Donjon Rouge"
+            },
+            "repere": {
+              "nom": "La place des Officiers",
+              "id": "place-officiers",
+              "distance_m": 29,
+              "distance_texte": "30 m",
+              "direction": null
+            },
+            "texte": "Le Donjon Rouge — La place des Officiers"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3379,
+          "y": 1230,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 38,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — La place des Officiers"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "C'est vous qui portez l'effort cette nuit : forcez la poterne de l'ouest, Coupe-jarrets en tête, pendant que le centre retient la garnison à la barbacane. Entrez, gagnez les cours et ouvrez une porte au centre.",
+        "condition": "Si la poterne est gardée en force, tenez le Crochet et faites-le dire. Si vous êtes découverts avant d'entrer, repliez-vous au Crochet sans vous battre dans les rues. Si vous entrez sans résistance, ne vous dispersez pas : gagnez les cours d'un seul bloc.",
+        "suite": null,
+        "arret": "La poterne gardée en force : vous n'insistez pas.",
+        "roles": "",
+        "message": {
+          "mission": "C'est vous qui portez l'effort cette nuit : forcez la poterne de l'ouest, Coupe-jarrets en tête, pendant que le centre retient la garnison à la barbacane. Entrez, gagnez les cours et ouvrez une porte au centre.",
+          "limite": "La poterne gardée en force : vous n'insistez pas.",
+          "imprevu": "Si la poterne est gardée en force, tenez le Crochet et faites-le dire. Si vous êtes découverts avant d'entrer, repliez-vous au Crochet sans vous battre dans les rues. Si vous entrez sans résistance, ne vous dispersez pas : gagnez les cours d'un seul bloc.",
+          "compte_rendu": "Dès que la poterne est prise ou refusée, puis à chaque heure."
+        },
+        "bataille": {
+          "id": "rhaenyra-reserve",
+          "nom": "La réserve",
+          "chef": "le capitaine des Levées (1)",
+          "membres": [
+            {
+              "id": "n2-levees-1",
+              "nom": "Levées (1)"
+            },
+            {
+              "id": "n2-coupe-jarrets-1",
+              "nom": "Coupe-jarrets (1)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "n2-levees-2",
+              "nom": "Levées (2)"
+            },
+            {
+              "id": "n2-coupe-jarrets-2",
+              "nom": "Coupe-jarrets (2)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 35,
+      "parti_au_tour": 35,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Changement : nous sommes en sous-nombre. Sortez du boyau et allez éteindre le feu de la Guilde des Alchimistes. Ensuite, investissez le Donjon par l'ouest, au Crochet, et attendez : c'est un siège.",
+      "ordre": {
+        "rang": 3,
+        "unite": {
+          "id": "n2-levees-1",
+          "nom": "Levées (1)",
+          "type": "levees",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3369,
+            "y": 1460,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "crochet",
+              "nom": "Le Crochet"
+            },
+            "repere": {
+              "nom": "Le puits du Crochet",
+              "id": "puits-crochet",
+              "distance_m": 43,
+              "distance_texte": "40 m",
+              "direction": "au sud"
+            },
+            "texte": "Le Crochet — 40 m au sud de : Le puits du Crochet"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 2832,
+          "y": 1848,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "guilde",
+            "nom": "La Guilde des Alchimistes"
+          },
+          "repere": {
+            "nom": "La Guilde des Alchimistes",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La Guilde des Alchimistes — La Guilde des Alchimistes"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Changement : nous sommes en sous-nombre. Sortez du boyau et allez éteindre le feu de la Guilde des Alchimistes. Ensuite, investissez le Donjon par l'ouest, au Crochet, et attendez : c'est un siège.",
+        "condition": "",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "message": {
+          "mission": "Changement : nous sommes en sous-nombre. Sortez du boyau et allez éteindre le feu de la Guilde des Alchimistes. Ensuite, investissez le Donjon par l'ouest, au Crochet, et attendez : c'est un siège.",
+          "limite": "",
+          "imprevu": "",
+          "compte_rendu": ""
+        },
+        "bataille": {
+          "id": "rhaenyra-reserve",
+          "nom": "La réserve",
+          "chef": "le capitaine des Levées (1)",
+          "membres": [
+            {
+              "id": "n2-levees-1",
+              "nom": "Levées (1)"
+            },
+            {
+              "id": "n2-coupe-jarrets-1",
+              "nom": "Coupe-jarrets (1)"
+            },
+            {
+              "id": "n2-coupe-jarrets-2",
+              "nom": "Coupe-jarrets (2)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "n2-levees-2",
+              "nom": "Levées (2)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Rhaenyra Targaryen",
+    "dernier_lieu_connu": "Le rempart du levant"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 37
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "boyau",
+        "nom": "Le boyau",
+        "genre": "passage",
+        "x": 3358,
+        "y": 1137
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  }
+}

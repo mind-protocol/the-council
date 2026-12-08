@@ -4,188 +4,248 @@
   "echelle": "ville",
   "tour": 10,
   "phase": "assaut",
-  "moment": "Deuxième jour, septième heure",
+  "moment": "Premier jour, la nuit — neuvième heure de la nuit — une heure",
   "joueur": "rhaenyra",
   "joueur_nom": "Rhaenyra Targaryen",
   "camp": "noirs",
   "rendu_par": "humain",
-  "rendu_le": "2026-12-04T18:30:28.877Z",
+  "rendu_le": "2026-12-08T15:06:04.491Z",
   "avertissements": [],
   "signaux": [],
+  "plis": [],
   "ordres": [
     {
       "rang": 1,
       "unite": {
-        "id": "escadre-2",
-        "nom": "Escadre du centre",
-        "type": "escadre",
-        "categorie": "navires",
-        "commandant": "lord Corlys Velaryon",
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Rhaenyra Targaryen",
         "position": {
-          "x": 4728,
-          "y": 840,
+          "x": 1695,
+          "y": 525,
           "dans_les_murs": false,
           "secteur": {
-            "id": "quai-royal",
-            "nom": "Le quai royal"
+            "id": "baraques-gue",
+            "nom": "Les baraques du gué"
           },
           "repere": {
-            "nom": "Le mole royal",
-            "distance_m": 0,
-            "distance_texte": "0 m",
-            "direction": null
+            "nom": "La porte du Roi",
+            "distance_m": 249,
+            "distance_texte": "250 m",
+            "direction": "au sud-ouest"
           },
-          "texte": "Le quai royal — Le mole royal"
+          "texte": "Les baraques du gué — 250 m au sud-ouest de : La porte du Roi"
         }
       },
       "verbe": {
-        "id": "autre",
-        "libelle": "Porter la réponse de la reine",
-        "libre": true,
-        "lourd": false
+        "id": "bruler-point",
+        "libelle": "Brûler un point",
+        "libre": false,
+        "lourd": true
       },
       "lieu": {
-        "x": 4728,
-        "y": 840,
-        "dans_les_murs": false,
+        "x": 1908,
+        "y": 654,
+        "dans_les_murs": true,
         "secteur": {
-          "id": "quai-royal",
-          "nom": "Le quai royal"
+          "id": "porte-roi",
+          "nom": "La porte du Roi"
         },
         "repere": {
-          "nom": "Le mole royal",
+          "nom": "La porte du Roi",
           "distance_m": 0,
           "distance_texte": "0 m",
           "direction": null
         },
-        "texte": "Le quai royal — Le mole royal"
+        "texte": "La porte du Roi — La porte du Roi"
       },
-      "cible": {
-        "genre": "observation",
-        "id": "obs-p-alicent",
-        "nom": "Alicent Hightower"
-      },
-      "axe": null,
-      "quand": "immédiatement",
-      "but": "Faire porter par un héraut en canot, sous bannière blanche, la réponse de la reine à la reine Alicent : trêve jusqu'au crépuscule seulement, si le blocus reste entier, si Vhagar se pose à la vue de tous et n'en bouge plus, si le roi se montre sur la courtine du Donjon Rouge et si chacun combat l'incendie",
-      "condition": "Si le canot est reçu à coups de traits, il revient sans insister et on ne riposte pas ; l'escadre garde son blocus et ne débarque rien ; si Vhagar vient sur elle, lever l'ancre et se disperser vers le large",
-      "transmission": {
-        "mode": "messager",
-        "porteur": "barque",
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 249,
+        "duree_h": 0,
+        "distance_texte": "250 m",
+        "duree_texte": "moins d'une minute",
+        "vitesse_texte": "110 km/h en ligne droite",
         "depart": {
-          "x": 5450,
-          "y": 1750
+          "x": 1695,
+          "y": 525,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baraques-gue",
+            "nom": "Les baraques du gué"
+          },
+          "repere": {
+            "nom": "La porte du Roi",
+            "distance_m": 249,
+            "distance_texte": "250 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Les baraques du gué — 250 m au sud-ouest de : La porte du Roi"
         },
-        "distance_m": 1162,
-        "duree_h": 0.19,
-        "distance_texte": "1,2 km",
-        "duree_texte": "12 min",
-        "dans_le_tour": true,
-        "texte": "par barque, depuis le chef (avec Syrax)",
+        "arrivee": {
+          "x": 1908,
+          "y": 654,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-roi",
+            "nom": "La porte du Roi"
+          },
+          "repere": {
+            "nom": "La porte du Roi",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte du Roi — La porte du Roi"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
         "points": [
-          [5450, 1750], [4728, 840]
+          [1695, 525], [1908, 654]
         ]
+      },
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Brûler les Manteaux d'or et les troupes à la porte du Roi",
+      "condition": "",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "le chef en personne : effet immédiat",
+        "points": []
       },
       "porte_ordre": null
     },
     {
       "rang": 2,
       "unite": {
-        "id": "fumee-des-mers",
-        "nom": "Fumée-des-Mers",
+        "id": "caraxes",
+        "nom": "Caraxès",
         "type": "dragon",
         "categorie": "dragon",
-        "commandant": "Addam Velaryon",
+        "commandant": "Daemon Targaryen",
         "position": {
-          "x": 6656,
-          "y": 675,
+          "x": 1694,
+          "y": 480,
           "dans_les_murs": false,
           "secteur": {
-            "id": "baie",
-            "nom": "La baie de la Néra"
+            "id": "baraques-gue",
+            "nom": "Les baraques du gué"
           },
           "repere": {
-            "nom": "Le mole royal",
-            "distance_m": 1935,
-            "distance_texte": "1,9 km",
-            "direction": "à l'est"
+            "nom": "La porte du Roi",
+            "distance_m": 276,
+            "distance_texte": "300 m",
+            "direction": "au sud-ouest"
           },
-          "texte": "La baie de la Néra — 1,9 km à l'est de : Le mole royal"
+          "texte": "Les baraques du gué — 300 m au sud-ouest de : La porte du Roi"
         }
       },
       "verbe": {
-        "id": "porter-ordre",
-        "libelle": "Porter un ordre",
+        "id": "bruler-point",
+        "libelle": "Brûler un point",
         "libre": false,
         "lourd": true
       },
       "lieu": {
-        "x": 3100,
-        "y": 5200,
-        "dans_les_murs": false,
+        "x": 1908,
+        "y": 654,
+        "dans_les_murs": true,
         "secteur": {
-          "id": "plaine-nord",
-          "nom": "La plaine du nord"
+          "id": "porte-roi",
+          "nom": "La porte du Roi"
         },
         "repere": {
-          "nom": "La porte des Dragons",
-          "distance_m": 2188,
-          "distance_texte": "2,2 km",
-          "direction": "au nord"
+          "nom": "La porte du Roi",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
         },
-        "texte": "La plaine du nord — 2,2 km au nord de : La porte des Dragons"
+        "texte": "La porte du Roi — La porte du Roi"
       },
       "cible": null,
       "axe": {
         "mode": "ligne-droite",
-        "distance_m": 5755,
-        "duree_h": 0.05,
-        "distance_texte": "5,8 km",
-        "duree_texte": "3 min",
+        "distance_m": 276,
+        "duree_h": 0,
+        "distance_texte": "300 m",
+        "duree_texte": "moins d'une minute",
         "vitesse_texte": "110 km/h en ligne droite",
         "depart": {
-          "x": 6656,
-          "y": 675,
+          "x": 1694,
+          "y": 480,
           "dans_les_murs": false,
           "secteur": {
-            "id": "baie",
-            "nom": "La baie de la Néra"
+            "id": "baraques-gue",
+            "nom": "Les baraques du gué"
           },
           "repere": {
-            "nom": "Le mole royal",
-            "distance_m": 1935,
-            "distance_texte": "1,9 km",
-            "direction": "à l'est"
+            "nom": "La porte du Roi",
+            "distance_m": 276,
+            "distance_texte": "300 m",
+            "direction": "au sud-ouest"
           },
-          "texte": "La baie de la Néra — 1,9 km à l'est de : Le mole royal"
+          "texte": "Les baraques du gué — 300 m au sud-ouest de : La porte du Roi"
         },
         "arrivee": {
-          "x": 3100,
-          "y": 5200,
-          "dans_les_murs": false,
+          "x": 1908,
+          "y": 654,
+          "dans_les_murs": true,
           "secteur": {
-            "id": "plaine-nord",
-            "nom": "La plaine du nord"
+            "id": "porte-roi",
+            "nom": "La porte du Roi"
           },
           "repere": {
-            "nom": "La porte des Dragons",
-            "distance_m": 2188,
-            "distance_texte": "2,2 km",
-            "direction": "au nord"
+            "nom": "La porte du Roi",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
           },
-          "texte": "La plaine du nord — 2,2 km au nord de : La porte des Dragons"
+          "texte": "La porte du Roi — La porte du Roi"
         },
         "rues": [],
         "portes": [],
         "avertissements": [],
         "points": [
-          [6656, 675], [3100, 5200]
+          [1694, 480], [1908, 654]
         ]
       },
+      "formation": null,
       "quand": "immédiatement",
-      "but": "Porter aux capitaines du prince, au camp du nord, les termes de la reine : trêve jusqu'au crépuscule sous conditions, blocus maintenu, et demander Voleur-de-Moutons pour frapper Vhagar à la nuit avec Vermithor et Aile-d'Argent",
-      "condition": "Voler haut, au large des murs et loin du Donjon Rouge ; se poser derrière les chariots du camp, hors de portée de tout rempart ; si Vhagar prend l'air vers le nord, ne pas se poser et revenir avertir la reine",
-      "transmission": null,
+      "but": "Avec la reine, brûler les Manteaux d'or et les troupes à la porte du Roi",
+      "condition": "",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "sous la main du chef : effet immédiat",
+        "points": []
+      },
       "porte_ordre": null
     }
   ]

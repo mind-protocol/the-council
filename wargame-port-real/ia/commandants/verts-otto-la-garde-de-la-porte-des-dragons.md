@@ -1,0 +1,6 @@
+# Carnet — capitaine du Guet, garde de la porte des Dragons
+
+1. **Plan** (t13, toujours sur l'ordre d'Otto reçu au t5) : tenir la porte des Dragons et son mur, porte fermée, sans sortie. Un seul ordre de bataille, tenir-rempart : le Guet au mur (3159,2825), les scorpions sur la tour (ils guettent le ciel, tirent sur un dragon ou sur des embarcations de tête), les maçons à la porte (toujours « occupé t2 », ils la renforcent). Si l'ennemi vient de l'ouest en force : le Guet tient la barricade (3084,2916), les autres la tour. Si des barques approchent : le Guet tire depuis le mur. Interdit : ouvrir, sortir, marcher sur la Vieille Porte.
+2. **Ennemi** : le gros des Noirs était devant la porte du Roi enfoncée, avec Syrax, Caraxès et un trébuchet (vu au t9, douteux, et ma vue n'a rien de plus récent). Une escadre de 10 nefs était en panne dans la baie (4972,1152) au t12 (probable). Un débarquement à l'est est possible. Rien vu chez nous.
+3. **J'attends** : un nouvel ordre d'Otto, et du mouvement de l'escadre. La milice reste au repos place des Charbons (ébranlée, 7 flèches) ; je ne lui ai donné aucun ordre.
+4. **Pas fait** : pas de reconnaissance vers la Vieille Porte (interdit). Aucune demande à Otto, puisque rien ne le justifie. Ma vue affichait encore « tour 12 », sans aucune nouvelle observation.

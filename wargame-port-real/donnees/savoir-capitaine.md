@@ -92,9 +92,16 @@ avec plus de prudence encore.
   devant eux. Le quai royal est à 130 m du rempart, sous les arcs ; le môle royal à près de 400 m, hors de tout tir.
 - La Néra fait environ 1 500 m de large devant la ville : ni pont ni gué. On ne la passe qu'en bateau.
 
+## La campagne autour de la ville
+
+- **Un bois cache.** Une troupe sous bois n'est vue que de tout près, par des hommes à pied ou à cheval : ni de loin, ni d'un dragon en vol. On y marche deux fois moins vite hors des routes, les engins n'y passent pas, et la cavalerie n'y charge pas. Un bois brûle bien : ce qu'on y cache doit en sortir, et la fumée se voit de partout.
+- **Une ferme nourrit.** Un dragon s'y repaît en une heure au lieu de deux. Une troupe qui s'y arrête peut prendre les vivres, ou les brûler pour que l'autre ne les ait pas ; les gens du bourg voisin s'en souviennent.
+- **Un bourg abrite.** On y est sous les toits, on s'y barricade comme dans un faubourg, on y trouve de l'eau (on s'y repose mieux) et, sur les grandes routes, un relais où un messager change de cheval. Ses habitants ont leur colère : maltraités, ils renseignent l'ennemi.
+- Les bois, les fermes et les bourgs sont nommés sur la carte ; la fiche de chacun dit ce qu'on y trouve.
+
 ## Commander
 
-- En assaut, deux ordres par heure, pas davantage. Une troupe sans ordre nouveau **suit son plan**.
+- En assaut, les ordres sont comptés (la table dit la limite du tour) : pas un de trop pour l'évident. Une troupe sans ordre nouveau **suit son plan**.
 - Un ordre à une troupe que le chef n'a pas sous la main part **par messager** : la table donne le délai. Il peut
   arriver après la fin de l'heure, être retardé là où l'on se bat, pris ou tué en terrain ennemi — et l'on n'en sait rien.
 - **Un signal convenu** (trompe, bannière, feu de dragon) part sans délai, s'il est donné et s'il peut être perçu.
@@ -105,4 +112,40 @@ avec plus de prudence encore.
 
 - Chaque quartier brûlé, chaque pillage, chaque massacre monte la ville contre celui qui l'a fait. Une ville en
   colère ralentit les colonnes, cache les fuyards et renseigne l'ennemi.
+- **La ville se gagne aussi.** Éteindre un feu (une troupe qui en reçoit l'ordre), donner du grain, pendre des
+  pillards, tenir en ordre deux heures un quartier que l'autre camp a laissé sans personne : chaque geste efface un
+  peu de la colère contre toi, puis la tourne contre l'autre. Une ville montée contre un camp ralentit ses colonnes,
+  renseigne son ennemi, ébranle ses milices, et finit par lui ouvrir une porte qu'il ne garde pas. Elle n'ouvre
+  jamais une forteresse.
 - Les personnes (le roi, sa famille, la Main) et le trésor pèsent dans la victoire autant que les murs.
+
+## Le temps qui presse
+
+- **L'ost du roi marche vers la ville.** À chaque aube, des nouvelles en arrivent, justes à une demi-journée près :
+  son avant-garde paraît entre le quatrième et le septième jour, ses gens de pied un jour après. On peut la retarder
+  (ponts coupés, cavalerie sur sa route). Quand elle entre sur la carte, le siège change de sens.
+- **Le temps qu'il fait.** La chaleur ralentit la marche et fatigue plus vite ceux qui marchent ou se battent ; la pluie ralentit, raccourcit la vue, gêne le tir et éteint les feux ; le brouillard cache tout au-delà de cent cinquante mètres et gêne le tir. Personne ne sait combien de temps cela dure.
+- **Le vent.** Il tourne. Un voilier file vent de travers ou portant, se traîne en louvoyant contre le vent, et ne bouge qu'à la rame par calme plat ; les galères s'en moquent. Le feu court sous le vent.
+- **Le train de bagages.** Chaque armée a un ou deux trains (chariots de flèches et de charpie, lents, sans défense).
+  Des archers à court de flèches en retrouvent pour douze tours en passant un tour au calme à 250 m du train de leur
+  camp ; une troupe éprouvée y voit revenir une part de ses blessés. Avance le train derrière ta ligne, garde-le, et
+  ramène-y les troupes qui n'ont plus de flèches. Celui de l'ennemi est une proie : pris ou brûlé, ses archers se taisent.
+- **Les vivres de l'assaillant.** À partir du troisième jour, une troupe de l'assaillant restée hors les murs perd
+  du moral à chaque aube, sauf si son camp tient le port ou une porte ouverte par où le ravitaillement passe.
+- **La ville occupée se retourne.** Un quartier tenu par l'assaillant gronde un peu plus une aube sur deux (chaque
+  aube s'il a brûlé), jusqu'aux troubles. On l'apaise : vivres distribués, proclamation, pillards pendus.
+- **La garnison enfermée s'use.** Une troupe du défenseur sans issue et sommée au moins une fois teste son moral à
+  chaque aube, de plus en plus mal. Sommer tôt fait courir ce compte ; ne jamais sommer le laisse dormir.
+- **Compter en jours, pas en heures.** Un jour fait quatorze heures de jour et dix de nuit. Avant chaque décision :
+  combien d'aubes reste-t-il avant l'ost du roi, et le plan tient-il dedans ?
+
+## Les ordres que la table exécute sans attendre l'arbitre
+
+- Une marche ou une attente donnée avec **le verbe du catalogue tel quel** (se porter, se replier, tenir, tenir un
+  rempart, renforcer, placer une réserve, bloquer une porte, couper une route, patrouiller), « immédiatement », sans
+  cible, loin de l'ennemi, est exécutée à la minute près. Un verbe réécrit passe par l'arbitre, qui l'interprète.
+  Les nuances vont dans le but et la condition, pas dans le verbe.
+- **La suite d'un ordre** (`suite` : « puis tel verbe, à tel lieu ») est exécutée de même au tour qui suit l'arrivée,
+  si son verbe est lui aussi du catalogue tel quel et si son `si` est laissé vide (ou dit seulement « dès l'arrivée »).
+  Une suite qui attend un fait (« si la porte tombe ») passe par l'arbitre, qui juge du moment. Un ordre porte une
+  seule suite : pour une troisième étape, redonne un ordre une fois la deuxième engagée.

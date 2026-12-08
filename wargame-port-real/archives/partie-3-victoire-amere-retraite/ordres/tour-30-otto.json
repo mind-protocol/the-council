@@ -1,0 +1,605 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 30,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — troisième heure de la nuit — une heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-07T21:56:21.034Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "p-larys",
+        "nom": "lord Larys Fort",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3430,
+          "y": 1220,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 4,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Faire fuir le roi et les siens par les passages secrets de Maegor",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1293,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 73,
+          "distance_texte": "70 m",
+          "direction": "au nord"
+        },
+        "texte": "Le Donjon Rouge — Ses caves",
+        "chateau": "caves-main"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Sortir le roi Aegon (porté), les reines Alicent et Helaena, Jaehaera et Maelor de la chambre royale cernée, par les passages qu'il est seul à connaître, jusqu'aux caves de la tour de la Main, puis par la Poterne de l'ouest (tenue par le Guet 5) jusqu'aux casernes du Guet, où les attend ser Otto. La vie et la liberté du roi passent avant le château.",
+      "condition": "Si le passage de la chambre est éventé ou tenu, rester avec eux et ne rien tenter à découvert : mieux vaut un roi captif vivant qu'un roi tué dans un couloir. À la seconde heure, s'ils sont sortis, continuer vers les casernes sans s'arrêter.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v2-garde-royale-1",
+        "nom": "Garde Royale et escorte",
+        "type": "garde-royale",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3457,
+          "y": 1192,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 41,
+            "distance_texte": "40 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Donjon Rouge — 40 m au sud-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "escorter",
+        "libelle": "Escorter",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
+      },
+      "cible": {
+        "genre": "force",
+        "id": "p-aegon",
+        "nom": "Aegon II Targaryen"
+      },
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Porter le roi et escorter la famille royale dans les passages derrière lord Larys ; deux ou trois chevaliers tiennent la porte de la chambre le temps que les autres s'éloignent, puis suivent.",
+      "condition": "Si la porte cède avant que le roi ait pu partir et qu'il n'y a plus d'issue, déposer l'épée et demander la vie sauve du roi et des siens selon les articles de la princesse : la personne du roi d'abord, l'honneur ensuite.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "v2-manteaux-d-or-1",
+        "nom": "Manteaux d'or (Guet) (1)",
+        "type": "manteaux-d-or",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3587,
+          "y": 1194,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 158,
+            "distance_texte": "150 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3587,
+        "y": 1194,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 158,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — Seconde porte",
+        "chateau": "seconde-porte"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "",
+      "but": "Garder ouverte la route de fuite du roi (Salle du Trône, caves de la tour de la Main, Poterne de l'ouest) et tenir la Seconde porte pour que la grande cour ne déborde pas sur les cours.",
+      "condition": "",
+      "suite": {
+        "verbe": "se replier par la Poterne de l'ouest vers la place des Officiers",
+        "lieu": {
+          "x": 3379,
+          "y": 1230,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 38,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Poterne de l'ouest",
+          "chateau": "poterne"
+        },
+        "si": "le roi est sorti du château et la Seconde porte ne peut plus tenir"
+      },
+      "arret": "Ne pas lancer d'assaut sur le pont de Maegor ; rompre et se replier par la poterne si la bataille perd encore un quart de ses hommes.",
+      "roles": "Guet 1, Guet 7 par défaut, Garde jurée et Batterie 1 tiennent la Seconde porte ; Guet 3 se rallie et tient la Porte de la tour de la Main et l'Escalier des caves, où le roi sortira ; Guet 2 tient les Portes de la salle du Trône.",
+      "bataille": {
+        "id": "otto-bataille-1",
+        "nom": "Donjon",
+        "chef": "le capitaine des Manteaux d'or (Guet)",
+        "membres": [
+          {
+            "id": "v2-manteaux-d-or-1",
+            "nom": "Manteaux d'or (Guet) (1)"
+          },
+          {
+            "id": "v2-manteaux-d-or-2",
+            "nom": "Manteaux d'or (Guet) (2)"
+          },
+          {
+            "id": "v2-garde-juree-1",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "v2-batterie-de-scorpions-1",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "v2-batterie-de-scorpions-2",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "v2-manteaux-d-or-3",
+            "nom": "Manteaux d'or (Guet) (3)"
+          },
+          {
+            "id": "v2-garde-royale-1",
+            "nom": "Garde Royale et escorte"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "v2-train-1",
+            "nom": "Train de bagages"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "v2-manteaux-d-or-2",
+        "nom": "Manteaux d'or (Guet) (2)",
+        "type": "manteaux-d-or",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3510,
+          "y": 1273,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 92,
+            "distance_texte": "90 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 90 m au nord-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "contre-attaquer",
+        "libelle": "Contre-attaquer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3510,
+        "y": 1148,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 109,
+          "distance_texte": "100 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le Donjon Rouge — Pont-levis de Maegor",
+        "chateau": "pont-maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Faire du bruit et presser la tête du pont de Maegor pour que les hommes d'armes qui cernent la chambre royale se retournent vers le pont pendant que lord Larys sort le roi par les passages. C'est une fixation, pas une percée.",
+      "condition": "Ne pas s'engager au-delà de la tête du pont ; si la troupe perd plus d'un homme sur six ou à la seconde heure, revenir tenir les Portes de la salle du Trône.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "v2-archers-1",
+        "nom": "Archers (1)",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3589,
+          "y": 1259,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 161,
+            "distance_texte": "150 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "renforcer",
+        "libelle": "Renforcer un poste",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3589,
+        "y": 1259,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 161,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — Les cours",
+        "chateau": "cours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "",
+      "but": "Appuyer la fixation du pont de Maegor et couvrir la route de fuite du roi : les archers tirent depuis le Premier bout de mur et la Tour du sud-est sur les marins et la garde de maison à la tête du pont, le Guet 4 appuie le Guet 2 au pied du pont, le Guet 5 tient la Poterne de l'ouest coûte que coûte, c'est par elle que le roi sortira.",
+      "condition": "",
+      "suite": {
+        "verbe": "escorter la famille royale de la poterne aux casernes du Guet",
+        "lieu": {
+          "x": 3185,
+          "y": 1335,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "casernes",
+            "nom": "Les casernes du Guet"
+          },
+          "repere": {
+            "nom": "La fourche des Meuniers",
+            "id": "fourche-meuniers",
+            "distance_m": 184,
+            "distance_texte": "200 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Les casernes du Guet — 200 m au nord-est de : La fourche des Meuniers"
+        },
+        "si": "le roi et les siens arrivent à la Poterne de l'ouest"
+      },
+      "arret": "Archers : cesser à deux volées restantes. Toute la bataille revient tenir les cours et la poterne si elle perd un homme sur cinq.",
+      "roles": "Archers 1 et 3 tirent, Guet 4 appuie le Guet 2, Guet 5 garde la Poterne de l'ouest.",
+      "bataille": {
+        "id": "otto-bataille-3",
+        "nom": "Dragons",
+        "chef": "le capitaine des Archers",
+        "membres": [
+          {
+            "id": "v2-archers-1",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "v2-manteaux-d-or-4",
+            "nom": "Manteaux d'or (Guet) (4)"
+          },
+          {
+            "id": "v2-archers-3",
+            "nom": "Archers (3)"
+          },
+          {
+            "id": "v2-manteaux-d-or-5",
+            "nom": "Manteaux d'or (Guet) (5)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "v2-coupe-jarrets-1",
+        "nom": "Coupe-jarrets",
+        "type": "coupe-jarrets",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4348,
+          "y": 1960,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La fourche des Courtines",
+            "id": "fourche-courtines",
+            "distance_m": 22,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La fourche des Courtines"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3346,
+        "y": 1211,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 1,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le marché aux poissons — La place des Officiers"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "",
+      "but": "La milice (1) et les coupe-jarrets tiennent la place des Officiers, entre la Poterne de l'ouest et les casernes, pour garder la route par laquelle le roi sortira. Levées et Archers (2) continuent de tenir le mur de la porte de Fer, sans bouger.",
+      "condition": "",
+      "suite": {
+        "verbe": "tenir la place des Officiers",
+        "lieu": {
+          "x": 3346,
+          "y": 1211,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 1,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le marché aux poissons — La place des Officiers"
+        },
+        "si": "la place est atteinte"
+      },
+      "arret": "Milice : se replier sur la fourche des Meuniers si un dragon descend sur elle ou si elle est chargée en force. Porte de Fer : ne jamais dégarnir le mur.",
+      "roles": "Levées et Archers (2) restent sur le rempart de la porte de Fer ; Milice (1) et coupe-jarrets à la place des Officiers.",
+      "bataille": {
+        "id": "otto-bataille-4",
+        "nom": "Fer",
+        "chef": "le capitaine des Coupe-jarrets",
+        "membres": [
+          {
+            "id": "v2-coupe-jarrets-1",
+            "nom": "Coupe-jarrets"
+          },
+          {
+            "id": "v2-levees-1",
+            "nom": "Levées"
+          },
+          {
+            "id": "v2-archers-2",
+            "nom": "Archers (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "v2-milice-urbaine-1",
+            "nom": "Milice urbaine (1)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "vhagar",
+        "nom": "Vhagar",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Aemond Targaryen",
+        "position": {
+          "x": 4700,
+          "y": 2100,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 282,
+            "distance_texte": "300 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg de Rosby — 300 m au nord-est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "intimider",
+        "libelle": "Intimider sans brûler",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3589,
+        "y": 1146,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 175,
+          "distance_texte": "200 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le Donjon Rouge — La grande cour",
+        "chateau": "grande-cour"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Une passe basse sans flamme sur la grande cour et la tête du pont de Maegor, pour faire plier les hommes d'armes et les marins et attirer sur Vhagar les regards et les dragons ennemis pendant que le roi sort par les passages. Pas de feu : le roi et les siens sont derrière.",
+      "condition": "Une seule passe, puis remonter au-dessus de la Seconde porte, sous la Batterie (1). Si Syrax et Caraxès convergent ensemble sur lui, ne pas accepter le combat : rompre vers la Batterie (5), tour aux Hiboux. Ne jamais se poser.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

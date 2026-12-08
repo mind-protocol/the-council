@@ -1,0 +1,690 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Manteaux d'or (Guet), qui commande « Volants » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 35,
+  "bataille": {
+    "id": "otto-bataille-5",
+    "nom": "Volants",
+    "chef": "le capitaine des Manteaux d'or (Guet)",
+    "avec": "v2-manteaux-d-or-7",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "v2-manteaux-d-or-7",
+      "nom": "Manteaux d'or (Guet) (7)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 230,
+      "soignee": true,
+      "effectif_depart": 300,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — La grande cour",
+      "posture": "tient la Seconde porte ; ses éclaireurs ont vu le pied du Pont-levis de Maegor tenu",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 5,
+      "etat": "ébranlé",
+      "fleches": 9,
+      "postes": [
+        {
+          "lieu": "grande-cour",
+          "effectif": 230
+        }
+      ],
+      "morts": 42,
+      "x": 3626,
+      "y": 1146,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "v2-manteaux-d-or-6",
+      "nom": "Manteaux d'or (Guet) (6)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 250,
+      "soignee": true,
+      "effectif_depart": 300,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Seconde porte",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 2,
+      "fatigue": 5,
+      "etat": "en déroute",
+      "fleches": 10,
+      "postes": [
+        {
+          "lieu": "cours",
+          "effectif": 250
+        }
+      ],
+      "x": 3589,
+      "y": 1259,
+      "morts": 39,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "v2-milice-urbaine-2",
+      "nom": "Milice urbaine (2)",
+      "type": "milice-urbaine",
+      "joueur": "otto",
+      "effectif": 395,
+      "soignee": true,
+      "effectif_depart": 400,
+      "secteur": "rue-fer",
+      "lieu": "Le Donjon Rouge — Seconde porte",
+      "posture": "en déroute, sortie par la barbacane sous la passe du dragon, fuit par la rue de Fer",
+      "a_bord_de": null,
+      "moral": 0,
+      "fatigue": 1,
+      "etat": "en déroute",
+      "fleches": 12,
+      "morts": 4,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "x": 3600,
+      "y": 1700
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-foule-donjon-rouge",
+      "pion": "foule-donjon-rouge",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule du Donjon Rouge",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "au contact : Manteaux d'or (Guet) (7)",
+      "age": "1 jour",
+      "age_heures": 36,
+      "vu_au_tour": 17,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté — Le marché aux poissons — en vol, haut au-dessus du marché aux poissons, la reine en selle, après une passe basse sans flamme sur les Fours-Bas",
+      "source": "vu par : Manteaux d'or (Guet) (7)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "probable",
+      "x": 3450,
+      "y": 880,
+      "secteur": "marche-poissons"
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté — La rue de Fer — en vol haut, reconnaissance sans flamme au-dessus du train vert de la rue de Fer",
+      "source": "vu par : Manteaux d'or (Guet) (7)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "probable",
+      "x": 3800,
+      "y": 1800,
+      "secteur": "rue-fer"
+    },
+    {
+      "id": "obs-fumee-des-mers",
+      "pion": "fumee-des-mers",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Fumée-des-Mers",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (6)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-flotte-escadre",
+      "pion": "flotte-escadre",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (6)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-flotte-cogues",
+      "pion": "flotte-cogues",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (6)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-flotte-galeres",
+      "pion": "flotte-galeres",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (6)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-flotte-scorpions",
+      "pion": "flotte-scorpions",
+      "pion_type": "nefs-a-scorpions",
+      "genre": "navires",
+      "titre": "Nefs à scorpions",
+      "estimation": "Nefs à scorpions : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (6)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-gadoue-hda2",
+      "pion": "gadoue-hda2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (2)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Manteaux d'or (Guet) (7)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-gadoue-marins",
+      "pion": "gadoue-marins",
+      "pion_type": "marins-armes",
+      "genre": "troupe",
+      "titre": "Marins armés",
+      "estimation": "Marins armés : perdu de vue",
+      "source": "au contact : Manteaux d'or (Guet) (7)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-belier",
+      "pion": "fer-belier",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (6)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-levees",
+      "pion": "fer-levees",
+      "pion_type": "levees",
+      "genre": "troupe",
+      "titre": "Levées",
+      "estimation": "Levées : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (6)",
+      "age": "3 jours",
+      "age_heures": 68,
+      "vu_au_tour": 2,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-archers",
+      "pion": "fer-archers",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (6)",
+      "age": "3 jours",
+      "age_heures": 68,
+      "vu_au_tour": 2,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-sapeurs",
+      "pion": "fer-sapeurs",
+      "pion_type": "sapeurs",
+      "genre": "troupe",
+      "titre": "Sapeurs",
+      "estimation": "Sapeurs : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (6)",
+      "age": "3 jours",
+      "age_heures": 68,
+      "vu_au_tour": 2,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-chevaliers",
+      "pion": "fer-chevaliers",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances",
+      "estimation": "Chevaliers et lances : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (6)",
+      "age": "3 jours",
+      "age_heures": 68,
+      "vu_au_tour": 2,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 27,
+      "parti_au_tour": 27,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Que la milice urbaine attaque par la barbacane et rejoigne les troupes dans le Donjon.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "v2-manteaux-d-or-7",
+          "nom": "Manteaux d'or (Guet) (7)",
+          "type": "manteaux-d-or",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3587,
+            "y": 1194,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "donjon-rouge",
+              "nom": "Le Donjon Rouge"
+            },
+            "repere": {
+              "nom": "Le Donjon Rouge",
+              "distance_m": 158,
+              "distance_texte": "150 m",
+              "direction": "à l'est"
+            },
+            "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3734,
+          "y": 1241,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 93,
+            "distance_texte": "90 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Donjon Rouge — Voûte de la barbacane",
+          "chateau": "voute"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Que la milice urbaine attaque par la barbacane et rejoigne les troupes dans le Donjon.",
+        "condition": "",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "message": {
+          "mission": "Que la milice urbaine attaque par la barbacane et rejoigne les troupes dans le Donjon.",
+          "limite": "",
+          "imprevu": "",
+          "compte_rendu": ""
+        },
+        "bataille": {
+          "id": "otto-bataille-5",
+          "nom": "Volants",
+          "chef": "le capitaine des Manteaux d'or (Guet)",
+          "membres": [
+            {
+              "id": "v2-manteaux-d-or-7",
+              "nom": "Manteaux d'or (Guet) (7)"
+            },
+            {
+              "id": "v2-manteaux-d-or-6",
+              "nom": "Manteaux d'or (Guet) (6)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "v2-milice-urbaine-2",
+              "nom": "Milice urbaine (2)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "La plaine du couchant"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 35
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas.",
+    "lieux": [
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  }
+}

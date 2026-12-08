@@ -1,0 +1,145 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 27,
+  "phase": "assaut",
+  "moment": "Quatrième jour, dixième heure du jour",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-07T01:42:45.179Z",
+  "avertissements": [
+    "L'ordre 1 ne désigne aucun lieu.",
+    "L'ordre 2 ne désigne aucun lieu."
+  ],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Rhaenyra Targaryen",
+        "position": {
+          "x": 3200,
+          "y": 4250,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "Hauteborne",
+            "id": "hauteborne",
+            "distance_m": 95,
+            "distance_texte": "100 m",
+            "direction": "au sud"
+          },
+          "texte": "La plaine du nord — 100 m au sud de : Hauteborne"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "se-porter",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "Prendre Voleur-de-Moutons, puis attaquer Vhagar à trois",
+      "condition": "",
+      "suite": {
+        "verbe": "chasser-dragon",
+        "lieu": null,
+        "si": "Voleur-de-Moutons rejoint"
+      },
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "le chef en personne : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "voleur-de-moutons",
+        "nom": "Voleur-de-Moutons",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Orties",
+        "position": {
+          "x": 2500,
+          "y": -1450,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "rive-sud",
+            "nom": "La rive sud de la Néra"
+          },
+          "repere": {
+            "nom": "Le Bac-du-Roi",
+            "id": "bac-du-roi",
+            "distance_m": 67,
+            "distance_texte": "70 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "La rive sud de la Néra — 70 m au nord-ouest de : Le Bac-du-Roi"
+        }
+      },
+      "verbe": {
+        "id": "chasser-dragon",
+        "libelle": "Chasser un dragon adverse",
+        "libre": false,
+        "lourd": true
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "quand Syrax l'a rejoint",
+      "but": "Attaquer Vhagar à trois avec Syrax et Caraxès",
+      "condition": "",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": {
+        "mode": "messager",
+        "porteur": "cavalier",
+        "depart": {
+          "x": 3200,
+          "y": 4250
+        },
+        "distance_m": 8156,
+        "duree_h": 0.91,
+        "distance_texte": "8,2 km",
+        "duree_texte": "54 min",
+        "dans_le_tour": true,
+        "texte": "par messager à cheval, depuis le chef (avec Syrax)",
+        "points": [
+          [3200, 4250], [4516, 2105], [4542, 1903], [4578, 1702], [4525, 1124], [4349, 722], [2500, -1450]
+        ]
+      },
+      "porte_ordre": null
+    }
+  ]
+}

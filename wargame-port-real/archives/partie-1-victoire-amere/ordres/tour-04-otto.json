@@ -1,0 +1,137 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 4,
+  "phase": "assaut",
+  "moment": "Deuxième jour, première heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-04T16:29:43.763Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "p-aegon",
+        "nom": "Aegon II Targaryen",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "se-cacher",
+        "libelle": "Se cacher",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3064,
+        "y": 1196,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "culpucier",
+          "nom": "Le Culpucier"
+        },
+        "repere": {
+          "nom": "La fourche des Meuniers",
+          "id": "fourche-meuniers",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le Culpucier — La fourche des Meuniers"
+      },
+      "cible": {
+        "genre": "force",
+        "id": "p-larys",
+        "nom": "lord Larys Fort"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Ordre de la Main, donné de vive voix à lord Larys et à ser Willis Fell dans le château : l'alarme est donnée au Donjon Rouge MAINTENANT, par moi, sans attendre qu'une porte tombe ni qu'un dragon brûle. Larys commence sur-le-champ les quatre heures de préparation du roi (litière couverte, habits de malade du commun, porteurs sûrs, passages reconnus) et le sort par les passages dès qu'il est prêt, vers la cache en ville qu'il choisit seul sous la colline d'Aegon. Je veux le roi hors du château avant que l'ennemi soit dans les rues, pas après. Tout se fait sans cloche ni bruit : les appartements ",
+      "condition": "Si un dragon tourne bas au-dessus du château à l'heure de sortir, attendre dans les passages, roi déjà hors des appartements, et sortir à la première éclaircie. Si les passages sont coupés, le cacher dans le château même, loin des appartements royaux. Si Larys est menacé d'être pris, il remet le roi et le nom de la cache à ser Willis et disparaît d'un autre côté.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v-garde-royale",
+        "nom": "Garde Royale et escorte du roi",
+        "type": "garde-royale",
+        "categorie": "colonne",
+        "commandant": "ser Willis Fell",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Préparer et emmener dès maintenant les enfants royaux par les passages",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2317,
+        "y": 1132,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-acier",
+          "nom": "La rue d'Acier"
+        },
+        "repere": {
+          "nom": "La place des Trois-Puits",
+          "id": "trois-puits",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rue d'Acier — La place des Trois-Puits"
+      },
+      "cible": {
+        "genre": "force",
+        "id": "p-maelor",
+        "nom": "le prince Maelor"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Même alarme, donnée de vive voix par la Main : les deux heures de préparation des enfants commencent tout de suite, en même temps que celles du roi et non après. Ser Rickard Thorne, sans manteau blanc, emporte le prince Maelor vêtu en enfant du peuple vers la cache des Trois-Puits ; un autre chevalier emmène la princesse Jaehaera et sa mère vers la place des Charbons, par une autre voie. Chacun part dès qu'il est prêt, sans attendre le roi : l'héritier ne doit être pris ni avec son père ni au château. Ser Willis Fell et le gros de l'escorte, en habits de valets, restent pour le roi ; dix homme",
+      "condition": "Si la reine Helaena refuse, ralentit ou crie, la princesse part seule avec son chevalier et Helaena reste auprès de la reine Alicent. Si une voie est coupée, cacher l'enfant chez des gens sûrs plutôt que forcer le passage ; ne jamais traverser une rue à découvert sous un dragon bas.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

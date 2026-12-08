@@ -1,0 +1,78 @@
+# Chronologie du tour 22
+
+Le tour dure 1 heure(s), à partir de : Deuxième jour, neuvième heure du jour — une heure. L'horloge a fait marcher chaque troupe minute par minute, d'après la vérité et les feuilles, SANS rien écrire dans la partie.
+Elle ne remplace pas ton jugement : si elle contredit ce que tu constates, c'est toi qui as raison.
+
+## 1. Ce que tu dois juger — 2 question(s), dans l'ordre du temps
+
+- **minute 0** — cas imprévu — Sapeurs : verbe « saper » que l'horloge ne connaît pas — à Le Donjon Rouge
+- **minute 0** — est-ce le moment ? — Arbalétriers : Couvrir par le tir, sans cible désignée — personne n'attaque : une troupe ennemie se découvre-t-elle à portée ? Sinon elle garde sa volée — à Le Donjon Rouge ; ennemis au même endroit : Manteaux d'or (Guet) (1), Garde jurée, Batterie de scorpions (1), Garde Royale et escorte, Manteaux d'or (Guet) (6), Manteaux d'or (Guet) (7), Milice urbaine (2)
+
+## 2. Ce que le moteur calcule seul — 0 rencontre(s) : lance l'outil, ne juge pas
+
+Rien.
+
+## 3. Face à face sans combat — 15
+
+- minute 0 — Sapeurs à Le Donjon Rouge, face à Manteaux d'or (Guet) (1), Garde jurée, Batterie de scorpions (1), Garde Royale et escorte, Manteaux d'or (Guet) (6), Manteaux d'or (Guet) (7), Milice urbaine (2) : tient en face de l'ennemi, sans ordre d'attaquer
+- minute 0 — Garde de maison à Le Donjon Rouge, face à Manteaux d'or (Guet) (1), Garde jurée, Batterie de scorpions (1), Garde Royale et escorte, Manteaux d'or (Guet) (6), Manteaux d'or (Guet) (7), Milice urbaine (2) : tient en face de l'ennemi, sans ordre d'attaquer
+- minute 0 — Manteaux d'or (Guet) (1) à Le Donjon Rouge, face à Hommes d'armes (1), Garde de maison, Hommes d'armes (2), Arbalétriers, Marins armés, Sapeurs : tient en face de l'ennemi, sans ordre d'attaquer
+- minute 0 — Garde jurée à Le Donjon Rouge, face à Hommes d'armes (1), Garde de maison, Hommes d'armes (2), Arbalétriers, Marins armés, Sapeurs : tient en face de l'ennemi, sans ordre d'attaquer
+- minute 0 — Garde Royale et escorte à Le Donjon Rouge, face à Hommes d'armes (1), Garde de maison, Hommes d'armes (2), Arbalétriers, Marins armés, Sapeurs : tient en face de l'ennemi, sans ordre d'attaquer
+- minute 0 — Batterie de scorpions (1) à Le Donjon Rouge, face à Hommes d'armes (1), Garde de maison, Hommes d'armes (2), Arbalétriers, Marins armés, Sapeurs : tient en face de l'ennemi, sans ordre d'attaquer
+- minute 0 — Archers (1) à Le marché aux poissons, face à Hommes d'armes (3), Chevaliers et lances : tient en face de l'ennemi, sans ordre d'attaquer
+- minute 0 — Manteaux d'or (Guet) (4) à Le marché aux poissons, face à Hommes d'armes (3), Chevaliers et lances : tient en face de l'ennemi, sans ordre d'attaquer
+- minute 0 — Archers (3) à Le marché aux poissons, face à Hommes d'armes (3), Chevaliers et lances : tient en face de l'ennemi, sans ordre d'attaquer
+- minute 0 — Manteaux d'or (Guet) (5) à Le marché aux poissons, face à Hommes d'armes (3), Chevaliers et lances : tient en face de l'ennemi, sans ordre d'attaquer
+- minute 0 — Manteaux d'or (Guet) (7) à Le Donjon Rouge, face à Hommes d'armes (1), Garde de maison, Hommes d'armes (2), Arbalétriers, Marins armés, Sapeurs : tient en face de l'ennemi, sans ordre d'attaquer
+- minute 0 — Manteaux d'or (Guet) (6) à Le Donjon Rouge, face à Hommes d'armes (1), Garde de maison, Hommes d'armes (2), Arbalétriers, Marins armés, Sapeurs : tient en face de l'ennemi, sans ordre d'attaquer
+- minute 0 — Milice urbaine (2) à Le Donjon Rouge, face à Hommes d'armes (1), Garde de maison, Hommes d'armes (2), Arbalétriers, Marins armés, Sapeurs : tient en face de l'ennemi, sans ordre d'attaquer
+- minute 0 — Chevaliers et lances à Le marché aux poissons, face à Archers (1), Manteaux d'or (Guet) (4), Archers (3), Manteaux d'or (Guet) (5), Milice urbaine (1) : tient en face de l'ennemi, sans ordre d'attaquer
+- minute 0 — Hommes d'armes (1) à Le Donjon Rouge, face à Manteaux d'or (Guet) (1), Garde jurée, Batterie de scorpions (1), Garde Royale et escorte, Manteaux d'or (Guet) (6), Manteaux d'or (Guet) (7), Milice urbaine (2) : tient en face de l'ennemi, sans ordre d'attaquer
+
+## 4. Minute par minute
+
+- minute -15 — Éclaireurs à cheval, à La Vieille Porte : arrêtée devant La Vieille Porte, fermée : Surveiller une route (elle reste de ce côté)
+- minute 0 — Caraxès, à Le port et ses hangars : deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille
+- minute 0 — Éclaireurs à cheval, à La Vieille Porte : deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille
+- minute 0 — Manteaux d'or (Guet) (3), à Le Donjon Rouge : deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille
+- minute 0 — Batterie de scorpions (1), à Le Donjon Rouge : deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille
+- minute 0 — Caraxès, à Le port et ses hangars : dragon : Se tenir en réserve
+- minute 0 — Escadre de nefs de guerre, à L'embouchure de la Néra : navire : Bloquer la rade, déjà sur place et sans navire ennemi
+- minute 0 — Galères de guerre, à L'embouchure de la Néra : navire : Bloquer la rade, déjà sur place et sans navire ennemi
+- minute 0 — Nefs à scorpions, à L'embouchure de la Néra : navire : Bloquer la rade, déjà sur place et sans navire ennemi
+- minute 0 — Batterie de scorpions (2), à Le Donjon Rouge : refus : la troupe est en déroute, elle n'obéit pas
+- minute 0 — Manteaux d'or (Guet) (3), à Le Donjon Rouge : refus : la troupe est en déroute, elle n'obéit pas
+- minute 0 — Coupe-jarrets, à La porte de Fer : refus : la troupe est en déroute, elle n'obéit pas
+- minute 0 — Manteaux d'or (Guet) (2), à La Guilde des Alchimistes : poursuit sa marche
+- minute 0 — Chasseurs de dragons, à Les baraques du gué : poursuit sa marche
+- minute 0 — combat « Pont-levis de Maegor » : le combat s'est tu depuis plus d'une heure (Le Donjon Rouge)
+- minute 0 — combat « donjon-rouge:escalade » : le combat s'est tu depuis plus d'une heure (Le Donjon Rouge)
+- minute 0 — combat « chemin de ronde de la Tour du sud-est » : le combat s'est tu depuis plus d'une heure (Le Donjon Rouge)
+- minute 0 — combat « grande cour » : l'assaillant n'est plus là (Le Donjon Rouge)
+- minute 0 — combat « marche-poissons:artere » : le combat s'est tu depuis plus d'une heure (Le marché aux poissons)
+- minute 0 — combat « marche-poissons:rue » : le combat s'est tu depuis plus d'une heure (Le marché aux poissons)
+- minute 0 — Sapeurs, à Le Donjon Rouge : face à face
+- minute 0 — Garde de maison, à Le Donjon Rouge : face à face
+- minute 0 — Levées (1), à Le faubourg de Rosby : tient
+- minute 0 — Archers (1), à Le faubourg de Rosby : tient
+- minute 0 — Levées (2), à La Vieille Porte : tient
+- minute 0 — Manteaux d'or (Guet) (1), à Le Donjon Rouge : face à face
+- minute 0 — Garde jurée, à Le Donjon Rouge : face à face
+- minute 0 — Garde Royale et escorte, à Le Donjon Rouge : face à face
+- minute 0 — Batterie de scorpions (1), à Le Donjon Rouge : face à face
+- minute 0 — Éclaireurs à cheval, à Le port et ses hangars : tient
+- minute 0 — Archers (1), à Le marché aux poissons : face à face
+- minute 0 — Manteaux d'or (Guet) (4), à Le marché aux poissons : face à face
+- minute 0 — Archers (3), à Le marché aux poissons : face à face
+- minute 0 — Manteaux d'or (Guet) (5), à Le marché aux poissons : face à face
+- minute 0 — Manteaux d'or (Guet) (7), à Le Donjon Rouge : face à face
+- minute 0 — Manteaux d'or (Guet) (6), à Le Donjon Rouge : face à face
+- minute 0 — Milice urbaine (2), à Le Donjon Rouge : face à face
+- minute 0 — Chevaliers et lances, à Le marché aux poissons : face à face
+- minute 0 — Hommes d'armes (1), à Le Donjon Rouge : face à face
+- minute 6 — Manteaux d'or (Guet) (2), à La colline de Rhaenys : arrive
+- minute 21 — Milice urbaine (1), à Le Culpucier : arrive
+- minute 30 — Chasseurs de dragons, à Le port et ses hangars : arrive
+
+Ordres des souverains : 0 de vive voix, 4 portés par cavalier dans le tour, 1 qui arriveront plus tard, 0 jamais partis ; 0 reçus d'un tour d'avant.

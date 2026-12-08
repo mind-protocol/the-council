@@ -1,0 +1,10 @@
+# Récit complet — tour 21 (arbitre seul)
+
+Quatrième jour, quatrième heure. Clair, puis forte chaleur à la fin de l'heure.
+
+- **Minute 0, la course.** Vhagar a l'ordre de brûler la colonne sur Rhaenys, sauf si deux dragons ennemis sont déjà près de la colline. Les trois dragons noirs décollent au même instant : Syrax et Voleur-de-Moutons passent d'abord bas sur le châtelet. Jet hors livret (7+ Vhagar arrive le premier) : 7. Vhagar brûle les Hommes d'armes (2) devant la Fosse (à découvert, feu 5) : −78, il en reste 310. Moral −2 : 4, ils tiennent. Vhagar tombe à 1/4 d'endurance et rentre ; poursuite (10+) : 6, pas rattrapé.
+- **Dreamfyre.** Elle était libre sous le dôme. Jet de réaction, avec +2 pour le feu à ses portes (2-5 reste, 6-9 fuit, 10+ fond sur la troupe la plus proche) : 11. Elle brûle les Hommes d'armes (2), réfugiés sous les toits (dans les rues : 8 %, −25, il en reste 285). Feu de niveau 1 à Rhaenys, colère 2 contre les Verts. Moral −1 : 2, ils tiennent.
+- **La chute de Dreamfyre.** Aucun ordre noir ne la visait. Initiative des cavaliers (8+) : 8, ils fondent sur elle à trois. Elle vole sans cavalière, son expérience est mise à 0. Duel : 27 contre 13, écart 14 : Dreamfyre est abattue, les vainqueurs indemnes. Elle tombe sur la Guilde des Alchimistes : feu 2 ; explosion (5+) : 1, non. Colère 4, que je tourne contre les Noirs. L'outil a marqué sa « cavalière » morte : corrigé, Helaena est vivante sur la rive sud.
+- **Ailleurs.** Les Hommes d'armes (2) quittent le seuil sous les toits (arrêts « Vhagar paraît » puis « Dreamfyre sort »). Les portes de bronze sont ouvertes, la Fosse est vide de Dreamfyre ; Shrykos et Morghul y sont toujours enchaînés. Le train noir charge à la Grange. Les archers sont toujours en déroute à Hauteborne. Verts : bataille de la porte de Fer (b3) dissoute, la Garde (7) va à la garde de la porte des Dragons (b2) et les Chasseurs (2) à la garnison (b1). Trains verts en marche (moteur). Orwyle : un corbeau.
+
+Pertes : Noirs 103 (Hommes d'armes 2). Verts : Dreamfyre.

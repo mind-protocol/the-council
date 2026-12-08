@@ -1,0 +1,225 @@
+{
+  "camp": "noirs",
+  "par": "rhaenyra",
+  "pose_au_tour": 2,
+  "id": "A",
+  "nom": "Porte, poterne, colère",
+  "idee": "La bataille 1 force la porte du Roi, fêlée, puis entre au Donjon par la poterne oubliée pendant que la ville se retourne contre les Verts. La bataille 2 monte de nuit à la Vieille Porte et travaille les quartiers du nord.",
+  "effort": "rhaenyra-bataille-1",
+  "batailles": [
+    {
+      "bataille": {
+        "id": "rhaenyra-bataille-1",
+        "nom": "Bataille 1",
+        "siege": "rhaenyra"
+      },
+      "verbe": "forcer la porte au bélier et au trébuchet, une réserve tenue en arrière",
+      "lieu": {
+        "x": 1908,
+        "y": 654,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-roi",
+          "nom": "La porte du Roi"
+        },
+        "repere": {
+          "nom": "La porte du Roi",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte du Roi — La porte du Roi"
+      },
+      "but": "ouvrir la porte du Roi",
+      "roles": "",
+      "suite": {
+        "verbe": "pousser jusqu'à la poterne oubliée et entrer au Donjon",
+        "lieu": {
+          "x": 3305,
+          "y": 1229,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Rues de la poterne",
+            "distance_m": 0,
+            "distance_texte": "",
+            "direction": null
+          },
+          "texte": "Le Crochet — Rues de la poterne",
+          "chateau": "rues-poterne"
+        },
+        "si": "porte du Roi ouverte"
+      },
+      "arret": "un quart de pertes, ou la poterne découverte et gardée"
+    },
+    {
+      "bataille": {
+        "id": "rhaenyra-bataille-2",
+        "nom": "Bataille 2",
+        "siege": "rhaenyra"
+      },
+      "verbe": "se rallier au bois, puis escalader de nuit",
+      "lieu": {
+        "x": 1752,
+        "y": 2784,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-vieille",
+          "nom": "La Vieille Porte"
+        },
+        "repere": {
+          "nom": "La Vieille Porte",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La Vieille Porte — La Vieille Porte"
+      },
+      "but": "entrer dans la ville par la Vieille Porte",
+      "roles": "",
+      "suite": {
+        "verbe": "escorter les septons pour monter la colère contre les Verts",
+        "lieu": {
+          "x": 2450,
+          "y": 2600,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "quartiers-nord",
+            "nom": "Les quartiers du nord"
+          },
+          "repere": {
+            "nom": "La place des Trois-Seaux",
+            "id": "trois-seaux",
+            "distance_m": 288,
+            "distance_texte": "300 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Les quartiers du nord — 300 m au nord-ouest de : La place des Trois-Seaux"
+        },
+        "si": "rempart franchi"
+      },
+      "arret": "un rempart garni et en éveil : repli au bois"
+    },
+    {
+      "bataille": {
+        "id": "rhaenyra-bataille-3",
+        "nom": "Bataille 3",
+        "siege": "rhaenyra"
+      },
+      "verbe": "faire la ronde des portes hors de portée de tir",
+      "lieu": {
+        "x": 1908,
+        "y": 654,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-roi",
+          "nom": "La porte du Roi"
+        },
+        "repere": {
+          "nom": "La porte du Roi",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte du Roi — La porte du Roi"
+      },
+      "but": "intercepter toute personne royale qui fuirait",
+      "roles": "",
+      "suite": {
+        "verbe": "suivre et signaler un groupe escorté",
+        "lieu": {
+          "x": 4440,
+          "y": 1992,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La porte de Fer"
+        },
+        "si": "sortie d'un groupe escorté"
+      },
+      "arret": "jamais à moins de 350 m d'un mur"
+    }
+  ],
+  "directs": [
+    {
+      "unite": {
+        "id": "n2-eclaireurs-4",
+        "nom": "Éclaireurs à cheval (4)"
+      },
+      "verbe": "reconnaitre",
+      "lieu": {
+        "x": 1680,
+        "y": 2950,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "abords-vieille-porte",
+          "nom": "Les abords de la Vieille Porte"
+        },
+        "repere": {
+          "nom": "La Vieille Porte",
+          "distance_m": 181,
+          "distance_texte": "200 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Les abords de la Vieille Porte — 200 m au nord-ouest de : La Vieille Porte"
+      },
+      "but": "compter les hommes sur le rempart de la Vieille Porte"
+    },
+    {
+      "unite": {
+        "id": "voleur-de-moutons",
+        "nom": "Voleur-de-Moutons"
+      },
+      "verbe": "couvrir",
+      "lieu": {
+        "x": 6600,
+        "y": 800,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "baie",
+          "nom": "La baie de la Néra"
+        },
+        "repere": {
+          "nom": "Le mole royal",
+          "distance_m": 1872,
+          "distance_texte": "1,9 km",
+          "direction": "à l'est"
+        },
+        "texte": "La baie de la Néra — 1,9 km à l'est de : Le mole royal"
+      },
+      "but": "garder l'escadre contre un dragon"
+    }
+  ],
+  "refus": "Pas de feu, pas de pillage, aucune violence contre les habitants, pas d'escalade de jour",
+  "hypotheses": "La garde de la porte du Roi ignore la fêlure, et l'ennemi ne connaît pas la poterne",
+  "cavaliers": "1 lettre, à la bataille 1, à la voix : elle agit au tour 3. Les batailles 2 et 3 ont déjà la leur.",
+  "prix": "Les servants du bélier restent sous les arcs. Il faut traverser environ 1,5 km de ville jusqu'à la poterne, qui ne laisse passer que 50 hommes par heure. Et l'ennemi apprend le passage dès qu'il les voit sortir.",
+  "sans_role": [],
+  "precedent": {
+    "nom": "Vieille Porte, colère",
+    "pose_au_tour": 1
+  },
+  "historique": [
+    {
+      "tour": 2,
+      "etat": "glisse",
+      "note": "L'effort passe à la bataille 1 : la porte du Roi, puis le Donjon par la poterne oubliée. La bataille 2 garde la Vieille Porte et les quartiers du nord."
+    },
+    {
+      "tour": 3,
+      "etat": "tient",
+      "note": "La bataille 2 a ouvert la Vieille Porte, mais la ville est en alerte et la bataille 1 est à 2 km, tournée vers la porte du Roi."
+    }
+  ]
+}

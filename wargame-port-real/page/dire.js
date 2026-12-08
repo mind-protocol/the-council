@@ -18,8 +18,8 @@ let suivantCourant = '';   // la bulle d'après, pour la préparer d'avance
 
 const style = document.createElement('style');
 style.textContent = `
-#etat-dire { font-size: 12px; color: #6a5a40; margin-left: 4px; }
-#etat-dire[data-genre="erreur"] { color: #a3182b; }
+#etat-dire { font-size: 12px; color: color-mix(in srgb, #6a5a40 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); margin-left: 4px; }
+#etat-dire[data-genre="erreur"] { color: color-mix(in srgb, #a3182b var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); }
 #paroles .parole.se-dit .rang { box-shadow: 0 0 0 3px #c9a24d88; }
 `;
 document.head.append(style);

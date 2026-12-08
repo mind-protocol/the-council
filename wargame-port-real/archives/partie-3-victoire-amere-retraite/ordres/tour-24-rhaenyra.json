@@ -1,0 +1,196 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 24,
+  "phase": "assaut",
+  "moment": "Deuxième jour, onzième heure du jour — une heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-07T21:28:31.770Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [
+    {
+      "texte": "À ser Otto Hightower, Main du roi Aegon. Le jour décline. Je vous ai écrit que mon offre tenait jusqu'à la tombée du jour ; elle tient encore, et je vous la redis une dernière fois, article par article. 1. Le pont-levis de Maegor s'abaisse. 2. Aegon, Helaena, leurs enfants et la reine Alicent : la vie, leur rang, leurs appartements et leurs mestres, sous ma protection personnelle. 3. Vous et les chevaliers qui déposent l'épée : libres pour Villevieille avec vos gens. 4. La Garde Royale qui se rend : sans châtiment. 5. Les manteaux d'or rentrés aux casernes : leur solde. Garants : moi, le prince Daemon, ser Addam Velaryon. Le pont de Maegor ne vous gardera plus longtemps, et vous le savez. Je ne veux pas que mon frère et ses enfants apprennent la fin de ce siège au bruit des haches. Votre réponse sous drapeau blanc au pied du pont-levis : mes hommes cesseront le tir de ce côté et vous conduiront à moi. Après la tombée du jour, je ne traiterai plus. Rhaenyra Targaryen, première du nom."
+    }
+  ],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "gadoue-belier",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3518,
+          "y": 1238,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 87,
+            "distance_texte": "90 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 90 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3510,
+        "y": 1148,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 109,
+          "distance_texte": "100 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le Donjon Rouge — 100 m au sud-est de : Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Rien ne change à la mission du tour 22 : la sape du Pont-levis de Maegor passe avant tout, la grande cour la couvre, le marché aux poissons, l'Escalier de la courtine sud et la porte de la Gadoue restent tenus. Ce qui s'ajoute : quand la brèche est ouverte, tenez la tête du pont et attendez LE SIGNAL (trompe et bannière noire levée à la porte de la Gadoue, avec Syrax qui s'élève). Au signal seulement, entrez dans Maegor par la brèche avec les Hommes d'armes (1) du pont et la garde de maison si elle est refaite, pour saisir vivants le roi Aegon, la reine Helaena, leurs enfants et la reine Alicent, et les garder dans leurs appartements sous votre protection. La grande cour reste tenue pendant ce temps : elle garde vos arrières.",
+      "condition": "Si Maegor montre un drapeau blanc ou parle : cessez le tir, la sape s'arrête, recevez le parlementaire avec honneur et envoyez-le-moi à la porte de la Gadoue. Si la grande cour cède avant la brèche : les sapeurs se replient sous les mantelets vers l'Escalier de la courtine sud, et vous reprenez la cour avec ce qui est frais, comme dit au tour 22. Si l'on voit le roi ou les siens sortir de Maegor par ailleurs (poterne, souterrain, litière) : suivez-les sans frapper, barrez-leur la route du dehors, et faites-le-moi savoir sans attendre.",
+      "suite": null,
+      "arret": "Personne n'entre dans Maegor avant le signal, même si la brèche est ouverte. Pas de feu, pas de pillage, pas de poursuite au-delà de la Seconde porte. Nul ne touche au roi, aux reines ni aux enfants : on les garde, on ne les blesse pas. La porte de la Gadoue ne descend pas sous 150 hommes.",
+      "roles": "",
+      "message": {
+        "mission": "Rien ne change à la mission du tour 22 : la sape du Pont-levis de Maegor passe avant tout, la grande cour la couvre, le marché aux poissons, l'Escalier de la courtine sud et la porte de la Gadoue restent tenus. Ce qui s'ajoute : quand la brèche est ouverte, tenez la tête du pont et attendez LE SIGNAL (trompe et bannière noire levée à la porte de la Gadoue, avec Syrax qui s'élève). Au signal seulement, entrez dans Maegor par la brèche avec les Hommes d'armes (1) du pont et la garde de maison si elle est refaite, pour saisir vivants le roi Aegon, la reine Helaena, leurs enfants et la reine Alicent, et les garder dans leurs appartements sous votre protection. La grande cour reste tenue pendant ce temps : elle garde vos arrières.",
+        "limite": "Personne n'entre dans Maegor avant le signal, même si la brèche est ouverte. Pas de feu, pas de pillage, pas de poursuite au-delà de la Seconde porte. Nul ne touche au roi, aux reines ni aux enfants : on les garde, on ne les blesse pas. La porte de la Gadoue ne descend pas sous 150 hommes.",
+        "imprevu": "Si Maegor montre un drapeau blanc ou parle : cessez le tir, la sape s'arrête, recevez le parlementaire avec honneur et envoyez-le-moi à la porte de la Gadoue. Si la grande cour cède avant la brèche : les sapeurs se replient sous les mantelets vers l'Escalier de la courtine sud, et vous reprenez la cour avec ce qui est frais, comme dit au tour 22. Si l'on voit le roi ou les siens sortir de Maegor par ailleurs (poterne, souterrain, litière) : suivez-les sans frapper, barrez-leur la route du dehors, et faites-le-moi savoir sans attendre.",
+        "compte_rendu": "À chaque heure : heures de sape faites et l'heure où vous attendez la brèche ; l'état de la grande cour et ce qui l'attaque ; les Fours-Bas ; les pertes et les carreaux ; toute parole de Maegor. Le moment exact où la brèche est praticable, par un cavalier sans attendre l'heure."
+      },
+      "bataille": {
+        "id": "rhaenyra-la-colonne-de-la-gadoue",
+        "nom": "La colonne de la Gadoue",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "gadoue-belier",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "gadoue-garde",
+            "nom": "Garde de maison"
+          },
+          {
+            "id": "gadoue-hda2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "gadoue-arbal",
+            "nom": "Arbalétriers"
+          },
+          {
+            "id": "gadoue-marins",
+            "nom": "Marins armés"
+          },
+          {
+            "id": "fer-belier",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "fer-sapeurs",
+            "nom": "Sapeurs"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "gadoue-train",
+            "nom": "Train de bagages"
+          },
+          {
+            "id": "fer-chevaliers",
+            "nom": "Chevaliers et lances"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Rhaenyra Targaryen",
+        "position": {
+          "x": 3448,
+          "y": 744,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "Le carrefour des Marées",
+            "id": "carrefour-marees",
+            "distance_m": 63,
+            "distance_texte": "60 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La porte de la Gadoue — 60 m au sud-est de : Le carrefour des Marées"
+        }
+      },
+      "verbe": {
+        "id": "se-poser",
+        "libelle": "se-poser",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3339,
+        "y": 684,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La place des Entrepôts",
+          "id": "place-entrepots",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La place des Entrepôts"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Se poser à la place des Entrepôts, dans les murs, près du train et des Hommes d'armes (1) de la porte de la Gadoue, loin des chasseurs de dragons vus au quai d'amont hors de la porte : la reine reste joignable par ses cavaliers sans offrir Syrax à leurs harpons.",
+      "condition": "Si des chasseurs de dragons ou des troupes vertes approchent à moins de 300 m, Syrax s'élève haut au-dessus du port et y attend ; si Vhagar se dirige vers le port ou le château, Syrax s'élève et rejoint Caraxès et Fumée-des-Mers haut au-dessus de l'eau, sans engager seule.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

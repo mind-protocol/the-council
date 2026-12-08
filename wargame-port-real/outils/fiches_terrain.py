@@ -127,7 +127,7 @@ def secteur_de(x, y):
     return best
 
 for r in REP:
-    if r.get('importance', 1) < 3:
+    if r.get('importance', 1) < 3 or r.get('terrain'):      # le terrain hors les murs a ses propres fiches, plus bas
         continue
     nom, estime, passe, obstacles = r['nom'], [], [], []
     if nom in portes:
@@ -149,6 +149,43 @@ for r in REP:
             quoi = f"Le point haut d'une des trois collines, dans le secteur « {s['nom']} » (altitude moyenne du secteur : {s.get('altitude_m')} m) : on y voit loin, on y monte lentement."
     fiches.append({"id": r.get('id') or nom, "genre": "repere", "nom": nom, "x": r['x'], "y": r['y'],
                    "quoi": quoi, "passe": passe, "obstacles": obstacles, "estime": sorted(set(estime))})
+
+# ---- le terrain hors les murs : forêts, fermes, bourgs (donnees/terrain.json, écrit par outils/terrain.mjs)
+try:
+    TERRAIN = lire('donnees/terrain.json')['elements']
+except Exception:
+    TERRAIN = []
+routes = {r['id']: r['nom'] for r in F['region'].get('routes', [])}
+for e in TERRAIN:
+    cx, cy = e['centre']
+    passe, obstacles = [], []
+    d_mur = dist_mur((cx, cy))
+    loin = f"à environ {round(d_mur, -1):.0f} m du rempart"
+    if e['type'] == 'foret':
+        quoi = f"Un bois de {e['surface_ha']:.0f} ha, {loin} ; couvert {e.get('couvert')}. {e.get('note', '')}"
+        passe.append("une troupe sous bois n'est vue que de tout près (150 m), par des hommes au sol : ni de loin, ni d'un dragon en vol")
+        obstacles.append("on y marche deux fois moins vite hors des routes ; les engins n'y passent pas ; la cavalerie n'y charge pas")
+        obstacles.append("tirer sur une troupe sous bois, ou du cœur du bois, est plus difficile")
+        obstacles.append("le bois brûle bien : ce qui s'y cache doit en sortir, et la fumée se voit de partout")
+    elif e['type'] == 'ferme':
+        quoi = f"Une ferme et son clos de {e['surface_ha']:.0f} ha, {loin} ({e.get('culture')}). {e.get('note', '')}"
+        passe.append(f"du bétail (environ {e.get('betail')} têtes) : un dragon posé là se nourrit en un tour au lieu de deux")
+        passe.append(f"des vivres : de quoi nourrir mille hommes pendant {e.get('vivres_jours_pour_1000')} jour(s), à prendre (un tour sur place) ou à brûler")
+        obstacles.append("haies et bâtiments : un couvert léger contre le tir, rien de plus")
+        obstacles.append("prendre sans payer ou brûler monte le bourg voisin contre vous")
+    else:
+        quoi = f"Un bourg d'environ {e.get('habitants')} habitants, {loin}" + (f", sur {routes.get(e.get('route'), 'la route')}" if e.get('route') else "") + f". {e.get('note', '')}"
+        passe.append("une troupe y est sous les toits, comme dans un quartier : on ne la voit pas de loin")
+        passe.append("un point d'eau : on s'y repose mieux")
+        if e.get('relais'):
+            passe.append("un relais : un messager y change de cheval")
+        obstacles.append("il se barricade comme un faubourg")
+        obstacles.append("ses habitants ont leur colère : maltraités, ils renseignent l'ennemi et retardent les messagers")
+        obstacles.append("il brûle comme un quartier de bois")
+    obstacles.append(tir(d_mur))
+    fiches.append({"id": e['id'], "genre": "repere", "terrain": e['type'], "nom": e['nom'], "x": cx, "y": cy,
+                   "quoi": quoi.strip(), "passe": passe, "obstacles": obstacles,
+                   "estime": ["effectifs de bétail, vivres et habitants : valeurs de jeu, pas des données de carte"] if e['type'] != 'foret' else []})
 
 sortie = {
     "_lisez_moi": "Fiches de terrain, écrites par outils/fiches_terrain.py à partir des données de carte. Ne pas modifier à la main. « estime » liste ce que la fiche avance sans que ce soit dans les données.",

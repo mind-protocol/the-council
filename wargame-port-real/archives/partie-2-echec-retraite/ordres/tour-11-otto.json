@@ -1,0 +1,412 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 11,
+  "phase": "assaut",
+  "moment": "Troisième jour, la nuit — quatrième heure de la nuit",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-06T23:15:10.791Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "vhagar",
+        "nom": "Vhagar",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Aemond Targaryen",
+        "position": {
+          "x": 3432,
+          "y": 1224,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "chasser-dragon",
+        "libelle": "Chasser un dragon adverse",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2950,
+        "y": 4600,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "Hauteborne",
+          "id": "hauteborne",
+          "distance_m": 369,
+          "distance_texte": "350 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "La plaine du nord — 350 m au nord-ouest de : Hauteborne"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-caraxes",
+        "nom": "Caraxès"
+      },
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : Vhagar est là, et mes Chasseurs ont vu à l'instant Caraxès et Syrax POSÉS côte à côte au nord-ouest de Hauteborne, sans feu ni lumière, à trois kilomètres. Le prince Aemond part tout de suite, sans tourner davantage sur le château, monte haut par l'est pour n'être pas entendu de la porte des Dragons, et fond sur les deux dragons au sol avant qu'ils aient pris l'air : une seule passe de feu dans l'axe des deux bêtes (elles sont à soixante mètres l'une de l'autre), Caraxès d'abord, Syrax dans la même coulée si l'axe le permet. Je veux Caraxès tué ou hors de combat au sol ; c'est le seul dragon de guerre de l'ennemi. Vhagar NE SE POSE PAS, ne s'attarde pas au-dessus du camp, et revient aussitôt tourner haut au-dessus du Donjon Rouge, sous mes scorpions.",
+      "condition": "Si Caraxès a déjà pris l'air : Vhagar le combat en vol, lui seul, en gardant l'avantage de la hauteur ; s'il fuit, ne pas le poursuivre au-delà de la plaine du nord. Si Caraxès n'est plus là mais Syrax encore posée : frapper Syrax au sol. Si aucun des deux n'est à Hauteborne : ne rien brûler d'autre (ni la Grange, ni le faubourg, ni la ville) et rentrer au-dessus du château. Si deux dragons ennemis le prennent ensemble en l'air, rompre vers le Donjon Rouge et les attirer à portée de mes batteries. Jamais au sol hors des murs ; ne pas cracher sur la ville.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "donjon-garde-ouest",
+        "nom": "Garde de maison (9)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3400,
+          "y": 1200,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 40,
+            "distance_texte": "40 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Donjon Rouge — 40 m au sud-ouest de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3432,
+        "y": 1224,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Vhagar va frapper au nord cette heure-ci : l'ennemi répondra peut-être sur le château, par le ciel ou par un coup muet. Toute la garnison aux postes, sous la pierre, feux couverts. Les trois batteries de scorpions guettent le ciel et tirent sur tout dragon ennemi qui descend à portée, de près, en visant le cavalier ; elles NE TIRENT PAS sur Vhagar (le plus grand, bronze et vert, qui revient par le nord et tourne haut : dans le doute on ne tire que sur une bête qui pique ou qui crache). Le guet et les seaux prêts aux cours. Les maçons achèvent de murer les passages bas de la tour de la Main, sauf celui de lord Larys.",
+      "condition": "",
+      "suite": {
+        "verbe": "Contre-attaquer",
+        "lieu": {
+          "x": 3432,
+          "y": 1224,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        },
+        "si": "si un dragon ennemi se pose dans l'enceinte ou si une troupe paraît par un passage ou une poterne : la réserve des cours et les Chasseurs (1) tombent dessus aussitôt"
+      },
+      "arret": "Rien ne fait quitter le château. Si la courtine extérieure est perdue ou brûlée, repli en ordre dans Maegor, pont levé ; ni reddition ni bannière blanche sans mon ordre exprès.",
+      "roles": "Scorpions (1), (2), (3) : guet du ciel et tir sur dragon ennemi à courte portée. Gardes de maison (9) et (10) sur les courtines nord et ouest, Arbalétriers (1) à la barbacane ; Garde jurée (1) à la porte du château, Garde jurée (2) et les deux Gardes Royales dans Maegor avec les reines. Chasseurs de dragons (1) cachés à la cour basse pour tout dragon qui se poserait. Gardes (2), (3), (4) en réserv",
+      "bataille": {
+        "id": "otto-donjon-rouge",
+        "nom": "Bataille de donjon-rouge",
+        "chef": "le capitaine des Garde de maison (9)",
+        "membres": [
+          {
+            "id": "donjon-garde-ouest",
+            "nom": "Garde de maison (9)"
+          },
+          {
+            "id": "donjon-garde-nord",
+            "nom": "Garde de maison (10)"
+          },
+          {
+            "id": "donjon-juree-porte",
+            "nom": "Garde jurée (1)"
+          },
+          {
+            "id": "donjon-juree-maegor",
+            "nom": "Garde jurée (2)"
+          },
+          {
+            "id": "donjon-arbaletes-ouest",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "garde-royale-1",
+            "nom": "Garde Royale et escorte (1)"
+          },
+          {
+            "id": "garde-royale-2",
+            "nom": "Garde Royale et escorte (2)"
+          },
+          {
+            "id": "scorpions-ouest",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "scorpions-centre",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "scorpions-est",
+            "nom": "Batterie de scorpions (3)"
+          },
+          {
+            "id": "macons-donjon",
+            "nom": "Maçons et charpentiers"
+          },
+          {
+            "id": "seaux-donjon",
+            "nom": "Compagnie du guet et des seaux"
+          },
+          {
+            "id": "chasseurs-port",
+            "nom": "Chasseurs de dragons (1)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "donjon-arbaletes-sud",
+            "nom": "Arbalétriers (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "p-maelor",
+        "nom": "le prince Maelor",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "Fuir la ville",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2146,
+        "y": -1672,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "L'essart du Bac",
+          "id": "essart-bac",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — L'essart du Bac"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : les gens de lord Larys disent les canots ennemis restés à l'embouchure et la rive sud vide, et Vhagar frappe au nord cette heure-ci, ce qui tire tous les yeux de l'ennemi loin du fleuve. Le prince Maelor repart tout de suite, par le passage de lord Larys puis les cales du chantier, en amont, dans une barque de pêche sans lumière, avirons garnis de chiffons, avec sa nourrice et deux hommes de la Garde Royale (1) vêtus en pêcheurs ; il traverse droit au sud et aborde à l'essart du Bac, d'où un guide de Larys le mène à sa maison sûre, loin du fleuve. Au château, on le dit endormi dans Maegor.",
+      "condition": "Il part le PREMIER, sans attendre sa sœur. On ne renonce que si un canot ennemi est en amont du quai ou à portée de voix, si un dragon croise sur l'eau, ou si la rive sud montre des feux au lieu d'abordage : alors on attend sous les cales et l'on repart dès que la voie est libre, sans rentrer avant la dernière heure de la nuit. Hélé ou poursuivi : ne pas se nommer, ne pas combattre, gagner la rive la plus proche et se cacher.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "p-jaehaera",
+        "nom": "la princesse Jaehaera",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "Fuir la ville",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2560,
+        "y": -1480,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "Le Bac-du-Roi",
+          "id": "bac-du-roi",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — Le Bac-du-Roi"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la mi-tour",
+      "but": "La princesse Jaehaera repart à la demie de l'heure, dans une AUTRE barque que son frère et par un autre embarquement : non plus les cales, où elle a été arrêtée, mais la grève sous le quai d'amont que tient la Garde de maison (6), dont un sergent sûr lui ouvre la poterne. Sans lumière, une suivante et deux hommes de la Garde Royale (2) vêtus en pêcheurs. Elle traverse droit au sud et aborde un peu à l'est du Bac-du-Roi, puis gagne une maison sûre distincte de celle de Maelor, dans un autre hameau. Au château, on la dit dans Maegor avec sa mère.",
+      "condition": "On ne renonce que si un canot ennemi est en amont ou à portée de voix, si la barque de Maelor a été prise ou tirée, si un dragon croise sur l'eau ou si la rive sud montre des feux : alors attendre à couvert sous le quai et repartir dès que la voie est libre ; ne rentrer dans Maegor qu'à la dernière heure de la nuit. Hélée ou poursuivie : ne pas se nommer, ne pas combattre, gagner la rive la plus proche et se cacher.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "p-larys",
+        "nom": "lord Larys Fort",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3430,
+          "y": 1220,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 4,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Dire ce qui a arrêté la barque de la princesse, ouvrir la route des enfants cette heure-ci, et guetter la réponse de l'e",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2928,
+        "y": 144,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "nera-amont",
+          "nom": "La Néra en amont"
+        },
+        "repere": {
+          "nom": "Les cales du chantier",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La Néra en amont — Les cales du chantier"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Lord Larys reste au château. Ses gens : un, me disent ce qui a arrêté la barque de Jaehaera à la troisième heure (un canot, une ronde, un passeur peureux ?) et y remédient — changer de passeur s'il le faut, payer double ; deux, la barque d'éclairage passe de nouveau la première et montre sa lanterne masquée de la rive sud si l'abordage est libre ; trois, des yeux au rempart nord me disent avant la fin de l'heure ce qu'il est advenu à Hauteborne (dragons touchés, envolés, où ils vont) et si le camp ennemi bouge vers la ville ; quatre, où sont les archers, la seconde troupe de lances et l'escadre, que personne n'a vus depuis le matin. Si les enfants passent, Helaena puis Alicent suivent à l'heure d'après par la même voie.",
+      "condition": "Si la rive sud est tenue ou si les canots remontent en amont du quai, personne ne part, tous restent dans Maegor, et il me propose une issue par terre pour la nuit prochaine. Rien ne se dit en ville : le roi, les reines et les enfants sont dans Maegor.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

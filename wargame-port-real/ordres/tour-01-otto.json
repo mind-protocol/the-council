@@ -9,96 +9,45 @@
   "joueur_nom": "Ser Otto Hightower",
   "camp": "verts",
   "rendu_par": "ia",
-  "rendu_le": "2026-12-01T17:10:58.931Z",
+  "rendu_le": "2026-12-08T14:04:41.421Z",
   "avertissements": [],
+  "signaux": [],
+  "plis": [],
   "ordres": [
     {
       "rang": 1,
       "unite": {
-        "id": "p-orwyle",
-        "nom": "le Grand Mestre Orwyle",
-        "type": "personne",
-        "categorie": "personne",
+        "id": "dr-garde-a",
+        "nom": "Garde de maison (1)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 3420,
-          "y": 1235,
+          "x": 3734,
+          "y": 1241,
           "dans_les_murs": true,
           "secteur": {
             "id": "donjon-rouge",
             "nom": "Le Donjon Rouge"
           },
           "repere": {
-            "nom": "Le Donjon Rouge",
-            "distance_m": 16,
-            "distance_texte": "20 m",
-            "direction": null
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 93,
+            "distance_texte": "90 m",
+            "direction": "au sud-ouest"
           },
-          "texte": "Le Donjon Rouge — Le Donjon Rouge"
-        }
-      },
-      "verbe": {
-        "id": "envoyer-corbeau",
-        "libelle": "Envoyer un corbeau",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 3420,
-        "y": 1235,
-        "dans_les_murs": true,
-        "secteur": {
-          "id": "donjon-rouge",
-          "nom": "Le Donjon Rouge"
-        },
-        "repere": {
-          "nom": "Le Donjon Rouge",
-          "distance_m": 16,
-          "distance_texte": "20 m",
-          "direction": null
-        },
-        "texte": "Le Donjon Rouge — Le Donjon Rouge"
-      },
-      "cible": null,
-      "axe": null,
-      "quand": "dès le début du tour",
-      "but": "Rappeler Vhagar et le prince Aemond sans délai : dire que la flotte Velaryon (une quarantaine de nefs) est dans la baie avec au moins trois dragons et qu'un ost campe au nord de la porte des Dragons. Lâcher deux corbeaux par deux routes (Harrenhal et la route de l'ost de ser Criston) pour qu'un au moins arrive.",
-      "condition": "Si un dragon ennemi rôde au-dessus du Donjon au moment du lâcher, attendre qu'il s'éloigne ou lâcher à la nuit ; garder des corbeaux prêts pour un second message."
-    },
-    {
-      "rang": 2,
-      "unite": {
-        "id": "p-larys",
-        "nom": "lord Larys Fort",
-        "type": "personne",
-        "categorie": "personne",
-        "commandant": "",
-        "position": {
-          "x": 3430,
-          "y": 1220,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "donjon-rouge",
-            "nom": "Le Donjon Rouge"
-          },
-          "repere": {
-            "nom": "Le Donjon Rouge",
-            "distance_m": 4,
-            "distance_texte": "0 m",
-            "direction": null
-          },
-          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+          "texte": "Le Donjon Rouge — 90 m au sud-ouest de : Le sommet d'Aegon"
         }
       },
       "verbe": {
         "id": "autre",
-        "libelle": "Préparer la fuite secrète du roi et des enfants",
+        "libelle": "Message au commandant",
         "libre": true,
         "lourd": false
       },
       "lieu": {
-        "x": 3430,
-        "y": 1220,
+        "x": 3589,
+        "y": 1259,
         "dans_les_murs": true,
         "secteur": {
           "id": "donjon-rouge",
@@ -106,20 +55,293 @@
         },
         "repere": {
           "nom": "Le Donjon Rouge",
-          "distance_m": 4,
-          "distance_texte": "0 m",
-          "direction": null
+          "distance_m": 161,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
         },
-        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
       },
       "cible": null,
       "axe": null,
-      "quand": "dès le début du tour",
-      "but": "Avoir prêt avant la nuit, sans que personne au château ne le remarque, de quoi sortir le roi alité (litière, porteurs sûrs, déguisements, barque ou chariot, refuge hors des murs) par les passages, et séparément Jaehaera et Maelor avec chacun un chevalier de la Garde Royale. Rien ne bouge encore : on prépare, on ne part pas.",
-      "condition": "Déclencher la fuite de lui-même, sans attendre mon ordre, si un dragon se pose au Donjon Rouge, si une porte de la ville tombe ou si le Guet tourne casaque ; le roi d'abord, les enfants par une autre voie."
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Tenir le Donjon Rouge à tout prix : c'est là que sont le roi, la famille royale et le trésor. Garnir la Voûte de la barbacane, la Herse, la Seconde porte, la Tour côté barbacane, le Premier bout de mur, le Second bout de parapet, la Courtine sud et le Mur du nord ; la batterie reste sur la Tour du sud-est, à couvert, pour garder le ciel au-dessus des cours. Dès ce tour, les maçons dressent une barricade dans Les cours derrière la Voûte, puis une seconde devant la Seconde porte. Faire garder en permanence, par des hommes sûrs, chaque débouché par-dessous : Ses caves (sous la tour de la Main), l'Escalier des caves, l'Escalier du boyau, la Porte ferrée et la Poterne de l'ouest ; lord Larys va fouiller les caves et passages, et tout souterrain qu'il signale doit être muré par les maçons ou gardé jour et nuit. La Garde Royale ne quitte pas la personne du roi et des enfants. Les chasseurs de d",
+      "condition": "Si un dragon ennemi survole le château : tout le monde à couvert sous la pierre, la batterie tire, personne ne court. Si des ennemis apparaissent dans une cave ou un passage : les y enfermer, les chasser, puis murer, avant toute autre chose — c'est le coup qui compte, pas l'échelle qu'on montre au mur. Si les chasseurs sont repérés, ils se replient vers le château par les ruelles.",
+      "suite": null,
+      "arret": "Personne ne sort du château pour combattre en ville. On ne baisse ni la herse ni le pont pour un héraut, un rendu ou une foule sans mon ordre. Les chasseurs ne tirent jamais sur un dragon en vol.",
+      "roles": "",
+      "message": {
+        "mission": "Tenir le Donjon Rouge à tout prix : c'est là que sont le roi, la famille royale et le trésor. Garnir la Voûte de la barbacane, la Herse, la Seconde porte, la Tour côté barbacane, le Premier bout de mur, le Second bout de parapet, la Courtine sud et le Mur du nord ; la batterie reste sur la Tour du sud-est, à couvert, pour garder le ciel au-dessus des cours. Dès ce tour, les maçons dressent une barricade dans Les cours derrière la Voûte, puis une seconde devant la Seconde porte. Faire garder en permanence, par des hommes sûrs, chaque débouché par-dessous : Ses caves (sous la tour de la Main), l'Escalier des caves, l'Escalier du boyau, la Porte ferrée et la Poterne de l'ouest ; lord Larys va fouiller les caves et passages, et tout souterrain qu'il signale doit être muré par les maçons ou gardé jour et nuit. La Garde Royale ne quitte pas la personne du roi et des enfants. Les chasseurs de d",
+        "limite": "Personne ne sort du château pour combattre en ville. On ne baisse ni la herse ni le pont pour un héraut, un rendu ou une foule sans mon ordre. Les chasseurs ne tirent jamais sur un dragon en vol.",
+        "imprevu": "Si un dragon ennemi survole le château : tout le monde à couvert sous la pierre, la batterie tire, personne ne court. Si des ennemis apparaissent dans une cave ou un passage : les y enfermer, les chasser, puis murer, avant toute autre chose — c'est le coup qui compte, pas l'échelle qu'on montre au mur. Si les chasseurs sont repérés, ils se replient vers le château par les ruelles.",
+        "compte_rendu": "À chaque tour : ce que Larys a trouvé sous le château, l'état des barricades, et tout dragon ou troupe ennemie vu depuis les tours."
+      },
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dr-garde-a",
+            "nom": "Garde de maison (1)"
+          },
+          {
+            "id": "dr-garde-b",
+            "nom": "Garde de maison (2)"
+          },
+          {
+            "id": "dr-juree",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "dr-garde-royale-1",
+            "nom": "Garde Royale et escorte (1)"
+          },
+          {
+            "id": "dr-garde-royale-2",
+            "nom": "Garde Royale et escorte (2)"
+          },
+          {
+            "id": "dr-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dr-scorpions",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dr-macons",
+            "nom": "Maçons et charpentiers (1)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "dr-chasseurs",
+            "nom": "Chasseurs de dragons"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "reserve-hommes-d-armes",
+        "nom": "Hommes d'armes",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1280,
+          "y": 1400,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-lion",
+            "nom": "La porte du Lion"
+          },
+          "repere": {
+            "nom": "La porte du Lion",
+            "distance_m": 194,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "La porte du Lion — 200 m à l'est de : La porte du Lion"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1440,
+        "y": 1812,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-chevaux",
+          "nom": "Le marché aux chevaux"
+        },
+        "repere": {
+          "nom": "Le marché aux chevaux",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le marché aux chevaux — Le marché aux chevaux"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Être la réserve de toute la ville, tournée vers le couchant où l'ennemi s'est rassemblé (portes du Lion, des Dieux, du Roi). Les hommes d'armes se tiennent prêts à contre-attaquer toute troupe qui franchirait une porte ou une brèche à l'ouest ; la batterie mobile se tient où elle peut couvrir de son tir le ciel au-dessus de ces portes ; la compagnie des seaux reste derrière la ligne pour éteindre tout feu dans les quartiers ; la milice tient la porte des Dieux. Durer, sans pertes inutiles : le temps travaille pour nous.",
+      "condition": "Si un feu prend en ville : les seaux y vont aussitôt, c'est le geste qui garde le peuple avec nous. Si une porte cède : contre-attaque immédiate des hommes d'armes, puis barricade dans la rue derrière. Si un dragon brûle une troupe à découvert : la mettre à couvert, sous les toits ou contre le mur.",
+      "suite": null,
+      "arret": "Ne pas sortir des murs. Ne pas engager la réserve entière sur une fausse alerte : une porte qui tient n'a pas besoin de renfort.",
+      "roles": "",
+      "message": {
+        "mission": "Être la réserve de toute la ville, tournée vers le couchant où l'ennemi s'est rassemblé (portes du Lion, des Dieux, du Roi). Les hommes d'armes se tiennent prêts à contre-attaquer toute troupe qui franchirait une porte ou une brèche à l'ouest ; la batterie mobile se tient où elle peut couvrir de son tir le ciel au-dessus de ces portes ; la compagnie des seaux reste derrière la ligne pour éteindre tout feu dans les quartiers ; la milice tient la porte des Dieux. Durer, sans pertes inutiles : le temps travaille pour nous.",
+        "limite": "Ne pas sortir des murs. Ne pas engager la réserve entière sur une fausse alerte : une porte qui tient n'a pas besoin de renfort.",
+        "imprevu": "Si un feu prend en ville : les seaux y vont aussitôt, c'est le geste qui garde le peuple avec nous. Si une porte cède : contre-attaque immédiate des hommes d'armes, puis barricade dans la rue derrière. Si un dragon brûle une troupe à découvert : la mettre à couvert, sous les toits ou contre le mur.",
+        "compte_rendu": "Dès la première heure, puis à chaque attaque : où l'ennemi se montre devant les portes de l'ouest, s'il amène son trébuchet, et où il le monte."
+      },
+      "bataille": {
+        "id": "otto-la-reserve-de-la-grande-place",
+        "nom": "La réserve de la grande place",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "reserve-hommes-d-armes",
+            "nom": "Hommes d'armes"
+          },
+          {
+            "id": "reserve-scorpions",
+            "nom": "Batterie de scorpions mobile"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "reserve-seaux",
+            "nom": "Compagnie du guet et des seaux"
+          },
+          {
+            "id": "reserve-milice",
+            "nom": "Milice urbaine (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
     },
     {
       "rang": 3,
+      "unite": {
+        "id": "p-aegon",
+        "nom": "Aegon II Targaryen",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "mettre-surete",
+        "libelle": "mettre-surete",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Porter le roi, alité, dans la citadelle de Maegor, le lieu le plus fort du château, avec la Garde Royale et la reine Alicent à son côté.",
+      "condition": "Ne quitter Maegor que sur mon ordre.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "p-alicent",
+        "nom": "Alicent Hightower",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "mettre-surete",
+        "libelle": "mettre-surete",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Rester auprès du roi dans Maegor et tenir la maison royale en ordre.",
+      "condition": "Ne quitter Maegor que sur mon ordre.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
       "unite": {
         "id": "p-tresor",
         "nom": "Le trésor royal",
@@ -145,141 +367,354 @@
       },
       "verbe": {
         "id": "mettre-surete",
-        "libelle": "Se mettre en sûreté",
+        "libelle": "mettre-surete",
         "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 1086,
-        "y": 1404,
-        "dans_les_murs": true,
-        "secteur": {
-          "id": "porte-lion",
-          "nom": "La porte du Lion"
-        },
-        "repere": {
-          "nom": "La porte du Lion",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
-        },
-        "texte": "La porte du Lion — La porte du Lion"
-      },
-      "cible": null,
-      "axe": null,
-      "quand": "à la nuit tombée",
-      "but": "Sous la conduite de ser Tyland : diviser ce qui reste du trésor. Une part murée dans une cache du château connue de lui seul ; l'autre chargée sur des chariots banalisés et sortie de nuit par la porte du Lion vers l'ouest, sous petite escorte de la garnison, pour qu'une ville prise soit une ville sans or.",
-      "condition": "Si la route de l'ouest est tenue ou surveillée par l'ennemi, ou si un dragon croise de ce côté, ne rien sortir : tout cacher au château."
-    },
-    {
-      "rang": 4,
-      "unite": {
-        "id": "v-patrouille",
-        "nom": "Patrouille montée du Guet",
-        "type": "eclaireurs",
-        "categorie": "colonne",
-        "commandant": "un sergent du Guet",
-        "position": {
-          "x": 3260,
-          "y": 3260,
-          "dans_les_murs": false,
-          "secteur": {
-            "id": "faubourg-royal",
-            "nom": "Le faubourg royal"
-          },
-          "repere": {
-            "nom": "La porte des Dragons",
-            "distance_m": 274,
-            "distance_texte": "250 m",
-            "direction": "au nord-est"
-          },
-          "texte": "Le faubourg royal — 250 m au nord-est de : La porte des Dragons"
-        }
-      },
-      "verbe": {
-        "id": "reconnaitre",
-        "libelle": "Reconnaître",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 3150,
-        "y": 4150,
-        "dans_les_murs": false,
-        "secteur": {
-          "id": "plaine-nord",
-          "nom": "La plaine du nord"
-        },
-        "repere": {
-          "nom": "La porte des Dragons",
-          "distance_m": 1138,
-          "distance_texte": "1,1 km",
-          "direction": "au nord"
-        },
-        "texte": "La plaine du nord — 1,1 km au nord de : La porte des Dragons"
-      },
-      "cible": {
-        "genre": "observation",
-        "id": "obs-n-armes-1",
-        "nom": "Hommes d'armes"
-      },
-      "axe": null,
-      "quand": "dans la matinée",
-      "but": "Savoir ce que vaut vraiment le camp de la plaine du nord : combien d'hommes en tout, s'il y a des chevaliers, des échelles, des béliers, un dragon posé (Caraxès), et vers quelle porte il se prépare à marcher. Contourner par l'ouest au retour pour dire si la route de l'ouest (portes des Dieux et du Lion) est libre. Voir sans être pris : le rapport vaut plus que la patrouille au contact.",
-      "condition": "Rentrer par la porte des Dragons avant le crépuscule, ou aussitôt si la cavalerie ennemie donne la chasse ou si l'ost se met en marche — et dans ce cas donner l'alerte aux portes au passage."
-    },
-    {
-      "rang": 5,
-      "unite": {
-        "id": "v-milice-3",
-        "nom": "Levée des faubourgs",
-        "type": "levees",
-        "categorie": "colonne",
-        "commandant": "un chevalier des terres de la Couronne",
-        "position": {
-          "x": 3456,
-          "y": 900,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "marche-poissons",
-            "nom": "Le marché aux poissons"
-          },
-          "repere": {
-            "nom": "Le marché aux poissons",
-            "distance_m": 0,
-            "distance_texte": "0 m",
-            "direction": null
-          },
-          "texte": "Le marché aux poissons — Le marché aux poissons"
-        }
-      },
-      "verbe": {
-        "id": "barricader",
-        "libelle": "Barricader une rue",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 3420,
-        "y": 860,
+        "x": 3456,
+        "y": 1147,
         "dans_les_murs": true,
         "secteur": {
           "id": "marche-poissons",
           "nom": "Le marché aux poissons"
         },
         "repere": {
-          "nom": "Le marché aux poissons",
-          "distance_m": 54,
-          "distance_texte": "50 m",
-          "direction": "au sud-ouest"
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
         },
-        "texte": "Le marché aux poissons — 50 m au sud-ouest de : Le marché aux poissons"
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
       },
       "cible": null,
       "axe": null,
-      "quand": "dans la matinée",
-      "but": "Fermer par des barricades les rues qui montent des quais et de la porte de la Gadoue vers le Donjon Rouge, et s'y tenir en soutien du Guet de la Gadoue : qu'un débarquement qui force les quais trouve la montée du château barrée et perde là l'heure dont le roi a besoin. Préparer aussi seaux et crocs contre le feu.",
-      "condition": "Si un dragon brûle la barricade, ne pas mourir dessus : se replier en ordre vers la poterne du Donjon Rouge et renforcer la garnison."
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Descendre ce qui reste du trésor dans les caves de Maegor, sous la garde de ser Tyland et de la garnison, pour qu'aucun coup de main par les caves de la tour de la Main ne l'atteigne.",
+      "condition": "Ne déplacer l'or que sur mon ordre.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "p-larys",
+        "nom": "lord Larys Fort",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3430,
+          "y": 1220,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 4,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Fouiller les passages du château",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1293,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 73,
+          "distance_texte": "70 m",
+          "direction": "au nord"
+        },
+        "texte": "Le Donjon Rouge — Ses caves",
+        "chateau": "caves-main"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Fouiller toutes les caves, souterrains et passages du Donjon Rouge, y compris ceux que la garnison ignore (sous la tour de la Main d'abord), et désigner aux maçons et à la garnison chaque débouché à murer ou à garder, avant la première nuit.",
+      "condition": "Ne jamais révéler le passage de Maegor à qui que ce soit hors de la famille royale ; si des ennemis sont trouvés dessous, se retirer et donner l'alarme.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "p-maelor",
+        "nom": "le prince Maelor",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "fuir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4175,
+        "y": -1524,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "Le Bois-du-Roi, lisière du levant",
+          "id": "bois-du-roi-levant",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — Le Bois-du-Roi, lisière du levant"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la tombée de la première nuit",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "nuit"
+          },
+          {
+            "fait": "aucun-dragon-ennemi-en-vol"
+          }
+        ]
+      },
+      "but": "Mettre le prince hors de la ville avant l'encerclement : de nuit, par le quai d'amont et une barque, passer la Néra et gagner la lisière du Bois-du-Roi au levant, avec sa nourrice et quelques chevaliers de la Garde, loin de l'ost ennemi du couchant et de sa flotte de la baie.",
+      "condition": "Si des navires ennemis sont sur le fleuve ou si un dragon ennemi est en vol, rester à Maegor et réessayer la nuit suivante.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "p-jaehaera",
+        "nom": "la princesse Jaehaera",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "fuir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4175,
+        "y": -1524,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "Le Bois-du-Roi, lisière du levant",
+          "id": "bois-du-roi-levant",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — Le Bois-du-Roi, lisière du levant"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la tombée de la première nuit",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "nuit"
+          },
+          {
+            "fait": "aucun-dragon-ennemi-en-vol"
+          }
+        ]
+      },
+      "but": "Mettre la princesse hors de la ville avant l'encerclement, avec son frère et la même escorte : de nuit, barque depuis le quai d'amont, passer la Néra et gagner la lisière du Bois-du-Roi au levant.",
+      "condition": "Si des navires ennemis sont sur le fleuve ou si un dragon ennemi est en vol, rester à Maegor et réessayer la nuit suivante.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 9,
+      "unite": {
+        "id": "p-helaena",
+        "nom": "Helaena Targaryen",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "mettre-surete",
+        "libelle": "mettre-surete",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Garder la reine en sûreté dans Maegor, près de ses enfants jusqu'à leur départ ; elle ne monte pas Dreamfyre sans mon ordre.",
+      "condition": "Ne quitter Maegor que sur mon ordre.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 10,
+      "unite": {
+        "id": "p-orwyle",
+        "nom": "le Grand Mestre Orwyle",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3420,
+          "y": 1235,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 16,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "envoyer-corbeau",
+        "libelle": "envoyer-corbeau",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Avertir l'ost du roi que Port-Réal est investie par l'ost et la flotte de Rhaenyra, que la ville et le château tiennent, et presser sa marche au plus court.",
+      "condition": "Garder la roukerie en état et des oiseaux en réserve.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
     }
   ]
 }

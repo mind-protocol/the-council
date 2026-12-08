@@ -1,0 +1,492 @@
+{
+  "format": "wargame-port-real/vol@1",
+  "_lisez_moi": "ARBITRE SEUL. Le vol de reconnaissance tracé par un souverain, calculé par outils/vol.mjs sur la vérité du début du tour. « vus » : ce que le dragon voit, à quelle minute du vol, avec quelle qualité (grossier | estime | precis) — la table n’en reçoit que ce qui est déjà survolé. « tirs » : les batteries qui l’ont à portée ; le moteur les joue au départ du vol (« resultat ») — NE REJOUE AUCUN TIR : lance « node outils/vol.mjs appliquer », qui écrit blessures et place du dragon dans la vérité. « interrompu_a_la_minute » : le vol s’est arrêté là, rien de ce qui suit n’entre dans la vue du camp.",
+  "tour": 3,
+  "camp": "noirs",
+  "dragon": "syrax",
+  "dragon_nom": "Syrax",
+  "cavalier": "Rhaenyra Targaryen",
+  "ordre": {
+    "points": [
+      [
+        3170,
+        4340
+      ],
+      [
+        2789,
+        2793
+      ],
+      [
+        2670,
+        2117
+      ],
+      [
+        3583,
+        1788
+      ],
+      [
+        3654,
+        1062
+      ],
+      [
+        4486,
+        1825
+      ],
+      [
+        3804,
+        3117
+      ],
+      [
+        3315,
+        3201
+      ],
+      [
+        3133,
+        3706
+      ]
+    ],
+    "altitudes": [
+      "haut",
+      "haut",
+      "haut",
+      "haut",
+      "haut",
+      "haut",
+      "haut",
+      "haut"
+    ]
+  },
+  "depart": {
+    "x": 3170,
+    "y": 4340,
+    "secteur": "plaine-nord"
+  },
+  "pose": {
+    "x": 3133,
+    "y": 3706,
+    "secteur": "plaine-nord",
+    "nom": "La plaine du nord"
+  },
+  "longueur_m": 7769,
+  "duree_min": 4.2,
+  "nuit": false,
+  "reglages": {
+    "vitesse_kmh": 110,
+    "vitesse_m_min": 1833,
+    "duree_max_min": 720,
+    "longueur_max_m": 1320000,
+    "vue_m": 1500,
+    "vue_precise_m": 500,
+    "portee_scorpions_m": 350,
+    "nuit": false,
+    "points_max": 12
+  },
+  "vole_bas": false,
+  "tirs": [],
+  "vus": [
+    {
+      "minute": 0,
+      "pion": "caraxes",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3150,
+      "y": 4700,
+      "observation": {
+        "id": "obs-caraxes",
+        "pion": "caraxes",
+        "pion_type": "dragon",
+        "genre": "dragon",
+        "titre": "Caraxès",
+        "estimation": "Dragon monté — La plaine du nord",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3150,
+        "y": 4700,
+        "secteur": "plaine-nord",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-archers-1",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3162,
+      "y": 3634,
+      "observation": {
+        "id": "obs-n2-archers-1",
+        "pion": "n2-archers-1",
+        "pion_type": "archers",
+        "genre": "troupe",
+        "titre": "Archers (1)",
+        "estimation": "Archers — peut-être 350 hommes (entre 250 et 450) — La plaine du nord",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3162,
+        "y": 3634,
+        "secteur": "plaine-nord",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-archers-2",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3252,
+      "y": 3625,
+      "observation": {
+        "id": "obs-n2-archers-2",
+        "pion": "n2-archers-2",
+        "pion_type": "archers",
+        "genre": "troupe",
+        "titre": "Archers (2)",
+        "estimation": "Archers — peut-être 200 hommes (entre 150 et 250) — La plaine du nord",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3252,
+        "y": 3625,
+        "secteur": "plaine-nord",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-hommes-d-armes-1",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3200,
+      "y": 3560,
+      "observation": {
+        "id": "obs-n2-hommes-d-armes-1",
+        "pion": "n2-hommes-d-armes-1",
+        "pion_type": "hommes-d-armes",
+        "genre": "troupe",
+        "titre": "Hommes d'armes (1)",
+        "estimation": "Hommes d'armes — peut-être 350 hommes (entre 250 et 450) — La plaine du nord",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3200,
+        "y": 3560,
+        "secteur": "plaine-nord",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-hommes-d-armes-2",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3086,
+      "y": 3572,
+      "observation": {
+        "id": "obs-n2-hommes-d-armes-2",
+        "pion": "n2-hommes-d-armes-2",
+        "pion_type": "hommes-d-armes",
+        "genre": "troupe",
+        "titre": "Hommes d'armes (2)",
+        "estimation": "Hommes d'armes — peut-être 450 hommes (entre 300 et 600) — La plaine du nord",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3086,
+        "y": 3572,
+        "secteur": "plaine-nord",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-hommes-d-armes-3",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3230,
+      "y": 3870,
+      "observation": {
+        "id": "obs-n2-hommes-d-armes-3",
+        "pion": "n2-hommes-d-armes-3",
+        "pion_type": "hommes-d-armes",
+        "genre": "troupe",
+        "titre": "Hommes d'armes (3)",
+        "estimation": "Hommes d'armes — peut-être 300 hommes (entre 200 et 400) — La plaine du nord",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3230,
+        "y": 3870,
+        "secteur": "plaine-nord",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-hommes-d-armes-4",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3314,
+      "y": 3548,
+      "observation": {
+        "id": "obs-n2-hommes-d-armes-4",
+        "pion": "n2-hommes-d-armes-4",
+        "pion_type": "hommes-d-armes",
+        "genre": "troupe",
+        "titre": "Hommes d'armes (4)",
+        "estimation": "Hommes d'armes — peut-être 300 hommes (entre 200 et 400) — La plaine du nord",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3314,
+        "y": 3548,
+        "secteur": "plaine-nord",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-levees-1",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3109,
+      "y": 3882,
+      "observation": {
+        "id": "obs-n2-levees-1",
+        "pion": "n2-levees-1",
+        "pion_type": "levees",
+        "genre": "troupe",
+        "titre": "Levées (1)",
+        "estimation": "Levées — peut-être 500 hommes (entre 350 et 650) — La plaine du nord",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3109,
+        "y": 3882,
+        "secteur": "plaine-nord",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-levees-2",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3351,
+      "y": 3858,
+      "observation": {
+        "id": "obs-n2-levees-2",
+        "pion": "n2-levees-2",
+        "pion_type": "levees",
+        "genre": "troupe",
+        "titre": "Levées (2)",
+        "estimation": "Levées — peut-être 550 hommes (entre 400 et 700) — La plaine du nord",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3351,
+        "y": 3858,
+        "secteur": "plaine-nord",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-sapeurs-1",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3214,
+      "y": 3699,
+      "observation": {
+        "id": "obs-n2-sapeurs-1",
+        "pion": "n2-sapeurs-1",
+        "pion_type": "sapeurs",
+        "genre": "troupe",
+        "titre": "Sapeurs",
+        "estimation": "Sapeurs — peut-être 100 hommes (entre 50 et 150) — La plaine du nord",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3214,
+        "y": 3699,
+        "secteur": "plaine-nord",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0.4,
+      "pion": "n2-chevaliers-2",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 1640,
+      "y": 2991,
+      "observation": {
+        "id": "obs-n2-chevaliers-2",
+        "pion": "n2-chevaliers-2",
+        "pion_type": "chevaliers",
+        "genre": "troupe",
+        "titre": "Chevaliers et lances (2)",
+        "estimation": "Chevaliers et lances — peut-être 200 hommes (entre 150 et 250) — Les abords de la Vieille Porte",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 1640,
+        "y": 2991,
+        "secteur": "abords-vieille-porte",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.4
+      }
+    },
+    {
+      "minute": 1,
+      "pion": "scorpions-ouest",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3450,
+      "y": 1200,
+      "observation": {
+        "id": "obs-scorpions-ouest",
+        "pion": "scorpions-ouest",
+        "pion_type": null,
+        "genre": "engin",
+        "titre": "Des engins",
+        "estimation": "des engins — Le Donjon Rouge",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3450,
+        "y": 1200,
+        "secteur": "donjon-rouge",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1
+      }
+    },
+    {
+      "minute": 1.1,
+      "pion": "scorpions-centre",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3700,
+      "y": 1300,
+      "observation": {
+        "id": "obs-scorpions-centre",
+        "pion": "scorpions-centre",
+        "pion_type": null,
+        "genre": "engin",
+        "titre": "Des engins",
+        "estimation": "des engins — Le Donjon Rouge",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3700,
+        "y": 1300,
+        "secteur": "donjon-rouge",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1.1
+      }
+    },
+    {
+      "minute": 1.4,
+      "pion": "scorpions-est",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 4000,
+      "y": 1000,
+      "observation": {
+        "id": "obs-scorpions-est",
+        "pion": "scorpions-est",
+        "pion_type": null,
+        "genre": "engin",
+        "titre": "Des engins",
+        "estimation": "des engins — Le Donjon Rouge",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 4000,
+        "y": 1000,
+        "secteur": "donjon-rouge",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1.4
+      }
+    },
+    {
+      "minute": 1.6,
+      "pion": "n2-escadre-1",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 5300,
+      "y": -200,
+      "observation": {
+        "id": "obs-n2-escadre-1",
+        "pion": "n2-escadre-1",
+        "pion_type": "escadre",
+        "genre": "navires",
+        "titre": "Escadre de nefs de guerre",
+        "estimation": "Escadre de nefs de guerre — des nefs — L'embouchure de la Néra",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 5300,
+        "y": -200,
+        "secteur": "embouchure",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1.6
+      }
+    }
+  ],
+  "interrompu_a_la_minute": null,
+  "resultat": {
+    "joue_le": "2026-12-06T21:49:42.333Z",
+    "fin": "pose",
+    "minute": 4.2,
+    "ou": {
+      "x": 3133,
+      "y": 3706,
+      "secteur": "plaine-nord",
+      "nom": "La plaine du nord"
+    },
+    "blessures": 0,
+    "dragon": {
+      "blessures": 0,
+      "taille": 3,
+      "endurance": 3,
+      "endurance_max": 3,
+      "feu": 3,
+      "etat": null,
+      "etat_cavalier": null
+    },
+    "lignes": [],
+    "des": [],
+    "changements": [],
+    "applique_le": null
+  },
+  "siege": "rhaenyra",
+  "donne_le": "2026-12-06T21:49:21.959Z",
+  "lance_le": "2026-12-06T21:49:42.338Z"
+}

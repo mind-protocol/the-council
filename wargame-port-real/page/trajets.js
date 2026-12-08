@@ -92,6 +92,58 @@ export class Reseau {
     this.cacheSources = new Map();
   }
 
+  // Le Donjon Rouge : son enceinte ne se passe que par ses portes. Les rues du graphe qui tombent dedans ou qui
+  // franchissent sa muraille ne comptent plus ; un point du château se rejoint par une porte de l'enceinte.
+  // plan : le plan du château tel que la table le reçoit (monde, enceinte_poly, lieux avec leur point sur la carte).
+  avecChateau(plan) {
+    const m = plan?.monde, poly = plan?.enceinte_poly;
+    if (!m || !Array.isArray(poly) || poly.length < 3) return this;
+    const enceinte = poly.map(([x, y]) => [m.origine[0] + m.echelle * x, m.origine[1] - m.echelle * y]);
+    const auMur = (P) => {      // distance d'un point à la muraille
+      let best = Infinity;
+      for (let i = 0, j = enceinte.length - 1; i < enceinte.length; j = i++) {
+        const [ax, ay] = enceinte[j], [bx, by] = enceinte[i], dx = bx - ax, dy = by - ay;
+        const t = Math.max(0, Math.min(1, ((P[0] - ax) * dx + (P[1] - ay) * dy) / (dx * dx + dy * dy || 1)));
+        best = Math.min(best, Math.hypot(P[0] - ax - t * dx, P[1] - ay - t * dy));
+      }
+      return best;
+    };
+    let portes = (plan.lieux || []).filter((l) => l.genre === 'porte' && l.point && auMur(l.point) <= 12);
+    if (portes.some((l) => l.etat !== 'muree')) portes = portes.filter((l) => l.etat !== 'muree');
+    if (!portes.length) return this;
+    const N = this.N, xy = this.xy, dans = new Uint8Array(N);
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [x, y] of enceinte) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    const pres = (i) => xy[2 * i] > x0 - 300 && xy[2 * i] < x1 + 300 && xy[2 * i + 1] > y0 - 300 && xy[2 * i + 1] < y1 + 300;
+    for (let i = 0; i < N; i++) if (pres(i) && dansPolygone(xy[2 * i], xy[2 * i + 1], enceinte)) dans[i] = 1;
+    const barre = new Uint8Array(this.vers.length);
+    for (let u = 0; u < N; u++) {
+      if (!pres(u)) continue;
+      for (let p = this.debut[u]; p < this.debut[u + 1]; p++) {
+        const v = this.vers[p];
+        if (dans[u] || dans[v] || segmentCoupeAnneau([xy[2 * u], xy[2 * u + 1]], [xy[2 * v], xy[2 * v + 1]], enceinte)) barre[p] = 1;
+      }
+    }
+    this.barre = barre;
+    // les nœuds enfermés dans le château ne servent plus de point d'entrée dans le réseau
+    this.seaux = new Map();
+    for (let i = 0; i < N; i++) {
+      if (dans[i]) continue;
+      const cle = Math.floor(xy[2 * i] / this.T) + ',' + Math.floor(xy[2 * i + 1] / this.T);
+      let s = this.seaux.get(cle); if (!s) this.seaux.set(cle, (s = []));
+      s.push(i);
+    }
+    this.dehors = this.dehors.filter((i) => !dans[i]);
+    this.chateau = {
+      enceinte,
+      portes: portes.map((l) => { const p = this._plusProche(l.point[0], l.point[1]); return { nom: l.nom, etat: l.etat || null, point: l.point, noeud: p.noeud, distance: p.distance }; }).filter((g) => g.noeud >= 0),
+    };
+    if (!this.chateau.portes.length) { this.chateau = null; this.barre = null; }
+    this.cacheSources.clear();
+    return this;
+  }
+  auChateau(x, y) { return !!this.chateau && dansPolygone(x, y, this.chateau.enceinte); }
+
   dansLesMurs(x, y) { return dansPolygone(x, y, this.anneau); }
   surEau(x, y) { return this.eau.some((p) => dansPolygone(x, y, p)); }
 
@@ -183,10 +235,21 @@ export class Reseau {
     if (this.cacheSources.has(cle)) return this.cacheSources.get(cle);
     const detour = this.regles.detour_hors_piste || 1.2;
     const res = [];
-    if (this.dansLesMurs(P[0], P[1])) {
+    if (this.auChateau(P[0], P[1])) {
+      // au château : on sort (ou on entre) par une porte de l'enceinte, puis la rue la plus proche
+      const v = vit.rue * 1000 * 0.5;
+      for (const g of this.chateau.portes) {
+        const d = Math.hypot(P[0] - g.point[0], P[1] - g.point[1]) + g.distance;
+        res.push([g.noeud, d / v, [g.point], d, g]);
+      }
+    } else if (this.dansLesMurs(P[0], P[1])) {
       // dans les murs : on rejoint à pied les rues toutes proches
       let proches = this.noeudsProches(P[0], P[1], 60, 1);
       if (!proches.length) { const p = this._plusProche(P[0], P[1], 1); proches = [[p.noeud, p.distance]]; }
+      if (this.chateau) {      // pas à travers la muraille du château
+        const libres = proches.filter(([i]) => !segmentCoupeAnneau(P, [this.xy[2 * i], this.xy[2 * i + 1]], this.chateau.enceinte));
+        if (libres.length) proches = libres;
+      }
       const v = vit.rue * 1000 * 0.5;
       for (const [i, d] of proches) res.push([i, d / v, []]);
     } else {
@@ -204,19 +267,44 @@ export class Reseau {
     return res;
   }
 
+  // Le terrain hors les murs (page/terrain-chemin.js) : avec lui, une marche dans la campagne suit les routes,
+  // contourne l'eau et les marais et paie les bois, au lieu d'aller droit.
+  avecTerrain(tc, profilDe) { this.terrain = tc; this.profilDe = profilDe; return this; }
+  _parLeTerrain(force, A, B, vit) {
+    if (!this.terrain) return null;
+    try { return this.terrain.tracer(this.profilDe ? this.profilDe(force) : 'pied', A, B, vit); } catch { return null; }
+  }
+
   // ------------------------------------------------------------ tracé
   // force : un pion tel que le serveur l'envoie (categorie, vitesses).
   tracer(force, A, B) {
     const vit = force.vitesses || this.regles.vitesses_kmh.colonne, type = force.categorie;
     if (vit.ligne_droite) return this._ligneDroite(type, A, B, vit);
-    const dedansA = this.dansLesMurs(A[0], A[1]), dedansB = this.dansLesMurs(B[0], B[1]);
+    const chA = this.auChateau(A[0], A[1]), chB = this.auChateau(B[0], B[1]);
+    const dedansA = chA || this.dansLesMurs(A[0], A[1]), dedansB = chB || this.dansLesMurs(B[0], B[1]);
     const detour = this.regles.detour_hors_piste || 1.2;
     const avert = [];
     if (this.surEau(B[0], B[1])) avert.push("La destination est sur l'eau.");
     if (this.surEau(A[0], A[1])) avert.push("L'unité part de l'eau : trajet à terre compté depuis sa position, sans le débarquement.");
 
+    if (chA && chB) {
+      // d'un point du château à un autre : cours, portes et escaliers, que le plan du château détaille
+      const d = Math.hypot(A[0] - B[0], A[1] - B[1]) * detour;
+      avert.push("Dans l'enceinte du Donjon Rouge : trajet estimé au plus court, les cours, portes et escaliers restent à l'arbitre.");
+      return this._resultat('rues', [A, B], d, d / (vit.rue * 1000 * 0.5), { hors_m: d, rues_m: 0 }, [], [], avert, `${fr(vit.rue * 0.5)} km/h dans le château`);
+    }
+
     if (!dedansA && !dedansB) {
-      // tout hors les murs : droit devant, ou en contournant la courtine
+      const t = this._parLeTerrain(force, A, B, vit);
+      if (t) {
+        if (t.gues) avert.push(`${t.gues} passage${t.gues > 1 ? 's' : ''} d'eau par un pont ou un gué : un quart d'heure chacun.`);
+        if (t.traverse.length) avert.push(`Traverse : ${t.traverse.join(', ')}.`);
+        const sur = t.par.filter((p) => p.genre === 'route' || p.genre === 'chemin').reduce((s, p) => s + p.m, 0);
+        return this._resultat('hors-les-murs', t.points, t.distance, t.duree, { hors_m: t.distance - sur, rues_m: 0 }, [], [], avert,
+          `${fr(vit.route)} km/h sur route, ${fr(vit.hors_piste)} km/h à travers champs, moins sous bois et au marais — ${t.detail}`);
+      }
+      if (this.terrain) avert.push("Aucun passage à terre trouvé jusque-là (l'eau, ou hors de la carte du terrain) : trajet estimé à vol d'oiseau.");
+      // tout hors les murs, sans terrain : droit devant, ou en contournant la courtine
       const r = this._depuisDehors(A)(B[0], B[1]);
       const pts = [A, ...(r ? r.via : []), B];
       const d = (r ? r.d : Math.hypot(A[0] - B[0], A[1] - B[1])) * detour;
@@ -237,12 +325,14 @@ export class Reseau {
     let reste = 0;
     cibles.forEach(([i, h]) => { if (estCible[i] === Infinity) reste++; estCible[i] = Math.min(estCible[i], h); });
     let borne = Infinity;
+    const barre = this.barre || null;
     while (tas.n) {
       const u = tas.tirer(), d = tas.dernierCout;
       if (d > dist[u]) continue;
       if (d > borne) break;
       if (estCible[u] < Infinity) borne = Math.min(borne, d + estCible[u]);
       for (let p = this.debut[u]; p < this.debut[u + 1]; p++) {
+        if (barre && barre[p]) continue;      // la muraille du château
         const v = this.vers[p], nd = d + this.long[p] / fv[this.genre[p]];
         if (nd < dist[v]) { dist[v] = nd; prec[v] = u; src[v] = src[u]; tas.pousser(nd, v); }
       }
@@ -272,7 +362,23 @@ export class Reseau {
       }
     }
     pts.push(...[...fin[2]].reverse(), B);
-    const horsM = (debut[3] || Math.hypot(A[0] - pts[1][0], A[1] - pts[1][1])) + (fin[3] || Math.hypot(B[0] - pts[pts.length - 2][0], B[1] - pts[pts.length - 2][1]));
+    let horsM = (debut[3] || Math.hypot(A[0] - pts[1][0], A[1] - pts[1][1])) + (fin[3] || Math.hypot(B[0] - pts[pts.length - 2][0], B[1] - pts[pts.length - 2][1]));
+    // le bout de marche hors les murs (jusqu'à la porte, ou depuis elle) : par le terrain plutôt qu'en ligne droite
+    const viaTerrain = [];
+    const bout = (P, acces, noeud, auDebut) => {
+      const Q = [this.xy[2 * noeud], this.xy[2 * noeud + 1]];
+      if (Math.hypot(P[0] - Q[0], P[1] - Q[1]) < 150) return;
+      const t = auDebut ? this._parLeTerrain(force, P, Q, vit) : this._parLeTerrain(force, Q, P, vit);
+      if (!t) return;
+      const n = 1 + acces[2].length;      // P et ses points de contournement
+      if (auDebut) pts.splice(0, n, ...t.points.slice(0, -1)); else pts.splice(pts.length - n, n, ...t.points.slice(1));
+      best += t.duree - acces[1];
+      horsM += t.distance - (acces[3] || Math.hypot(P[0] - Q[0], P[1] - Q[1]));
+      viaTerrain.push(t.detail);
+      if (t.traverse.length) avert.push(`Hors les murs, traverse : ${t.traverse.join(', ')}.`);
+    };
+    if (!dedansB) bout(B, fin, noeuds[noeuds.length - 1], false);
+    if (!dedansA) bout(A, debut, noeuds[0], true);
     // portes franchies : le chemin passe à moins de 25 m d'une porte, dans l'ordre du trajet
     const passages = [];
     this.portes.forEach((p) => {
@@ -281,8 +387,9 @@ export class Reseau {
     });
     const portes = passages.sort((a, b) => a[0] - b[0]).map((x) => x[1]);
     if (portes.length) avert.push(`Cet axe franchit ${portes.join(', puis ')} : il suppose la porte ouverte ou forcée.`);
+    for (const g of new Set([debut[4], fin[4]])) if (g) avert.push(`Passe l'enceinte du Donjon Rouge par ${g.nom}${g.etat ? ' (' + g.etat + ')' : ''} : il suppose le passage ouvert ou forcé.`);
     return this._resultat('rues', pts, ruesM + horsM, best, { hors_m: horsM, rues_m: ruesM }, rues, portes, avert,
-      `${fr(vit.rue)} km/h par les artères (moins vite par rues et ruelles), ${fr(vit.hors_piste)} km/h hors des voies`);
+      `${fr(vit.rue)} km/h par les artères (moins vite par rues et ruelles), ${fr(vit.hors_piste)} km/h hors des voies${viaTerrain.length ? ' — hors les murs : ' + viaTerrain.join(' ; ') : ''}`);
   }
 
   _ligneDroite(type, A, B, vit) {

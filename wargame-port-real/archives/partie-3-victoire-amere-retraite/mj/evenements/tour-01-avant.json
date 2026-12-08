@@ -1,0 +1,1937 @@
+{
+  "_lisez_moi": "LA VÉRITÉ. Fichier du MJ seul : ni les joueurs ni l'IA ne le lisent, le serveur ne l'envoie qu'à la vue « arbitre ». x, y, secteur, posture sont l'état COURANT ; « depart » garde la mise en place. Écrit au départ par outils/installer-partie.mjs, tenu ensuite par le MJ.",
+  "situation": {
+    "noirs": "Aube. L'armée de la reine a pris ses positions pendant la nuit, hors de portée des murs. La ville est fermée ; personne ne sait encore ce que l'autre a rassemblé.",
+    "verts": "Aube. La ville est fermée et ses murs sont garnis. L'ennemi a pris ses positions pendant la nuit, hors de portée ; personne ne sait encore ce qu'il a rassemblé."
+  },
+  "horloge": {
+    "jour": 1,
+    "heure": 1
+  },
+  "assaillant": "noirs",
+  "soutiens": {
+    "_": "Ce que chaque camp a acheté et qui n'a pas de pion (messagers) : l'arbitre applique leur capacité (livret, chapitre des types).",
+    "noirs": [
+      {
+        "type": "commandant",
+        "nom": "Commandant de bataille",
+        "quantite": 1,
+        "capacite": "Un commandant de bataille de plus. Un camp qui commande par cavaliers range ses troupes en deux batailles sans rien payer ; chaque commandant acheté lui en permet une de plus (les troupes en trop rejoignent la bataille la plus proche).",
+        "joueur": "rhaenyra"
+      },
+      {
+        "type": "commandant",
+        "nom": "Commandant de bataille",
+        "quantite": 1,
+        "capacite": "Un commandant de bataille de plus. Un camp qui commande par cavaliers range ses troupes en deux batailles sans rien payer ; chaque commandant acheté lui en permet une de plus (les troupes en trop rejoignent la bataille la plus proche).",
+        "joueur": "rhaenyra"
+      }
+    ],
+    "verts": [
+      {
+        "type": "messagers",
+        "nom": "Messagers montés",
+        "quantite": 1,
+        "capacite": "Deux cavaliers de plus à la main du souverain (camp qui commande par cavaliers) ; sinon deux ordres par tour sans délai.",
+        "joueur": "otto"
+      },
+      {
+        "type": "commandant",
+        "nom": "Commandant de bataille",
+        "quantite": 1,
+        "capacite": "Un commandant de bataille de plus. Un camp qui commande par cavaliers range ses troupes en deux batailles sans rien payer ; chaque commandant acheté lui en permet une de plus (les troupes en trop rejoignent la bataille la plus proche).",
+        "joueur": "otto"
+      }
+    ]
+  },
+  "pions": [
+    {
+      "id": "reseau-mysaria",
+      "nom": "Les gens de Mysaria",
+      "type": "reseau",
+      "joueur": "rhaenyra",
+      "chef": "Mysaria, le Ver blanc",
+      "connu_des_verts": "non",
+      "notes": "Position donnée pour l'arbitre seulement. Jamais posé sur la carte des Verts.",
+      "camp": "noirs",
+      "x": 2900,
+      "y": 1000,
+      "secteur": "culpucier",
+      "lieu": "dans la ville, autour de Culpucier",
+      "posture": "caché",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "culpucier",
+        "lieu": "dans la ville, autour de Culpucier",
+        "x": 2900,
+        "y": 1000,
+        "posture": "caché"
+      }
+    },
+    {
+      "id": "syrax",
+      "nom": "Syrax",
+      "type": "dragon",
+      "joueur": "rhaenyra",
+      "cavalier": "Rhaenyra Targaryen",
+      "taille": 3,
+      "feu": 3,
+      "endurance": 3,
+      "experience": 1,
+      "blessures": 0,
+      "connu_des_verts": "non",
+      "notes": "Grande et bien nourrie, jamais menée au combat. La reine est dessus : sa perte finit la partie.",
+      "endurance_max": 3,
+      "camp": "noirs",
+      "x": 6800,
+      "y": 900,
+      "secteur": "baie",
+      "lieu": "La baie de la Néra — 2,1 km à l'est de : Le mole royal",
+      "posture": "en vol",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "baie",
+        "lieu": "La baie de la Néra — 2,1 km à l'est de : Le mole royal",
+        "x": 6800,
+        "y": 900,
+        "posture": "en vol"
+      }
+    },
+    {
+      "id": "caraxes",
+      "nom": "Caraxès",
+      "type": "dragon",
+      "joueur": "daemon",
+      "cavalier": "Daemon Targaryen",
+      "taille": 3,
+      "feu": 4,
+      "endurance": 4,
+      "experience": 5,
+      "blessures": 0,
+      "connu_des_verts": "non",
+      "notes": "Le Ver de sang : maigre, vif, rompu à la guerre. Le meilleur couple cavalier-dragon du plateau.",
+      "endurance_max": 4,
+      "camp": "noirs",
+      "x": 3100,
+      "y": 4900,
+      "secteur": "plaine-nord",
+      "lieu": "La plaine du nord — 250 m au sud-ouest de : La Haye-le-Roi",
+      "posture": "posé",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "plaine-nord",
+        "lieu": "La plaine du nord — 250 m au sud-ouest de : La Haye-le-Roi",
+        "x": 3100,
+        "y": 4900,
+        "posture": "posé"
+      }
+    },
+    {
+      "id": "fumee-des-mers",
+      "nom": "Fumée-des-Mers",
+      "type": "dragon",
+      "joueur": "rhaenyra",
+      "cavalier": "Addam Velaryon",
+      "taille": 2,
+      "feu": 2,
+      "endurance": 4,
+      "experience": 2,
+      "blessures": 0,
+      "connu_des_verts": "non",
+      "notes": "Petit, rapide, endurant. Semence : loyauté tirée en secret.",
+      "endurance_max": 4,
+      "camp": "noirs",
+      "x": 5200,
+      "y": 400,
+      "secteur": "embouchure",
+      "lieu": "L'embouchure de la Néra — 600 m à l'est de : Le quai aux poissons",
+      "posture": "en vol",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "embouchure",
+        "lieu": "L'embouchure de la Néra — 600 m à l'est de : Le quai aux poissons",
+        "x": 5200,
+        "y": 400,
+        "posture": "en vol"
+      }
+    },
+    {
+      "id": "flotte-escadre",
+      "nom": "Escadre de nefs de guerre",
+      "type": "escadre",
+      "joueur": "rhaenyra",
+      "nefs": 10,
+      "connu_des_verts": "non",
+      "camp": "noirs",
+      "x": 3800,
+      "y": 200,
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 200 m au nord-est de : Le mole au grain",
+      "posture": "en panne",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "port",
+        "lieu": "Le port et ses hangars — 200 m au nord-est de : Le mole au grain",
+        "x": 3800,
+        "y": 200,
+        "posture": "en panne"
+      }
+    },
+    {
+      "id": "flotte-cogues",
+      "nom": "Cogues de transport",
+      "type": "cogues",
+      "joueur": "rhaenyra",
+      "nefs": 4,
+      "connu_des_verts": "non",
+      "notes": "Portent ce que les autres nefs ne portent pas : chevaux, chariots, engins, trésor. 250 hommes par nef.",
+      "camp": "noirs",
+      "x": 3600,
+      "y": 200,
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 80 m au nord de : Le mole au grain",
+      "posture": "en panne",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "port",
+        "lieu": "Le port et ses hangars — 80 m au nord de : Le mole au grain",
+        "x": 3600,
+        "y": 200,
+        "posture": "en panne"
+      }
+    },
+    {
+      "id": "flotte-galeres",
+      "nom": "Galères de guerre",
+      "type": "galeres",
+      "joueur": "rhaenyra",
+      "nefs": 4,
+      "connu_des_verts": "non",
+      "notes": "Éperon : +2 en combat naval. Indépendantes du vent : elles vont à la rame aussi vite par calme plat ou vent contraire.",
+      "camp": "noirs",
+      "x": 4000,
+      "y": 200,
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 250 m à l'ouest de : Le mole des marchands",
+      "posture": "en panne",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "port",
+        "lieu": "Le port et ses hangars — 250 m à l'ouest de : Le mole des marchands",
+        "x": 4000,
+        "y": 200,
+        "posture": "en panne"
+      }
+    },
+    {
+      "id": "flotte-scorpions",
+      "nom": "Nefs à scorpions",
+      "type": "nefs-a-scorpions",
+      "joueur": "rhaenyra",
+      "nefs": 2,
+      "connu_des_verts": "non",
+      "notes": "Tir 3 à 350 m. Tirent sur un dragon qui vole bas, à −1.",
+      "camp": "noirs",
+      "x": 3900,
+      "y": 200,
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 300 m à l'est de : Le mole au grain",
+      "posture": "en panne",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "port",
+        "lieu": "Le port et ses hangars — 300 m à l'est de : Le mole au grain",
+        "x": 3900,
+        "y": 200,
+        "posture": "en panne"
+      }
+    },
+    {
+      "id": "gadoue-belier",
+      "nom": "Hommes d'armes (1)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "chef": "un capitaine de renom",
+      "capitaine_de_renom": true,
+      "effectif": 400,
+      "equipements": [
+        "bélier",
+        "mantelets"
+      ],
+      "connu_des_verts": "non",
+      "effectif_depart": 400,
+      "camp": "noirs",
+      "x": 4200,
+      "y": 400,
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 150 m au sud-est de : Le quai d'aval",
+      "posture": "au camp",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "port",
+        "lieu": "Le port et ses hangars — 150 m au sud-est de : Le quai d'aval",
+        "x": 4200,
+        "y": 400,
+        "posture": "au camp"
+      }
+    },
+    {
+      "id": "gadoue-garde",
+      "nom": "Garde de maison",
+      "type": "garde-de-maison",
+      "joueur": "rhaenyra",
+      "effectif": 200,
+      "equipements": [
+        "échelles"
+      ],
+      "connu_des_verts": "non",
+      "effectif_depart": 200,
+      "camp": "noirs",
+      "x": 4000,
+      "y": 400,
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 150 m au sud-ouest de : Le quai d'aval",
+      "posture": "au camp",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "port",
+        "lieu": "Le port et ses hangars — 150 m au sud-ouest de : Le quai d'aval",
+        "x": 4000,
+        "y": 400,
+        "posture": "au camp"
+      }
+    },
+    {
+      "id": "gadoue-hda2",
+      "nom": "Hommes d'armes (2)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 400,
+      "equipements": [
+        "échelles"
+      ],
+      "connu_des_verts": "non",
+      "effectif_depart": 400,
+      "camp": "noirs",
+      "x": 3600,
+      "y": 200,
+      "secteur": "port",
+      "lieu": "à bord : Cogues de transport",
+      "posture": "embarqué",
+      "a_bord_de": "flotte-cogues",
+      "depart": {
+        "secteur": "port",
+        "lieu": "à bord : Cogues de transport",
+        "x": 3600,
+        "y": 200,
+        "posture": "embarqué",
+        "a_bord_de": "flotte-cogues"
+      }
+    },
+    {
+      "id": "gadoue-train",
+      "nom": "Train de bagages",
+      "type": "train",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "connu_des_verts": "non",
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "camp": "noirs",
+      "x": 3600,
+      "y": 200,
+      "secteur": "port",
+      "lieu": "à bord : Cogues de transport",
+      "posture": "embarqué",
+      "a_bord_de": "flotte-cogues",
+      "depart": {
+        "secteur": "port",
+        "lieu": "à bord : Cogues de transport",
+        "x": 3600,
+        "y": 200,
+        "posture": "embarqué",
+        "a_bord_de": "flotte-cogues"
+      }
+    },
+    {
+      "id": "gadoue-arbal",
+      "nom": "Arbalétriers",
+      "type": "arbaletriers",
+      "joueur": "rhaenyra",
+      "effectif": 200,
+      "connu_des_verts": "non",
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "camp": "noirs",
+      "x": 3800,
+      "y": 200,
+      "secteur": "port",
+      "lieu": "à bord : Escadre de nefs de guerre",
+      "posture": "embarqué",
+      "a_bord_de": "flotte-escadre",
+      "depart": {
+        "secteur": "port",
+        "lieu": "à bord : Escadre de nefs de guerre",
+        "x": 3800,
+        "y": 200,
+        "posture": "embarqué",
+        "a_bord_de": "flotte-escadre"
+      }
+    },
+    {
+      "id": "gadoue-marins",
+      "nom": "Marins armés",
+      "type": "marins-armes",
+      "joueur": "rhaenyra",
+      "effectif": 300,
+      "connu_des_verts": "non",
+      "effectif_depart": 300,
+      "camp": "noirs",
+      "x": 3800,
+      "y": 200,
+      "secteur": "port",
+      "lieu": "à bord : Escadre de nefs de guerre",
+      "posture": "embarqué",
+      "a_bord_de": "flotte-escadre",
+      "depart": {
+        "secteur": "port",
+        "lieu": "à bord : Escadre de nefs de guerre",
+        "x": 3800,
+        "y": 200,
+        "posture": "embarqué",
+        "a_bord_de": "flotte-escadre"
+      }
+    },
+    {
+      "id": "fer-belier",
+      "nom": "Hommes d'armes (3)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 400,
+      "equipements": [
+        "bélier",
+        "mantelets"
+      ],
+      "connu_des_verts": "non",
+      "effectif_depart": 400,
+      "camp": "noirs",
+      "x": 4735,
+      "y": 2093,
+      "secteur": "faubourg-rosby",
+      "lieu": "Le faubourg de Rosby — 650 m au nord de : La porte de Fer",
+      "posture": "au camp",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "faubourg-rosby",
+        "lieu": "Le faubourg de Rosby — 650 m au nord de : La porte de Fer",
+        "x": 4600,
+        "y": 2600,
+        "posture": "au camp"
+      }
+    },
+    {
+      "id": "fer-levees",
+      "nom": "Levées (1)",
+      "type": "levees",
+      "joueur": "rhaenyra",
+      "effectif": 450,
+      "equipements": [
+        "échelles"
+      ],
+      "connu_des_verts": "non",
+      "effectif_depart": 450,
+      "camp": "noirs",
+      "x": 4701,
+      "y": 2127,
+      "secteur": "faubourg-rosby",
+      "lieu": "Le faubourg de Rosby — 600 m au nord de : La porte de Fer",
+      "posture": "au camp",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "faubourg-rosby",
+        "lieu": "Le faubourg de Rosby — 600 m au nord de : La porte de Fer",
+        "x": 4630,
+        "y": 2580,
+        "posture": "au camp"
+      }
+    },
+    {
+      "id": "fer-archers",
+      "nom": "Archers (1)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 300,
+      "connu_des_verts": "non",
+      "effectif_depart": 300,
+      "camp": "noirs",
+      "x": 4711,
+      "y": 2010,
+      "secteur": "faubourg-rosby",
+      "lieu": "Le faubourg de Rosby — 650 m au nord de : La porte de Fer",
+      "posture": "au camp",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "faubourg-rosby",
+        "lieu": "Le faubourg de Rosby — 650 m au nord de : La porte de Fer",
+        "x": 4650,
+        "y": 2600,
+        "posture": "au camp"
+      }
+    },
+    {
+      "id": "fer-sapeurs",
+      "nom": "Sapeurs",
+      "type": "sapeurs",
+      "joueur": "rhaenyra",
+      "effectif": 100,
+      "equipements": [
+        "mantelets"
+      ],
+      "connu_des_verts": "non",
+      "notes": "Retirent 1d3+1 points par tour à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois tours de sape au même endroit.",
+      "effectif_depart": 100,
+      "camp": "noirs",
+      "x": 4638,
+      "y": 1968,
+      "secteur": "faubourg-rosby",
+      "lieu": "Le faubourg de Rosby — 600 m au nord de : La porte de Fer",
+      "posture": "au camp",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "faubourg-rosby",
+        "lieu": "Le faubourg de Rosby — 600 m au nord de : La porte de Fer",
+        "x": 4620,
+        "y": 2560,
+        "posture": "au camp"
+      }
+    },
+    {
+      "id": "fer-chevaliers",
+      "nom": "Chevaliers et lances",
+      "type": "chevaliers",
+      "joueur": "rhaenyra",
+      "effectif": 200,
+      "connu_des_verts": "non",
+      "effectif_depart": 200,
+      "camp": "noirs",
+      "x": 4677,
+      "y": 2085,
+      "secteur": "faubourg-rosby",
+      "lieu": "Le faubourg de Rosby — 600 m au nord de : La porte de Fer",
+      "posture": "au camp",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "faubourg-rosby",
+        "lieu": "Le faubourg de Rosby — 600 m au nord de : La porte de Fer",
+        "x": 4660,
+        "y": 2560,
+        "posture": "au camp"
+      }
+    },
+    {
+      "id": "nord-levees",
+      "nom": "Levées (2)",
+      "type": "levees",
+      "joueur": "rhaenyra",
+      "effectif": 450,
+      "equipements": [
+        "échelles"
+      ],
+      "connu_des_verts": "non",
+      "effectif_depart": 450,
+      "camp": "noirs",
+      "x": 3200,
+      "y": 3400,
+      "secteur": "faubourg-royal",
+      "lieu": "Le faubourg royal — 400 m au nord de : La porte des Dragons",
+      "posture": "au camp",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "faubourg-royal",
+        "lieu": "Le faubourg royal — 400 m au nord de : La porte des Dragons",
+        "x": 3200,
+        "y": 3400,
+        "posture": "au camp"
+      }
+    },
+    {
+      "id": "nord-archers",
+      "nom": "Archers (2)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 300,
+      "connu_des_verts": "non",
+      "effectif_depart": 300,
+      "camp": "noirs",
+      "x": 3400,
+      "y": 3400,
+      "secteur": "faubourg-royal",
+      "lieu": "Le faubourg royal — 450 m au nord-est de : La porte des Dragons",
+      "posture": "au camp",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "faubourg-royal",
+        "lieu": "Le faubourg royal — 450 m au nord-est de : La porte des Dragons",
+        "x": 3400,
+        "y": 3400,
+        "posture": "au camp"
+      }
+    },
+    {
+      "id": "nord-eclaireurs",
+      "nom": "Éclaireurs à cheval",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "connu_des_verts": "non",
+      "effectif_depart": 60,
+      "camp": "noirs",
+      "x": 3300,
+      "y": 3400,
+      "secteur": "faubourg-royal",
+      "lieu": "Le faubourg royal — 400 m au nord de : La porte des Dragons",
+      "posture": "au camp",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "faubourg-royal",
+        "lieu": "Le faubourg royal — 400 m au nord de : La porte des Dragons",
+        "x": 3300,
+        "y": 3400,
+        "posture": "au camp"
+      }
+    },
+    {
+      "id": "vhagar",
+      "nom": "Vhagar",
+      "type": "dragon",
+      "cavalier": "Aemond Targaryen",
+      "taille": 5,
+      "feu": 5,
+      "endurance": 4,
+      "experience": 5,
+      "blessures": 0,
+      "retour": "tirage",
+      "connu_des_noirs": "vaguement",
+      "notes": "L'horloge de la partie. L'arbitre tire en secret le tour de son retour possible, puis le corbeau qui l'appelle doit encore partir et arriver.",
+      "endurance_max": 4,
+      "camp": "verts",
+      "joueur": "otto",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "lieu": "hors carte, quelque part entre Harrenhal et la ville",
+      "posture": "absent",
+      "a_bord_de": null,
+      "depart": {
+        "lieu": "hors carte, quelque part entre Harrenhal et la ville",
+        "posture": "absent"
+      }
+    },
+    {
+      "id": "dreamfyre",
+      "nom": "Dreamfyre",
+      "type": "dragon",
+      "cavalier": "Helaena Targaryen",
+      "taille": 4,
+      "feu": 4,
+      "endurance": 3,
+      "experience": 1,
+      "blessures": 0,
+      "etat_cavalier": "tirage",
+      "connu_des_noirs": "oui",
+      "notes": "Grand dragon, mais la reine Helaena est brisée depuis la mort de son fils : l'arbitre tire en secret si elle peut monter.",
+      "endurance_max": 3,
+      "camp": "verts",
+      "joueur": "otto",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys",
+      "lieu": "La Fosse aux Dragons",
+      "posture": "posé, à la chaîne",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "rhaenys",
+        "lieu": "La Fosse aux Dragons",
+        "x": 3264,
+        "y": 2040,
+        "posture": "posé, à la chaîne"
+      }
+    },
+    {
+      "id": "shrykos",
+      "nom": "Shrykos",
+      "type": "dragon-enchaine",
+      "taille": 1,
+      "connu_des_noirs": "oui",
+      "camp": "verts",
+      "joueur": "otto",
+      "x": 3263,
+      "y": 1995,
+      "secteur": "rhaenys",
+      "lieu": "La Fosse aux Dragons",
+      "posture": "à la chaîne",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "rhaenys",
+        "lieu": "La Fosse aux Dragons",
+        "x": 3264,
+        "y": 2040,
+        "posture": "à la chaîne"
+      }
+    },
+    {
+      "id": "morghul",
+      "nom": "Morghul",
+      "type": "dragon-enchaine",
+      "taille": 1,
+      "connu_des_noirs": "oui",
+      "camp": "verts",
+      "joueur": "otto",
+      "x": 3265,
+      "y": 2085,
+      "secteur": "rhaenys",
+      "lieu": "La Fosse aux Dragons",
+      "posture": "à la chaîne",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "rhaenys",
+        "lieu": "La Fosse aux Dragons",
+        "x": 3264,
+        "y": 2040,
+        "posture": "à la chaîne"
+      }
+    },
+    {
+      "id": "p-aegon",
+      "nom": "Aegon II Targaryen",
+      "type": "personne",
+      "valeur": 10,
+      "etat": "alité, brûlé, ne marche pas seul",
+      "garde": "v-garde-royale",
+      "connu_des_noirs": "oui",
+      "camp": "verts",
+      "joueur": "otto",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge, appartements royaux",
+      "posture": null,
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge, appartements royaux",
+        "x": 3440,
+        "y": 1250
+      }
+    },
+    {
+      "id": "p-alicent",
+      "nom": "Alicent Hightower",
+      "type": "personne",
+      "valeur": 6,
+      "etat": "valide",
+      "garde": "v-hightower",
+      "connu_des_noirs": "oui",
+      "camp": "verts",
+      "joueur": "otto",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge",
+      "posture": null,
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge",
+        "x": 3440,
+        "y": 1250
+      }
+    },
+    {
+      "id": "p-otto",
+      "nom": "ser Otto Hightower",
+      "type": "personne",
+      "valeur": 6,
+      "etat": "valide ; Main du roi, il commande la défense",
+      "garde": "v-hightower",
+      "connu_des_noirs": "oui",
+      "camp": "verts",
+      "joueur": "otto",
+      "x": 3450,
+      "y": 1230,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge, tour de la Main",
+      "posture": null,
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge, tour de la Main",
+        "x": 3450,
+        "y": 1230
+      }
+    },
+    {
+      "id": "p-helaena",
+      "nom": "Helaena Targaryen",
+      "type": "personne",
+      "valeur": 5,
+      "etat": "tirage (lié à celui de Dreamfyre)",
+      "garde": "v-garde-royale",
+      "connu_des_noirs": "oui",
+      "camp": "verts",
+      "joueur": "otto",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge, appartements royaux",
+      "posture": null,
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge, appartements royaux",
+        "x": 3440,
+        "y": 1250
+      }
+    },
+    {
+      "id": "p-jaehaera",
+      "nom": "la princesse Jaehaera",
+      "type": "personne",
+      "valeur": 4,
+      "etat": "enfant",
+      "garde": "v-garde-royale",
+      "connu_des_noirs": "oui",
+      "camp": "verts",
+      "joueur": "otto",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge, appartements royaux",
+      "posture": null,
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge, appartements royaux",
+        "x": 3440,
+        "y": 1250
+      }
+    },
+    {
+      "id": "p-maelor",
+      "nom": "le prince Maelor",
+      "type": "personne",
+      "valeur": 5,
+      "etat": "enfant en bas âge",
+      "garde": "v-garde-royale",
+      "connu_des_noirs": "oui",
+      "camp": "verts",
+      "joueur": "otto",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge, appartements royaux",
+      "posture": null,
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge, appartements royaux",
+        "x": 3440,
+        "y": 1250
+      }
+    },
+    {
+      "id": "p-larys",
+      "nom": "lord Larys Fort",
+      "type": "personne",
+      "valeur": 3,
+      "etat": "valide ; connaît les passages du château",
+      "garde": null,
+      "connu_des_noirs": "vaguement",
+      "notes": "C'est par lui que passe toute fuite secrète : tant qu'il est libre, le test de fuite du roi est facilité.",
+      "camp": "verts",
+      "joueur": "otto",
+      "x": 3430,
+      "y": 1220,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge",
+      "posture": null,
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge",
+        "x": 3430,
+        "y": 1220
+      }
+    },
+    {
+      "id": "p-tyland",
+      "nom": "ser Tyland Lannister",
+      "type": "personne",
+      "valeur": 3,
+      "etat": "valide ; maître des finances, sait où est l'or",
+      "garde": "v-donjon",
+      "connu_des_noirs": "oui",
+      "camp": "verts",
+      "joueur": "otto",
+      "x": 3430,
+      "y": 1220,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge",
+      "posture": null,
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge",
+        "x": 3430,
+        "y": 1220
+      }
+    },
+    {
+      "id": "p-orwyle",
+      "nom": "le Grand Mestre Orwyle",
+      "type": "personne",
+      "valeur": 2,
+      "etat": "valide ; tient la roukerie et les corbeaux",
+      "garde": "v-donjon",
+      "connu_des_noirs": "oui",
+      "notes": "Tant qu'il est libre et que la roukerie tient, un corbeau peut partir appeler Vhagar.",
+      "camp": "verts",
+      "joueur": "otto",
+      "x": 3420,
+      "y": 1235,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge, roukerie",
+      "posture": null,
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge, roukerie",
+        "x": 3420,
+        "y": 1235
+      }
+    },
+    {
+      "id": "p-tresor",
+      "nom": "Le trésor royal",
+      "type": "tresor",
+      "valeur": 6,
+      "etat": "tirage : part déjà sortie de la ville",
+      "garde": "v-donjon",
+      "connu_des_noirs": "vaguement",
+      "camp": "verts",
+      "joueur": "otto",
+      "x": 3430,
+      "y": 1215,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge, caves",
+      "posture": null,
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge, caves",
+        "x": 3430,
+        "y": 1215
+      }
+    },
+    {
+      "id": "v2-manteaux-d-or-1",
+      "nom": "Manteaux d'or (Guet) (1)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "chef": "un capitaine de renom",
+      "capitaine_de_renom": true,
+      "effectif": 300,
+      "connu_des_noirs": "non",
+      "effectif_depart": 300,
+      "camp": "verts",
+      "x": 3674,
+      "y": 1241,
+      "secteur": "donjon-rouge",
+      "lieu": "Herse",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon",
+        "x": 3674,
+        "y": 1241,
+        "posture": "en garnison"
+      },
+      "postes": [
+        {
+          "lieu": "herse",
+          "effectif": 300
+        }
+      ],
+      "sur_rempart": true
+    },
+    {
+      "id": "v2-manteaux-d-or-2",
+      "nom": "Manteaux d'or (Guet) (2)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 300,
+      "connu_des_noirs": "non",
+      "effectif_depart": 300,
+      "camp": "verts",
+      "x": 3590,
+      "y": 1304,
+      "secteur": "donjon-rouge",
+      "lieu": "Les cours",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge",
+        "x": 3589,
+        "y": 1259,
+        "posture": "en garnison"
+      },
+      "postes": [
+        {
+          "lieu": "cours",
+          "effectif": 300
+        }
+      ]
+    },
+    {
+      "id": "v2-manteaux-d-or-3",
+      "nom": "Manteaux d'or (Guet) (3)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 300,
+      "connu_des_noirs": "non",
+      "effectif_depart": 300,
+      "camp": "verts",
+      "x": 3407,
+      "y": 1276,
+      "secteur": "donjon-rouge",
+      "lieu": "Porte ferrée",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "crochet",
+        "lieu": "Le Crochet — 60 m au nord-ouest de : Le Donjon Rouge",
+        "x": 3407,
+        "y": 1276,
+        "posture": "en garnison"
+      },
+      "postes": [
+        {
+          "lieu": "porte-ferree",
+          "effectif": 300
+        }
+      ],
+      "sur_rempart": true
+    },
+    {
+      "id": "v2-eclaireurs-1",
+      "nom": "Éclaireurs à cheval",
+      "type": "eclaireurs",
+      "joueur": "otto",
+      "effectif": 60,
+      "connu_des_noirs": "non",
+      "effectif_depart": 60,
+      "camp": "verts",
+      "x": 3297,
+      "y": 4528,
+      "secteur": "plaine-nord",
+      "lieu": "La plaine du nord — 600 m au nord-est de : La Vieille Porte",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "plaine-nord",
+        "lieu": "La plaine du nord — 600 m au nord-est de : La Vieille Porte",
+        "x": 2257,
+        "y": 3119,
+        "posture": "en garnison"
+      }
+    },
+    {
+      "id": "v2-archers-1",
+      "nom": "Archers (1)",
+      "type": "archers",
+      "joueur": "otto",
+      "effectif": 300,
+      "connu_des_noirs": "non",
+      "effectif_depart": 300,
+      "camp": "verts",
+      "x": 3200,
+      "y": 2877,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — 100 m à l'est de : Le carrefour du Dragon-Tombé",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "porte-dragons",
+        "lieu": "La porte des Dragons — 100 m à l'est de : Le carrefour du Dragon-Tombé",
+        "x": 3200,
+        "y": 2877,
+        "posture": "en garnison"
+      }
+    },
+    {
+      "id": "v2-coupe-jarrets-1",
+      "nom": "Coupe-jarrets",
+      "type": "coupe-jarrets",
+      "joueur": "otto",
+      "effectif": 80,
+      "connu_des_noirs": "non",
+      "notes": "Discrets ; de nuit, invisibles tant qu'ils n'ont pas frappé. Mêlée 5 quand ils frappent par surprise.",
+      "effectif_depart": 80,
+      "camp": "verts",
+      "x": 4273,
+      "y": 1953,
+      "secteur": "porte-fer",
+      "lieu": "La porte de Fer — 50 m à l'est de : Le carrefour des Dix-Tavernes",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "porte-fer",
+        "lieu": "La porte de Fer — 50 m à l'est de : Le carrefour des Dix-Tavernes",
+        "x": 4273,
+        "y": 1953,
+        "posture": "en garnison"
+      }
+    },
+    {
+      "id": "v2-chasseurs-de-dragons-1",
+      "nom": "Chasseurs de dragons",
+      "type": "chasseurs-de-dragons",
+      "joueur": "otto",
+      "effectif": 60,
+      "connu_des_noirs": "non",
+      "notes": "Contre un dragon posé à 150 m ou moins : 2d6 + 3 − taille du dragon, blessure sur 9 ou plus. Discrets.",
+      "effectif_depart": 60,
+      "camp": "verts",
+      "x": 3063,
+      "y": 4401,
+      "secteur": "plaine-nord",
+      "lieu": "La plaine du nord — 450 m au nord-est de : La Vieille Porte",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "plaine-nord",
+        "lieu": "La plaine du nord — 450 m au nord-est de : La Vieille Porte",
+        "x": 2092,
+        "y": 3076,
+        "posture": "en garnison"
+      }
+    },
+    {
+      "id": "v2-train-1",
+      "nom": "Train de bagages",
+      "type": "train",
+      "joueur": "otto",
+      "effectif": 60,
+      "connu_des_noirs": "non",
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "camp": "verts",
+      "x": 3589,
+      "y": 1146,
+      "secteur": "donjon-rouge",
+      "lieu": "La grande cour",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — 200 m au sud-est de : Le Donjon Rouge",
+        "x": 3589,
+        "y": 1146,
+        "posture": "en garnison"
+      },
+      "postes": [
+        {
+          "lieu": "grande-cour",
+          "effectif": 60
+        }
+      ]
+    },
+    {
+      "id": "v2-garde-juree-1",
+      "nom": "Garde jurée",
+      "type": "garde-juree",
+      "joueur": "otto",
+      "effectif": 100,
+      "connu_des_noirs": "non",
+      "notes": "Ne teste jamais le moral, ne se rend pas : elle tient ou elle meurt sur place.",
+      "effectif_depart": 100,
+      "camp": "verts",
+      "x": 3589,
+      "y": 1259,
+      "secteur": "donjon-rouge",
+      "lieu": "Les cours",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge",
+        "x": 3589,
+        "y": 1259,
+        "posture": "en garnison"
+      },
+      "postes": [
+        {
+          "lieu": "cours",
+          "effectif": 100
+        }
+      ]
+    },
+    {
+      "id": "v2-manteaux-d-or-4",
+      "nom": "Manteaux d'or (Guet) (4)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 300,
+      "connu_des_noirs": "non",
+      "effectif_depart": 300,
+      "camp": "verts",
+      "x": 3010,
+      "y": 2646,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — 200 m au sud-est de : La fourche des Chantiers",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "porte-dragons",
+        "lieu": "La porte des Dragons — 200 m au sud-est de : La fourche des Chantiers",
+        "x": 3010,
+        "y": 2646,
+        "posture": "en garnison"
+      }
+    },
+    {
+      "id": "v2-batterie-de-scorpions-1",
+      "nom": "Batterie de scorpions (1)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 3,
+      "connu_des_noirs": "non",
+      "camp": "verts",
+      "x": 3676,
+      "y": 1290,
+      "secteur": "donjon-rouge",
+      "lieu": "Tour côté barbacane",
+      "posture": "en batterie",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon",
+        "x": 3676,
+        "y": 1290,
+        "posture": "en batterie"
+      },
+      "postes": [
+        {
+          "lieu": "tour-barbacane"
+        }
+      ],
+      "sur_rempart": true
+    },
+    {
+      "id": "v2-batterie-de-scorpions-2",
+      "nom": "Batterie de scorpions (2)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 3,
+      "connu_des_noirs": "non",
+      "camp": "verts",
+      "x": 3673,
+      "y": 1130,
+      "secteur": "donjon-rouge",
+      "lieu": "Tour du sud-est",
+      "posture": "en batterie",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — 200 m au sud-ouest de : Le sommet d'Aegon",
+        "x": 3673,
+        "y": 1130,
+        "posture": "en batterie"
+      },
+      "postes": [
+        {
+          "lieu": "tour-sud-est"
+        }
+      ],
+      "sur_rempart": true
+    },
+    {
+      "id": "v2-batterie-de-scorpions-4",
+      "nom": "Batterie de scorpions (3)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 3,
+      "connu_des_noirs": "non",
+      "camp": "verts",
+      "x": 3441,
+      "y": 2985,
+      "secteur": "faubourg-royal",
+      "lieu": "Le faubourg royal — 300 m à l'est de : La porte des Dragons",
+      "posture": "en batterie",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "faubourg-royal",
+        "lieu": "Le faubourg royal — 300 m à l'est de : La porte des Dragons",
+        "x": 3441,
+        "y": 2985,
+        "posture": "en batterie"
+      },
+      "sur_rempart": true,
+      "tour": "tour-des-trois-s-urs"
+    },
+    {
+      "id": "v2-batterie-de-scorpions-6",
+      "nom": "Batterie de scorpions (4)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 3,
+      "connu_des_noirs": "non",
+      "camp": "verts",
+      "x": 1057,
+      "y": 1661,
+      "secteur": "faubourg-rose",
+      "lieu": "Le faubourg de la Rose — 250 m au nord de : La porte du Lion",
+      "posture": "en batterie",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "faubourg-rose",
+        "lieu": "Le faubourg de la Rose — 250 m au nord de : La porte du Lion",
+        "x": 1057,
+        "y": 1661,
+        "posture": "en batterie"
+      },
+      "sur_rempart": true,
+      "tour": "tour-des-noyes"
+    },
+    {
+      "id": "v2-batterie-de-scorpions-8",
+      "nom": "Batterie de scorpions (5)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 3,
+      "connu_des_noirs": "non",
+      "camp": "verts",
+      "x": 4486,
+      "y": 1686,
+      "secteur": "quartier-mer",
+      "lieu": "Le quartier de la mer — 300 m au sud de : La porte de Fer",
+      "posture": "en batterie",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "quartier-mer",
+        "lieu": "Le quartier de la mer — 300 m au sud de : La porte de Fer",
+        "x": 4486,
+        "y": 1686,
+        "posture": "en batterie"
+      },
+      "sur_rempart": true,
+      "tour": "tour-aux-hiboux"
+    },
+    {
+      "id": "v2-archers-2",
+      "nom": "Archers (2)",
+      "type": "archers",
+      "joueur": "otto",
+      "effectif": 300,
+      "connu_des_noirs": "non",
+      "effectif_depart": 300,
+      "camp": "verts",
+      "x": 4268,
+      "y": 1844,
+      "secteur": "porte-fer",
+      "lieu": "La porte de Fer — 150 m au sud de : Le carrefour des Dix-Tavernes",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "porte-fer",
+        "lieu": "La porte de Fer — 150 m au sud de : Le carrefour des Dix-Tavernes",
+        "x": 4268,
+        "y": 1844,
+        "posture": "en garnison"
+      }
+    },
+    {
+      "id": "v2-archers-3",
+      "nom": "Archers (3)",
+      "type": "archers",
+      "joueur": "otto",
+      "effectif": 300,
+      "connu_des_noirs": "non",
+      "effectif_depart": 300,
+      "camp": "verts",
+      "x": 3015,
+      "y": 2872,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — 70 m à l'est de : Le carrefour des Neuf-Tavernes",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "porte-dragons",
+        "lieu": "La porte des Dragons — 70 m à l'est de : Le carrefour des Neuf-Tavernes",
+        "x": 3015,
+        "y": 2872,
+        "posture": "en garnison"
+      }
+    },
+    {
+      "id": "v2-manteaux-d-or-5",
+      "nom": "Manteaux d'or (Guet) (5)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 300,
+      "connu_des_noirs": "non",
+      "effectif_depart": 300,
+      "camp": "verts",
+      "x": 3263,
+      "y": 2678,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — 200 m au nord de : Le sommet de Rhaenys",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "porte-dragons",
+        "lieu": "La porte des Dragons — 200 m au nord de : Le sommet de Rhaenys",
+        "x": 3263,
+        "y": 2678,
+        "posture": "en garnison"
+      }
+    },
+    {
+      "id": "v2-levees-1",
+      "nom": "Levées",
+      "type": "levees",
+      "joueur": "otto",
+      "effectif": 450,
+      "connu_des_noirs": "non",
+      "effectif_depart": 450,
+      "camp": "verts",
+      "x": 4314,
+      "y": 2112,
+      "secteur": "porte-fer",
+      "lieu": "La porte de Fer — 150 m au nord de : La fourche des Courtines",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "porte-fer",
+        "lieu": "La porte de Fer — 150 m au nord de : La fourche des Courtines",
+        "x": 4314,
+        "y": 2112,
+        "posture": "en garnison"
+      }
+    },
+    {
+      "id": "v2-milice-urbaine-1",
+      "nom": "Milice urbaine (1)",
+      "type": "milice-urbaine",
+      "joueur": "otto",
+      "effectif": 400,
+      "connu_des_noirs": "non",
+      "effectif_depart": 400,
+      "camp": "verts",
+      "x": 4387,
+      "y": 1869,
+      "secteur": "porte-fer",
+      "lieu": "La porte de Fer — 100 m au sud de : La fourche des Courtines",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "porte-fer",
+        "lieu": "La porte de Fer — 100 m au sud de : La fourche des Courtines",
+        "x": 4387,
+        "y": 1869,
+        "posture": "en garnison"
+      }
+    },
+    {
+      "id": "v2-garde-royale-1",
+      "nom": "Garde Royale et escorte",
+      "type": "garde-royale",
+      "joueur": "otto",
+      "effectif": 30,
+      "connu_des_noirs": "non",
+      "effectif_depart": 30,
+      "camp": "verts",
+      "x": 3455,
+      "y": 1228,
+      "secteur": "donjon-rouge",
+      "lieu": "Salle du Trône",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — Le Donjon Rouge",
+        "x": 3432,
+        "y": 1224,
+        "posture": "en garnison"
+      },
+      "postes": [
+        {
+          "lieu": "salle-trone",
+          "effectif": 30
+        }
+      ]
+    },
+    {
+      "id": "v2-manteaux-d-or-6",
+      "nom": "Manteaux d'or (Guet) (6)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 300,
+      "connu_des_noirs": "non",
+      "effectif_depart": 300,
+      "camp": "verts",
+      "x": 2076,
+      "y": 1888,
+      "secteur": "grande-place",
+      "lieu": "La grande place — La fourche des Fours",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "grande-place",
+        "lieu": "La grande place — La fourche des Fours",
+        "x": 2076,
+        "y": 1888,
+        "posture": "en garnison"
+      }
+    },
+    {
+      "id": "v2-manteaux-d-or-7",
+      "nom": "Manteaux d'or (Guet) (7)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 300,
+      "connu_des_noirs": "non",
+      "effectif_depart": 300,
+      "camp": "verts",
+      "x": 2127,
+      "y": 1744,
+      "secteur": "grande-place",
+      "lieu": "La grande place — 90 m au sud-ouest de : La place du Pain-Noir",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "grande-place",
+        "lieu": "La grande place — 90 m au sud-ouest de : La place du Pain-Noir",
+        "x": 2127,
+        "y": 1744,
+        "posture": "en garnison"
+      }
+    },
+    {
+      "id": "v2-milice-urbaine-2",
+      "nom": "Milice urbaine (2)",
+      "type": "milice-urbaine",
+      "joueur": "otto",
+      "effectif": 400,
+      "connu_des_noirs": "non",
+      "effectif_depart": 400,
+      "camp": "verts",
+      "x": 2282,
+      "y": 1788,
+      "secteur": "grande-place",
+      "lieu": "La grande place — 100 m à l'ouest de : La grande place",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "depart": {
+        "secteur": "grande-place",
+        "lieu": "La grande place — 100 m à l'ouest de : La grande place",
+        "x": 2282,
+        "y": 1788,
+        "posture": "en garnison"
+      }
+    }
+  ],
+  "tirages": {
+    "_": "MJ SEUL. Tirages de mise en place, chapitre 3 du livret. Ne change que vhagar.corbeau_parti_au_tour et ost.retards_demi_journees.",
+    "loyautes": {
+      "fumee-des-mers": {
+        "total": 7,
+        "loyaute": "loyal"
+      },
+      "voleur-de-moutons": {
+        "total": 11,
+        "loyaute": "loyal"
+      },
+      "vermithor": {
+        "total": 5,
+        "loyaute": "venal"
+      },
+      "aile-d-argent": {
+        "total": 3,
+        "loyaute": "felon"
+      }
+    },
+    "vhagar": {
+      "jet": 2,
+      "situation": "en campagne dans le Conflans",
+      "corbeau_tours": 4,
+      "vol_tours": 2,
+      "corbeau_parti_au_tour": null
+    },
+    "helaena": {
+      "jet": 4,
+      "peut_monter": false,
+      "rejet_si_enfants_menaces": "8+"
+    },
+    "tresor": {
+      "jet": 6,
+      "part_presente": 0.25
+    },
+    "ost": {
+      "jet": 4,
+      "jour_avant_garde": 6,
+      "demi_journee": "soir",
+      "retards_demi_journees": 0,
+      "jour_gens_de_pied": 8
+    },
+    "vent": "sud-est"
+  },
+  "secteurs": {
+    "porte-dragons": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "porte-vieille": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "porte-dieux": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "porte-lion": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "porte-roi": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "porte-gadoue": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "porte-fer": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "rempart-couchant": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "marche-chevaux": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "visenya": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "rue-acier": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "grande-place": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "quartiers-nord": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "guilde": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "casernes": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "culpucier": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "rive-nera": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "marche-poissons": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "crochet": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "donjon-rouge": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "rue-fer": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "rhaenys": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "rempart-levant": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "quartier-mer": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": "verts",
+      "colere_epargnee": {
+        "verts": 2
+      }
+    },
+    "faubourg-royal": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": null
+    },
+    "abords-vieille-porte": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": null
+    },
+    "faubourg-rose": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": null
+    },
+    "faubourg-lion": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": null
+    },
+    "baraques-gue": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": null
+    },
+    "port": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": null
+    },
+    "quai-royal": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": null
+    },
+    "faubourg-rosby": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": null
+    },
+    "plaine-nord": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": null
+    },
+    "plaine-couchant": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": null
+    },
+    "embouchure": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": null
+    },
+    "nera-amont": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": null
+    },
+    "baie": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": null
+    },
+    "rive-sud": {
+      "feu": 0,
+      "colere": 0,
+      "contre": null,
+      "tenu_par": null
+    }
+  },
+  "portes": {
+    "La porte des Dragons": {
+      "dedans": "porte-dragons",
+      "dehors": "faubourg-royal",
+      "points": 10,
+      "etat": "fermee"
+    },
+    "La Vieille Porte": {
+      "dedans": "porte-vieille",
+      "dehors": "abords-vieille-porte",
+      "points": 10,
+      "etat": "fermee"
+    },
+    "La porte des Dieux": {
+      "dedans": "porte-dieux",
+      "dehors": "faubourg-rose",
+      "points": 10,
+      "etat": "fermee"
+    },
+    "La porte du Lion": {
+      "dedans": "porte-lion",
+      "dehors": "faubourg-lion",
+      "points": 10,
+      "etat": "fermee"
+    },
+    "La porte du Roi": {
+      "dedans": "porte-roi",
+      "dehors": "baraques-gue",
+      "points": 10,
+      "etat": "fermee"
+    },
+    "La porte de la Gadoue": {
+      "dedans": "porte-gadoue",
+      "dehors": "port",
+      "points": 5,
+      "etat": "fermee"
+    },
+    "La porte de Fer": {
+      "dedans": "porte-fer",
+      "dehors": "faubourg-rosby",
+      "points": 10,
+      "etat": "fermee"
+    }
+  }
+}

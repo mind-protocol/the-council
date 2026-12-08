@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La prise de Port-Réal — ranger ses batailles</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #1d2027; color: #e9e3d2; font: 15px/1.45 Georgia, 'Times New Roman', serif; }
+  header { padding: 14px 22px; border-bottom: 1px solid #3a404c; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: baseline; }
+  h1 { font-size: 20px; margin: 0; }
+  header p { margin: 0; color: #b9b29d; }
+  header a { color: #d9b765; }
+  #etat { margin-left: auto; color: #b9b29d; }
+  #etat.erreur { color: #f0a08a; }
+  #avis { margin: 14px 22px 0; padding: 10px 14px; background: #3a2f22; border: 1px solid #6b5630; border-radius: 6px; }
+  main { display: flex; flex-wrap: wrap; gap: 14px; padding: 18px 22px 40px; align-items: flex-start; }
+  section { flex: 1 1 250px; max-width: 360px; background: #262a33; border: 1px solid #3a404c; border-radius: 8px; padding: 10px; min-height: 120px; }
+  section.dessus { border-color: #d9b765; background: #2d3038; }
+  section.libres { background: #20232a; border-style: dashed; }
+  section h2 { font-size: 15px; margin: 0 0 8px; display: flex; gap: 6px; align-items: center; }
+  section h2 input { flex: 1; min-width: 0; font: inherit; font-weight: bold; color: inherit; background: #1d2027; border: 1px solid #454c59; border-radius: 4px; padding: 4px 6px; }
+  .total { color: #b9b29d; font-weight: normal; font-size: 13px; white-space: nowrap; }
+  .chef { display: flex; gap: 6px; align-items: center; font-size: 13px; color: #b9b29d; margin-bottom: 8px; }
+  select { font: inherit; font-size: 13px; color: inherit; background: #1d2027; border: 1px solid #454c59; border-radius: 4px; padding: 3px 4px; max-width: 100%; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  li { background: #30353f; border: 1px solid #454c59; border-radius: 5px; padding: 6px 8px; cursor: grab; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; }
+  li.est-chef { border-color: #d9b765; }
+  li small { grid-column: 1 / -1; color: #a9a391; font-size: 12px; }
+  li .eff { color: #b9b29d; font-size: 13px; }
+  li select { grid-column: 1 / -1; }
+  body.fige li { cursor: default; }
+  body.fige li select, body.fige .retirer { display: none; }
+  .vide { color: #8d8876; font-style: italic; font-size: 13px; padding: 6px 2px; }
+  button { font: inherit; color: #1d2027; background: #d9b765; border: 0; border-radius: 5px; padding: 6px 12px; cursor: pointer; }
+  button.discret { background: transparent; color: #b9b29d; border: 1px solid #454c59; padding: 2px 7px; font-size: 13px; }
+  button:disabled { opacity: .45; cursor: default; }
+  #ajouter { align-self: flex-start; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ranger ses batailles</h1>
+  <p id="regle"></p>
+  <p><a id="retour" href="/">← Retour</a></p>
+  <span id="etat" aria-live="polite"></span>
+</header>
+<div id="avis" hidden></div>
+<main id="colonnes"></main>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const siege = (new URLSearchParams(location.search).get('joueur') || '').toLowerCase();
+const API = `/api/batailles?joueur=${encodeURIComponent(siege)}`;
+let d = null, batailles = [], minuterie = null, glisse = null;
+
+const dire = (t, erreur = false) => { $('etat').textContent = t; $('etat').classList.toggle('erreur', erreur); };
+const troupe = (id) => d.troupes.find((t) => t.id === id);
+const rangees = () => new Set(batailles.flatMap((b) => b.membres));
+const effectif = (ids) => ids.reduce((n, id) => n + (troupe(id)?.effectif || 0), 0);
+
+async function charger() {
+  if (!siege) { $('avis').hidden = false; $('avis').textContent = "Ajoutez votre siège à l'adresse : ?joueur=<siège>."; return; }
+  const r = await fetch(API, { cache: 'no-cache' }), j = await r.json();
+  if (!r.ok) { $('avis').hidden = false; $('avis').textContent = j.erreur || `Erreur ${r.status}`; return; }
+  d = j;
+  batailles = d.batailles.map((b) => ({ nom: b.nom, chef: b.chef?.pion, membres: b.membres.filter((m) => troupe(m)) })).filter((b) => b.membres.length);
+  $('retour').href = (d.phase === 'preparation' ? '/page/selection.html' : '/') + `?joueur=${encodeURIComponent(siege)}`;
+  $('retour').textContent = d.phase === 'preparation' ? '← Retour à la composition' : '← Retour à la table';
+  $('regle').textContent = `${d.siege.nom} — ${d.limite} bataille${d.limite > 1 ? 's' : ''} au plus. Une bataille reçoit un seul ordre pour toutes ses troupes ; une troupe hors bataille se commande seule.`;
+  document.body.classList.toggle('fige', !d.modifiable);
+  $('avis').hidden = d.modifiable; $('avis').textContent = d.raison || '';
+  dessiner();
+}
+
+function dessiner() {
+  const libres = d.troupes.filter((t) => !rangees().has(t.id)), fige = !d.modifiable;
+  const choix = (id, ou) => fige ? '' : `<select data-deplacer="${esc(id)}" aria-label="Ranger ${esc(troupe(id).nom)}"><option value="">Déplacer vers…</option>${batailles.map((b, i) => (i === ou ? '' : `<option value="${i}">${esc(b.nom)}</option>`)).join('')}${batailles.length < d.limite ? '<option value="nouvelle">Une nouvelle bataille</option>' : ''}${ou === -1 ? '' : '<option value="-1">Hors bataille</option>'}</select>`;
+  const ligne = (id, ou, chef) => { const t = troupe(id); return `<li draggable="${!fige}" data-id="${esc(id)}" class="${chef ? 'est-chef' : ''}"><span>${esc(t.nom)}${chef ? ' — chef' : ''}</span><span class="eff">${t.effectif ? t.effectif + ' h.' : t.quantite ? '× ' + t.quantite : ''}</span><small>${esc(t.lieu)}</small>${choix(id, ou)}</li>`; };
+  const colonnes = batailles.map((b, i) => `<section data-col="${i}"><h2><input data-nom="${i}" value="${esc(b.nom)}" maxlength="40" aria-label="Nom de la bataille" ${fige ? 'disabled' : ''}><span class="total">${b.membres.length} tr., ${effectif(b.membres)} h.</span>${fige ? '' : `<button type="button" class="discret retirer" data-dissoudre="${i}" title="Dissoudre cette bataille">✕</button>`}</h2>
+    <label class="chef">Chef avec <select data-chef="${i}" ${fige ? 'disabled' : ''}>${b.membres.map((m) => `<option value="${esc(m)}" ${m === b.chef ? 'selected' : ''}>${esc(troupe(m).nom)}</option>`).join('')}</select></label>
+    <ul>${b.membres.map((m) => ligne(m, i, m === b.chef)).join('')}</ul></section>`);
+  colonnes.push(`<section class="libres" data-col="-1"><h2>Hors bataille <span class="total">${libres.length} tr.</span></h2><ul>${libres.map((t) => ligne(t.id, -1, false)).join('') || '<li class="vide" style="cursor:default;background:none;border:0">Toutes vos troupes sont rangées.</li>'}</ul></section>`);
+  if (!fige && batailles.length < d.limite) colonnes.push('<button type="button" id="ajouter">+ Une bataille</button>');
+  $('colonnes').innerHTML = colonnes.join('');
+}
+
+function deplacer(id, vers) {
+  for (const b of batailles) { b.membres = b.membres.filter((m) => m !== id); if (b.chef === id) b.chef = [...b.membres].sort((x, y) => (troupe(y).effectif || 0) - (troupe(x).effectif || 0))[0]; }
+  if (vers === 'nouvelle') { if (batailles.filter((b) => b.membres.length).length < d.limite) batailles.push({ nom: `Bataille ${batailles.length + 1}`, chef: id, membres: [id] }); }
+  else if (vers >= 0 && batailles[vers]) { batailles[vers].membres.push(id); batailles[vers].chef ||= id; }
+  batailles = batailles.filter((b) => b.membres.length);
+  dessiner(); sauver();
+}
+
+function sauver(delai = 500) {
+  clearTimeout(minuterie);
+  dire('…');
+  minuterie = setTimeout(async () => {
+    try {
+      const r = await fetch(API, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ batailles }) }), j = await r.json().catch(() => ({}));
+      if (!r.ok) { dire(j.erreur || `Erreur ${r.status}`, true); return; }
+      dire('Enregistré');
+    } catch (e) { dire(`Non enregistré : ${e.message}`, true); }
+  }, delai);
+}
+
+const C = $('colonnes');
+C.addEventListener('change', (ev) => {
+  const t = ev.target;
+  if (t.dataset.deplacer) { const v = t.value; if (v !== '') deplacer(t.dataset.deplacer, v === 'nouvelle' ? v : Number(v)); }
+  else if (t.dataset.chef) { batailles[Number(t.dataset.chef)].chef = t.value; dessiner(); sauver(); }
+  else if (t.dataset.nom) { batailles[Number(t.dataset.nom)].nom = t.value.trim() || `Bataille ${Number(t.dataset.nom) + 1}`; dessiner(); sauver(); }
+});
+C.addEventListener('click', (ev) => {
+  const t = ev.target;
+  if (t.id === 'ajouter') { const libre = d.troupes.find((x) => !rangees().has(x.id)); if (libre) deplacer(libre.id, 'nouvelle'); else dire("Aucune troupe hors bataille : déplacez-en une vers « Une nouvelle bataille ».", true); }
+  else if (t.dataset.dissoudre) { batailles.splice(Number(t.dataset.dissoudre), 1); dessiner(); sauver(); }
+});
+// glisser-déposer d'une colonne à l'autre
+C.addEventListener('dragstart', (ev) => { const li = ev.target.closest('li[data-id]'); if (!li || !d.modifiable) return; glisse = li.dataset.id; ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', glisse); });
+C.addEventListener('dragover', (ev) => { const s = ev.target.closest('section'); if (!s || !glisse) return; ev.preventDefault(); for (const x of C.querySelectorAll('section')) x.classList.toggle('dessus', x === s); });
+C.addEventListener('dragend', () => { glisse = null; for (const x of C.querySelectorAll('section')) x.classList.remove('dessus'); });
+C.addEventListener('drop', (ev) => { const s = ev.target.closest('section'); if (!s || !glisse) return; ev.preventDefault(); const id = glisse; glisse = null; deplacer(id, Number(s.dataset.col)); });
+
+charger().catch((e) => { $('avis').hidden = false; $('avis').textContent = e.message; });
+</script>
+</body>
+</html>

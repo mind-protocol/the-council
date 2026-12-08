@@ -1,0 +1,59 @@
+{
+  "_lisez_moi": [
+    "LES TYPES DE PIONS — la fiche de statistiques de départ, commune à tous les pions d'un même type.",
+    "Une instance (pions-noirs.json, pions-verts.json) cite un type par son id et ne redit que ce qui lui est propre.",
+    "Toute valeur d'une instance placée dans `ecarts` remplace celle du type.",
+    "Ces chiffres sont une PREMIÈRE PROPOSITION : ils servent de base au livret de l'arbitre et se règlent en jouant."
+  ],
+  "_echelles": {
+    "qualite": "1 milice · 2 levée · 3 troupe réglée · 4 vétérans · 5 élite",
+    "moral": "1 à 10, valeur de départ ; baisse avec les pertes, la fatigue, le feu de dragon ; remonte au repos ou par un chef",
+    "rupture_pct": "part de pertes à partir de laquelle un test de moral raté met le pion en déroute",
+    "vitesse_kmh": "route = en colonne sur chemin · ville = dans les rues sans opposition · assaut = sous opposition",
+    "front": "hommes qui combattent réellement par mètre de front (une rue de 6 m n'engage que 6 × front hommes)",
+    "melee": "force au corps à corps par homme engagé, 1 à 5",
+    "tir": "force de tir 0 à 5, et portée utile en mètres",
+    "vue_m": "distance à laquelle le type voit ce qui est à découvert (500 m quand le champ est absent)",
+    "discret": "true : n'est repéré que de près (250 m), ou au contact",
+    "protection": "armure et boucliers, 1 à 5 ; réduit les pertes au tir et en mêlée",
+    "taille_dragon": "1 jeune · 2 petit · 3 adulte · 4 grand · 5 colossal",
+    "endurance_dragon": "nombre d'actions lourdes avant de devoir se poser et se reposer un tour"
+  },
+
+  "troupes": {
+    "chevaliers":        {"nom": "Chevaliers et lances", "qualite": 4, "moral": 8, "rupture_pct": 40, "vitesse_kmh": {"route": 6, "ville": 3, "assaut": 1.5}, "front": 1.0, "melee": 5, "tir": {"force": 0, "portee_m": 0}, "protection": 5, "aptitudes": ["charge en terrain ouvert", "combat démonté", "rallie les levées voisines"], "faiblesses": ["la charge est impossible dans les ruelles et les escaliers"]},
+    "eclaireurs":        {"nom": "Éclaireurs à cheval", "qualite": 3, "moral": 6, "rupture_pct": 20, "vitesse_kmh": {"route": 9, "ville": 4, "assaut": 2}, "front": 1.0, "melee": 2, "tir": {"force": 1, "portee_m": 60}, "protection": 2, "vue_m": 1000, "discret": true, "aptitudes": ["voient à 1 000 m et comptent juste", "difficiles à repérer", "surveiller une route, intercepter un messager", "donner l'alerte"], "faiblesses": ["ne tiennent pas un combat : attaqués, ils décrochent", "leur rapport met le temps du retour jusqu'au chef"]},
+    "hommes-d-armes":    {"nom": "Hommes d'armes", "qualite": 3, "moral": 7, "rupture_pct": 35, "vitesse_kmh": {"route": 4, "ville": 2.5, "assaut": 1.2}, "front": 1.2, "melee": 4, "tir": {"force": 0, "portee_m": 0}, "protection": 4, "aptitudes": ["escalade", "tenir une rue", "manier le bélier"], "faiblesses": []},
+    "archers":           {"nom": "Archers", "qualite": 3, "moral": 6, "rupture_pct": 30, "vitesse_kmh": {"route": 4, "ville": 2.5, "assaut": 1.5}, "front": 1.0, "melee": 2, "tir": {"force": 4, "portee_m": 180}, "protection": 2, "aptitudes": ["couvrir une escalade", "balayer un rempart", "tirer des toits"], "faiblesses": ["fragiles au corps à corps"]},
+    "levees":            {"nom": "Levées", "qualite": 2, "moral": 5, "rupture_pct": 20, "vitesse_kmh": {"route": 3.5, "ville": 2, "assaut": 1}, "front": 1.3, "melee": 2, "tir": {"force": 1, "portee_m": 60}, "protection": 2, "aptitudes": ["porter échelles et fascines", "garder les arrières", "relever un rang"], "faiblesses": ["pillent si on ne les tient pas", "lâchent sous le feu de dragon"]},
+    "marins-armes":      {"nom": "Marins armés", "qualite": 3, "moral": 7, "rupture_pct": 30, "vitesse_kmh": {"route": 4, "ville": 2.5, "assaut": 1.3}, "front": 1.2, "melee": 3, "tir": {"force": 2, "portee_m": 80}, "protection": 2, "aptitudes": ["débarquer sous opposition", "combattre sur les quais et les ponts de navire", "grappins et cordages"], "faiblesses": ["peu protégés"]},
+    "manteaux-d-or":     {"nom": "Manteaux d'or (Guet)", "qualite": 3, "moral": 6, "rupture_pct": 30, "vitesse_kmh": {"route": 4, "ville": 3.5, "assaut": 1.5}, "front": 1.2, "melee": 3, "tir": {"force": 2, "portee_m": 100}, "protection": 3, "aptitudes": ["connaissent chaque rue (pas de pénalité de ruelle)", "tenir une porte", "contenir la foule"], "faiblesses": ["Daemon fut leur commandant : moral éprouvé s'il se montre en personne"]},
+    "garde-de-maison":   {"nom": "Garde de maison", "qualite": 4, "moral": 8, "rupture_pct": 45, "vitesse_kmh": {"route": 4, "ville": 2.5, "assaut": 1.2}, "front": 1.2, "melee": 4, "tir": {"force": 2, "portee_m": 120}, "protection": 4, "aptitudes": ["défendre une courtine", "contre-attaque locale", "escorter une personne"], "faiblesses": []},
+    "garde-royale":      {"nom": "Garde Royale et escorte", "qualite": 5, "moral": 10, "rupture_pct": 80, "vitesse_kmh": {"route": 6, "ville": 3, "assaut": 1.5}, "front": 1.0, "melee": 5, "tir": {"force": 0, "portee_m": 0}, "protection": 5, "aptitudes": ["ne quitte pas la personne gardée", "tenir un couloir ou un escalier à très peu", "couvrir une fuite"], "faiblesses": ["une poignée d'hommes : ne tient ni une rue ni un rempart"]},
+    "milice-urbaine":    {"nom": "Milice urbaine", "qualite": 1, "moral": 4, "rupture_pct": 15, "vitesse_kmh": {"route": 3.5, "ville": 3, "assaut": 1}, "front": 1.4, "melee": 1, "tir": {"force": 1, "portee_m": 40}, "protection": 1, "aptitudes": ["barricader une rue", "combattre le feu", "guetter"], "faiblesses": ["fuit au premier choc", "peut changer de camp avec l'humeur du quartier"]}
+  },
+
+  "defenses": {
+    "batterie-de-scorpions": {"nom": "Batterie de scorpions", "qualite": 3, "moral": 6, "rupture_pct": 30, "mobile": false, "servants_par_engin": 4, "tir": {"force": 3, "portee_m": 350}, "contre_dragon": "seule arme qui puisse blesser un dragon ; chance faible par passe, moindre contre un grand dragon, nulle si la batterie est surprise ou enfumée", "aptitudes": ["tir contre dragon en approche", "tir contre colonne sur une artère"], "faiblesses": ["lente à recharger", "détruite si le rempart est pris ou brûlé"]}
+  },
+
+  "navires": {
+    "barques": {"nom": "Barques de reconnaissance", "qualite": 3, "moral": 6, "rupture_pct": 20, "vitesse_kmh": {"voile": 6, "rame": 6}, "capacite_hommes_par_nef": 8, "tir": {"force": 0, "portee_m": 0}, "vue_m": 1000, "discret": true, "aptitudes": ["sonder un quai ou une rive", "repérer les défenses d'un port", "passer de nuit sans être vues", "porter un message ou quelques hommes"], "faiblesses": ["sans défense : prises ou coulées si on les rattrape"]},
+    "escadre": {"nom": "Escadre de nefs de guerre", "qualite": 4, "moral": 7, "rupture_pct": 35, "vitesse_kmh": {"voile": 9, "rame": 5}, "capacite_hommes_par_nef": 120, "tir": {"force": 2, "portee_m": 120}, "aptitudes": ["transporter et débarquer", "bloquer le fleuve et la baie", "appuyer un quai au tir", "évacuer"], "faiblesses": ["brûle très bien", "immobile pendant le débarquement"]}
+  },
+
+  "dragons": {
+    "_": "Un dragon est toujours un pion à lui seul. La taille fait presque tout ; l'expérience du cavalier et de la bête départage les tailles voisines.",
+    "dragon": {"nom": "Dragon monté", "vitesse_kmh": 110, "actions_lourdes_par_tour": 1, "actions": ["reconnaître", "intimider sans brûler", "brûler un point", "supprimer une défense", "couvrir une colonne", "chasser un dragon", "se poser", "se reposer"], "regles": ["une seule action lourde par tour d'assaut", "chaque action lourde entame l'endurance", "un dragon posé est vulnérable aux hommes à pied", "sans cavalier il n'obéit à personne"]},
+    "dragon-enchaine": {"nom": "Dragon sans cavalier, à la chaîne", "vitesse_kmh": 0, "actions_lourdes_par_tour": 0, "actions": [], "regles": ["ne combat pas", "se défend si on l'approche", "devient un danger pour tout le monde s'il est lâché ou si sa fosse brûle"]}
+  },
+
+  "personnes": {
+    "personne": {"nom": "Personne clé", "regles": ["n'est pas une unité : elle se trouve dans un lieu, sous une garde", "à chaque tour d'assaut, test de fuite selon les issues encore ouvertes", "peut être prise, tuée, cachée, ou se rendre", "sa capture pèse dans la victoire selon `valeur`"]},
+    "tresor": {"nom": "Trésor", "regles": ["se déplace par chariot ou par navire, lentement", "peut être dispersé avant l'assaut", "sa prise pèse dans la victoire et dans la solde des troupes"]}
+  },
+
+  "reseaux": {
+    "reseau": {"nom": "Réseau d'agents", "regles": ["pion caché, jamais posé sur la carte adverse", "une action par tour : renseigner, guider une colonne, ouvrir une poterne, allumer une rumeur ou une émeute", "chaque action risque de le découvrir"]}
+  }
+}

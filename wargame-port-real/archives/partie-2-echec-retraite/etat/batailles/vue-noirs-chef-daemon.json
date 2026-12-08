@@ -1,0 +1,346 @@
+{
+  "_lisez_moi": "Ce que sait Daemon Targaryen, qui commande « Daemon Targaryen en personne » pour les noirs : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "noirs",
+  "tour": 37,
+  "bataille": {
+    "id": "chef-daemon",
+    "nom": "Daemon Targaryen en personne",
+    "chef": "Daemon Targaryen",
+    "avec": "caraxes",
+    "ordre_de_bataille": false
+  },
+  "forces": [
+    {
+      "id": "caraxes",
+      "nom": "Caraxès",
+      "type": "dragon",
+      "joueur": "daemon",
+      "cavalier": "Daemon Targaryen",
+      "taille": 3,
+      "feu": 2,
+      "endurance": 2,
+      "experience": 5,
+      "blessures": 2,
+      "notes": "Le Ver de sang : maigre, vif, rompu à la guerre. Le meilleur couple cavalier-dragon du plateau.",
+      "endurance_max": 2,
+      "secteur": "plaine-nord",
+      "lieu": "La plaine du nord — entre la Vieille Porte et la porte des Dragons",
+      "posture": "posé au poste du nord-ouest, deux blessures, au repos",
+      "a_bord_de": null,
+      "repos_tours": 1,
+      "x": 2460,
+      "y": 3600
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-vhagar",
+      "pion": "vhagar",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Vhagar",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Caraxès",
+      "age": "1 jour",
+      "age_heures": 36,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 13,
+      "parti_au_tour": 13,
+      "par": "voix",
+      "texte": "Couvrir une colonne — La baie de la Néra — 1,8 km à l'est de : Le mole royal ; but : Escorter Syrax jusqu'à Voleur-de-Moutons dans la baie et revenir à trois : aucun dragon ne vole seul tant que Vhagar est en l'air",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "caraxes",
+          "nom": "Caraxès",
+          "type": "dragon",
+          "categorie": "dragon",
+          "commandant": "Daemon Targaryen",
+          "position": {
+            "x": 2460,
+            "y": 3600,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "plaine-nord",
+              "nom": "La plaine du nord"
+            },
+            "repere": {
+              "nom": "La ferme des Clos",
+              "id": "ferme-clos",
+              "distance_m": 566,
+              "distance_texte": "550 m",
+              "direction": "au sud"
+            },
+            "texte": "La plaine du nord — 550 m au sud de : La ferme des Clos"
+          }
+        },
+        "verbe": {
+          "id": "couvrir",
+          "libelle": "Couvrir une colonne",
+          "libre": false,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 6485,
+          "y": 749,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 1759,
+            "distance_texte": "1,8 km",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,8 km à l'est de : Le mole royal"
+        },
+        "cible": null,
+        "axe": {
+          "mode": "ligne-droite",
+          "distance_m": 4932,
+          "duree_h": 0.04,
+          "distance_texte": "4,9 km",
+          "duree_texte": "3 min",
+          "vitesse_texte": "110 km/h en ligne droite",
+          "depart": {
+            "x": 2460,
+            "y": 3600,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "plaine-nord",
+              "nom": "La plaine du nord"
+            },
+            "repere": {
+              "nom": "La ferme des Clos",
+              "id": "ferme-clos",
+              "distance_m": 566,
+              "distance_texte": "550 m",
+              "direction": "au sud"
+            },
+            "texte": "La plaine du nord — 550 m au sud de : La ferme des Clos"
+          },
+          "arrivee": {
+            "x": 6485,
+            "y": 749,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "baie",
+              "nom": "La baie de la Néra"
+            },
+            "repere": {
+              "nom": "Le mole royal",
+              "distance_m": 1759,
+              "distance_texte": "1,8 km",
+              "direction": "à l'est"
+            },
+            "texte": "La baie de la Néra — 1,8 km à l'est de : Le mole royal"
+          },
+          "rues": [],
+          "portes": [],
+          "avertissements": [],
+          "points": [
+            [
+              2460,
+              3600
+            ],
+            [
+              6485,
+              749
+            ]
+          ]
+        },
+        "formation": null,
+        "quand": "dès le début du tour",
+        "but": "Escorter Syrax jusqu'à Voleur-de-Moutons dans la baie et revenir à trois : aucun dragon ne vole seul tant que Vhagar est en l'air",
+        "condition": "Ne pas quitter Syrax. Si Vhagar attaque, combattre à deux, puis à trois dès que Voleur-de-Moutons a pris l'air ; ne pas le poursuivre sous les scorpions du Donjon",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "bataille": null,
+        "reorganisation": null,
+        "transmission": {
+          "mode": "voix",
+          "porteur": "",
+          "depart": null,
+          "distance_m": null,
+          "duree_h": null,
+          "distance_texte": "",
+          "duree_texte": "",
+          "dans_le_tour": null,
+          "texte": "sous la main du chef : effet immédiat",
+          "points": []
+        },
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 25,
+      "parti_au_tour": 24,
+      "par": "cavalier",
+      "texte": "se-porter — L'embouchure de la Néra — 1,0 km au sud-est de : Le quai aux poissons ; but : Rejoindre Voleur-de-Moutons, puis partir en chasse de Vhagar avec lui, en quadrillant partout",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "caraxes",
+          "nom": "Caraxès",
+          "type": "dragon",
+          "categorie": "dragon",
+          "commandant": "Daemon Targaryen",
+          "position": {
+            "x": 2460,
+            "y": 3600,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "plaine-nord",
+              "nom": "La plaine du nord"
+            },
+            "repere": {
+              "nom": "La ferme des Clos",
+              "id": "ferme-clos",
+              "distance_m": 566,
+              "distance_texte": "550 m",
+              "direction": "au sud"
+            },
+            "texte": "La plaine du nord — 550 m au sud de : La ferme des Clos"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "se-porter",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 5300,
+          "y": -200,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 1042,
+            "distance_texte": "1,0 km",
+            "direction": "au sud-est"
+          },
+          "texte": "L'embouchure de la Néra — 1,0 km au sud-est de : Le quai aux poissons"
+        },
+        "cible": null,
+        "axe": {
+          "mode": "ligne-droite",
+          "distance_m": 4744,
+          "duree_h": 0.04,
+          "distance_texte": "4,7 km",
+          "duree_texte": "3 min",
+          "vitesse_texte": "110 km/h en ligne droite",
+          "depart": {
+            "x": 2460,
+            "y": 3600,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "plaine-nord",
+              "nom": "La plaine du nord"
+            },
+            "repere": {
+              "nom": "La ferme des Clos",
+              "id": "ferme-clos",
+              "distance_m": 566,
+              "distance_texte": "550 m",
+              "direction": "au sud"
+            },
+            "texte": "La plaine du nord — 550 m au sud de : La ferme des Clos"
+          },
+          "arrivee": {
+            "x": 5300,
+            "y": -200,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "embouchure",
+              "nom": "L'embouchure de la Néra"
+            },
+            "repere": {
+              "nom": "Le quai aux poissons",
+              "distance_m": 1042,
+              "distance_texte": "1,0 km",
+              "direction": "au sud-est"
+            },
+            "texte": "L'embouchure de la Néra — 1,0 km au sud-est de : Le quai aux poissons"
+          },
+          "rues": [],
+          "portes": [],
+          "avertissements": [],
+          "points": [
+            [
+              2460,
+              3600
+            ],
+            [
+              5300,
+              -200
+            ]
+          ]
+        },
+        "formation": null,
+        "quand": "dès le début du tour",
+        "but": "Rejoindre Voleur-de-Moutons, puis partir en chasse de Vhagar avec lui, en quadrillant partout",
+        "condition": "",
+        "suite": {
+          "verbe": "chasser-dragon",
+          "lieu": null,
+          "si": "Voleur-de-Moutons rejoint"
+        },
+        "arret": "",
+        "roles": "",
+        "bataille": null,
+        "reorganisation": null,
+        "transmission": {
+          "mode": "messager",
+          "porteur": "barque",
+          "depart": {
+            "x": 5199,
+            "y": -235
+          },
+          "distance_m": 4713,
+          "duree_h": 0.79,
+          "distance_texte": "4,7 km",
+          "duree_texte": "47 min",
+          "dans_le_tour": true,
+          "texte": "par barque, depuis le chef (avec Syrax)",
+          "points": [
+            [
+              5199,
+              -235
+            ],
+            [
+              2460,
+              3600
+            ]
+          ]
+        },
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Rhaenyra Targaryen",
+    "dernier_lieu_connu": "Le rempart du levant"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 37
+  }
+}

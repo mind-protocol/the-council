@@ -187,7 +187,7 @@ const TOUCHE = [
   ['maegor-gardes', 'issue-maegor', '>'], ['issue-maegor', 'cour-armes'],      // l'issue dérobée ne sert qu'à sortir
 ];
 // les portes closes en temps ordinaire (l'arbitre fixe les autres à la mise en place : node outils/chateau.mjs porte …)
-const ETAT_DEPART = { 'bouche-egout': 'fermee', 'sortie-fleuve': 'fermee', 'grille-mosaique': 'fermee', 'porte-cachots': 'fermee' };
+const ETAT_DEPART = { 'grande-porte': 'fermee', 'poterne-porte': 'fermee', 'poterne-nord': 'fermee', 'pont-levis': 'ouverte', 'bouche-egout': 'fermee', 'sortie-fleuve': 'fermee', 'grille-mosaique': 'fermee', 'porte-cachots': 'fermee' };
 // les huit trajets secrets du § 6 des règles : un camp en apprend un entier (node outils/chateau.mjs connaitre <camp> <n>)
 const TRAJET = {
   1: ['escalier-lit', 'g-lit-puits', 'grand-puits', 'g-puits-portes'], 2: ['g-tourments-mosaique', 'grille-mosaique', 'salle-mosaique', 'g-mosaique-portes', 'boyau-ecoute'],

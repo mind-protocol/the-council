@@ -1,0 +1,8 @@
+# Récit complet — tour 32 (joué par événements)
+
+Quatrième jour, première heure de la nuit. Temps clair, brise du nord-est.
+
+- **Les enfants** : la Garde jurée (2) et la Garde Royale (1) descendent par le boyau avec Jaehaera, Maelor et l'homme de Larys ; corps de garde de la Gadoue à la minute 37 (l'horloge avait laissé les enfants dans Maegor : corrigé). Première barque vers l'amont avec Jaehaera et le pli pour Aemond : `fuite` 2d6 = 8, −1 enfant (le −2 « escadre » de l'outil est retiré : ce sont six barques de reconnaissance à l'embouchure, en aval) = 7 → cachée : la barque entend des rames sur le fleuve et fait demi-tour. La seconde ne part pas. Les deux enfants sont cachés au corps de garde de la Gadoue ; le pli pour Aemond n'est pas passé.
+- **La poterne oubliée** (atout des Noirs, non révélé) : les Coupe-jarrets (2) en tête, cinquante passent des Rues de la poterne dans le boyau, vers la minute 45, après le passage des enfants, et en tiennent le débouché sans être vus. Coupe-jarrets (1) et trente des (2) attendent aux Rues de la poterne ; les Levées (1) au Crochet.
+- **La barbacane** : le centre (HdA 1, 2, 3, sapeurs) arrive devant la barbacane vers la minute 55 ; les HdA (4) sont encore en chemin. Les Arbalétriers (2) lâchent une volée sur la tête de colonne au bélier : 4 hommes (2 morts). L'assaut lui-même commence au tour 33. Les Chevaliers (1) sont à 350 m, à couvert. La garnison voit la colonne au pied du mur : c'est l'alarme d'assaut.
+- Ailleurs : Levées (2) au poste des dragons, Archers (2) au faubourg royal, Archers (1) en déroute, Caraxès au repos. Otto reste à la tour de la Main. Feux : la grande place s'éteint presque (1), la Guilde (3) et Rhaenys (3) tiennent.

@@ -1,0 +1,245 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 4,
+  "phase": "assaut",
+  "moment": "Deuxième jour, première heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-04T17:02:55.464Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "vermithor",
+        "nom": "Vermithor",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Hugh le Marteau",
+        "position": {
+          "x": 6600,
+          "y": 800,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 1872,
+            "distance_texte": "1,9 km",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,9 km à l'est de : Le mole royal"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Se tenir haut au-dessus de l'ost, à la voix de la reine",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3250,
+        "y": 3750,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 746,
+          "distance_texte": "750 m",
+          "direction": "au nord"
+        },
+        "texte": "La plaine du nord — 750 m au nord de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 4464,
+        "duree_h": 0.04,
+        "distance_texte": "4,5 km",
+        "duree_texte": "2 min",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 6600,
+          "y": 800,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole royal",
+            "distance_m": 1872,
+            "distance_texte": "1,9 km",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 1,9 km à l'est de : Le mole royal"
+        },
+        "arrivee": {
+          "x": 3250,
+          "y": 3750,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 746,
+            "distance_texte": "750 m",
+            "direction": "au nord"
+          },
+          "texte": "La plaine du nord — 750 m au nord de : La porte des Dragons"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [6600, 800], [3250, 3750]
+        ]
+      },
+      "quand": "immédiatement",
+      "but": "Quitter la flotte et rejoindre Syrax au-dessus de l'ost, hors les murs, pour n'agir que sur la parole ou le feu de la reine",
+      "condition": "Rester haut et à plus de 350 m de tout rempart ; ne brûler la porte des Dragons que sur ordre de la reine, plus à l'heure dite seule, et jamais si les nôtres sont sur ce rempart ; si un dragon ennemi paraît, couvrir Syrax",
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "sous la main du chef : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "fumee-des-mers",
+        "nom": "Fumée-des-Mers",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Addam Velaryon",
+        "position": {
+          "x": 4950,
+          "y": 2150,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 534,
+            "distance_texte": "550 m",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 550 m à l'est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Reconnaître de haut",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2450,
+        "y": 2600,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "quartiers-nord",
+          "nom": "Les quartiers du nord"
+        },
+        "repere": {
+          "nom": "La place des Trois-Seaux",
+          "id": "trois-seaux",
+          "distance_m": 288,
+          "distance_texte": "300 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Les quartiers du nord — 300 m au nord-ouest de : La place des Trois-Seaux"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-v-guet-reserve-1",
+        "nom": "Réserve du Guet, 1re bande"
+      },
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 2540,
+        "duree_h": 0.02,
+        "distance_texte": "2,5 km",
+        "duree_texte": "1 min",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 4950,
+          "y": 2150,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 534,
+            "distance_texte": "550 m",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 550 m à l'est de : La porte de Fer"
+        },
+        "arrivee": {
+          "x": 2450,
+          "y": 2600,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "quartiers-nord",
+            "nom": "Les quartiers du nord"
+          },
+          "repere": {
+            "nom": "La place des Trois-Seaux",
+            "id": "trois-seaux",
+            "distance_m": 288,
+            "distance_texte": "300 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Les quartiers du nord — 300 m au nord-ouest de : La place des Trois-Seaux"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [4950, 2150], [2450, 2600]
+        ]
+      },
+      "quand": "immédiatement",
+      "but": "Guetter de haut toute colonne du Guet qui monte vers la porte des Dragons ou la Vieille Porte et la rapporter aussitôt à la reine au-dessus de l'ost",
+      "condition": "Rester haut, ne jamais descendre, ne rien brûler ; si un dragon ennemi paraît, ne pas engager seul et rejoindre Syrax au-dessus de l'ost",
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "sous la main du chef : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    }
+  ]
+}

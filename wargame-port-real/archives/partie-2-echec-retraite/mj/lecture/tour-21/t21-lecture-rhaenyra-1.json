@@ -1,0 +1,125 @@
+{
+  "format": "ticket-horloge/1",
+  "id": "t21-lecture-rhaenyra-1",
+  "type": "interpretation",
+  "minute": 0,
+  "echeance": 10,
+  "bloque": [
+    "n-train-1"
+  ],
+  "question": "Train de bagages a reçu un ordre écrit en phrases : « se-porter ». À quel ordre du moteur revient-il, contre qui, où, et part-il tout de suite ?",
+  "dossier": {
+    "troupes": [
+      {
+        "id": "n-train-1",
+        "nom": "Train de bagages",
+        "camp": "noirs",
+        "type": "train",
+        "secteur": "plaine-nord",
+        "lieu": "La plaine du nord — 100 m au sud-ouest de : Les Trois-Ormes",
+        "posture": "au parc, chariots dételés",
+        "etat": "en ordre",
+        "effectif": 60,
+        "effectif_depart": 60,
+        "moral": 4,
+        "fatigue": 0,
+        "fiche": {
+          "famille": "troupes",
+          "qualite": 1,
+          "melee": 0,
+          "protection": 1,
+          "rupture_pct": 20,
+          "tir": {
+            "force": 0,
+            "portee_m": 0
+          }
+        }
+      }
+    ],
+    "quartiers": [
+      {
+        "id": "plaine-nord",
+        "nom": "La plaine du nord",
+        "nature": "campagne",
+        "etat": {
+          "feu": 0,
+          "colere": 0,
+          "contre": null,
+          "tenu_par": null
+        }
+      }
+    ],
+    "ordre": {
+      "verbe": "se-porter",
+      "quand": "dès le début du tour",
+      "but": "Charger à la Grange le grain qui reste et le porter dans les murs, sous la voûte de la porte des Dragons, à la réserve",
+      "condition": "Chariots espacés, jamais en file serrée sur la route ; si Vhagar paraît, s'arrêter sous les haies. Payer ou laisser un reçu à la ferme",
+      "suite": null,
+      "lieu": "La plaine du nord — La Grange-aux-Dîmes",
+      "cible": null
+    }
+  },
+  "perimetre": {
+    "pions": [
+      "n-train-1"
+    ],
+    "secteurs": [
+      "plaine-nord"
+    ],
+    "sorties": [
+      "faubourg-royal",
+      "abords-vieille-porte"
+    ]
+  },
+  "reponses": {
+    "cles": [
+      "intention",
+      "recit",
+      "demande",
+      "raison"
+    ],
+    "champs": {
+      "pion": [],
+      "secteur": []
+    },
+    "verbes": [
+      "tenir",
+      "tenir-rempart",
+      "marcher",
+      "renforcer",
+      "contre-attaquer",
+      "assaillir-rempart",
+      "assaillir-porte",
+      "faire-sortie",
+      "tirer-colonne",
+      "couvrir",
+      "retenir-tir",
+      "barricader",
+      "se-replier",
+      "se-cacher",
+      "eteindre",
+      "garder",
+      "parlementer"
+    ],
+    "quand": [
+      "maintenant",
+      "attendre"
+    ]
+  },
+  "defaut": {
+    "ticket": "t21-lecture-rhaenyra-1",
+    "par": "règle par défaut",
+    "intention": {
+      "verbe": "tenir",
+      "cible": null,
+      "secteur": "plaine-nord",
+      "quand": "attendre"
+    }
+  },
+  "graine": "t21-lecture-rhaenyra-1",
+  "feuille": {
+    "siege": "rhaenyra",
+    "rang": 1,
+    "bataille": null
+  }
+}

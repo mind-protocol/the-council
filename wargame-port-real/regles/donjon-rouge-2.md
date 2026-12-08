@@ -59,7 +59,11 @@ Pertes par passe d'une heure et par homme de front :
 
 - **Qualité** (médiocre, bon, excellent) : par cran d'écart, le moins bon perd 2 de plus par homme de front.
 - À **un seul homme de front**, on retire 1 au dé de l'attaquant.
-- **+1 au dé de l'attaquant** s'il a dix fois le nombre du défenseur devant le goulot : il relève son front sans cesse.
+- **Le nombre compte un peu** : **−1 au dé de l'attaquant** si le défenseur a au moins dix fois le front en hommes
+  derrière le goulot (40 à la serpentine) : il relève son front. **+1** si l'attaquant, tous ses hommes au pied du
+  goulot comptés, est à cinq contre un : c'est lui qui relève. Les deux peuvent jouer ensemble.
+- Un défenseur **forcé qui rate ensuite son moral** ne recule pas une seconde fois, mais laisse un dixième de ses
+  hommes, pris ou débandés (des médiocres : toute la troupe fuit).
 - Un défenseur qui a **moins de deux fois le front** en hommes est forcé d'office. On compte ses hommes à la minute
   où l'attaquant arrive (la commande de passe la donne), et non à la fin de l'heure.
 - **Forcé à la première demi-heure**, le défenseur recule d'un lieu et teste son moral ; l'attaquant passe pendant la
@@ -72,7 +76,9 @@ Pertes par passe d'une heure et par homme de front :
 **Se battre en cour ou en salle** (pas de goulot) : tout le monde se bat. Chaque camp perd par demi-passe **10 % de
 l'effectif adverse** (20 % à l'heure) ; par cran de qualité d'écart, le meilleur inflige 15 % et le moins bon 5 %. On
 compte les hommes présents au début de la demi-passe : ceux qui arrivent pendant la première demi-heure ne se battent
-qu'à la seconde. Celui qui est à moins d'un contre deux teste son moral à la fin de chaque demi-passe. Une petite troupe ne « reprend » donc pas un lieu tenu par trois fois son nombre.
+qu'à la seconde. Celui qui est à moins d'un contre deux teste son moral à la fin de chaque demi-passe.
+**Rompre** : une troupe qui quitte un lieu où l'ennemi est présent subit une demi-passe de pertes sans en infliger,
+sauf si elle laisse une arrière-garde ou se retire derrière un goulot qu'elle tient. Une petite troupe ne « reprend » donc pas un lieu tenu par trois fois son nombre.
 
 **Le tir**, par passe : **1 perte pour 5 tireurs** sur une troupe à découvert, **1 pour 10** sur une troupe couverte
 (bélier couvert, mantelets, boucliers levés), rien sur une troupe à couvert. Ne tirent que les hommes notés « aux
@@ -108,7 +114,8 @@ des ennemis. À la mise en place, l'arbitre note l'état de chaque porte (`node 
 **L'escalade d'une courtine** : six échelles par assaut, et 200 hommes au moins pour les porter et les dresser.
 L'assaillant a **douze échelles** au départ, soit deux assauts à la fois, sauf si le scénario dit autre chose. C'est un goulot de **front 6** où le défenseur a l'avantage et
 l'attaquant perd 2 de plus par homme de front (il se bat à un contre deux en haut de l'échelle). La passe où il force,
-90 hommes prennent pied ; ensuite 180 à l'heure. On ne redescend pas par les échelles sous les coups. On escalade depuis la place de la barbacane ou la ruelle de la poterne ; ailleurs, la falaise l'interdit.
+90 hommes prennent pied aussitôt, à la première comme à la seconde demi-heure (c'est l'exception à la règle du
+goulot forcé) ; ensuite 180 à l'heure. Déplacer ses échelles vers une autre courtine prend dix minutes. On ne redescend pas par les échelles sous les coups. On escalade depuis la place de la barbacane ou la ruelle de la poterne ; ailleurs, la falaise l'interdit.
 
 **L'ordre des choses dans une passe** : (1) le dragon attaque, avant tout mouvement ; (2) le tir ; (3) les
 mouvements, en comparant les minutes que rend la commande : le premier arrivé agit le premier ; (4) les combats, du
@@ -184,6 +191,10 @@ L'arbitre ne tient plus les effectifs de tête : il les fait tenir par la machin
   rapide, et contourne de lui-même un lieu tenu par l'ennemi : toujours relire la ligne « par : ») ;
   `--a-travers serpentine` ne laisse traverser **que** les lieux nommés (sans liste : tous, à éviter) ;
   `relancer <pion>` fait repartir d'une ligne tous ses hommes « en file » ou « en route ».
+- Le plan part avec la grande porte, sa poterne et la poterne du nord **fermées**, le pont-levis ouvert : l'arbitre
+  corrige à la mise en place. Un défenseur ouvre sa propre porte en cinq minutes (`--ouvertes` sur sa ligne).
+- `--par` prend la liaison directe entre deux lieux qui se touchent, et refuse un chemin qui repasse deux fois au
+  même endroit. `relancer` recalcule le chemin : lui redonner `--par` ou `--escalade` s'il le faut.
 - Une porte change d'état pour toute la passe. Si elle cède à la minute 45, l'écrire `enfoncee` et donner
   `--depart 45` à ceux qui la prennent. Les points du bélier se tiennent en commentaire dans le fichier d'ordres.
 - Les pertes d'un combat s'écrivent **avant** le `deplacer` du recul : jouer d'abord la passe avec `--essai` pour
@@ -232,11 +243,13 @@ une troupe, les prendre et les tenir une à une.
   couvert ne craint que la fumée et l'incendie des charpentes.
 - Un dragon posé dans une cour est à portée de tout ce qui tire des parapets voisins. En vol bas pour brûler, il est à
   portée des scorpions et des arcs du lieu qu'il attaque.
-- **Barème de départ** : **deux attaques par passe**, au début de la passe. Une troupe à ciel ouvert en cour ou sur un
-  escalier (la serpentine, les degrés) perd **20 %** ; sur un parapet ou une plate-forme, **35 %** ; puis elle teste
+- **Barème de départ** : **deux attaques par passe**, au début de la passe, **sur deux lieux différents**. Une
+  troupe à ciel ouvert en cour ou sur un escalier (la serpentine, les degrés) perd **15 %** ; sur un parapet ou une
+  plate-forme, **25 %** ; puis elle teste
   son moral, sans malus. Rien à couvert. Le tableau des postes dit pour chaque lieu s'il est à couvert ou à ciel ouvert.
 - **Toucher le dragon** : à chaque attaque, 2d6, +1 par tranche de 200 tireurs « aux créneaux » ou « au sommet » du
-  lieu attaqué ou d'un lieu voisin, +1 par scorpion, **+2 au plus**. **11 ou plus** : blessé ; son feu de cette
+  lieu attaqué ou d'un lieu voisin, +2 par scorpion servi (dix servants dans son lieu), **+3 au plus**. Un scorpion compte pour son lieu et pour ceux
+  qui le touchent ou qu'il domine. **11 ou plus** : blessé ; son feu de cette
   attaque porte quand même, puis il se retire pour le reste de la passe et toute la suivante. **13 ou plus** : abattu
   ou cloué au sol (impossible, donc, là où personne ne tire).
 - **Scorpions** : le défenseur en a **deux** au départ, que l'arbitre place à la mise en place (d'ordinaire la
@@ -290,9 +303,10 @@ loin), la salle du trône (qui s'y assoit est vu roi), la tour de l'Épée blanc
 ## 8. Ce qui reste à faire avant de jouer
 
 0. Faire suivre aux flèches d'ordres, sur la page, l'itinéraire calculé (aujourd'hui elles vont en ligne droite).
-1. Un quatrième essai : le troisième (6 décembre, cinq passes avec la commande de passe) a fait changer le bélier, le
-   goulot par demi-passe, le combat en cour, le dragon et une douzaine de règles floues ; **ces valeurs-là n'ont pas
-   été rejouées**.
+1. Un cinquième essai. Le quatrième (6 décembre) a rejoué les valeurs du troisième : bélier, escalade et combat en
+   cour justes ; serpentine tombée en seize minutes et dragon trop fort, d'où le −1 du défenseur nombreux, le feu à
+   15 % et 25 %, deux lieux différents par passe et le scorpion à +2. **Ces dernières valeurs n'ont pas été
+   rejouées.** Maegor ne se prend pas en quatre heures : c'est voulu (la faim ou la parole), à dire au scénario.
 2. Que les pions suivent le niveau : une troupe sous terre ne doit se voir que dans la vue « Sous-sol ».
 3. Brancher le plan au serveur pour une nouvelle partie (le brouillard par camp s'applique déjà aux lieux).
 4. Verser ces règles dans le livret et dans la consigne de l'arbitre.

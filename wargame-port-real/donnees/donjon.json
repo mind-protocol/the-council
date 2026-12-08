@@ -56,7 +56,11 @@
           170,
           90
         ]
-      }
+      },
+      "connu_de": [
+        "noirs",
+        "verts"
+      ]
     },
     {
       "id": "entrepot",
@@ -190,6 +194,36 @@
       "niveau": "sous"
     },
     {
+      "id": "passage-maegor",
+      "nom": "Le passage dérobé de Maegor",
+      "genre": "passage",
+      "forme": {
+        "ligne": [
+          [
+            400,
+            410
+          ],
+          [
+            400,
+            350
+          ],
+          [
+            398,
+            290
+          ]
+        ]
+      },
+      "note": "derrière une tenture de Maegor, un homme de front",
+      "au_point": [
+        400,
+        380
+      ],
+      "connu_de": [
+        "verts",
+        "noirs"
+      ]
+    },
+    {
       "id": "maegor",
       "nom": "Maegor",
       "genre": "batiment",
@@ -244,24 +278,54 @@
       "au_point": [
         260,
         470
+      ],
+      "connu_de": [
+        "noirs",
+        "verts"
       ]
     },
     {
       "id": "escalier-sud",
       "nom": "Escalier de la courtine sud",
       "genre": "escalier",
-      "forme": { "rect": [520, 540, 30, 20] },
-      "etiquette": [535, 536],
-      "jetons": [535, 550],
+      "forme": {
+        "rect": [
+          520,
+          540,
+          30,
+          20
+        ]
+      },
+      "etiquette": [
+        535,
+        536
+      ],
+      "jetons": [
+        535,
+        550
+      ],
       "note": "descend du parapet sud vers la grande cour"
     },
     {
       "id": "echelles-sud",
       "nom": "Échelles de la courtine sud",
       "genre": "echelle",
-      "forme": { "rect": [400, 584, 40, 18] },
-      "etiquette": [420, 610],
-      "jetons": [420, 593],
+      "forme": {
+        "rect": [
+          400,
+          584,
+          40,
+          18
+        ]
+      },
+      "etiquette": [
+        420,
+        610
+      ],
+      "jetons": [
+        420,
+        593
+      ],
       "note": "dressées par les Lamarck, montées par les marins"
     },
     {
@@ -331,9 +395,10 @@
         211
       ],
       "sans_nom": true,
-      "note": "porte du haut murée de pierres et de terre",
+      "note": "porte du haut murée, rouverte au tour 73",
       "connu_de": [
-        "verts"
+        "verts",
+        "noirs"
       ]
     },
     {
@@ -435,7 +500,8 @@
       "connu_de": [
         "verts",
         "noirs"
-      ]
+      ],
+      "etat": "enfoncee"
     },
     {
       "id": "mur-nord",
@@ -898,7 +964,8 @@
           18
         ]
       },
-      "note": "du boyau aux caves de la tour de la Main"
+      "note": "du boyau aux caves de la tour de la Main",
+      "etat": "muree"
     },
     {
       "id": "porte-ferree",
@@ -915,7 +982,7 @@
       },
       "note": "ouvre sur les caves",
       "petite": true,
-      "etat": "ouverte"
+      "etat": "muree"
     },
     {
       "id": "escalier-main",

@@ -1,0 +1,388 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Levées (1), qui commande « La colonne de la porte de Fer » pour les noirs : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "noirs",
+  "tour": 35,
+  "bataille": {
+    "id": "rhaenyra-la-colonne-de-la-porte-de-fer",
+    "nom": "La colonne de la porte de Fer",
+    "chef": "le capitaine des Levées (1)",
+    "avec": "fer-levees",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "fer-levees",
+      "nom": "Levées (1)",
+      "type": "levees",
+      "joueur": "rhaenyra",
+      "effectif": 308,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 450,
+      "secteur": "quai-royal",
+      "lieu": "Le faubourg de Rosby — 300 m au nord-est de : La porte de Fer",
+      "posture": "en déroute, sortis du faubourg de Rosby en flammes vers le quai royal",
+      "a_bord_de": null,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "moral": 2,
+      "fatigue": 0,
+      "etat": "en déroute",
+      "fleches": 11,
+      "morts": 33,
+      "x": 4561,
+      "y": 1089
+    },
+    {
+      "id": "fer-archers",
+      "nom": "Archers (1)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 300,
+      "effectif_depart": 300,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "sur le rempart",
+      "engage": "tir",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "x": 3384,
+      "y": 612,
+      "sur_rempart": true,
+      "tour": "tours-la-porte-de-la-gadoue"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-vhagar",
+      "pion": "vhagar",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Vhagar",
+      "estimation": "Dragon monté — Le faubourg de Rosby — en vol au-dessus du faubourg de Rosby, après avoir brûlé les levées devant la porte de Fer",
+      "source": "vu par : Archers (1)",
+      "age": "4 heures",
+      "age_heures": 4,
+      "vu_au_tour": 33,
+      "certitude": "douteux",
+      "x": 4700,
+      "y": 2100,
+      "secteur": "faubourg-rosby"
+    },
+    {
+      "id": "obs-v2-coupe-jarrets-1",
+      "pion": "v2-coupe-jarrets-1",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets",
+      "estimation": "Coupe-jarrets : perdu de vue",
+      "source": "vu par : Archers (1)",
+      "age": "2 jours",
+      "age_heures": 52,
+      "vu_au_tour": 10,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v2-archers-2",
+      "pion": "v2-archers-2",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers : perdu de vue",
+      "source": "vu par : Levées (1)",
+      "age": "22 heures",
+      "age_heures": 22,
+      "vu_au_tour": 24,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 25,
+      "parti_au_tour": 25,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La porte de Fer est assez fixée. Laissez les Archers (1) seuls devant elle, hors de portée, trompes et torches en vue, pour continuer la feinte. Menez les Levées (1) par l'extérieur des murs, le long de la rive, jusqu'à la porte de la Gadoue, et présentez-vous au capitaine des Hommes d'armes : elles serviront de réserve pour tenir la porte de la Gadoue, le marché aux poissons et la grande cour pendant que ses troupes entrent dans Maegor. Arrivée attendue avant la nuit. — LIMITE : Aucune attaque contre la porte de Fer, aucune escalade. Pas de feu, pas de pillage en route ni dans les quartiers. Les archers ne s'approchent pas à portée du rempart. — DEVANT L'IMPRÉVU : Si une sortie forte vient de la porte de Fer avant le départ : les levées restent et couvrent le repli des archers dans le faubourg, puis partent. Si Vhagar paraît au-dessus de la colonne en marche : à couvert dans les maisons du faubourg ou contre le mur, puis reprendre la route. Si la route de la rive est barrée : revenir au faubourg de Rosby et me le faire dire. — COMPTE RENDU ATTENDU : Un cavalier à votre départ, un autre à votre arrivée à la porte de la Gadoue : effectifs, ce que vous avez vu en route, ce que font les archers verts de la porte de Fer.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "fer-levees",
+          "nom": "Levées (1)",
+          "type": "levees",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 4647,
+            "y": 2185,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "faubourg-rosby",
+              "nom": "Le faubourg de Rosby"
+            },
+            "repere": {
+              "nom": "La porte de Fer",
+              "distance_m": 283,
+              "distance_texte": "300 m",
+              "direction": "au nord-est"
+            },
+            "texte": "Le faubourg de Rosby — 300 m au nord-est de : La porte de Fer"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3384,
+          "y": 612,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La porte de Fer est assez fixée. Laissez les Archers (1) seuls devant elle, hors de portée, trompes et torches en vue, pour continuer la feinte. Menez les Levées (1) par l'extérieur des murs, le long de la rive, jusqu'à la porte de la Gadoue, et présentez-vous au capitaine des Hommes d'armes : elles serviront de réserve pour tenir la porte de la Gadoue, le marché aux poissons et la grande cour pendant que ses troupes entrent dans Maegor. Arrivée attendue avant la nuit.",
+        "condition": "Si une sortie forte vient de la porte de Fer avant le départ : les levées restent et couvrent le repli des archers dans le faubourg, puis partent. Si Vhagar paraît au-dessus de la colonne en marche : à couvert dans les maisons du faubourg ou contre le mur, puis reprendre la route. Si la route de la rive est barrée : revenir au faubourg de Rosby et me le faire dire.",
+        "suite": null,
+        "arret": "Aucune attaque contre la porte de Fer, aucune escalade. Pas de feu, pas de pillage en route ni dans les quartiers. Les archers ne s'approchent pas à portée du rempart.",
+        "roles": "",
+        "message": {
+          "mission": "La porte de Fer est assez fixée. Laissez les Archers (1) seuls devant elle, hors de portée, trompes et torches en vue, pour continuer la feinte. Menez les Levées (1) par l'extérieur des murs, le long de la rive, jusqu'à la porte de la Gadoue, et présentez-vous au capitaine des Hommes d'armes : elles serviront de réserve pour tenir la porte de la Gadoue, le marché aux poissons et la grande cour pendant que ses troupes entrent dans Maegor. Arrivée attendue avant la nuit.",
+          "limite": "Aucune attaque contre la porte de Fer, aucune escalade. Pas de feu, pas de pillage en route ni dans les quartiers. Les archers ne s'approchent pas à portée du rempart.",
+          "imprevu": "Si une sortie forte vient de la porte de Fer avant le départ : les levées restent et couvrent le repli des archers dans le faubourg, puis partent. Si Vhagar paraît au-dessus de la colonne en marche : à couvert dans les maisons du faubourg ou contre le mur, puis reprendre la route. Si la route de la rive est barrée : revenir au faubourg de Rosby et me le faire dire.",
+          "compte_rendu": "Un cavalier à votre départ, un autre à votre arrivée à la porte de la Gadoue : effectifs, ce que vous avez vu en route, ce que font les archers verts de la porte de Fer."
+        },
+        "bataille": {
+          "id": "rhaenyra-la-colonne-de-la-porte-de-fer",
+          "nom": "La colonne de la porte de Fer",
+          "chef": "le capitaine des Levées (1)",
+          "membres": [
+            {
+              "id": "fer-levees",
+              "nom": "Levées (1)"
+            },
+            {
+              "id": "fer-archers",
+              "nom": "Archers (1)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 27,
+      "parti_au_tour": 27,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Rien ne vous presse vers la Gadoue. D'abord, ralliez les Levées (1) au quai royal, à l'abri des hangars et sous la garde de Caraxès qui tourne au-dessus de vous ; elles ne repartent que remises en ordre. Les Archers (1) tiennent le quai royal avec elles. Dès que Vhagar a quitté le ciel du faubourg de Rosby, les Archers (1) vont éteindre le feu du faubourg de Rosby, rue par rue, sans combattre : ce feu est celui des Verts, et les habitants doivent voir que ce sont mes hommes qui le tuent. Une fois les Levées ralliées et le feu tenu, les Levées reprennent la route de la rive jusqu'à la porte de la Gadoue, comme écrit au tour 25. — LIMITE : Personne ne s'approche à portée du rempart de la porte de Fer. Aucune attaque, aucune escalade. Pas de feu, pas de pillage, pas de réquisition dans le faubourg. On n'éteint pas sous un dragon ennemi. — DEVANT L'IMPRÉVU : Si Vhagar revient bas sur le faubourg ou le quai : tout le monde à couvert sous les hangars et contre les murs, on reprend ensuite. Si la garnison de Fer sort : les Archers tirent une volée et se replient au quai royal, les Levées ne s'en mêlent pas. Si les Levées ne se rallient pas avant la nuit : gardez-les au quai royal et dites-le-moi. — COMPTE RENDU ATTENDU : Un cavalier à la fin de l'heure : état des Levées (ralliées ou non, combien), où en est le feu de Rosby, où est Vhagar, ce que font les archers verts de Fer. Cherchez-moi en l'air au-dessus de la courtine sud du Donjon Rouge, ou à défaut au port.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "fer-levees",
+          "nom": "Levées (1)",
+          "type": "levees",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 4561,
+            "y": 1089,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "quai-royal",
+              "nom": "Le quai royal"
+            },
+            "repere": {
+              "nom": "Le quai royal",
+              "distance_m": 64,
+              "distance_texte": "60 m",
+              "direction": "au sud"
+            },
+            "texte": "Le quai royal — 60 m au sud de : Le quai royal"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 4572,
+          "y": 1152,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "quai-royal",
+            "nom": "Le quai royal"
+          },
+          "repere": {
+            "nom": "Le quai royal",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le quai royal — Le quai royal"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Rien ne vous presse vers la Gadoue. D'abord, ralliez les Levées (1) au quai royal, à l'abri des hangars et sous la garde de Caraxès qui tourne au-dessus de vous ; elles ne repartent que remises en ordre. Les Archers (1) tiennent le quai royal avec elles. Dès que Vhagar a quitté le ciel du faubourg de Rosby, les Archers (1) vont éteindre le feu du faubourg de Rosby, rue par rue, sans combattre : ce feu est celui des Verts, et les habitants doivent voir que ce sont mes hommes qui le tuent. Une fois les Levées ralliées et le feu tenu, les Levées reprennent la route de la rive jusqu'à la porte de la Gadoue, comme écrit au tour 25.",
+        "condition": "Si Vhagar revient bas sur le faubourg ou le quai : tout le monde à couvert sous les hangars et contre les murs, on reprend ensuite. Si la garnison de Fer sort : les Archers tirent une volée et se replient au quai royal, les Levées ne s'en mêlent pas. Si les Levées ne se rallient pas avant la nuit : gardez-les au quai royal et dites-le-moi.",
+        "suite": null,
+        "arret": "Personne ne s'approche à portée du rempart de la porte de Fer. Aucune attaque, aucune escalade. Pas de feu, pas de pillage, pas de réquisition dans le faubourg. On n'éteint pas sous un dragon ennemi.",
+        "roles": "",
+        "message": {
+          "mission": "Rien ne vous presse vers la Gadoue. D'abord, ralliez les Levées (1) au quai royal, à l'abri des hangars et sous la garde de Caraxès qui tourne au-dessus de vous ; elles ne repartent que remises en ordre. Les Archers (1) tiennent le quai royal avec elles. Dès que Vhagar a quitté le ciel du faubourg de Rosby, les Archers (1) vont éteindre le feu du faubourg de Rosby, rue par rue, sans combattre : ce feu est celui des Verts, et les habitants doivent voir que ce sont mes hommes qui le tuent. Une fois les Levées ralliées et le feu tenu, les Levées reprennent la route de la rive jusqu'à la porte de la Gadoue, comme écrit au tour 25.",
+          "limite": "Personne ne s'approche à portée du rempart de la porte de Fer. Aucune attaque, aucune escalade. Pas de feu, pas de pillage, pas de réquisition dans le faubourg. On n'éteint pas sous un dragon ennemi.",
+          "imprevu": "Si Vhagar revient bas sur le faubourg ou le quai : tout le monde à couvert sous les hangars et contre les murs, on reprend ensuite. Si la garnison de Fer sort : les Archers tirent une volée et se replient au quai royal, les Levées ne s'en mêlent pas. Si les Levées ne se rallient pas avant la nuit : gardez-les au quai royal et dites-le-moi.",
+          "compte_rendu": "Un cavalier à la fin de l'heure : état des Levées (ralliées ou non, combien), où en est le feu de Rosby, où est Vhagar, ce que font les archers verts de Fer. Cherchez-moi en l'air au-dessus de la courtine sud du Donjon Rouge, ou à défaut au port."
+        },
+        "bataille": {
+          "id": "rhaenyra-la-colonne-de-la-porte-de-fer",
+          "nom": "La colonne de la porte de Fer",
+          "chef": "le capitaine des Levées (1)",
+          "membres": [
+            {
+              "id": "fer-levees",
+              "nom": "Levées (1)"
+            },
+            {
+              "id": "fer-archers",
+              "nom": "Archers (1)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 30,
+      "parti_au_tour": 29,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Mission changée pour les Archers (1) : partez maintenant par la rive, hors des murs (quai royal, quai aux poissons, bureau du port), jusqu'à la porte de la Gadoue, et présentez-vous au capitaine des Hommes d'armes : vous tiendrez la porte et son rempart avec lui pour qu'il puisse porter ses hommes d'armes au Pont-levis de Maegor. Cela compte plus cette nuit que l'incendie de Rosby. Les Levées (1) restent au quai royal à se rallier sous les hangars ; ralliées, elles reprennent l'extinction de Rosby par le côté est, hors de portée de la porte de Fer, si Vhagar a quitté ce ciel. — LIMITE : Personne à portée du rempart de la porte de Fer. Aucune attaque. Pas de feu, pas de pillage, pas de réquisition. On n'éteint pas sous un dragon ennemi. Les archers n'entrent pas au château : la porte de la Gadoue et son rempart, rien de plus. — DEVANT L'IMPRÉVU : Si Vhagar descend sur la colonne en route : à couvert contre le mur ou sous les hangars, puis reprendre la route. Si la route de la rive est barrée : revenir au quai royal et me le faire dire. Si la foule du Donjon Rouge vient à la porte de la Gadoue : tenir la porte fermée, tirer seulement si elle force. — COMPTE RENDU ATTENDU : Un cavalier à l'arrivée des archers à la porte de la Gadoue : effectifs, volées restantes, ce qu'ils ont vu en route ; l'état des Levées et de Rosby. Je suis en l'air au-dessus du marché aux poissons.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "fer-levees",
+          "nom": "Levées (1)",
+          "type": "levees",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 4561,
+            "y": 1089,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "quai-royal",
+              "nom": "Le quai royal"
+            },
+            "repere": {
+              "nom": "Le quai royal",
+              "distance_m": 64,
+              "distance_texte": "60 m",
+              "direction": "au sud"
+            },
+            "texte": "Le quai royal — 60 m au sud de : Le quai royal"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3384,
+          "y": 612,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Mission changée pour les Archers (1) : partez maintenant par la rive, hors des murs (quai royal, quai aux poissons, bureau du port), jusqu'à la porte de la Gadoue, et présentez-vous au capitaine des Hommes d'armes : vous tiendrez la porte et son rempart avec lui pour qu'il puisse porter ses hommes d'armes au Pont-levis de Maegor. Cela compte plus cette nuit que l'incendie de Rosby. Les Levées (1) restent au quai royal à se rallier sous les hangars ; ralliées, elles reprennent l'extinction de Rosby par le côté est, hors de portée de la porte de Fer, si Vhagar a quitté ce ciel.",
+        "condition": "Si Vhagar descend sur la colonne en route : à couvert contre le mur ou sous les hangars, puis reprendre la route. Si la route de la rive est barrée : revenir au quai royal et me le faire dire. Si la foule du Donjon Rouge vient à la porte de la Gadoue : tenir la porte fermée, tirer seulement si elle force.",
+        "suite": null,
+        "arret": "Personne à portée du rempart de la porte de Fer. Aucune attaque. Pas de feu, pas de pillage, pas de réquisition. On n'éteint pas sous un dragon ennemi. Les archers n'entrent pas au château : la porte de la Gadoue et son rempart, rien de plus.",
+        "roles": "",
+        "message": {
+          "mission": "Mission changée pour les Archers (1) : partez maintenant par la rive, hors des murs (quai royal, quai aux poissons, bureau du port), jusqu'à la porte de la Gadoue, et présentez-vous au capitaine des Hommes d'armes : vous tiendrez la porte et son rempart avec lui pour qu'il puisse porter ses hommes d'armes au Pont-levis de Maegor. Cela compte plus cette nuit que l'incendie de Rosby. Les Levées (1) restent au quai royal à se rallier sous les hangars ; ralliées, elles reprennent l'extinction de Rosby par le côté est, hors de portée de la porte de Fer, si Vhagar a quitté ce ciel.",
+          "limite": "Personne à portée du rempart de la porte de Fer. Aucune attaque. Pas de feu, pas de pillage, pas de réquisition. On n'éteint pas sous un dragon ennemi. Les archers n'entrent pas au château : la porte de la Gadoue et son rempart, rien de plus.",
+          "imprevu": "Si Vhagar descend sur la colonne en route : à couvert contre le mur ou sous les hangars, puis reprendre la route. Si la route de la rive est barrée : revenir au quai royal et me le faire dire. Si la foule du Donjon Rouge vient à la porte de la Gadoue : tenir la porte fermée, tirer seulement si elle force.",
+          "compte_rendu": "Un cavalier à l'arrivée des archers à la porte de la Gadoue : effectifs, volées restantes, ce qu'ils ont vu en route ; l'état des Levées et de Rosby. Je suis en l'air au-dessus du marché aux poissons."
+        },
+        "bataille": {
+          "id": "rhaenyra-la-colonne-de-la-porte-de-fer",
+          "nom": "La colonne de la porte de Fer",
+          "chef": "le capitaine des Levées (1)",
+          "membres": [
+            {
+              "id": "fer-levees",
+              "nom": "Levées (1)"
+            },
+            {
+              "id": "fer-archers",
+              "nom": "Archers (1)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Rhaenyra Targaryen",
+    "dernier_lieu_connu": "Le marché aux poissons"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 35
+  }
+}

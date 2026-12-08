@@ -1,0 +1,407 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 24,
+  "phase": "assaut",
+  "moment": "Quatrième jour, septième heure du jour",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-07T01:25:11.912Z",
+  "avertissements": [
+    "L'ordre 2 ne désigne aucun lieu."
+  ],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 2460,
+          "y": 3600,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La ferme des Clos",
+            "id": "ferme-clos",
+            "distance_m": 566,
+            "distance_texte": "550 m",
+            "direction": "au sud"
+          },
+          "texte": "La plaine du nord — 550 m au sud de : La ferme des Clos"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "se-porter",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 5300,
+        "y": -200,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "embouchure",
+          "nom": "L'embouchure de la Néra"
+        },
+        "repere": {
+          "nom": "Le quai aux poissons",
+          "distance_m": 1042,
+          "distance_texte": "1,0 km",
+          "direction": "au sud-est"
+        },
+        "texte": "L'embouchure de la Néra — 1,0 km au sud-est de : Le quai aux poissons"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 4744,
+        "duree_h": 0.04,
+        "distance_texte": "4,7 km",
+        "duree_texte": "3 min",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 2460,
+          "y": 3600,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La ferme des Clos",
+            "id": "ferme-clos",
+            "distance_m": 566,
+            "distance_texte": "550 m",
+            "direction": "au sud"
+          },
+          "texte": "La plaine du nord — 550 m au sud de : La ferme des Clos"
+        },
+        "arrivee": {
+          "x": 5300,
+          "y": -200,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 1042,
+            "distance_texte": "1,0 km",
+            "direction": "au sud-est"
+          },
+          "texte": "L'embouchure de la Néra — 1,0 km au sud-est de : Le quai aux poissons"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [2460, 3600], [5300, -200]
+        ]
+      },
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "Rejoindre Voleur-de-Moutons, puis partir en chasse de Vhagar avec lui, en quadrillant partout",
+      "condition": "",
+      "suite": {
+        "verbe": "chasser-dragon",
+        "lieu": null,
+        "si": "Voleur-de-Moutons rejoint"
+      },
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": {
+        "mode": "messager",
+        "porteur": "barque",
+        "depart": {
+          "x": 5199,
+          "y": -235
+        },
+        "distance_m": 4713,
+        "duree_h": 0.79,
+        "distance_texte": "4,7 km",
+        "duree_texte": "47 min",
+        "dans_le_tour": true,
+        "texte": "par barque, depuis le chef (avec Syrax)",
+        "points": [
+          [5199, -235], [2460, 3600]
+        ]
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "voleur-de-moutons",
+        "nom": "Voleur-de-Moutons",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Orties",
+        "position": {
+          "x": 5185,
+          "y": -251,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 1015,
+            "distance_texte": "1,0 km",
+            "direction": "au sud-est"
+          },
+          "texte": "L'embouchure de la Néra — 1,0 km au sud-est de : Le quai aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "chasser-dragon",
+        "libelle": "Chasser un dragon adverse",
+        "libre": false,
+        "lourd": true
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "quand Caraxès l'a rejoint",
+      "but": "Chasser Vhagar avec Caraxès, en quadrillant partout",
+      "condition": "",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "sous la main du chef : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Rhaenyra Targaryen",
+        "position": {
+          "x": 5199,
+          "y": -235,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 1009,
+            "distance_texte": "1,0 km",
+            "direction": "au sud-est"
+          },
+          "texte": "L'embouchure de la Néra — 1,0 km au sud-est de : Le quai aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "se-poser",
+        "libelle": "Se poser",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2400,
+        "y": 3650,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La ferme des Clos",
+          "id": "ferme-clos",
+          "distance_m": 508,
+          "distance_texte": "500 m",
+          "direction": "au sud"
+        },
+        "texte": "La plaine du nord — 500 m au sud de : La ferme des Clos"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 4788,
+        "duree_h": 0.04,
+        "distance_texte": "4,8 km",
+        "duree_texte": "3 min",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 5199,
+          "y": -235,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 1009,
+            "distance_texte": "1,0 km",
+            "direction": "au sud-est"
+          },
+          "texte": "L'embouchure de la Néra — 1,0 km au sud-est de : Le quai aux poissons"
+        },
+        "arrivee": {
+          "x": 2400,
+          "y": 3650,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La ferme des Clos",
+            "id": "ferme-clos",
+            "distance_m": 508,
+            "distance_texte": "500 m",
+            "direction": "au sud"
+          },
+          "texte": "La plaine du nord — 500 m au sud de : La ferme des Clos"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [5199, -235], [2400, 3650]
+        ]
+      },
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "Revenir au poste du nord-ouest",
+      "condition": "",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "le chef en personne : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "n2-archers-1",
+        "nom": "Archers (1)",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3180,
+          "y": 4200,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "Hauteborne",
+            "id": "hauteborne",
+            "distance_m": 148,
+            "distance_texte": "150 m",
+            "direction": "au sud"
+          },
+          "texte": "La plaine du nord — 150 m au sud de : Hauteborne"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2460,
+        "y": 3600,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La ferme des Clos",
+          "id": "ferme-clos",
+          "distance_m": 566,
+          "distance_texte": "550 m",
+          "direction": "au sud"
+        },
+        "texte": "La plaine du nord — 550 m au sud de : La ferme des Clos"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Rejoignez les dragons au poste du nord-ouest, entre la Vieille Porte et la porte des Dragons.",
+      "condition": "",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "message": {
+        "mission": "Rejoignez les dragons au poste du nord-ouest, entre la Vieille Porte et la porte des Dragons.",
+        "limite": "",
+        "imprevu": "",
+        "compte_rendu": ""
+      },
+      "bataille": {
+        "id": "rhaenyra-tir",
+        "nom": "Le tir",
+        "chef": "le capitaine des Archers (1)",
+        "membres": [
+          {
+            "id": "n2-archers-1",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "n2-archers-2",
+            "nom": "Archers (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

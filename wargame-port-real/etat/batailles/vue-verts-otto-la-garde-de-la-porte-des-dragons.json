@@ -1,0 +1,420 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Manteaux d'or (Guet), qui commande « La garde de la porte des Dragons » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 12,
+  "bataille": {
+    "id": "otto-la-garde-de-la-porte-des-dragons",
+    "nom": "La garde de la porte des Dragons",
+    "chef": "le capitaine des Manteaux d'or (Guet)",
+    "avec": "dragons-guet",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "dragons-guet",
+      "nom": "Manteaux d'or (Guet) (3)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 300,
+      "effectif_depart": 300,
+      "x": 3159,
+      "y": 2825,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — 100 m au sud-est de : Le carrefour du Dragon-Tombé",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      }
+    },
+    {
+      "id": "dragons-milice",
+      "nom": "Milice urbaine (1)",
+      "type": "milice-urbaine",
+      "joueur": "otto",
+      "effectif": 360,
+      "effectif_depart": 400,
+      "secteur": "rue-acier",
+      "lieu": "La rue d'Acier — La place des Charbons",
+      "posture": "au repos",
+      "a_bord_de": null,
+      "moral": 3,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 7,
+      "morts": 5,
+      "x": 2367,
+      "y": 1355
+    },
+    {
+      "id": "dragons-scorpions",
+      "nom": "Batterie de scorpions (4)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 2,
+      "x": 3160,
+      "y": 2870,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — 90 m au sud-est de : Le carrefour du Dragon-Tombé",
+      "posture": "guette le ciel",
+      "a_bord_de": null,
+      "effectif": 8,
+      "effectif_depart": 8,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "dragons-macons",
+      "nom": "Maçons et charpentiers (3)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 150,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "x": 3144,
+      "y": 3012,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — 100 m au sud-est de : Le carrefour du Dragon-Tombé",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 2,
+      "sur_rempart": true,
+      "tour": "tours-la-porte-des-dragons",
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté — Les baraques du gué — couvre par le tir",
+      "source": "vu par : Milice urbaine (1)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1695,
+      "y": 525,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté — Les baraques du gué — couvre par le tir",
+      "source": "vu par : Milice urbaine (1)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1694,
+      "y": 480,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-1",
+      "pion": "n2-hommes-d-armes-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes — peut-être 300 hommes — Les baraques du gué — au pied de la porte du Roi enfoncée",
+      "source": "vu par : Milice urbaine (1)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1895,
+      "y": 640,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-2",
+      "pion": "n2-hommes-d-armes-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes — peut-être 400 hommes — Les baraques du gué — en déroute, brûlé par Vhagar, reflue vers le camp",
+      "source": "vu par : Milice urbaine (1)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1500,
+      "y": 420,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-archers-1",
+      "pion": "n2-archers-1",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers — peut-être 300 hommes — Les baraques du gué — ralliés sous la reine, derrière les levées",
+      "source": "vu par : Milice urbaine (1)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1739,
+      "y": 492,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-levees-1",
+      "pion": "n2-levees-1",
+      "pion_type": "levees",
+      "genre": "troupe",
+      "titre": "Levées",
+      "estimation": "Levées — peut-être 500 hommes — Les baraques du gué — ébranlées, reculées vers la réserve",
+      "source": "vu par : Milice urbaine (1)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1620,
+      "y": 420,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-train-1",
+      "pion": "n2-train-1",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages",
+      "estimation": "Train de bagages — peut-être 50 hommes — Les baraques du gué — en rangs, arrivée",
+      "source": "vu par : Milice urbaine (1)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1519,
+      "y": 492,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-archers-2",
+      "pion": "n2-archers-2",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers — peut-être 350 hommes — Les baraques du gué — ébranlés, reculés derrière les levées",
+      "source": "vu par : Milice urbaine (1)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1808,
+      "y": 484,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-trebuchet-1",
+      "pion": "n2-trebuchet-1",
+      "pion_type": "trebuchet",
+      "genre": "engin",
+      "titre": "Trébuchet",
+      "estimation": "Trébuchet — Les baraques du gué — trébuchet monté",
+      "source": "vu par : Milice urbaine (1)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1679,
+      "y": 402,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-levees-2",
+      "pion": "n2-levees-2",
+      "pion_type": "levees",
+      "genre": "troupe",
+      "titre": "Levées",
+      "estimation": "Levées — peut-être 550 hommes — Les baraques du gué — ébranlées, reculées vers la réserve",
+      "source": "vu par : Milice urbaine (1)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1600,
+      "y": 470,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-3",
+      "pion": "n2-hommes-d-armes-3",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes — peut-être 400 hommes — Les baraques du gué — en réserve à 150 m de la porte du Roi",
+      "source": "vu par : Milice urbaine (1)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1820,
+      "y": 590,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-escadre-1",
+      "pion": "n2-escadre-1",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 10 nefs — La baie de la Néra — en panne",
+      "source": "vu par : Manteaux d'or (Guet) (3)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 4972,
+      "y": 1152,
+      "secteur": "baie"
+    },
+    {
+      "id": "obs-n2-septons-3",
+      "pion": "n2-septons-3",
+      "pion_type": "septons",
+      "genre": "troupe",
+      "titre": "Septons et prêcheurs (3)",
+      "estimation": "Septons et prêcheurs — environ 20 hommes — La porte du Roi — en rangs, arrivée",
+      "source": "au contact : Milice urbaine (1)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1979,
+      "y": 896,
+      "secteur": "porte-roi"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 5,
+      "parti_au_tour": 5,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Tenir la porte des Dragons et son mur. Votre milice reste à la porte du Roi, sous la réserve. Attention : des coupe-jarrets ont ouvert la Vieille Porte, à l'ouest de chez vous. L'ennemi peut venir par l'intérieur, le long du mur du sud. Gardez-vous aussi de ce côté, et faites tourner la barricade du Dragon-Tombé face à l'ouest si nécessaire. — LIMITE : Ne pas ouvrir la porte, ne pas sortir. Ne pas marcher sur la Vieille Porte : la réserve s'en charge. — DEVANT L'IMPRÉVU : Si l'ennemi arrive par l'intérieur en force : tenez la barricade du Dragon-Tombé et la tour de la porte. Si un dragon passe, tout le monde à couvert et seuls les scorpions tirent. — COMPTE RENDU ATTENDU : À l'arrivée de cette lettre : ce que vous voyez vers la Vieille Porte. Ensuite, à chaque alerte.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "dragons-guet",
+          "nom": "Manteaux d'or (Guet) (3)",
+          "type": "manteaux-d-or",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3159,
+            "y": 2825,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "porte-dragons",
+              "nom": "La porte des Dragons"
+            },
+            "repere": {
+              "nom": "Le carrefour du Dragon-Tombé",
+              "id": "dragon-tombe",
+              "distance_m": 118,
+              "distance_texte": "100 m",
+              "direction": "au sud-est"
+            },
+            "texte": "La porte des Dragons — 100 m au sud-est de : Le carrefour du Dragon-Tombé"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3144,
+          "y": 3012,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Tenir la porte des Dragons et son mur. Votre milice reste à la porte du Roi, sous la réserve. Attention : des coupe-jarrets ont ouvert la Vieille Porte, à l'ouest de chez vous. L'ennemi peut venir par l'intérieur, le long du mur du sud. Gardez-vous aussi de ce côté, et faites tourner la barricade du Dragon-Tombé face à l'ouest si nécessaire.",
+        "condition": "Si l'ennemi arrive par l'intérieur en force : tenez la barricade du Dragon-Tombé et la tour de la porte. Si un dragon passe, tout le monde à couvert et seuls les scorpions tirent.",
+        "suite": null,
+        "arret": "Ne pas ouvrir la porte, ne pas sortir. Ne pas marcher sur la Vieille Porte : la réserve s'en charge.",
+        "roles": "",
+        "message": {
+          "mission": "Tenir la porte des Dragons et son mur. Votre milice reste à la porte du Roi, sous la réserve. Attention : des coupe-jarrets ont ouvert la Vieille Porte, à l'ouest de chez vous. L'ennemi peut venir par l'intérieur, le long du mur du sud. Gardez-vous aussi de ce côté, et faites tourner la barricade du Dragon-Tombé face à l'ouest si nécessaire.",
+          "limite": "Ne pas ouvrir la porte, ne pas sortir. Ne pas marcher sur la Vieille Porte : la réserve s'en charge.",
+          "imprevu": "Si l'ennemi arrive par l'intérieur en force : tenez la barricade du Dragon-Tombé et la tour de la porte. Si un dragon passe, tout le monde à couvert et seuls les scorpions tirent.",
+          "compte_rendu": "À l'arrivée de cette lettre : ce que vous voyez vers la Vieille Porte. Ensuite, à chaque alerte."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-porte-des-dragons",
+          "nom": "La garde de la porte des Dragons",
+          "chef": "le capitaine des Manteaux d'or (Guet)",
+          "membres": [
+            {
+              "id": "dragons-guet",
+              "nom": "Manteaux d'or (Guet) (3)"
+            },
+            {
+              "id": "dragons-scorpions",
+              "nom": "Batterie de scorpions (4)"
+            },
+            {
+              "id": "dragons-macons",
+              "nom": "Maçons et charpentiers (3)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "dragons-milice",
+              "nom": "Milice urbaine (1)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 12
+  }
+}

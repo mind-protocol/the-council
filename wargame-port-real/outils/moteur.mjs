@@ -8,11 +8,13 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { chargerSol, recalerSol, direGlissement } from './sol.mjs';
 
 export const RACINE = process.env.WARGAME_RACINE || path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 export const ESSAI = process.argv.includes('--essai');
 const abs = (rel) => path.join(RACINE, rel);
 export const lire = (rel) => JSON.parse(fs.readFileSync(abs(rel), 'utf8'));
+export const lireLignes = (rel) => { try { return fs.readFileSync(abs(rel), 'utf8').split(/\r?\n/).filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; } };
 export const lireOuNul = (rel) => { try { return lire(rel); } catch { return null; } };
 export const ecrire = (rel, o) => { if (!ESSAI) { fs.mkdirSync(path.dirname(abs(rel)), { recursive: true }); fs.writeFileSync(abs(rel), JSON.stringify(o, null, 2) + '\n'); } };
 const ajouter = (rel, o) => { if (!ESSAI) { fs.mkdirSync(path.dirname(abs(rel)), { recursive: true }); fs.appendFileSync(abs(rel), JSON.stringify(o) + '\n'); } };
@@ -74,7 +76,7 @@ function assurer(j) {
   const v = j.verite;
   for (const p of v.pions) {
     const f = fiche(j, p);
-    if (f.famille === 'troupes' || f.famille === 'defenses') {
+    if (['troupes', 'defenses', 'engins', 'soutiens'].includes(f.famille)) {   // engins et soutiens (types de la seconde partie) se tiennent comme des troupes
       if (p.effectif === undefined && p.engins !== undefined) p.effectif = p.engins * (f.servants_par_engin || 4);
       if (p.effectif_depart === undefined) p.effectif_depart = p.effectif;
       if (p.moral === undefined) p.moral = f.moral ?? 6;
@@ -121,8 +123,12 @@ export const changer = (j, texte) => { j.changements.push(texte); };
 export const ensuite = (j, texte) => { j.suite.push(texte); };
 
 // Écrit la vérité, le journal des calculs, et affiche tout.
+// Avant d'écrire : aucune troupe dans l'eau, aucune nef à terre (outils/sol.mjs). Le pion fautif glisse au plus près.
+export function verifierSol(j) {
+  try { for (const g of recalerSol(j.verite?.pions, chargerSol(RACINE), (t) => famille(j, t))) j.changements.push('sol — ' + direGlissement(g)); } catch { /* la vérification ne doit jamais empêcher un outil d'écrire */ }
+}
 export function conclure(j, commande, { ecrireVerite = true } = {}) {
-  if (ecrireVerite) ecrire('etat/verite.json', j.verite);
+  if (ecrireVerite) { verifierSol(j); ecrire('etat/verite.json', j.verite); }
   ajouter('mj/calculs.jsonl', { quand: new Date().toISOString(), tour: j.tour, commande, lignes: j.lignes, des: j.des, changements: j.changements, suite: j.suite });
   const sortie = [...j.lignes];
   if (j.changements.length) sortie.push('', ESSAI ? 'CHANGERAIT (essai, rien d\'écrit) :' : 'ÉCRIT DANS LA VÉRITÉ :', ...j.changements.map((c) => '  · ' + c));

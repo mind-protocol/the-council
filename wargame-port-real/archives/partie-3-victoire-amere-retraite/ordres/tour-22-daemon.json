@@ -1,0 +1,568 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 22,
+  "phase": "assaut",
+  "moment": "Deuxième jour, neuvième heure du jour — une heure",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-07T21:08:20.717Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 3650,
+          "y": 450,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'amont",
+            "distance_m": 205,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le port et ses hangars — 200 m à l'est de : Le quai d'amont"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "Se tenir en réserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3600,
+        "y": 500,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'amont",
+          "distance_m": 185,
+          "distance_texte": "200 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le port et ses hangars — 200 m au nord-est de : Le quai d'amont"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine (tours 16 et 19) : rester haut au-dessus du port, près de Syrax et de Fumée-des-Mers. Pas de passe sur la grande cour, car Vhagar vole encore à moins d'une lieue (porte du Lion), et le Guet et la milice sont déjà en déroute hors du château.",
+      "condition": "Si un scorpion me touche, monter plus haut, au-dessus du fleuve. Si Vhagar vient seul vers le port, le tenir à distance au-dessus de l'eau sans corps à corps tant que Syrax n'est pas en l'air.",
+      "suite": null,
+      "arret": "Ne jamais engager Vhagar à moins de trois dragons. Pas de flamme sur la ville.",
+      "roles": "Caraxès seul, haut, hors de portée des scorpions des cours et du quartier de la mer.",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "fer-sapeurs",
+        "nom": "Sapeurs",
+        "type": "sapeurs",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3511,
+          "y": 1193,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 85,
+            "distance_texte": "80 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 80 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "saper",
+        "libelle": "Saper un mur ou une porte",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3510,
+        "y": 1148,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 109,
+          "distance_texte": "100 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le Donjon Rouge — Pont-levis de Maegor",
+        "chateau": "pont-maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine (tour 21) : saper le Pont-levis de Maegor à couvert des mantelets, trois heures au même endroit, jusqu'à la brèche. Brèche faite : on la tient, personne n'entre dans Maegor.",
+      "condition": "Si le grand dragon vert passe : sous les mantelets contre le mur, on reprend dès qu'il s'éloigne, sans quitter la place. Si la grande cour tombe et que le Guet arrive sur le pont : repli derrière les Hommes d'armes (1) vers l'Escalier de la courtine sud, puis au Pied de la courtine sud. Pas de feu.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "gadoue-garde",
+        "nom": "Garde de maison",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3510,
+          "y": 1148,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 109,
+            "distance_texte": "100 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Donjon Rouge — 100 m au sud-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "se-reposer",
+        "libelle": "Se reposer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3523,
+        "y": 1067,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 180,
+          "distance_texte": "200 m",
+          "direction": "au nord"
+        },
+        "texte": "Le marché aux poissons — Courtine sud",
+        "chateau": "courtine-sud"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine : la garde, épuisée, est relevée au pied du pont par les Hommes d'armes (1) frais et se refait sur la Courtine sud, à 80 m du pont, réserve de dernier recours.",
+      "condition": "Si le Guet perce la grande cour vers le pont ou les sapeurs : redescendre tenir le pied du pont avec les Hommes d'armes (1). Si Maegor abaisse le pont ou montre un drapeau blanc : cesser tout tir, ne pas entrer.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "gadoue-arbal",
+        "nom": "Arbalétriers",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3523,
+          "y": 1067,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 180,
+            "distance_texte": "200 m",
+            "direction": "au nord"
+          },
+          "texte": "Le marché aux poissons — 200 m au nord de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "couvrir",
+        "libelle": "Couvrir par le tir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3587,
+        "y": 1194,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 158,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — Seconde porte",
+        "chateau": "seconde-porte"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise sur l'ordre reçu (qui disait tirer sur Maegor) : Guet (6), Guet (7) et une milice d'environ 400, soit près de 900 hommes, entrent par la barbacane contre la grande cour tenue par 600 hommes fatigués. Je tire d'abord sur ce qui sort de la Seconde porte vers la grande cour, pour que la cour tienne et que la sape continue.",
+      "condition": "Si personne ne paraît à la Seconde porte ni dans la grande cour : tirer sur les fenêtres et les créneaux de Maegor au-dessus des sapeurs, comme la reine l'a ordonné. Ne jamais tirer sur une personne de la famille royale ; cesser le tir si Maegor montre un drapeau blanc. Les carreaux sont à ménager (six tours) : on recharge un tour sur deux.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "fer-levees",
+        "nom": "Levées (1)",
+        "type": "levees",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4647,
+          "y": 2185,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 283,
+            "distance_texte": "300 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg de Rosby — 300 m au nord-est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4647,
+        "y": 2185,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-rosby",
+          "nom": "Le faubourg de Rosby"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 283,
+          "distance_texte": "300 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le faubourg de Rosby — 300 m au nord-est de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine reçu au tour 19 : fixer la garnison de la porte de Fer hors de portée, échelles, torches et trompes en vue, sans entrer ni assaillir, pour qu'elle n'envoie personne vers le château.",
+      "condition": "À la seconde heure, si la première a mal tourné (sortie forte, dragon) : rester au repli de 4800,2350 et ne revenir qu'une fois la porte refermée et le ciel vide.",
+      "suite": null,
+      "arret": "Personne n'escalade, n'entre dans la ville ni n'assaille le rempart. Pas de feu. Si Vhagar paraît ou si une sortie trop forte arrive : repli à l'abri des maisons du faubourg vers 4800,2350, puis retour à 250 m quand le danger est passé.",
+      "roles": "Levées (1) : tenir en ligne à 250 m de la porte, hors de portée, échelles et torches montrées, trompes de temps en temps. Archers (1) : tenir à 400 m derrière les levées, NE PAS TIRER sur le rempart ; garder les 5 dernières volées pour repousser une sortie seulement.",
+      "bataille": {
+        "id": "rhaenyra-la-colonne-de-la-porte-de-fer",
+        "nom": "La colonne de la porte de Fer",
+        "chef": "le capitaine des Levées (1)",
+        "membres": [
+          {
+            "id": "fer-levees",
+            "nom": "Levées (1)"
+          },
+          {
+            "id": "fer-archers",
+            "nom": "Archers (1)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "nord-levees",
+        "nom": "Levées (2)",
+        "type": "levees",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1844,
+          "y": 2784,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-vieille",
+            "nom": "La Vieille Porte"
+          },
+          "repere": {
+            "nom": "La Vieille Porte",
+            "distance_m": 92,
+            "distance_texte": "90 m",
+            "direction": "à l'est"
+          },
+          "texte": "La Vieille Porte — 90 m à l'est de : La Vieille Porte"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1844,
+        "y": 2784,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-vieille",
+          "nom": "La Vieille Porte"
+        },
+        "repere": {
+          "nom": "La Vieille Porte",
+          "distance_m": 92,
+          "distance_texte": "90 m",
+          "direction": "à l'est"
+        },
+        "texte": "La Vieille Porte — 90 m à l'est de : La Vieille Porte"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine reçu au tour 17 : garder la Vieille Porte fermée pour elle, avec sa voûte, son rempart et ses abords, comme seconde entrée et quartier ami. Les archers gardent la feinte devant la porte des Dragons, hors de portée de la batterie.",
+      "condition": "",
+      "suite": null,
+      "arret": "Ni feu ni pillage : un pillard est pendu. On ne se bat pas contre Vhagar. Si une troupe réglée vient en force contre la Vieille Porte et que le rempart ne peut pas tenir, les levées ressortent en ordre, referment si possible et rejoignent les archers.",
+      "roles": "Les Levées (2) tiennent le rempart et la voûte de la Vieille Porte, porte barrée, et ne s'enfoncent pas au-delà des Tavernes-Basses. Les Archers (2) restent à (3300,3470), à plus de 400 m de la batterie du faubourg royal. Ils entretiennent les feux et sonnent les trompes, sans tirer et sans approcher.",
+      "bataille": {
+        "id": "rhaenyra-la-feinte-de-la-porte-des-dragons",
+        "nom": "La feinte de la porte des Dragons",
+        "chef": "le capitaine des Levées",
+        "membres": [
+          {
+            "id": "nord-levees",
+            "nom": "Levées (2)"
+          },
+          {
+            "id": "nord-eclaireurs",
+            "nom": "Éclaireurs à cheval"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "nord-archers",
+            "nom": "Archers (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "nord-eclaireurs",
+        "nom": "Éclaireurs à cheval",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "",
+        "position": {
+          "x": 1624,
+          "y": 2784,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "abords-vieille-porte",
+            "nom": "Les abords de la Vieille Porte"
+          },
+          "repere": {
+            "nom": "La Vieille Porte",
+            "distance_m": 128,
+            "distance_texte": "150 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Les abords de la Vieille Porte — 150 m à l'ouest de : La Vieille Porte"
+        }
+      },
+      "verbe": {
+        "id": "surveiller-route",
+        "libelle": "Surveiller une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1624,
+        "y": 2784,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "abords-vieille-porte",
+          "nom": "Les abords de la Vieille Porte"
+        },
+        "repere": {
+          "nom": "La Vieille Porte",
+          "distance_m": 128,
+          "distance_texte": "150 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Les abords de la Vieille Porte — 150 m à l'ouest de : La Vieille Porte"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre du tour 17, adapté parce que la porte est barrée : de dehors, à l'ouest de la Vieille Porte, surveiller la route du couchant et le ciel de la porte du Lion. Signaler sans délai toute armée verte qui arrive et tout vol de Vhagar.",
+      "condition": "Si Vhagar pique sur eux, ils se dispersent dans les maisons et les vergers du faubourg. Si une colonne verte paraît sur la route du couchant, l'un d'eux part tout de suite prévenir la reine et les autres la suivent de loin, sans combattre.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "flotte-escadre",
+        "nom": "Escadre de nefs de guerre",
+        "type": "escadre",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 4700,
+          "y": 350,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 259,
+            "distance_texte": "250 m",
+            "direction": "au sud"
+          },
+          "texte": "L'embouchure de la Néra — 250 m au sud de : Le quai aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "bloquer-rade",
+        "libelle": "Bloquer la rade",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4700,
+        "y": 350,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "embouchure",
+          "nom": "L'embouchure de la Néra"
+        },
+        "repere": {
+          "nom": "Le quai aux poissons",
+          "distance_m": 259,
+          "distance_texte": "250 m",
+          "direction": "au sud"
+        },
+        "texte": "L'embouchure de la Néra — 250 m au sud de : Le quai aux poissons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise, faute d'ordre de la reine : je tiens le blocus de l'embouchure de la Néra pour que rien n'entre ni ne sorte par l'eau, sans exposer l'escadre à Vhagar, dont on a perdu la trace.",
+      "condition": "",
+      "suite": null,
+      "arret": "Se replier vers (5300, 300), hors de portée, si un tiers des nefs est perdu ou si le moral tombe à 4. Tout ordre de la reine (débarquer, transporter) prime.",
+      "roles": "Nefs de guerre et galères en ordre ouvert, nefs écartées, en travers de l'embouchure. Les galères arrêtent et éperonnent toute voile ennemie qui tente de passer. Les nefs à scorpions sont au centre, gardent le ciel et tirent sur tout dragon qui vole bas à moins de 350 m. Les cogues restent en réserve en arrière, vers (4900, 300), et n'engagent pas le combat.",
+      "bataille": {
+        "id": "rhaenyra-la-flotte-du-port",
+        "nom": "La flotte du port",
+        "chef": "le capitaine des Escadre de nefs de guerre",
+        "membres": [
+          {
+            "id": "flotte-escadre",
+            "nom": "Escadre de nefs de guerre"
+          },
+          {
+            "id": "flotte-galeres",
+            "nom": "Galères de guerre"
+          },
+          {
+            "id": "flotte-scorpions",
+            "nom": "Nefs à scorpions"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "flotte-cogues",
+            "nom": "Cogues de transport"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

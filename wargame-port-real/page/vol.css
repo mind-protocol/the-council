@@ -1,0 +1,114 @@
+/* Le vol de reconnaissance dessiné (page/vol.js). Feuille à part : rien ici ne touche au reste de la table. */
+
+#bouton-vol.actif { background: var(--papier-fonce); font-weight: 600; }
+
+/* le panneau, posé sur la carte en haut à droite */
+#vol { position: absolute; right: 12px; top: 12px; width: 318px; max-height: calc(100% - 24px); overflow: auto; z-index: 6;
+  background: color-mix(in srgb, rgba(255, 253, 246, .97) var(--part-jour, 100%), var(--nuit-fond, #1c1917)); border: 1px solid var(--filet); border-radius: 6px; box-shadow: 0 2px 10px rgba(0, 0, 0, .25); padding: 10px 12px 12px; font-size: 13px; }
+#vol h2 { margin: 0 0 6px; font-size: 15px; }
+#vol p { margin: 6px 0; }
+#vol .aide { color: var(--encre-douce); font-size: 12px; }
+#vol .chiffres { font-size: 14px; }
+#vol .chiffres .aide { display: block; }
+#vol .troncons { list-style: none; margin: 6px 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+#vol .troncons li { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+#vol .bascule-alt { display: inline-flex; border: 1px solid var(--filet); border-radius: 4px; overflow: hidden; }
+#vol .bascule-alt button { border: 0; background: none; padding: 2px 7px; cursor: pointer; font-size: 12px; }
+#vol .bascule-alt button.actif[data-alt="haut"] { background: #2d5d8a; color: #fff; }
+#vol .bascule-alt button.actif[data-alt="bas"] { background: var(--rouge); color: #fff; }
+#vol .petits { display: flex; gap: 6px; }
+#vol .petits button { font-size: 12px; padding: 2px 8px; cursor: pointer; }
+#vol .legende { font-size: 12px; line-height: 1.5; border-top: 1px solid var(--filet); padding-top: 6px; }
+#vol .legende span { display: inline-block; width: 22px; height: 0; vertical-align: middle; margin-right: 2px; }
+#vol .trait-haut { border-top: 3px dashed #2d5d8a; }
+#vol .trait-bas { border-top: 3px solid var(--rouge); }
+#vol .alertes p { background: var(--fond-alerte); color: var(--alerte); border-radius: 4px; padding: 5px 7px; }
+#vol .regle { font-style: italic; color: var(--encre-douce); font-size: 12px; }
+#vol .erreur { background: color-mix(in srgb, #fbe3e3 var(--part-jour, 100%), var(--nuit-fond, #1c1917)); color: color-mix(in srgb, #8a1616 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); border-radius: 4px; padding: 5px 7px; }
+#vol .boutons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#vol .boutons button { padding: 5px 10px; cursor: pointer; border: 1px solid var(--filet); border-radius: 4px; background: color-mix(in srgb, #fff var(--part-jour, 100%), var(--nuit-fond, #1c1917)); }
+#vol .boutons button.principal { background: var(--rouge); border-color: var(--rouge); color: #fff; font-weight: 600; }
+#vol .boutons button:disabled { opacity: .45; cursor: default; }
+#vol .minute { font-weight: 600; }
+#vol .barre { height: 6px; background: var(--papier-fonce); border-radius: 3px; overflow: hidden; }
+#vol .barre > span { display: block; height: 100%; width: 0; background: var(--rouge); transition: width .1s linear; }
+#vol .journal { list-style: none; margin: 8px 0 4px; padding: 0; max-height: 240px; overflow: auto; border-top: 1px solid var(--filet); }
+#vol .journal li { padding: 4px 0; border-bottom: 1px solid rgba(207, 196, 170, .5); line-height: 1.35; }
+#vol .journal .min { display: inline-block; min-width: 44px; font-size: 11px; color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+#vol .journal .est { display: block; padding-left: 48px; font-size: 12px; color: var(--encre-douce); }
+#vol .journal li.precis { font-weight: 600; }
+#vol .journal li.ami { color: var(--encre-douce); font-weight: 400; }
+
+/* pendant le tracé : la carte prend les clics, pas les pions */
+#zone-carte.vol-trace #carte { cursor: crosshair; }
+#zone-carte.vol-trace .pions, #zone-carte.vol-trace .observations, #zone-carte.vol-trace .etiquettes, #zone-carte.vol-trace .noms { pointer-events: none; }
+#zone-carte.vol-trace .dessus > :not(.vol-poignee) { pointer-events: none; }
+
+/* la route, en mètres sur la carte */
+.vol-route path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.vol-route .couloir { pointer-events: none; }
+.vol-route .couloir.haut { stroke: #6fb6ff; opacity: .13; }
+.vol-route .couloir.bas { stroke: #ff5a6e; opacity: .24; }
+.vol-route .trait { vector-effect: non-scaling-stroke; pointer-events: none; }
+.vol-route .lisere { stroke: #fffdf6; stroke-width: 8; opacity: .92; vector-effect: non-scaling-stroke; pointer-events: none; }
+.vol-route .trait.haut { stroke: #2d5d8a; stroke-width: 4; stroke-dasharray: 10 7; }
+.vol-route .trait.bas { stroke: #a3182b; stroke-width: 4; }
+.vol-route .prise { stroke: transparent; stroke-width: 18; vector-effect: non-scaling-stroke; pointer-events: stroke; cursor: pointer; }
+.vol-route .prise:hover { stroke: rgba(255, 255, 255, .45); }
+.vol-route .portee { fill: rgba(200, 30, 30, .08); stroke: #c81e1e; stroke-width: 1.5; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; pointer-events: none; }
+.vol-route .vol-fait { stroke: #ffd24a; stroke-width: 12; opacity: .55; vector-effect: non-scaling-stroke; pointer-events: none; }
+.vol-route .vol-vue { fill: rgba(111, 182, 255, .10); stroke: #6fb6ff; stroke-width: 1.5; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; pointer-events: none; }
+.vol-route .vol-vue.pres { fill: rgba(255, 90, 110, .14); stroke: #ff5a6e; }
+
+/* les tirs de scorpions, montrés à l'instant où ils tombent */
+.vol-tirs .batterie { fill: rgba(255, 200, 60, .18); stroke: #ffc83c; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.vol-tirs .touche .batterie { fill: rgba(255, 60, 60, .28); stroke: #ff3c3c; }
+.vol-tirs .trait-tir { stroke: #ffc83c; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linecap: round; animation: vol-tir 2.4s ease-out forwards; }
+.vol-tirs .touche .trait-tir { stroke: #ff3c3c; stroke-width: 4; }
+.vol-tirs .tir { animation: vol-tir-arrive .5s ease-out; }
+@keyframes vol-tir { 0% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: .25; } }
+@keyframes vol-tir-arrive { 0% { filter: drop-shadow(0 0 14px #fff); } 100% { filter: none; } }
+#vol .journal li.tir { font-weight: 600; color: color-mix(in srgb, #8a5a00 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); }
+#vol .journal li.tir.touche { color: color-mix(in srgb, #8a1616 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); }
+
+/* les points de la route */
+.vol-poignee circle { fill: #fff; stroke: #1b1512; stroke-width: 2; }
+.vol-poignee[data-prise] { cursor: grab; }
+.vol-poignee[data-prise]:hover circle { fill: #ffe9a8; }
+.vol-poignee.depart circle { fill: #1b1512; }
+.vol-poignee.pose circle { fill: #ffe9a8; stroke-width: 3; }
+.vol-poignee text { font-size: 11px; font-weight: 700; text-anchor: middle; fill: #1b1512; pointer-events: none; }
+.vol-poignee text.note { font-size: 11px; font-weight: 600; paint-order: stroke; stroke: #fffdf6; stroke-width: 3px; }
+
+/* le dragon en vol */
+.vol-dragon { pointer-events: none; }
+.vol-dragon .ombre { fill: rgba(45, 93, 138, .22); stroke: #2d5d8a; stroke-width: 2; }
+.vol-dragon.bas .ombre { fill: rgba(163, 24, 43, .22); stroke: #a3182b; }
+.vol-dragon .corps { fill: #1b1512; stroke: #b3261e; stroke-width: 2; }
+.vol-dragon .cap { fill: #1b1512; }
+
+/* ce que le dragon a vu */
+.vu-vol .halo { fill: rgba(255, 233, 168, .55); stroke: #b8860b; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.vu-vol.precis .halo { stroke-dasharray: none; fill: rgba(255, 233, 168, .8); }
+.vu-vol .corps { fill: #d5ead9; stroke: var(--vert); stroke-width: 2; }
+.vu-vol.grossier .corps { fill: rgba(232, 244, 233, .85); stroke-dasharray: 4 3; }
+.vu-vol.camp-noirs .corps { fill: #e9d3d3; stroke: #a3182b; }
+.vu-vol.camp-peuple .corps, .vu-vol.camp-autre .corps { fill: #e6e0d0; stroke: #6b5f55; }
+.vu-vol .effectif rect { fill: rgba(27, 21, 18, .86); }
+.vu-vol .effectif text { fill: #ffe9a8; font-size: 9.5px; font-weight: 700; text-anchor: middle; }
+.vu-vol text.nom { font-size: 11px; font-style: italic; text-anchor: middle; fill: #1b1512; paint-order: stroke; stroke: #fffdf6; stroke-width: 3px; display: none; }
+.vu-vol:hover text.nom, .vu-vol.arrive text.nom { display: block; }
+.vu-vol .coche { fill: none; stroke: #b8860b; stroke-width: 2; stroke-dasharray: 3 4; pointer-events: none; }
+.vu-vol.ami { pointer-events: none; }
+.vu-vol.arrive { animation: vu-vol-arrive 1.5s ease-out; }
+@keyframes vu-vol-arrive { 0% { opacity: 0; filter: drop-shadow(0 0 12px #ffd24a); } 25% { opacity: 1; filter: drop-shadow(0 0 12px #ffd24a) drop-shadow(0 0 4px #ffd24a); } 100% { filter: none; } }
+
+/* Ce que le dragon voit : l'icône ordinaire du pion, plus ou moins pâle selon la qualité de la vue (de haut, en volant bas, de près). */
+.vu-vol .halo { display: none; }
+.vu-vol.arrive .halo { display: block; }
+.vu-vol image { opacity: .75; }
+.vu-vol.grossier image { opacity: .5; }
+.vu-vol.precis image { opacity: 1; }
+.vu-vol:hover image { opacity: 1; }
+
+#choix-vol { border: 0; border-left: 1px solid var(--filet); background: transparent; color: inherit; font: inherit; padding: 0 6px; max-width: 150px; cursor: pointer; }

@@ -1,0 +1,326 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Archers (1), qui commande « Le tir » pour les noirs : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "noirs",
+  "tour": 37,
+  "bataille": {
+    "id": "rhaenyra-tir",
+    "nom": "Le tir",
+    "chef": "le capitaine des Archers (1)",
+    "avec": "n2-archers-1",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "n2-archers-1",
+      "nom": "Archers (1)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 240,
+      "effectif_depart": 300,
+      "x": 3180,
+      "y": 4200,
+      "secteur": "plaine-nord",
+      "lieu": "Hauteborne",
+      "posture": "en déroute ; refluent par petits groupes sur Hauteborne, sous les toits, sans chef pour les rallier",
+      "a_bord_de": null,
+      "moral": 2,
+      "fatigue": 0,
+      "etat": "en déroute",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "n2-archers-2",
+      "nom": "Archers (2)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 270,
+      "effectif_depart": 300,
+      "secteur": "faubourg-royal",
+      "lieu": "Le faubourg royal — 300 m au nord de : La porte des Dragons",
+      "posture": "arrêtés à couvert devant la porte des Dragons : une foule hostile tient la voûte ; près du train",
+      "a_bord_de": null,
+      "moral": 2,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "x": 3080,
+      "y": 3330,
+      "revenus": 30
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-porte-dragons-garde",
+      "pion": "porte-dragons-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "vu par : Archers (1)",
+      "age": "3 jours",
+      "age_heures": 70,
+      "vu_au_tour": 11,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 30,
+      "parti_au_tour": 29,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Montez à la porte des Dragons.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "n2-archers-1",
+          "nom": "Archers (1)",
+          "type": "archers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3180,
+            "y": 4200,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "plaine-nord",
+              "nom": "La plaine du nord"
+            },
+            "repere": {
+              "nom": "Hauteborne",
+              "id": "hauteborne",
+              "distance_m": 148,
+              "distance_texte": "150 m",
+              "direction": "au sud"
+            },
+            "texte": "La plaine du nord — 150 m au sud de : Hauteborne"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3140,
+          "y": 2850,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "Le carrefour du Dragon-Tombé",
+            "id": "dragon-tombe",
+            "distance_m": 86,
+            "distance_texte": "90 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La porte des Dragons — 90 m au sud-est de : Le carrefour du Dragon-Tombé"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Montez à la porte des Dragons.",
+        "condition": "",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "message": {
+          "mission": "Montez à la porte des Dragons.",
+          "limite": "",
+          "imprevu": "",
+          "compte_rendu": ""
+        },
+        "bataille": {
+          "id": "rhaenyra-tir",
+          "nom": "Le tir",
+          "chef": "le capitaine des Archers (1)",
+          "membres": [
+            {
+              "id": "n2-archers-1",
+              "nom": "Archers (1)"
+            },
+            {
+              "id": "n2-archers-2",
+              "nom": "Archers (2)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 33,
+      "parti_au_tour": 32,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Votre mission ne change pas. RÉPONSE À VOTRE DEMANDE (« Les dragons sans archers ? Un chef à Hauteborne ») : Les Levées (2) gardent les dragons, montez sans crainte. Personne ne peut aller à Hauteborne cette nuit : les Archers (1) tiennent et se refont.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "n2-archers-1",
+          "nom": "Archers (1)",
+          "type": "archers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3180,
+            "y": 4200,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "plaine-nord",
+              "nom": "La plaine du nord"
+            },
+            "repere": {
+              "nom": "Hauteborne",
+              "id": "hauteborne",
+              "distance_m": 148,
+              "distance_texte": "150 m",
+              "direction": "au sud"
+            },
+            "texte": "La plaine du nord — 150 m au sud de : Hauteborne"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Votre mission ne change pas. RÉPONSE À VOTRE DEMANDE (« Les dragons sans archers ? Un chef à Hauteborne ») : Les Levées (2) gardent les dragons, montez sans crainte. Personne ne peut aller à Hauteborne cette nuit : les Archers (1) tiennent et se refont.",
+        "condition": "",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "message": {
+          "mission": "Votre mission ne change pas. RÉPONSE À VOTRE DEMANDE (« Les dragons sans archers ? Un chef à Hauteborne ») : Les Levées (2) gardent les dragons, montez sans crainte. Personne ne peut aller à Hauteborne cette nuit : les Archers (1) tiennent et se refont.",
+          "limite": "",
+          "imprevu": "",
+          "compte_rendu": ""
+        },
+        "bataille": {
+          "id": "rhaenyra-tir",
+          "nom": "Le tir",
+          "chef": "le capitaine des Archers (1)",
+          "membres": [
+            {
+              "id": "n2-archers-1",
+              "nom": "Archers (1)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "n2-archers-2",
+              "nom": "Archers (2)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 34,
+      "parti_au_tour": 33,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Votre mission ne change pas. RÉPONSE À VOTRE DEMANDE (« Dégager la voûte sans sang, ou un autre chemin ») : Ne forcez pas la foule. Restez à couvert devant la porte, gardez le train et le grain, et montez au châtelet quand la voûte se libère.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "n2-archers-1",
+          "nom": "Archers (1)",
+          "type": "archers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3180,
+            "y": 4200,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "plaine-nord",
+              "nom": "La plaine du nord"
+            },
+            "repere": {
+              "nom": "Hauteborne",
+              "id": "hauteborne",
+              "distance_m": 148,
+              "distance_texte": "150 m",
+              "direction": "au sud"
+            },
+            "texte": "La plaine du nord — 150 m au sud de : Hauteborne"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Votre mission ne change pas. RÉPONSE À VOTRE DEMANDE (« Dégager la voûte sans sang, ou un autre chemin ») : Ne forcez pas la foule. Restez à couvert devant la porte, gardez le train et le grain, et montez au châtelet quand la voûte se libère.",
+        "condition": "",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "message": {
+          "mission": "Votre mission ne change pas. RÉPONSE À VOTRE DEMANDE (« Dégager la voûte sans sang, ou un autre chemin ») : Ne forcez pas la foule. Restez à couvert devant la porte, gardez le train et le grain, et montez au châtelet quand la voûte se libère.",
+          "limite": "",
+          "imprevu": "",
+          "compte_rendu": ""
+        },
+        "bataille": {
+          "id": "rhaenyra-tir",
+          "nom": "Le tir",
+          "chef": "le capitaine des Archers (1)",
+          "membres": [
+            {
+              "id": "n2-archers-1",
+              "nom": "Archers (1)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "n2-archers-2",
+              "nom": "Archers (2)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Rhaenyra Targaryen",
+    "dernier_lieu_connu": "Le rempart du levant"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 37
+  }
+}

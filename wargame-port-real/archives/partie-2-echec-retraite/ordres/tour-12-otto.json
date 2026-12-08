@@ -1,0 +1,430 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 12,
+  "phase": "assaut",
+  "moment": "Troisième jour, la nuit — cinquième heure de la nuit",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-06T23:22:10.157Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "vhagar",
+        "nom": "Vhagar",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Aemond Targaryen",
+        "position": {
+          "x": 3432,
+          "y": 1224,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "bruler-point",
+        "libelle": "Brûler un point",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3148,
+        "y": 3080,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-royal",
+          "nom": "Le faubourg royal"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 68,
+          "distance_texte": "70 m",
+          "direction": "au nord"
+        },
+        "texte": "Le faubourg royal — 70 m au nord de : La porte des Dragons"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-n2-archers-1",
+        "nom": "Archers (1)"
+      },
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : les dragons ennemis ne se laissent pas prendre au sol (ils ont pris l'air à mon approche et se sont reposés à 700 m à l'ouest de la porte), mais l'ennemi vient de masser HORS des murs, au pied de la porte des Dragons côté faubourg, deux compagnies d'archers (600 hommes serrés, sans pierre au-dessus d'eux) et un convoi de charrettes : c'est l'assaut de la barricade qui se prépare. Le prince Aemond descend du haut du ciel, par l'est, et fait UNE passe de feu parallèle au rempart, à soixante mètres au moins au nord du mur, d'est en ouest, sur les deux compagnies d'archers et le convoi ; puis il vire au sud par-dessus la ville et revient tourner haut au-dessus du Donjon Rouge. Je veux les archers rompus et brûlés, le convoi détruit, et les quelque 1 100 cuirassés entrés par la voûte coupés de leur appui, avec le feu dans le dos. Le feu ne touche NI le châtelet et ses tours (la Garde de maison (1) les tient), NI la voûte, NI rien en dedans des murs.",
+      "condition": "Une seule passe, sans se poser, sans s'attarder. Si les deux dragons ennemis ont pris l'air et lui barrent la porte avant la passe, il ne s'entête pas : il rentre au-dessus du château et les attend sous mes batteries. Si un seul dragon vient à lui après la passe, il le combat en gardant la hauteur ; si les deux viennent ensemble, il rompt vers le Donjon Rouge et les attire à portée des scorpions. Si les archers ne sont plus au pied de la porte : même passe sur la troupe à découvert la plus proche hors des murs au nord de la porte (la réserve de cuirassés ou le convoi), jamais sur la ville.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "porte-dragons-garde",
+        "nom": "Garde de maison (1)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3200,
+          "y": 3000,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 57,
+            "distance_texte": "60 m",
+            "direction": "à l'est"
+          },
+          "texte": "La porte des Dragons — 60 m à l'est de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3140,
+        "y": 3000,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 13,
+          "distance_texte": "10 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Vhagar est À NOUS : cette heure-ci il brûle les archers et le convoi massés dehors, au pied de la porte. Personne ne quitte la pierre, personne ne tire sur lui ; la Garde (1) se tient sous les hourds et dans les tours du côté de la ville pendant la passe. Dès que le feu éclaire la rue (on y voit enfin) : les Arbalétriers (2), rechargés, donnent leur volée des fenêtres sur les cuirassés arrêtés devant la barricade et sur les sapeurs, puis rechargent à couvert ; la Garde (1) jette poix bouillante, pots à feu et fagots enflammés sur l'abri de charrettes et de madriers que les sapeurs dressent juste derrière la voûte (il brûle) et sur ceux qui sortent de la voûte. Je veux que l'assaut de la barricade ne parte pas cette nuit et que l'ennemi entré dans la nasse se sente pris entre le feu dehors et les carreaux dedans. La Garde de maison (3), fraîche, monte du château relever la Garde (1) sur le châtelet par le chemin de ronde du levant : à son arrivée, la Garde (1) lui passe les tours et descend se refaire en réserve derrière la barricade.",
+      "condition": "",
+      "suite": {
+        "verbe": "Contre-attaquer",
+        "lieu": {
+          "x": 3135,
+          "y": 2995,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 19,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons"
+        },
+        "si": "seulement si les cuirassés de la rue rompent et refluent vers la voûte : la Garde (8) sort de la barricade, les pousse jusqu'à l'abri des sapeurs, le renverse et le brûle, puis REVIENT à la barricade ; elle n'entre pas sous la voûte et ne sort pas des murs"
+      },
+      "arret": "Au tiers de pertes de la bataille entière, si la barricade est emportée ou tournée, ou dès qu'un dragon ENNEMI brûle la barricade ou le châtelet : repli en ordre vers le Donjon Rouge par la colline de Rhaenys, arbalétriers d'abord, la Garde (8) fermant la marche. Un dragon qui passe bas sans cracher n'est pas une raison de quitter la pierre. Aucune sortie hors des murs. Ni reddition, ni héraut, ni",
+      "roles": "Garde (1) : châtelet et tours, sous les hourds, poix et feu sur l'abri des sapeurs et le débouché de la voûte ; relevée par la Garde (3) dès qu'elle arrive. Garde (8) et son capitaine : la barricade, à couvert. Arbalétriers (2) : maisons de pierre des deux côtés de la rue, une volée à la lueur du feu, puis recharger ; jamais à découvert.",
+      "bataille": {
+        "id": "otto-porte-dragons",
+        "nom": "Bataille de porte-dragons",
+        "chef": "le capitaine des Garde de maison (1)",
+        "membres": [
+          {
+            "id": "porte-dragons-garde",
+            "nom": "Garde de maison (1)"
+          },
+          {
+            "id": "reserve-marche",
+            "nom": "Garde de maison (8)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "porte-dieux-garde",
+        "nom": "Garde de maison (3)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3432,
+          "y": 1224,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "relever",
+        "libelle": "Relever une colonne",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3200,
+        "y": 3000,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 57,
+          "distance_texte": "60 m",
+          "direction": "à l'est"
+        },
+        "texte": "La porte des Dragons — 60 m à l'est de : La porte des Dragons"
+      },
+      "cible": {
+        "genre": "force",
+        "id": "porte-dragons-garde",
+        "nom": "Garde de maison (1)"
+      },
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "La Garde (1) tient le châtelet de la porte des Dragons depuis trois assauts et elle est fatiguée ; chaque heure qu'il tient m'en donne une au château. La Garde (3), fraîche, part tout de suite par la colline de Rhaenys, sans torches, gagne le rempart à l'est de la porte par l'escalier de courtine le plus proche qui soit à nous, et relève la Garde (1) dans le châtelet et ses deux tours par le chemin de ronde du levant. Elle y tient comme elle : sous les hourds, poix et pierres sur la voûte, crocs sur les échelles, escaliers intérieurs barrés. Vhagar, qui brûle dehors cette heure-ci, est à nous.",
+      "condition": "Si le chemin de ronde est coupé ou le châtelet déjà perdu à son arrivée, elle ne s'y jette pas : elle se range derrière la barricade de la Garde (8), sous les ordres de son capitaine de renom. Si la bataille de la porte se replie, elle se replie avec elle vers le château. Elle ne sort pas des murs.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "porte-gadoue-garde",
+        "nom": "Garde de maison (6)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3400,
+          "y": 800,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "Le carrefour des Marées",
+            "id": "carrefour-marees",
+            "distance_m": 19,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — Le carrefour des Marées"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Fermer le fleuve aux bateliers du quai et couvrir un embarquement discret aux cales et à la grève d'amont",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3371,
+        "y": 760,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "Le carrefour des Marées",
+          "id": "carrefour-marees",
+          "distance_m": 34,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — Le carrefour des Marées"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : ce qui a fait échouer deux fois le passage du fleuve n'est pas l'ennemi, c'est une ronde de bateliers du quai qui effraie les passeurs. La Garde (6) garde le rempart avec le gros, et détache quarante hommes sûrs sous un sergent : par ordre de la Main, couvre-feu sur l'eau, la ronde des bateliers est renvoyée chez elle sans bruit ni coups (ou retenue au corps de garde jusqu'au jour si elle discute), le quai d'amont et les cales sont vidés de tout curieux. Le sergent fournit deux barques de la garnison, avirons garnis de chiffons, avec des rameurs à lui, aux gens de lord Larys qui se présenteront avec son signe : une aux cales tout de suite, une à la grève sous le quai d'amont à la mi-heure. Il ne demande pas qui embarque et n'en parle à personne : ce sont des courriers du Conseil.",
+      "condition": "Pas de torches, pas de cris, pas de sang avec les gens du quai. Si un canot ennemi remonte en amont du quai ou si un dragon croise sur l'eau, personne n'embarque : on cache les passagers au corps de garde de la poterne et l'on attend. Le rempart reste tenu quoi qu'il arrive.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "p-maelor",
+        "nom": "le prince Maelor",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3371,
+          "y": 747,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "Le carrefour des Marées",
+            "id": "carrefour-marees",
+            "distance_m": 43,
+            "distance_texte": "40 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "La porte de la Gadoue — 40 m au sud-ouest de : Le carrefour des Marées"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "Fuir la ville",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2146,
+        "y": -1672,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "L'essart du Bac",
+          "id": "essart-bac",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — L'essart du Bac"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Le prince Maelor ne reste pas une heure de plus dans une maison de passeurs en ville basse. Il traverse maintenant : la Garde de maison (6) écarte la ronde des bateliers et son sergent donne aux cales une barque de la garnison avec ses rameurs, au signe de lord Larys ; nourrice et deux gardes royaux vêtus en pêcheurs, sans lumière. Vhagar brûle au nord à la même heure et tire tous les yeux loin du fleuve. Droit au sud, abordage à l'essart du Bac, puis le guide de Larys jusqu'à la maison sûre, loin de l'eau. Au château on le dit endormi dans Maegor.",
+      "condition": "On ne renonce que si un canot ennemi est en amont ou à portée de voix, si un dragon croise sur l'eau ou si la rive sud montre des feux à l'abordage. Alors il ne retourne PAS dans la maison des passeurs : il attend au corps de garde de la Garde (6), et s'il ne peut partir avant la dernière heure de la nuit il rentre dans Maegor par le passage de lord Larys. Hélé : ne pas se nommer, ne pas combattre, gagner la rive la plus proche et se cacher.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "p-jaehaera",
+        "nom": "la princesse Jaehaera",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "Fuir la ville",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2560,
+        "y": -1480,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "Le Bac-du-Roi",
+          "id": "bac-du-roi",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — Le Bac-du-Roi"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la mi-tour",
+      "but": "L'heure d'attente est passée : la princesse Jaehaera repart à la demie, par un autre embarquement que son frère — la poterne et la grève sous le quai d'amont, où le sergent de la Garde (6) tient une barque de la garnison et a renvoyé la ronde des bateliers. Une suivante et deux hommes de la Garde Royale vêtus en pêcheurs, sans lumière. Droit au sud, abordage un peu à l'est du Bac-du-Roi, puis une maison sûre distincte de celle de Maelor, dans un autre hameau. Au château on la dit dans Maegor avec sa mère.",
+      "condition": "On ne renonce que si un canot ennemi est en amont ou à portée de voix, si la barque de Maelor a été prise ou tirée, si un dragon croise sur l'eau ou si la rive sud montre des feux. Alors elle rentre dans Maegor par le passage, sans être vue, et l'on ne retente pas cette nuit. Hélée : ne pas se nommer, ne pas combattre, gagner la rive la plus proche et se cacher.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

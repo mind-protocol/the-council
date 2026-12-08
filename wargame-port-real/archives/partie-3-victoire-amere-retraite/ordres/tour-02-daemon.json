@@ -1,0 +1,670 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 2,
+  "phase": "approche",
+  "moment": "Premier jour, treizième heure du jour",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-07T16:50:13.544Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 3100,
+          "y": 4900,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La Haye-le-Roi",
+            "id": "haye-le-roi",
+            "distance_m": 234,
+            "distance_texte": "250 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "La plaine du nord — 250 m au sud-ouest de : La Haye-le-Roi"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3150,
+        "y": 3450,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 438,
+          "distance_texte": "450 m",
+          "direction": "au nord"
+        },
+        "texte": "La plaine du nord — 450 m au nord de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "J'improvise, faute d'ordre de la reine : reconnaître de haut le front nord de la ville (porte des Dragons, Vieille Porte, porte de Fer) pour savoir qui garde quelle porte, où sont les scorpions et si un dragon vert est en vol ou posé à la Fosse. Ne rien brûler : on veut la ville entière.",
+      "condition": "Rester hors de portée des scorpions (plus de 350 m de tout rempart ou tour garnie) ; si un trait part, prendre de la hauteur et s'éloigner. Rentré avant la nuit.",
+      "suite": null,
+      "arret": "Si un dragon ennemi monte, ne pas l'engager seul : rompre vers le nord et rentrer à La Haye-le-Roi.",
+      "roles": "Caraxès seul, haut, en longeant le mur à 400 m au moins au dehors.",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "gadoue-belier",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 4200,
+          "y": 400,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'aval",
+            "distance_m": 126,
+            "distance_texte": "150 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le port et ses hangars — 150 m au sud-est de : Le quai d'aval"
+        }
+      },
+      "verbe": {
+        "id": "assaillir-porte",
+        "libelle": "Assaillir une porte",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3384,
+        "y": 612,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine reçu au tour 1 : prendre la porte de la Gadoue au bélier tant que la brume couvre les quais, sans feu ni pillage, puis tenir l'entrée et la rue juste derrière pour y faire débarquer le reste de la colonne.",
+      "condition": "Si la brume se lève avant que le bélier ne soit au pied de la porte, continuer quand même : l'ordre est de frapper sans attendre.",
+      "suite": null,
+      "arret": "Pas de feu, pas de pillage, ne pas dépasser la rue derrière la porte, ne pas aller vers le Donjon Rouge. Si un dragon ennemi paraît : le bélier cesse, tout le monde sous les mantelets et contre le mur. Si la porte tient après deux heures de bélier ou si le rempart est tenu en force : reculer hors de portée de tir en laissant les mantelets en place, sans tout perdre.",
+      "roles": "Hommes d'armes (1) [gadoue-belier] : mènent le bélier sous les mantelets contre la porte et la battent. Arbalétriers [gadoue-arbal] : se postent à portée du rempart de la porte, abrités derrière les mantelets, et tirent sur les défenseurs du parapet et du châtelet pour leur faire baisser la tête (ils tirent un tour sur deux, viser les hommes cuirassés). Marins armés [gadoue-marins] : couvrent le b",
+      "bataille": {
+        "id": "rhaenyra-la-colonne-de-la-gadoue",
+        "nom": "La colonne de la Gadoue",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "gadoue-belier",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "gadoue-garde",
+            "nom": "Garde de maison"
+          },
+          {
+            "id": "gadoue-hda2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "gadoue-train",
+            "nom": "Train de bagages"
+          },
+          {
+            "id": "gadoue-arbal",
+            "nom": "Arbalétriers"
+          },
+          {
+            "id": "gadoue-marins",
+            "nom": "Marins armés"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "fer-sapeurs",
+        "nom": "Sapeurs",
+        "type": "sapeurs",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4651,
+          "y": 2225,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 314,
+            "distance_texte": "300 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg de Rosby — 300 m au nord-est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "saper",
+        "libelle": "Saper un mur ou une porte",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4455,
+        "y": 1995,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 15,
+          "distance_texte": "20 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine : saper la porte de Fer à couvert des mantelets, sans quitter la place, trois tours au même endroit pour ouvrir la brèche.",
+      "condition": "Si un dragon ennemi paraît : s'abriter aux maisons du faubourg et reprendre la sape au même endroit dès qu'il s'éloigne. Si une sortie les frappe : se retirer derrière les chevaliers puis revenir au même point.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "fer-archers",
+        "nom": "Archers (1)",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4644,
+          "y": 2142,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 253,
+            "distance_texte": "250 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg de Rosby — 250 m au nord-est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "couvrir",
+        "libelle": "Couvrir par le tir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4560,
+        "y": 2035,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-rosby",
+          "nom": "Le faubourg de Rosby"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 127,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le faubourg de Rosby — 150 m à l'est de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine : faire baisser la tête aux défenseurs du rempart et des tours de la porte de Fer pour protéger les sapeurs, tirer puis recharger, ménager les flèches.",
+      "condition": "Ne tirer que sur le rempart et la porte, jamais de flèches à feu. Si un dragon paraît : s'abriter aux maisons du faubourg. Si les flèches tombent à 4 : ne tirer que lorsque le rempart vise les sapeurs.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "fer-levees",
+        "nom": "Levées (1)",
+        "type": "levees",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4643,
+          "y": 2095,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 228,
+            "distance_texte": "250 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg de Rosby — 250 m au nord-est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "preparer-echelles",
+        "libelle": "Préparer échelles et béliers",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4545,
+        "y": 2060,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-rosby",
+          "nom": "Le faubourg de Rosby"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 125,
+          "distance_texte": "150 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le faubourg de Rosby — 150 m au nord-est de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine : montrer les échelles au mur, bien en vue, sans monter, pour que la garnison craigne l'escalade et garde ses hommes ici.",
+      "condition": "Ne jamais monter aux échelles sans le signal convenu ou la brèche. Si le tir du rempart les entame, reculer de cinquante pas en gardant les échelles levées. Si un dragon paraît : s'abriter aux maisons du faubourg.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "fer-belier",
+        "nom": "Hommes d'armes (3)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4640,
+          "y": 2080,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 219,
+            "distance_texte": "200 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg de Rosby — 200 m au nord-est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "Placer une réserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4830,
+        "y": 2120,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-rosby",
+          "nom": "Le faubourg de Rosby"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 410,
+          "distance_texte": "400 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le faubourg de Rosby — 400 m à l'est de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine : bélier et chevaliers en réserve hors de portée des scorpions de la porte de Fer, prêts à frapper au signal ou à la brèche.",
+      "condition": "Tenir la réserve quoi qu'il arrive, sauf sortie sur les sapeurs (chevaliers), signal ou brèche (bélier).",
+      "suite": null,
+      "arret": "Pas d'assaut général sans le signal ou la brèche. Pas de feu dans le quartier de la mer. Les chevaliers ne s'engagent jamais dans les rues. Un dragon ennemi : s'abriter aux maisons du faubourg.",
+      "roles": "Le bélier (fer-belier) et les chevaliers (fer-chevaliers) restent en réserve, hors de portée de tir. Sapeurs, archers et levées suivent leurs ordres propres.",
+      "bataille": {
+        "id": "rhaenyra-la-colonne-de-la-porte-de-fer",
+        "nom": "La colonne de la porte de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "fer-belier",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "fer-levees",
+            "nom": "Levées (1)"
+          },
+          {
+            "id": "fer-archers",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "fer-sapeurs",
+            "nom": "Sapeurs"
+          },
+          {
+            "id": "fer-chevaliers",
+            "nom": "Chevaliers et lances"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "nord-levees",
+        "nom": "Levées (2)",
+        "type": "levees",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3301,
+          "y": 3495,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 508,
+            "distance_texte": "500 m",
+            "direction": "au nord"
+          },
+          "texte": "La plaine du nord — 500 m au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "preparer-echelles",
+        "libelle": "Préparer échelles et béliers",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3300,
+        "y": 3470,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 484,
+          "distance_texte": "500 m",
+          "direction": "au nord"
+        },
+        "texte": "La plaine du nord — 500 m au nord de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise, je n'ai pas reçu d'ordre : je tiens la mission de la bataille, une feinte sur la porte des Dragons. On finit les échelles et les béliers à 450 m au nord de la porte, bien en vue, pour fixer la garnison du rempart, mais hors de portée de la batterie de scorpions vue à 300 m à l'est de la porte.",
+      "condition": "Ne jamais s'approcher à moins de 400 m de la batterie de scorpions ni à moins de 150 m du mur.",
+      "suite": null,
+      "arret": "Si une sortie en force débouche de la porte ou si un dragon ennemi nous prend pour cible, se replier de 300 m vers le nord, en ordre, les archers fermant la marche.",
+      "roles": "Les levées construisent les échelles et les béliers et restent groupées. Les archers se tiennent devant elles, en couverture, et ne tirent que si une sortie vient vers nous. Personne ne monte au mur.",
+      "bataille": {
+        "id": "rhaenyra-la-feinte-de-la-porte-des-dragons",
+        "nom": "La feinte de la porte des Dragons",
+        "chef": "le capitaine des Levées",
+        "membres": [
+          {
+            "id": "nord-levees",
+            "nom": "Levées (2)"
+          },
+          {
+            "id": "nord-archers",
+            "nom": "Archers (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "nord-eclaireurs",
+            "nom": "Éclaireurs à cheval"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "nord-eclaireurs",
+        "nom": "Éclaireurs à cheval",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "",
+        "position": {
+          "x": 1650,
+          "y": 2950,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "abords-vieille-porte",
+            "nom": "Les abords de la Vieille Porte"
+          },
+          "repere": {
+            "nom": "La Vieille Porte",
+            "distance_m": 195,
+            "distance_texte": "200 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Les abords de la Vieille Porte — 200 m au nord-ouest de : La Vieille Porte"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3400,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-royal",
+          "nom": "Le faubourg royal"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 388,
+          "distance_texte": "400 m",
+          "direction": "au nord"
+        },
+        "texte": "Le faubourg royal — 400 m au nord de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise : je ramène les éclaireurs de la Vieille Porte devant notre porte pour reconnaître la porte des Dragons et le rempart de part et d'autre : où sont la garnison et les autres engins, s'il y a des fossés et des barrières, et quel est l'état de la porte. C'est ce qui décidera du point où la feinte devra se montrer.",
+      "condition": "Rester à plus de 350 m des scorpions connus. S'ils sont pris à partie, décrocher vers le nord et rejoindre les levées.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 9,
+      "unite": {
+        "id": "flotte-escadre",
+        "nom": "Escadre de nefs de guerre",
+        "type": "escadre",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 4700,
+          "y": 350,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 259,
+            "distance_texte": "250 m",
+            "direction": "au sud"
+          },
+          "texte": "L'embouchure de la Néra — 250 m au sud de : Le quai aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "bloquer-rade",
+        "libelle": "Bloquer la rade",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4700,
+        "y": 350,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "embouchure",
+          "nom": "L'embouchure de la Néra"
+        },
+        "repere": {
+          "nom": "Le quai aux poissons",
+          "distance_m": 259,
+          "distance_texte": "250 m",
+          "direction": "au sud"
+        },
+        "texte": "L'embouchure de la Néra — 250 m au sud de : Le quai aux poissons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "J'improvise, je n'ai reçu aucun ordre. Je garde la rade fermée : aucune nef ne doit entrer dans le port ni en sortir, ni pour ravitailler la ville ni pour emmener le roi ou le trésor. Je reste en bon ordre et prêt à servir la reine dès qu'elle aura besoin de la flotte.",
+      "condition": "Si un dragon ennemi est en vol au-dessus du port, ne pas rester massés à quai : s'espacer et se replier vers l'est.",
+      "suite": null,
+      "arret": "Pas de débarquement, pas d'attaque des quais et pas de feu sur la ville sans ordre de la reine. Si un dragon brûle plus de deux nefs, toute la flotte se replie vers l'est, dans l'embouchure, hors de portée, et attend.",
+      "roles": "Les nefs de guerre ferment la passe de l'embouchure. Les galères se tiennent à côté, avirons parés : elles éperonnent toute nef qui tente de forcer le passage, quel que soit le vent. Les nefs à scorpions restent derrière la ligne et guettent le ciel ; elles tirent sur tout dragon ennemi qui descend vers la flotte. Les cogues restent en réserve au mouillage, en retrait des quais, sans débarquer per",
+      "bataille": {
+        "id": "rhaenyra-la-flotte-du-port",
+        "nom": "La flotte du port",
+        "chef": "le capitaine des Escadre de nefs de guerre",
+        "membres": [
+          {
+            "id": "flotte-escadre",
+            "nom": "Escadre de nefs de guerre"
+          },
+          {
+            "id": "flotte-galeres",
+            "nom": "Galères de guerre"
+          },
+          {
+            "id": "flotte-scorpions",
+            "nom": "Nefs à scorpions"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "flotte-cogues",
+            "nom": "Cogues de transport"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

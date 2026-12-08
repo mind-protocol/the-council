@@ -1,0 +1,388 @@
+{
+  "_lisez_moi": [
+    "LES ATOUTS de la seconde partie : des situations de départ qu'un camp achète sur son budget, secrètes pour l'adversaire.",
+    "Aucun atout n'est un pion. Une fiche a trois parties : `depart` (ce que outils/atouts.mjs change dans l'état de départ), `regle` (la ligne rappelée à l'arbitre tant que l'atout est actif), `marque` (l'icône posée sur la carte et qui la voit).",
+    "camps : attaquant, defenseur, ou les deux. prix : en points du budget ; négatif = handicap, qui REND des points à l'armée. max : nombre d'exemplaires.",
+    "choix : ce que l'acheteur désigne à l'achat. genre : porte | secteur | rue | personne-adverse | personne-amie | troupe-amie | troupe-adverse | dragon-adverse | passage-chateau | leurre. `nombre` : combien en désigner. `facultatif` : sans désignation, outils/atouts.mjs tire au sort en secret.",
+    "depart : liste d'opérations lues par outils/atouts.mjs. « @cle » = la valeur du choix ou du tirage de ce nom ; « $acheteur » et « $adversaire » = le camp.",
+    "duree : { tours: [1, 3] } actif du tour 1 au tour 3 d'assaut ; { usages: 1 } servi après une fois ; { permanent: true }.",
+    "connu : quand l'adversaire l'apprend. depart = il le sait dès le début ; jeu = seulement quand l'atout joue (l'arbitre le révèle) ; jamais = il n'en voit que les effets.",
+    "marque.cible : pion | porte | lieu | rue | camp (sans place sur la carte : rangée dans le bandeau du camp). marque.de : la clé du choix ou du tirage qui donne la cible.",
+    "Les chiffres sont une première proposition, à régler en jouant comme le reste du livret."
+  ],
+  "regles_communes": {
+    "plafond_points": 30,
+    "_plafond_points": "Le plafond FIXE des points d'atouts par camp, quel que soit le budget. Réglable ici. Les handicaps n'y comptent pas et ne le relèvent pas.",
+    "handicaps_max": 2,
+    "exemplaires_par_defaut": 1,
+    "repere": "400 hommes d'armes = 14 points"
+  },
+  "familles": {
+    "personnes": "Personnes",
+    "intelligences": "Intelligences dans la place",
+    "preparatifs": "Préparatifs de la défense",
+    "renseignement": "Renseignement et commandement",
+    "ciel": "Ciel et temps",
+    "handicaps": "Handicaps"
+  },
+  "atouts": [
+    {
+      "id": "otage-de-sang-royal", "nom": "Otage de sang royal", "famille": "personnes",
+      "camps": ["attaquant", "defenseur"], "prix": 18, "max": 1,
+      "resume": "Une personne adverse de haute valeur commence la partie détenue chez vous.",
+      "choix": [{ "cle": "personne", "genre": "personne-adverse", "libelle": "La personne détenue", "valeur_min": 4, "sauf_chef_de_siege": true }],
+      "depart": [{ "op": "detenir", "pion": "@personne" }],
+      "regle": "Cette personne est détenue par le camp qui a l'atout, sous bonne garde, hors d'atteinte d'un coup de main ordinaire. Son camp le sait. Avant d'exécuter tout ordre de son camp qui la met en danger (brûler ou assaillir le lieu où elle est gardée, refuser une sommation qui la menace), le chef qui donne l'ordre teste : 2d6, 8+ il passe outre ; sinon l'ordre n'est pas donné ce tour. Elle compte au barème comme une personne prise, pour sa valeur, tant qu'elle n'est pas délivrée. Son sort se décide par un ordre des joueurs, jamais par l'arbitre.",
+      "duree": { "permanent": true }, "connu": "depart",
+      "marque": { "icone": "otage-de-sang-royal", "cible": "pion", "de": "personne", "vue_par": ["acheteur", "adversaire"] }
+    },
+    {
+      "id": "otage-de-maison", "nom": "Otage de maison", "famille": "personnes",
+      "camps": ["attaquant", "defenseur"], "prix": 10, "max": 1,
+      "resume": "L'héritier d'un lord adverse est entre vos mains : la troupe de sa maison hésite à vous attaquer.",
+      "choix": [{ "cle": "troupe", "genre": "troupe-adverse", "libelle": "La troupe de la maison (sinon tirée au sort)", "facultatif": true, "types": ["chevaliers", "hommes-d-armes", "archers", "levees", "garde-de-maison", "marins-armes"] }],
+      "depart": [{ "op": "pion", "pion": "@troupe", "champs": { "otage_chez": "$acheteur", "attaque_sur": "7+" } }],
+      "regle": "L'héritier du lord de cette troupe est détenu par le camp qui a l'atout. Chaque fois qu'elle reçoit l'ordre d'attaquer (assaut, escalade, charge, tir sur une troupe au contact), elle jette 2d6 : sur 7+ elle obéit ; sinon elle tient sa place et ne fait rien d'autre ce tour. Elle se défend sans test. L'effet cesse si l'otage est délivré, rendu ou tué ; s'il est tué, la troupe gagne +1 au moral jusqu'à la fin.",
+      "duree": { "permanent": true }, "connu": "depart",
+      "marque": { "icone": "otage-de-maison", "cible": "pion", "de": "troupe", "vue_par": ["acheteur", "adversaire"] }
+    },
+    {
+      "id": "personne-a-l-abri", "nom": "Personne mise à l'abri", "famille": "personnes",
+      "camps": ["defenseur"], "prix": 7, "max": 1,
+      "resume": "Une de vos personnes a quitté la ville avant la bataille : imprenable, mais elle ne commande plus rien.",
+      "choix": [{ "cle": "personne", "genre": "personne-amie", "libelle": "La personne mise à l'abri", "sauf_chef_de_siege": true }],
+      "depart": [{ "op": "abriter", "pion": "@personne" }],
+      "regle": "Cette personne a quitté Port-Réal avant la bataille. Elle n'est sur aucune carte, ne peut être ni prise ni tuée, et ne rapporte rien au barème. Elle ne donne aucun ordre, aucun bonus de chef, aucune aide à une fuite, et ne revient pas. L'attaquant ne l'apprend que lorsqu'il tient le lieu où il la cherchait ou qu'un prisonnier parle.",
+      "duree": { "permanent": true }, "connu": "jeu",
+      "marque": { "icone": "personne-a-l-abri", "cible": "pion", "de": "personne", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "transfuge-de-marque", "nom": "Transfuge de marque", "famille": "personnes",
+      "camps": ["attaquant", "defenseur"], "prix": 12, "max": 1,
+      "resume": "Un homme de rang a changé de camp la veille : il livre trois pions adverses avec leur poste et répond à vos questions.",
+      "choix": [],
+      "depart": [
+        { "op": "tirer-pions", "cle": "pions", "nombre": 3, "parmi": { "camp": "$adversaire", "familles": ["troupes", "defenses", "navires"] } },
+        { "op": "retouche", "camp": "$acheteur", "pions": "@pions", "voir": "oui", "jusqu_au_tour": 1, "source": "le transfuge" }
+      ],
+      "regle": "Avant le premier tour, le camp qui a l'atout connaît trois pions adverses tirés au sort, avec leur poste et leur effectif exacts (déjà dans sa vue). Le transfuge répond ensuite de vive voix : trois questions en tout dans la partie, posées dans le fil ; l'arbitre y répond juste, mais seulement par ce qu'un capitaine du camp adverse savait la veille de la bataille. Il ne sait rien de ce qui a changé depuis.",
+      "duree": { "usages": 3 }, "connu": "jamais",
+      "marque": { "icone": "transfuge-de-marque", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "champion", "nom": "Champion", "famille": "personnes",
+      "camps": ["attaquant", "defenseur"], "prix": 7, "max": 1,
+      "resume": "Un chevalier de renom marche avec une de vos troupes : il peut défier l'ennemi en combat singulier devant une porte.",
+      "choix": [{ "cle": "troupe", "genre": "troupe-amie", "libelle": "La troupe où marche le champion" }],
+      "depart": [{ "op": "pion", "pion": "@troupe", "champs": { "champion": true } }],
+      "regle": "Une fois dans la partie, quand cette troupe est devant une porte (elle l'attaque ou la défend) et avant le combat du tour, son camp peut ordonner le défi. Chaque camp jette 2d6 + la qualité de sa troupe, +2 pour le champion ; un second champion en face annule ce +2. La troupe du perdant teste aussitôt son moral à −2. Égalité : rien, le défi est consommé. Un défi ne se donne pas de nuit ni dans la fumée.",
+      "duree": { "usages": 1 }, "connu": "jeu",
+      "marque": { "icone": "champion", "cible": "pion", "de": "troupe", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "mestre-et-barbiers", "nom": "Mestre et barbiers", "famille": "personnes",
+      "camps": ["attaquant", "defenseur"], "prix": 4, "max": 1,
+      "resume": "Vos blessés sont soignés : une troupe au repos récupère un quart de ses pertes.",
+      "choix": [],
+      "depart": [],
+      "regle": "À chaque tour, une troupe de ce camp qui passe le tour entier au repos, hors de vue de l'ennemi, récupère un quart de ses pertes cumulées (arrondi au-dessous). Une seule troupe par tour, et une seule fois par troupe : note `soignee: true` sur le pion.",
+      "duree": { "permanent": true }, "connu": "jamais",
+      "marque": { "icone": "mestre-et-barbiers", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+
+    {
+      "id": "porte-felee", "nom": "Porte fêlée", "famille": "intelligences",
+      "camps": ["attaquant"], "prix": 10, "max": 1,
+      "resume": "Une porte de la ville, sabotée de l'intérieur, n'a que la moitié de sa solidité.",
+      "choix": [{ "cle": "porte", "genre": "porte", "libelle": "La porte sabotée" }],
+      "depart": [{ "op": "porte", "porte": "@porte", "facteur": 0.5 }],
+      "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+      "duree": { "permanent": true }, "connu": "jeu",
+      "marque": { "icone": "porte-felee", "cible": "porte", "de": "porte", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "porte-achetee", "nom": "Porte achetée", "famille": "intelligences",
+      "camps": ["attaquant"], "prix": 16, "max": 1,
+      "resume": "Un sergent de porte est à vous : sur votre signal, la porte s'ouvre, une fois, sans jet.",
+      "choix": [{ "cle": "porte", "genre": "porte", "libelle": "La porte achetée" }],
+      "depart": [],
+      "regle": "Une fois dans la partie, sur un signal convenu écrit dans le plan ou dans un ordre et qui peut être perçu de la porte, cette porte s'ouvre de l'intérieur : tous ses points tombent d'un coup, sans jet, et elle reste ouverte un tour entier avant que le défenseur puisse la refermer (il lui faut une troupe sur place). Sans effet si la porte est murée, si elle brûle au niveau 2, ou si une troupe de qualité 4 ou plus la garde à cet instant : l'atout est alors perdu et le sergent pris.",
+      "duree": { "usages": 1 }, "connu": "jeu",
+      "marque": { "icone": "porte-achetee", "cible": "porte", "de": "porte", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "espions-dans-la-place", "nom": "Espions dans la place", "famille": "intelligences",
+      "camps": ["attaquant"], "prix": 7, "max": 1,
+      "resume": "Chaque tour, vos espions vous donnent le poste exact d'un pion adverse dans un secteur choisi.",
+      "choix": [{ "cle": "secteur", "genre": "secteur", "libelle": "Le secteur surveillé", "filtre": "dedans" }],
+      "depart": [{ "op": "graine" }],
+      "regle": "À chaque tour, le camp qui a l'atout apprend le poste et l'effectif exacts d'un pion adverse présent dans ce secteur, tiré au sort (outils/atouts-info.mjs le fait et l'inscrit dans la vue). Rien si le secteur est vide. L'atout s'éteint si le secteur brûle au niveau 2 ou si le contre-espionnage adverse prend les espions.",
+      "duree": { "permanent": true }, "connu": "jamais",
+      "marque": { "icone": "espions-dans-la-place", "cible": "lieu", "de": "secteur", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "capitaine-retourne", "nom": "Capitaine retourné", "famille": "intelligences",
+      "camps": ["attaquant"], "prix": 12, "max": 1,
+      "resume": "Un capitaine du Guet vous a donné sa parole : à votre appel, sa bande peut changer de camp.",
+      "choix": [{ "cle": "pres_de", "genre": "porte", "libelle": "La bande la plus proche de cette porte (sinon tirée au sort)", "facultatif": true }],
+      "depart": [
+        { "op": "tirer-pions", "cle": "bande", "nombre": 1, "parmi": { "camp": "$adversaire", "types": ["manteaux-d-or"] }, "pres_de": "@pres_de" },
+        { "op": "marquer-secret", "pions": "@bande" }
+      ],
+      "regle": "Une fois dans la partie, le camp qui a l'atout appelle cette bande de manteaux d'or (un ordre qui la nomme, porté par le réseau ou par un messager qui l'atteint). Jet 2d6 : 8+ elle change de camp sur-le-champ, avec son effectif et son poste ; 5 à 7 elle ne bouge pas et se tait ; 4 ou moins elle dénonce : le défenseur apprend l'appel, le nom du porteur, et le réseau ou le messager est pris. +1 si Daemon l'appelle en personne et à vue, −1 si une troupe de qualité 4 ou plus est dans son secteur.",
+      "duree": { "usages": 1 }, "connu": "jeu",
+      "marque": { "icone": "capitaine-retourne", "cible": "pion", "de": "bande", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "poterne-oubliee", "nom": "Poterne oubliée", "famille": "intelligences",
+      "camps": ["attaquant"], "prix": 12, "max": 1,
+      "resume": "Vous connaissez un passage du château que ses défenseurs ont oublié : cinquante hommes par tour.",
+      "choix": [{ "cle": "passage", "genre": "passage-chateau", "libelle": "Le passage (sinon tiré au sort parmi ceux du plan)", "facultatif": true }],
+      "depart": [{ "op": "chateau-connu", "lieu": "@passage", "connu_de": ["$acheteur"] }],
+      "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+      "duree": { "permanent": true }, "connu": "jeu",
+      "marque": { "icone": "poterne-oubliee", "cible": "lieu", "de": "passage", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "feu-aux-greniers", "nom": "Feu aux greniers", "famille": "intelligences",
+      "camps": ["attaquant"], "prix": 7, "max": 1,
+      "resume": "Vos gens ont mis le feu dans un secteur de la ville : il commence la partie avec des foyers.",
+      "choix": [{ "cle": "secteur", "genre": "secteur", "libelle": "Le secteur incendié", "filtre": "dedans" }],
+      "depart": [{ "op": "feu", "secteur": "@secteur", "niveau": 1 }],
+      "regle": "Ce secteur commence au feu de niveau 1. Personne ne sait qui l'a allumé : il ne donne de colère contre aucun camp au départ, et la suit ensuite comme tout incendie (chapitre 11). Si un homme du réseau est pris dans ce secteur, le défenseur apprend la main qui l'a mis : colère +2 contre l'attaquant.",
+      "duree": { "permanent": true }, "connu": "jamais",
+      "marque": { "icone": "feu-aux-greniers", "cible": "lieu", "de": "secteur", "vue_par": ["acheteur"] }
+    },
+
+    {
+      "id": "caches-de-feu-gregeois", "nom": "Caches de feu grégeois", "famille": "preparatifs",
+      "camps": ["defenseur"], "prix": 10, "max": 1,
+      "resume": "Deux lieux sont piégés au feu grégeois : ils s'embrasent quand l'ennemi y entre.",
+      "choix": [{ "cle": "lieux", "genre": "secteur", "libelle": "Les deux secteurs piégés", "nombre": 2, "filtre": "dedans" }],
+      "depart": [],
+      "regle": "Chacun de ces deux secteurs est piégé. À l'instant où une troupe ennemie y entre pour la première fois, le défenseur peut faire sauter la cache s'il a encore une troupe ou un agent dans le secteur ou dans un secteur voisin : le secteur passe au feu de niveau 2, la troupe qui entre perd 10 % et teste son moral, et tout ce qui s'y trouve sort ou perd 10 %, les défenseurs aussi. La colère du feu va contre le défenseur. Une cache par secteur, une seule fois. Une cache atteinte par un incendie de niveau 2 saute d'elle-même.",
+      "duree": { "usages_par_cible": 1 }, "connu": "jeu",
+      "marque": { "icone": "caches-de-feu-gregeois", "cible": "lieu", "de": "lieux", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "porte-muree", "nom": "Porte murée", "famille": "preparatifs",
+      "camps": ["defenseur"], "prix": 7, "max": 1,
+      "resume": "Une porte est murée : seize points au lieu de dix, mais elle ne s'ouvre plus pour personne.",
+      "choix": [{ "cle": "porte", "genre": "porte", "libelle": "La porte murée" }],
+      "depart": [{ "op": "porte", "porte": "@porte", "points": 16, "champs": { "muree": true } }],
+      "regle": "Cette porte commence à 16 points et porte `muree: true`. Elle ne s'ouvre plus : ni sortie du défenseur, ni réseau, ni porte achetée. On ne la passe qu'en la détruisant. L'attaquant le voit dès qu'une de ses troupes ou un de ses éclaireurs est à vue de la porte.",
+      "duree": { "permanent": true }, "connu": "jeu",
+      "marque": { "icone": "porte-muree", "cible": "porte", "de": "porte", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "chausse-trapes", "nom": "Chausse-trapes et chaînes de rue", "famille": "preparatifs",
+      "camps": ["defenseur"], "prix": 4, "max": 1,
+      "resume": "Deux rues sont semées de chausse-trapes et barrées de chaînes : ni charge, ni pas de course.",
+      "choix": [{ "cle": "rues", "genre": "rue", "libelle": "Les deux passages entre secteurs", "nombre": 2 }],
+      "depart": [],
+      "regle": "Dans ces deux passages (un lien entre deux secteurs), l'ennemi marche à demi-vitesse et aucune charge n'est possible : pas de bonus de charge des chevaliers, pas de poursuite montée. Le défenseur, qui sait où poser le pied, n'est pas gêné. Une troupe ennemie qui y passe un tour entier sans combattre dégage le passage : l'atout cesse pour cette rue.",
+      "duree": { "usages_par_cible": 1 }, "connu": "jeu",
+      "marque": { "icone": "chausse-trapes", "cible": "rue", "de": "rues", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "larys-a-l-oeuvre", "nom": "Larys à l'œuvre", "famille": "preparatifs",
+      "camps": ["defenseur"], "prix": 10, "max": 1,
+      "resume": "Le maître des chuchoteurs travaille pour vous : un renseignement vrai par tour, et un agent adverse connu d'avance.",
+      "choix": [],
+      "depart": [
+        { "op": "graine" },
+        { "op": "tirer-pions", "cle": "agent", "nombre": 1, "parmi": { "camp": "$adversaire", "familles": ["reseaux"] }, "peut_manquer": true },
+        { "op": "retouche", "camp": "$acheteur", "pions": "@agent", "voir": "oui", "jusqu_au_tour": 1, "source": "les chuchoteurs de lord Larys" }
+      ],
+      "regle": "Tant que lord Larys est libre et dans la ville, le défenseur reçoit à chaque tour un renseignement vrai : le poste et l'effectif exacts d'un pion adverse tiré au sort parmi ceux qui sont dans les murs ou à moins de 625 m (outils/atouts-info.mjs). Avant le premier tour, il sait où se tient un agent du réseau adverse (déjà dans sa vue). L'atout s'éteint si Larys est pris, tué ou sorti de la ville.",
+      "duree": { "permanent": true }, "connu": "jamais",
+      "marque": { "icone": "larys-a-l-oeuvre", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "contre-espionnage", "nom": "Contre-espionnage", "famille": "preparatifs",
+      "camps": ["defenseur"], "prix": 7, "max": 1,
+      "resume": "Vos hommes guettent les agents ennemis : son réseau se découvre plus vite, et sa première intelligence peut échouer.",
+      "choix": [],
+      "depart": [{ "op": "dejouer", "de": "1d6", "echec_sur": [5, 6], "famille": "intelligences" }],
+      "regle": "Tout jet du réseau adverse où il risque d'être découvert se fait à −2. À la mise en place, outils/atouts.mjs a jeté 1d6 en secret : sur 5 ou 6, une des intelligences achetées par l'adversaire, tirée au sort, a échoué. Son effet de départ n'a pas été appliqué et le registre la porte « déjouée » ; l'adversaire la croit en place et ne l'apprend qu'en s'en servant.",
+      "duree": { "permanent": true }, "connu": "jamais",
+      "marque": { "icone": "contre-espionnage", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "reserve-de-vivres", "nom": "Réserve de vivres et d'eau", "famille": "preparatifs",
+      "camps": ["defenseur"], "prix": 4, "max": 1,
+      "resume": "Les greniers sont pleins : la ville vous pardonne plus longtemps.",
+      "choix": [],
+      "depart": [{ "op": "colere-epargnee", "ou": "dedans", "points": 2, "camp": "$acheteur" }],
+      "regle": "Dans chaque secteur dans les murs, les deux premiers points de colère contre le défenseur ne comptent pas : chaque secteur porte `colere_epargnee`, que l'arbitre décompte avant d'ajouter à `colere`. La colère contre l'attaquant monte comme d'habitude. Sans effet dans un secteur dont les greniers ont brûlé (feu de niveau 3).",
+      "duree": { "permanent": true }, "connu": "jamais",
+      "marque": { "icone": "reserve-de-vivres", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "cloches-d-alarme", "nom": "Cloches d'alarme", "famille": "preparatifs",
+      "camps": ["defenseur"], "prix": 4, "max": 1,
+      "resume": "Les septuaires sonnent au premier bruit : votre premier assaut de nuit ne vous surprend pas.",
+      "choix": [],
+      "depart": [],
+      "regle": "Au premier assaut donné de nuit contre un rempart, une porte ou un quai, l'attaquant n'a aucun bonus de surprise (pas de +2 au combat, pas de −2 aux batteries surprises) et l'alarme du château est donnée aussitôt. Servi après ce premier assaut de nuit.",
+      "duree": { "usages": 1 }, "connu": "jeu",
+      "marque": { "icone": "cloches-d-alarme", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+
+    {
+      "id": "plan-vole", "nom": "Plan volé", "famille": "renseignement",
+      "camps": ["attaquant", "defenseur"], "prix": 10, "max": 1,
+      "resume": "Vous lisez la feuille d'ordres adverse du premier tour avant d'écrire la vôtre.",
+      "choix": [],
+      "depart": [],
+      "regle": "Au premier tour (le plan d'assaut s'il y en a un, sinon le premier tour d'ordres), le camp qui a l'atout reçoit la feuille de l'adversaire avant de rendre la sienne : la table la lui montre dès qu'elle est rendue, sans les buts ni les conditions. Si les deux camps ont un plan volé, ils s'annulent : personne ne lit rien. L'adversaire ne sait pas qu'il a été lu.",
+      "duree": { "tours": [1, 1] }, "connu": "jamais",
+      "marque": { "icone": "plan-vole", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "faux-roster", "nom": "Faux roster", "famille": "renseignement",
+      "camps": ["attaquant", "defenseur"], "prix": 7, "max": 1,
+      "resume": "Deux troupes qui n'existent pas : feux de camp, bannières et bruit. Les éclaireurs adverses les voient.",
+      "choix": [{ "cle": "leurres", "genre": "leurre", "libelle": "Les deux leurres : un type de troupe et un secteur chacun", "nombre": 2 }],
+      "depart": [{ "op": "leurres", "leurres": "@leurres" }],
+      "regle": "Deux pions qui n'existent pas figurent dans la vue de l'adversaire dès le rapport de ses éclaireurs avancés (observations « leurre », tenues par l'arbitre). Un leurre ne bouge pas, ne combat pas, ne tire pas. Il est éventé dès qu'une troupe adverse arrive à 250 m, ou qu'un dragon adverse le reconnaît de jour : l'arbitre retire alors l'observation et le dit.",
+      "duree": { "usages_par_cible": 1 }, "connu": "jeu",
+      "marque": { "icone": "faux-roster", "cible": "lieu", "de": "leurres", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "corbeaux-interceptes", "nom": "Corbeaux interceptés", "famille": "renseignement",
+      "camps": ["attaquant", "defenseur"], "prix": 7, "max": 1,
+      "resume": "Les trois premiers tours, un ordre adverse tiré au hasard part avec un tour de retard.",
+      "choix": [],
+      "depart": [{ "op": "graine" }],
+      "regle": "Aux tours 1, 2 et 3, un ordre de l'adversaire, tiré au sort parmi ceux de sa feuille (le dossier du tour le désigne), part avec un tour de retard : l'unité suit son plan ou son ordre précédent en attendant. L'adversaire n'en sait rien : dans sa vue, l'ordre est « en route ». Un ordre donné à la voix, à une troupe que le chef a sous la main, n'est jamais retardé : on en tire un autre.",
+      "duree": { "tours": [1, 3] }, "connu": "jamais",
+      "marque": { "icone": "corbeaux-interceptes", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "etat-major-rode", "nom": "État-major rodé", "famille": "renseignement",
+      "camps": ["attaquant", "defenseur"], "prix": 14, "max": 1,
+      "resume": "Vos capitaines se comprennent à demi-mot : un ordre de plus par tour.",
+      "choix": [],
+      "depart": [],
+      "regle": "Le chef de ce camp (le siège qui n'est le lieutenant de personne) donne un ordre de plus par tour, en approche comme en assaut. La table le compte toute seule. Sans effet en phase de plan, qui n'a pas de plafond.",
+      "duree": { "permanent": true }, "connu": "jamais",
+      "marque": { "icone": "etat-major-rode", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "or-des-banquiers", "nom": "Or des banquiers", "famille": "renseignement",
+      "camps": ["attaquant", "defenseur"], "prix": 7, "max": 3,
+      "resume": "Une part d'or : racheter une bande de mercenaires adverse, ou payer un test de moral raté.",
+      "choix": [],
+      "depart": [],
+      "regle": "Chaque part se dépense une fois, au choix : (a) une offre de rachat à une troupe adverse soldée (manteaux d'or, marins, mercenaires ; jamais une garde de maison ni la Garde Royale), portée par un messager ou par le réseau : 2d6, 9+ elle quitte le combat et sort de la partie, 4 ou moins elle livre le porteur ; +1 si elle a perdu plus du quart des siens ; (b) un test de moral que vient de rater une de ses propres troupes est tenu pour réussi : la solde est payée sur-le-champ. Le compteur est dans le registre.",
+      "duree": { "usages_par_part": 1 }, "connu": "jeu",
+      "marque": { "icone": "or-des-banquiers", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+
+    {
+      "id": "vhagar-rappele", "nom": "Vhagar rappelé", "famille": "ciel",
+      "camps": ["defenseur"], "prix": 18, "max": 1,
+      "resume": "Le corbeau est parti avant la bataille : Vhagar peut revenir dès un tour tiré en secret.",
+      "choix": [],
+      "depart": [
+        { "op": "tirer-de", "cle": "tour", "formule": "2d6", "plus": 3, "arbitre_seul": true },
+        { "op": "tirages", "chemin": "vhagar.rappel", "valeur": { "des_le_tour": "@tour" } }
+      ],
+      "regle": "Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.",
+      "duree": { "usages": 1 }, "connu": "jeu",
+      "marque": { "icone": "vhagar-rappele", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "dragon-affame", "nom": "Dragon affamé", "famille": "ciel",
+      "camps": ["defenseur"], "prix": 7, "max": 1,
+      "resume": "Le bétail a été retiré des abords : un dragon adverse commence avec un point d'endurance en moins.",
+      "choix": [{ "cle": "dragon", "genre": "dragon-adverse", "libelle": "Le dragon affamé (sinon tiré au sort)", "facultatif": true }],
+      "depart": [{ "op": "pion-delta", "pion": "@dragon", "champ": "endurance", "delta": -1, "plancher": 1 }],
+      "regle": "Ce dragon commence avec 1 point d'endurance en moins ; son maximum ne change pas. Il le retrouve en se nourrissant (deux tours, posé, près de bétail), mais il n'y a plus de bétail à moins d'une lieue des murs : il doit sortir de la carte pour cela et y passe un tour de plus.",
+      "duree": { "permanent": true }, "connu": "depart",
+      "marque": { "icone": "dragon-affame", "cible": "pion", "de": "dragon", "vue_par": ["acheteur", "adversaire"] }
+    },
+    {
+      "id": "nuit-sans-lune", "nom": "Nuit sans lune", "famille": "ciel",
+      "camps": ["attaquant"], "prix": 7, "max": 1,
+      "resume": "La première nuit est noire : tout se repère à demi-distance.",
+      "choix": [],
+      "depart": [],
+      "regle": "Pendant la première nuit de la partie, toutes les distances de repérage sont divisées par deux, pour les deux camps (outils/atouts-info.mjs donne le facteur à outils/vues.mjs). Un dragon en vol ne se voit qu'à 1 500 m, et rien ne se compte juste hors du contact. L'arbitre marque l'atout servi à la première aube.",
+      "duree": { "usages": 1, "condition": "nuit" }, "connu": "jamais",
+      "marque": { "icone": "nuit-sans-lune", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "brume-sur-la-baie", "nom": "Brume sur la baie", "famille": "ciel",
+      "camps": ["attaquant"], "prix": 7, "max": 1,
+      "resume": "Les deux premiers tours, la brume couvre l'eau : vos nefs ne se voient qu'à 250 m et les scorpions tirent mal.",
+      "choix": [],
+      "depart": [],
+      "regle": "Aux tours 1 et 2, les navires ne se voient qu'à 250 m (au lieu de 3 000), et toute batterie de scorpions tire à −2 sur une cible au-dessus de l'eau ou des quais. La brume gêne aussi les nefs : un tir d'appui depuis une escadre se fait à −2.",
+      "duree": { "tours": [1, 2] }, "connu": "jamais",
+      "marque": { "icone": "brume-sur-la-baie", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "vent-contraire", "nom": "Vent contraire", "famille": "ciel",
+      "camps": ["defenseur"], "prix": 4, "max": 1,
+      "resume": "Les trois premiers tours, le vent souffle de terre : les nefs de l'ennemi vont à la rame.",
+      "choix": [],
+      "depart": [],
+      "regle": "Aux tours 1, 2 et 3, le vent est contraire aux nefs de l'attaquant : toute escadre se déplace à sa vitesse à la rame (5 km/h pour une escadre), et un débarquement prend un tour de plus. Le tirage du vent (chapitre 3) ne joue qu'à partir du tour 4.",
+      "duree": { "tours": [1, 3] }, "connu": "jamais",
+      "marque": { "icone": "vent-contraire", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+
+    {
+      "id": "chef-retenu-ailleurs", "nom": "Chef retenu ailleurs", "famille": "handicaps",
+      "camps": ["attaquant", "defenseur"], "prix": -12, "max": 1,
+      "resume": "Handicap : votre second chef n'arrive qu'au tour 6. Rend 12 points.",
+      "choix": [],
+      "depart": [{ "op": "absenter", "qui": "second-chef", "jusqu_au_tour": 6 }],
+      "regle": "Le second chef de ce camp (le siège lieutenant) est absent jusqu'au tour 6 : son pion est hors carte (`posture: absent`, `arrive_au_tour: 6`), son siège ne donne aucun ordre avant, et son dragon s'il en monte un n'est pas là non plus. Au début du tour 6, l'arbitre le remet à sa place de départ (`arrivee`). Le chef principal commande seul d'ici là.",
+      "duree": { "tours": [1, 5] }, "connu": "jeu",
+      "marque": { "icone": "chef-retenu-ailleurs", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "flotte-en-retard", "nom": "Flotte en retard", "famille": "handicaps",
+      "camps": ["attaquant"], "prix": -7, "max": 1,
+      "resume": "Handicap : vos nefs, et ce qu'elles portent, n'arrivent qu'au tour 4. Rend 7 points.",
+      "choix": [],
+      "depart": [{ "op": "absenter", "qui": "navires", "jusqu_au_tour": 4 }],
+      "regle": "Toutes les nefs de ce camp, et les troupes à leur bord, sont absentes jusqu'au tour 4 (`posture: absent`, `arrive_au_tour: 4`). Au début du tour 4, l'arbitre les pose à leur place de départ (`arrivee`). D'ici là, le fleuve et la baie ne sont pas fermés.",
+      "duree": { "tours": [1, 3] }, "connu": "jeu",
+      "marque": { "icone": "flotte-en-retard", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "solde-impayee", "nom": "Solde impayée", "famille": "handicaps",
+      "camps": ["attaquant", "defenseur"], "prix": -7, "max": 1,
+      "resume": "Handicap : vos troupes de qualité 3 ou moins testent leur moral à −1. Rend 7 points.",
+      "choix": [],
+      "depart": [],
+      "regle": "Toute troupe de ce camp de qualité 3 ou moins teste son moral à −1, toute la partie. Une part d'or des banquiers dépensée pour payer la solde lève le handicap pour la troupe payée.",
+      "duree": { "permanent": true }, "connu": "jamais",
+      "marque": { "icone": "solde-impayee", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "ville-affamee", "nom": "Ville affamée", "famille": "handicaps",
+      "camps": ["defenseur"], "prix": -10, "max": 1,
+      "resume": "Handicap : la ville a faim et vous en veut déjà. Rend 10 points.",
+      "choix": [],
+      "depart": [{ "op": "colere", "ou": "dedans", "delta": 2, "contre": "$acheteur" }],
+      "regle": "Chaque secteur dans les murs commence avec une colère de 2 contre le défenseur. Une distribution de grain l'apaise comme d'habitude (−1), mais le défenseur n'a de quoi en faire que deux dans la partie.",
+      "duree": { "permanent": true }, "connu": "depart",
+      "marque": { "icone": "ville-affamee", "cible": "camp", "vue_par": ["acheteur", "adversaire"] }
+    },
+    {
+      "id": "arsenal-vide", "nom": "Arsenal vide", "famille": "handicaps",
+      "camps": ["defenseur"], "prix": -7, "max": 1,
+      "resume": "Handicap : vos batteries n'ont que trois tirs chacune. Rend 7 points.",
+      "choix": [],
+      "depart": [{ "op": "pions", "parmi": { "camp": "$acheteur", "familles": ["defenses"] }, "champs": { "tirs_restants": 3 } }],
+      "regle": "Chaque batterie de scorpions du défenseur n'a que trois tirs pour toute la partie (`tirs_restants`, que l'arbitre décompte à chaque passe de tir). À zéro, la batterie ne tire plus ; ses servants restent une troupe de 4 hommes par engin.",
+      "duree": { "permanent": true }, "connu": "jamais",
+      "marque": { "icone": "arsenal-vide", "cible": "camp", "vue_par": ["acheteur"] }
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Garde de maison (6), qui commande « La garde — la porte de la Gadoue » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 37,
+  "bataille": {
+    "id": "verts-b5",
+    "nom": "La garde — la porte de la Gadoue",
+    "chef": "le capitaine des Garde de maison (6)",
+    "avec": "porte-gadoue-garde",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "porte-gadoue-garde",
+      "nom": "Garde de maison (6)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 3400,
+      "y": 800,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — Le carrefour des Marées",
+      "posture": "porte de la Gadoue fermée et barrée ; soixante hommes ont pris la cave de l'entrepôt de la rive et barré sa porte basse, un poste de vingt dedans",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Garde de maison (6)",
+      "age": "1 jour",
+      "age_heures": 42,
+      "vu_au_tour": 23,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-voleur-de-moutons",
+      "pion": "voleur-de-moutons",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Voleur-de-Moutons",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Garde de maison (6)",
+      "age": "1 jour",
+      "age_heures": 42,
+      "vu_au_tour": 23,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-escadre-1",
+      "pion": "n2-escadre-1",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre : perdu de vue",
+      "source": "vu par : Garde de maison (6)",
+      "age": "2 jours",
+      "age_heures": 54,
+      "vu_au_tour": 17,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 33,
+      "parti_au_tour": 33,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : le château est assailli à la barbacane du levant depuis la fin de la première heure de nuit. Les enfants restent sous la pierre du corps de garde. Une seule nouvelle tentative cette nuit : d'abord une barque vide, rameurs en pêcheurs, reconnaît le fleuve vers l'amont ; si elle ne trouve ni barques ennemies, ni dragon, ni feu, les deux passagers partent séparément vers l'amont, guides et mots inchangés (« Sept-Lances » / « Sel-et-Pierre »), le pli de lord Larys dans la première barque. Sinon, ou si l'on n'est pas parti avant la sixième heure de la nuit, ils remontent à Maegor par le passage avec la Garde jurée (2) et la Garde Royale (1). — LIMITE : La porte ne s'ouvre à personne. Aucune barque vers l'aval, vers le Bac ni sous un dragon. Les enfants ne sont jamais au corps de garde au jour levé. Vous ne vous laissez pas couper du château. — DEVANT L'IMPRÉVU : 1) Barques ennemies qui abordent, ou ennemi dans la ville basse : les enfants remontent aussitôt par le passage, la garde tient la porte le temps qu'ils passent, puis remonte « Hautetour » / « Villevieille », barques brûlées. 2) Dragon en vol sur le fleuve : personne ne part. 3) La barque de reconnaissance ne revient pas : personne ne part, les enfants remontent. — COMPTE RENDU ATTENDU : Un cavalier dès que les enfants sont partis ou remontés, et ce qu'étaient les rames entendues sur le fleuve.",
+      "ordre": {
+        "rang": 3,
+        "unite": {
+          "id": "porte-gadoue-garde",
+          "nom": "Garde de maison (6)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3400,
+            "y": 800,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "porte-gadoue",
+              "nom": "La porte de la Gadoue"
+            },
+            "repere": {
+              "nom": "Le carrefour des Marées",
+              "id": "carrefour-marees",
+              "distance_m": 19,
+              "distance_texte": "20 m",
+              "direction": null
+            },
+            "texte": "La porte de la Gadoue — Le carrefour des Marées"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3295,
+          "y": 700,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La place des Entrepôts",
+            "id": "place-entrepots",
+            "distance_m": 47,
+            "distance_texte": "50 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "La porte de la Gadoue — 50 m à l'ouest de : La place des Entrepôts"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Fait nouveau : le château est assailli à la barbacane du levant depuis la fin de la première heure de nuit. Les enfants restent sous la pierre du corps de garde. Une seule nouvelle tentative cette nuit : d'abord une barque vide, rameurs en pêcheurs, reconnaît le fleuve vers l'amont ; si elle ne trouve ni barques ennemies, ni dragon, ni feu, les deux passagers partent séparément vers l'amont, guides et mots inchangés (« Sept-Lances » / « Sel-et-Pierre »), le pli de lord Larys dans la première barque. Sinon, ou si l'on n'est pas parti avant la sixième heure de la nuit, ils remontent à Maegor par le passage avec la Garde jurée (2) et la Garde Royale (1).",
+        "condition": "1) Barques ennemies qui abordent, ou ennemi dans la ville basse : les enfants remontent aussitôt par le passage, la garde tient la porte le temps qu'ils passent, puis remonte « Hautetour » / « Villevieille », barques brûlées. 2) Dragon en vol sur le fleuve : personne ne part. 3) La barque de reconnaissance ne revient pas : personne ne part, les enfants remontent.",
+        "suite": null,
+        "arret": "La porte ne s'ouvre à personne. Aucune barque vers l'aval, vers le Bac ni sous un dragon. Les enfants ne sont jamais au corps de garde au jour levé. Vous ne vous laissez pas couper du château.",
+        "roles": "",
+        "message": {
+          "mission": "Fait nouveau : le château est assailli à la barbacane du levant depuis la fin de la première heure de nuit. Les enfants restent sous la pierre du corps de garde. Une seule nouvelle tentative cette nuit : d'abord une barque vide, rameurs en pêcheurs, reconnaît le fleuve vers l'amont ; si elle ne trouve ni barques ennemies, ni dragon, ni feu, les deux passagers partent séparément vers l'amont, guides et mots inchangés (« Sept-Lances » / « Sel-et-Pierre »), le pli de lord Larys dans la première barque. Sinon, ou si l'on n'est pas parti avant la sixième heure de la nuit, ils remontent à Maegor par le passage avec la Garde jurée (2) et la Garde Royale (1).",
+          "limite": "La porte ne s'ouvre à personne. Aucune barque vers l'aval, vers le Bac ni sous un dragon. Les enfants ne sont jamais au corps de garde au jour levé. Vous ne vous laissez pas couper du château.",
+          "imprevu": "1) Barques ennemies qui abordent, ou ennemi dans la ville basse : les enfants remontent aussitôt par le passage, la garde tient la porte le temps qu'ils passent, puis remonte « Hautetour » / « Villevieille », barques brûlées. 2) Dragon en vol sur le fleuve : personne ne part. 3) La barque de reconnaissance ne revient pas : personne ne part, les enfants remontent.",
+          "compte_rendu": "Un cavalier dès que les enfants sont partis ou remontés, et ce qu'étaient les rames entendues sur le fleuve."
+        },
+        "bataille": {
+          "id": "verts-b5",
+          "nom": "La garde — la porte de la Gadoue",
+          "chef": "le capitaine des Garde de maison (6)",
+          "membres": [
+            {
+              "id": "porte-gadoue-garde",
+              "nom": "Garde de maison (6)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 34,
+      "parti_au_tour": 34,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau, qui modifie mon message précédent : l'ennemi connaît le boyau ; des coupe-jarrets le tiennent et en sortent par la cave de l'entrepôt de la rive (porte basse ouverte, à deux cents pas au nord de votre carrefour) et par les Rues de la poterne. Les enfants NE REMONTENT PAS par le boyau. 1) Prenez cette nuit la cave de l'entrepôt de la rive, fermez et barrez sa porte basse, un poste dedans : le boyau est alors bouché par en bas pendant que la garnison le ferme par en haut. 2) Les barques vers l'amont restent la voie préférée, comme dit : barque vide d'abord, puis les deux passagers séparément, guides et mots inchangés. 3) Si elles ne sont pas parties à la cinquième heure de la nuit, la Garde jurée (2) et la Garde Royale (1) ramènent les enfants par les rues jusqu'à la poterne de l'ouest du château, mot « Hautetour » / « Villevieille » ; la garnison les y attend et chasse les c — LIMITE : La porte de la Gadoue ne s'ouvre à personne et n'est jamais donnée. Les enfants ne sont jamais au corps de garde au jour levé, jamais dans le boyau, jamais sous un dragon. Aucune barque vers l'aval ni vers le Bac. — DEVANT L'IMPRÉVU : 1) Ennemi en force dans la ville basse ou barques ennemies qui abordent : les enfants partent aussitôt par les rues vers la poterne de l'ouest avec la Jurée (2) et la Garde Royale (1), sans attendre la cinquième heure ; vous couvrez leur départ puis tenez ou remontez en ordre. 2) Dragon en vol : personne ne bouge, sous la pierre ; on reprend quand le ciel est vide. 3) Coupe-jarrets dans vos rues : la Jurée (2) reste collée aux enfants, vous les chassez, sans les poursuivre dans le boyau. — COMPTE RENDU ATTENDU : Un cavalier dès que les enfants sont partis en barque ou en route vers le château, avec l'heure ; et si la cave de l'entrepôt est tenue.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "porte-gadoue-garde",
+          "nom": "Garde de maison (6)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3400,
+            "y": 800,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "porte-gadoue",
+              "nom": "La porte de la Gadoue"
+            },
+            "repere": {
+              "nom": "Le carrefour des Marées",
+              "id": "carrefour-marees",
+              "distance_m": 19,
+              "distance_texte": "20 m",
+              "direction": null
+            },
+            "texte": "La porte de la Gadoue — Le carrefour des Marées"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3408,
+          "y": 906,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 48,
+            "distance_texte": "50 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le marché aux poissons — 50 m à l'ouest de : Le marché aux poissons"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Fait nouveau, qui modifie mon message précédent : l'ennemi connaît le boyau ; des coupe-jarrets le tiennent et en sortent par la cave de l'entrepôt de la rive (porte basse ouverte, à deux cents pas au nord de votre carrefour) et par les Rues de la poterne. Les enfants NE REMONTENT PAS par le boyau. 1) Prenez cette nuit la cave de l'entrepôt de la rive, fermez et barrez sa porte basse, un poste dedans : le boyau est alors bouché par en bas pendant que la garnison le ferme par en haut. 2) Les barques vers l'amont restent la voie préférée, comme dit : barque vide d'abord, puis les deux passagers séparément, guides et mots inchangés. 3) Si elles ne sont pas parties à la cinquième heure de la nuit, la Garde jurée (2) et la Garde Royale (1) ramènent les enfants par les rues jusqu'à la poterne de l'ouest du château, mot « Hautetour » / « Villevieille » ; la garnison les y attend et chasse les c",
+        "condition": "1) Ennemi en force dans la ville basse ou barques ennemies qui abordent : les enfants partent aussitôt par les rues vers la poterne de l'ouest avec la Jurée (2) et la Garde Royale (1), sans attendre la cinquième heure ; vous couvrez leur départ puis tenez ou remontez en ordre. 2) Dragon en vol : personne ne bouge, sous la pierre ; on reprend quand le ciel est vide. 3) Coupe-jarrets dans vos rues : la Jurée (2) reste collée aux enfants, vous les chassez, sans les poursuivre dans le boyau.",
+        "suite": null,
+        "arret": "La porte de la Gadoue ne s'ouvre à personne et n'est jamais donnée. Les enfants ne sont jamais au corps de garde au jour levé, jamais dans le boyau, jamais sous un dragon. Aucune barque vers l'aval ni vers le Bac.",
+        "roles": "",
+        "message": {
+          "mission": "Fait nouveau, qui modifie mon message précédent : l'ennemi connaît le boyau ; des coupe-jarrets le tiennent et en sortent par la cave de l'entrepôt de la rive (porte basse ouverte, à deux cents pas au nord de votre carrefour) et par les Rues de la poterne. Les enfants NE REMONTENT PAS par le boyau. 1) Prenez cette nuit la cave de l'entrepôt de la rive, fermez et barrez sa porte basse, un poste dedans : le boyau est alors bouché par en bas pendant que la garnison le ferme par en haut. 2) Les barques vers l'amont restent la voie préférée, comme dit : barque vide d'abord, puis les deux passagers séparément, guides et mots inchangés. 3) Si elles ne sont pas parties à la cinquième heure de la nuit, la Garde jurée (2) et la Garde Royale (1) ramènent les enfants par les rues jusqu'à la poterne de l'ouest du château, mot « Hautetour » / « Villevieille » ; la garnison les y attend et chasse les c",
+          "limite": "La porte de la Gadoue ne s'ouvre à personne et n'est jamais donnée. Les enfants ne sont jamais au corps de garde au jour levé, jamais dans le boyau, jamais sous un dragon. Aucune barque vers l'aval ni vers le Bac.",
+          "imprevu": "1) Ennemi en force dans la ville basse ou barques ennemies qui abordent : les enfants partent aussitôt par les rues vers la poterne de l'ouest avec la Jurée (2) et la Garde Royale (1), sans attendre la cinquième heure ; vous couvrez leur départ puis tenez ou remontez en ordre. 2) Dragon en vol : personne ne bouge, sous la pierre ; on reprend quand le ciel est vide. 3) Coupe-jarrets dans vos rues : la Jurée (2) reste collée aux enfants, vous les chassez, sans les poursuivre dans le boyau.",
+          "compte_rendu": "Un cavalier dès que les enfants sont partis en barque ou en route vers le château, avec l'heure ; et si la cave de l'entrepôt est tenue."
+        },
+        "bataille": {
+          "id": "verts-b5",
+          "nom": "La garde — la porte de la Gadoue",
+          "chef": "le capitaine des Garde de maison (6)",
+          "membres": [
+            {
+              "id": "porte-gadoue-garde",
+              "nom": "Garde de maison (6)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 37,
+      "parti_au_tour": 37,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Les enfants sont arrivés à Maegor par la Poterne de l'ouest : votre mission de passage est accomplie, merci. Désormais : tenir la porte de la Gadoue fermée et barrée, la cave de l'entrepôt de la rive barrée avec son poste, et le carrefour des Marées, pour que le quartier reste à nous et que le boyau reste bouché par en bas. Gardez le quartier en ordre : pas de pillage, aidez les habitants au feu s'il en vient. Ménagez vos flèches. — LIMITE : La porte de la Gadoue ne s'ouvre à personne et n'est jamais donnée ni promise. Aucune barque vers l'aval ni vers le Bac. Ne descendez pas dans le boyau. Vous ne vous laissez pas couper du château. — DEVANT L'IMPRÉVU : 1) Ennemi en force dans la ville basse ou barques qui abordent en nombre : tenez la porte tant que vous le pouvez sans être pris, puis remontez en ordre par les rues jusqu'à la Poterne de l'ouest, mot « Hautetour » / « Villevieille », en barrant la cave derrière vous. 2) Dragon en vol : sous la pierre, puis on remonte. 3) Officiers ennemis ou hommes rendus qui viennent parler à vos postes : on ne les écoute pas, on les écarte. — COMPTE RENDU ATTENDU : Un cavalier à l'aube : état de la porte et de la cave, flèches, ce que vous voyez sur le fleuve et dans la ville basse. Aussitôt si l'ennemi entre dans le quartier.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "porte-gadoue-garde",
+          "nom": "Garde de maison (6)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3400,
+            "y": 800,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "porte-gadoue",
+              "nom": "La porte de la Gadoue"
+            },
+            "repere": {
+              "nom": "Le carrefour des Marées",
+              "id": "carrefour-marees",
+              "distance_m": 19,
+              "distance_texte": "20 m",
+              "direction": null
+            },
+            "texte": "La porte de la Gadoue — Le carrefour des Marées"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3400,
+          "y": 800,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "Le carrefour des Marées",
+            "id": "carrefour-marees",
+            "distance_m": 19,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — Le carrefour des Marées"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Les enfants sont arrivés à Maegor par la Poterne de l'ouest : votre mission de passage est accomplie, merci. Désormais : tenir la porte de la Gadoue fermée et barrée, la cave de l'entrepôt de la rive barrée avec son poste, et le carrefour des Marées, pour que le quartier reste à nous et que le boyau reste bouché par en bas. Gardez le quartier en ordre : pas de pillage, aidez les habitants au feu s'il en vient. Ménagez vos flèches.",
+        "condition": "1) Ennemi en force dans la ville basse ou barques qui abordent en nombre : tenez la porte tant que vous le pouvez sans être pris, puis remontez en ordre par les rues jusqu'à la Poterne de l'ouest, mot « Hautetour » / « Villevieille », en barrant la cave derrière vous. 2) Dragon en vol : sous la pierre, puis on remonte. 3) Officiers ennemis ou hommes rendus qui viennent parler à vos postes : on ne les écoute pas, on les écarte.",
+        "suite": null,
+        "arret": "La porte de la Gadoue ne s'ouvre à personne et n'est jamais donnée ni promise. Aucune barque vers l'aval ni vers le Bac. Ne descendez pas dans le boyau. Vous ne vous laissez pas couper du château.",
+        "roles": "",
+        "message": {
+          "mission": "Les enfants sont arrivés à Maegor par la Poterne de l'ouest : votre mission de passage est accomplie, merci. Désormais : tenir la porte de la Gadoue fermée et barrée, la cave de l'entrepôt de la rive barrée avec son poste, et le carrefour des Marées, pour que le quartier reste à nous et que le boyau reste bouché par en bas. Gardez le quartier en ordre : pas de pillage, aidez les habitants au feu s'il en vient. Ménagez vos flèches.",
+          "limite": "La porte de la Gadoue ne s'ouvre à personne et n'est jamais donnée ni promise. Aucune barque vers l'aval ni vers le Bac. Ne descendez pas dans le boyau. Vous ne vous laissez pas couper du château.",
+          "imprevu": "1) Ennemi en force dans la ville basse ou barques qui abordent en nombre : tenez la porte tant que vous le pouvez sans être pris, puis remontez en ordre par les rues jusqu'à la Poterne de l'ouest, mot « Hautetour » / « Villevieille », en barrant la cave derrière vous. 2) Dragon en vol : sous la pierre, puis on remonte. 3) Officiers ennemis ou hommes rendus qui viennent parler à vos postes : on ne les écoute pas, on les écarte.",
+          "compte_rendu": "Un cavalier à l'aube : état de la porte et de la cave, flèches, ce que vous voyez sur le fleuve et dans la ville basse. Aussitôt si l'ennemi entre dans le quartier."
+        },
+        "bataille": {
+          "id": "verts-b5",
+          "nom": "La garde — la porte de la Gadoue",
+          "chef": "le capitaine des Garde de maison (6)",
+          "membres": [
+            {
+              "id": "porte-gadoue-garde",
+              "nom": "Garde de maison (6)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": [
+      {
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Les enfants sont arrivés à Maegor par la Poterne de l'ouest : votre mission de passage est accomplie, merci. Désormais : tenir la porte de la Gadoue fermée et barrée, la cave de l'entrepôt de la rive barrée avec son poste, et le carrefour des Marées, pour que le quartier reste à nous et que le boyau reste bouché par en bas. Gardez le quartier en ordre : pas de pillage, aidez les habitants au feu s'il en vient. Ménagez vos flèches. — LIMITE : La porte de la Gadoue ne s'ouvre à personne et n'est jamais donnée ni promise. Aucune barque vers l'aval ni vers le Bac. Ne descendez pas dans le boyau. Vous ne vous laissez pas couper du château. — DEVANT L'IMPRÉVU : 1) Ennemi en force dans la ville basse ou barques qui abordent en nombre : tenez la porte tant que vous le pouvez sans être pris, puis remontez en ordre par les rues jusqu'à la Poterne de l'ouest, mot « Hautetour » / « Villevieille », en barrant la cave derrière vous. 2) Dragon en vol : sous la pierre, puis on remonte. 3) Officiers ennemis ou hommes rendus qui viennent parler à vos postes : on ne les écoute pas, on les écarte. — COMPTE RENDU ATTENDU : Un cavalier à l'aube : état de la porte et de la cave, flèches, ce que vous voyez sur le fleuve et dans la ville basse. Aussitôt si l'ennemi entre dans le quartier.",
+        "parti_au_tour": 37
+      }
+    ],
+    "dernier_rapport_parti_au_tour": 37
+  }
+}

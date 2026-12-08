@@ -1,0 +1,114 @@
+{
+  "_lisez_moi": "MJ SEUL. Réglages et retouches de la vision ; lu et tenu par outils/vues.mjs. « retouches » : [{camp: noirs|verts, pion: id, voir: oui|vague|non, jusqu_au_tour: N (facultatif), raison}]. « facteurs » : l'erreur d'estimation tirée une fois par camp et par pion, pour qu'un effectif vu de loin ne change pas à chaque tour ; ne pas les montrer.",
+  "reglages": {
+    "_": "Portées en mètres, délais en heures de jeu. Le MJ peut les changer ; le script les relit à chaque lancement.",
+    "a_vue_m": 500,
+    "voisin_m": 1000,
+    "discret_m": 250,
+    "dragon_en_vol_m": 1500,
+    "visible_de_loin_m": 3000,
+    "erreur_estimation": 0.3,
+    "oubli_position_heures": 6,
+    "nuit_a_vue_m": 150,
+    "nuit_voisin_m": 0,
+    "nuit_dragon_en_vol_m": 500,
+    "nuit_visible_de_loin_m": 1000,
+    "colere_qui_renseigne": 4,
+    "foret_contact_m": 150,
+    "ville_a_vue_m": 300,
+    "ville_voisin_m": 500,
+    "enceintes_closes": [
+      "donjon-rouge"
+    ],
+    "enceinte_mur_m": 60,
+    "messager_oublie_tours": 12,
+    "espacement_m": 45
+  },
+  "retouches": [
+    {
+      "camp": "noirs",
+      "pion": "v2-eclaireurs-1",
+      "voir": "oui",
+      "jusqu_au_tour": 1,
+      "source": "vu par Daemon, de Caraxès posé",
+      "raison": "Daemon est sur place, à 420 m de ces cavaliers, de jour, en rase campagne ; les chasseurs (discrets, 500 m) ne sont pas vus"
+    },
+    {
+      "camp": "verts",
+      "pion": "gadoue-belier",
+      "voir": "vague",
+      "jusqu_au_tour": 2,
+      "source": "le bruit du bélier et l'alarme sonnée au château",
+      "raison": "porte de la Gadoue enfoncée à 650 m du Donjon ; la brume cache les quais mais pas le fracas"
+    },
+    {
+      "camp": "verts",
+      "pion": "gadoue-hda2",
+      "voir": "vague",
+      "jusqu_au_tour": 2,
+      "source": "habitants enfuis de la place des Entrepôts",
+      "raison": "des fuyards du quartier rapportent des hommes d'armes sur la place"
+    },
+    {
+      "camp": "noirs",
+      "pion": "v2-manteaux-d-or-7",
+      "voir": "vague",
+      "jusqu_au_tour": 11,
+      "raison": "De la Tour du sud-est, à 120 m, les marins entendent et voient les torches d'une colonne passer la voûte de la barbacane et la Herse vers les cours"
+    }
+  ],
+  "facteurs": {
+    "noirs": {
+      "v2-archers-2": 1.08,
+      "v2-archers-1": 0.73,
+      "v2-archers-3": 1.14,
+      "v2-manteaux-d-or-4": 1.24,
+      "v2-manteaux-d-or-5": 0.88,
+      "v2-manteaux-d-or-3": 0.93,
+      "v2-train-1": 1.1,
+      "v2-milice-urbaine-2": 0.96,
+      "v2-eclaireurs-1": 0.72,
+      "foule-donjon-rouge": 0.76,
+      "v2-chasseurs-de-dragons-1": 1.04,
+      "v2-manteaux-d-or-2": 0.71,
+      "v2-manteaux-d-or-6": 1.09,
+      "v2-levees-1": 1.06
+    },
+    "verts": {
+      "fer-belier": 1.05,
+      "fer-levees": 0.7,
+      "fer-archers": 1.07,
+      "fer-sapeurs": 1.03,
+      "fer-chevaliers": 0.86,
+      "nord-levees": 0.92,
+      "nord-archers": 1.12,
+      "gadoue-train": 1.02,
+      "gadoue-arbal": 0.79,
+      "gadoue-belier": 0.72
+    }
+  },
+  "reglages_base": {
+    "_": "Portées en mètres, délais en heures de jeu. Le MJ peut les changer ; le script les relit à chaque lancement.",
+    "a_vue_m": 500,
+    "voisin_m": 1000,
+    "discret_m": 250,
+    "dragon_en_vol_m": 1500,
+    "visible_de_loin_m": 3000,
+    "erreur_estimation": 0.3,
+    "oubli_position_heures": 6,
+    "nuit_a_vue_m": 150,
+    "nuit_voisin_m": 0,
+    "nuit_dragon_en_vol_m": 500,
+    "nuit_visible_de_loin_m": 1000,
+    "colere_qui_renseigne": 4,
+    "foret_contact_m": 150,
+    "ville_a_vue_m": 300,
+    "ville_voisin_m": 500,
+    "enceintes_closes": [
+      "donjon-rouge"
+    ],
+    "enceinte_mur_m": 60,
+    "messager_oublie_tours": 12,
+    "espacement_m": 45
+  }
+}

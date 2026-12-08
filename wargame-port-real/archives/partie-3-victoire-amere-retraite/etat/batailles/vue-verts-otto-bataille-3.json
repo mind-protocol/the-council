@@ -1,0 +1,927 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Archers, qui commande « Dragons » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 35,
+  "bataille": {
+    "id": "otto-bataille-3",
+    "nom": "Dragons",
+    "chef": "le capitaine des Archers",
+    "avec": "v2-archers-1",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "v2-archers-1",
+      "nom": "Archers (1)",
+      "type": "archers",
+      "joueur": "otto",
+      "effectif": 238,
+      "effectif_depart": 300,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Pont-levis de Maegor",
+      "posture": "à la Seconde porte, couvre le Guet (4), garde ses dernières volées",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "fleches": 2,
+      "morts": 33,
+      "postes": [
+        {
+          "lieu": "seconde-porte",
+          "effectif": 238
+        }
+      ],
+      "x": 3587,
+      "y": 1194,
+      "sur_rempart": true,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "v2-manteaux-d-or-4",
+      "nom": "Manteaux d'or (Guet) (4)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 277,
+      "effectif_depart": 300,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Pont-levis de Maegor",
+      "posture": "descendu aux caves de la tour de la Main, a barré la sortie du passage dérobé de Maegor et la tient",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "fleches": 7,
+      "occupe_au_tour": 35,
+      "morts": 13,
+      "postes": [
+        {
+          "lieu": "caves-main",
+          "effectif": 277,
+          "vu": true
+        }
+      ],
+      "x": 3456,
+      "y": 1293,
+      "sur_rempart": true,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "v2-archers-3",
+      "nom": "Archers (3)",
+      "type": "archers",
+      "joueur": "otto",
+      "effectif": 252,
+      "effectif_depart": 300,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Pont-levis de Maegor",
+      "posture": "au Premier bout de mur, garde ses volées",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "fleches": 3,
+      "morts": 26,
+      "postes": [
+        {
+          "lieu": "premier-bout",
+          "effectif": 252
+        }
+      ],
+      "x": 3674,
+      "y": 1178,
+      "sur_rempart": true,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "v2-manteaux-d-or-5",
+      "nom": "Manteaux d'or (Guet) (5)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 241,
+      "effectif_depart": 300,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Pont-levis de Maegor",
+      "posture": "tiennent la Poterne de l'ouest",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 2,
+      "etat": "ébranlé",
+      "fleches": 6,
+      "morts": 31,
+      "postes": [
+        {
+          "lieu": "poterne",
+          "effectif": 241
+        }
+      ],
+      "x": 3379,
+      "y": 1230,
+      "sur_rempart": true,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté — Le marché aux poissons — en vol, haut au-dessus du marché aux poissons, la reine en selle, après une passe basse sans flamme sur les Fours-Bas",
+      "source": "vu par : Archers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "probable",
+      "x": 3450,
+      "y": 880,
+      "secteur": "marche-poissons"
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté — La rue de Fer — en vol haut, reconnaissance sans flamme au-dessus du train vert de la rue de Fer",
+      "source": "vu par : Archers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "probable",
+      "x": 3800,
+      "y": 1800,
+      "secteur": "rue-fer"
+    },
+    {
+      "id": "obs-fumee-des-mers",
+      "pion": "fumee-des-mers",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Fumée-des-Mers",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Archers (1)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-flotte-escadre",
+      "pion": "flotte-escadre",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre : perdu de vue",
+      "source": "vu par : Archers (1)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-flotte-cogues",
+      "pion": "flotte-cogues",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport : perdu de vue",
+      "source": "vu par : Archers (1)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-flotte-galeres",
+      "pion": "flotte-galeres",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre : perdu de vue",
+      "source": "vu par : Archers (1)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-flotte-scorpions",
+      "pion": "flotte-scorpions",
+      "pion_type": "nefs-a-scorpions",
+      "genre": "navires",
+      "titre": "Nefs à scorpions",
+      "estimation": "Nefs à scorpions : perdu de vue",
+      "source": "vu par : Archers (1)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-gadoue-belier",
+      "pion": "gadoue-belier",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (1)",
+      "estimation": "Hommes d'armes — environ 310 hommes — Le Donjon Rouge — 164 tiennent Maegor et l'entrée du passage ; 150 à la porte de la Gadoue, dont cinquante ont distribué du grain au marché aux poissons",
+      "source": "au contact : Archers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "confirmé",
+      "x": 3527,
+      "y": 1147,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-gadoue-garde",
+      "pion": "gadoue-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison — environ 120 hommes — Le Donjon Rouge — tient la tête du Pont-levis de Maegor",
+      "source": "au contact : Archers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "confirmé",
+      "x": 3677,
+      "y": 1190,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-gadoue-train",
+      "pion": "gadoue-train",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages",
+      "estimation": "Train de bagages : perdu de vue",
+      "source": "vu par : Archers (1)",
+      "age": "1 jour",
+      "age_heures": 44,
+      "vu_au_tour": 13,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-gadoue-arbal",
+      "pion": "gadoue-arbal",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers",
+      "estimation": "Arbalétriers — environ 170 hommes — Le Donjon Rouge — sur la Courtine sud",
+      "source": "au contact : Archers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "confirmé",
+      "x": 3456,
+      "y": 1217,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-gadoue-marins",
+      "pion": "gadoue-marins",
+      "pion_type": "marins-armes",
+      "genre": "troupe",
+      "titre": "Marins armés",
+      "estimation": "Marins armés — environ 250 hommes — Le Donjon Rouge — tiennent la tête du Pont-levis de Maegor",
+      "source": "au contact : Archers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "confirmé",
+      "x": 3612,
+      "y": 1147,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-fer-belier",
+      "pion": "fer-belier",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (3)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Archers (1)",
+      "age": "14 heures",
+      "age_heures": 14,
+      "vu_au_tour": 28,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-sapeurs",
+      "pion": "fer-sapeurs",
+      "pion_type": "sapeurs",
+      "genre": "troupe",
+      "titre": "Sapeurs",
+      "estimation": "Sapeurs : perdu de vue",
+      "source": "au contact : Archers (1)",
+      "age": "14 heures",
+      "age_heures": 14,
+      "vu_au_tour": 28,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-chevaliers",
+      "pion": "fer-chevaliers",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances",
+      "estimation": "Chevaliers et lances — environ 130 hommes — Le Donjon Rouge — à pied dans Maegor ; dix gardent le passage dérobé, repliés dans le passage devant une troupe verte qui a barré la sortie",
+      "source": "au contact : Archers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "confirmé",
+      "x": 3663,
+      "y": 1241,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-nord-levees",
+      "pion": "nord-levees",
+      "pion_type": "levees",
+      "genre": "troupe",
+      "titre": "Levées",
+      "estimation": "Levées : perdu de vue",
+      "source": "vu par : Archers (1)",
+      "age": "3 jours",
+      "age_heures": 68,
+      "vu_au_tour": 2,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-nord-archers",
+      "pion": "nord-archers",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers : perdu de vue",
+      "source": "vu par : Archers (1)",
+      "age": "3 jours",
+      "age_heures": 68,
+      "vu_au_tour": 2,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 27,
+      "parti_au_tour": 27,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Lancez l'assaut.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "v2-archers-1",
+          "nom": "Archers (1)",
+          "type": "archers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3185,
+            "y": 1135,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "culpucier",
+              "nom": "Le Culpucier"
+            },
+            "repere": {
+              "nom": "Le carrefour des Fours-Bas",
+              "id": "fours-bas",
+              "distance_m": 21,
+              "distance_texte": "20 m",
+              "direction": null
+            },
+            "texte": "Le Culpucier — Le carrefour des Fours-Bas"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Lancez l'assaut.",
+        "condition": "",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "message": {
+          "mission": "Lancez l'assaut.",
+          "limite": "",
+          "imprevu": "",
+          "compte_rendu": ""
+        },
+        "bataille": {
+          "id": "otto-bataille-3",
+          "nom": "Dragons",
+          "chef": "le capitaine des Archers",
+          "membres": [
+            {
+              "id": "v2-archers-1",
+              "nom": "Archers (1)"
+            },
+            {
+              "id": "v2-manteaux-d-or-4",
+              "nom": "Manteaux d'or (Guet) (4)"
+            },
+            {
+              "id": "v2-archers-3",
+              "nom": "Archers (3)"
+            },
+            {
+              "id": "v2-manteaux-d-or-5",
+              "nom": "Manteaux d'or (Guet) (5)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 28,
+      "parti_au_tour": 28,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Montez au Donjon pour secourir.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "v2-archers-1",
+          "nom": "Archers (1)",
+          "type": "archers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3185,
+            "y": 1135,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "culpucier",
+              "nom": "Le Culpucier"
+            },
+            "repere": {
+              "nom": "Le carrefour des Fours-Bas",
+              "id": "fours-bas",
+              "distance_m": 21,
+              "distance_texte": "20 m",
+              "direction": null
+            },
+            "texte": "Le Culpucier — Le carrefour des Fours-Bas"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3432,
+          "y": 1224,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Montez au Donjon pour secourir.",
+        "condition": "",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "message": {
+          "mission": "Montez au Donjon pour secourir.",
+          "limite": "",
+          "imprevu": "",
+          "compte_rendu": ""
+        },
+        "bataille": {
+          "id": "otto-bataille-3",
+          "nom": "Dragons",
+          "chef": "le capitaine des Archers",
+          "membres": [
+            {
+              "id": "v2-archers-1",
+              "nom": "Archers (1)"
+            },
+            {
+              "id": "v2-manteaux-d-or-4",
+              "nom": "Manteaux d'or (Guet) (4)"
+            },
+            {
+              "id": "v2-archers-3",
+              "nom": "Archers (3)"
+            },
+            {
+              "id": "v2-manteaux-d-or-5",
+              "nom": "Manteaux d'or (Guet) (5)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 29,
+      "parti_au_tour": 29,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Montez au Donjon pour secourir.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "v2-archers-1",
+          "nom": "Archers (1)",
+          "type": "archers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3185,
+            "y": 1135,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "culpucier",
+              "nom": "Le Culpucier"
+            },
+            "repere": {
+              "nom": "Le carrefour des Fours-Bas",
+              "id": "fours-bas",
+              "distance_m": 21,
+              "distance_texte": "20 m",
+              "direction": null
+            },
+            "texte": "Le Culpucier — Le carrefour des Fours-Bas"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Montez au Donjon pour secourir.",
+        "condition": "",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "message": {
+          "mission": "Montez au Donjon pour secourir.",
+          "limite": "",
+          "imprevu": "",
+          "compte_rendu": ""
+        },
+        "bataille": {
+          "id": "otto-bataille-3",
+          "nom": "Dragons",
+          "chef": "le capitaine des Archers",
+          "membres": [
+            {
+              "id": "v2-archers-1",
+              "nom": "Archers (1)"
+            },
+            {
+              "id": "v2-manteaux-d-or-4",
+              "nom": "Manteaux d'or (Guet) (4)"
+            },
+            {
+              "id": "v2-archers-3",
+              "nom": "Archers (3)"
+            },
+            {
+              "id": "v2-manteaux-d-or-5",
+              "nom": "Manteaux d'or (Guet) (5)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "La plaine du couchant"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 35
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas.",
+    "lieux": [
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  }
+}

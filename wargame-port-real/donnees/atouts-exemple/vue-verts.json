@@ -1,0 +1,1414 @@
+{
+ "_lisez_moi": "EXEMPLE fabriqué pour page/atouts-demo.html (outils/atouts-exemple.mjs) : ce que le camp des verts voit des atouts, les pions qu'il voit, ce qu'il peut désigner. Armée verte inventée.",
+ "camp": "verts",
+ "budget": 150,
+ "atouts": {
+  "camp": "verts",
+  "role": "defenseur",
+  "compte": {
+   "role": "defenseur",
+   "budget": 150,
+   "plafond": 30,
+   "atouts": 28,
+   "handicaps": 2,
+   "points_rendus": 7,
+   "reste_pour_l_armee": 129
+  },
+  "atouts": [
+   {
+    "id": "verts-otage-de-maison",
+    "atout": "otage-de-maison",
+    "nom": "Otage de maison",
+    "famille": "personnes",
+    "camp": "verts",
+    "role": "defenseur",
+    "prix": 4,
+    "quantite": 1,
+    "etat": "actif",
+    "usages_restants": null,
+    "duree": {
+     "permanent": true
+    },
+    "choix": {
+     "troupe": "n-armes-2"
+    },
+    "cibles": [
+     {
+      "genre": "pion",
+      "id": "n-armes-2",
+      "nom": "Hommes d'armes des Frey",
+      "servi": false,
+      "revele": false
+     }
+    ],
+    "connu": "depart",
+    "revele": true,
+    "revele_au_tour": 0,
+    "regle": "L'héritier du lord de cette troupe est détenu par le camp qui a l'atout. Chaque fois qu'elle reçoit l'ordre d'attaquer (assaut, escalade, charge, tir sur une troupe au contact), elle jette 2d6 : sur 7+ elle obéit ; sinon elle tient sa place et ne fait rien d'autre ce tour. Elle se défend sans test. L'effet cesse si l'otage est délivré, rendu ou tué ; s'il est tué, la troupe gagne +1 au moral jusqu'à la fin.",
+    "marque": {
+     "icone": "otage-de-maison",
+     "cible": "pion",
+     "vue_par": [
+      "acheteur",
+      "adversaire"
+     ]
+    }
+   },
+   {
+    "id": "verts-caches-de-feu-gregeois",
+    "atout": "caches-de-feu-gregeois",
+    "nom": "Caches de feu grégeois",
+    "famille": "preparatifs",
+    "camp": "verts",
+    "role": "defenseur",
+    "prix": 4,
+    "quantite": 1,
+    "etat": "actif",
+    "usages_restants": null,
+    "duree": {
+     "usages_par_cible": 1
+    },
+    "choix": {
+     "lieux": [
+      "culpucier",
+      "rive-nera"
+     ]
+    },
+    "cibles": [
+     {
+      "genre": "lieu",
+      "sorte": "secteur",
+      "id": "culpucier",
+      "nom": "Le Culpucier",
+      "x": 2840,
+      "y": 1040,
+      "servi": false,
+      "revele": false
+     },
+     {
+      "genre": "lieu",
+      "sorte": "secteur",
+      "id": "rive-nera",
+      "nom": "La rive de la Néra",
+      "x": 2500,
+      "y": 660,
+      "servi": false,
+      "revele": false
+     }
+    ],
+    "connu": "jeu",
+    "revele": false,
+    "revele_au_tour": null,
+    "regle": "Chacun de ces deux secteurs est piégé. À l'instant où une troupe ennemie y entre pour la première fois, le défenseur peut faire sauter la cache s'il a encore une troupe ou un agent dans le secteur ou dans un secteur voisin : le secteur passe au feu de niveau 2, la troupe qui entre perd 10 % et teste son moral, et tout ce qui s'y trouve sort ou perd 10 %, les défenseurs aussi. La colère du feu va contre le défenseur. Une cache par secteur, une seule fois. Une cache atteinte par un incendie de niveau 2 saute d'elle-même.",
+    "marque": {
+     "icone": "caches-de-feu-gregeois",
+     "cible": "lieu",
+     "vue_par": [
+      "acheteur"
+     ]
+    }
+   },
+   {
+    "id": "verts-porte-muree",
+    "atout": "porte-muree",
+    "nom": "Porte murée",
+    "famille": "preparatifs",
+    "camp": "verts",
+    "role": "defenseur",
+    "prix": 3,
+    "quantite": 1,
+    "etat": "actif",
+    "usages_restants": null,
+    "duree": {
+     "permanent": true
+    },
+    "choix": {
+     "porte": "La porte du Roi"
+    },
+    "cibles": [
+     {
+      "genre": "porte",
+      "id": "La porte du Roi",
+      "nom": "La porte du Roi",
+      "x": 1908,
+      "y": 654,
+      "servi": false,
+      "revele": false
+     }
+    ],
+    "connu": "jeu",
+    "revele": false,
+    "revele_au_tour": null,
+    "regle": "Cette porte commence à 16 points et porte `muree: true`. Elle ne s'ouvre plus : ni sortie du défenseur, ni réseau, ni porte achetée. On ne la passe qu'en la détruisant. L'attaquant le voit dès qu'une de ses troupes ou un de ses éclaireurs est à vue de la porte.",
+    "marque": {
+     "icone": "porte-muree",
+     "cible": "porte",
+     "vue_par": [
+      "acheteur"
+     ]
+    }
+   },
+   {
+    "id": "verts-chausse-trapes",
+    "atout": "chausse-trapes",
+    "nom": "Chausse-trapes et chaînes de rue",
+    "famille": "preparatifs",
+    "camp": "verts",
+    "role": "defenseur",
+    "prix": 2,
+    "quantite": 1,
+    "etat": "actif",
+    "usages_restants": null,
+    "duree": {
+     "usages_par_cible": 1
+    },
+    "choix": {
+     "rues": [
+      "casernes>culpucier",
+      "casernes>grande-place"
+     ]
+    },
+    "cibles": [
+     {
+      "genre": "rue",
+      "id": "casernes>culpucier",
+      "nom": "La rue de la Soie, de Les casernes du Guet à Le Culpucier",
+      "de": "casernes",
+      "vers": "culpucier",
+      "x1": 2808,
+      "y1": 1440,
+      "x2": 2840,
+      "y2": 1040,
+      "servi": false,
+      "revele": false
+     },
+     {
+      "genre": "rue",
+      "id": "casernes>grande-place",
+      "nom": "La rue de la Soie, de Les casernes du Guet à La grande place",
+      "de": "casernes",
+      "vers": "grande-place",
+      "x1": 2808,
+      "y1": 1440,
+      "x2": 2376,
+      "y2": 1824,
+      "servi": false,
+      "revele": false
+     }
+    ],
+    "connu": "jeu",
+    "revele": false,
+    "revele_au_tour": null,
+    "regle": "Dans ces deux passages (un lien entre deux secteurs), l'ennemi marche à demi-vitesse et aucune charge n'est possible : pas de bonus de charge des chevaliers, pas de poursuite montée. Le défenseur, qui sait où poser le pied, n'est pas gêné. Une troupe ennemie qui y passe un tour entier sans combattre dégage le passage : l'atout cesse pour cette rue.",
+    "marque": {
+     "icone": "chausse-trapes",
+     "cible": "rue",
+     "vue_par": [
+      "acheteur"
+     ]
+    }
+   },
+   {
+    "id": "verts-larys-a-l-oeuvre",
+    "atout": "larys-a-l-oeuvre",
+    "nom": "Larys à l'œuvre",
+    "famille": "preparatifs",
+    "camp": "verts",
+    "role": "defenseur",
+    "prix": 4,
+    "quantite": 1,
+    "etat": "actif",
+    "usages_restants": null,
+    "duree": {
+     "permanent": true
+    },
+    "choix": {
+     "agent": [
+      "reseau-mysaria"
+     ]
+    },
+    "cibles": [],
+    "connu": "jamais",
+    "revele": false,
+    "revele_au_tour": null,
+    "regle": "Tant que lord Larys est libre et dans la ville, le défenseur reçoit à chaque tour un renseignement vrai : le poste et l'effectif exacts d'un pion adverse tiré au sort parmi ceux qui sont dans les murs ou à moins de 500 m (outils/atouts-info.mjs). Avant le premier tour, il sait où se tient un agent du réseau adverse (déjà dans sa vue). L'atout s'éteint si Larys est pris, tué ou sorti de la ville.",
+    "marque": {
+     "icone": "larys-a-l-oeuvre",
+     "cible": "camp",
+     "vue_par": [
+      "acheteur"
+     ]
+    }
+   },
+   {
+    "id": "verts-vhagar-rappele",
+    "atout": "vhagar-rappele",
+    "nom": "Vhagar rappelé",
+    "famille": "ciel",
+    "camp": "verts",
+    "role": "defenseur",
+    "prix": 8,
+    "quantite": 1,
+    "etat": "actif",
+    "usages_restants": 1,
+    "duree": {
+     "usages": 1
+    },
+    "choix": {},
+    "cibles": [],
+    "connu": "jeu",
+    "revele": false,
+    "revele_au_tour": null,
+    "regle": "Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.",
+    "marque": {
+     "icone": "vhagar-rappele",
+     "cible": "camp",
+     "vue_par": [
+      "acheteur"
+     ]
+    }
+   },
+   {
+    "id": "verts-dragon-affame",
+    "atout": "dragon-affame",
+    "nom": "Dragon affamé",
+    "famille": "ciel",
+    "camp": "verts",
+    "role": "defenseur",
+    "prix": 3,
+    "quantite": 1,
+    "etat": "actif",
+    "usages_restants": null,
+    "duree": {
+     "permanent": true
+    },
+    "choix": {
+     "dragon": "caraxes"
+    },
+    "cibles": [
+     {
+      "genre": "pion",
+      "id": "caraxes",
+      "nom": "Caraxès",
+      "servi": false,
+      "revele": false
+     }
+    ],
+    "connu": "depart",
+    "revele": true,
+    "revele_au_tour": 0,
+    "regle": "Ce dragon commence avec 1 point d'endurance en moins ; son maximum ne change pas. Il le retrouve en se nourrissant (deux tours, posé, près de bétail), mais il n'y a plus de bétail à moins d'une lieue des murs : il doit sortir de la carte pour cela et y passe un tour de plus.",
+    "marque": {
+     "icone": "dragon-affame",
+     "cible": "pion",
+     "vue_par": [
+      "acheteur",
+      "adversaire"
+     ]
+    }
+   },
+   {
+    "id": "verts-ville-affamee",
+    "atout": "ville-affamee",
+    "nom": "Ville affamée",
+    "famille": "handicaps",
+    "camp": "verts",
+    "role": "defenseur",
+    "prix": -4,
+    "quantite": 1,
+    "etat": "actif",
+    "usages_restants": null,
+    "duree": {
+     "permanent": true
+    },
+    "choix": {},
+    "cibles": [],
+    "connu": "depart",
+    "revele": true,
+    "revele_au_tour": 0,
+    "regle": "Chaque secteur dans les murs commence avec une colère de 2 contre le défenseur. Une distribution de grain l'apaise comme d'habitude (−1), mais le défenseur n'a de quoi en faire que deux dans la partie.",
+    "marque": {
+     "icone": "ville-affamee",
+     "cible": "camp",
+     "vue_par": [
+      "acheteur",
+      "adversaire"
+     ]
+    }
+   },
+   {
+    "id": "verts-arsenal-vide",
+    "atout": "arsenal-vide",
+    "nom": "Arsenal vide",
+    "famille": "handicaps",
+    "camp": "verts",
+    "role": "defenseur",
+    "prix": -3,
+    "quantite": 1,
+    "etat": "actif",
+    "usages_restants": null,
+    "duree": {
+     "permanent": true
+    },
+    "choix": {},
+    "cibles": [],
+    "connu": "jamais",
+    "revele": false,
+    "revele_au_tour": null,
+    "regle": "Chaque batterie de scorpions du défenseur n'a que trois tirs pour toute la partie (`tirs_restants`, que l'arbitre décompte à chaque passe de tir). À zéro, la batterie ne tire plus ; ses servants restent une troupe de 4 hommes par engin.",
+    "marque": {
+     "icone": "arsenal-vide",
+     "cible": "camp",
+     "vue_par": [
+      "acheteur"
+     ]
+    }
+   }
+  ],
+  "adverses": [
+   {
+    "id": "noirs-otage-de-sang-royal",
+    "atout": "otage-de-sang-royal",
+    "nom": "Otage de sang royal",
+    "famille": "personnes",
+    "camp": "noirs",
+    "etat": "actif",
+    "regle": "Cette personne est détenue par le camp qui a l'atout, sous bonne garde, hors d'atteinte d'un coup de main ordinaire. Son camp le sait. Avant d'exécuter tout ordre de son camp qui la met en danger (brûler ou assaillir le lieu où elle est gardée, refuser une sommation qui la menace), le chef qui donne l'ordre teste : 2d6, 8+ il passe outre ; sinon l'ordre n'est pas donné ce tour. Elle compte au barème comme une personne prise, pour sa valeur, tant qu'elle n'est pas délivrée. Son sort se décide par un ordre des joueurs, jamais par l'arbitre.",
+    "revele_au_tour": 0,
+    "marque": {
+     "icone": "otage-de-sang-royal",
+     "cible": "pion",
+     "vue_par": [
+      "acheteur",
+      "adversaire"
+     ]
+    },
+    "cibles": [
+     {
+      "genre": "pion",
+      "id": "helaena",
+      "nom": "La reine Helaena",
+      "servi": false,
+      "revele": false
+     }
+    ]
+   }
+  ],
+  "marques": [
+   {
+    "atout": "otage-de-maison",
+    "entree": "verts-otage-de-maison",
+    "nom": "Otage de maison",
+    "icone": "otage-de-maison",
+    "camp": "verts",
+    "a_soi": true,
+    "etat": "actif",
+    "regle": "L'héritier du lord de cette troupe est détenu par le camp qui a l'atout. Chaque fois qu'elle reçoit l'ordre d'attaquer (assaut, escalade, charge, tir sur une troupe au contact), elle jette 2d6 : sur 7+ elle obéit ; sinon elle tient sa place et ne fait rien d'autre ce tour. Elle se défend sans test. L'effet cesse si l'otage est délivré, rendu ou tué ; s'il est tué, la troupe gagne +1 au moral jusqu'à la fin.",
+    "usages_restants": null,
+    "quantite": 1,
+    "cible": {
+     "genre": "pion",
+     "id": "n-armes-2",
+     "nom": "Hommes d'armes des Frey",
+     "servi": false,
+     "revele": false
+    }
+   },
+   {
+    "atout": "caches-de-feu-gregeois",
+    "entree": "verts-caches-de-feu-gregeois",
+    "nom": "Caches de feu grégeois",
+    "icone": "caches-de-feu-gregeois",
+    "camp": "verts",
+    "a_soi": true,
+    "etat": "actif",
+    "regle": "Chacun de ces deux secteurs est piégé. À l'instant où une troupe ennemie y entre pour la première fois, le défenseur peut faire sauter la cache s'il a encore une troupe ou un agent dans le secteur ou dans un secteur voisin : le secteur passe au feu de niveau 2, la troupe qui entre perd 10 % et teste son moral, et tout ce qui s'y trouve sort ou perd 10 %, les défenseurs aussi. La colère du feu va contre le défenseur. Une cache par secteur, une seule fois. Une cache atteinte par un incendie de niveau 2 saute d'elle-même.",
+    "usages_restants": null,
+    "quantite": 1,
+    "cible": {
+     "genre": "lieu",
+     "sorte": "secteur",
+     "id": "culpucier",
+     "nom": "Le Culpucier",
+     "x": 2840,
+     "y": 1040,
+     "servi": false,
+     "revele": false
+    }
+   },
+   {
+    "atout": "caches-de-feu-gregeois",
+    "entree": "verts-caches-de-feu-gregeois",
+    "nom": "Caches de feu grégeois",
+    "icone": "caches-de-feu-gregeois",
+    "camp": "verts",
+    "a_soi": true,
+    "etat": "actif",
+    "regle": "Chacun de ces deux secteurs est piégé. À l'instant où une troupe ennemie y entre pour la première fois, le défenseur peut faire sauter la cache s'il a encore une troupe ou un agent dans le secteur ou dans un secteur voisin : le secteur passe au feu de niveau 2, la troupe qui entre perd 10 % et teste son moral, et tout ce qui s'y trouve sort ou perd 10 %, les défenseurs aussi. La colère du feu va contre le défenseur. Une cache par secteur, une seule fois. Une cache atteinte par un incendie de niveau 2 saute d'elle-même.",
+    "usages_restants": null,
+    "quantite": 1,
+    "cible": {
+     "genre": "lieu",
+     "sorte": "secteur",
+     "id": "rive-nera",
+     "nom": "La rive de la Néra",
+     "x": 2500,
+     "y": 660,
+     "servi": false,
+     "revele": false
+    }
+   },
+   {
+    "atout": "porte-muree",
+    "entree": "verts-porte-muree",
+    "nom": "Porte murée",
+    "icone": "porte-muree",
+    "camp": "verts",
+    "a_soi": true,
+    "etat": "actif",
+    "regle": "Cette porte commence à 16 points et porte `muree: true`. Elle ne s'ouvre plus : ni sortie du défenseur, ni réseau, ni porte achetée. On ne la passe qu'en la détruisant. L'attaquant le voit dès qu'une de ses troupes ou un de ses éclaireurs est à vue de la porte.",
+    "usages_restants": null,
+    "quantite": 1,
+    "cible": {
+     "genre": "porte",
+     "id": "La porte du Roi",
+     "nom": "La porte du Roi",
+     "x": 1908,
+     "y": 654,
+     "servi": false,
+     "revele": false
+    }
+   },
+   {
+    "atout": "chausse-trapes",
+    "entree": "verts-chausse-trapes",
+    "nom": "Chausse-trapes et chaînes de rue",
+    "icone": "chausse-trapes",
+    "camp": "verts",
+    "a_soi": true,
+    "etat": "actif",
+    "regle": "Dans ces deux passages (un lien entre deux secteurs), l'ennemi marche à demi-vitesse et aucune charge n'est possible : pas de bonus de charge des chevaliers, pas de poursuite montée. Le défenseur, qui sait où poser le pied, n'est pas gêné. Une troupe ennemie qui y passe un tour entier sans combattre dégage le passage : l'atout cesse pour cette rue.",
+    "usages_restants": null,
+    "quantite": 1,
+    "cible": {
+     "genre": "rue",
+     "id": "casernes>culpucier",
+     "nom": "La rue de la Soie, de Les casernes du Guet à Le Culpucier",
+     "de": "casernes",
+     "vers": "culpucier",
+     "x1": 2808,
+     "y1": 1440,
+     "x2": 2840,
+     "y2": 1040,
+     "servi": false,
+     "revele": false
+    }
+   },
+   {
+    "atout": "chausse-trapes",
+    "entree": "verts-chausse-trapes",
+    "nom": "Chausse-trapes et chaînes de rue",
+    "icone": "chausse-trapes",
+    "camp": "verts",
+    "a_soi": true,
+    "etat": "actif",
+    "regle": "Dans ces deux passages (un lien entre deux secteurs), l'ennemi marche à demi-vitesse et aucune charge n'est possible : pas de bonus de charge des chevaliers, pas de poursuite montée. Le défenseur, qui sait où poser le pied, n'est pas gêné. Une troupe ennemie qui y passe un tour entier sans combattre dégage le passage : l'atout cesse pour cette rue.",
+    "usages_restants": null,
+    "quantite": 1,
+    "cible": {
+     "genre": "rue",
+     "id": "casernes>grande-place",
+     "nom": "La rue de la Soie, de Les casernes du Guet à La grande place",
+     "de": "casernes",
+     "vers": "grande-place",
+     "x1": 2808,
+     "y1": 1440,
+     "x2": 2376,
+     "y2": 1824,
+     "servi": false,
+     "revele": false
+    }
+   },
+   {
+    "atout": "larys-a-l-oeuvre",
+    "entree": "verts-larys-a-l-oeuvre",
+    "nom": "Larys à l'œuvre",
+    "icone": "larys-a-l-oeuvre",
+    "camp": "verts",
+    "a_soi": true,
+    "etat": "actif",
+    "regle": "Tant que lord Larys est libre et dans la ville, le défenseur reçoit à chaque tour un renseignement vrai : le poste et l'effectif exacts d'un pion adverse tiré au sort parmi ceux qui sont dans les murs ou à moins de 500 m (outils/atouts-info.mjs). Avant le premier tour, il sait où se tient un agent du réseau adverse (déjà dans sa vue). L'atout s'éteint si Larys est pris, tué ou sorti de la ville.",
+    "usages_restants": null,
+    "quantite": 1,
+    "cible": {
+     "genre": "camp"
+    }
+   },
+   {
+    "atout": "vhagar-rappele",
+    "entree": "verts-vhagar-rappele",
+    "nom": "Vhagar rappelé",
+    "icone": "vhagar-rappele",
+    "camp": "verts",
+    "a_soi": true,
+    "etat": "actif",
+    "regle": "Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.",
+    "usages_restants": 1,
+    "quantite": 1,
+    "cible": {
+     "genre": "camp"
+    }
+   },
+   {
+    "atout": "dragon-affame",
+    "entree": "verts-dragon-affame",
+    "nom": "Dragon affamé",
+    "icone": "dragon-affame",
+    "camp": "verts",
+    "a_soi": true,
+    "etat": "actif",
+    "regle": "Ce dragon commence avec 1 point d'endurance en moins ; son maximum ne change pas. Il le retrouve en se nourrissant (deux tours, posé, près de bétail), mais il n'y a plus de bétail à moins d'une lieue des murs : il doit sortir de la carte pour cela et y passe un tour de plus.",
+    "usages_restants": null,
+    "quantite": 1,
+    "cible": {
+     "genre": "pion",
+     "id": "caraxes",
+     "nom": "Caraxès",
+     "servi": false,
+     "revele": false
+    }
+   },
+   {
+    "atout": "ville-affamee",
+    "entree": "verts-ville-affamee",
+    "nom": "Ville affamée",
+    "icone": "ville-affamee",
+    "camp": "verts",
+    "a_soi": true,
+    "etat": "actif",
+    "regle": "Chaque secteur dans les murs commence avec une colère de 2 contre le défenseur. Une distribution de grain l'apaise comme d'habitude (−1), mais le défenseur n'a de quoi en faire que deux dans la partie.",
+    "usages_restants": null,
+    "quantite": 1,
+    "cible": {
+     "genre": "camp"
+    }
+   },
+   {
+    "atout": "arsenal-vide",
+    "entree": "verts-arsenal-vide",
+    "nom": "Arsenal vide",
+    "icone": "arsenal-vide",
+    "camp": "verts",
+    "a_soi": true,
+    "etat": "actif",
+    "regle": "Chaque batterie de scorpions du défenseur n'a que trois tirs pour toute la partie (`tirs_restants`, que l'arbitre décompte à chaque passe de tir). À zéro, la batterie ne tire plus ; ses servants restent une troupe de 4 hommes par engin.",
+    "usages_restants": null,
+    "quantite": 1,
+    "cible": {
+     "genre": "camp"
+    }
+   },
+   {
+    "atout": "otage-de-sang-royal",
+    "entree": "noirs-otage-de-sang-royal",
+    "nom": "Otage de sang royal",
+    "icone": "otage-de-sang-royal",
+    "camp": "noirs",
+    "a_soi": false,
+    "etat": "actif",
+    "regle": "Cette personne est détenue par le camp qui a l'atout, sous bonne garde, hors d'atteinte d'un coup de main ordinaire. Son camp le sait. Avant d'exécuter tout ordre de son camp qui la met en danger (brûler ou assaillir le lieu où elle est gardée, refuser une sommation qui la menace), le chef qui donne l'ordre teste : 2d6, 8+ il passe outre ; sinon l'ordre n'est pas donné ce tour. Elle compte au barème comme une personne prise, pour sa valeur, tant qu'elle n'est pas délivrée. Son sort se décide par un ordre des joueurs, jamais par l'arbitre.",
+    "usages_restants": null,
+    "quantite": 1,
+    "cible": {
+     "genre": "pion",
+     "id": "helaena",
+     "nom": "La reine Helaena",
+     "servi": false,
+     "revele": false
+    }
+   }
+  ]
+ },
+ "pions": [
+  {
+   "id": "dreamfyre",
+   "nom": "Dreamfyre",
+   "type": "dragon-enchaine",
+   "camp": "verts",
+   "x": 3230,
+   "y": 2262
+  },
+  {
+   "id": "v-guet-1",
+   "nom": "Guet de la porte des Dragons",
+   "type": "manteaux-d-or",
+   "camp": "verts",
+   "x": 3144,
+   "y": 2980
+  },
+  {
+   "id": "v-guet-2",
+   "nom": "Guet de la Vieille Porte",
+   "type": "manteaux-d-or",
+   "camp": "verts",
+   "x": 1770,
+   "y": 2750
+  },
+  {
+   "id": "v-guet-3",
+   "nom": "Guet de la porte des Dieux",
+   "type": "manteaux-d-or",
+   "camp": "verts",
+   "x": 1100,
+   "y": 1920
+  },
+  {
+   "id": "v-guet-4",
+   "nom": "Guet de la porte du Lion",
+   "type": "manteaux-d-or",
+   "camp": "verts",
+   "x": 1110,
+   "y": 1404
+  },
+  {
+   "id": "v-guet-5",
+   "nom": "Guet de la porte du Roi",
+   "type": "manteaux-d-or",
+   "camp": "verts",
+   "x": 1908,
+   "y": 690
+  },
+  {
+   "id": "v-guet-6",
+   "nom": "Guet de la Gadoue",
+   "type": "manteaux-d-or",
+   "camp": "verts",
+   "x": 3384,
+   "y": 650
+  },
+  {
+   "id": "v-guet-7",
+   "nom": "Guet de la porte de Fer",
+   "type": "manteaux-d-or",
+   "camp": "verts",
+   "x": 4400,
+   "y": 1992
+  },
+  {
+   "id": "v-garde-1",
+   "nom": "Garde Hightower",
+   "type": "garde-de-maison",
+   "camp": "verts",
+   "x": 3600,
+   "y": 1200
+  },
+  {
+   "id": "v-garde-royale",
+   "nom": "Garde Royale",
+   "type": "garde-royale",
+   "camp": "verts",
+   "x": 3456,
+   "y": 1147
+  },
+  {
+   "id": "v-levees-1",
+   "nom": "Levées de la Couronne",
+   "type": "levees",
+   "camp": "verts",
+   "x": 2796,
+   "y": 1448
+  },
+  {
+   "id": "v-milice-1",
+   "nom": "Milice de Culpucier",
+   "type": "milice-urbaine",
+   "camp": "verts",
+   "x": 2840,
+   "y": 1040
+  },
+  {
+   "id": "v-scorpions-1",
+   "nom": "Batterie 1",
+   "type": "batterie-de-scorpions",
+   "camp": "verts",
+   "x": 3300,
+   "y": 640
+  },
+  {
+   "id": "v-scorpions-2",
+   "nom": "Batterie 2",
+   "type": "batterie-de-scorpions",
+   "camp": "verts",
+   "x": 3660,
+   "y": 1068
+  },
+  {
+   "id": "v-scorpions-3",
+   "nom": "Batterie 3",
+   "type": "batterie-de-scorpions",
+   "camp": "verts",
+   "x": 3200,
+   "y": 3000
+  },
+  {
+   "id": "aegon-ii",
+   "nom": "Aegon II",
+   "type": "personne",
+   "camp": "verts",
+   "x": 3460,
+   "y": 1150
+  },
+  {
+   "id": "alicent",
+   "nom": "La reine Alicent",
+   "type": "personne",
+   "camp": "verts",
+   "x": 3460,
+   "y": 1150
+  },
+  {
+   "id": "enfants-royaux",
+   "nom": "Les enfants royaux",
+   "type": "personne",
+   "camp": "verts",
+   "x": 3460,
+   "y": 1150
+  },
+  {
+   "id": "larys",
+   "nom": "Lord Larys Fort",
+   "type": "personne",
+   "camp": "verts",
+   "x": 3460,
+   "y": 1150
+  },
+  {
+   "id": "otto",
+   "nom": "Ser Otto Hightower",
+   "type": "personne",
+   "camp": "verts",
+   "x": 3460,
+   "y": 1150
+  },
+  {
+   "id": "tresor",
+   "nom": "Le trésor royal",
+   "type": "tresor",
+   "camp": "verts",
+   "x": 3456,
+   "y": 1293
+  },
+  {
+   "id": "syrax",
+   "nom": "Syrax",
+   "type": "dragon",
+   "camp": "noirs",
+   "x": 6800,
+   "y": 900,
+   "observe": true
+  },
+  {
+   "id": "vermithor",
+   "nom": "Vermithor",
+   "type": "dragon",
+   "camp": "noirs",
+   "x": 7100,
+   "y": 1300,
+   "observe": true
+  },
+  {
+   "id": "fumee-des-mers",
+   "nom": "Fumée-des-Mers",
+   "type": "dragon",
+   "camp": "noirs",
+   "x": 6200,
+   "y": 500,
+   "observe": true
+  },
+  {
+   "id": "reseau-mysaria",
+   "nom": "Les gens de Mysaria",
+   "type": "reseau",
+   "camp": "noirs",
+   "x": 2900,
+   "y": 1000,
+   "observe": true
+  },
+  {
+   "id": "n-armes-7",
+   "nom": "Hommes d'armes",
+   "type": "hommes-d-armes",
+   "camp": "noirs",
+   "x": -323,
+   "y": 1917,
+   "observe": true
+  },
+  {
+   "id": "n-chevaliers-9",
+   "nom": "Chevaliers et lances",
+   "type": "chevaliers",
+   "camp": "noirs",
+   "x": 4615,
+   "y": 2094,
+   "observe": true
+  }
+ ],
+ "cibles": {
+  "portes": [
+   "La porte des Dragons",
+   "La Vieille Porte",
+   "La porte des Dieux",
+   "La porte du Lion",
+   "La porte du Roi",
+   "La porte de la Gadoue",
+   "La porte de Fer"
+  ],
+  "secteurs": [
+   {
+    "id": "porte-dragons",
+    "nom": "La porte des Dragons",
+    "dedans": true
+   },
+   {
+    "id": "porte-vieille",
+    "nom": "La Vieille Porte",
+    "dedans": true
+   },
+   {
+    "id": "porte-dieux",
+    "nom": "La porte des Dieux",
+    "dedans": true
+   },
+   {
+    "id": "porte-lion",
+    "nom": "La porte du Lion",
+    "dedans": true
+   },
+   {
+    "id": "porte-roi",
+    "nom": "La porte du Roi",
+    "dedans": true
+   },
+   {
+    "id": "porte-gadoue",
+    "nom": "La porte de la Gadoue",
+    "dedans": true
+   },
+   {
+    "id": "porte-fer",
+    "nom": "La porte de Fer",
+    "dedans": true
+   },
+   {
+    "id": "rempart-couchant",
+    "nom": "Le rempart du couchant",
+    "dedans": true
+   },
+   {
+    "id": "marche-chevaux",
+    "nom": "Le marché aux chevaux",
+    "dedans": true
+   },
+   {
+    "id": "visenya",
+    "nom": "La colline de Visenya",
+    "dedans": true
+   },
+   {
+    "id": "rue-acier",
+    "nom": "La rue d'Acier",
+    "dedans": true
+   },
+   {
+    "id": "grande-place",
+    "nom": "La grande place",
+    "dedans": true
+   },
+   {
+    "id": "quartiers-nord",
+    "nom": "Les quartiers du nord",
+    "dedans": true
+   },
+   {
+    "id": "guilde",
+    "nom": "La Guilde des Alchimistes",
+    "dedans": true
+   },
+   {
+    "id": "casernes",
+    "nom": "Les casernes du Guet",
+    "dedans": true
+   },
+   {
+    "id": "culpucier",
+    "nom": "Le Culpucier",
+    "dedans": true
+   },
+   {
+    "id": "rive-nera",
+    "nom": "La rive de la Néra",
+    "dedans": true
+   },
+   {
+    "id": "marche-poissons",
+    "nom": "Le marché aux poissons",
+    "dedans": true
+   },
+   {
+    "id": "crochet",
+    "nom": "Le Crochet",
+    "dedans": true
+   },
+   {
+    "id": "donjon-rouge",
+    "nom": "Le Donjon Rouge",
+    "dedans": true
+   },
+   {
+    "id": "rue-fer",
+    "nom": "La rue de Fer",
+    "dedans": true
+   },
+   {
+    "id": "rhaenys",
+    "nom": "La colline de Rhaenys",
+    "dedans": true
+   },
+   {
+    "id": "rempart-levant",
+    "nom": "Le rempart du levant",
+    "dedans": true
+   },
+   {
+    "id": "quartier-mer",
+    "nom": "Le quartier de la mer",
+    "dedans": true
+   },
+   {
+    "id": "faubourg-royal",
+    "nom": "Le faubourg royal",
+    "dedans": false
+   },
+   {
+    "id": "abords-vieille-porte",
+    "nom": "Les abords de la Vieille Porte",
+    "dedans": false
+   },
+   {
+    "id": "faubourg-rose",
+    "nom": "Le faubourg de la Rose",
+    "dedans": false
+   },
+   {
+    "id": "faubourg-lion",
+    "nom": "Le faubourg du Lion",
+    "dedans": false
+   },
+   {
+    "id": "baraques-gue",
+    "nom": "Les baraques du gué",
+    "dedans": false
+   },
+   {
+    "id": "port",
+    "nom": "Le port et ses hangars",
+    "dedans": false
+   },
+   {
+    "id": "quai-royal",
+    "nom": "Le quai royal",
+    "dedans": false
+   },
+   {
+    "id": "faubourg-rosby",
+    "nom": "Le faubourg de Rosby",
+    "dedans": false
+   },
+   {
+    "id": "plaine-nord",
+    "nom": "La plaine du nord",
+    "dedans": false
+   },
+   {
+    "id": "plaine-couchant",
+    "nom": "La plaine du couchant",
+    "dedans": false
+   },
+   {
+    "id": "embouchure",
+    "nom": "L'embouchure de la Néra",
+    "dedans": false
+   },
+   {
+    "id": "nera-amont",
+    "nom": "La Néra en amont",
+    "dedans": false
+   },
+   {
+    "id": "baie",
+    "nom": "La baie de la Néra",
+    "dedans": false
+   }
+  ],
+  "rues": [
+   {
+    "id": "casernes>crochet",
+    "nom": "Les casernes du Guet — Le Crochet"
+   },
+   {
+    "id": "casernes>culpucier",
+    "nom": "Les casernes du Guet — Le Culpucier (La rue de la Soie)"
+   },
+   {
+    "id": "casernes>grande-place",
+    "nom": "Les casernes du Guet — La grande place (La rue de la Soie)"
+   },
+   {
+    "id": "casernes>guilde",
+    "nom": "Les casernes du Guet — La Guilde des Alchimistes"
+   },
+   {
+    "id": "casernes>rue-acier",
+    "nom": "Les casernes du Guet — La rue d'Acier"
+   },
+   {
+    "id": "crochet>culpucier",
+    "nom": "Le Crochet — Le Culpucier"
+   },
+   {
+    "id": "crochet>donjon-rouge",
+    "nom": "Le Crochet — Le Donjon Rouge (La rue de Fer)"
+   },
+   {
+    "id": "crochet>guilde",
+    "nom": "Le Crochet — La Guilde des Alchimistes"
+   },
+   {
+    "id": "crochet>marche-poissons",
+    "nom": "Le Crochet — Le marché aux poissons"
+   },
+   {
+    "id": "crochet>rue-fer",
+    "nom": "Le Crochet — La rue de Fer (La rue de Fer)"
+   },
+   {
+    "id": "culpucier>marche-poissons",
+    "nom": "Le Culpucier — Le marché aux poissons (La rue de la Soie)"
+   },
+   {
+    "id": "culpucier>porte-gadoue",
+    "nom": "Le Culpucier — La porte de la Gadoue"
+   },
+   {
+    "id": "culpucier>rive-nera",
+    "nom": "Le Culpucier — La rive de la Néra"
+   },
+   {
+    "id": "culpucier>rue-acier",
+    "nom": "Le Culpucier — La rue d'Acier"
+   },
+   {
+    "id": "donjon-rouge>marche-poissons",
+    "nom": "Le Donjon Rouge — Le marché aux poissons (La rue de la Soie)"
+   },
+   {
+    "id": "donjon-rouge>quartier-mer",
+    "nom": "Le Donjon Rouge — Le quartier de la mer"
+   },
+   {
+    "id": "donjon-rouge>rue-fer",
+    "nom": "Le Donjon Rouge — La rue de Fer"
+   },
+   {
+    "id": "grande-place>guilde",
+    "nom": "La grande place — La Guilde des Alchimistes (La rue des Sœurs)"
+   },
+   {
+    "id": "grande-place>marche-chevaux",
+    "nom": "La grande place — Le marché aux chevaux (La rue de la Vieille Porte)"
+   },
+   {
+    "id": "grande-place>porte-vieille",
+    "nom": "La grande place — La Vieille Porte"
+   },
+   {
+    "id": "grande-place>quartiers-nord",
+    "nom": "La grande place — Les quartiers du nord"
+   },
+   {
+    "id": "grande-place>rue-acier",
+    "nom": "La grande place — La rue d'Acier (La rue d'Acier)"
+   },
+   {
+    "id": "guilde>quartiers-nord",
+    "nom": "La Guilde des Alchimistes — Les quartiers du nord (La descente des Dragons)"
+   },
+   {
+    "id": "guilde>rhaenys",
+    "nom": "La Guilde des Alchimistes — La colline de Rhaenys"
+   },
+   {
+    "id": "guilde>rue-fer",
+    "nom": "La Guilde des Alchimistes — La rue de Fer"
+   },
+   {
+    "id": "marche-chevaux>porte-dieux",
+    "nom": "Le marché aux chevaux — La porte des Dieux (La rue du Marché)"
+   },
+   {
+    "id": "marche-chevaux>porte-lion",
+    "nom": "Le marché aux chevaux — La porte du Lion"
+   },
+   {
+    "id": "marche-chevaux>porte-vieille",
+    "nom": "Le marché aux chevaux — La Vieille Porte (La rue de la Vieille Porte)"
+   },
+   {
+    "id": "marche-chevaux>rempart-couchant",
+    "nom": "Le marché aux chevaux — Le rempart du couchant"
+   },
+   {
+    "id": "marche-chevaux>rue-acier",
+    "nom": "Le marché aux chevaux — La rue d'Acier"
+   },
+   {
+    "id": "marche-chevaux>visenya",
+    "nom": "Le marché aux chevaux — La colline de Visenya"
+   },
+   {
+    "id": "marche-poissons>porte-gadoue",
+    "nom": "Le marché aux poissons — La porte de la Gadoue (La rue de la Gadoue)"
+   },
+   {
+    "id": "porte-dieux>porte-lion",
+    "nom": "La porte des Dieux — La porte du Lion"
+   },
+   {
+    "id": "porte-dieux>rempart-couchant",
+    "nom": "La porte des Dieux — Le rempart du couchant"
+   },
+   {
+    "id": "porte-dragons>quartiers-nord",
+    "nom": "La porte des Dragons — Les quartiers du nord (La descente des Dragons)"
+   },
+   {
+    "id": "porte-dragons>rempart-levant",
+    "nom": "La porte des Dragons — Le rempart du levant"
+   },
+   {
+    "id": "porte-dragons>rhaenys",
+    "nom": "La porte des Dragons — La colline de Rhaenys"
+   },
+   {
+    "id": "porte-fer>quartier-mer",
+    "nom": "La porte de Fer — Le quartier de la mer"
+   },
+   {
+    "id": "porte-fer>rempart-levant",
+    "nom": "La porte de Fer — Le rempart du levant"
+   },
+   {
+    "id": "porte-fer>rue-fer",
+    "nom": "La porte de Fer — La rue de Fer (La rue de Fer)"
+   },
+   {
+    "id": "porte-gadoue>rive-nera",
+    "nom": "La porte de la Gadoue — La rive de la Néra"
+   },
+   {
+    "id": "porte-lion>porte-roi",
+    "nom": "La porte du Lion — La porte du Roi"
+   },
+   {
+    "id": "porte-lion>visenya",
+    "nom": "La porte du Lion — La colline de Visenya"
+   },
+   {
+    "id": "porte-roi>rive-nera",
+    "nom": "La porte du Roi — La rive de la Néra"
+   },
+   {
+    "id": "porte-roi>rue-acier",
+    "nom": "La porte du Roi — La rue d'Acier (La rue du Roi)"
+   },
+   {
+    "id": "porte-roi>visenya",
+    "nom": "La porte du Roi — La colline de Visenya"
+   },
+   {
+    "id": "porte-vieille>quartiers-nord",
+    "nom": "La Vieille Porte — Les quartiers du nord"
+   },
+   {
+    "id": "porte-vieille>rempart-couchant",
+    "nom": "La Vieille Porte — Le rempart du couchant"
+   },
+   {
+    "id": "quartier-mer>rue-fer",
+    "nom": "Le quartier de la mer — La rue de Fer"
+   },
+   {
+    "id": "quartiers-nord>rhaenys",
+    "nom": "Les quartiers du nord — La colline de Rhaenys"
+   },
+   {
+    "id": "rempart-levant>rhaenys",
+    "nom": "Le rempart du levant — La colline de Rhaenys"
+   },
+   {
+    "id": "rempart-levant>rue-fer",
+    "nom": "Le rempart du levant — La rue de Fer"
+   },
+   {
+    "id": "rhaenys>rue-fer",
+    "nom": "La colline de Rhaenys — La rue de Fer"
+   },
+   {
+    "id": "rive-nera>rue-acier",
+    "nom": "La rive de la Néra — La rue d'Acier"
+   },
+   {
+    "id": "rue-acier>visenya",
+    "nom": "La rue d'Acier — La colline de Visenya (La rue d'Acier)"
+   }
+  ],
+  "personnes_adverses": [],
+  "personnes_amies": [
+   {
+    "id": "aegon-ii",
+    "nom": "Aegon II"
+   },
+   {
+    "id": "alicent",
+    "nom": "La reine Alicent"
+   },
+   {
+    "id": "helaena",
+    "nom": "La reine Helaena"
+   },
+   {
+    "id": "enfants-royaux",
+    "nom": "Les enfants royaux"
+   },
+   {
+    "id": "larys",
+    "nom": "Lord Larys Fort"
+   }
+  ],
+  "troupes_amies": [
+   {
+    "id": "v-guet-1",
+    "nom": "Guet de la porte des Dragons"
+   },
+   {
+    "id": "v-guet-2",
+    "nom": "Guet de la Vieille Porte"
+   },
+   {
+    "id": "v-guet-3",
+    "nom": "Guet de la porte des Dieux"
+   },
+   {
+    "id": "v-guet-4",
+    "nom": "Guet de la porte du Lion"
+   },
+   {
+    "id": "v-guet-5",
+    "nom": "Guet de la porte du Roi"
+   },
+   {
+    "id": "v-guet-6",
+    "nom": "Guet de la Gadoue"
+   },
+   {
+    "id": "v-guet-7",
+    "nom": "Guet de la porte de Fer"
+   },
+   {
+    "id": "v-garde-1",
+    "nom": "Garde Hightower"
+   },
+   {
+    "id": "v-garde-royale",
+    "nom": "Garde Royale"
+   },
+   {
+    "id": "v-levees-1",
+    "nom": "Levées de la Couronne"
+   },
+   {
+    "id": "v-milice-1",
+    "nom": "Milice de Culpucier"
+   }
+  ],
+  "troupes_adverses": [],
+  "dragons_adverses": [
+   {
+    "id": "syrax",
+    "nom": "Syrax"
+   },
+   {
+    "id": "caraxes",
+    "nom": "Caraxès"
+   },
+   {
+    "id": "vermithor",
+    "nom": "Vermithor"
+   },
+   {
+    "id": "aile-d-argent",
+    "nom": "Aile-d'Argent"
+   },
+   {
+    "id": "fumee-des-mers",
+    "nom": "Fumée-des-Mers"
+   },
+   {
+    "id": "voleur-de-moutons",
+    "nom": "Voleur-de-Moutons"
+   }
+  ],
+  "types_de_troupe": [
+   {
+    "id": "chevaliers",
+    "nom": "Chevaliers et lances"
+   },
+   {
+    "id": "eclaireurs",
+    "nom": "Éclaireurs à cheval"
+   },
+   {
+    "id": "hommes-d-armes",
+    "nom": "Hommes d'armes"
+   },
+   {
+    "id": "archers",
+    "nom": "Archers"
+   },
+   {
+    "id": "levees",
+    "nom": "Levées"
+   },
+   {
+    "id": "marins-armes",
+    "nom": "Marins armés"
+   },
+   {
+    "id": "manteaux-d-or",
+    "nom": "Manteaux d'or (Guet)"
+   },
+   {
+    "id": "garde-de-maison",
+    "nom": "Garde de maison"
+   },
+   {
+    "id": "garde-royale",
+    "nom": "Garde Royale et escorte"
+   },
+   {
+    "id": "milice-urbaine",
+    "nom": "Milice urbaine"
+   }
+  ]
+ }
+}

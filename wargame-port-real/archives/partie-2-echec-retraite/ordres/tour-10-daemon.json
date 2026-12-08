@@ -1,0 +1,695 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 10,
+  "phase": "assaut",
+  "moment": "Troisième jour, la nuit — troisième heure de la nuit",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-06T23:07:02.930Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 3150,
+          "y": 4700,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "Hauteborne",
+            "id": "hauteborne",
+            "distance_m": 362,
+            "distance_texte": "350 m",
+            "direction": "au nord"
+          },
+          "texte": "La plaine du nord — 350 m au nord de : Hauteborne"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3140,
+        "y": 2850,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "Le carrefour du Dragon-Tombé",
+          "id": "dragon-tombe",
+          "distance_m": 86,
+          "distance_texte": "90 m",
+          "direction": "au sud-est"
+        },
+        "texte": "La porte des Dragons — 90 m au sud-est de : Le carrefour du Dragon-Tombé"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "J'exécute la carte blanche de la reine (tour 9) : pour saisir une occasion il faut d'abord la voir, et je ne vois rien depuis Hauteborne. Caraxès tourne HAUT (hors de portée des scorpions, plus de 350 m de tout rempart, tour ou barricade) au-dessus de la porte des Dragons et du chemin qui mène vers la Fosse, pour dire au centre ce qui tient le châtelet et la barricade, ce qui monte de la ville vers la porte, s'il se prépare une sortie, et où sont les engins. Sa seule présence au-dessus de la porte doit aussi peser sur ceux qui la gardent. Ce n'est pas une action basse : ni feu, ni piqué.",
+      "condition": "Les refus de la reine tiennent : aucun feu dans les murs, jamais la Fosse aux Dragons (ni feu ni survol). Ne pas descendre sous la portée des scorpions sauf pour la passe unique prévue dans la suite. S'il fait nuit noire et qu'on ne voit rien d'en haut, ne pas descendre pour mieux voir : rentrer et le dire.",
+      "suite": null,
+      "arret": "Au premier trait de scorpion, ou à la première blessure : rompre vers Hauteborne et ne plus descendre. Si un dragon vert prend l'air : ne pas l'engager seul, rallier Syrax d'abord, et ne se battre qu'à deux contre un au moins, hors de portée des engins de la ville.",
+      "roles": "Caraxès et le prince seuls, en l'air, haut. Personne ne se pose dans les murs.",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n2-chevaliers-1",
+        "nom": "Chevaliers et lances (1)",
+        "type": "chevaliers",
+        "categorie": "cavalerie",
+        "commandant": "",
+        "position": {
+          "x": 3550,
+          "y": 3400,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La Grange-aux-Dîmes",
+            "id": "grange-dimes",
+            "distance_m": 486,
+            "distance_texte": "500 m",
+            "direction": "au sud"
+          },
+          "texte": "La plaine du nord — 500 m au sud de : La Grange-aux-Dîmes"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3350,
+        "y": 3450,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-royal",
+          "nom": "Le faubourg royal"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 484,
+          "distance_texte": "500 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le faubourg royal — 500 m au nord-est de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine reçu au tour 9 : la porte des Dragons est à nous, le châtelet ne l'est pas. Je glisse de 200 m vers l'ouest pour me tenir devant la porte, hors de portée du châtelet (jamais à moins de 350 m du rempart), et garder la plaine devant elle et sur ses deux flancs : que personne ne la reprenne du dehors ni ne prenne le centre à revers, et que Hauteborne reste couvert. Une fois en place, tenir là, au pas, sans bruit.",
+      "condition": "",
+      "suite": null,
+      "arret": "Ne jamais entrer en ville sans une lettre de la reine, même porte ouverte. Jamais à moins de 350 m d'un rempart tenu par l'ennemi, et le châtelet l'est. Pas de poursuite de nuit sous les murs. Ni feu ni pillage. Si nous allons être détruits, se replier sur Hauteborne en le couvrant.",
+      "roles": "Chevaliers et lances (1) en entier, en bataille face au sud, chevaux sellés, un tiers en selle par roulement de nuit. Les vingt vedettes restent sur la route de Rosby, les yeux sur la porte de Fer, et envoient un cavalier dès que quelque chose en sort. Deux petits postes d'écoute de cinq lances à 400 m sur chaque flanc de la porte, hors de portée du rempart. Chevaliers et lances (2) reste détachée",
+      "bataille": {
+        "id": "rhaenyra-cavalerie",
+        "nom": "La cavalerie",
+        "chef": "le capitaine des Chevaliers et lances (1)",
+        "membres": [
+          {
+            "id": "n2-chevaliers-1",
+            "nom": "Chevaliers et lances (1)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "n2-chevaliers-2",
+            "nom": "Chevaliers et lances (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n2-chevaliers-2",
+        "nom": "Chevaliers et lances (2)",
+        "type": "chevaliers",
+        "categorie": "cavalerie",
+        "commandant": "",
+        "position": {
+          "x": 1640,
+          "y": 2991,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "abords-vieille-porte",
+            "nom": "Les abords de la Vieille Porte"
+          },
+          "repere": {
+            "nom": "La Vieille Porte",
+            "distance_m": 235,
+            "distance_texte": "250 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Les abords de la Vieille Porte — 250 m au nord-ouest de : La Vieille Porte"
+        }
+      },
+      "verbe": {
+        "id": "patrouiller",
+        "libelle": "Patrouiller",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1640,
+        "y": 2991,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "abords-vieille-porte",
+          "nom": "Les abords de la Vieille Porte"
+        },
+        "repere": {
+          "nom": "La Vieille Porte",
+          "distance_m": 235,
+          "distance_texte": "250 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Les abords de la Vieille Porte — 250 m au nord-ouest de : La Vieille Porte"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine (tour 5, non repris au tour 9 donc toujours valable pour cette troupe) : rester détachée à l'ouest, garder les routes de l'ouest et surveiller la Vieille Porte, à 600 m du rempart, pour que rien n'en sorte vers la porte des Dragons ou Hauteborne sans que je le sache.",
+      "condition": "Si une troupe sort par la Vieille Porte : la charger en plaine si elle est faible, sinon garder le contact en se dérobant et prévenir aussitôt le capitaine et Hauteborne. Pas de poursuite de nuit sous les murs, jamais à moins de 350 m du rempart, ne pas entrer en ville, ne pas rejoindre l'autre troupe. Si un dragon vert prend l'air, se disperser et prévenir.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "n2-hommes-d-armes-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3144,
+          "y": 3012,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine reçu au tour 9 : cette nuit, tenir la porte des Dragons enfoncée et la rue jusqu'au premier carrefour, sans aller plus loin avant le jour, et garder mes hommes entiers pour monter à la Fosse à l'aube. Les arbalétriers des maisons vont tirer de nouveau cette heure-ci : personne ne reste debout au milieu de la rue.",
+      "condition": "",
+      "suite": null,
+      "arret": "Ni feu ni pillage, on ne touche pas aux habitants. Si une sortie débouche de la barricade ou des maisons de pierre : faire front dans la rue et sous la voûte, ne pas lâcher la porte. Si un dragon ennemi prend l'air : sous les toits et sous la voûte, sans rester massés. Si un quart de la bataille est hors de combat : s'arrêter et se barricader sur ce qu'on tient. Ne pas dépasser le premier carrefou",
+      "roles": "Hommes d'armes (1) : sous la voûte, bélier rangé, gardent la porte et forment ma réserve ; ils ne bougent que pour faire front à une contre-attaque ou soutenir les (2). Hommes d'armes (2) : tiennent la rue jusqu'au premier carrefour, à couvert (porches, encoignures, derrière l'abri des sapeurs, boucliers levés), sans attaquer ni la barricade ni les maisons des arbalétriers. Sapeurs : entrent par l",
+      "bataille": {
+        "id": "rhaenyra-plaine-nord",
+        "nom": "Le centre",
+        "chef": "le capitaine des Hommes d'armes (1)",
+        "membres": [
+          {
+            "id": "n2-hommes-d-armes-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "n2-hommes-d-armes-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "n2-hommes-d-armes-4",
+            "nom": "Hommes d'armes (4)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "n2-hommes-d-armes-3",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "n2-sapeurs-1",
+            "nom": "Sapeurs"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "n2-hommes-d-armes-4",
+        "nom": "Hommes d'armes (4)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3140,
+          "y": 3025,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 14,
+            "distance_texte": "10 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "assaillir-rempart",
+        "libelle": "Assaillir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine (« le châtelet doit être vidé avant que vous partiez ») : garder la garde de maison du châtelet fixée par les escaliers intérieurs des deux tours pendant que les Hommes d'armes (3) montent par les échelles du dehors. Écart avec le verbe : on attaque par les escaliers, de l'intérieur, pas par les échelles ; laissez vos échelles aux (3) au pied de la porte, côté faubourg. Tenir le pied des tours pour que personne n'en descende sur la voûte, presser par petits groupes relevés, boucliers hauts, et forcer pour de bon dès que les (3) prennent pied sur le chemin de ronde. Offrir quartier à qui pose les armes.",
+      "condition": "Si l'escalier est encore refusé et que l'escalade des (3) échoue : ne pas s'obstiner, barrer le pied des deux tours et tenir, l'ennemi enfermé en haut. Aucun feu, pas même pour enfumer les tours.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "n2-hommes-d-armes-3",
+        "nom": "Hommes d'armes (3)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3150,
+          "y": 3260,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-royal",
+            "nom": "Le faubourg royal"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 248,
+            "distance_texte": "250 m",
+            "direction": "au nord"
+          },
+          "texte": "Le faubourg royal — 250 m au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "assaillir-rempart",
+        "libelle": "Assaillir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3090,
+        "y": 3018,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-royal",
+          "nom": "Le faubourg royal"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 54,
+          "distance_texte": "50 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Le faubourg royal — 50 m à l'ouest de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine (vider le châtelet avant l'aube) et j'engage pour cela ma réserve, parce que l'assaut par les seuls escaliers a été repoussé : venir à la porte, prendre les échelles des Hommes d'armes (4) au pied de la porte, et escalader de nuit, par le dehors, la courtine qui touche le châtelet du côté du couchant, là où la garde est la moins épaisse ; puis suivre le chemin de ronde jusqu'au châtelet et prendre la garde de maison à revers pendant que les (4) la pressent par les escaliers. Le châtelet pris, le tenir, y laisser monter notre tir, et offrir quartier.",
+      "condition": "Dresser les échelles à plusieurs endroits à la fois, dans le noir, sans cri. Si la poix et les fagots rejettent l'escalade ou si une soixantaine d'hommes sont à terre : se retirer hors de portée du rempart, au nord de la porte, se ranger de nouveau en réserve et me le faire dire. Aucun feu. Si la porte elle-même est attaquée pendant ce temps, la porte passe avant le rempart : entrer sous la voûte soutenir les (1).",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "n2-coupe-jarrets-1",
+        "nom": "Coupe-jarrets (1)",
+        "type": "coupe-jarrets",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3760,
+          "y": 3780,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La Grange-aux-Dîmes",
+            "id": "grange-dimes",
+            "distance_m": 123,
+            "distance_texte": "100 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La plaine du nord — 100 m au sud-est de : La Grange-aux-Dîmes"
+        }
+      },
+      "verbe": {
+        "id": "contre-attaquer",
+        "libelle": "Contre-attaquer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3950,
+        "y": 3750,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La Grange-aux-Dîmes",
+          "id": "grange-dimes",
+          "distance_m": 299,
+          "distance_texte": "300 m",
+          "direction": "au sud-est"
+        },
+        "texte": "La plaine du nord — 300 m au sud-est de : La Grange-aux-Dîmes"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute le cas prévu par la reine (tireurs à grands traits reparus à l'est : les chasser sans les suivre vers les murs). Tomber par surprise, dans le noir et sans un cri avant le premier coup, sur la soixantaine de chasseurs de dragons qui marchent dispersés vers Hauteborne : les rompre, prendre ou briser leurs arbalètes à grands traits et leurs harpons, faire des prisonniers pour savoir d'où ils sortent et s'il en vient d'autres. Aucun d'eux ne doit arriver à portée de tir de nos dragons posés.",
+      "condition": "Ne pas les poursuivre au sud ni vers le rempart du levant : rester à plus de 350 m des murs. S'ils fuient vers la ville, les laisser fuir et revenir se remettre en guet à l'est de la Grange. S'ils se dérobent vers Hauteborne, les suivre et les frapper de dos en donnant l'alarme (cor) pour les Levées et la garde du bourg. S'ils sont bien plus nombreux qu'on ne les a comptés, rompre, se rabattre sur les Levées (1) à la Grange et prévenir.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "n2-levees-1",
+        "nom": "Levées (1)",
+        "type": "levees",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3676,
+          "y": 3869,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La Grange-aux-Dîmes",
+            "id": "grange-dimes",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La plaine du nord — La Grange-aux-Dîmes"
+        }
+      },
+      "verbe": {
+        "id": "couper-route",
+        "libelle": "Couper une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3640,
+        "y": 3960,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La Grange-aux-Dîmes",
+          "id": "grange-dimes",
+          "distance_m": 98,
+          "distance_texte": "100 m",
+          "direction": "au nord"
+        },
+        "texte": "La plaine du nord — 100 m au nord de : La Grange-aux-Dîmes"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre du tour 9 (le gros à la Grange) en l'adaptant à l'ennemi qui débouche : barrer, à cent pas au nord de la Grange, le chemin que les chasseurs de dragons prennent de l'est vers Hauteborne. Ligne serrée face à l'est et au sud-est, les archers devant, une centaine d'hommes laissés en garde sur le grain et les chariots. Arrêter et prendre tout ce qui échappe aux Coupe-jarrets (1), et les recueillir s'ils reculent. Le chargement du grain attend que la plaine soit sûre ; pas de feu allumé, on ne se montre pas.",
+      "condition": "Si l'ennemi nous dépasse ou si l'on entend le combat ou l'alarme à Hauteborne : j'applique la consigne de la reine, revenir d'abord à Hauteborne, au pas de course, avec tout le monde sauf la garde du grain, et couvrir les dragons. Ne jamais aller plus au sud que la Grange ni vers la porte de Fer. Ni feu ni pillage à la ferme. Une fois les chasseurs rompus ou enfuis : reprendre le chargement, nourrir les hommes et rester à la Grange.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 9,
+      "unite": {
+        "id": "n2-levees-2",
+        "nom": "Levées (2)",
+        "type": "levees",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3210,
+          "y": 4234,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "Hauteborne",
+            "id": "hauteborne",
+            "distance_m": 110,
+            "distance_texte": "100 m",
+            "direction": "au sud"
+          },
+          "texte": "La plaine du nord — 100 m au sud de : Hauteborne"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3216,
+        "y": 4344,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "Hauteborne",
+          "id": "hauteborne",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La plaine du nord — Hauteborne"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine (garde solide à Hauteborne auprès des dragons). Tout le monde debout et en armes : des chasseurs de dragons viennent de l'est dans le noir pour tirer sur les dragons posés. Cercle serré autour des dragons et du quartier général, postes doublés à l'est et au sud-est, archers face à l'est, éteindre ou masquer les feux qui éclairent les dragons. Prévenir tout de suite la reine et les dragonniers pour que les dragons puissent s'envoler ou être mis hors de vue. Travailler de concert avec les Coupe-jarrets (2) qui font leurs rondes à l'est du bourg.",
+      "condition": "Ne pas quitter le bourg quoi qu'il arrive, même pour poursuivre. Si des tireurs sont vus à moins de 300 m, les charger par une compagnie seulement, le reste demeurant autour des dragons ; couvrir les dragons le temps qu'ils s'envolent.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 10,
+      "unite": {
+        "id": "n2-archers-1",
+        "nom": "Archers (1)",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3100,
+          "y": 3160,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-royal",
+            "nom": "Le faubourg royal"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 154,
+            "distance_texte": "150 m",
+            "direction": "au nord"
+          },
+          "texte": "Le faubourg royal — 150 m au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine reçu au tour 9 : la porte des Dragons est prise, nous montons sur le châtelet et les courtines voisines derrière le centre, pour y être en place avant l'aube du quatrième jour. Nous cessons tout tir sur le rempart, qui est désormais à nous. Nous n'allons pas plus loin que le châtelet et les courtines : aucun homme dans les rues.",
+      "condition": "Si le châtelet ou une courtine se disputent encore quand nous arrivons, nous attendons au pied de la porte, hors du passage, derrière le centre, et nous ne montons que la place vidée ; nous ne tirons pas dans la mêlée. Si une sortie débouche sur nous avant que nous soyons là-haut, repli derrière le centre. De nuit, aucun tir sur ce qu'on ne voit pas.",
+      "suite": null,
+      "arret": "Pas dans les rues, pas au-delà des courtines voisines de la porte. Pas de flèches enflammées. À carquois à moitié (6 volées sur 12), cesser le tir, ne garder que la défense rapprochée du châtelet, et le dire. Si la porte elle-même est perdue et que nous allons être pris là-haut, sortir par la porte ou la courtine vers le faubourg et se reformer à 350 m au nord.",
+      "roles": "Archers (1), avec moi : par la porte, monte sur le châtelet et la courtine du couchant ; face à la ville, sur la rue derrière la porte et sa barricade de charrettes. Archers (2) : suit à cent pas, monte sur la courtine du levant ; une moitié face à la ville, l'autre barre le chemin de ronde du levant (pavois, tonneaux, ce qu'on trouve là-haut) et le garde contre la compagnie vue hier soir. Pas de ",
+      "bataille": {
+        "id": "rhaenyra-tir",
+        "nom": "Le tir",
+        "chef": "le capitaine des Archers (1)",
+        "membres": [
+          {
+            "id": "n2-archers-1",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "n2-archers-2",
+            "nom": "Archers (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

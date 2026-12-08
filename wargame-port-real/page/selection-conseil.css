@@ -1,0 +1,48 @@
+/* Le conseil de guerre d'avant la partie (page/selection-conseil.js) : un panneau posé sur la carte, en bas à gauche. */
+#conseil { position: absolute; left: 12px; bottom: 12px; z-index: 6; width: min(430px, calc(100% - 24px)); max-height: min(62%, 560px); display: flex; flex-direction: column;
+  background: var(--papier); border: 1px solid var(--filet); border-radius: 8px; box-shadow: 0 6px 22px rgba(42, 36, 32, .28); overflow: hidden; }
+#conseil > header { flex: none; background: var(--papier-fonce); border-bottom: 1px solid var(--filet); }
+#conseil-plier { width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: 0; border-radius: 0; padding: 7px 12px; font-weight: 600; }
+#conseil.replie #conseil-corps { display: none; }
+#conseil.replie > header { border-bottom: 0; }
+#conseil.replie .chevron { transform: rotate(180deg); }
+#conseil-corps { display: flex; flex-direction: column; min-height: 0; }
+#conseil-plan { flex: none; margin: 8px 10px 0; padding: 6px 9px; background: #fffdf6; border-left: 4px solid #8a1c1c; border-radius: 3px; font-size: 12.5px; }
+#conseil-plan p { margin: 2px 0 0; white-space: pre-line; }
+#conseil-fil { list-style: none; margin: 0; padding: 8px 10px; overflow-y: auto; min-height: 60px; display: flex; flex-direction: column; gap: 7px; }
+#conseil-fil > li { max-width: 92%; padding: 6px 9px; border-radius: 7px; font-size: 13px; }
+#conseil-fil .dit { margin: 0; overflow-wrap: anywhere; }
+#conseil-fil .de-moi { align-self: flex-end; background: #e3dcc6; }
+#conseil-fil .de-chef { align-self: flex-start; background: #fffdf6; border: 1px solid var(--filet); }
+#conseil-fil .de-table { align-self: center; color: var(--encre-douce); font-size: 12px; font-style: italic; }
+#conseil-fil .attente { color: var(--encre-douce); font-style: italic; }
+#conseil-fil .faits, #conseil-fil .rejets { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+#conseil-fil .fait { width: 100%; text-align: left; padding: 3px 7px; }
+#conseil-fil .fait .prix { float: right; color: var(--encre-douce); }
+#conseil-fil .rejets li { color: #8a1c1c; }
+#conseil-fil .voir-lieux { margin-top: 6px; font-size: 12px; padding: 2px 8px; }
+#conseil-amorces { flex: none; display: flex; flex-wrap: wrap; gap: 5px; padding: 0 10px 6px; }
+#conseil-amorces button { font-size: 12px; padding: 2px 8px; border-radius: 12px; }
+#conseil-form { flex: none; display: flex; gap: 6px; padding: 8px 10px 10px; border-top: 1px solid var(--filet); }
+#conseil-texte { flex: 1; min-width: 0; resize: none; font: inherit; color: inherit; background: #fffdf6; border: 1px solid var(--filet); border-radius: 5px; padding: 5px 7px; }
+/* le champ une fois équipé du micro (page/voix.js l'enveloppe dans .voix-champ) */
+#conseil-form > .voix-champ { flex: 1; min-width: 0; }
+#conseil-form > .voix-champ > textarea { width: 100%; display: block; box-sizing: border-box; }
+#conseil-form .voix-note { position: absolute; left: 0; bottom: 100%; background: var(--papier); padding: 1px 6px; border-radius: 4px; }
+#conseil-envoyer:disabled { opacity: .5; cursor: default; }
+/* les lieux dont le chef parle, éclairés sur la carte */
+.lieu-conseil circle { fill: rgba(138, 28, 28, .16); stroke: #8a1c1c; stroke-width: 2; }
+.lieu-conseil text { font: 600 12px "Segoe UI", system-ui, sans-serif; fill: #5c1010; paint-order: stroke; stroke: #fffdf6; stroke-width: 3px; }
+/* un siège qui ne compose pas (page figée) lit le conseil sans y parler */
+body.fige #conseil-amorces { display: none; }
+
+/* Le conseil prend toute la hauteur de la carte, le long de son bord gauche ; replié, il se réduit à son titre, en bas. */
+#conseil { top: 12px; bottom: 12px; max-height: none; width: min(400px, calc(100% - 24px)); }
+#conseil.replie { top: auto; }
+#conseil-corps { flex: 1; }
+#conseil-fil { flex: 1; }
+/* Le plan, logé en tête du panneau de l'armée (déplacé là par selection-conseil.js). */
+#armee > #conseil-plan { margin: 8px 10px 4px; max-height: 34%; overflow-y: auto; }
+#armee > #conseil-plan[hidden] { display: none; }
+/* La légende de la zone glisse à droite du conseil tant qu'il est déplié. */
+#zone-carte:has(#conseil:not(.replie):not([hidden])) #legende-zone { left: min(424px, calc(100% - 340px)); }

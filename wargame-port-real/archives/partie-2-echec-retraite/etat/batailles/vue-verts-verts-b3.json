@@ -1,0 +1,267 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Garde de maison (7), qui commande « La garde — la porte de Fer » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 20,
+  "bataille": {
+    "id": "verts-b3",
+    "nom": "La garde — la porte de Fer",
+    "chef": "le capitaine des Garde de maison (7)",
+    "avec": "porte-fer-garde",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "porte-fer-garde",
+      "nom": "Garde de maison (7)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 3668,
+      "y": 1360,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — 200 m à l'ouest de : Le sommet d'Aegon",
+      "posture": "repliée, en rangs",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 11,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "chasseurs-rosby",
+      "nom": "Chasseurs de dragons (2)",
+      "type": "chasseurs-de-dragons",
+      "joueur": "otto",
+      "effectif": 54,
+      "notes": "Contre un dragon posé à 150 m ou moins : 2d6 + 3 − taille du dragon, blessure sur 9 ou plus. Discrets.",
+      "effectif_depart": 60,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — 200 m à l'ouest de : Le sommet d'Aegon",
+      "posture": "repliée, en rangs",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "morts": 3,
+      "x": 3608,
+      "y": 1360,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-n2-escadre-1",
+      "pion": "n2-escadre-1",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 2 nefs — La baie de la Néra — en déroute : six nefs brûlées par Vhagar à l'aube, les deux restantes ont coupé leurs câbles et fui vers le large ; le blocus de l'embouchure est levé",
+      "source": "vu par : Garde de maison (7)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 19,
+      "certitude": "probable",
+      "x": 6900,
+      "y": 300,
+      "secteur": "baie"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 13,
+      "parti_au_tour": 13,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Vous tenez la porte de Fer et vous n'en bougez pas : c'est la porte que l'ennemi a ACHETÉE. Le sergent payé par les gens du Ver blanc pour l'ouvrir de l'intérieur à un signal est à ma geôle, mais l'ennemi peut l'ignorer et d'autres peuvent avoir pris l'or. Votre compagnie est en personne à la porte même, à ses barres, à sa herse et à son treuil, jour et nuit : seuls vos officiers touchent aux barres. Si une troupe ennemie s'approche de nuit en comptant trouver la porte ouverte (un feu, une lanterne, une trompe venus du dehors ou de la ville), laissez-la venir près, sans rien montrer, et recevez-la de vos traits à bout portant. Les Chasseurs de dragons (2) restent avec vous, cachés : si un dragon se pose à cent cinquante pas ou moins de vos murs, ils le frappent. Tant que cette porte tient, l'ennemi n'a qu'une entrée, et je la tiens en nasse. — LIMITE : Vous ne quittez pas la porte pour secourir un voisin, pas même la porte des Dragons. Aucune sortie hors des murs. La porte ne s'ouvre à personne, quel que soit le sceau montré, sauf un ordre porté par un de mes cavaliers. Ni héraut ni officier rendu écouté ; tout homme du poste surpris à parler au dehors ou à faire un signe est saisi. — DEVANT L'IMPRÉVU : 1) Un dragon ennemi brûle la porte : vos hommes à l'abri dans les tours, puis on reprend la porte dès le feu passé et on barricade la voûte derrière les vantaux. 2) La porte s'ouvre par trahison : on la referme de force tout de suite, c'est pour cela que vous êtes dessus. 3) Si vous apprenez que la bataille de la porte des Dragons s'est repliée et que l'ennemi descend dans la ville entre vous et le château : vous condamnez la porte (barres clouées, charrettes et pierres sous la voûte) et vous rentrez en ordre au Donjon Rouge avec les Chasseurs, avant d'être coupés ; si la route est déjà coupée, vous tenez les tours. — COMPTE RENDU ATTENDU : Un cavalier aussitôt pour tout signal suspect, toute troupe ou tout dragon vu devant la porte ou sur la route de Rosby, toute tentative sur les barres. Sinon un mot à l'aube : ce que vos guetteurs voient de la plaine de l'est, de la grève et de la mer (l'escadre ennemie est perdue de vue).",
+      "ordre": {
+        "rang": 3,
+        "unite": {
+          "id": "porte-fer-garde",
+          "nom": "Garde de maison (7)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 4440,
+            "y": 2000,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "porte-fer",
+              "nom": "La porte de Fer"
+            },
+            "repere": {
+              "nom": "La porte de Fer",
+              "distance_m": 8,
+              "distance_texte": "10 m",
+              "direction": null
+            },
+            "texte": "La porte de Fer — La porte de Fer"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 4440,
+          "y": 1992,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La porte de Fer"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Vous tenez la porte de Fer et vous n'en bougez pas : c'est la porte que l'ennemi a ACHETÉE. Le sergent payé par les gens du Ver blanc pour l'ouvrir de l'intérieur à un signal est à ma geôle, mais l'ennemi peut l'ignorer et d'autres peuvent avoir pris l'or. Votre compagnie est en personne à la porte même, à ses barres, à sa herse et à son treuil, jour et nuit : seuls vos officiers touchent aux barres. Si une troupe ennemie s'approche de nuit en comptant trouver la porte ouverte (un feu, une lanterne, une trompe venus du dehors ou de la ville), laissez-la venir près, sans rien montrer, et recevez-la de vos traits à bout portant. Les Chasseurs de dragons (2) restent avec vous, cachés : si un dragon se pose à cent cinquante pas ou moins de vos murs, ils le frappent. Tant que cette porte tient, l'ennemi n'a qu'une entrée, et je la tiens en nasse.",
+        "condition": "1) Un dragon ennemi brûle la porte : vos hommes à l'abri dans les tours, puis on reprend la porte dès le feu passé et on barricade la voûte derrière les vantaux. 2) La porte s'ouvre par trahison : on la referme de force tout de suite, c'est pour cela que vous êtes dessus. 3) Si vous apprenez que la bataille de la porte des Dragons s'est repliée et que l'ennemi descend dans la ville entre vous et le château : vous condamnez la porte (barres clouées, charrettes et pierres sous la voûte) et vous rentrez en ordre au Donjon Rouge avec les Chasseurs, avant d'être coupés ; si la route est déjà coupée, vous tenez les tours.",
+        "suite": null,
+        "arret": "Vous ne quittez pas la porte pour secourir un voisin, pas même la porte des Dragons. Aucune sortie hors des murs. La porte ne s'ouvre à personne, quel que soit le sceau montré, sauf un ordre porté par un de mes cavaliers. Ni héraut ni officier rendu écouté ; tout homme du poste surpris à parler au dehors ou à faire un signe est saisi.",
+        "roles": "",
+        "message": {
+          "mission": "Vous tenez la porte de Fer et vous n'en bougez pas : c'est la porte que l'ennemi a ACHETÉE. Le sergent payé par les gens du Ver blanc pour l'ouvrir de l'intérieur à un signal est à ma geôle, mais l'ennemi peut l'ignorer et d'autres peuvent avoir pris l'or. Votre compagnie est en personne à la porte même, à ses barres, à sa herse et à son treuil, jour et nuit : seuls vos officiers touchent aux barres. Si une troupe ennemie s'approche de nuit en comptant trouver la porte ouverte (un feu, une lanterne, une trompe venus du dehors ou de la ville), laissez-la venir près, sans rien montrer, et recevez-la de vos traits à bout portant. Les Chasseurs de dragons (2) restent avec vous, cachés : si un dragon se pose à cent cinquante pas ou moins de vos murs, ils le frappent. Tant que cette porte tient, l'ennemi n'a qu'une entrée, et je la tiens en nasse.",
+          "limite": "Vous ne quittez pas la porte pour secourir un voisin, pas même la porte des Dragons. Aucune sortie hors des murs. La porte ne s'ouvre à personne, quel que soit le sceau montré, sauf un ordre porté par un de mes cavaliers. Ni héraut ni officier rendu écouté ; tout homme du poste surpris à parler au dehors ou à faire un signe est saisi.",
+          "imprevu": "1) Un dragon ennemi brûle la porte : vos hommes à l'abri dans les tours, puis on reprend la porte dès le feu passé et on barricade la voûte derrière les vantaux. 2) La porte s'ouvre par trahison : on la referme de force tout de suite, c'est pour cela que vous êtes dessus. 3) Si vous apprenez que la bataille de la porte des Dragons s'est repliée et que l'ennemi descend dans la ville entre vous et le château : vous condamnez la porte (barres clouées, charrettes et pierres sous la voûte) et vous rentrez en ordre au Donjon Rouge avec les Chasseurs, avant d'être coupés ; si la route est déjà coupée, vous tenez les tours.",
+          "compte_rendu": "Un cavalier aussitôt pour tout signal suspect, toute troupe ou tout dragon vu devant la porte ou sur la route de Rosby, toute tentative sur les barres. Sinon un mot à l'aube : ce que vos guetteurs voient de la plaine de l'est, de la grève et de la mer (l'escadre ennemie est perdue de vue)."
+        },
+        "bataille": {
+          "id": "verts-b3",
+          "nom": "La garde — la porte de Fer",
+          "chef": "le capitaine des Garde de maison (7)",
+          "membres": [
+            {
+              "id": "porte-fer-garde",
+              "nom": "Garde de maison (7)"
+            },
+            {
+              "id": "chasseurs-rosby",
+              "nom": "Chasseurs de dragons (2)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 19,
+      "parti_au_tour": 19,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La porte des Dragons est tombée à l'aube sous le feu d'un dragon ; sa garnison est rentrée en ordre au château. Près de 1 600 cuirassés ennemis sont dans les murs au nord et peuvent vous prendre à revers : votre porte ne couvre plus rien. Dès réception : condamnez la porte de Fer (herse baissée et coincée, treuil brisé, barres calées, voûte encombrée), puis ramenez vos deux compagnies au Donjon Rouge, dans l'heure, par l'est et le sud, le long du rempart du levant, loin de la colline de Rhaenys ; les Chasseurs au milieu de la colonne. Vous entrez par la poterne du nord : mot « Hautetour », on répond « Villevieille ». L'escadre de l'embouchure est brûlée : rien ne viendra de la mer. J'ai besoin de vos 254 hommes sur mes murs, pas morts sur une porte tournée. — LIMITE : Pas de combat de rue pour garder la porte. Ne restez pas au-delà de l'heure. Personne ne se rend, aucun héraut ni officier rendu écouté. Le mot n'est dit qu'à vos officiers. — DEVANT L'IMPRÉVU : 1) L'ennemi tient déjà les rues entre vous et le château : contournez par le chemin de ronde du levant et le bord de mer, vers le mur est du château. 2) On attaque la porte du dehors pendant que vous la condamnez : cinquante hommes tiennent le temps de coincer la herse, puis suivent. 3) Dragon bas : sous les porches, puis on repart ; s'il se pose à cent cinquante pas, les Chasseurs tirent. 4) Toutes les routes coupées : tenez les tours du châtelet et faites-le-moi dire. — COMPTE RENDU ATTENDU : Un cavalier au départ : l'heure, la route prise, ce que vous voyez de l'ennemi dans la ville et sur la plaine de l'est.",
+      "ordre": {
+        "rang": 3,
+        "unite": {
+          "id": "porte-fer-garde",
+          "nom": "Garde de maison (7)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 4468,
+            "y": 1992,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "porte-fer",
+              "nom": "La porte de Fer"
+            },
+            "repere": {
+              "nom": "La porte de Fer",
+              "distance_m": 28,
+              "distance_texte": "30 m",
+              "direction": null
+            },
+            "texte": "La porte de Fer — La porte de Fer"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3640,
+          "y": 1220,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 187,
+            "distance_texte": "200 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'ouest de : Le sommet d'Aegon"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La porte des Dragons est tombée à l'aube sous le feu d'un dragon ; sa garnison est rentrée en ordre au château. Près de 1 600 cuirassés ennemis sont dans les murs au nord et peuvent vous prendre à revers : votre porte ne couvre plus rien. Dès réception : condamnez la porte de Fer (herse baissée et coincée, treuil brisé, barres calées, voûte encombrée), puis ramenez vos deux compagnies au Donjon Rouge, dans l'heure, par l'est et le sud, le long du rempart du levant, loin de la colline de Rhaenys ; les Chasseurs au milieu de la colonne. Vous entrez par la poterne du nord : mot « Hautetour », on répond « Villevieille ». L'escadre de l'embouchure est brûlée : rien ne viendra de la mer. J'ai besoin de vos 254 hommes sur mes murs, pas morts sur une porte tournée.",
+        "condition": "1) L'ennemi tient déjà les rues entre vous et le château : contournez par le chemin de ronde du levant et le bord de mer, vers le mur est du château. 2) On attaque la porte du dehors pendant que vous la condamnez : cinquante hommes tiennent le temps de coincer la herse, puis suivent. 3) Dragon bas : sous les porches, puis on repart ; s'il se pose à cent cinquante pas, les Chasseurs tirent. 4) Toutes les routes coupées : tenez les tours du châtelet et faites-le-moi dire.",
+        "suite": null,
+        "arret": "Pas de combat de rue pour garder la porte. Ne restez pas au-delà de l'heure. Personne ne se rend, aucun héraut ni officier rendu écouté. Le mot n'est dit qu'à vos officiers.",
+        "roles": "",
+        "message": {
+          "mission": "La porte des Dragons est tombée à l'aube sous le feu d'un dragon ; sa garnison est rentrée en ordre au château. Près de 1 600 cuirassés ennemis sont dans les murs au nord et peuvent vous prendre à revers : votre porte ne couvre plus rien. Dès réception : condamnez la porte de Fer (herse baissée et coincée, treuil brisé, barres calées, voûte encombrée), puis ramenez vos deux compagnies au Donjon Rouge, dans l'heure, par l'est et le sud, le long du rempart du levant, loin de la colline de Rhaenys ; les Chasseurs au milieu de la colonne. Vous entrez par la poterne du nord : mot « Hautetour », on répond « Villevieille ». L'escadre de l'embouchure est brûlée : rien ne viendra de la mer. J'ai besoin de vos 254 hommes sur mes murs, pas morts sur une porte tournée.",
+          "limite": "Pas de combat de rue pour garder la porte. Ne restez pas au-delà de l'heure. Personne ne se rend, aucun héraut ni officier rendu écouté. Le mot n'est dit qu'à vos officiers.",
+          "imprevu": "1) L'ennemi tient déjà les rues entre vous et le château : contournez par le chemin de ronde du levant et le bord de mer, vers le mur est du château. 2) On attaque la porte du dehors pendant que vous la condamnez : cinquante hommes tiennent le temps de coincer la herse, puis suivent. 3) Dragon bas : sous les porches, puis on repart ; s'il se pose à cent cinquante pas, les Chasseurs tirent. 4) Toutes les routes coupées : tenez les tours du châtelet et faites-le-moi dire.",
+          "compte_rendu": "Un cavalier au départ : l'heure, la route prise, ce que vous voyez de l'ennemi dans la ville et sur la plaine de l'est."
+        },
+        "bataille": {
+          "id": "verts-b3",
+          "nom": "La garde — la porte de Fer",
+          "chef": "le capitaine des Garde de maison (7)",
+          "membres": [
+            {
+              "id": "porte-fer-garde",
+              "nom": "Garde de maison (7)"
+            },
+            {
+              "id": "chasseurs-rosby",
+              "nom": "Chasseurs de dragons (2)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "inutile : ton souverain est dans ton quartier, tu lui parles de vive voix",
+    "part": true,
+    "de_vive_voix": true,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 19
+  }
+}

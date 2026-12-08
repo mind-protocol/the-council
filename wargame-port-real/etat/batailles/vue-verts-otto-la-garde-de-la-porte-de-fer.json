@@ -1,0 +1,418 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Piquiers, qui commande « La garde de la porte de Fer » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 12,
+  "bataille": {
+    "id": "otto-la-garde-de-la-porte-de-fer",
+    "nom": "La garde de la porte de Fer",
+    "chef": "le capitaine des Piquiers",
+    "avec": "fer-piques",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "fer-piques",
+      "nom": "Piquiers (2)",
+      "type": "piquiers",
+      "joueur": "otto",
+      "effectif": 400,
+      "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
+      "effectif_depart": 400,
+      "x": 4473,
+      "y": 1992,
+      "secteur": "porte-fer",
+      "lieu": "La porte de Fer — La porte de Fer",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "occupe_au_tour": 4
+    },
+    {
+      "id": "fer-arbaletriers",
+      "nom": "Arbalétriers (3)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "x": 4415,
+      "y": 2062,
+      "secteur": "porte-fer",
+      "lieu": "La porte de Fer — La porte de Fer",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "sur_rempart": true,
+      "formation": {
+        "id": "ligne",
+        "rang": "tir"
+      }
+    },
+    {
+      "id": "fer-scorpions",
+      "nom": "Batterie de scorpions (3)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 3,
+      "x": 4425,
+      "y": 1992,
+      "secteur": "porte-fer",
+      "lieu": "La porte de Fer — La porte de Fer",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "effectif": 12,
+      "effectif_depart": 12,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "sur_rempart": true,
+      "tour": "tours-la-porte-de-fer"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté — Les baraques du gué — couvre par le tir",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1695,
+      "y": 525,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté — Les baraques du gué — couvre par le tir",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1694,
+      "y": 480,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-voleur-de-moutons",
+      "pion": "voleur-de-moutons",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Voleur-de-Moutons",
+      "estimation": "Dragon monté — La baie de la Néra — en vol au-dessus de l'escadre, garde",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 6560,
+      "y": 860,
+      "secteur": "baie"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-1",
+      "pion": "n2-hommes-d-armes-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes — peut-être 300 hommes — Les baraques du gué — au pied de la porte du Roi enfoncée",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1895,
+      "y": 640,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-2",
+      "pion": "n2-hommes-d-armes-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes — peut-être 400 hommes — Les baraques du gué — en déroute, brûlé par Vhagar, reflue vers le camp",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1500,
+      "y": 420,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-archers-1",
+      "pion": "n2-archers-1",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers — peut-être 300 hommes — Les baraques du gué — ralliés sous la reine, derrière les levées",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1739,
+      "y": 492,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-levees-1",
+      "pion": "n2-levees-1",
+      "pion_type": "levees",
+      "genre": "troupe",
+      "titre": "Levées",
+      "estimation": "Levées — peut-être 500 hommes — Les baraques du gué — ébranlées, reculées vers la réserve",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1620,
+      "y": 420,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-train-1",
+      "pion": "n2-train-1",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages",
+      "estimation": "Train de bagages — peut-être 50 hommes — Les baraques du gué — en rangs, arrivée",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1519,
+      "y": 492,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-archers-2",
+      "pion": "n2-archers-2",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers — peut-être 350 hommes — Les baraques du gué — ébranlés, reculés derrière les levées",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1808,
+      "y": 484,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-trebuchet-1",
+      "pion": "n2-trebuchet-1",
+      "pion_type": "trebuchet",
+      "genre": "engin",
+      "titre": "Trébuchet",
+      "estimation": "Trébuchet — Les baraques du gué — trébuchet monté",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1679,
+      "y": 402,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-levees-2",
+      "pion": "n2-levees-2",
+      "pion_type": "levees",
+      "genre": "troupe",
+      "titre": "Levées",
+      "estimation": "Levées — peut-être 550 hommes — Les baraques du gué — ébranlées, reculées vers la réserve",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1600,
+      "y": 470,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-3",
+      "pion": "n2-hommes-d-armes-3",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes — peut-être 400 hommes — Les baraques du gué — en réserve à 150 m de la porte du Roi",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1820,
+      "y": 590,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-escadre-1",
+      "pion": "n2-escadre-1",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 10 nefs — La baie de la Néra — en panne",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 4972,
+      "y": 1152,
+      "secteur": "baie"
+    },
+    {
+      "id": "obs-n2-septons-3",
+      "pion": "n2-septons-3",
+      "pion_type": "septons",
+      "genre": "troupe",
+      "titre": "Septons et prêcheurs (3)",
+      "estimation": "Septons et prêcheurs — environ 20 hommes — La porte du Roi — en rangs, arrivée",
+      "source": "au contact : Manteaux d'or (Guet) (2)",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 9,
+      "certitude": "douteux",
+      "x": 1979,
+      "y": 896,
+      "secteur": "porte-roi"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 3,
+      "parti_au_tour": 3,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Changement : l'armée ennemie (deux bannières d'hommes d'armes, deux d'archers, deux de levées) et un trébuchet se sont rangés cette nuit devant la porte du Roi, aux baraques du gué. Vos Manteaux d'or (Guet) (2) RESTENT à la porte du Roi et y tiennent le rempart et la porte elle-même, aux côtés de la milice de la porte des Dragons et de la batterie de la Gadoue qui y sont déjà. Le reste de votre garde (piques, arbalètes, scorpions) tient la porte de Fer et son mur. Durer : le temps est pour nous. — LIMITE : Ne pas retirer le Guet de la porte du Roi sans mon ordre. Ne jamais ouvrir une porte ni sortir des murs. — DEVANT L'IMPRÉVU : Si le trébuchet bat la porte du Roi : le Guet se tient au mur, à couvert dans les tours et derrière le parapet, pas dans la rue en face de la porte. Si la porte du Roi cède : le Guet tient la rue derrière, la réserve des hommes d'armes vient contre-attaquer. Si la porte de Fer est attaquée à son tour : tenez-la avec ce que vous y avez, et prévenez-moi. — COMPTE RENDU ATTENDU : À l'arrivée de cette lettre : où sont vos quatre troupes. Puis à chaque attaque contre la porte du Roi ou la porte de Fer.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "fer-piques",
+          "nom": "Piquiers (2)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 4473,
+            "y": 1992,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "porte-fer",
+              "nom": "La porte de Fer"
+            },
+            "repere": {
+              "nom": "La porte de Fer",
+              "distance_m": 33,
+              "distance_texte": "30 m",
+              "direction": null
+            },
+            "texte": "La porte de Fer — La porte de Fer"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 1908,
+          "y": 654,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-roi",
+            "nom": "La porte du Roi"
+          },
+          "repere": {
+            "nom": "La porte du Roi",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte du Roi — La porte du Roi"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Changement : l'armée ennemie (deux bannières d'hommes d'armes, deux d'archers, deux de levées) et un trébuchet se sont rangés cette nuit devant la porte du Roi, aux baraques du gué. Vos Manteaux d'or (Guet) (2) RESTENT à la porte du Roi et y tiennent le rempart et la porte elle-même, aux côtés de la milice de la porte des Dragons et de la batterie de la Gadoue qui y sont déjà. Le reste de votre garde (piques, arbalètes, scorpions) tient la porte de Fer et son mur. Durer : le temps est pour nous.",
+        "condition": "Si le trébuchet bat la porte du Roi : le Guet se tient au mur, à couvert dans les tours et derrière le parapet, pas dans la rue en face de la porte. Si la porte du Roi cède : le Guet tient la rue derrière, la réserve des hommes d'armes vient contre-attaquer. Si la porte de Fer est attaquée à son tour : tenez-la avec ce que vous y avez, et prévenez-moi.",
+        "suite": null,
+        "arret": "Ne pas retirer le Guet de la porte du Roi sans mon ordre. Ne jamais ouvrir une porte ni sortir des murs.",
+        "roles": "",
+        "message": {
+          "mission": "Changement : l'armée ennemie (deux bannières d'hommes d'armes, deux d'archers, deux de levées) et un trébuchet se sont rangés cette nuit devant la porte du Roi, aux baraques du gué. Vos Manteaux d'or (Guet) (2) RESTENT à la porte du Roi et y tiennent le rempart et la porte elle-même, aux côtés de la milice de la porte des Dragons et de la batterie de la Gadoue qui y sont déjà. Le reste de votre garde (piques, arbalètes, scorpions) tient la porte de Fer et son mur. Durer : le temps est pour nous.",
+          "limite": "Ne pas retirer le Guet de la porte du Roi sans mon ordre. Ne jamais ouvrir une porte ni sortir des murs.",
+          "imprevu": "Si le trébuchet bat la porte du Roi : le Guet se tient au mur, à couvert dans les tours et derrière le parapet, pas dans la rue en face de la porte. Si la porte du Roi cède : le Guet tient la rue derrière, la réserve des hommes d'armes vient contre-attaquer. Si la porte de Fer est attaquée à son tour : tenez-la avec ce que vous y avez, et prévenez-moi.",
+          "compte_rendu": "À l'arrivée de cette lettre : où sont vos quatre troupes. Puis à chaque attaque contre la porte du Roi ou la porte de Fer."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-porte-de-fer",
+          "nom": "La garde de la porte de Fer",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "fer-piques",
+              "nom": "Piquiers (2)"
+            },
+            {
+              "id": "fer-arbaletriers",
+              "nom": "Arbalétriers (3)"
+            },
+            {
+              "id": "fer-scorpions",
+              "nom": "Batterie de scorpions (3)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "fer-guet",
+              "nom": "Manteaux d'or (Guet) (2)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 12
+  }
+}

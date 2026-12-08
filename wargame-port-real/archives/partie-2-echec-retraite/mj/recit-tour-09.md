@@ -1,0 +1,8 @@
+# Récit complet — tour 09 (arbitre seul)
+
+Troisième jour, 2e heure de la nuit (une heure). Les mantelets sont éteints : il fait nuit noire à la porte.
+
+- **Noirs.** Caraxès reste au sol : Daemon, à qui la reine laisse « carte blanche », juge d'après son propre ordre. Les Hommes d'armes (4), sur l'ordre direct de leur commandant, montent par les escaliers des tours du châtelet. Combat en ruelle, en montée, −1 MJ pour les portes de tour barrées : 0 → **repoussés**, −21 (11 morts), Garde (1) −4 (2 morts). Moral : 6, tiennent, puis restent au pied des tours. Les Hommes d'armes (1) et (2) gardent la voûte et la rue. Les archers ne tirent pas (nuit, mur invisible). Les Hommes d'armes (3) s'avancent à 250 m de la porte. Les Levées (1) vont au grain à la Grange-aux-Dîmes (paiement ou reçu, le chargement finit au tour 10), escortées par les Coupe-jarrets (1) en guet ; les Levées (2) et les Coupe-jarrets (2) gardent Hauteborne. Les lettres de la reine seront lues au tour 10.
+- **Verts.** Vhagar est appelé, mais le tour d'assaut tiré (5e tour d'assaut = tour 10) n'est pas atteint : sans effet, l'atout reste entier. Fuite de Maelor (par l'eau −2, enfant −1, Garde Royale +1 ; Larys ne l'accompagne pas) : 2 → arrêté, rentré dans Maegor ; les autres départs sont suspendus par leurs conditions. Les Chasseurs de dragons (2) (messager monté) descendent du rempart du levant et marchent vers Hauteborne, cachés ; ils arrivent au tour 10. La Garde (2) (second messager monté) est en route ; les Gardes (3) et les maçons rentrent au château. Les oreilles de Larys : 10 sur 8+, Caraxès et Syrax posés à Hauteborne. Orwyle lâche ses corbeaux.
+
+Pertes : Noirs 21 (11 morts) ; Verts 4 (2 morts).

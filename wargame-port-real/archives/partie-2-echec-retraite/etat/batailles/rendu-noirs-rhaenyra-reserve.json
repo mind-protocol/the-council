@@ -1,0 +1,63 @@
+{
+  "tour": 38,
+  "dernier": "a3c050c497fb07cf0cfdc9c1df70047d494a82ac",
+  "a_message": false,
+  "rendus": {
+    "a3c050c497fb07cf0cfdc9c1df70047d494a82ac": {
+      "ordres": [
+        {
+          "bataille": "rhaenyra-reserve",
+          "verbe": {
+            "id": "eteindre-feu",
+            "libelle": "Éteindre un feu",
+            "libre": false
+          },
+          "lieu": {
+            "x": 2832,
+            "y": 1848
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre reçu au tour 35 : éteindre le feu de la Guilde des Alchimistes avant qu'il gagne les rues voisines, pour garder le quartier entier et le peuple avec nous ; ensuite investir le Donjon à l'ouest, au Crochet, en siège.",
+          "roles": "Levées (1) font la chaîne et abattent ce qui brûle ; Coupe-jarrets (2) couvrent la Guilde du côté du château et donnent l'alerte en cas de sortie ; Coupe-jarrets (1), en déroute, restent au Crochet à se rallier (ordre à part).",
+          "suite": {
+            "verbe": {
+              "id": "tenir"
+            },
+            "lieu": {
+              "x": 3369,
+              "y": 1460
+            },
+            "quand": "dès que le feu de la Guilde est éteint ou maîtrisé",
+            "but": "Siège du Donjon par l'ouest : tenir le Crochet, hors de portée de trait des remparts, surveiller la poterne et l'escalier du boyau, sans aucun assaut."
+          },
+          "arret": "Une sortie de la garnison sur la Guilde ou le Crochet en force : se replier en bloc au Crochet sans se battre dans les rues. Aucun assaut sur la poterne : c'est un siège.",
+          "condition": "Si une partie du bâtiment de la Guilde est perdue au feu, faire la part du feu et protéger les maisons voisines plutôt que de s'acharner sur l'intérieur."
+        },
+        {
+          "unite": "n2-coupe-jarrets-1",
+          "verbe": {
+            "id": "se-reposer",
+            "libelle": "Se reposer",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3369,
+            "y": 1460
+          },
+          "quand": "immédiatement",
+          "but": "Improvisé : la troupe est en déroute et ramenée au Crochet ; elle s'y rallie et se repose hors de vue des remparts, pour redevenir utile au siège.",
+          "condition": "Si l'ennemi sort de la poterne vers le Crochet, se retirer vers la Guilde auprès des Levées (1) sans combattre."
+        }
+      ],
+      "rapport": {
+        "texte": "Reçu l'ordre du tour 35, j'exécute. Levées (1), un peu moins de quatre cents hommes, font toujours la chaîne au feu de la Guilde ; Coupe-jarrets (2), une cinquantaine, frais, les couvrent du côté du château. Coupe-jarrets (1), moins d'une cinquantaine, encore en déroute après la poterne, se rallient au Crochet. Levées (2) patrouillent au poste des dragons : personne vu venir. Aucun ennemi en vue de ma bataille depuis plusieurs heures.",
+        "intention": "Finir d'éteindre la Guilde, puis tenir le Crochet en siège, sans assaut sur la poterne.",
+        "demande": "",
+        "ordres": [
+          "toute la bataille Éteindre un feu — J'exécute l'ordre reçu au tour 35 : éteindre le feu de la Guilde des Alchimistes avant qu'il gagne les rues voisines, pour garder le quartier entier et le peuple avec nous ; ensuite investir le Donjon à l'ouest, au Crochet, en siège.",
+          "n2-coupe-jarrets-1 Se reposer — Improvisé : la troupe est en déroute et ramenée au Crochet ; elle s'y rallie et se repose hors de vue des remparts, pour redevenir utile au siège."
+        ]
+      }
+    }
+  }
+}

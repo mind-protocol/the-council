@@ -5,7 +5,8 @@
 //
 //   node outils/batailles.mjs                         liste toutes les batailles (arbitre)
 //   node outils/batailles.mjs liste <camp>            celles d'un camp
-//   node outils/batailles.mjs auto <camp> [--ecrire]  propose un rangement (par siège et par secteur) ; --ecrire l'enregistre
+//   node outils/batailles.mjs auto <camp> [--ecrire] [--max N]  propose un rangement (par siège et par secteur) ; --ecrire l'enregistre ;
+//                                                     --max N : N batailles au plus, les plus petites rejoignent la plus proche
 //   node outils/batailles.mjs former <camp> <id> --nom "L'Est" --chef <pion> [--chef-nom "lord Celtigar"] --membres a,b,c
 //   node outils/batailles.mjs rattacher <id> <pion>   la troupe entre dans la bataille (et quitte la sienne)
 //   node outils/batailles.mjs detacher <pion>         la troupe sort de sa bataille et se commande seule
@@ -65,6 +66,7 @@ function consigner(commande, changements) {
 const nomChef = (p) => p.chef || p.commandant || `le capitaine des ${p.nom}`;
 
 const [cmd = 'liste', ...args] = process.argv.slice(2);
+const SUD_EN_HAUT = false;      // sur la carte de la ville, y croît vers le nord
 if (cmd === 'liste') {
   const camp = args[0];
   const l = toutes().filter((b) => !camp || b.camp === camp);
@@ -82,13 +84,96 @@ if (cmd === 'liste') {
     const cle = (p.joueur || camp) + '|' + (p.secteur || '?');
     groupes.set(cle, [...(groupes.get(cle) || []), p]);
   }
-  const propose = [];
+  // Dans un même secteur, des troupes posées en paquets distincts font des batailles distinctes : on relie ce qui est à
+  // moins de SEUIL mètres, puis une troupe restée seule rejoint le paquet le plus proche. Les navires d'un siège font
+  // une flotte à eux, quel que soit leur secteur.
+  const SEUIL = Number(opt(args, 'seuil')) || 250;
+  const NAVIRES = new Set(Object.keys(lireOuNul('donnees', 'types-pions.json')?.navires || {}));
+  const dist = (p, q) => Math.hypot((p.x ?? 0) - (q.x ?? 0), (p.y ?? 0) - (q.y ?? 0));
+  const paquets = (liste) => {
+    let ps = liste.map((p) => [p]);
+    for (let fusion = true; fusion;) {
+      fusion = false;
+      for (let i = 0; i < ps.length && !fusion; i++) for (let j = i + 1; j < ps.length && !fusion; j++)
+        if (ps[i].some((p) => ps[j].some((q) => dist(p, q) <= SEUIL))) { ps[i].push(...ps.splice(j, 1)[0]); fusion = true; }
+    }
+    while (ps.length > 1 && ps.some((g) => g.length === 1)) {
+      const seul = ps.find((g) => g.length === 1), autres = ps.filter((g) => g !== seul);
+      autres.sort((g, h) => Math.min(...g.map((q) => dist(seul[0], q))) - Math.min(...h.map((q) => dist(seul[0], q))))[0].push(seul[0]);
+      ps = autres;
+    }
+    return ps;
+  };
+  const centre = (l) => [l.reduce((n, p) => n + (p.x ?? 0), 0) / l.length, l.reduce((n, p) => n + (p.y ?? 0), 0) / l.length];
+  const propose = [], flottes = new Map();
+  for (const [cle, liste] of [...groupes]) {
+    const [siege] = cle.split('|'), nefs = liste.filter((p) => NAVIRES.has(p.type));
+    if (!nefs.length) continue;
+    flottes.set(siege, [...(flottes.get(siege) || []), ...nefs]);
+    groupes.set(cle, liste.filter((p) => !NAVIRES.has(p.type)));
+  }
   for (const [cle, liste] of groupes) {
     if (liste.length < 2) continue;
-    const [siege, secteur] = cle.split('|');
-    const tete = [...liste].sort((a, b) => (b.effectif || 0) - (a.effectif || 0))[0];
-    propose.push({ id: slug(`${siege}-${secteur}`), nom: `Bataille de ${secteur}`, siege, chef: { nom: nomChef(tete), pion: tete.id }, membres: liste.map((p) => p.id) });
+    const [siege, secteur] = cle.split('|'), ps = paquets(liste), [cx, cy] = centre(liste);
+    const pris = new Set();
+    for (const g of ps.sort((x, y) => y.length - x.length)) {
+      const tete = [...g].sort((a, b) => (b.effectif || 0) - (a.effectif || 0))[0];
+      let cote = '';
+      if (ps.length > 1) {
+        const [gx, gy] = centre(g), dx = gx - cx, dy = gy - cy;      // y croît vers le nord sur cette carte ? non : on nomme par le plus grand écart
+        const choix = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? ['est', 'nord', 'sud', 'ouest'] : ['ouest', 'sud', 'nord', 'est']) : (dy >= 0 ? [SUD_EN_HAUT ? 'sud' : 'nord', 'est', 'ouest'] : [SUD_EN_HAUT ? 'nord' : 'sud', 'ouest', 'est']);
+        cote = choix.find((c) => !pris.has(c)) || String(pris.size + 1); pris.add(cote);
+      }
+      // le plus gros paquet garde l'identifiant simple du secteur : les ordres déjà donnés à « siège-secteur » tiennent
+      const premier = g === ps[0];
+      propose.push({ id: slug(`${siege}-${secteur}${premier || !cote ? '' : '-' + cote}`), nom: `Bataille de ${secteur}${cote ? ' (' + cote + ')' : ''}`, siege, chef: { nom: nomChef(tete), pion: tete.id }, membres: g.map((p) => p.id) });
+    }
   }
+  const lesFlottes = [];
+  for (const [siege, nefs] of flottes) {
+    if (nefs.length < 2) continue;
+    const tete = [...nefs].sort((a, b) => (b.effectif || b.nombre || 0) - (a.effectif || a.nombre || 0))[0];
+    lesFlottes.push({ id: slug(`${siege}-flotte`), nom: 'La flotte', siege, chef: { nom: nomChef(tete), pion: tete.id }, membres: nefs.map((p) => p.id) });
+  }
+  // Autant de batailles que de commandants, ni plus ni moins. --max N : pour tout le camp ; --max-par-siege a=4,b=3 :
+  // pour chaque souverain (deux attaquants humains : chacun a les siennes, on ne fond jamais celles de l'un dans celles
+  // de l'autre). En trop : la plus petite rejoint la plus proche, ses troupes y sont détachées. En moins (toute l'armée
+  // posée au même endroit) : la plus nombreuse est coupée en deux par armes, jusqu'à ce que chaque commandant ait la sienne.
+  const max = Number(opt(args, 'max')) || 0, ou = (b) => { const p = pions.get(b.chef.pion); return [p?.x ?? 0, p?.y ?? 0]; };
+  const parSiege = Object.fromEntries(String(opt(args, 'max-par-siege') || '').split(',').map((x) => x.split('=')).filter(([s, n]) => s && Number(n) > 0).map(([s, n]) => [s, Number(n)]));
+  const poids = (b) => b.membres.reduce((n, id) => n + (pions.get(id)?.effectif || 0), 0);
+  const nomArme = (id) => String(pions.get(id)?.nom || pions.get(id)?.type || '?').replace(/\s*\(\d+\)\s*$/, '');
+  const ajuster = (lot, plafond, flottesDuLot) => {      // lot : les batailles concernées (toutes, ou celles d'un siège) ; rend la liste ajustée
+    while (plafond > 0 && lot.length > plafond) {
+      const petite = [...lot].sort((a, b) => poids(a) - poids(b))[0], [x, y] = ou(petite);
+      const proche = lot.filter((b) => b !== petite).sort((a, b) => Math.hypot(ou(a)[0] - x, ou(a)[1] - y) - Math.hypot(ou(b)[0] - x, ou(b)[1] - y))[0];
+      proche.membres.push(...petite.membres);
+      lot.splice(lot.indexOf(petite), 1);
+    }
+    for (const fl of flottesDuLot) if (!plafond || lot.length < plafond) lot.push(fl);
+    for (let garde = 0; plafond > 0 && lot.length < plafond && garde < 40; garde++) {
+      const grosse = [...lot].filter((b) => b.membres.length >= 2 && b.nom !== 'La flotte').sort((a, b) => b.membres.length - a.membres.length || poids(b) - poids(a))[0];
+      if (!grosse) break;
+      // par armes : les armes les plus nombreuses d'abord, chacune va au côté le moins chargé ; une seule arme : on coupe en deux
+      const armes = new Map();
+      for (const id of grosse.membres) armes.set(nomArme(id), [...(armes.get(nomArme(id)) || []), id]);
+      let ici = [], la = [];
+      if (armes.size >= 2) for (const g of [...armes.values()].sort((a, b) => b.length - a.length)) (ici.length <= la.length ? ici : la).push(...g);
+      else { const tous = [...grosse.membres]; ici = tous.slice(0, Math.ceil(tous.length / 2)); la = tous.slice(ici.length); }
+      if (!ici.includes(grosse.chef.pion)) [ici, la] = [la, ici];      // le chef garde sa bataille et son identifiant
+      const tete = la.map((id) => pions.get(id)).sort((a, b) => (b.effectif || 0) - (a.effectif || 0))[0];
+      const armesDe = (ids) => [...new Set(ids.map(nomArme))];
+      let n = 2; while (lot.some((b) => b.id === `${grosse.id}-${n}`) || propose.some((b) => b.id === `${grosse.id}-${n}`)) n++;
+      grosse.membres = ici;
+      lot.push({ id: `${grosse.id}-${n}`, nom: armesDe(la).length === 1 ? `Les ${armesDe(la)[0]}` : `${grosse.nom} (${n})`, siege: grosse.siege, chef: { nom: nomChef(tete), pion: tete.id }, membres: la });
+    }
+    return lot;
+  };
+  if (Object.keys(parSiege).length) {
+    const sieges = [...new Set([...propose, ...lesFlottes].map((b) => b.siege))], tout = [];
+    for (const s of sieges) tout.push(...ajuster(propose.filter((b) => b.siege === s), parSiege[s] || 0, lesFlottes.filter((b) => b.siege === s)));
+    propose.length = 0; propose.push(...tout);
+  } else ajuster(propose, max, lesFlottes);
   for (const b of propose) console.log(decrire({ ...b, camp }).join('\n'));
   if (args.includes('--ecrire')) { etat[camp] = propose; consigner(`auto ${camp}`, [`Batailles des ${camp} rangées : ${propose.map((b) => `${b.nom} (${b.membres.length})`).join(' ; ') || 'aucune'}`]); }
   else console.log('\n(rien d\'écrit : ajouter --ecrire)');

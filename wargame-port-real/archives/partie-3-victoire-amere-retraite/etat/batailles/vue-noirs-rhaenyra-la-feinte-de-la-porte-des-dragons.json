@@ -1,0 +1,329 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Levées, qui commande « La feinte de la porte des Dragons » pour les noirs : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "noirs",
+  "tour": 35,
+  "bataille": {
+    "id": "rhaenyra-la-feinte-de-la-porte-des-dragons",
+    "nom": "La feinte de la porte des Dragons",
+    "chef": "le capitaine des Levées",
+    "avec": "nord-levees",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "nord-levees",
+      "nom": "Levées (2)",
+      "type": "levees",
+      "joueur": "rhaenyra",
+      "effectif": 450,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 450,
+      "secteur": "porte-vieille",
+      "lieu": "La Vieille Porte — 90 m à l'est de : La Vieille Porte",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "x": 1844,
+      "y": 2784,
+      "sur_rempart": true,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "nord-archers",
+      "nom": "Archers (2)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 300,
+      "effectif_depart": 300,
+      "x": 3300,
+      "y": 3470,
+      "secteur": "plaine-nord",
+      "lieu": "La plaine du nord — 500 m au nord de : La porte des Dragons",
+      "posture": "tient",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "nord-eclaireurs",
+      "nom": "Éclaireurs à cheval",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "secteur": "abords-vieille-porte",
+      "lieu": "en marche vers La plaine du couchant — 450 m au nord-ouest de : La porte du Lion",
+      "posture": "en marche",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "aile"
+      },
+      "x": 1624,
+      "y": 2784
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-vhagar",
+      "pion": "vhagar",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Vhagar",
+      "estimation": "Dragon monté — Le faubourg de Rosby — en vol au-dessus du faubourg de Rosby, après avoir brûlé les levées devant la porte de Fer",
+      "source": "vu par : Levées (2)",
+      "age": "4 heures",
+      "age_heures": 4,
+      "vu_au_tour": 33,
+      "certitude": "douteux",
+      "x": 4700,
+      "y": 2100,
+      "secteur": "faubourg-rosby"
+    },
+    {
+      "id": "obs-v2-archers-1",
+      "pion": "v2-archers-1",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers : perdu de vue",
+      "source": "vu par : Archers (2)",
+      "age": "3 jours",
+      "age_heures": 68,
+      "vu_au_tour": 2,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v2-batterie-de-scorpions-4",
+      "pion": "v2-batterie-de-scorpions-4",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions (3)",
+      "estimation": "Batterie de scorpions — Le faubourg royal — en batterie",
+      "source": "vu par : Archers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "probable",
+      "x": 3441,
+      "y": 2985,
+      "secteur": "faubourg-royal"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 17,
+      "parti_au_tour": 16,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Réponse à ta demande : personne ne passe encore par la Vieille Porte. Garde-la fermée pour moi : la porte, sa voûte et ses abords, pour me garder une seconde entrée et ce quartier ami. Fais-y proclamer que la reine protège ses habitants et qu'il n'y aura ni feu ni pillage. Les Archers (2) continuent la feinte devant la porte des Dragons, hors de portée. Les éclaireurs restent aux Tavernes-Basses : ils regardent vers la porte du Lion, où Vhagar s'est posé, et vers les rues qui y mènent. — LIMITE : On ne s'enfonce pas dans la ville au-delà des Tavernes-Basses. On ne se bat pas contre Vhagar. Pas de feu, pas de pillage. — DEVANT L'IMPRÉVU : Si Vhagar vient sur vous : à couvert sous les toits et la voûte, porte barrée, et on reprend le mur quand il s'éloigne. Si une troupe réglée vient en force contre la Vieille Porte et que vous ne pouvez pas la tenir : ressortez en ordre, refermez si possible, et rejoignez les Archers. Si tes éclaireurs voient une armée verte arriver par la route du couchant ou par la porte du Lion : préviens-moi sans attendre, c'est ce qui compte le plus. — COMPTE RENDU ATTENDU : Chaque tour : la Vieille Porte, ce que voient les éclaireurs vers la porte du Lion (Vhagar posé ou en vol, troupes qui arrivent du couchant), la batterie du faubourg royal, tes pertes.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "nord-levees",
+          "nom": "Levées (2)",
+          "type": "levees",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 1752,
+            "y": 2784,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "porte-vieille",
+              "nom": "La Vieille Porte"
+            },
+            "repere": {
+              "nom": "La Vieille Porte",
+              "distance_m": 0,
+              "distance_texte": "0 m",
+              "direction": null
+            },
+            "texte": "La Vieille Porte — La Vieille Porte"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 1752,
+          "y": 2784,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-vieille",
+            "nom": "La Vieille Porte"
+          },
+          "repere": {
+            "nom": "La Vieille Porte",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La Vieille Porte — La Vieille Porte"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Réponse à ta demande : personne ne passe encore par la Vieille Porte. Garde-la fermée pour moi : la porte, sa voûte et ses abords, pour me garder une seconde entrée et ce quartier ami. Fais-y proclamer que la reine protège ses habitants et qu'il n'y aura ni feu ni pillage. Les Archers (2) continuent la feinte devant la porte des Dragons, hors de portée. Les éclaireurs restent aux Tavernes-Basses : ils regardent vers la porte du Lion, où Vhagar s'est posé, et vers les rues qui y mènent.",
+        "condition": "Si Vhagar vient sur vous : à couvert sous les toits et la voûte, porte barrée, et on reprend le mur quand il s'éloigne. Si une troupe réglée vient en force contre la Vieille Porte et que vous ne pouvez pas la tenir : ressortez en ordre, refermez si possible, et rejoignez les Archers. Si tes éclaireurs voient une armée verte arriver par la route du couchant ou par la porte du Lion : préviens-moi sans attendre, c'est ce qui compte le plus.",
+        "suite": null,
+        "arret": "On ne s'enfonce pas dans la ville au-delà des Tavernes-Basses. On ne se bat pas contre Vhagar. Pas de feu, pas de pillage.",
+        "roles": "",
+        "message": {
+          "mission": "Réponse à ta demande : personne ne passe encore par la Vieille Porte. Garde-la fermée pour moi : la porte, sa voûte et ses abords, pour me garder une seconde entrée et ce quartier ami. Fais-y proclamer que la reine protège ses habitants et qu'il n'y aura ni feu ni pillage. Les Archers (2) continuent la feinte devant la porte des Dragons, hors de portée. Les éclaireurs restent aux Tavernes-Basses : ils regardent vers la porte du Lion, où Vhagar s'est posé, et vers les rues qui y mènent.",
+          "limite": "On ne s'enfonce pas dans la ville au-delà des Tavernes-Basses. On ne se bat pas contre Vhagar. Pas de feu, pas de pillage.",
+          "imprevu": "Si Vhagar vient sur vous : à couvert sous les toits et la voûte, porte barrée, et on reprend le mur quand il s'éloigne. Si une troupe réglée vient en force contre la Vieille Porte et que vous ne pouvez pas la tenir : ressortez en ordre, refermez si possible, et rejoignez les Archers. Si tes éclaireurs voient une armée verte arriver par la route du couchant ou par la porte du Lion : préviens-moi sans attendre, c'est ce qui compte le plus.",
+          "compte_rendu": "Chaque tour : la Vieille Porte, ce que voient les éclaireurs vers la porte du Lion (Vhagar posé ou en vol, troupes qui arrivent du couchant), la batterie du faubourg royal, tes pertes."
+        },
+        "bataille": {
+          "id": "rhaenyra-la-feinte-de-la-porte-des-dragons",
+          "nom": "La feinte de la porte des Dragons",
+          "chef": "le capitaine des Levées",
+          "membres": [
+            {
+              "id": "nord-levees",
+              "nom": "Levées (2)"
+            },
+            {
+              "id": "nord-eclaireurs",
+              "nom": "Éclaireurs à cheval"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "nord-archers",
+              "nom": "Archers (2)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 34,
+      "parti_au_tour": 33,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Mission changée pour vos Éclaireurs à cheval ; les Levées (2) et les Archers (2) restent sur leur mission. Le roi Aegon, alité, porté en litière sous une escorte en capes sombres, a quitté le Donjon Rouge cette nuit et a été vu partant vers l'ouest, vers la colline de Visenya. Il cherchera peut-être à sortir de la ville par la porte du Roi, la porte des Dieux ou la porte du Lion. Vos éclaireurs, par le dehors des murs, surveillent ces trois portes et les routes qui en partent vers le couchant et vers le sud (la rive de la Néra), et reconnaissent le pied de la colline de Visenya s'ils peuvent y passer. Il me faut savoir avant le plein jour si une litière, un convoi ou une escorte est sortie de la ville, par où et vers où. — LIMITE : Pas de feu, pas de pillage. Aucune attaque contre une porte ou un rempart tenu : personne à portée de tir des murs. Nul ne blesse le roi, les reines ni les enfants. La Vieille Porte reste à nous, fermée, avec les Levées (2). — DEVANT L'IMPRÉVU : Si une litière ou une escorte sort de la ville : la suivre à vue et me le faire dire aussitôt. Si elle est hors des murs et gardée par moins d'une quarantaine d'hommes, l'arrêter et prendre ses passagers vivants, avec égards, et les conduire à la Vieille Porte ; si elle est plus forte, la suivre seulement. Si Vhagar descend : à couvert, puis reprendre la garde. Si une troupe verte vient du couchant : prévenez-moi avant tout. — COMPTE RENDU ATTENDU : Par cavalier dès que vous voyez une litière, un convoi ou une escorte, et au plus tard à l'aube : ce qui est sorti ou non par la porte du Roi, des Dieux et du Lion ; ce qui garde ces portes ; l'état de la Vieille Porte. Je suis au-dessus du marché aux poissons.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "nord-levees",
+          "nom": "Levées (2)",
+          "type": "levees",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 1844,
+            "y": 2784,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "porte-vieille",
+              "nom": "La Vieille Porte"
+            },
+            "repere": {
+              "nom": "La Vieille Porte",
+              "distance_m": 92,
+              "distance_texte": "90 m",
+              "direction": "à l'est"
+            },
+            "texte": "La Vieille Porte — 90 m à l'est de : La Vieille Porte"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 1086,
+          "y": 1404,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-lion",
+            "nom": "La porte du Lion"
+          },
+          "repere": {
+            "nom": "La porte du Lion",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte du Lion — La porte du Lion"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Mission changée pour vos Éclaireurs à cheval ; les Levées (2) et les Archers (2) restent sur leur mission. Le roi Aegon, alité, porté en litière sous une escorte en capes sombres, a quitté le Donjon Rouge cette nuit et a été vu partant vers l'ouest, vers la colline de Visenya. Il cherchera peut-être à sortir de la ville par la porte du Roi, la porte des Dieux ou la porte du Lion. Vos éclaireurs, par le dehors des murs, surveillent ces trois portes et les routes qui en partent vers le couchant et vers le sud (la rive de la Néra), et reconnaissent le pied de la colline de Visenya s'ils peuvent y passer. Il me faut savoir avant le plein jour si une litière, un convoi ou une escorte est sortie de la ville, par où et vers où.",
+        "condition": "Si une litière ou une escorte sort de la ville : la suivre à vue et me le faire dire aussitôt. Si elle est hors des murs et gardée par moins d'une quarantaine d'hommes, l'arrêter et prendre ses passagers vivants, avec égards, et les conduire à la Vieille Porte ; si elle est plus forte, la suivre seulement. Si Vhagar descend : à couvert, puis reprendre la garde. Si une troupe verte vient du couchant : prévenez-moi avant tout.",
+        "suite": null,
+        "arret": "Pas de feu, pas de pillage. Aucune attaque contre une porte ou un rempart tenu : personne à portée de tir des murs. Nul ne blesse le roi, les reines ni les enfants. La Vieille Porte reste à nous, fermée, avec les Levées (2).",
+        "roles": "",
+        "message": {
+          "mission": "Mission changée pour vos Éclaireurs à cheval ; les Levées (2) et les Archers (2) restent sur leur mission. Le roi Aegon, alité, porté en litière sous une escorte en capes sombres, a quitté le Donjon Rouge cette nuit et a été vu partant vers l'ouest, vers la colline de Visenya. Il cherchera peut-être à sortir de la ville par la porte du Roi, la porte des Dieux ou la porte du Lion. Vos éclaireurs, par le dehors des murs, surveillent ces trois portes et les routes qui en partent vers le couchant et vers le sud (la rive de la Néra), et reconnaissent le pied de la colline de Visenya s'ils peuvent y passer. Il me faut savoir avant le plein jour si une litière, un convoi ou une escorte est sortie de la ville, par où et vers où.",
+          "limite": "Pas de feu, pas de pillage. Aucune attaque contre une porte ou un rempart tenu : personne à portée de tir des murs. Nul ne blesse le roi, les reines ni les enfants. La Vieille Porte reste à nous, fermée, avec les Levées (2).",
+          "imprevu": "Si une litière ou une escorte sort de la ville : la suivre à vue et me le faire dire aussitôt. Si elle est hors des murs et gardée par moins d'une quarantaine d'hommes, l'arrêter et prendre ses passagers vivants, avec égards, et les conduire à la Vieille Porte ; si elle est plus forte, la suivre seulement. Si Vhagar descend : à couvert, puis reprendre la garde. Si une troupe verte vient du couchant : prévenez-moi avant tout.",
+          "compte_rendu": "Par cavalier dès que vous voyez une litière, un convoi ou une escorte, et au plus tard à l'aube : ce qui est sorti ou non par la porte du Roi, des Dieux et du Lion ; ce qui garde ces portes ; l'état de la Vieille Porte. Je suis au-dessus du marché aux poissons."
+        },
+        "bataille": {
+          "id": "rhaenyra-la-feinte-de-la-porte-des-dragons",
+          "nom": "La feinte de la porte des Dragons",
+          "chef": "le capitaine des Levées",
+          "membres": [
+            {
+              "id": "nord-levees",
+              "nom": "Levées (2)"
+            },
+            {
+              "id": "nord-eclaireurs",
+              "nom": "Éclaireurs à cheval"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "nord-archers",
+              "nom": "Archers (2)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Rhaenyra Targaryen",
+    "dernier_lieu_connu": "Le marché aux poissons"
+  },
+  "rapport": {
+    "ton_cavalier": "il n'est pas rentré : ce que tu écris ne partira pas ce tour, sauf par un cavalier du souverain",
+    "part": false,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 34
+  }
+}

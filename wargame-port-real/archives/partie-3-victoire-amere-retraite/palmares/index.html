@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le trône pris, le roi envolé — fin de partie</title>
+<style>
+  /* pour le PDF : les fonds sombres et les images s'impriment, sans marge blanche ; un moment ne se coupe pas entre deux pages */
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 0; }
+  @media print { .moment, .paire, blockquote { break-inside: avoid; } }
+  :root { --fond: #14110f; --encre: #efe6d6; --pale: #a89c88; --or: #c9a24a; --rouge: #a3182b; --vert: #2f6b45; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--fond); color: var(--encre); font: 18px/1.55 Georgia, 'Times New Roman', serif; }
+  header { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 6vh 6vw;
+    background: radial-gradient(ellipse at 50% 30%, #2a211a 0%, var(--fond) 70%); }
+  .fin { letter-spacing: .5em; text-transform: uppercase; color: var(--pale); font-size: .8rem; }
+  h1 { font-size: clamp(2.6rem, 8vw, 7rem); line-height: 1.02; font-weight: 400; margin: 2vh 0; text-wrap: balance; }
+  .issue { font-size: clamp(1.4rem, 3.4vw, 2.6rem); color: var(--or); letter-spacing: .12em; text-transform: uppercase; }
+  .sous { color: var(--pale); max-width: 46rem; margin-top: 2vh; font-style: italic; text-wrap: balance; }
+  .points { font-size: clamp(3rem, 9vw, 7rem); color: var(--or); line-height: 1; margin-top: 4vh; }
+  .points small { display: block; font-size: .9rem; letter-spacing: .3em; text-transform: uppercase; color: var(--pale); margin-top: .6rem; }
+  main { max-width: 1180px; margin: 0 auto; padding: 0 5vw 12vh; }
+  h2 { font-weight: 400; font-size: .85rem; letter-spacing: .45em; text-transform: uppercase; color: var(--pale); text-align: center; margin: 10vh 0 5vh; }
+  .moment { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; margin-bottom: 9vh; }
+  .moment:nth-child(even) { grid-template-columns: 1fr 1.35fr; } .moment:nth-child(even) .vue { order: 2; }
+  .vue img, .sans-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #3a2f25; background: #1d1814; }
+  .rang { font-size: clamp(4rem, 9vw, 7.5rem); line-height: .85; color: var(--or); }
+  .rang sup { font-size: .22em; letter-spacing: .3em; color: var(--pale); vertical-align: top; margin-left: .5em; text-transform: uppercase; }
+  .moment h3 { font-weight: 400; font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.15; margin: 1rem 0 .9rem; text-wrap: balance; }
+  .camp { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--pale); }
+  .camp.noirs { color: #d9727f; } .camp.verts { color: #7fc29a; }
+  .premier { display: block; } .premier .vue { margin-bottom: 2.5rem; } .premier .dit { text-align: center; max-width: 48rem; margin: 0 auto; }
+  table { margin: 0 auto; border-collapse: collapse; min-width: min(36rem, 100%); }
+  td { padding: .55rem 1rem; border-bottom: 1px solid #2c241d; } td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--or); white-space: nowrap; }
+  tr.total td { border-top: 2px solid var(--or); border-bottom: 0; font-size: 1.4rem; padding-top: 1rem; }
+  .paire { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 8vh; }
+  .paire h4 { font-weight: 400; font-size: .75rem; letter-spacing: .35em; text-transform: uppercase; color: var(--pale); margin-bottom: .6rem; }
+  .paire strong { display: block; font-weight: 400; font-size: 1.5rem; color: var(--or); margin-bottom: .4rem; }
+  blockquote { margin: 14vh auto 0; max-width: 52rem; text-align: center; font-size: clamp(1.5rem, 3.6vw, 2.7rem); line-height: 1.3; font-style: italic; text-wrap: balance; }
+  @media (max-width: 800px) { .moment, .moment:nth-child(even), .paire { grid-template-columns: 1fr; gap: 1.5rem; } .moment:nth-child(even) .vue { order: 0; } }
+</style></head><body>
+<header>
+  <p class="fin">Fin de la partie</p>
+  <h1>Le trône pris, le roi envolé</h1>
+  <p class="issue">Victoire amère des Noirs — défaite de la défense</p>
+  <p class="sous">Les Noirs prennent le Donjon Rouge en deux jours et deux nuits, sur la retraite générale d'Otto Hightower, mais le roi Aegon leur échappe à dos de Vhagar.</p>
+  <p class="points">+13<small>points de l'attaquant (les Noirs)</small></p>
+</header>
+<main>
+  <h2>Les cinq moments de la partie</h2>
+  <section class="moment">
+    <div class="vue"><img src="moment-5.png" alt=""></div>
+    <div class="dit"><p class="rang">5<sup>tour 8</sup></p><h3>La courtine se vide</h3><p class="camp noirs">noirs</p><p>À la cinquième heure de la première nuit, Fumée-des-Mers passa sur la courtine sud et les Manteaux d'or qui la gardaient s'enfuirent en déroute. Les hommes d'armes et les marins, qui attendaient au pied du mur avec leurs échelles, montèrent sans tirer l'épée. La courtine et son escalier furent aux Noirs avant la fin de l'heure.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-4.png" alt=""></div>
+    <div class="dit"><p class="rang">4<sup>tour 6</sup></p><h3>Le pont se lève</h3><p class="camp les deux">les deux</p><p>À la troisième heure de la nuit, la garde de maison sortit du Boyau à l'instant même où le roi quittait Maegor dans sa litière. On la vit trop tôt : la Garde Royale fit demi-tour, se battit au pied du pont-levis, ramena les siens dans la citadelle et leva le pont. Le passage secret était découvert, et le roi restait hors de portée.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-3.png" alt=""></div>
+    <div class="dit"><p class="rang">3<sup>tour 25</sup></p><h3>Vhagar brûle le faubourg</h3><p class="camp verts">verts</p><p>À la douzième heure du second jour, tandis que les Noirs entraient enfin dans Maegor par la brèche, Vhagar descendit sur le faubourg et y jeta sa flamme. Les levées des Conflans, prises à découvert, perdirent soixante-dix-sept hommes et se débandèrent vers le quai. Le feu, lui, ne s'éteignit plus de la nuit.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-2.png" alt=""></div>
+    <div class="dit"><p class="rang">2<sup>tour 30</sup></p><h3>La chambre cernée était vide</h3><p class="camp verts">verts</p><p>À la troisième heure de la seconde nuit, les Noirs cernaient la dernière chambre de Maegor sans la forcer, comme le prince l'avait ordonné. Derrière la porte, lord Larys emmenait le roi alité, la reine et les enfants par un passage dérobé jusqu'aux caves de la tour de la Main. Quand le bélier ouvrit enfin la chambre, une heure plus tard, il n'y avait plus personne.</p></div>
+  </section>
+  <section class="moment premier">
+    <div class="vue"><img src="moment-1.png" alt=""></div>
+    <div class="dit"><p class="rang">1<sup>tour 35</sup></p><h3>Vhagar emporte le roi</h3><p class="camp verts">verts</p><p>À la huitième heure de la seconde nuit, Vhagar se posa dans le pré derrière la ferme de la Crête, hors des murs. La Garde Royale y hissa le roi sanglé dans sa litière, puis les deux reines et les enfants, et la bête s'éleva plein couchant sans qu'aucun œil noir ne la vît partir. Caraxès suivait encore un train de bagages dans la rue de Fer.</p></div>
+  </section>
+  <h2>Le compte de l'arbitre</h2>
+  <table><tr><td>Donjon Rouge tenu</td><td>+10</td></tr><tr><td>Trésor pris, pour la part encore présente</td><td>+2</td></tr><tr><td>Dreamfyre prise vivante</td><td>+3</td></tr><tr><td>Secteurs embrasés (faubourg royal, Rosby)</td><td>-4</td></tr><tr><td>Colère de la ville contre les Noirs</td><td>-2</td></tr><tr><td>Quartiers de la ville tenus par les Noirs</td><td>+1</td></tr><tr><td>Colère de la ville contre les Verts</td><td>+4</td></tr><tr><td>Pertes des Noirs (730 hommes)</td><td>-1</td></tr>
+    <tr class="total"><td>Victoire amère (points de l'attaquant (les Noirs))</td><td>+13</td></tr></table>
+  <div class="paire">
+    <div><h4>Le héros de la partie</h4><strong>Lord Larys Strong</strong><p>Il sortit le roi alité de Maegor par le passage dérobé pendant que les Noirs cernaient la chambre, puis mena la famille royale de cachette en cachette jusqu'à la porte des Dieux sans qu'un seul Noir la vît.</p></div>
+    <div><h4>La décision la plus chère</h4><strong>Daemon Targaryen</strong><p>L'ordre de cerner la dernière chambre de Maegor sans la forcer : pendant cette heure d'attente, le roi partit par le passage dérobé, et la reine n'eut qu'un trône vide.</p></div>
+  </div>
+  <blockquote>La reine eut la ville, le château et le trône, mais le roi court toujours, et la guerre avec lui.</blockquote>
+</main></body></html>

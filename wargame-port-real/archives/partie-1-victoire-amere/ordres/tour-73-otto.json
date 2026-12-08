@@ -1,0 +1,294 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 73,
+  "phase": "assaut",
+  "moment": "Cinquième jour, la nuit — dixième heure de la nuit et première lumière",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-06T16:56:10.387Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "p-otto",
+        "nom": "ser Otto Hightower",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3450,
+          "y": 1230,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 19,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "parlementer",
+        "libelle": "Parlementer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3440,
+        "y": 1250,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 27,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Tenir l'heure jurée sans rien livrer de plus. Dixième heure : entendre seul les guetteurs du nord et du couchant, puis monter au créneau sud. À la première lumière, dès que je vois les enfants sur le gaillard de la nef : le héraut crie que la Main tient sa parole, et je donne LE MOT en face aux Hightower (étais ôtés, pont baissé), à la garnison (sortir), puis à ser Willis (litière en dernier). Je sors à pied avec les reines, la copie scellée du sauf-conduit sur moi. Au quai, réclamer les enfants, rendus au défilé comme juré, puis marcher par terre sans halte.",
+      "condition": "Si les guetteurs voient un secours (feux, trompes, poussière, dragons ennemis qui s'envolent vers le nord ou le couchant) : retarder poliment — enfants pas assez visibles, chevaux des dames absents — mais céder dès qu'un dragon menace les hommes. Si les enfants ne paraissent pas au jour : le crier, pont levé jusqu'à ce qu'on les montre. Si l'on découvre la litière pendant que nous sommes à portée : « c'est le roi que m'a remis ser Willis », invoquer le sauf-conduit scellé ; jamais un mot d'un quartier, de l'or ni d'un secours.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v-hightower",
+        "nom": "Hommes des Hightower",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "un chevalier de la maison Hightower",
+        "position": {
+          "x": 3611,
+          "y": 1169,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 187,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Ôter les étais, baisser le pont sur mon mot, escorter les reines dehors",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3440,
+        "y": 1250,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 27,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "quand la condition est remplie",
+      "but": "Dixième heure : porte étayée, barricade tenue, treuil gardé, tous debout. À la première lumière, sur le mot de la Main dit en face et pas avant : ôter les étais et le premier rang de barricade, baisser le pont. Laisser sortir la garnison, puis sortir en corps, chevaliers l'épée au côté, les reines Alicent et Helaena et la Main au milieu. Par les passerelles, la Gadoue, puis par terre vers le couchant sous le sauf-conduit, d'un seul pas, sans halte en ville basse, sans parler à personne.",
+      "condition": "Sans le mot de la Main, la porte reste close quoi qu'on crie. Si des hommes en armes se jettent sur les passerelles ou la porte avant ou pendant l'ouverture : relever le pont si l'on peut, barricade, bannière rouge, se battre derrière la porte. Si l'on veut séparer les reines de la troupe : s'arrêter, serrer les rangs sans tirer l'épée, montrer le sauf-conduit, appeler lord Corlys. Si les chevaux des dames manquent : elles marchent, on ne s'arrête pas pour cela. Dragon qui crache sur les hommes : armes à terre sur le mot de la Main.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "v-donjon",
+        "nom": "Garnison du Donjon Rouge",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "le capitaine de la garnison",
+        "position": {
+          "x": 3657,
+          "y": 1237,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 166,
+            "distance_texte": "150 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Sortir en corps la première, sur le mot de la Main",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3360,
+        "y": 720,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La place des Entrepôts",
+          "id": "place-entrepots",
+          "distance_m": 42,
+          "distance_texte": "40 m",
+          "direction": "au nord-est"
+        },
+        "texte": "La porte de la Gadoue — 40 m au nord-est de : La place des Entrepôts"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "quand la condition est remplie",
+      "but": "Dixième heure : en rangs dans la cour, guetteurs aux créneaux (colonne, barbacane, cours basses où l'on a bougé cette nuit ; nord et couchant, rapport à la Main seule). À la première lumière, le pont baissé et sur le mot de la Main : sortir en tête, en corps, armes déposées au fossé selon les termes, les chevaliers gardant l'épée ; ser Tyland au milieu, muet. Gagner la Gadoue, attendre au quai que les enfants soient rendus aux reines, puis marcher par terre vers le couchant sous le sauf-conduit, sans halte ni regard pour la ville basse.",
+      "condition": "Ne pas sortir sans le mot de la Main. Vingt hommes restent aux créneaux au-dessus de la porte jusqu'à ce que les reines aient passé le fossé, puis suivent. Si l'ennemi attaque pendant le défilé : le crier parjure, se resserrer autour des reines, les chevaliers devant, regagner Maegor si le pont est encore à nous, sinon tenir en corps et réclamer lord Corlys. Si l'on retient la troupe à la Gadoue : montrer le sauf-conduit, ne pas embarquer, ne pas se disperser. Nul ne parle du roi, de l'or ni de l'ost.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "v-garde-royale",
+        "nom": "Garde Royale et escorte du roi",
+        "type": "garde-royale",
+        "categorie": "colonne",
+        "commandant": "ser Willis Fell",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Porter la litière close en dernier, sur le mot de la Main",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3470,
+        "y": 1095,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 134,
+          "distance_texte": "150 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — 150 m au sud de : Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "quand la condition est remplie",
+      "but": "Que la litière sorte la dernière, close, et que nul ne la découvre tant que la troupe et les reines sont à portée. Dixième heure : litière gardée dans la salle basse, pavot redonné si l'homme s'agite, passages écoutés. Quand les Hightower et les reines ont passé le fossé, sur le mot de la Main : huit hommes portent la litière aux rideaux cousus, ser Willis contre elle, le Grand Mestre derrière, le prince Aemond sans armes devant entre quatre gardes. Pas lent, jusqu'à la salle du Trône, remise à lord Corlys ou à un officier nommé.",
+      "condition": "Marcher lentement : chaque minute éloigne la troupe. Si l'on veut ouvrir la litière : ser Willis refuse (« ses brûlures ne souffrent ni l'air ni le jour, le Grand Mestre en répond »), n'entrouvre qu'un instant, de trois pas ; les mestres restent auprès d'elle comme juré. Si on l'ouvre de force : ne pas tirer l'épée, ne rien dire, ne rien savoir. Si le prince Aemond veut se battre ou fuir : l'en empêcher sans le blesser. La Garde ne dit rien du roi à quiconque, ni avant ni après.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "p-alicent",
+        "nom": "Alicent Hightower",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Sortir avec la reine Helaena au milieu des Hightower et reprendre les enfants au quai",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3360,
+        "y": 720,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La place des Entrepôts",
+          "id": "place-entrepots",
+          "distance_m": 42,
+          "distance_texte": "40 m",
+          "direction": "au nord-est"
+        },
+        "texte": "La porte de la Gadoue — 40 m au nord-est de : La place des Entrepôts"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "quand la condition est remplie",
+      "but": "Mettre les deux reines et les enfants hors de la ville. Dixième heure : la reine Helaena vêtue pour la route, tenue par la main, deux femmes avec elle. À la première lumière, regarder avec la Main les enfants sur le gaillard. Sur son mot, sortir au milieu des Hightower, à cheval si les chevaux y sont, à pied sinon. Au quai de la Gadoue, réclamer à lord Corlys le prince Maelor et la princesse Jaehaera, rendus au défilé comme il l'a juré ; les prendre et suivre la troupe par terre.",
+      "condition": "Ne pas demander à voir le roi, ne pas se retourner vers la litière, ne pas pleurer sur elle plus qu'une mère qui laisse son fils en garde : rien qui étonne. Pas un mot de la ville basse, de lord Larys ni de l'or. Si l'on refuse de rendre les enfants : en appeler au serment de lord Corlys et du septon devant tous, à voix haute, mais ne pas rester en arrière de la troupe ; la Main décidera. Si la reine Helaena refuse de marcher : la porter.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

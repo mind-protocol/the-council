@@ -1,0 +1,7 @@
+# Récit du tour 08 — premier jour, cinquième heure de la nuit (arbitre seul)
+
+**Courtine sud.** Fumée-des-Mers, sur l'ordre de la reine arrivé dans l'heure, passe bas et sans flamme sur la courtine sud. Les Manteaux d'or (3) se débandent (action réglée par l'horloge) et fuient vers les cours. La garde de maison, laissant une trentaine au Pont-levis de Maegor, monte par l'Escalier de la courtine sud dans le dos du Guet. L'horloge règle le combat contre Manteaux d'or (1), garde jurée et Garde Royale accourus : un cran pour les Noirs. La garde de maison tombe à 141 hommes, épuisée. Les Manteaux d'or (1) tombent à 236, ébranlés ; la Garde Royale à 22, ébranlée ; la garde jurée à 68. La courtine s'étant vidée, les Hommes d'armes (2) et les marins y montent par les Échelles de la courtine sud, sans combat (rempart sans défenseur). La courtine sud et son escalier sont aux Noirs. Le roi et les siens sont toujours dans Maegor, pont levé.
+
+**Porte de Fer.** Troisième heure de sape : les Archers (2) touchent les sapeurs (7 hors de combat), qui sont ébranlés et reculent à 60 m. L'heure ne compte pas : la porte reste à 5 points, deux heures de sape (le −3 de l'horloge est annulé). Les archers noirs tirent, sans effet.
+
+**Ailleurs.** Les gens de Mysaria trouvent l'Escalier du boyau gardé et reviennent à l'entrepôt de la rive. Le train vert gagne la rue de Fer. Les éclaireurs verts gardent la route de l'ouest. Caraxès veille au-dessus de la Fosse.

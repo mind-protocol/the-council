@@ -1,0 +1,530 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 31,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — quatrième heure de la nuit — une heure",
+  "joueur": "capitaines_verts",
+  "joueur_nom": "Les capitaines des Verts",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-07T21:59:45.618Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "v2-manteaux-d-or-1",
+        "nom": "Manteaux d'or (Guet) (1)",
+        "type": "manteaux-d-or",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3587,
+          "y": 1194,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 158,
+            "distance_texte": "150 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3509,
+        "y": 1228,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 77,
+          "distance_texte": "80 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — Portes de la salle du Trône",
+        "chateau": "portes-trone"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre « Tenir » reçu au t30, adapté : le roi est sorti par les passages, la route de fuite a servi. La Seconde porte ne tient plus (Guet 1 en déroute), je ramène donc la défense sur la ligne Portes de la salle du Trône / tour de la Main. Le but : garder le cœur du château et la route de la Poterne de l'ouest, et empêcher la grande cour de déborder sur la Salle du Trône.",
+      "condition": "Seconde heure : si l'ennemi ne pousse pas, rester posté et laisser les troupes en déroute se rallier, sans sortir. S'il force les Portes du Trône, exécuter la suite.",
+      "suite": {
+        "verbe": "se-replier",
+        "lieu": {
+          "x": 3379,
+          "y": 1230,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 38,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Poterne de l'ouest",
+          "chateau": "poterne"
+        },
+        "si": "les Portes de la salle du Trône cèdent, ou Guet 2 perd un homme sur trois : toute la bataille se replie par la Poterne de l'ouest vers la place des Officiers pour couvrir les casernes, où est le roi. Guet 2 et la Jurée passent les derniers."
+      },
+      "arret": "Aucun assaut sur le pont de Maegor ni dans la grande cour. Personne ne se rend sans ordre de ser Otto.",
+      "roles": "Guet 2 (en ordre) tient les Portes de la salle du Trône et les Degrés du Trône. La Garde jurée se poste avec lui aux Degrés du Trône, là où il ne faut pas céder. Guet 1 (en déroute) quitte la Seconde porte, passe derrière les Portes du Trône et se rallie dans la Salle du Trône, en réserve. Guet 3 (en déroute) se rallie à la Porte de la tour de la Main et garde l'Escalier des caves. La Batterie 1 r",
+      "bataille": {
+        "id": "otto-bataille-1",
+        "nom": "Donjon",
+        "chef": "le capitaine des Manteaux d'or (Guet)",
+        "membres": [
+          {
+            "id": "v2-manteaux-d-or-1",
+            "nom": "Manteaux d'or (Guet) (1)"
+          },
+          {
+            "id": "v2-manteaux-d-or-2",
+            "nom": "Manteaux d'or (Guet) (2)"
+          },
+          {
+            "id": "v2-garde-juree-1",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "v2-batterie-de-scorpions-1",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "v2-batterie-de-scorpions-2",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "v2-manteaux-d-or-3",
+            "nom": "Manteaux d'or (Guet) (3)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "v2-train-1",
+            "nom": "Train de bagages"
+          },
+          {
+            "id": "v2-garde-royale-1",
+            "nom": "Garde Royale et escorte"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v2-garde-royale-1",
+        "nom": "Garde Royale et escorte",
+        "type": "garde-royale",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3195,
+          "y": 1340,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "La fourche des Meuniers",
+            "id": "fourche-meuniers",
+            "distance_m": 194,
+            "distance_texte": "200 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Crochet — 200 m au nord-est de : La fourche des Meuniers"
+        }
+      },
+      "verbe": {
+        "id": "escorter",
+        "libelle": "Escorter",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3195,
+        "y": 1340,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "La fourche des Meuniers",
+          "id": "fourche-meuniers",
+          "distance_m": 194,
+          "distance_texte": "200 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le Crochet — 200 m au nord-est de : La fourche des Meuniers"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Exception à l'ordre de bataille, dans la suite de l'ordre « Escorter » reçu au t30 : le roi est sorti, la Garde Royale ne revient pas au château. Elle reste auprès du roi et de la famille royale et les garde aux casernes du Guet.",
+      "condition": "Si l'ennemi approche des casernes, emmener le roi et les siens vers l'ouest, loin du château, sans livrer combat.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "v2-eclaireurs-1",
+        "nom": "Éclaireurs à cheval",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "",
+        "position": {
+          "x": 1767,
+          "y": 544,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baraques-gue",
+            "nom": "Les baraques du gué"
+          },
+          "repere": {
+            "nom": "La porte du Roi",
+            "distance_m": 179,
+            "distance_texte": "200 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Les baraques du gué — 200 m au sud-ouest de : La porte du Roi"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3320,
+        "y": 470,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 156,
+          "distance_texte": "150 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "Le port et ses hangars — 150 m au sud-ouest de : La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la nuit, sous un ciel vide de dragon ennemi",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "nuit"
+          },
+          {
+            "fait": "aucun-dragon-ennemi-en-vol"
+          }
+        ]
+      },
+      "but": "J'exécute l'ordre de la Main du t23 : porter les chasseurs de dragons hors les murs devant la porte de la Gadoue, aux hangars du port, pour frapper un dragon posé à portée. De jour sous les dragons, ce serait les perdre : j'attends donc la nuit et un ciel vide.",
+      "condition": "Pas de combat contre de l'infanterie : les chasseurs ne servent que contre un dragon.",
+      "suite": null,
+      "arret": "Décrochage immédiat par la berge vers l'ouest si un dragon passe bas sur nous, si le rempart tire, si une troupe sort de la porte ou si des cogues débarquent. Ne jamais rester hors les murs au lever du jour.",
+      "roles": "Les chasseurs de dragons vont devant, sans bruit, et ne tirent que sur un dragon posé à 150 m au plus. Les éclaireurs les couvrent sur la berge, guettent le ciel, le rempart et le fleuve, et donnent l'alerte.",
+      "bataille": {
+        "id": "otto-bataille-2",
+        "nom": "Eclaireurs",
+        "chef": "le capitaine des Éclaireurs à cheval",
+        "membres": [
+          {
+            "id": "v2-eclaireurs-1",
+            "nom": "Éclaireurs à cheval"
+          },
+          {
+            "id": "v2-chasseurs-de-dragons-1",
+            "nom": "Chasseurs de dragons"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "v2-archers-1",
+        "nom": "Archers (1)",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3590,
+          "y": 1304,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 177,
+            "distance_texte": "200 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 200 m au nord-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "tirer-colonne",
+        "libelle": "Tirer sur une troupe",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3673,
+        "y": 1130,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 210,
+          "distance_texte": "200 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "Le Donjon Rouge — Tour du sud-est",
+        "chateau": "tour-sud-est"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu « Montez au Donjon pour secourir » : briser par le tir la tête du Pont-levis de Maegor (marins et garde de maison) pour rouvrir le passage vers la chambre royale cernée. Pas de charge tant qu'ils tiennent en ordre : 380 hommes frais contre mon seul Guet, ce serait le perdre.",
+      "condition": "Si un dragon ennemi intimide, chacun reste sous la pierre de son poste et reprend le tir dès qu'il s'éloigne.",
+      "suite": null,
+      "arret": "Une compagnie d'archers à deux volées ou moins : elle cesse le tir et garde ses flèches. Une de mes troupes rompue, ou l'ennemi qui sort en force du pont vers la Seconde porte ou qui menace la Poterne : tout le monde se replie dans Les cours (3589,1259) et à la Poterne, Manteaux d'or (4) en arrière-garde.",
+      "roles": "Archers (1) montent à la Tour du sud-est (3673,1130) et tirent sur les marins à la tête du pont. Archers (3) montent au Premier bout de mur (3674,1178) et tirent sur la garde de maison au pont ; s'ils prennent les arbalétriers de la courtine sud pour cible, ils ripostent sur eux. Manteaux d'or (4) tiennent la Seconde porte (3587,1194), à couvert, prêts à charger. Manteaux d'or (5), ébranlés, tienn",
+      "bataille": {
+        "id": "otto-bataille-3",
+        "nom": "Dragons",
+        "chef": "le capitaine des Archers",
+        "membres": [
+          {
+            "id": "v2-archers-1",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "v2-manteaux-d-or-4",
+            "nom": "Manteaux d'or (Guet) (4)"
+          },
+          {
+            "id": "v2-archers-3",
+            "nom": "Archers (3)"
+          },
+          {
+            "id": "v2-manteaux-d-or-5",
+            "nom": "Manteaux d'or (Guet) (5)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "v2-milice-urbaine-1",
+        "nom": "Milice urbaine (1)",
+        "type": "milice-urbaine",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3064,
+          "y": 1196,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "culpucier",
+            "nom": "Le Culpucier"
+          },
+          "repere": {
+            "nom": "La fourche des Meuniers",
+            "id": "fourche-meuniers",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Culpucier — La fourche des Meuniers"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3346,
+        "y": 1211,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 1,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le marché aux poissons — La place des Officiers"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "de nuit, quand aucun dragon ennemi ne sera en vol ; d'ici là, tenir à couvert dans les maisons de la fourche des Meuniers",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "nuit"
+          },
+          {
+            "fait": "aucun-dragon-ennemi-en-vol"
+          }
+        ]
+      },
+      "but": "J'exécute l'ordre d'Otto (t20) : rejoindre la bataille des Dragons au sud du Donjon Rouge. La milice ébranlée ne bouge pas sous Syrax. Elle passe de nuit, sans dragon en l'air, par la place des Officiers, à l'abri du château, puis gagne le pied de la courtine sud.",
+      "condition": "Si elle est chargée ou qu'un dragon passe bas sur elle en route, elle rentre dans les maisons les plus proches et tient sans riposter au dragon. Elle ne sort pas à découvert tant qu'elle est en déroute.",
+      "suite": null,
+      "arret": "Un ordre nouveau d'Otto ou du commandant des Dragons.",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "v2-manteaux-d-or-7",
+        "nom": "Manteaux d'or (Guet) (7)",
+        "type": "manteaux-d-or",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3624,
+          "y": 1264,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 193,
+            "distance_texte": "200 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3587,
+        "y": 1194,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 158,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — Seconde porte",
+        "chateau": "seconde-porte"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise dans le cadre de l'ordre du t18 : la charge de la grande cour a échoué et mes troupes sont rompues ou ébranlées. Je tiens la Seconde porte à l'abri de la pierre, je laisse souffler les hommes et je rallie les rompus. Je garde ainsi la ligne gagnée sans me faire tailler en pièces devant le pont, comme le prévoit l'ordre.",
+      "condition": "Aucune attaque de ma part tant que MdO 7 est ébranlé et que MdO 6 n'est pas rallié.",
+      "suite": null,
+      "arret": "Ne pas monter sur la courtine sud, ne poursuivre personne hors du château, pas de feu. Si la Seconde porte est chargée en force et ne peut tenir, MdO 7 se replie devant les Portes de la salle du Trône. Si un dragon descend bas : à couvert jusqu'à ce qu'il passe.",
+      "roles": "MdO 7 tient la Seconde porte, au rempart, sans sortir dans la cour. Ils ne tirent que sur une troupe qui monte à la porte, par salves courtes, car il leur reste peu de flèches. MdO 6 se rallie à couvert sur le Second bout de parapet et ne bouge pas. La milice se rallie à la place du Puits-de-Fer et y reste : elle ne repart pas seule vers la barbacane.",
+      "bataille": {
+        "id": "otto-bataille-5",
+        "nom": "Volants",
+        "chef": "le capitaine des Manteaux d'or (Guet)",
+        "membres": [
+          {
+            "id": "v2-manteaux-d-or-7",
+            "nom": "Manteaux d'or (Guet) (7)"
+          },
+          {
+            "id": "v2-manteaux-d-or-6",
+            "nom": "Manteaux d'or (Guet) (6)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "v2-milice-urbaine-2",
+            "nom": "Milice urbaine (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

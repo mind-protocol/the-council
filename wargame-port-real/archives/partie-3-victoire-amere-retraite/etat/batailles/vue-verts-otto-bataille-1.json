@@ -1,0 +1,944 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Manteaux d'or (Guet), qui commande « Donjon » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 35,
+  "bataille": {
+    "id": "otto-bataille-1",
+    "nom": "Donjon",
+    "chef": "le capitaine des Manteaux d'or (Guet)",
+    "avec": "v2-manteaux-d-or-1",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "v2-manteaux-d-or-1",
+      "nom": "Manteaux d'or (Guet) (1)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "chef": "un capitaine de renom",
+      "capitaine_de_renom": true,
+      "effectif": 191,
+      "effectif_depart": 300,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Seconde porte",
+      "posture": "rompu le contact, tient la Seconde porte barricadée de l'intérieur",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "seconde-porte",
+          "effectif": 191
+        }
+      ],
+      "moral": 2,
+      "fatigue": 5,
+      "etat": "en déroute",
+      "fleches": 7,
+      "x": 3587,
+      "y": 1194,
+      "occupe_au_tour": 5,
+      "morts": 60,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      }
+    },
+    {
+      "id": "v2-manteaux-d-or-2",
+      "nom": "Manteaux d'or (Guet) (2)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 236,
+      "effectif_depart": 300,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Portes de la salle du Trône",
+      "posture": "rejetés de la tête du pont, revenus tenir les Portes de la salle du Trône",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 5,
+      "etat": "en ordre",
+      "fleches": 10,
+      "postes": [
+        {
+          "lieu": "portes-trone",
+          "effectif": 236
+        }
+      ],
+      "morts": 36,
+      "sur_rempart": true,
+      "x": 3509,
+      "y": 1228,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      }
+    },
+    {
+      "id": "v2-train-1",
+      "nom": "Train de bagages",
+      "type": "train",
+      "joueur": "otto",
+      "effectif": 58,
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "secteur": "rue-fer",
+      "lieu": "La rue de Fer — 150 m au nord de : La place du Puits-de-Fer",
+      "posture": "en marche",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "cours",
+          "effectif": 60
+        }
+      ],
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 3550,
+      "y": 1850,
+      "morts": 2,
+      "rations": 19900
+    },
+    {
+      "id": "v2-garde-juree-1",
+      "nom": "Garde jurée",
+      "type": "garde-juree",
+      "joueur": "otto",
+      "effectif": 53,
+      "soignee": true,
+      "notes": "Ne teste jamais le moral, ne se rend pas : elle tient ou elle meurt sur place.",
+      "effectif_depart": 100,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Portes de la salle du Trône",
+      "posture": "retirée en ordre sur la Seconde porte",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "portes-trone",
+          "effectif": 53
+        }
+      ],
+      "moral": 9,
+      "fatigue": 5,
+      "etat": "ébranlé",
+      "morts": 36,
+      "x": 3558,
+      "y": 1304,
+      "sur_rempart": true
+    },
+    {
+      "id": "v2-batterie-de-scorpions-1",
+      "nom": "Batterie de scorpions (1)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 3,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Portes de la salle du Trône",
+      "posture": "guette le ciel",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "portes-trone",
+          "effectif": 12
+        }
+      ],
+      "sur_rempart": true,
+      "effectif": 12,
+      "effectif_depart": 12,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "x": 3510,
+      "y": 1273
+    },
+    {
+      "id": "v2-batterie-de-scorpions-2",
+      "nom": "Batterie de scorpions (2)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 0,
+      "notes": "Tour 10 : les trois scorpions sont restés intacts sur la Tour du sud-est, pris par les marins noirs ; les servants ont fui dans les cours.",
+      "secteur": "donjon-rouge",
+      "lieu": "Le marché aux poissons — Courtine sud",
+      "posture": "en batterie",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "cours",
+          "effectif": 9
+        }
+      ],
+      "effectif": 9,
+      "soignee": true,
+      "effectif_depart": 12,
+      "moral": 3,
+      "fatigue": 1,
+      "etat": "en déroute",
+      "fleches": 12,
+      "x": 3592,
+      "y": 1394,
+      "morts": 2
+    },
+    {
+      "id": "v2-manteaux-d-or-3",
+      "nom": "Manteaux d'or (Guet) (3)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 295,
+      "soignee": true,
+      "effectif_depart": 300,
+      "secteur": "donjon-rouge",
+      "lieu": "Le marché aux poissons — Courtine sud",
+      "posture": "en déroute, se rallie à la Porte de la tour de la Main",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "porte-main",
+          "effectif": 295
+        }
+      ],
+      "moral": 3,
+      "fatigue": 0,
+      "etat": "en déroute",
+      "fleches": 9,
+      "x": 3505,
+      "y": 1349,
+      "morts": 3
+    },
+    {
+      "id": "v2-garde-royale-1",
+      "nom": "Garde Royale et escorte",
+      "type": "garde-royale",
+      "joueur": "otto",
+      "effectif": 11,
+      "soignee": true,
+      "effectif_depart": 30,
+      "secteur": "plaine-couchant",
+      "lieu": "La plaine du couchant — La ferme de la Crête",
+      "posture": "a hissé le roi sur Vhagar ; garde ser Otto, caché à la ferme de la Crête",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 2,
+      "etat": "ébranlé",
+      "morts": 13,
+      "x": -1510,
+      "y": 1850
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté — Le marché aux poissons — en vol, haut au-dessus du marché aux poissons, la reine en selle, après une passe basse sans flamme sur les Fours-Bas",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "probable",
+      "x": 3450,
+      "y": 880,
+      "secteur": "marche-poissons"
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté — La rue de Fer — en vol haut, reconnaissance sans flamme au-dessus du train vert de la rue de Fer",
+      "source": "au contact : Train de bagages",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "confirmé",
+      "x": 3800,
+      "y": 1800,
+      "secteur": "rue-fer"
+    },
+    {
+      "id": "obs-fumee-des-mers",
+      "pion": "fumee-des-mers",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Fumée-des-Mers",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (1)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-flotte-escadre",
+      "pion": "flotte-escadre",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-flotte-cogues",
+      "pion": "flotte-cogues",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-flotte-galeres",
+      "pion": "flotte-galeres",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-flotte-scorpions",
+      "pion": "flotte-scorpions",
+      "pion_type": "nefs-a-scorpions",
+      "genre": "navires",
+      "titre": "Nefs à scorpions",
+      "estimation": "Nefs à scorpions : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-gadoue-belier",
+      "pion": "gadoue-belier",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (1)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Garde Royale et escorte",
+      "age": "12 heures",
+      "age_heures": 12,
+      "vu_au_tour": 29,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-gadoue-garde",
+      "pion": "gadoue-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "au contact : Garde Royale et escorte",
+      "age": "12 heures",
+      "age_heures": 12,
+      "vu_au_tour": 29,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-gadoue-hda2",
+      "pion": "gadoue-hda2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (2)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Garde jurée",
+      "age": "14 heures",
+      "age_heures": 14,
+      "vu_au_tour": 28,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-gadoue-arbal",
+      "pion": "gadoue-arbal",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers",
+      "estimation": "Arbalétriers : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-gadoue-marins",
+      "pion": "gadoue-marins",
+      "pion_type": "marins-armes",
+      "genre": "troupe",
+      "titre": "Marins armés",
+      "estimation": "Marins armés : perdu de vue",
+      "source": "au contact : Garde Royale et escorte",
+      "age": "12 heures",
+      "age_heures": 12,
+      "vu_au_tour": 29,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-belier",
+      "pion": "fer-belier",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (3)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "vu par : Manteaux d'or (Guet) (2)",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-sapeurs",
+      "pion": "fer-sapeurs",
+      "pion_type": "sapeurs",
+      "genre": "troupe",
+      "titre": "Sapeurs",
+      "estimation": "Sapeurs : perdu de vue",
+      "source": "au contact : Garde Royale et escorte",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-chevaliers",
+      "pion": "fer-chevaliers",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances",
+      "estimation": "Chevaliers et lances : perdu de vue",
+      "source": "au contact : Manteaux d'or (Guet) (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 33,
+      "parti_au_tour": 33,
+      "par": "voix",
+      "texte": "Escorter — La plaine du couchant — La futaie de la Crête ; but : Porter et garder le roi de bout en bout, du septuaire à la futaie de la Crête par la porte des Dieux, sans lumière ni bannière. Mourir pour lui s'il le faut, ne jamais le ren…",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "v2-garde-royale-1",
+          "nom": "Garde Royale et escorte",
+          "type": "garde-royale",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 1819,
+            "y": 1252,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "visenya",
+              "nom": "La colline de Visenya"
+            },
+            "repere": {
+              "nom": "Le vieux septuaire",
+              "distance_m": 51,
+              "distance_texte": "50 m",
+              "direction": "au nord-est"
+            },
+            "texte": "La colline de Visenya — 50 m au nord-est de : Le vieux septuaire"
+          }
+        },
+        "verbe": {
+          "id": "escorter",
+          "libelle": "Escorter",
+          "libre": false,
+          "lourd": false
+        },
+        "lieu": {
+          "x": -470,
+          "y": 1700,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "La futaie de la Crête",
+            "id": "futaie-crete",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La plaine du couchant — La futaie de la Crête"
+        },
+        "cible": {
+          "genre": "force",
+          "id": "p-aegon",
+          "nom": "Aegon II Targaryen"
+        },
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Porter et garder le roi de bout en bout, du septuaire à la futaie de la Crête par la porte des Dieux, sans lumière ni bannière. Mourir pour lui s'il le faut, ne jamais le rendre.",
+        "condition": "Si une troupe ennemie barre la route, deux chevaliers la retiennent pendant que les autres emportent le roi vers le septuaire ou, hors les murs, vers le couvert le plus proche. À la seconde heure, même consigne.",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "bataille": null,
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 34,
+      "parti_au_tour": 34,
+      "par": "voix",
+      "texte": "Escorter — La plaine du couchant — La ferme de la Crête ; but : Porter et garder la litière du roi jusqu'à la ferme de la Crête, sans bannière ni lumière. Mourir pour lui s'il le faut, ne jamais le rendre.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "v2-garde-royale-1",
+          "nom": "Garde Royale et escorte",
+          "type": "garde-royale",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": -448,
+            "y": 1713,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "plaine-couchant",
+              "nom": "La plaine du couchant"
+            },
+            "repere": {
+              "nom": "La futaie de la Crête",
+              "id": "futaie-crete",
+              "distance_m": 26,
+              "distance_texte": "30 m",
+              "direction": null
+            },
+            "texte": "La plaine du couchant — La futaie de la Crête"
+          }
+        },
+        "verbe": {
+          "id": "escorter",
+          "libelle": "Escorter",
+          "libre": false,
+          "lourd": false
+        },
+        "lieu": {
+          "x": -1472,
+          "y": 1827,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "La ferme de la Crête",
+            "id": "ferme-crete",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La plaine du couchant — La ferme de la Crête"
+        },
+        "cible": {
+          "genre": "force",
+          "id": "p-aegon",
+          "nom": "Aegon II Targaryen"
+        },
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Porter et garder la litière du roi jusqu'à la ferme de la Crête, sans bannière ni lumière. Mourir pour lui s'il le faut, ne jamais le rendre.",
+        "condition": "Si une troupe ennemie barre la route, deux chevaliers la retiennent pendant que les autres emportent le roi vers le couvert le plus proche.",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "bataille": null,
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 35,
+      "parti_au_tour": 35,
+      "par": "voix",
+      "texte": "Escorter — La plaine du couchant — La ferme de la Crête ; but : Porter la litière du roi jusqu'à Vhagar, l'installer sur la bête, puis garder la reine Alicent et ser Otto, cachés à la ferme. Ne jamais rendre le roi.",
+      "ordre": {
+        "rang": 6,
+        "unite": {
+          "id": "v2-garde-royale-1",
+          "nom": "Garde Royale et escorte",
+          "type": "garde-royale",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": -1500,
+            "y": 1843,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "plaine-couchant",
+              "nom": "La plaine du couchant"
+            },
+            "repere": {
+              "nom": "La ferme de la Crête",
+              "id": "ferme-crete",
+              "distance_m": 32,
+              "distance_texte": "30 m",
+              "direction": null
+            },
+            "texte": "La plaine du couchant — La ferme de la Crête"
+          }
+        },
+        "verbe": {
+          "id": "escorter",
+          "libelle": "Escorter",
+          "libre": false,
+          "lourd": false
+        },
+        "lieu": {
+          "x": -1472,
+          "y": 1827,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "La ferme de la Crête",
+            "id": "ferme-crete",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La plaine du couchant — La ferme de la Crête"
+        },
+        "cible": {
+          "genre": "force",
+          "id": "p-aegon",
+          "nom": "Aegon II Targaryen"
+        },
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Porter la litière du roi jusqu'à Vhagar, l'installer sur la bête, puis garder la reine Alicent et ser Otto, cachés à la ferme. Ne jamais rendre le roi.",
+        "condition": "Si le roi ne part pas, rester autour de sa litière dans la ferme, sans lumière. Si des Noirs approchent, deux chevaliers les retiennent pendant que les autres emportent le roi à couvert des haies, vers le nord-ouest.",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "bataille": null,
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "La plaine du couchant"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 35
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas.",
+    "lieux": [
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  }
+}

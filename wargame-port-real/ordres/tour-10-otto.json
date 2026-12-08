@@ -4,17 +4,110 @@
   "echelle": "ville",
   "tour": 10,
   "phase": "assaut",
-  "moment": "Deuxième jour, septième heure",
+  "moment": "Premier jour, la nuit — neuvième heure de la nuit — une heure",
   "joueur": "otto",
   "joueur_nom": "Ser Otto Hightower",
   "camp": "verts",
   "rendu_par": "ia",
-  "rendu_le": "2026-12-04T18:19:07.179Z",
+  "rendu_le": "2026-12-08T15:03:17.811Z",
   "avertissements": [],
   "signaux": [],
+  "plis": [],
   "ordres": [
     {
       "rang": 1,
+      "unite": {
+        "id": "gadoue-piques",
+        "nom": "Piquiers (1)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3414,
+          "y": 640,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 41,
+            "distance_texte": "40 m",
+            "direction": "au nord-est"
+          },
+          "texte": "La porte de la Gadoue — 40 m au nord-est de : La porte de la Gadoue"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2043,
+        "y": 769,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-roi",
+          "nom": "La porte du Roi"
+        },
+        "repere": {
+          "nom": "La fourche du Pain",
+          "id": "fourche-pain",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte du Roi — La fourche du Pain"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : la porte du Roi est enfoncée, et l'ennemi se bat sous sa voûte. Le Guet (2), la milice (1) et vos maçons, qui barricadent la fourche du Pain, y tiennent seuls la rue jusqu'à l'arrivée de la réserve des hommes d'armes. Envoyez-y tout de suite vos Piquiers (1), par l'intérieur de la ville, à la fourche du Pain. Ils doivent tenir la rue derrière la barricade : c'est le verrou de la route de la grande place et du château. Une fois sur place, ils se règlent sur le capitaine des Hommes d'armes, qui commande à la porte du Roi. Le Guet (1) et les arbalétriers (2) gardent la Gadoue close et le mur du fleuve, derrière la barricade déjà dressée.",
+      "condition": "Si des barques ou une troupe ennemie se montrent devant la Gadoue avant le départ des piquiers : ils restent, vous tenez, et vous me prévenez. Si la fourche du Pain est déjà perdue quand ils arrivent : ils barrent la rue plus en arrière, devant la grande place, avec ce qui reflue, sans se faire tourner. Si un dragon ennemi passe : à couvert, et on laisse tirer les batteries.",
+      "suite": null,
+      "arret": "Seuls les piquiers partent. La porte de la Gadoue reste close, et personne ne sort des murs. À la porte du Roi, les piquiers tiennent la rue : ils ne sortent pas par la voûte pour poursuivre.",
+      "roles": "",
+      "message": {
+        "mission": "Fait nouveau : la porte du Roi est enfoncée, et l'ennemi se bat sous sa voûte. Le Guet (2), la milice (1) et vos maçons, qui barricadent la fourche du Pain, y tiennent seuls la rue jusqu'à l'arrivée de la réserve des hommes d'armes. Envoyez-y tout de suite vos Piquiers (1), par l'intérieur de la ville, à la fourche du Pain. Ils doivent tenir la rue derrière la barricade : c'est le verrou de la route de la grande place et du château. Une fois sur place, ils se règlent sur le capitaine des Hommes d'armes, qui commande à la porte du Roi. Le Guet (1) et les arbalétriers (2) gardent la Gadoue close et le mur du fleuve, derrière la barricade déjà dressée.",
+        "limite": "Seuls les piquiers partent. La porte de la Gadoue reste close, et personne ne sort des murs. À la porte du Roi, les piquiers tiennent la rue : ils ne sortent pas par la voûte pour poursuivre.",
+        "imprevu": "Si des barques ou une troupe ennemie se montrent devant la Gadoue avant le départ des piquiers : ils restent, vous tenez, et vous me prévenez. Si la fourche du Pain est déjà perdue quand ils arrivent : ils barrent la rue plus en arrière, devant la grande place, avec ce qui reflue, sans se faire tourner. Si un dragon ennemi passe : à couvert, et on laisse tirer les batteries.",
+        "compte_rendu": "Dites-moi l'heure de départ des piquiers. Puis, dès leur arrivée, ce qu'ils trouvent à la fourche du Pain. Et ce que l'on voit sur la Néra, à chaque alerte."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-de-la-gadoue",
+        "nom": "La garde de la porte de la Gadoue",
+        "chef": "le capitaine des Piquiers",
+        "membres": [
+          {
+            "id": "gadoue-piques",
+            "nom": "Piquiers (1)"
+          },
+          {
+            "id": "gadoue-guet",
+            "nom": "Manteaux d'or (Guet) (1)"
+          },
+          {
+            "id": "gadoue-arbaletriers",
+            "nom": "Arbalétriers (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "gadoue-macons",
+            "nom": "Maçons et charpentiers (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
       "unite": {
         "id": "vhagar",
         "nom": "Vhagar",
@@ -22,31 +115,31 @@
         "categorie": "dragon",
         "commandant": "Aemond Targaryen",
         "position": {
-          "x": 3432,
-          "y": 1224,
+          "x": 3310,
+          "y": 2060,
           "dans_les_murs": true,
           "secteur": {
-            "id": "donjon-rouge",
-            "nom": "Le Donjon Rouge"
+            "id": "rhaenys",
+            "nom": "La colline de Rhaenys"
           },
           "repere": {
-            "nom": "Le Donjon Rouge",
-            "distance_m": 0,
-            "distance_texte": "0 m",
-            "direction": null
+            "nom": "La Fosse aux Dragons",
+            "distance_m": 50,
+            "distance_texte": "50 m",
+            "direction": "au nord-est"
           },
-          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+          "texte": "La colline de Rhaenys — 50 m au nord-est de : La Fosse aux Dragons"
         }
       },
       "verbe": {
         "id": "se-poser",
-        "libelle": "Se poser au Donjon Rouge (cour extérieure), sellée, sous les scorpions, et y rester malgré les dragons de la baie",
+        "libelle": "Se poser",
         "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 3450,
-        "y": 1230,
+        "x": 3589,
+        "y": 1146,
         "dans_les_murs": true,
         "secteur": {
           "id": "donjon-rouge",
@@ -54,72 +147,24 @@
         },
         "repere": {
           "nom": "Le Donjon Rouge",
-          "distance_m": 19,
-          "distance_texte": "20 m",
-          "direction": null
+          "distance_m": 175,
+          "distance_texte": "200 m",
+          "direction": "au sud-est"
         },
-        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        "texte": "Le Donjon Rouge — La grande cour",
+        "chateau": "grande-cour"
       },
       "cible": null,
       "axe": null,
+      "formation": null,
       "quand": "immédiatement",
-      "but": "Rendre enfin des forces à Vhagar : l'ennemi la tient en l'air depuis deux heures rien qu'en postant deux dragons à une lieue, et c'est une Vhagar épuisée qu'il viendra chercher. Fait nouveau : ces deux dragons ne bougent pas et n'approchent pas des scorpions. Donc la consigne change sur un seul point : leur seule présence au-dessus de la baie ne la fait PLUS redécoller. Elle se pose dans la cour extérieure, sellée, le prince Aemond en selle ou à son étrier, et elle souffle, boit et mange sous les huit scorpions démasqués, qui tirent sur tout dragon à portée. Le reste de la consigne tient : ell",
-      "condition": "Elle ne reprend l'air que si un dragon ennemi quitte son poste et vient franchement sur le château (à mi-distance, ou en piqué), si plusieurs s'ébranlent ensemble, ou si l'ennemi donne l'assaut au château ; les guetteurs des tours sonnent alors et elle décolle aussitôt pour se battre bas, dans le tir des scorpions. Si le prince juge qu'au sol elle ne pourrait pas redécoller à temps, il la pose sur le point le plus dégagé de l'enceinte plutôt que de rester en vol. Si un dragon ennemi se pose au Donjon ou brûle Maegor, celui-là passe avant tout.",
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 2,
-      "unite": {
-        "id": "v-guet-dragons",
-        "nom": "Guet de la porte des Dragons",
-        "type": "manteaux-d-or",
-        "categorie": "colonne",
-        "commandant": "un capitaine de porte",
-        "position": {
-          "x": 4196,
-          "y": 1429,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "quartier-mer",
-            "nom": "Le quartier de la mer"
-          },
-          "repere": {
-            "nom": "Le sommet d'Aegon",
-            "distance_m": 407,
-            "distance_texte": "400 m",
-            "direction": "à l'est"
-          },
-          "texte": "Le quartier de la mer — 400 m à l'est de : Le sommet d'Aegon"
-        }
-      },
-      "verbe": {
-        "id": "se-replier",
-        "libelle": "Se replier du brasier sur les barricades à l'est du château, face au quai royal",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 3720,
-        "y": 1200,
-        "dans_les_murs": true,
-        "secteur": {
-          "id": "donjon-rouge",
-          "nom": "Le Donjon Rouge"
-        },
-        "repere": {
-          "nom": "Le sommet d'Aegon",
-          "distance_m": 128,
-          "distance_texte": "150 m",
-          "direction": "au sud-ouest"
-        },
-        "texte": "Le Donjon Rouge — 150 m au sud-ouest de : Le sommet d'Aegon"
-      },
-      "cible": null,
-      "axe": null,
-      "quand": "immédiatement",
-      "but": "Fait nouveau : plus d'un millier d'hommes avec des échelles sont embarqués devant le quai royal, et le cordon du brasier ne garde plus rien (le quartier est un four, il n'y a plus personne à y prendre). Les 250 hommes lâchent le cordon et reviennent sous le château, en seconde ligne derrière les barricades de l'est, face aux rues qui montent du quai royal et de la muraille de mer ; ils se mettent aux ordres de ser Gwayne. Ils laissent une vingtaine de guetteurs entre le feu et le rivage, sur la muraille de mer, pour sonner dès que les nefs approchent du quai ou qu'on pose des échelles, et dire",
-      "condition": "Si l'ennemi débarque ou escalade pendant le repli, ne pas l'attaquer en rase rue : le retarder de maison en maison en reculant sur les barricades, et prévenir ser Gwayne. Si un dragon survole la colonne, se mettre à couvert dans les maisons de pierre et reprendre la marche ensuite. Si le feu gagne vers le château, le signaler et abattre ce qu'il faut sur la dernière rue avant les barricades.",
+      "but": "Ramener Vhagar dans la grande cour du Donjon Rouge, sous les batteries du château et à portée de ma voix. Ainsi, mes ordres lui parviennent sans cavalier, et il peut frapper à l'aube, dès que les deux dragons ennemis se seront posés ou éloignés.",
+      "condition": "Ne pas engager Syrax ni Caraxès : s'ils approchent, rester posé sous la pierre et laisser tirer les scorpions. Si la grande cour est impraticable, se poser dans les cours.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
       "transmission": null,
       "porte_ordre": null
     }

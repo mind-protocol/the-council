@@ -1,0 +1,301 @@
+// LE SUIVI — ce que le moteur de tour (outils/executer.mjs) écrivait en plus des quartiers, repris pour la boucle par
+// événements. HORS PARTIE : rien ici n'est branché sur le serveur.
+//
+// L'horloge (horloge.mjs + horloge-resout.mjs) sait dans quel QUARTIER est chaque troupe à chaque minute. Le moteur de
+// tour, lui, écrivait aussi :
+//   - le POINT précis de l'ordre, le nom du lieu et la POSTURE de la troupe arrivée ;
+//   - la FORMATION d'une bataille arrivée entière (comme « resoudre.mjs ranger ») ;
+//   - la MARCHE GARDÉE d'une troupe qui n'est pas arrivée (pion.en_marche, avec le chemin déjà fait vers le quartier
+//     suivant : « avance ») — c'est ce qui permet à une troupe arrêtée au milieu d'un quartier de ne pas repartir du centre ;
+//   - la SUITE d'un ordre à deux maillons (pion.suite_a_faire) ;
+//   - le DOSSIER du tour pour l'arbitre.
+// Les ordres portés par cavalier d'un tour à l'autre sont tenus par outils/cavaliers.mjs (preparerTour(..., { ecrire: true })).
+//
+//   tenir(verite, r, { ordres, carte, types, jusqu, base, tour, catalogue })   après regler(), sur le même morceau de temps
+//     → { poses, postures, en_marche, rangees, suites: [{ pion, ordre }], attentes: [{ pion, raison }] }
+//   dossier({ tour, heures, resultat, verite })  → le texte du dossier
+import { positions } from './horloge-ecrit.mjs';
+import { familleDe } from './horloge-rencontres.mjs';
+import { placer, faceVers, FORMATIONS } from '../page/formation.js';
+import { lireReglages as reglagesVivres, requisitionner } from './vivres.mjs';
+import { lireReglages as reglagesPeuple, jouerGeste, GESTES, ligneDuDossier } from './peuple.mjs';
+import { marquer as marquerRemparts, lireReglages as reglagesRemparts } from './remparts.mjs';
+import { lirePlan, enceintesCloses, trouverLieu, lieuAuPoint, pointLieu, connuDe, poster, sansPoste } from './lieux-chateau.mjs';
+
+// le plan du château et les enceintes closes, lus une fois ; `chateau: null` passé à tenir() n'écrit aucun poste
+let CHATEAU = undefined;
+const chateauParDefaut = () => (CHATEAU === undefined ? (CHATEAU = (() => { const plan = lirePlan(); return plan ? { plan, enceintes: enceintesCloses() } : null; })()) : CHATEAU);
+/** Le lieu du plan que nomme l'ordre (son id, ou son nom au bout du texte « quartier — lieu »), sinon celui où tombe son point, à 40 m près — parmi ceux que le camp connaît. */
+function lieuDeLOrdre(plan, lieu, camp) {
+  if (!lieu) return { l: null, inconnu: false };
+  const refs = [lieu.chateau, lieu.texte, String(lieu.texte || '').split(' — ').pop()].filter((t) => t != null && t !== '');
+  for (const ref of refs) { const l = trouverLieu(plan, ref, camp); if (l) return { l, inconnu: false }; }
+  const l = lieuAuPoint(plan, lieu.x, lieu.y, { camp });
+  return { l, inconnu: !!lieu.chateau && !l };      // un lieu du plan que ce camp ne connaît pas : rien n'est posé
+}
+
+// les mêmes tables que outils/executer.mjs
+export const POSTURE = {
+  'se-porter': 'en rangs, arrivée', 'se-replier': 'repliée, en rangs', tenir: 'tient', 'tenir-rempart': 'sur le rempart',
+  renforcer: 'en renfort', 'placer-reserve': 'en réserve', 'bloquer-porte': 'bloque la porte', 'couper-route': 'coupe la route',
+  patrouiller: 'en patrouille', 'surveiller-route': 'surveille la route', rester: null,
+  reconnaitre: 'en reconnaissance', 'avancer-artere': 'avance par l\'artère', contourner: 'contourne', 'mettre-surete': 'en sûreté',
+  'engager-reserve': 'engagée', relever: 'relève', 'deplacer-engins': 'engins en place', escorter: 'en escorte',
+  'preparer-echelles': 'prépare échelles et béliers', 'se-reposer': 'au repos', 'garder-tresor': 'garde le trésor',
+  'securiser-greniers': 'garde les greniers', 'guetter-ciel': 'guette le ciel', 'retenir-tir': 'retient son tir',
+  masquer: 'masquée', 'se-cacher': 'cachée', couvrir: 'couvre par le tir', 'bloquer-rade': 'bloque la rade',
+  requisitionner: 'réquisitionne les vivres',
+  'distribuer-grain': 'distribue du grain', proclamer: 'fait une proclamation', 'pendre-pillards': 'pend les pillards',
+};
+export const MARCHES = new Set(['se-porter', 'se-replier', 'renforcer', 'placer-reserve', 'bloquer-porte', 'couper-route',
+  'reconnaitre', 'avancer-artere', 'contourner', 'mettre-surete', 'engager-reserve', 'relever', 'deplacer-engins', 'escorter', 'requisitionner',
+  'distribuer-grain', 'proclamer', 'pendre-pillards']);
+const A_PIED = new Set(['troupes', 'engins', 'soutiens']);
+const NOBEIT = ['en déroute', 'rendu', 'abattu', 'détruite'];
+const FORMES = { ligne: 'en ligne', colonne: 'en colonne', assaut: 'en assaut', defense: 'en défense' };
+const A_L_ARRIVEE = /^(une fois|d[èe]s|sit[ôo]t|apr[èe]s|[àa])[\s'’].{0,30}(arriv|en place|sur place|parvenu|rendu)/i;
+const sansCondition = (si) => !String(si || '').trim() || (String(si).length <= 60 && A_L_ARRIVEE.test(String(si).trim()));
+const plat = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]+/g, ' ').trim();
+const idsDe = (o) => [o.unite?.id, ...((o.bataille?.membres) || []).map((m) => m.id)].filter(Boolean);
+
+/** Les libellés du catalogue d'une échelle (echelles/ville.json) → identifiant du verbe, pour lire le verbe d'une suite. */
+export function libelles(catalogue) {
+  const L = {};
+  (function voir(x) {
+    if (!x || typeof x !== 'object') return;
+    if (typeof x.id === 'string' && x.id in POSTURE && typeof x.libelle === 'string') L[plat(x.libelle)] = x.id;
+    for (const k in x) voir(x[k]);
+  })(catalogue);
+  for (const id of Object.keys(POSTURE)) L[plat(id)] ||= id;
+  return L;
+}
+
+/**
+ * Après regler() : écrit points, postures, formations, marches gardées et suites pour le morceau de temps [0, jusqu].
+ * `ordres` : ceux passés à avancer() pour ce morceau (depart compté depuis le début du morceau). `base` : la minute du
+ * tour où ce morceau commence.
+ */
+export function tenir(verite, r, { ordres = [], carte = null, types = null, jusqu = Infinity, base = 0, tour = 0, catalogue = null, etat = {}, chateau = undefined } = {}) {
+  const suitesPrises = (etat.suites ||= new Set());
+  const bilan = { poses: 0, postures: 0, en_marche: 0, rangees: 0, postees: 0, suites: [], attentes: [] };
+  const ch = chateau === undefined ? chateauParDefaut() : chateau;      // { plan, enceintes } : au Donjon Rouge, toute troupe tient un lieu du plan
+  const L = libelles(catalogue), parId = Object.fromEntries((verite.pions || []).map((p) => [p.id, p]));
+  const sect = (id) => carte?.secteurs?.find((s) => s.id === id), nomDe = (id) => sect(id)?.nom || id;
+  const ou = positions(r, jusqu);
+  // les troupes prises dans une question ou un combat : rien n'est écrit pour elles, l'arbitre ou le combat décide
+  const prises = new Set();
+  for (const t of r.tickets || []) if (t.minute <= jusqu && (t.par === 'arbitre' || t.type === 'combat' || t.type === 'porte' || t.type === 'bombarde')) for (const id of t.pions || []) prises.add(id);
+  const refuses = new Set((r.refus || []).map((x) => x.pion));
+
+  // l'ordre qui vaut pour chaque troupe, par la même règle que l'horloge (outils/horloge.mjs, avancer) : le neuf avant
+  // l'ancien ; à égalité, celui qui la nomme seule avant celui de sa bataille ; à rang égal, le dernier écrit
+  const ordreDe = {};
+  for (const x of ordres) {
+    if (!x?.o || x.o.reorganisation || x.o.verbe?.id === 'reorganiser' || x.o.message?.mission) continue;
+    const collectif = !!x.o.bataille;
+    for (const id of idsDe(x.o)) {
+      const d = ordreDe[id];
+      if (!d || (d.ancien && !x.ancien)) { ordreDe[id] = x; continue; }
+      if (!d.ancien && x.ancien) continue;
+      if (!(collectif && !d.o.bataille)) ordreDe[id] = x;
+    }
+  }
+
+  // sans ordre neuf, la troupe poursuit sa marche gardée, ou reçoit l'ordre parti au tour d'avant (comme le fait l'horloge)
+  const deBut = (id, b) => ({ siege: null, depart: 0, sans_feuille: true, o: { unite: { id }, verbe: { id: b.verbe in POSTURE ? b.verbe : 'se-porter' }, lieu: { secteur: { id: b.vers }, x: b.x, y: b.y, texte: b.lieu } } });
+  for (const d of verite.ordres_differes || []) if (d?.but?.vers && (d.tour == null || d.tour === tour) && (!ordreDe[d.pion] || ordreDe[d.pion].ancien)) ordreDe[d.pion] = deBut(d.pion, d.but);
+  for (const p of verite.pions || []) if (p.en_marche?.vers && (!ordreDe[p.id] || ordreDe[p.id].ancien)) ordreDe[p.id] = deBut(p.id, p.en_marche);
+
+  // l'ordre neuf d'une troupe que le suivi n'exécute pas, et qu'aucune question ne porte déjà : dit une fois à l'arbitre
+  // (comme le moteur de tour listait ses « laissés »), au lieu d'être passé sous silence
+  const dits = (etat.laisses ||= {});
+  // les troupes dont l'ordre attend encore son moment (« à la nuit tombée », un signal…) : l'horloge ne les a pas fait
+  // partir, le suivi ne les met ni en marche ni à un autre point
+  const attendent = new Set(r.attendent || []);
+  // l'état d'avant ce morceau : une troupe déjà en formation, ou déjà au lieu que dit son ordre, n'est pas replacée
+  const avant = Object.fromEntries((verite.pions || []).map((p) => [p.id, { lieu: p.lieu, formation: !!p.formation }]));
+  const laisser = (id, x, raison) => {
+    if (x.ancien || x.sans_feuille || dits[id]) return;
+    if (types && !['troupes', 'engins', 'soutiens', 'defenses'].includes(familleDe(types, parId[id]?.type))) return;      // dragons, personnes, navires : l'horloge en dit déjà le sort
+    dits[id] = true;
+    bilan.attentes.push({ pion: id, raison: `ordre non exécuté par l'horloge (${x.o.verbe?.libelle || x.o.verbe?.id || '?'}) : ${raison}`, laisse: true });
+  };
+  for (const [id, x] of Object.entries(ordreDe)) {
+    const p = parId[id], o = x.o, verbe = o.verbe?.id;
+    if (!p || !p.secteur || p.a_bord_de || NOBEIT.includes(p.etat) || !(p.effectif > 0 || p.effectif == null)) continue;
+    if (prises.has(id) || (x.depart || 0) > jusqu || attendent.has(id)) continue;
+    if (refuses.has(id)) { laisser(id, x, (r.refus || []).find((y) => y.pion === id)?.raison || 'refusé'); continue; }
+    if (o.verbe?.libre) { laisser(id, x, 'ordre en phrases'); continue; }
+    if (!(verbe in POSTURE)) { laisser(id, x, 'verbe que le suivi ne sait pas poser'); continue; }
+    if (o.cible) { laisser(id, x, 'l\'ordre désigne une cible'); continue; }
+    if (types && !A_PIED.has(familleDe(types, p.type)) && (MARCHES.has(verbe) || (o.lieu?.secteur?.id || p.secteur) !== p.secteur)) { laisser(id, x, 'cette troupe ne marche pas de quartier en quartier'); continue; }
+    const dest = o.lieu?.secteur?.id || p.secteur, venue = ou[id]?.secteur === p.secteur;      // entrée dans ce quartier pendant ce morceau
+    const but = { vers: dest, x: o.lieu?.x ?? undefined, y: o.lieu?.y ?? undefined, lieu: o.lieu?.texte || o.lieu?.secteur?.nom || nomDe(dest), posture: POSTURE[verbe] ?? undefined, verbe };
+
+    if (p.secteur === dest) {
+      const arrivee = venue || !!p.en_marche;
+      if (!arrivee && x.ancien) continue;                       // un ordre ancien déjà accompli : on ne replace pas la troupe
+      if (p.en_marche) delete p.en_marche;
+      // on ne replace que ce qui est ARRIVÉ, ou la troupe qu'un ordre neuf envoie à un autre lieu que celui où elle est
+      // déjà posée ; déjà en formation sans avoir bougé : on ne la déplace pas (le plus prudent)
+      const garde = !arrivee && (avant[id]?.formation || (!!avant[id]?.lieu && avant[id].lieu === but.lieu));
+      if (!garde && but.x !== undefined && but.y !== undefined && (p.x !== but.x || p.y !== but.y)) { p.x = but.x; p.y = but.y; delete p.formation; bilan.poses++; }
+      if (arrivee || but.x !== undefined) p.lieu = but.lieu;
+      // dans une enceinte close (le Donjon Rouge), la troupe tient un LIEU NOMMÉ du plan : le poste est écrit ici
+      if (ch?.plan && ch.enceintes?.includes(p.secteur) && p.camp) {
+        const { l, inconnu } = lieuDeLOrdre(ch.plan, o.lieu, p.camp), deja = Array.isArray(p.postes) && p.postes.length ? p.postes : null;
+        if (l) {
+          // déjà à ce lieu : rien ; plusieurs détachements posés par l'arbitre : gardés, sauf un ordre neuf vers un autre lieu
+          if (!deja?.some((q) => q.lieu === l.id) && !(deja?.length > 1 && (x.ancien || x.sans_feuille)) && poster(p, l, ch.plan)) bilan.postees++;
+        } else if (inconnu) {
+          if (!x.ancien && !x.sans_feuille && !dits[`poste:${id}`]) { dits[`poste:${id}`] = true; bilan.attentes.push({ pion: id, raison: 'l\'ordre nomme un lieu du château que son camp ne connaît pas : aucun poste écrit', laisse: true }); }
+        } else if (venue && !deja) {
+          // entrée sans lieu précis : la porte (ou la brèche) par où elle entre, la plus proche du quartier d'où elle vient
+          const de = [...(r.evenements || [])].reverse().find((e) => e.pion === id && e.secteur === p.secteur && e.de && e.minute <= jusqu)?.de, c = sect(de)?.centre;
+          let mieux = null;
+          if (c) for (const q of ch.plan.lieux || []) {
+            if (q.sans_nom || q.ailleurs || !connuDe(q, p.camp) || !(q.genre === 'porte' || /br[eè]che/i.test(`${q.id} ${q.nom}`))) continue;
+            const pt = pointLieu(ch.plan, q), d = pt ? Math.hypot(pt[0] - c[0], pt[1] - c[1]) : Infinity;
+            if (d < (mieux?.d ?? Infinity)) mieux = { q, d };
+          }
+          if (mieux && poster(p, mieux.q, ch.plan)) bilan.postees++;
+        }
+      }
+      // RÉQUISITIONNER (livret, 14 bis) : la troupe est dans le quartier dit ; une fois par ordre neuf, ou à l'arrivée d'une marche
+      if (verbe === 'requisitionner' && p.camp && (arrivee || (!x.ancien && !x.sans_feuille)) && !(etat.requis ||= {})[`${tour}:${id}`]) {
+        etat.requis[`${tour}:${id}`] = true;
+        const RV = reglagesVivres();
+        const q = RV.actif ? requisitionner(verite, p.camp, p.secteur, { jour: verite.horloge?.jour ?? null, secteur: sect, R: RV }) : { erreur: 'les vivres sont éteints' };
+        if (q.erreur) bilan.attentes.push({ pion: id, raison: `réquisition refusée : ${q.erreur}`, laisse: true });
+        else { (verite.vivres.faites ||= []).push({ tour, pion: id, camp: p.camp, secteur: p.secteur, rations: q.rations, colere: q.colere, magasins: q.magasins }); bilan.requisitions = (bilan.requisitions || 0) + 1; }
+      }
+      // LES GESTES POUR LE PEUPLE (livret, chapitre 12) : grain, proclamation, pillards pendus — comme la réquisition, une
+      // fois par ordre neuf ou à l'arrivée d'une marche ; un seul geste compte par quartier et par tour
+      if (verbe in GESTES && p.camp && (arrivee || (!x.ancien && !x.sans_feuille)) && !(etat.gestes ||= {})[`${tour}:${id}`]) {
+        etat.gestes[`${tour}:${id}`] = true;
+        const RP = reglagesPeuple(), qualite = (q) => (types ? { ...(types[familleDe(types, q.type)]?.[q.type] || {}), ...(q.ecarts || {}) }.qualite : null) ?? 3;
+        // « tient le quartier depuis le tour d'avant » : une troupe réglée du camp qui était déjà là au début de ce morceau
+        const depuisAvant = (verite.pions || []).some((q) => q.camp === p.camp && q.secteur === p.secteur && q.effectif > 0 && !NOBEIT.includes(q.etat) && !q.en_marche
+          && !ou[q.id] && (q.id !== id || !arrivee) && qualite(q) >= RP.qualite_disciplinee && (!types || A_PIED.has(familleDe(types, q.type))));
+        const voisinsDe = (s) => (carte?.liens || []).filter((l) => l.de === s || l.vers === s).map((l) => (l.de === s ? l.vers : l.de));
+        const g = jouerGeste(verite, verbe, { pion: id, camp: p.camp, quartier: p.secteur, tour, jour: verite.horloge?.jour ?? null, secteur: sect, voisins: voisinsDe, types, tenu_depuis_avant: depuisAvant, R: reglagesVivres(), RP });
+        if (g.erreur) bilan.attentes.push({ pion: id, raison: `${GESTES[verbe]} : refusé — ${g.erreur}`, laisse: true });
+        else bilan.gestes = (bilan.gestes || 0) + 1;
+      }
+      if (but.posture && p.posture !== but.posture && (arrivee || !/^(tenir|se-porter|se-replier)$/.test(verbe))) { p.posture = but.posture; bilan.postures++; }
+      // le second maillon de l'ordre
+      if (o.suite?.verbe && !x.suite_de && !suitesPrises.has(id) && (arrivee || !x.ancien)) {
+        suitesPrises.add(id);
+        const s = { verbe: o.suite.verbe, id: L[plat(o.suite.verbe)] || null, vers: o.suite.lieu?.secteur?.id, x: o.suite.lieu?.x, y: o.suite.lieu?.y,
+          lieu: o.suite.lieu?.texte || o.suite.lieu?.secteur?.nom, si: o.suite.si || '', arret: o.arret || '', depuis: tour, de: p.secteur, apres: verbe, minute: base + (venue ? ou[id].minute : Math.min(jusqu, Math.max(0, x.depart || 0))) };
+        const non = !sansCondition(s.si) ? `la suite attend « ${String(s.si).slice(0, 120)} »` : !MARCHES.has(verbe) ? `le premier ordre (${verbe}) n'a pas de fin que l'horloge sache voir`
+          : !s.id ? 'verbe de la suite hors catalogue' : !s.vers || !sect(s.vers) ? 'lieu de la suite inconnu' : idsDe(o).length > 1 ? 'suite d\'un ordre de bataille' : null;
+        if (non) { p.suite_a_faire = s; bilan.attentes.push({ pion: id, raison: non }); }
+        else if (s.vers === p.secteur) { if (s.x != null && s.y != null) { p.x = s.x; p.y = s.y; } if (s.lieu) p.lieu = s.lieu; if (POSTURE[s.id]) p.posture = POSTURE[s.id]; }
+        // elle repart tout de suite : le temps passé depuis l'arrivée est déjà du chemin fait vers la suite
+        else p.en_marche = { vers: s.vers, x: s.x ?? undefined, y: s.y ?? undefined, lieu: s.lieu || nomDe(s.vers), posture: POSTURE[s.id] ?? undefined, verbe: s.id, depuis: tour, avance: Math.max(0, Math.round(base + Math.min(jusqu, 1e9) - s.minute)) };
+        if (!non) bilan.suites.push({ pion: id, ordre: { siege: x.siege, depart: s.minute, suite_de: verbe,
+          o: { unite: { id }, verbe: { id: s.id, libelle: s.verbe }, lieu: { secteur: { id: s.vers, nom: nomDe(s.vers) }, x: s.x, y: s.y, texte: s.lieu }, quand: 'immédiatement', arret: s.arret } } });
+      }
+      continue;
+    }
+    // pas arrivée : la marche est gardée, avec le chemin déjà fait vers le quartier suivant
+    if (!MARCHES.has(verbe) && !o.lieu?.secteur?.id) continue;
+    const deja = p.en_marche?.vers === dest ? p.en_marche.avance || 0 : 0;
+    const avance = ou[id] ? Math.max(0, Math.min(jusqu, 1e9) - ou[id].minute) : deja + Math.max(0, Math.min(jusqu, 1e9) - Math.max(0, x.depart || 0));
+    p.en_marche = { ...but, depuis: p.en_marche?.vers === dest ? p.en_marche.depuis ?? tour : tour, avance: Math.round(avance) };
+    p.lieu = `en marche vers ${but.lieu}`; p.posture = 'en marche';
+    bilan.en_marche++;
+  }
+
+  // qui est sur un rempart (mur de la ville, mur du château) : la marque suit la place de chaque troupe (outils/remparts.mjs)
+  try { marquerRemparts(verite.pions, { types, R: reglagesRemparts() }); } catch { /* sans carte lisible, pas de marque */ }
+
+  // l'ordre parti au tour d'avant est reçu : il vit désormais dans la marche gardée de sa troupe
+  if (verite.ordres_differes) { verite.ordres_differes = verite.ordres_differes.filter((d) => d && d.tour != null && d.tour > tour); if (!verite.ordres_differes.length) delete verite.ordres_differes; }
+
+  // une bataille arrivée entière au point dit : rangée en formation, comme le fait le moteur de tour
+  for (const x of ordres) {
+    const o = x?.o;
+    if (!o?.bataille || o.reorganisation || o.lieu?.x == null || o.lieu?.y == null || !o.lieu?.secteur?.id || o.verbe?.libre || !(o.verbe?.id in POSTURE) || o.cible) continue;
+    if ((x.depart || 0) > jusqu) continue;
+    const dest = o.lieu.secteur.id, ids = idsDe(o);
+    const membres = ids.map((id) => parId[id]).filter((p) => p && p.secteur && !NOBEIT.includes(p.etat) && !p.a_bord_de && (!types || A_PIED.has(familleDe(types, p.type))));
+    if (!membres.length || membres.some((p) => ordreDe[p.id] !== x || prises.has(p.id) || p.secteur !== dest || p.en_marche)) continue;
+    if (membres.some((p) => attendent.has(p.id))) continue;      // l'ordre attend encore son moment
+    // pas arrivée pendant ce morceau : rangée seulement sur un ordre neuf qui la mène à un autre lieu, et jamais si l'une
+    // de ses troupes est déjà en formation (le plus prudent : une bataille qui n'a pas bougé n'est pas rangée de nouveau)
+    if (!membres.some((p) => ou[p.id]?.secteur === dest) && (x.ancien || membres.some((p) => avant[p.id]?.formation) || membres.every((p) => avant[p.id]?.lieu === (o.lieu.texte || o.lieu.secteur?.nom)))) continue;
+    try {
+      const formation = FORMATIONS[o.formation?.id] ? o.formation.id : 'ligne', point0 = [Math.round(o.lieu.x), Math.round(o.lieu.y)], vers = o.formation?.vers;
+      const face = vers && Number.isFinite(vers.x) && Number.isFinite(vers.y) ? faceVers(point0, [vers.x, vers.y]) : [0, -1];
+      const troupes = membres.map((p) => ({ id: p.id, type: p.type, categorie: types ? familleDe(types, p.type) : undefined, effectif: p.effectif }));
+      const amis = verite.pions.filter((q) => q.camp === membres[0].camp && !ids.includes(q.id) && q.x != null && q.y != null && !q.a_bord_de);
+      let point = point0, pl = placer({ point, face, formation, troupes });
+      for (let essai = 0; essai < 8; essai++) {
+        if (!pl.places.some((a) => amis.some((q) => Math.hypot(a.x - q.x, a.y - q.y) < Math.max(35, a.largeur / 2)))) break;
+        const pas = pl.emprise.profondeur + 30;
+        point = [Math.round(point[0] - face[0] * pas), Math.round(point[1] - face[1] * pas)];
+        pl = placer({ point, face, formation, troupes });
+      }
+      for (const a of pl.places) { const p = membres.find((q) => q.id === a.id); if (!p) continue; p.x = a.x; p.y = a.y; p.formation = { id: formation, rang: a.rang }; }
+      bilan.rangees++;
+    } catch { /* pas rangée : les troupes restent au point de l'ordre */ }
+  }
+  return bilan;
+}
+
+/** Le dossier du tour pour l'arbitre, tel que la boucle l'a joué. Il nomme troupes et lieux : pour l'arbitre seul. */
+export function dossier({ tour, heures = 1, resultat, verite, chateau = undefined, types = null }) {
+  const nom = (id) => verite?.pions?.find((p) => p.id === id)?.nom || id, deux = String(tour).padStart(2, '0');
+  const h = (m) => `${String(Math.floor(m / 60)).padStart(1, '0')} h ${String(Math.round(m % 60)).padStart(2, '0')}`;
+  const L = [`## Le tour ${deux} joué par événements — ${heures} h`, ''];
+  const arrets = (resultat.questions || []).filter((q) => !q.asynchrone), libres = (resultat.questions || []).filter((q) => q.asynchrone);
+  L.push(`LE TEMPS S'EST ARRÊTÉ (${arrets.length}) — à toi de répondre, dans l'ordre :`);
+  for (const q of arrets) L.push(`  ✘ ${h(q.minute)} — ${q.type}${q.raison ? ` (${q.raison})` : ''} : ${(q.motifs || []).join(' ; ') || '—'}${q.pions?.length ? ` — ${q.pions.map(nom).join(', ')}` : ''}`);
+  if (!arrets.length) L.push('  (jamais)');
+  L.push('', `QUESTIONS QUI N'ARRÊTENT PAS LE TEMPS (${libres.length}) — seules leurs troupes attendent :`);
+  for (const q of libres) L.push(`  ? ${h(q.minute)} — ${q.type} : ${(q.motifs || []).join(' ; ') || '—'}${q.pions?.length ? ` — ${q.pions.map(nom).join(', ')}` : ''}`);
+  if (!libres.length) L.push('  (aucune)');
+  L.push('', `RÉGLÉ PAR L'HORLOGE (${(resultat.journal || []).length}) — c'est fait dans la vérité, ne le refais pas :`);
+  for (const j of resultat.journal || []) L.push(`  ✔ ${h(j.minute)} — ${j.type}${j.tireur ? ` : ${nom(j.tireur)}` : ''}${j.cible ? ` sur ${nom(j.cible)}` : ''}${j.porte ? ` : ${j.porte}` : ''}${j.cle ? ` : ${j.cle}` : ''}${j.issue ? ` — ${j.issue}` : ''}`);
+  if (!(resultat.journal || []).length) L.push('  (rien)');
+  L.push('', `MARCHES FAITES (${(resultat.deplaces || []).length}) :`);
+  for (const d of resultat.deplaces || []) L.push(`  → ${h(d.minute)} — ${nom(d.pion)} : ${d.de} → ${d.vers}${d.par ? ` (${d.par})` : ''}`);
+  const enMarche = (verite?.pions || []).filter((p) => p.en_marche?.vers);
+  L.push('', `ENCORE EN MARCHE (${enMarche.length}) — l'horloge poursuivra sans ordre nouveau :`);
+  for (const p of enMarche) L.push(`  … ${p.nom} : vers ${p.en_marche.lieu || p.en_marche.vers}, parvenue à ${p.secteur}`);
+  const S = resultat.suivi || {};
+  // ce que le suivi a écrit sans marche : sans cette ligne, l'arbitre ne sait pas que les tenues sont faites
+  L.push('', `TENUES POSÉES PAR L'HORLOGE — c'est fait dans la vérité, ne le refais pas : ${S.poses || 0} troupe(s) placée(s) au point de leur ordre, ${S.postures || 0} posture(s) écrite(s), ${S.rangees || 0} bataille(s) rangée(s)${S.postees ? `, ${S.postees} troupe(s) postée(s) à un lieu du château` : ''}.`);
+  const laisses = (S.attentes || []).filter((s) => s.laisse), suites = (S.attentes || []).filter((s) => !s.laisse);
+  L.push('', `ORDRES QUE L'HORLOGE N'A PAS EXÉCUTÉS — à toi (${laisses.length}) :`);
+  for (const s of laisses) L.push(`  ✋ ${nom(s.pion)} : ${s.raison}`);
+  if (!laisses.length) L.push('  (aucun)');
+  if (suites.length) { L.push('', `SUITES D'ORDRE QUI ATTENDENT TON MOT (${suites.length}) :`); for (const s of suites) L.push(`  ⏳ ${nom(s.pion)} : ${s.raison}`); }
+  const requis = (verite?.vivres?.faites || []).filter((q) => q.tour === tour);
+  if (requis.length) { L.push('', `RÉQUISITIONS FAITES PAR L'HORLOGE (${requis.length}) — c'est fait dans la vérité (rations aux magasins, colère montée) ; dis-le au camp qui l'a ordonné, et montre la colère du quartier :`); for (const q of requis) L.push(`  🌾 ${nom(q.pion)} à ${q.secteur} : +${q.rations} rations aux magasins des ${q.camp} (total ${q.magasins}) ; colère du quartier ${q.colere} contre eux`); }
+  const gestes = (verite?.peuple?.gestes || []).filter((g) => g.tour === tour);
+  if (gestes.length) { L.push('', `GESTES POUR LE PEUPLE FAITS PAR L'HORLOGE (${gestes.length}) — c'est fait dans la vérité (rations données, colère changée, moral testé) ; ne le refais pas, dis-le au camp qui l'a ordonné, et à l'autre s'il voit le quartier :`); for (const g of gestes) L.push(`  ${ligneDuDossier(g, nom)}`); }
+  const foules = (verite?.pions || []).filter((p) => p.camp === 'peuple' && p.ne_de && !p.retombee);
+  if (foules.length) { L.push('', `FOULES EN ÉMEUTE (${foules.length}) — levées par le moteur ; l'horloge ne règle jamais seule un combat de foule, c'est à toi :`); for (const p of foules) L.push(`  ✊ ${p.nom} (${p.id}) : ${p.effectif} à ${p.secteur}, contre les ${p.contre}${p.cible ? ` — vise ${nom(p.cible)}` : ''}`); }
+  L.push(...sectionSansPoste(verite, { chateau, types }));
+  return L.join('\n') + '\n';
+}
+
+/**
+ * Les troupes d'une enceinte close (le Donjon Rouge) qui ne tiennent aucun lieu nommé du plan : la section du dossier
+ * de l'arbitre, ou [] s'il n'y en a pas. Aussi pour outils/preparer.mjs (ancien moteur).
+ */
+export function sectionSansPoste(verite, { chateau = undefined, types = null } = {}) {
+  const ch = chateau === undefined ? chateauParDefaut() : chateau;
+  if (!ch?.enceintes?.length) return [];
+  const sans = sansPoste(verite, ch.enceintes, types);
+  if (!sans.length) return [];
+  const L = ['', `TROUPES AU CHÂTEAU SANS POSTE (${sans.length}) — poste-les avant d'écrire le compte rendu :`];
+  for (const p of sans) L.push(`  ⌂ ${p.id} — ${p.nom || '?'} (${p.camp}, ${p.effectif ?? '?'} h., ${p.posture || 'sans posture'}) — lieu dit : ${p.lieu || '—'}`);
+  L.push('  → node outils/chateau.mjs poster <pion> <lieu>:<effectif> [<lieu>:<effectif>…]',
+    '    selon son dernier ordre et sa posture ; des défenseurs répartis sur les murs, les tours, les portes et les cours, pas tous au même lieu ;',
+    '    `vu` seulement pour ce que l\'autre camp a au contact.');
+  return L;
+}

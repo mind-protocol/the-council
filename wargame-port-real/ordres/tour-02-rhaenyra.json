@@ -4,296 +4,211 @@
   "echelle": "ville",
   "tour": 2,
   "phase": "approche",
-  "moment": "Premier jour, la nuit",
+  "moment": "Premier jour, treizième heure du jour",
   "joueur": "rhaenyra",
   "joueur_nom": "Rhaenyra Targaryen",
   "camp": "noirs",
-  "rendu_par": "ia",
-  "rendu_le": "2026-12-01T20:34:41.038Z",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-08T14:21:45.500Z",
   "avertissements": [],
   "signaux": [],
+  "plis": [],
   "ordres": [
     {
       "rang": 1,
       "unite": {
-        "id": "escadre-1",
-        "nom": "Escadre de tête",
-        "type": "escadre",
-        "categorie": "navires",
-        "commandant": "un capitaine des Velaryon (proposition)",
+        "id": "n2-eclaireurs-1",
+        "nom": "Éclaireurs à cheval (1)",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "",
         "position": {
-          "x": 6200,
-          "y": 500,
+          "x": -706,
+          "y": 2660,
           "dans_les_murs": false,
           "secteur": {
-            "id": "baie",
-            "nom": "La baie de la Néra"
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
           },
           "repere": {
-            "nom": "Le mole royal",
-            "distance_m": 1511,
-            "distance_texte": "1,5 km",
-            "direction": "à l'est"
+            "nom": "Le Pas-de-la-Rose",
+            "id": "pas-de-la-rose",
+            "distance_m": 519,
+            "distance_texte": "500 m",
+            "direction": "au nord-est"
           },
-          "texte": "La baie de la Néra — 1,5 km à l'est de : Le mole royal"
+          "texte": "La plaine du couchant — 500 m au nord-est de : Le Pas-de-la-Rose"
         }
       },
       "verbe": {
-        "id": "debarquer",
-        "libelle": "Débarquer",
-        "libre": false,
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
         "lourd": false
       },
       "lieu": {
-        "x": 5100,
-        "y": 2080,
-        "dans_les_murs": false,
+        "x": 1908,
+        "y": 654,
+        "dans_les_murs": true,
         "secteur": {
-          "id": "baie",
-          "nom": "La baie de la Néra"
+          "id": "porte-roi",
+          "nom": "La porte du Roi"
         },
         "repere": {
-          "nom": "La porte de Fer",
-          "distance_m": 666,
-          "distance_texte": "650 m",
-          "direction": "à l'est"
+          "nom": "La porte du Roi",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
         },
-        "texte": "La baie de la Néra — 650 m à l'est de : La porte de Fer"
+        "texte": "La porte du Roi — La porte du Roi"
       },
       "cible": null,
       "axe": null,
-      "quand": "dès le début du tour",
-      "but": "De nuit, feux masqués, longer la côte au nord du môle royal et mettre à terre les seuls Hommes d'armes de Peyredragon (ser Alfred Broome) sur la grève à l'est du faubourg de Rosby, à plus de 500 m de la porte de Fer. Ils se mettent à cheval sur la route de Rosby et la ferment : personne ne sort de la ville par l'est, ni le roi, ni le trésor, ni un messager. Les hommes de lord Celtigar restent à bord, en réserve ; l'escadre reste au large de la grève, prête à rembarquer ou à appuyer.",
-      "condition": "Ne pas entrer dans le faubourg, ne rien brûler, ne rien piller, ne pas s'approcher à portée des scorpions de la porte de Fer. Si une sortie en force dépasse ce que Broome peut tenir, se replier vers la grève sous le couvert des nefs et rembarquer. Si la grève n'est pas abordable, débarquer au plus près vers le nord et gagner la route à pied.",
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Cette lettre remplace la précédente. Faites la ronde des portes hors les murs, de jour comme de nuit et sans vous arrêter : porte du Roi, porte du Lion, Vieille Porte, porte des Dragons, porte de Fer, puis le chemin inverse. Votre but : intercepter le roi, sa famille ou toute personne de rang qui fuirait la ville, et nous la ramener vivante au camp de la reine.",
+      "condition": "Si un groupe bien escorté sort, suivez-le de loin et prévenez aussitôt la reine. Si de la cavalerie sort en nombre, évitez-la et prévenez la bataille 1. Si un dragon descend sur vous, dispersez-vous à couvert. Sans nouvelles de moi, cette mission vaut jusqu'à l'aube du jour 3.",
+      "suite": null,
+      "arret": "Ne passez jamais à moins de 350 m d'un mur : il y a des scorpions à la porte des Dragons. N'attaquez pas une troupe en armes. Ne faites aucun mal aux personnes royales, et ne pillez pas les faubourgs.",
+      "roles": "",
+      "message": {
+        "mission": "Cette lettre remplace la précédente. Faites la ronde des portes hors les murs, de jour comme de nuit et sans vous arrêter : porte du Roi, porte du Lion, Vieille Porte, porte des Dragons, porte de Fer, puis le chemin inverse. Votre but : intercepter le roi, sa famille ou toute personne de rang qui fuirait la ville, et nous la ramener vivante au camp de la reine.",
+        "limite": "Ne passez jamais à moins de 350 m d'un mur : il y a des scorpions à la porte des Dragons. N'attaquez pas une troupe en armes. Ne faites aucun mal aux personnes royales, et ne pillez pas les faubourgs.",
+        "imprevu": "Si un groupe bien escorté sort, suivez-le de loin et prévenez aussitôt la reine. Si de la cavalerie sort en nombre, évitez-la et prévenez la bataille 1. Si un dragon descend sur vous, dispersez-vous à couvert. Sans nouvelles de moi, cette mission vaut jusqu'à l'aube du jour 3.",
+        "compte_rendu": "Un mot à chaque passage devant la porte du Roi. Aussitôt, si vous voyez une personne de rang ou une sortie."
+      },
+      "bataille": {
+        "id": "rhaenyra-bataille-3",
+        "nom": "Bataille 3",
+        "chef": "le capitaine des Éclaireurs à cheval",
+        "membres": [
+          {
+            "id": "n2-eclaireurs-1",
+            "nom": "Éclaireurs à cheval (1)"
+          },
+          {
+            "id": "n2-eclaireurs-2",
+            "nom": "Éclaireurs à cheval (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
       "transmission": null,
       "porte_ordre": null
     },
     {
       "rang": 2,
       "unite": {
-        "id": "fumee-des-mers",
-        "nom": "Fumée-des-Mers",
-        "type": "dragon",
-        "categorie": "dragon",
-        "commandant": "Addam Velaryon",
+        "id": "n2-hommes-d-armes-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
         "position": {
-          "x": 6200,
-          "y": 500,
+          "x": -484,
+          "y": 1883,
           "dans_les_murs": false,
           "secteur": {
-            "id": "baie",
-            "nom": "La baie de la Néra"
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
           },
           "repere": {
-            "nom": "Le mole royal",
-            "distance_m": 1511,
-            "distance_texte": "1,5 km",
-            "direction": "à l'est"
+            "nom": "La futaie de la Crête",
+            "id": "futaie-crete",
+            "distance_m": 184,
+            "distance_texte": "200 m",
+            "direction": "au nord"
           },
-          "texte": "La baie de la Néra — 1,5 km à l'est de : Le mole royal"
+          "texte": "La plaine du couchant — 200 m au nord de : La futaie de la Crête"
         }
       },
       "verbe": {
-        "id": "couvrir",
-        "libelle": "Couvrir une colonne",
-        "libre": false,
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
         "lourd": false
       },
       "lieu": {
-        "x": 5200,
-        "y": 2200,
-        "dans_les_murs": false,
-        "secteur": {
-          "id": "baie",
-          "nom": "La baie de la Néra"
-        },
-        "repere": {
-          "nom": "La porte de Fer",
-          "distance_m": 788,
-          "distance_texte": "800 m",
-          "direction": "à l'est"
-        },
-        "texte": "La baie de la Néra — 800 m à l'est de : La porte de Fer"
-      },
-      "cible": {
-        "genre": "force",
-        "id": "n-debarq-1",
-        "nom": "Hommes d'armes de Peyredragon"
-      },
-      "axe": null,
-      "quand": "dès le début du tour",
-      "but": "Couvrir de haut le débarquement de ser Alfred Broome et veiller toute la nuit sur la route de Rosby et la campagne à l'est et au nord-est de la ville : repérer tout cavalier, toute escorte, tout chariot qui quitterait la ville, les signaler à Broome et les suivre jusqu'à ce qu'ils soient pris. À l'aube, regarder de haut ce qu'il y a derrière la porte de Fer et le long du rempart du levant.",
-      "condition": "Rester haut et à plus de 400 m de toute batterie ; ne rien brûler, surtout pas le faubourg. Si un dragon ennemi prend l'air, ne pas engager seul : rentrer sur la flotte donner l'alerte à Vermithor.",
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 3,
-      "unite": {
-        "id": "n-barques",
-        "nom": "Barques de reconnaissance",
-        "type": "barques",
-        "categorie": "barques",
-        "commandant": "un patron de barque des Velaryon (proposition)",
-        "position": {
-          "x": 5800,
-          "y": 420,
-          "dans_les_murs": false,
-          "secteur": {
-            "id": "baie",
-            "nom": "La baie de la Néra"
-          },
-          "repere": {
-            "nom": "Le mole royal",
-            "distance_m": 1151,
-            "distance_texte": "1,2 km",
-            "direction": "à l'est"
-          },
-          "texte": "La baie de la Néra — 1,2 km à l'est de : Le mole royal"
-        }
-      },
-      "verbe": {
-        "id": "sonder-rive",
-        "libelle": "Sonder un quai ou une rive",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 4128,
-        "y": 504,
-        "dans_les_murs": false,
-        "secteur": {
-          "id": "port",
-          "nom": "Le port et ses hangars"
-        },
-        "repere": {
-          "nom": "Le quai d'aval",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
-        },
-        "texte": "Le port et ses hangars — Le quai d'aval"
-      },
-      "cible": null,
-      "axe": null,
-      "quand": "à la nuit tombée",
-      "but": "Profiter de la nuit pour sonder, sans être vues, le quai d'aval, le quai aux poissons et le quai royal : où des nefs peuvent accoster, où sont les scorpions du port et combien, s'il y a une chaîne, des brûlots ou des barricades, et ce que fait la milice vue près des hangars. Rapporter à lord Corlys avant l'aube.",
-      "condition": "Rames assourdies, aucun feu. Si elles sont découvertes ou prises en chasse, rompre aussitôt et rentrer sur l'escadre du centre : le renseignement vaut plus que les barques, mais des barques prises parlent.",
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 4,
-      "unite": {
-        "id": "reseau-mysaria",
-        "nom": "Les gens de Mysaria",
-        "type": "reseau",
-        "categorie": "agents",
-        "commandant": "Mysaria, le Ver blanc",
-        "position": {
-          "x": 2900,
-          "y": 1000,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "culpucier",
-            "nom": "Le Culpucier"
-          },
-          "repere": {
-            "nom": "La fourche des Meuniers",
-            "id": "fourche-meuniers",
-            "distance_m": 256,
-            "distance_texte": "250 m",
-            "direction": "au sud-ouest"
-          },
-          "texte": "Le Culpucier — 250 m au sud-ouest de : La fourche des Meuniers"
-        }
-      },
-      "verbe": {
-        "id": "reconnaitre",
-        "libelle": "Reconnaître",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 2808,
-        "y": 1440,
+        "x": 1908,
+        "y": 654,
         "dans_les_murs": true,
         "secteur": {
-          "id": "casernes",
-          "nom": "Les casernes du Guet"
+          "id": "porte-roi",
+          "nom": "La porte du Roi"
         },
         "repere": {
-          "nom": "Les casernes du Guet",
+          "nom": "La porte du Roi",
           "distance_m": 0,
           "distance_texte": "0 m",
           "direction": null
         },
-        "texte": "Les casernes du Guet — Les casernes du Guet"
-      },
-      "cible": {
-        "genre": "observation",
-        "id": "obs-v-guet-reserve-1",
-        "nom": "Réserve du Guet, 1re bande"
-      },
-      "axe": null,
-      "quand": "dès le début du tour",
-      "but": "Une seule question cette nuit : où se tient la réserve du Guet, combien d'hommes, et vers quelle porte elle est tournée (casernes, grande place, ou déjà portée vers le fleuve ou vers le nord).",
-      "condition": "Si le Guet fouille le quartier, se taire et ne rien tenter d'autre. Si, sans le chercher, on apprend que le roi ou le trésor s'apprête à quitter le Donjon Rouge, faire passer cette nouvelle-là d'abord.",
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 5,
-      "unite": {
-        "id": "escadre-2",
-        "nom": "Escadre du centre",
-        "type": "escadre",
-        "categorie": "navires",
-        "commandant": "lord Corlys Velaryon",
-        "position": {
-          "x": 4728,
-          "y": 840,
-          "dans_les_murs": false,
-          "secteur": {
-            "id": "quai-royal",
-            "nom": "Le quai royal"
-          },
-          "repere": {
-            "nom": "Le mole royal",
-            "distance_m": 0,
-            "distance_texte": "0 m",
-            "direction": null
-          },
-          "texte": "Le quai royal — Le mole royal"
-        }
-      },
-      "verbe": {
-        "id": "sommer",
-        "libelle": "Sommer ou parlementer",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 3996,
-        "y": 588,
-        "dans_les_murs": false,
-        "secteur": {
-          "id": "port",
-          "nom": "Le port et ses hangars"
-        },
-        "repere": {
-          "nom": "Le bureau du maître de port",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
-        },
-        "texte": "Le port et ses hangars — Le bureau du maître de port"
+        "texte": "La porte du Roi — La porte du Roi"
       },
       "cible": null,
       "axe": null,
-      "quand": "dès le début du tour",
-      "but": "Sans rompre la ligne de blocus, lord Corlys envoie un canot sous bannière de paix et fanal au bureau du maître de port, porter la sommation de la reine Rhaenyra, à faire crier au Guet et à la ville : la ville est cernée par terre, par l'eau et par le ciel, et Vhagar n'est pas là. La reine veut sa ville entière et vivante : pardon plein aux manteaux d'or et aux bourgeois qui ouvrent une porte ou posent les armes, ni pillage ni feu, vie sauve pour toute personne du Donjon Rouge qui se rend. Elle attend une réponse avant midi. Le but est autant d'ébranler le Guet et la milice que d'obtenir une ré",
-      "condition": "Si le canot est accueilli à coups de traits, il revient sans insister et on ne riposte pas. Si des brûlots sortent ou si un dragon ennemi paraît, lever l'ancre et regagner la baie. Ne rien débarquer.",
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Cette lettre remplace toutes les précédentes. Ouvrez la porte du Roi au bélier et au trébuchet. Elle est plus faible qu'elle n'en a l'air : nous le savons, pas l'ennemi. Gardez vos hommes d'armes (3) en réserve. Dès que la porte est ouverte, poussez sans attendre vers les rues de la poterne, au pied du Donjon Rouge. Une poterne oubliée s'y trouve, que l'ennemi ne connaît pas et ne garde pas : entrez par là et prenez le Donjon. Le roi et sa famille doivent être pris vivants. Vos septons suivent en retrait et tournent contre les Verts la colère de chaque quartier que vous traversez.",
+      "condition": "Si vous êtes en route vers la Vieille Porte, revenez sur la porte du Roi. Si la porte tient encore au soir, montez le trébuchet hors de portée d'arc et attaquez à l'aube du jour 2. Si vous trouvez la poterne gardée, tenez les rues autour d'elle et prévenez-moi, sans forcer.",
+      "suite": null,
+      "arret": "Pas de feu, pas de pillage, aucune violence contre les habitants. La poterne ne laisse passer que 50 hommes par heure, à pied et sans engin : n'y entassez pas la bataille dans la rue. Ne laissez personne voir d'où vous sortez avant d'être en nombre derrière. Si vous perdez le quart de vos hommes, cessez l'assaut.",
+      "roles": "",
+      "message": {
+        "mission": "Cette lettre remplace toutes les précédentes. Ouvrez la porte du Roi au bélier et au trébuchet. Elle est plus faible qu'elle n'en a l'air : nous le savons, pas l'ennemi. Gardez vos hommes d'armes (3) en réserve. Dès que la porte est ouverte, poussez sans attendre vers les rues de la poterne, au pied du Donjon Rouge. Une poterne oubliée s'y trouve, que l'ennemi ne connaît pas et ne garde pas : entrez par là et prenez le Donjon. Le roi et sa famille doivent être pris vivants. Vos septons suivent en retrait et tournent contre les Verts la colère de chaque quartier que vous traversez.",
+        "limite": "Pas de feu, pas de pillage, aucune violence contre les habitants. La poterne ne laisse passer que 50 hommes par heure, à pied et sans engin : n'y entassez pas la bataille dans la rue. Ne laissez personne voir d'où vous sortez avant d'être en nombre derrière. Si vous perdez le quart de vos hommes, cessez l'assaut.",
+        "imprevu": "Si vous êtes en route vers la Vieille Porte, revenez sur la porte du Roi. Si la porte tient encore au soir, montez le trébuchet hors de portée d'arc et attaquez à l'aube du jour 2. Si vous trouvez la poterne gardée, tenez les rues autour d'elle et prévenez-moi, sans forcer.",
+        "compte_rendu": "Un rapport dès que la porte cède, un autre dès que vous êtes aux rues de la poterne, et un à l'aube du jour 2 quoi qu'il arrive."
+      },
+      "bataille": {
+        "id": "rhaenyra-bataille-1",
+        "nom": "Bataille 1",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "n2-hommes-d-armes-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "n2-levees-2",
+            "nom": "Levées (2)"
+          },
+          {
+            "id": "n2-hommes-d-armes-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "n2-archers-2",
+            "nom": "Archers (2)"
+          },
+          {
+            "id": "n2-archers-1",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "n2-hommes-d-armes-3",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "n2-trebuchet-1",
+            "nom": "Trébuchet"
+          },
+          {
+            "id": "n2-train-1",
+            "nom": "Train de bagages"
+          },
+          {
+            "id": "n2-levees-1",
+            "nom": "Levées (1)"
+          },
+          {
+            "id": "n2-septons-3",
+            "nom": "Septons et prêcheurs (3)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
       "transmission": null,
       "porte_ordre": null
     }

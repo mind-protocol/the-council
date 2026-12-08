@@ -16,17 +16,17 @@ const STYLE = `
 /* !important : la page stylise « #question button », qui l'emporterait sur une simple classe. */
 .voix-micro { position: absolute; right: 4px; bottom: 5px; width: 26px; height: 26px; padding: 0 !important;
   display: grid; place-items: center; border: 1px solid #b9ad92 !important; border-radius: 50% !important;
-  background: #f4ecd8 !important; color: #5a4a32 !important; cursor: pointer; line-height: 0; }
+  background: color-mix(in srgb, #f4ecd8 var(--part-jour, 100%), var(--nuit-fond, #1c1917)) !important; color: color-mix(in srgb, #5a4a32 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)) !important; cursor: pointer; line-height: 0; }
 .voix-champ > input[type="text"] + .voix-micro { bottom: 50%; transform: translateY(50%); }
-.voix-micro:hover { background: #ebdfc4 !important; }
+.voix-micro:hover { background: color-mix(in srgb, #ebdfc4 var(--part-jour, 100%), var(--nuit-fond, #1c1917)) !important; }
 .voix-micro svg { width: 14px; height: 14px; }
 .voix-micro[data-etat="ecoute"] { background: #a3182b !important; border-color: #a3182b !important; color: #fff !important;
   animation: voix-pouls 1.2s ease-in-out infinite; }
-.voix-micro[data-etat="calcul"] { background: #d9cba8 !important; cursor: progress; }
+.voix-micro[data-etat="calcul"] { background: color-mix(in srgb, #d9cba8 var(--part-jour, 100%), var(--nuit-fond, #1c1917)) !important; cursor: progress; }
 .voix-micro[data-etat="calcul"] svg { animation: voix-tourne 1s linear infinite; }
-.voix-note { display: block; margin: 2px 0 0; font-size: 12px; color: #6a5a40; min-height: 0; }
+.voix-note { display: block; margin: 2px 0 0; font-size: 12px; color: color-mix(in srgb, #6a5a40 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); min-height: 0; }
 .voix-note:empty { display: none; }
-.voix-note[data-genre="erreur"] { color: #a3182b; }
+.voix-note[data-genre="erreur"] { color: color-mix(in srgb, #a3182b var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); }
 @keyframes voix-pouls { 50% { box-shadow: 0 0 0 5px #a3182b33; } }
 @keyframes voix-tourne { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .voix-micro, .voix-micro svg { animation: none !important; } }

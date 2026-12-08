@@ -2,9 +2,9 @@
 """Les pions de la seconde partie : les icônes des types nouveaux, un index et une planche.
 
 Lancer :  python pions/generer-v2.py
-Écrit pions/v2/noirs/*.svg, pions/v2/verts/*.svg, pions/index-v2.json et pions/planche-v2.html.
+Écrit pions/v2/noirs/*.svg, pions/v2/verts/*.svg, pions/index.json et pions/planche-v2.html.
 Ne touche à RIEN de ce que generer.py écrit : il lui emprunte son cadre (`pion`), ses traits et ses couleurs,
-et pions/index-v2.json reprend ses pions tels quels avant d'y ajouter les nouveaux.
+et pions/index.json reprend ses pions tels quels avant d'y ajouter les nouveaux.
 
 Même convention que generer.py : une icône tient dans une boîte 64 × 64 et reçoit
   I = l'encre principale, A = l'accent du camp, F = le fond du pion.
@@ -169,6 +169,18 @@ def i_tour_de_siege(I, A, F):
             + rond(20, 54, 5.5, A) + rond(44, 54, 5.5, A) + rond(20, 54, 1.8, F) + rond(44, 54, 1.8, F))
 
 
+def i_trebuchet(I, A, F):
+    # le chevalet, la verge levée, le contrepoids au bout court, la fronde et sa pierre
+    return (trait("M9 55 H55", I, 3.4)
+            + trait("M21 55 L32 26 L43 55", I, 3)
+            + trait("M26.5 41 H37.5", I, 2)
+            + trait("M13 44 L53 8", I, 3.4)
+            + plein("M6 42 h14 v12 h-14 Z", A)
+            + trait("M53 8 L58 19", A, 1.5)
+            + rond(58, 22, 3.8, I)
+            + rond(32, 26.5, 2.6, F))
+
+
 def i_mantelets(I, A, F):
     # le grand pavois de planches, calé, les traits plantés dedans
     return (plein("M12 12 L42 6 L48 48 L18 55 Z", I)
@@ -211,6 +223,16 @@ def i_messagers(I, A, F):
             + trait("M22 46 L34 34 M56 46 L44 34", F, 1.4)
             + rond(39, 39, 6.2, A) + rond(39, 39, 2.2, F)
             + trait("M3 22 H16 M7 31 H16 M3 40 H16", A, 3))
+
+
+def i_commandant(I, A, F):
+    # la bannière de bataille et le bâton de commandement
+    return (trait("M16 6 V58", I, 3)
+            + rond(16, 5, 3, OR)
+            + plein("M18 9 H52 L43 20 L52 31 H18 Z", A)
+            + etoile7(31, 20, 6.5, 2.8, OR)
+            + trait("M30 54 L54 38", I, 5)
+            + trait("M30 54 L34 51.3 M50 40.7 L54 38", OR, 5))
 
 
 def i_septons(I, A, F):
@@ -311,7 +333,7 @@ def i_nef_amirale(I, A, F):
 
 # ------------------------------------------------------------------ pions
 
-# (id du type dans donnees/types-pions-v2.json, étiquette du pion, icône, forme, teinte)
+# (id du type dans donnees/types-pions.json, étiquette du pion, icône, forme, teinte)
 NOUVEAUX = [
     ("mercenaires", "Mercenaires", i_mercenaires, "carre", None),
     ("garde-juree", "Garde jurée", i_garde_juree, "carre", None),
@@ -325,10 +347,12 @@ NOUVEAUX = [
     ("guet-et-seaux", "Guet et seaux", i_guet_et_seaux, "carre", None),
     ("pyromanciens", "Pyromanciens", i_pyromanciens, "carre", None),
     ("tour-de-siege", "Tour de siège", i_tour_de_siege, "carre", None),
+    ("trebuchet", "Trébuchet", i_trebuchet, "carre", None),
     ("mantelets", "Mantelets", i_mantelets, "carre", None),
     ("scorpions-mobiles", "Scorpions mobiles", i_scorpions_mobiles, "losange", "ciel"),
     ("capitaine-de-renom", "Capitaine", i_capitaine, "rond", "gens"),
     ("messagers", "Messagers", i_messagers, "carre", None),
+    ("commandant", "Commandant", i_commandant, "carre", None),
     ("septons", "Septons", i_septons, "carre", None),
     ("eclaireurs-avances", "Écl. avancés", i_eclaireurs_avances, "carre", None),
     ("galeres", "Galères", i_galeres, "carre", None),
@@ -343,13 +367,13 @@ FAMILLES = (("troupes", "Troupes"), ("defenses", "Défenses"), ("engins", "Engin
 
 
 def main():
-    types = json.load(open(os.path.join(os.path.dirname(ICI), "donnees", "types-pions-v2.json"), encoding="utf-8"))
+    types = json.load(open(os.path.join(os.path.dirname(ICI), "donnees", "types-pions.json"), encoding="utf-8"))
     fiche = {}
     for fam, _ in FAMILLES:
         for ident, t in types[fam].items():
             if ident != "_":
                 fiche[ident] = (fam, t)
-    ancien = json.load(open(os.path.join(ICI, "index.json"), encoding="utf-8"))
+    ancien = json.load(open(os.path.join(os.path.dirname(ICI), "archives", "pions-index-v1.json"), encoding="utf-8"))
     index = [dict(p, v2=False) for p in ancien["pions"]]
     faits = set()
     for ident, nom, fn, forme, teinte in NOUVEAUX:
@@ -370,7 +394,7 @@ def main():
     if manque:
         raise SystemExit("Sans icône : " + ", ".join(manque))
 
-    ecrire(os.path.join(ICI, "index-v2.json"), json.dumps({
+    ecrire(os.path.join(ICI, "index.json"), json.dumps({
         "_lisez_moi": "Les pions de la seconde partie : ceux de index.json repris tels quels (v2 : false), plus les types nouveaux (v2 : true, dans pions/v2/). "
                       "Engendré par generer-v2.py : ne rien écrire ici à la main.",
         "camps": ancien["camps"], "pions": index}, ensure_ascii=False, indent=1) + "\n")

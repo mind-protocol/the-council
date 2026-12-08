@@ -1,0 +1,298 @@
+{
+  "_lisez_moi": "ARBITRE SEUL. Le registre des atouts de la partie : qui possède quoi, sur quelle cible, servi ou non. Écrit par outils/atouts.mjs, tenu ensuite par l'arbitre (node outils/atouts.mjs servir | eteindre | reveler). `secret` ne sort jamais de ce fichier. Ce qu'un camp en voit : outils/atouts-vue.mjs. etat : actif | servi. `secret.dejoue` : l'atout a échoué à la mise en place et son camp l'ignore.",
+  "roles": {
+    "attaquant": "noirs",
+    "defenseur": "verts"
+  },
+  "premier_tour": 1,
+  "comptes": {
+    "noirs": {
+      "role": "attaquant",
+      "budget": 297,
+      "plafond": 30,
+      "atouts": 29,
+      "handicaps": 0,
+      "points_rendus": 0,
+      "reste_pour_l_armee": 268
+    },
+    "verts": {
+      "role": "defenseur",
+      "budget": 297,
+      "plafond": 30,
+      "atouts": 29,
+      "handicaps": 1,
+      "points_rendus": 12,
+      "reste_pour_l_armee": 280
+    }
+  },
+  "atouts": [
+    {
+      "id": "verts-contre-espionnage",
+      "atout": "contre-espionnage",
+      "nom": "Contre-espionnage",
+      "famille": "preparatifs",
+      "camp": "verts",
+      "role": "defenseur",
+      "prix": 7,
+      "quantite": 1,
+      "etat": "actif",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {},
+      "cibles": [],
+      "connu": "jamais",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "Tout jet du réseau adverse où il risque d'être découvert se fait à −2. À la mise en place, outils/atouts.mjs a jeté 1d6 en secret : sur 5 ou 6, une des intelligences achetées par l'adversaire, tirée au sort, a échoué. Son effet de départ n'a pas été appliqué et le registre la porte « déjouée » ; l'adversaire la croit en place et ne l'apprend qu'en s'en servant.",
+      "marque": {
+        "icone": "contre-espionnage",
+        "cible": "camp",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {
+        "des": {
+          "dejouer": {
+            "formule": "1d6",
+            "des": [
+              2
+            ],
+            "total": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "verts-cloches-d-alarme",
+      "atout": "cloches-d-alarme",
+      "nom": "Cloches d'alarme",
+      "famille": "preparatifs",
+      "camp": "verts",
+      "role": "defenseur",
+      "prix": 4,
+      "quantite": 1,
+      "etat": "servi",
+      "usages_restants": 0,
+      "duree": {
+        "usages": 1
+      },
+      "choix": {},
+      "cibles": [],
+      "connu": "jeu",
+      "revele": true,
+      "revele_au_tour": 2,
+      "regle": "Au premier assaut donné de nuit contre un rempart, une porte ou un quai, l'attaquant n'a aucun bonus de surprise (pas de +2 au combat, pas de −2 aux batteries surprises) et l'alarme du château est donnée aussitôt. Servi après ce premier assaut de nuit.",
+      "marque": {
+        "icone": "cloches-d-alarme",
+        "cible": "camp",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {},
+      "servi_au_tour": 2
+    },
+    {
+      "id": "verts-vhagar-rappele",
+      "atout": "vhagar-rappele",
+      "nom": "Vhagar rappelé",
+      "famille": "ciel",
+      "camp": "verts",
+      "role": "defenseur",
+      "prix": 18,
+      "quantite": 1,
+      "etat": "actif",
+      "usages_restants": 1,
+      "duree": {
+        "usages": 1
+      },
+      "choix": {},
+      "cibles": [],
+      "connu": "jeu",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.",
+      "marque": {
+        "icone": "vhagar-rappele",
+        "cible": "camp",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {
+        "tour": 9,
+        "des": {
+          "tour": {
+            "formule": "2d6",
+            "des": [
+              1,
+              5
+            ],
+            "plus": 3,
+            "total": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "noirs-porte-felee",
+      "atout": "porte-felee",
+      "nom": "Porte fêlée",
+      "famille": "intelligences",
+      "camp": "noirs",
+      "role": "attaquant",
+      "prix": 10,
+      "quantite": 1,
+      "etat": "actif",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {
+        "porte": "La porte du Roi"
+      },
+      "cibles": [
+        {
+          "genre": "porte",
+          "id": "La porte du Roi",
+          "nom": "La porte du Roi",
+          "x": 1908,
+          "y": 654,
+          "servi": false,
+          "revele": true
+        }
+      ],
+      "connu": "jeu",
+      "revele": true,
+      "revele_au_tour": 8,
+      "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+      "marque": {
+        "icone": "porte-felee",
+        "cible": "porte",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {}
+    },
+    {
+      "id": "noirs-espions-dans-la-place",
+      "atout": "espions-dans-la-place",
+      "nom": "Espions dans la place",
+      "famille": "intelligences",
+      "camp": "noirs",
+      "role": "attaquant",
+      "prix": 7,
+      "quantite": 1,
+      "etat": "actif",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {
+        "secteur": "donjon-rouge"
+      },
+      "cibles": [
+        {
+          "genre": "lieu",
+          "sorte": "secteur",
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220,
+          "servi": false,
+          "revele": false
+        }
+      ],
+      "connu": "jamais",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "À chaque tour, le camp qui a l'atout apprend le poste et l'effectif exacts d'un pion adverse présent dans ce secteur, tiré au sort (outils/atouts-info.mjs le fait et l'inscrit dans la vue). Rien si le secteur est vide. L'atout s'éteint si le secteur brûle au niveau 2 ou si le contre-espionnage adverse prend les espions.",
+      "marque": {
+        "icone": "espions-dans-la-place",
+        "cible": "lieu",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {
+        "graine": "cf6776b6d939c372",
+        "tires": {
+          "1": "dr-garde-royale-1",
+          "2": "dr-scorpions",
+          "3": "dr-garde-a",
+          "4": "dr-garde-royale-2",
+          "5": "dr-juree",
+          "6": "dr-garde-b",
+          "7": "dr-macons",
+          "8": "dr-arbaletriers",
+          "9": "dr-scorpions",
+          "10": "vhagar",
+          "11": "dr-macons",
+          "12": "dr-chasseurs"
+        },
+        "livres": [
+          "dr-garde-royale-1",
+          "dr-scorpions",
+          "dr-garde-a",
+          "dr-garde-royale-2",
+          "dr-juree",
+          "dr-garde-b",
+          "dr-macons",
+          "dr-arbaletriers",
+          "vhagar",
+          "dr-chasseurs"
+        ]
+      }
+    },
+    {
+      "id": "noirs-poterne-oubliee",
+      "atout": "poterne-oubliee",
+      "nom": "Poterne oubliée",
+      "famille": "intelligences",
+      "camp": "noirs",
+      "role": "attaquant",
+      "prix": 12,
+      "quantite": 1,
+      "etat": "actif",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {
+        "passage": "rues-poterne"
+      },
+      "cibles": [
+        {
+          "genre": "lieu",
+          "sorte": "chateau",
+          "id": "rues-poterne",
+          "nom": "Rues de la poterne",
+          "x": 3305,
+          "y": 1229,
+          "servi": false,
+          "revele": false
+        }
+      ],
+      "connu": "jeu",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+      "marque": {
+        "icone": "poterne-oubliee",
+        "cible": "lieu",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {
+        "tire_au_sort": [
+          "passage"
+        ]
+      }
+    }
+  ]
+}

@@ -78,6 +78,14 @@ def i_levees(I, A, F):
     return s + plein("M22 44 h20 v4 h-20 Z", I)
 
 
+def i_armee(I, A, F):
+    """Une armée entière (carte du royaume) : la bannière et trois écus."""
+    s = trait("M32 40 V5", I, 3) + plein("M33.5 6 h20 l-5.5 7 l5.5 7 h-20 Z", A)
+    for x in (9, 27, 45):
+        s += plein(f"M{x} 40 h10 v8 q0 6 -5 9 q-5 -3 -5 -9 Z", I)
+    return s
+
+
 def i_marins(I, A, F):
     return (f'<circle cx="32" cy="11" r="5" fill="none" stroke="{I}" stroke-width="3"/>'
             + trait("M32 16 V54", I, 4)
@@ -294,6 +302,7 @@ TROUPES = [
     ("noirs", "hommes-d-armes", "Hommes d'armes", "hommes-d-armes", i_hommes_d_armes),
     ("noirs", "archers", "Archers", "archers", i_archers),
     ("noirs", "levees", "Levées", "levees", i_levees),
+    ("noirs", "armee", "Armée", "armee", i_armee),
     ("noirs", "marins-armes", "Marins armés", "marins-armes", i_marins),
     ("noirs", "garde-de-maison", "Garde de maison", "garde-de-maison", i_garde_de_maison),
     ("noirs", "escadre", "Escadre", "escadre", i_escadre),
@@ -308,6 +317,7 @@ TROUPES = [
     ("verts", "hommes-d-armes", "Hommes d'armes", "hommes-d-armes", i_hommes_d_armes),
     ("verts", "archers", "Archers", "archers", i_archers),
     ("verts", "levees", "Levées", "levees", i_levees),
+    ("verts", "armee", "Armée", "armee", i_armee),
     ("verts", "milice-urbaine", "Milice urbaine", "milice-urbaine", i_milice),
     ("verts", "batterie-de-scorpions", "Scorpions", "batterie-de-scorpions", i_scorpions),
     ("verts", "chaine-du-port", "Chaîne du port", None, i_chaine),

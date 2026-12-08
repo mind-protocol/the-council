@@ -284,6 +284,43 @@ qu'un tour se résout, il attend. **Temps mesurés à l'essai** : 39 s pour une 
 (72 s pour trois propositions complètes), 47 s puis 26 s pour inscrire deux ordres puis en corriger un, 42 s pour une réponse de plan à haut niveau avec six gestes, 12 s pour une prise de parole spontanée (plus les 12 s de calme avant de la lancer). Chaque prise de parole est
 un appel à Claude : en mode « Conseiller », il y en a une par groupe de changements de la feuille.
 
+## Le terrain hors les murs : forêts, fermes, bourgs
+
+`node outils/terrain.mjs` (`--essai` : contrôle sans écrire) pose autour de la ville 7 forêts (dont les deux
+lisières du Bois-du-Roi, au sud de la Néra), 9 fermes le long des routes et de la rivière, et 5 bourgs sur les
+routes des portes et au bac de la rive sud. Il écrit :
+
+- `donnees/terrain.json` — **les données de jeu**. Chaque élément : `id`, `type` (`foret`, `ferme`, `bourg`),
+  `nom`, `centre`, `contour`, `secteur`, et ses attributs (couvert ; bétail et vivres ; habitants, point d'eau,
+  relais). Les chiffres sont des valeurs de départ, à régler.
+- `donnees/terrain-dessin.json` — le dessin (bois et arbres, clos et sillons, maisons), que `page/carte.js`
+  charge tout seul sur la carte de la ville ; s'il manque, la carte se dessine comme avant.
+- `donnees/reperes.json` — les 21 éléments nommés y sont ajoutés (champ `terrain`) ; les autres ne bougent pas.
+- `donnees/secteurs.json` — **un secteur de plus, `rive-sud`** (la rive sud n'en avait pas), marqué `ajoute_par` ;
+  aucun autre secteur n'est touché.
+
+Après `outils/exporter.py` (qui récrit `reperes.json`) ou `secteurs.py` (qui récrit `secteurs.json`), relancer
+`outils/terrain.mjs`, puis `python outils/fiches_terrain.py`.
+
+**Les effets de jeu** sont au chapitre 5 bis du livret (`regles/livret.md`), et en clair pour les joueurs dans
+`donnees/savoir-capitaine.md` et dans la fiche de chaque lieu (clic sur la carte) :
+
+| | Effets |
+|---|---|
+| Forêt | troupe vue seulement au contact (150 m, du sol), jamais d'un dragon en vol ; marche ÷ 2 hors route ; pas de charge de cavalerie ; tir −2 ; embuscade ; brûle bien |
+| Ferme | un dragon s'y nourrit en un tour ; vivres à réquisitionner ou à brûler ; couvert léger |
+| Bourg | abri sous les toits ; barricades comme un faubourg ; habitants et leur colère ; point d'eau (repos) ; relais de messagers |
+
+Ce qui est **calculé par les outils** : la vision (`outils/vues.mjs` : le bois cache, le bourg abrite, un bois ou
+un bourg en feu ne cache plus) et le dossier du tour (`outils/preparer.mjs` dit sur quel terrain se tient chaque
+pion ordonné, où il va, et quel bois sa marche coupe). **Tout le reste est jugé par l'arbitre** d'après le livret.
+L'état qui change en partie va dans la vérité, sous `terrain.<id>` (`feu`, `colere`, `contre`, `tenu_par`,
+`barricade`, `vivres_pris`, `betail_pris`).
+
+Pour une règle ou un outil : `creerTerrain(terrain.elements)(x, y)` (`page/geo.js`) rend les éléments dont le
+contour contient le point ; vide en rase campagne. Garde-fous de l'outil : rien dans l'eau, rien à moins de 380 m
+du rempart (la bande du défenseur reste nue), aucun bois sur une route, aucun chevauchement.
+
 ## Fin du tour, IA, MJ
 
 **Le commentateur.** Quand la partie se joue tout en IA, un commentateur parle depuis **la tribune** — la page de

@@ -4,6 +4,7 @@
 |---|---|---|
 | `ia-adverse.md` | la session qui joue un camp à la place d'un humain | mode IA seulement, **dès l'ouverture du tour**, pendant que l'humain donne ses ordres |
 | `mj.md` | la session qui arbitre | quand toutes les feuilles du tour sont rendues |
+| `commandant-rapport.md` | chaque commandant de bataille d'un camp qui commande par cavaliers | ajouté à la consigne du commandant, à la suite de `ia-adverse.md` : il écrit le champ `rapport` de sa feuille, que son cavalier porte au souverain (`outils/rapports.mjs`) |
 
 Le lanceur remplace les marques `{{…}}` : `{{camp}}`, `{{joueur}}` (le siège), `{{tour}}`, `{{rendre}}` pour l'IA ; `{{tour}}` pour le MJ.
 `{{rendre}}` vaut aujourd'hui : « écris ta feuille dans `feuille.json` à la racine de ton dossier de travail ».

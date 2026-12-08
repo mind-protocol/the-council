@@ -1,0 +1,29 @@
+{
+  "_lisez_moi": "Le barème de la composition (outils/composer.mjs). Le prix d'un pion se calcule ; rien ici ne décrit l'armée d'un camp. budget_pct : part de l'armée historique que chaque camp peut s'offrir. obligatoires : pions qu'on ne peut pas laisser (les chefs des sièges). renforts : unités génériques qu'on peut acheter en plus. Les familles « personnes » et « reseaux » sont gratuites et toujours présentes.",
+  "budget_pct": { "noirs": 85, "verts": 90 },
+  "prix": {
+    "_": "troupe : effectif/100 × (mêlée + tir/2 + qualité)/2, arrondi, 1 au moins ; +1 par engin porté. dragon : 4 × taille². escadre : 1 par nef. barques : 2. batterie : 3 par engin.",
+    "dragon_par_taille_carree": 4,
+    "escadre_par_nef": 1,
+    "barques": 2,
+    "batterie_par_engin": 3,
+    "engin_porte": 1
+  },
+  "obligatoires": ["syrax", "caraxes"],
+  "renforts": {
+    "noirs": [
+      { "type": "hommes-d-armes", "nom": "Hommes d'armes de renfort", "effectif": 400 },
+      { "type": "archers", "nom": "Archers de renfort", "effectif": 300 },
+      { "type": "levees", "nom": "Levées de renfort", "effectif": 450 },
+      { "type": "eclaireurs", "nom": "Éclaireurs de renfort", "effectif": 60 }
+    ]
+  },
+  "verts": {
+    "_": "Composition tirée à l'aveugle, jamais affichée : parmi ces types, on retire des pions au hasard jusqu'à tenir le budget, puis on bat leurs postes de départ entre eux. Les autres pions verts ne bougent pas.",
+    "types_mobiles": ["manteaux-d-or", "milice-urbaine", "garde-de-maison"]
+  },
+  "veille": {
+    "moment": "La veille de l'assaut, à la nuit tombée",
+    "situation_noirs": "Veille de l'assaut. L'armée est en place autour de Port-Réal, là où la reine l'a voulue ; la ville ne sait pas d'où viendra le coup."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "tour": 38,
+  "dernier": "9c75b58026256e412c5842a85fe8ecdc40698a6e",
+  "a_message": false,
+  "rendus": {
+    "9c75b58026256e412c5842a85fe8ecdc40698a6e": {
+      "ordres": [
+        {
+          "unite": "n2-archers-2",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3080,
+            "y": 3330
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre reçu au tour 34 : rester à couvert devant la porte des Dragons, garder le train et le grain, ne pas forcer la foule. La troupe se tient en ordre et protège le quartier, sans tir ni pillage, pour que la foule se calme et libère la voûte.",
+          "roles": "Toute la compagnie à couvert près du train ; un guet de dix hommes surveille la voûte ; les arcs restent débandés face aux habitants.",
+          "suite": {
+            "verbe": {
+              "id": "se-porter"
+            },
+            "lieu": {
+              "x": 3140,
+              "y": 2850
+            },
+            "quand": "dès que la voûte est libre",
+            "but": "Monter au châtelet de la porte des Dragons, comme la reine l'a ordonné, en passant par petits groupes à couvert."
+          },
+          "condition": "Si la foule attaque, se replier au nord en ordre, sans riposter. Si un dragon ennemi paraît, se mettre sous les toits.",
+          "arret": "Une attaque de la foule ou un ordre nouveau de la reine."
+        },
+        {
+          "unite": "n2-archers-1",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3180,
+            "y": 4200
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre reçu au tour 33 : la compagnie tient à Hauteborne, sous les toits, et se refait. Personne ne vient la rallier.",
+          "suite": {
+            "verbe": {
+              "id": "se-porter"
+            },
+            "lieu": {
+              "x": 3080,
+              "y": 3330
+            },
+            "quand": "une fois ralliée",
+            "but": "Rejoindre les Archers (2) devant la porte des Dragons, à couvert, par petits groupes."
+          },
+          "condition": "Si l'ennemi marche sur le bourg en force, se dérober au nord sans combattre."
+        }
+      ],
+      "rapport": {
+        "texte": "Ordre reçu, je l'exécute toujours. Les Archers (2) sont à couvert, 300 m au nord de la porte des Dragons, près du train et du grain : 270 hommes en ordre, avec leurs flèches, le moral bas mais tenu. Des traînards rentrent à chaque heure. La foule tient toujours la voûte ; on ne la force pas. Cela fait six heures de discipline et elle n'a pas bougé. Nous n'avons vu aucune troupe ennemie. Les Archers (1) sont toujours en déroute à Hauteborne, 240 hommes.",
+        "intention": "Tenir à couvert devant la porte et garder le train. Monter au châtelet dès que la voûte se libère.",
+        "demande": "",
+        "ordres": [
+          "n2-archers-2 Tenir — J'exécute l'ordre reçu au tour 34 : rester à couvert devant la porte des Dragons, garder le train et le grain, ne pas forcer la foule. La troupe se tient en ordre et protège le quartier, sans tir ni pillage, pour que la foule se calme et libère la voûte.",
+          "n2-archers-1 Tenir — J'exécute l'ordre reçu au tour 33 : la compagnie tient à Hauteborne, sous les toits, et se refait. Personne ne vient la rallier."
+        ]
+      }
+    }
+  }
+}

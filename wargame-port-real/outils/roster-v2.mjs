@@ -2,9 +2,9 @@
 //
 //   node outils/roster-v2.mjs
 //
-// Écrit donnees/types-pions-v2.json (les types de donnees/types-pions.json repris tels quels, plus les nouveaux)
-// et mise-en-place/catalogue-v2.json (budgets, dragons de chaque camp, obligatoires).
-// Ne touche à aucun fichier de la partie en cours : on règle ICI, puis on relance.
+// Écrit donnees/types-pions.json (les types de la première partie, gardés dans archives/types-pions-v1.json, repris
+// tels quels, plus les nouveaux) et mise-en-place/catalogue.json (le barème de la première partie, gardé dans
+// archives/catalogue-v1.json, plus budgets, rôles et dragons de chaque camp). On règle ICI, puis on relance.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,8 +13,8 @@ const RACINE = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const abs = (...p) => path.join(RACINE, ...p);
 const lire = (rel) => JSON.parse(fs.readFileSync(abs(rel), 'utf8'));
 
-const v1 = lire('donnees/types-pions.json');
-const cat1 = lire('mise-en-place/catalogue.json');
+const v1 = lire('archives/types-pions-v1.json');
+const cat1 = lire('archives/catalogue-v1.json');
 
 // Le prix de base d'une troupe, formule du catalogue : effectif/100 × (mêlée + tir/2 + qualité)/2, 1 au moins.
 const base = (t, effectif) => Math.max(1, Math.round((effectif / 100) * (t.melee + (t.tir?.force || 0) / 2 + t.qualite) / 2));
@@ -47,7 +47,7 @@ sortie._lisez_moi = [
   '`monte` / `lourd` : chevaux, chariots, engins — ne s\'embarquent que sur une nef `porte_lourd` (les cogues). `sans_passagers` : n\'embarque personne. `sans_pion` : s\'achète sans se poser sur la carte. `attache` : se pose SUR une troupe, pas sur le terrain.',
 ];
 sortie._echelles = { ...v1._echelles,
-  prix: 'points de composition ; le budget de chaque camp est dans mise-en-place/catalogue-v2.json',
+  prix: 'points de composition ; le budget de chaque camp est dans mise-en-place/catalogue.json',
   structure: "points de structure d'un engin : à 0 il est détruit",
 };
 
@@ -98,6 +98,10 @@ Object.assign(sortie.troupes, {
     'Retirent 1d3+1 points par tour à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois tours de sape au même endroit.',
     'points des portes et des murs ; brèche',
     ['saper une porte ou un mur', 'combler un fossé', 'ouvrir une brèche'], ['sans défense pendant le travail', 'le tir du rempart les arrête s\'ils n\'ont pas de mantelets']),
+  'train': troupe('Train de bagages', 60, 1, 4, 20, V(2.5, 1.5, 0.5), 1.0, 0, 0, 0, 1, 3, LES_DEUX,
+    "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+    'fin de tour : flèches et blessés (chapitre 14 ter)',
+    ["rendre leurs flèches aux archers","soigner et renvoyer les blessés légers","suivre l'armée par les routes"], ["ne se bat pas","lent, ne quitte pas les routes et les rues","une proie : sa perte prive l'armée de flèches et de soins"]),
   'macons': troupe('Maçons et charpentiers', 150, 2, 5, 20, V(3.5, 2.5, 1), 1.0, 1, 0, 0, 1, 4, ['verts'],
     'Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.',
     'points des portes ; barricade',
@@ -125,12 +129,13 @@ sortie.defenses['batterie-de-scorpions'] = { ...v1.defenses['batterie-de-scorpio
 
 sortie.engins = {
   _: "Les engins. Échelles et bélier existaient déjà comme équipement d'une troupe (echelles/ville.json) ; ils gardent ce rôle et se posent SUR une troupe.",
-  'echelles': { nom: 'Échelles', attache: 'troupe', camps: ['noirs'], prix: cat1.prix.engin_porte, capacite: 'Portées par une troupe : permettent l\'escalade d\'un rempart (à −3).', branchee_sur: 'équipement « échelles » ; escalade', aptitudes: ['escalader un rempart'], faiblesses: [] },
+  'echelles': { nom: 'Échelles', attache: 'troupe', camps: ['noirs'], prix: cat1.prix.engin_porte, capacite: 'Portées par une troupe : permettent l\'escalade d\'un rempart (à −3, trente minutes pour les dresser, perdues si l’assaut est repoussé).', branchee_sur: 'équipement « échelles » ; escalade', aptitudes: ['escalader un rempart'], faiblesses: [] },
   'belier': { nom: 'Bélier', attache: 'troupe', camps: ['noirs'], prix: cat1.prix.engin_porte, capacite: 'Porté par une troupe : enfonce une porte.', branchee_sur: 'équipement « bélier » ; points des portes', aptitudes: ['enfoncer une porte'], faiblesses: ['sous le tir du rempart (+2) sans mantelets'] },
   'mantelets': { nom: 'Mantelets', attache: 'troupe', camps: ['noirs'], prix: 1, capacite: 'Portés par une troupe : annulent le +2 du tir du rempart contre le bélier et contre les sapeurs.', branchee_sur: 'tir du rempart sur le bélier et les sapeurs', aptitudes: ['couvrir le bélier', 'couvrir les sapeurs'], faiblesses: ['brûlent', 'ralentissent la troupe qui les pousse'] },
   'tour-de-siege': { nom: 'Tour de siège', lourd: true, camps: ['noirs'], prix: 4, vitesse_kmh: { route: 0.5, ville: 0.5, assaut: 0.5 }, structure: 10, servants_par_engin: 40, protection: 4, tir: { force: 0, portee_m: 0 },
     capacite: 'Avance à 0,5 km/h ; 10 points de structure. La troupe qui l\'accompagne escalade sans le −3. Détruite par un feu de dragon.', branchee_sur: 'escalade (malus annulé) ; points de structure ; feu de dragon',
     aptitudes: ['escalade sans le −3', 'abrite la tête de colonne pendant l\'approche'], faiblesses: ['0,5 km/h', 'détruite par un feu de dragon', 'cible de tous les scorpions'] },
+  'trebuchet': {"nom": "Trébuchet", "lourd": true, "camps": ["noirs"], "prix": 6, "vitesse_kmh": {"route": 1, "ville": 0.5, "assaut": 0}, "structure": 8, "servants_par_engin": 30, "protection": 2, "tir": {"force": 0, "portee_m": 0}, "trebuchet": {"montage_h": 3, "portee_m": 450, "portee_min_m": 100}, "capacite": "Se monte en trois heures là où il est, puis tire une fois par heure de 100 à 450 m : sur une batterie de scorpions (9+ : un engin détruit), sur une porte fermée (8+ : 1d6 points ; à zéro, une brèche), ou sur un quartier (7+ : pots à feu). De nuit ou dans la fumée : −2. Déplacé, il est à remonter.", "branchee_sur": "ordre « bombarder » ; points des portes ; engins des batteries ; feu d'un quartier", "aptitudes": ["tire plus loin que les scorpions", "ouvre une brèche sans approcher du mur", "casse une batterie de scorpions"], "faiblesses": ["trois heures de montage", "immobile une fois monté", "sans défense : une sortie le prend", "détruit par un feu de dragon", "8 points de structure"]},
   'scorpions-mobiles': { nom: 'Batterie de scorpions mobile', lourd: true, mobile: true, camps: ['verts'], qualite: 3, moral: 6, rupture_pct: 30, vitesse_kmh: { route: 2, ville: 1.5, assaut: 0 }, servants_par_engin: 4, tir: { force: 3, portee_m: 350 }, protection: 1,
     prix_par_engin: 4, engins_type: 2, engins_min: 1, engins_max: 4,
     contre_dragon: v1.defenses['batterie-de-scorpions'].contre_dragon,
@@ -142,9 +147,13 @@ sortie.engins = {
 sortie.soutiens = {
   _: 'Sans valeur de combat : ils changent une règle, pas un rapport de forces.',
   'capitaine-de-renom': { nom: 'Capitaine de renom', attache: 'troupe', camps: LES_DEUX, prix: 4, capacite: 'Attaché à une troupe : elle a l\'initiative d\'office, +1 au moral, et il rallie les troupes amies à 200 m.', branchee_sur: 'initiative ; moral ; ralliement', aptitudes: ['initiative automatique', '+1 moral', 'rallie à 200 m'], faiblesses: ['peut être tué : la troupe teste alors son moral'] },
-  'messagers': { nom: 'Messagers montés', sans_pion: true, camps: LES_DEUX, prix: 2, capacite: 'Deux ordres par tour partent sans délai de transmission.', branchee_sur: 'délai de transmission des ordres', aptitudes: ['deux ordres par tour sans délai'], faiblesses: ['peuvent être interceptés par des éclaireurs'] },
+  'messagers': { nom: 'Messagers montés', sans_pion: true, camps: LES_DEUX, prix: 2, capacite: 'Deux cavaliers de plus à la main du souverain (camp qui commande par cavaliers) ; sinon deux ordres par tour sans délai.', branchee_sur: 'délai de transmission des ordres', aptitudes: ['deux ordres par tour sans délai'], faiblesses: ['peuvent être interceptés par des éclaireurs'] },
+  'commandant': {"nom":"Commandant de bataille","sans_pion":true,"camps":["noirs","verts"],"prix":3,"exemplaires_max":4,"capacite":"Un commandant de bataille de plus. Un camp qui commande par cavaliers range ses troupes en deux batailles sans rien payer ; chaque commandant acheté lui en permet une de plus (les troupes en trop rejoignent la bataille la plus proche).","branchee_sur":"commandement par cavaliers","aptitudes":["une bataille de plus"],"faiblesses":["sans effet pour un camp qui ne commande pas par cavaliers"]},
   'septons': { nom: 'Septons et prêcheurs', camps: LES_DEUX, prix: 3, effectif_type: 20, vitesse_kmh: { route: 4, ville: 3, assaut: 1 }, capacite: 'Font monter ou descendre la colère de leur quartier de 1d3 par tour, au choix de leur camp.', branchee_sur: 'colère des quartiers', aptitudes: ['apaiser un quartier', 'soulever un quartier'], faiblesses: ['sans défense', 'une foule déjà en émeute ne les écoute plus'] },
-  'eclaireurs-avances': { nom: 'Éclaireurs avancés', sans_pion: true, camps: LES_DEUX, prix_par_niveau: 3, niveaux_type: 1, niveaux_min: 1, niveaux_max: 3, capacite: 'Avant la partie, révèlent un pion adverse sur quatre par niveau (tirés au hasard par l\'arbitre). Trois niveaux au plus.', branchee_sur: 'brouillard de guerre : observations de départ', aptitudes: ['un pion adverse sur quatre révélé par niveau'], faiblesses: ['ne disent rien de ce qui bouge après le premier tour'] },
+  'eclaireurs-avances': {"nom":"Éclaireurs avancés","reco":"eclaireur","partout":true,"camps":LES_DEUX,"prix":2,"gratuits":1,"exemplaires_max":3,"capacite":"Avant la partie : posés n'importe où sur la carte, ils rapportent tout ce qui se tient à 1 000 m d'eux (500 m dans les murs), effectifs justes. Le premier parti est gratuit ; trois au plus.","branchee_sur":"reconnaissance d'avant la bataille (livret, chapitre 13)","aptitudes":["voient à 1 000 m dehors, 500 m dans les murs","comptent juste"],"faiblesses":["pris s'ils sont posés à portée d'un piquet adverse","ne voient pas ce qui est à bord","ne voient les troupes discrètes qu'à 250 m"]},
+  'piquets': {"nom":"Piquets","reco":"piquet","camps":LES_DEUX,"prix":2,"gratuits":1,"exemplaires_max":3,"capacite":"Avant la partie : posés dans votre zone, ils prennent tout parti d'éclaireurs adverse posé à 1 000 m d'eux (500 m dans les murs). L'éclaireur pris est tué, ou retourné avec un faux rapport. Le premier piquet est gratuit ; trois au plus.","branchee_sur":"reconnaissance d'avant la bataille (livret, chapitre 13)","aptitudes":["prennent les éclaireurs à portée","retournent un éclaireur chacun"],"faiblesses":["ne voient pas les espions","un seul éclaireur retourné par piquet"]},
+  'espion': {"nom":"Espion","reco":"espion","sans_pion":true,"camps":LES_DEUX,"prix":3,"exemplaires_max":2,"capacite":"Avant la partie : répond à une question sur un sujet (cavalerie, navires, engins de siège…). La réponse est juste et chiffrée, sans lieu. Deux au plus.","branchee_sur":"reconnaissance d'avant la bataille (livret, chapitre 13)","aptitudes":["compte ce que l'adversaire a acheté sur un sujet","voit ce qui est à bord ou dans les murs"],"faiblesses":["ne dit pas où","pris si un chasseur d'espions adverse garde ce sujet"]},
+  'chasseur-d-espions': {"nom":"Chasseur d'espions","reco":"chasseur","sans_pion":true,"camps":LES_DEUX,"prix":2,"exemplaires_max":2,"capacite":"Avant la partie : garde un sujet. Un espion adverse qui pose sa question sur ce sujet est pris : tué, ou retourné avec une fausse réponse. Deux au plus.","branchee_sur":"reconnaissance d'avant la bataille (livret, chapitre 13)","aptitudes":["prend les espions sur son sujet","retourne un espion"],"faiblesses":["ne voit pas les éclaireurs","un seul sujet gardé"]},
 };
 
 // ---------------------------------------------------------------- navires
@@ -168,8 +177,8 @@ Object.assign(sortie.navires, {
     'Débarquent sans quai : sur une grève, une berge, un banc de vase.', 'débarquement',
     ['débarquer sur une grève', 'passer le fleuve', 'porter les échelles au pied d\'un mur d\'eau'], ['à la rame seulement', 'sans défense', 'chavirent par gros temps']),
   'brulots': nef('Brûlots', 3, 6, 100, 6, 3, 10, 0, 0, LES_DEUX, 2, [2, 1, 6],
-    'Usage unique. Lancé sur la chaîne du port : 1d6+2 points de dégâts. Lancé sur des nefs à quai : 1d6 nefs brûlées.', 'chaîne du port (points) ; nefs à quai ; feu',
-    ['briser la chaîne du port', 'brûler une escadre à quai'], ['usage unique', 'le vent décide de sa route', 'coulé avant d\'arriver s\'il est vu de loin'], { sans_passagers: true }),
+    'Usage unique. Lancé sur des nefs à quai ou au mouillage : 1d6 nefs brûlées. Lancé sur un quai ou une porte de mer : le feu y prend au niveau 2.', 'nefs à quai ; feu des secteurs (chapitre 11)',
+    ['brûler une escadre à quai', 'incendier un quai ou une porte de mer'], ['usage unique', 'le vent décide de sa route', 'coulé avant d\'arriver s\'il est vu de loin'], { sans_passagers: true }),
   'boutre': nef('Boutre de contrebandiers', 3, 6, 20, 7, 5, 20, 0, 0, LES_DEUX, 2, null,
     'Discret. Passe un blocus de nuit sur 6 ou plus (2d6). Emporte une personne.', 'blocus ; fuite des personnes clés ; discrétion',
     ['passer un blocus de nuit', 'emporter une personne', 'porter un message ou un petit trésor'], ['sans défense', 'un seul'], { discret: true }),
@@ -196,7 +205,7 @@ function ecrireTypes(o) {
   });
   return s + '}\n';
 }
-fs.writeFileSync(abs('donnees/types-pions-v2.json'), ecrireTypes(rangé));
+fs.writeFileSync(abs('donnees/types-pions.json'), ecrireTypes(rangé));
 
 // ---------------------------------------------------------------- le catalogue v2
 // Les dragons des Noirs viennent de leur armée historique. Ceux des Verts ne sont PAS lus dans leur mise en place
@@ -204,25 +213,24 @@ fs.writeFileSync(abs('donnees/types-pions-v2.json'), ecrireTypes(rangé));
 const noirs = lire('mise-en-place/pions-noirs.json').pions.filter((p) => p.type === 'dragon');
 const P = cat1.prix.dragon_par_taille_carree;
 const catalogue = {
-  _lisez_moi: "Le barème de la seconde partie (page/selection.html, outils/selection-serveur.mjs). Engendré par outils/roster-v2.mjs, sauf `budget` qui se règle ici à la main et que le script reprend s'il existe. Les prix des types sont dans donnees/types-pions-v2.json. Rien ici ne décrit l'armée choisie par un camp : elle est dans mise-en-place/v2/composition-<camp>.json.",
+  ...cat1,
+  _lisez_moi: "Le barème de la seconde partie (page/selection.html, outils/selection-serveur.mjs). Engendré par outils/roster-v2.mjs, sauf `budget` qui se règle ici à la main et que le script reprend s'il existe. Les prix des types sont dans donnees/types-pions.json. Rien ici ne décrit l'armée choisie par un camp : elle est dans mise-en-place/v2/composition-<camp>.json.",
   budget: { _: 'en points. Départ : les budgets de la première partie (outils/composer.mjs prix).', noirs: 424, verts: 338 },
   roles: { attaquant: 'noirs', defenseur: 'verts' },
-  prix: { dragon_par_taille_carree: P },
   dragons: {
     _: 'Un dragon est unique. `obligatoire` : le chef du siège le monte, on ne peut pas le laisser. Prix : 4 × taille².',
     noirs: noirs.map((d) => ({ id: d.id, nom: d.nom, taille: d.taille, cavalier: d.cavalier, joueur: d.joueur, prix: P * d.taille ** 2, obligatoire: cat1.obligatoires.includes(d.id), depart: cat1.obligatoires.includes(d.id) ? { x: d.depart.x, y: d.depart.y } : undefined })),
-    verts: [
-      { id: 'vhagar', nom: 'Vhagar', taille: 5, cavalier: 'Aemond Targaryen', joueur: 'otto', prix: P * 25, obligatoire: false, a_confirmer: true },
-      { id: 'dreamfyre', nom: 'Dreamfyre', taille: 3, cavalier: 'Helaena Targaryen', joueur: 'otto', prix: P * 9, obligatoire: false, a_confirmer: true },
-    ],
+    // Les Verts n'achètent pas de dragon : Vhagar est un tirage secret de la mise en place (outils/tirages.mjs),
+    // Dreamfyre est à la chaîne et dépend du tirage d'Helaena. Ils restent des pions fixes de leur mise en place.
+    verts: [],
   },
   atouts: { _: 'Otages, porte fêlée, espions… À venir : la page leur garde un onglet, vide pour le moment.', noirs: [], verts: [] },
 };
-try { const ancien = lire('mise-en-place/catalogue-v2.json'); if (ancien.budget) catalogue.budget = ancien.budget; } catch { /* premier passage */ }
-fs.writeFileSync(abs('mise-en-place/catalogue-v2.json'), JSON.stringify(catalogue, null, 2) + '\n');
+try { const ancien = lire('mise-en-place/catalogue.json'); if (ancien.budget) catalogue.budget = ancien.budget; } catch { /* premier passage */ }
+fs.writeFileSync(abs('mise-en-place/catalogue.json'), JSON.stringify(catalogue, null, 2) + '\n');
 
 // ---------------------------------------------------------------- contrôle
-const relu = lire('donnees/types-pions-v2.json');
+const relu = lire('donnees/types-pions.json');
 let n = 0, neufs = 0;
 for (const [fam, liste] of Object.entries(relu)) {
   if (fam.startsWith('_')) continue;
@@ -239,5 +247,5 @@ for (const [fam, liste] of Object.entries(relu)) {
     }
   }
 }
-console.log(`${n} types écrits, dont ${neufs} nouveaux. Budgets : Noirs ${catalogue.budget.noirs}, Verts ${catalogue.budget.verts}.`);
-for (const [id, t] of Object.entries(relu.troupes)) if (t.prix != null) console.log(`  ${String(t.prix).padStart(3)}  (base ${String(t.
+console.log(`${n} types écrits, dont ${neufs} nouveaux. Budgets : Noirs ${catalogue.budget.noirs}, Verts ${catalogue.budget.verts}${catalogue.budget.fortifications?.verts ? ` moins ${catalogue.budget.fortifications.verts} de fortifications` : ''}.`);
+for (const [id, t] of Object.entries(relu.troupes)) if (t.prix != null) console.log(`  ${String(t.prix).padStart(3)}  (base ${String(t.prix_base).padStart(2)}, capacité ${t.supplement_capacite >= 0 ? '+' : ''}${t.supplement_capacite})  ${t.nom}`);

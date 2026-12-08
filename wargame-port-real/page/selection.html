@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La prise de Port-Réal — composer et placer son armée</title>
+<link rel="stylesheet" href="/page/selection.css">
+<link rel="stylesheet" href="/page/selection-conseil.css">
+<link rel="stylesheet" href="/page/selection-reco.css">
+</head>
+<body>
+
+<!-- Sans siège dans l'adresse : on choisit qui compose -->
+<div id="accueil" hidden>
+  <h1>La prise de Port-Réal</h1>
+  <p class="sous-titre">Seconde partie — chaque camp compose son armée et la place, en secret.</p>
+  <p>Quel siège prenez-vous ? L'autre camp sera tenu par l'IA.</p>
+  <nav id="liste-sieges"></nav>
+  <p id="manque" class="manque" hidden></p>
+</div>
+
+<main id="selection" hidden>
+  <header id="bandeau">
+    <div class="titre">
+      <span class="nom-partie">La prise de Port-Réal</span>
+      <span class="phase">Composition et placement</span>
+    </div>
+    <div id="siege" class="siege"></div>
+    <div id="budget" aria-live="polite">
+      <div class="chiffres"><strong id="depense">0</strong><span> / <span id="budget-total">0</span> points</span><span id="reste" class="reste"></span></div>
+      <div class="jauge" role="progressbar" aria-label="Budget dépensé" aria-valuemin="0"><span id="jauge"></span></div>
+    </div>
+    <div id="etat-sauvegarde" class="etat-sauvegarde" aria-live="polite"></div>
+    <!-- Le sceau : l'armée ne change plus ; la partie commence quand tous les camps ont scellé -->
+    <div id="sceau" hidden><span id="sceau-etat" aria-live="polite"></span><button type="button" id="sceller">Sceller l'armée</button></div>
+  </header>
+
+  <!-- Le catalogue du camp : on y prend, on y ramène pour revendre -->
+  <aside id="catalogue" aria-label="Catalogue">
+    <nav id="onglets" role="tablist" aria-label="Familles"></nav>
+    <div id="cartes" role="tabpanel"></div>
+    <!-- L'onglet Atouts : page/selection-atouts.js s'y monte (window.__selection.atouts) -->
+    <div id="onglet-atouts" role="tabpanel" hidden></div>
+    <div id="depot-vente" aria-hidden="true"><strong>Revendre</strong><span id="depot-vente-prix"></span></div>
+  </aside>
+
+  <section id="zone-carte">
+    <div id="carte"></div>
+    <div id="outils-carte">
+      <button type="button" data-zoom="1.5" title="Zoom avant" aria-label="Zoom avant">+</button>
+      <button type="button" data-zoom="0.667" title="Zoom arrière" aria-label="Zoom arrière">−</button>
+      <button type="button" id="tout-voir" title="Toute la carte de jeu">Toute la carte</button>
+      <button type="button" id="voir-ville" title="Cadrer sur la ville">La ville</button>
+    </div>
+    <div id="legende-zone"></div>
+    <div id="pose-armee" hidden><span id="pose-armee-texte"></span><button type="button" id="pose-annuler">Annuler (Échap)</button></div>
+    <div id="refus" role="status" aria-live="assertive" hidden></div>
+    <!-- Le conseil de guerre : la conversation avec le chef des armées (page/selection-conseil.js) -->
+    <section id="conseil" aria-label="Conseil de guerre" hidden></section>
+  </section>
+
+  <!-- Ce qu'on a acheté -->
+  <aside id="armee" aria-label="L'armée choisie">
+    <div class="tete-armee">
+      <h2>L'armée <small id="compte-armee"></small></h2>
+      <a id="lien-batailles" href="/page/batailles.html" onclick="this.href='/page/batailles.html'+location.search" title="Ranger vos troupes en batailles : quelles troupes sous quel chef">Batailles</a>
+      <button type="button" id="tout-revendre" title="Revendre tout ce qui peut l'être">Tout revendre</button>
+    </div>
+    <!-- La reconnaissance : prises, rapport, redéploiement (page/selection-reco.js) -->
+    <section id="reco" aria-label="Reconnaissance" hidden></section>
+    <ol id="liste-armee"></ol>
+    <p class="aide">Glissez un pion sur la carte pour l'acheter, reglissez-le pour le déplacer, ramenez-le au catalogue pour le revendre. Une troupe se pose aussi sur une nef, dans la limite de ses places.</p>
+  </aside>
+</main>
+
+<div id="fantome" hidden><img alt=""><span class="croix" aria-hidden="true">✕</span><span class="motif"></span></div>
+
+<script type="module" src="/page/selection.js"></script>
+<script type="module" src="/page/selection-conseil.js"></script>
+<script type="module" src="/page/selection-reco.js"></script>
+<script type="module" src="/page/selection-batailles.js"></script>
+</body>
+</html>

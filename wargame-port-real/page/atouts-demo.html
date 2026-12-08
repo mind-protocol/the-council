@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atouts — démonstration des marques</title>
+<style>
+  body{margin:0;background:#16181c;color:#e8e4da;font:14px/1.45 system-ui,sans-serif}
+  [hidden]{display:none!important}
+  header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 18px;border-bottom:1px solid #2c313a}
+  h1{font:600 18px Georgia,serif;margin:0}
+  header small{color:#a9a391}
+  .choix{display:inline-flex;border:1px solid #454c59;border-radius:7px;overflow:hidden}
+  .choix button{font:inherit;color:#e8e4da;background:#1d2026;border:0;padding:5px 14px;cursor:pointer}
+  .choix button[aria-pressed=true]{background:#d9a92b;color:#16181c;font-weight:600}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0;height:calc(100vh - 56px)}
+  #carte{background:#12161b;min-height:0}
+  #carte svg{width:100%;height:100%;display:block}
+  aside{border-left:1px solid #2c313a;padding:4px 14px 20px;overflow:auto}
+  #achat{padding:14px 18px 40px;overflow:auto;height:calc(100vh - 56px);box-sizing:border-box}
+  #achat .cadre{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:18px;align-items:start}
+  #achat pre{background:#1d2026;border:1px solid #2c313a;border-radius:8px;padding:10px;font-size:12px;white-space:pre-wrap;position:sticky;top:0;max-height:80vh;overflow:auto}
+  .eau{fill:#16242e}.dehors{fill:#1c2420;stroke:#2f3a33;stroke-width:6}.dedans{fill:#2a2622;stroke:#4a4338;stroke-width:5}.chateau{fill:#3a2a26}
+  .mur{fill:none;stroke:#8d8168;stroke-width:16;stroke-linejoin:round}
+  .porte rect{fill:#e8e4da;stroke:#16181c;stroke-width:5}
+  .nom-secteur{font:600 52px Georgia,serif;fill:#8f8a7b;text-anchor:middle;pointer-events:none}
+  .nom-porte{font:44px system-ui,sans-serif;fill:#cfc8b4;text-anchor:middle;pointer-events:none}
+  .pion rect,.pion circle{stroke:#101114;stroke-width:5}.pion.noirs rect,.pion.noirs circle{fill:#b3261e}.pion.verts rect,.pion.verts circle{fill:#2f6b45}.pion.observe{opacity:.75}
+  .pion text{font:36px system-ui,sans-serif;fill:#d8d2c0;pointer-events:none}
+  .designe .dedans,.designe .dehors,.designe .porte rect{cursor:crosshair}.designe .dedans:hover,.designe .dehors:hover{fill:#5a4a22}
+  #consigne{color:#ffb347}
+  @media (max-width:900px){main{grid-template-columns:1fr;height:auto}#carte{height:62vh}aside{border-left:0;border-top:1px solid #2c313a}#achat .cadre{grid-template-columns:1fr}}
+</style>
+<header>
+  <h1>Atouts — démonstration</h1>
+  <span class="choix" id="camps"><button data-camp="noirs" aria-pressed="true">Vue des Noirs</button><button data-camp="verts" aria-pressed="false">Vue des Verts</button></span>
+  <span class="choix" id="pages"><button data-page="marques" aria-pressed="true">Les marques sur la carte</button><button data-page="achat" aria-pressed="false">L'onglet d'achat</button></span>
+  <small id="consigne">Registre d'exemple, armée verte inventée. Chaque camp ne reçoit que sa vue (donnees/atouts-exemple/vue-&lt;camp&gt;.json).</small>
+</header>
+<main id="marques">
+  <div id="carte"></div>
+  <aside id="bandeau"></aside>
+</main>
+<section id="achat" hidden><div class="cadre"><div id="onglet"></div><pre id="sortie"></pre></div></section>
+<script type="module">
+import { chargerIcones, poserMarques, bandeauAtouts } from './atouts-marques.js';
+import { monterOngletAtouts } from './selection-atouts.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const el = (nom, attrs = {}, parent = null) => { const e = document.createElementNS(NS, nom); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent?.appendChild(e); return e; };
+const [carte, catalogue, icones] = await Promise.all([fetch('/donnees/secteurs.json').then((r) => r.json()), fetch('/donnees/atouts.json').then((r) => r.json()), chargerIcones()]);
+const B = [-900, 250, 5400, 3300];                      // x0, y0, x1, y1 du monde (y vers le nord)
+const K = 4.3;                                          // mètres du monde par pixel d'écran, à peu près : la taille des marques
+let attente = null;                                     // une désignation en cours sur la carte : { genre, resoudre }
+
+function dessinerCarte(donnees) {
+  const hote = document.getElementById('carte');
+  hote.innerHTML = '';
+  const svg = el('svg', { viewBox: `${B[0]} ${-B[3]} ${B[2] - B[0]} ${B[3] - B[1]}`, preserveAspectRatio: 'xMidYMid meet' }, hote);
+  const pts = (c) => c.map(([x, y]) => `${x},${-y}`).join(' ');
+  const gFond = el('g', {}, svg), gNoms = el('g', {}, svg), gPions = el('g', {}, svg), gTraits = el('g', {}, svg), gMarques = el('g', {}, svg);
+  for (const s of carte.secteurs.filter((x) => !x.dedans)) {
+    const c = el('circle', { cx: s.centre[0], cy: -s.centre[1], r: s.rayon_m || 330, class: s.nature === 'eau' ? 'eau' : 'dehors' }, gFond);
+    c.addEventListener('click', () => designe('secteur', s.id));
+  }
+  for (const s of carte.secteurs.filter((x) => x.dedans && x.contour)) {
+    const p = el('polygon', { points: pts(s.contour), class: 'dedans' + (s.nature === 'chateau' ? ' chateau' : '') }, gFond);
+    p.addEventListener('click', () => designe('secteur', s.id));
+  }
+  el('polygon', { points: pts(carte.muraille), class: 'mur' }, gFond);
+  for (const s of carte.secteurs) if (s.dedans || s.nature !== 'eau') el('text', { x: s.centre[0], y: -s.centre[1], class: 'nom-secteur' }, gNoms).textContent = s.nom.replace(/^(Le |La |Les |L')/, '');
+  for (const p of carte.portes) {
+    const g = el('g', { class: 'porte', transform: `translate(${p.x} ${-p.y})` }, gNoms);
+    el('rect', { x: -34, y: -34, width: 68, height: 68, rx: 8 }, g).addEventListener('click', () => designe('porte', p.nom));
+    el('text', { y: 92, class: 'nom-porte' }, g).textContent = p.nom.replace(/^La /, '');
+  }
+  for (const p of donnees.pions) {
+    const g = el('g', { class: `pion ${p.camp}${p.observe ? ' observe' : ''}`, transform: `translate(${p.x} ${-p.y})` }, gPions);
+    if (p.type === 'personne' || p.type === 'tresor') el('circle', { r: 36 }, g); else el('rect', { x: -38, y: -38, width: 76, height: 76, rx: 10 }, g);
+    el('title', {}, g).textContent = p.nom;
+  }
+  // ce que le module demande à la carte : un groupe tenu à un point du monde, à taille constante ; un trait pour une rue
+  const { posees, sans_place } = poserMarques({
+    marques: donnees.atouts.marques, icones,
+    poser: (x, y) => el('g', { transform: `translate(${x} ${-y}) scale(${K})` }, gMarques),
+    trait: (x1, y1, x2, y2) => el('line', { x1, y1: -y1, x2, y2: -y2, 'stroke-width': 22, style: 'stroke-width:22px;stroke-dasharray:14 34' }, gTraits),
+    pions: new Map(donnees.pions.map((p) => [p.id, p])),
+  });
+  bandeauAtouts(document.getElementById('bandeau'), donnees.atouts, icones);
+  const note = document.createElement('p');
+  note.style.cssText = 'color:#a9a391;font-size:12.5px;margin-top:14px';
+  note.textContent = `${posees.length} marques posées sur la carte, ${sans_place.length} sans place (atouts du camp, ou pion hors de vue).`;
+  document.getElementById('bandeau').appendChild(note);
+}
+function designe(genre, valeur) {
+  if (!attente || attente.genre !== genre) return;
+  const a = attente; attente = null;
+  document.getElementById('carte').classList.remove('designe');
+  a.resoudre(valeur);
+}
+
+let camp = 'noirs', page = 'marques';
+async function montrer() {
+  const donnees = await fetch(`/donnees/atouts-exemple/vue-${camp}.json`).then((r) => r.json());
+  dessinerCarte(donnees);
+  const sortie = document.getElementById('sortie');
+  monterOngletAtouts(document.getElementById('onglet'), {
+    catalogue, icones: icones.base, role: donnees.atouts.role, budget: donnees.budget, cibles: donnees.cibles,
+    designer: (genre, spec) => new Promise((ok) => {      // on repasse sur la carte, on clique, on revient à l'onglet
+      if (!['secteur', 'porte'].includes(genre)) return ok(null);
+      aller('marques'); attente = { genre, resoudre: (v) => { aller('achat'); ok(v); } };
+      document.getElementById('carte').classList.add('designe');
+      document.getElementById('consigne').textContent = `Cliquez ${genre === 'porte' ? 'une porte' : 'un secteur'} sur la carte${spec.sur > 1 ? ` (${spec.rang} sur ${spec.sur})` : ''} — ${spec.libelle}`;
+    }),
+    surChangement: (achats, c) => { sortie.textContent = `Ce que l'onglet rend (lireAchats) :\n${JSON.stringify(achats, null, 1)}\n\nComptes :\n${JSON.stringify(c, null, 1)}`; },
+  });
+}
+function aller(p) {
+  page = p;
+  document.getElementById('marques').hidden = p !== 'marques';
+  document.getElementById('achat').hidden = p !== 'achat';
+  for (const b of document.querySelectorAll('#pages button')) b.setAttribute('aria-pressed', String(b.dataset.page === p));
+}
+document.getElementById('camps').addEventListener('click', (e) => { const c = e.target.dataset.camp; if (!c) return; camp = c; for (const b of e.currentTarget.children) b.setAttribute('aria-pressed', String(b.dataset.camp === c)); montrer(); });
+document.getElementById('pages').addEventListener('click', (e) => { if (e.target.dataset.page) aller(e.target.dataset.page); });
+const q = new URLSearchParams(location.search);
+if (['noirs', 'verts'].includes(q.get('camp'))) { camp = q.get('camp'); for (const b of document.querySelectorAll('#camps button')) b.setAttribute('aria-pressed', String(b.dataset.camp === camp)); }
+await montrer();
+if (q.get('page') === 'achat') aller('achat');
+</script>
+</html>

@@ -1,0 +1,2761 @@
+{
+  "_lisez_moi": "Ce que le camp des Noirs voit et sait. forces : les pions du camp, recopiés de la vérité. observations : ce que le camp croit savoir de l'autre (certitude : confirmé | probable | douteux | rumeur ; x, y null = sans lieu). RECALCULÉ à chaque tour par outils/vues.mjs ; une observation portant \"mj\": true appartient au MJ et n'est jamais recalculée.",
+  "camp": "noirs",
+  "tour": 35,
+  "situation": "Aube. L'armée de la reine a pris ses positions pendant la nuit, hors de portée des murs. La ville est fermée ; personne ne sait encore ce que l'autre a rassemblé.",
+  "soutiens": [
+    {
+      "type": "commandant",
+      "nom": "Commandant de bataille",
+      "quantite": 1,
+      "capacite": "Un commandant de bataille de plus. Un camp qui commande par cavaliers range ses troupes en deux batailles sans rien payer ; chaque commandant acheté lui en permet une de plus (les troupes en trop rejoignent la bataille la plus proche).",
+      "joueur": "rhaenyra"
+    },
+    {
+      "type": "commandant",
+      "nom": "Commandant de bataille",
+      "quantite": 1,
+      "capacite": "Un commandant de bataille de plus. Un camp qui commande par cavaliers range ses troupes en deux batailles sans rien payer ; chaque commandant acheté lui en permet une de plus (les troupes en trop rejoignent la bataille la plus proche).",
+      "joueur": "rhaenyra"
+    }
+  ],
+  "forces": [
+    {
+      "id": "reseau-mysaria",
+      "nom": "Les gens de Mysaria",
+      "type": "reseau",
+      "joueur": "rhaenyra",
+      "chef": "Mysaria, le Ver blanc",
+      "notes": "Position donnée pour l'arbitre seulement. Jamais posé sur la carte des Verts.",
+      "secteur": "visenya",
+      "lieu": "dans la ville, autour de la place des Entrepôts",
+      "posture": "ont fouillé Visenya sans rien apprendre de sûr ; repartent vers le marché aux poissons",
+      "a_bord_de": null,
+      "x": 1781,
+      "y": 1329
+    },
+    {
+      "id": "syrax",
+      "nom": "Syrax",
+      "type": "dragon",
+      "joueur": "rhaenyra",
+      "cavalier": "Rhaenyra Targaryen",
+      "taille": 3,
+      "feu": 3,
+      "endurance": 3,
+      "experience": 1,
+      "blessures": 0,
+      "notes": "Grande et bien nourrie, jamais menée au combat. La reine est dessus : sa perte finit la partie.",
+      "endurance_max": 3,
+      "secteur": "marche-poissons",
+      "lieu": "Le port et ses hangars — 200 m au sud-ouest de : Le bureau du maître de port",
+      "posture": "en vol, haut au-dessus du marché aux poissons, la reine en selle, après une passe basse sans flamme sur les Fours-Bas",
+      "a_bord_de": null,
+      "repos_tours": 0,
+      "x": 3450,
+      "y": 880
+    },
+    {
+      "id": "caraxes",
+      "nom": "Caraxès",
+      "type": "dragon",
+      "joueur": "daemon",
+      "cavalier": "Daemon Targaryen",
+      "taille": 3,
+      "feu": 3,
+      "endurance": 3,
+      "experience": 5,
+      "blessures": 1,
+      "notes": "Le Ver de sang : maigre, vif, rompu à la guerre. Le meilleur couple cavalier-dragon du plateau.",
+      "endurance_max": 3,
+      "secteur": "rue-fer",
+      "lieu": "Le quai royal — Le quai royal",
+      "posture": "en vol haut, reconnaissance sans flamme au-dessus du train vert de la rue de Fer",
+      "a_bord_de": null,
+      "repos_tours": 0,
+      "x": 3800,
+      "y": 1800,
+      "nouvelles_du_tour": 35
+    },
+    {
+      "id": "fumee-des-mers",
+      "nom": "Fumée-des-Mers",
+      "type": "dragon",
+      "joueur": "rhaenyra",
+      "cavalier": "Addam Velaryon",
+      "taille": 2,
+      "feu": 1,
+      "endurance": 3,
+      "experience": 2,
+      "blessures": 1,
+      "notes": "Petit, rapide, endurant. Semence : loyauté tirée en secret.",
+      "endurance_max": 3,
+      "secteur": "embouchure",
+      "lieu": "L'embouchure de la Néra — 600 m à l'est de : Le quai aux poissons",
+      "posture": "en vol au-dessus de la flotte, à l'embouchure",
+      "a_bord_de": null,
+      "repos_tours": 0,
+      "x": 5356,
+      "y": -325
+    },
+    {
+      "id": "flotte-escadre",
+      "nom": "Escadre de nefs de guerre",
+      "type": "escadre",
+      "joueur": "rhaenyra",
+      "nefs": 10,
+      "secteur": "embouchure",
+      "lieu": "Le port et ses hangars — 200 m au nord-est de : Le mole au grain",
+      "posture": "bloque la rade",
+      "a_bord_de": null,
+      "moral": 7,
+      "nefs_depart": 10,
+      "x": 4700,
+      "y": 350,
+      "nouvelles_du_tour": 1,
+      "nouvelles": "d'après le rapport de le capitaine des Escadre de nefs de guerre, au tour 1"
+    },
+    {
+      "id": "flotte-cogues",
+      "nom": "Cogues de transport",
+      "type": "cogues",
+      "joueur": "rhaenyra",
+      "nefs": 4,
+      "notes": "Portent ce que les autres nefs ne portent pas : chevaux, chariots, engins, trésor. 250 hommes par nef.",
+      "x": 3600,
+      "y": 200,
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 80 m au nord de : Le mole au grain",
+      "posture": "en panne",
+      "a_bord_de": null,
+      "moral": 5,
+      "nefs_depart": 4,
+      "nouvelles_du_tour": 1,
+      "nouvelles": "d'après le rapport de le capitaine des Escadre de nefs de guerre, au tour 1"
+    },
+    {
+      "id": "flotte-galeres",
+      "nom": "Galères de guerre",
+      "type": "galeres",
+      "joueur": "rhaenyra",
+      "nefs": 4,
+      "notes": "Éperon : +2 en combat naval. Indépendantes du vent : elles vont à la rame aussi vite par calme plat ou vent contraire.",
+      "secteur": "embouchure",
+      "lieu": "Le port et ses hangars — 250 m à l'ouest de : Le mole des marchands",
+      "posture": "bloque la rade",
+      "a_bord_de": null,
+      "moral": 7,
+      "nefs_depart": 4,
+      "x": 4820,
+      "y": 300,
+      "nouvelles_du_tour": 1,
+      "nouvelles": "d'après le rapport de le capitaine des Escadre de nefs de guerre, au tour 1"
+    },
+    {
+      "id": "flotte-scorpions",
+      "nom": "Nefs à scorpions",
+      "type": "nefs-a-scorpions",
+      "joueur": "rhaenyra",
+      "nefs": 2,
+      "notes": "Tir 3 à 350 m. Tirent sur un dragon qui vole bas, à −1.",
+      "secteur": "embouchure",
+      "lieu": "Le port et ses hangars — 300 m à l'est de : Le mole au grain",
+      "posture": "bloque la rade, guette le ciel",
+      "a_bord_de": null,
+      "moral": 7,
+      "nefs_depart": 2,
+      "x": 4600,
+      "y": 300,
+      "nouvelles_du_tour": 1,
+      "nouvelles": "d'après le rapport de le capitaine des Escadre de nefs de guerre, au tour 1"
+    },
+    {
+      "id": "gadoue-belier",
+      "nom": "Hommes d'armes (1)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "chef": "un capitaine de renom",
+      "capitaine_de_renom": true,
+      "effectif": 314,
+      "equipements": [
+        "bélier",
+        "mantelets"
+      ],
+      "effectif_depart": 400,
+      "secteur": "donjon-rouge",
+      "lieu": "Le marché aux poissons — Maegor",
+      "posture": "164 tiennent Maegor et l'entrée du passage ; 150 à la porte de la Gadoue, dont cinquante ont distribué du grain au marché aux poissons",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 5,
+      "etat": "ébranlé",
+      "postes": [
+        {
+          "lieu": "maegor",
+          "effectif": 164
+        },
+        {
+          "lieu": "gadoue",
+          "effectif": 150
+        }
+      ],
+      "morts": 51,
+      "x": 3527,
+      "y": 1147,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "gadoue-garde",
+      "nom": "Garde de maison",
+      "type": "garde-de-maison",
+      "joueur": "rhaenyra",
+      "effectif": 115,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le marché aux poissons — Maegor",
+      "posture": "tient la tête du Pont-levis de Maegor",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 5,
+      "etat": "ébranlé",
+      "fleches": 1,
+      "postes": [
+        {
+          "lieu": "maegor",
+          "effectif": 115
+        }
+      ],
+      "morts": 56,
+      "x": 3677,
+      "y": 1190,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "gadoue-hda2",
+      "nom": "Hommes d'armes (2)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 307,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 400,
+      "secteur": "porte-gadoue",
+      "lieu": "Le Crochet",
+      "posture": "en déroute, se rallient à la place des Entrepôts près du train",
+      "a_bord_de": null,
+      "moral": 3,
+      "fatigue": 5,
+      "etat": "en déroute",
+      "postes": [
+        {
+          "lieu": "pied-sud",
+          "effectif": 307
+        }
+      ],
+      "morts": 58,
+      "x": 3321,
+      "y": 745
+    },
+    {
+      "id": "gadoue-train",
+      "nom": "Train de bagages",
+      "type": "train",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La place des Entrepôts",
+      "posture": "derrière la porte, à la place des Entrepôts",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "rations": 14700,
+      "x": 3300,
+      "y": 662
+    },
+    {
+      "id": "gadoue-arbal",
+      "nom": "Arbalétriers",
+      "type": "arbaletriers",
+      "joueur": "rhaenyra",
+      "effectif": 172,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le marché aux poissons — Maegor",
+      "posture": "sur la Courtine sud",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 5,
+      "etat": "en ordre",
+      "fleches": 1,
+      "postes": [
+        {
+          "lieu": "maegor",
+          "effectif": 172
+        }
+      ],
+      "morts": 21,
+      "x": 3456,
+      "y": 1217,
+      "formation": {
+        "id": "ligne",
+        "rang": "tir"
+      }
+    },
+    {
+      "id": "gadoue-marins",
+      "nom": "Marins armés",
+      "type": "marins-armes",
+      "joueur": "rhaenyra",
+      "effectif": 248,
+      "effectif_depart": 300,
+      "secteur": "donjon-rouge",
+      "lieu": "Le marché aux poissons — Maegor",
+      "posture": "tiennent la tête du Pont-levis de Maegor",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 5,
+      "etat": "en ordre",
+      "fleches": 1,
+      "postes": [
+        {
+          "lieu": "maegor",
+          "effectif": 248
+        }
+      ],
+      "morts": 41,
+      "x": 3612,
+      "y": 1147,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "fer-belier",
+      "nom": "Hommes d'armes (3)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 255,
+      "equipements": [
+        "bélier",
+        "mantelets"
+      ],
+      "effectif_depart": 400,
+      "secteur": "porte-gadoue",
+      "lieu": "Le Crochet",
+      "posture": "en déroute, se rallient à la place des Entrepôts près du train",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 2,
+      "etat": "en déroute",
+      "morts": 75,
+      "postes": [
+        {
+          "lieu": "gadoue",
+          "effectif": 255
+        }
+      ],
+      "x": 3360,
+      "y": 700
+    },
+    {
+      "id": "fer-levees",
+      "nom": "Levées (1)",
+      "type": "levees",
+      "joueur": "rhaenyra",
+      "effectif": 308,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 450,
+      "secteur": "quai-royal",
+      "lieu": "Le faubourg de Rosby — 300 m au nord-est de : La porte de Fer",
+      "posture": "en déroute, sortis du faubourg de Rosby en flammes vers le quai royal",
+      "a_bord_de": null,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "moral": 2,
+      "fatigue": 0,
+      "etat": "en déroute",
+      "fleches": 11,
+      "morts": 33,
+      "x": 4561,
+      "y": 1089,
+      "nouvelles_du_tour": 34,
+      "nouvelles": "d'après le rapport de le capitaine des Levées (1), au tour 34"
+    },
+    {
+      "id": "fer-archers",
+      "nom": "Archers (1)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 300,
+      "effectif_depart": 300,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "sur le rempart",
+      "engage": "tir",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "x": 3384,
+      "y": 612,
+      "sur_rempart": true,
+      "tour": "tours-la-porte-de-la-gadoue"
+    },
+    {
+      "id": "fer-sapeurs",
+      "nom": "Sapeurs",
+      "type": "sapeurs",
+      "joueur": "rhaenyra",
+      "effectif": 67,
+      "equipements": [
+        "mantelets"
+      ],
+      "notes": "Retirent 1d3+1 points par tour à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois tours de sape au même endroit.",
+      "effectif_depart": 100,
+      "secteur": "porte-gadoue",
+      "lieu": "Le Donjon Rouge — Pont-levis de Maegor",
+      "posture": "en déroute, se rallient à la place des Entrepôts près du train",
+      "a_bord_de": null,
+      "moral": 1,
+      "fatigue": 2,
+      "etat": "en déroute",
+      "morts": 18,
+      "postes": [
+        {
+          "lieu": "pied-sud",
+          "effectif": 67
+        }
+      ],
+      "x": 3379,
+      "y": 742
+    },
+    {
+      "id": "fer-chevaliers",
+      "nom": "Chevaliers et lances",
+      "type": "chevaliers",
+      "joueur": "rhaenyra",
+      "effectif": 134,
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le marché aux poissons — Maegor",
+      "posture": "à pied dans Maegor ; dix gardent le passage dérobé, repliés dans le passage devant une troupe verte qui a barré la sortie",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "morts": 40,
+      "revenus": 6,
+      "postes": [
+        {
+          "lieu": "maegor",
+          "effectif": 124
+        },
+        {
+          "lieu": "passage-maegor",
+          "effectif": 10
+        }
+      ],
+      "x": 3663,
+      "y": 1241,
+      "formation": {
+        "id": "ligne",
+        "rang": "aile"
+      }
+    },
+    {
+      "id": "nord-levees",
+      "nom": "Levées (2)",
+      "type": "levees",
+      "joueur": "rhaenyra",
+      "effectif": 450,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 450,
+      "secteur": "porte-vieille",
+      "lieu": "La Vieille Porte — 90 m à l'est de : La Vieille Porte",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "x": 1844,
+      "y": 2784,
+      "sur_rempart": true,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "nouvelles_du_tour": 34,
+      "nouvelles": "d'après le rapport de le capitaine des Levées, au tour 34"
+    },
+    {
+      "id": "nord-archers",
+      "nom": "Archers (2)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 300,
+      "effectif_depart": 300,
+      "x": 3300,
+      "y": 3470,
+      "secteur": "plaine-nord",
+      "lieu": "La plaine du nord — 500 m au nord de : La porte des Dragons",
+      "posture": "tient",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "nouvelles_du_tour": 34,
+      "nouvelles": "d'après le rapport de le capitaine des Levées, au tour 34"
+    },
+    {
+      "id": "nord-eclaireurs",
+      "nom": "Éclaireurs à cheval",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "secteur": "abords-vieille-porte",
+      "lieu": "en marche vers La plaine du couchant — 450 m au nord-ouest de : La porte du Lion",
+      "posture": "en marche",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "aile"
+      },
+      "x": 1624,
+      "y": 2784,
+      "nouvelles_du_tour": 34,
+      "nouvelles": "d'après le rapport de le capitaine des Levées, au tour 34"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-foule-donjon-rouge",
+      "pion": "foule-donjon-rouge",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "vu du ciel par Syrax, de haut, à la 1ᵉ minute du vol",
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 0,
+      "vu_au_tour": 32,
+      "age_heures": 8,
+      "age": "8 heures"
+    },
+    {
+      "id": "obs-vhagar",
+      "pion": "vhagar",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Vhagar",
+      "estimation": "Dragon monté — Le faubourg de Rosby",
+      "source": "vu du ciel par Syrax, de haut, à la 1ᵉ minute du vol",
+      "certitude": "douteux",
+      "x": 4750,
+      "y": 2000,
+      "secteur": "faubourg-rosby",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 0,
+      "vu_au_tour": 34,
+      "age_heures": 4,
+      "age": "4 heures"
+    },
+    {
+      "id": "obs-dreamfyre",
+      "pion": "dreamfyre",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Dreamfyre",
+      "estimation": "Dragon monté — La Fosse aux Dragons — posé, à la chaîne",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "6 jours",
+      "age_heures": 152,
+      "certitude": "confirmé",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys"
+    },
+    {
+      "id": "obs-shrykos",
+      "pion": "shrykos",
+      "pion_type": "dragon-enchaine",
+      "genre": "dragon",
+      "titre": "Shrykos",
+      "estimation": "Dragon sans cavalier, à la chaîne — La Fosse aux Dragons — à la chaîne",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "6 jours",
+      "age_heures": 152,
+      "certitude": "confirmé",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys"
+    },
+    {
+      "id": "obs-morghul",
+      "pion": "morghul",
+      "pion_type": "dragon-enchaine",
+      "genre": "dragon",
+      "titre": "Morghul",
+      "estimation": "Dragon sans cavalier, à la chaîne — La Fosse aux Dragons — à la chaîne",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "6 jours",
+      "age_heures": 152,
+      "certitude": "confirmé",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys"
+    },
+    {
+      "id": "obs-p-aegon",
+      "pion": "p-aegon",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Aegon II Targaryen",
+      "estimation": "Le roi, alité, dans les appartements royaux, avec la reine Helaena et les enfants ; une trentaine d'hommes de la Garde Royale autour d'eux. On y prépare une litière et des coffres, comme pour un départ.",
+      "source": "les gens de Mysaria, revenus du Boyau à la quatorzième heure",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 3,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge",
+      "mj": true
+    },
+    {
+      "id": "obs-p-alicent",
+      "pion": "p-alicent",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Alicent Hightower",
+      "estimation": "Personne clé — Le Donjon Rouge",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "6 jours",
+      "age_heures": 152,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-otto",
+      "pion": "p-otto",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "ser Otto Hightower",
+      "estimation": "Personne clé — Le Donjon Rouge, tour de la Main",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "6 jours",
+      "age_heures": 152,
+      "certitude": "confirmé",
+      "x": 3450,
+      "y": 1230,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-helaena",
+      "pion": "p-helaena",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Helaena Targaryen",
+      "estimation": "Personne clé — Le Donjon Rouge, appartements royaux",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "6 jours",
+      "age_heures": 152,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-jaehaera",
+      "pion": "p-jaehaera",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "la princesse Jaehaera",
+      "estimation": "Personne clé — Le Donjon Rouge, appartements royaux",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "6 jours",
+      "age_heures": 152,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-maelor",
+      "pion": "p-maelor",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "le prince Maelor",
+      "estimation": "Personne clé — Le Donjon Rouge, appartements royaux",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "6 jours",
+      "age_heures": 152,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-larys",
+      "pion": "p-larys",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "lord Larys Fort",
+      "estimation": "Personne clé : on sait qu'il existe, ni où ni combien",
+      "source": "bruits de la ville",
+      "age": "9 jours",
+      "age_heures": 224,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-p-tyland",
+      "pion": "p-tyland",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "ser Tyland Lannister",
+      "estimation": "Personne clé — Le Donjon Rouge",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "6 jours",
+      "age_heures": 152,
+      "certitude": "confirmé",
+      "x": 3430,
+      "y": 1220,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-orwyle",
+      "pion": "p-orwyle",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "le Grand Mestre Orwyle",
+      "estimation": "Personne clé — Le Donjon Rouge, roukerie",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "6 jours",
+      "age_heures": 152,
+      "certitude": "confirmé",
+      "x": 3420,
+      "y": 1235,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-tresor",
+      "pion": "p-tresor",
+      "pion_type": "tresor",
+      "genre": "lieu",
+      "titre": "Le trésor royal",
+      "estimation": "Trésor : on sait qu'il existe, ni où ni combien",
+      "source": "bruits de la ville",
+      "age": "9 jours",
+      "age_heures": 224,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v2-manteaux-d-or-1",
+      "pion": "v2-manteaux-d-or-1",
+      "pion_type": "manteaux-d-or",
+      "genre": "troupe",
+      "titre": "Manteaux d'or (Guet) (1)",
+      "estimation": "Manteaux d'or (Guet) : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 10)",
+      "age": "2 jours",
+      "age_heures": 52,
+      "vu_au_tour": 10,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v2-manteaux-d-or-2",
+      "pion": "v2-manteaux-d-or-2",
+      "pion_type": "manteaux-d-or",
+      "genre": "troupe",
+      "titre": "Manteaux d'or (Guet) (2)",
+      "estimation": "Manteaux d'or (Guet) : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 28)",
+      "age": "14 heures",
+      "age_heures": 14,
+      "vu_au_tour": 28,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v2-manteaux-d-or-3",
+      "pion": "v2-manteaux-d-or-3",
+      "pion_type": "manteaux-d-or",
+      "genre": "troupe",
+      "titre": "Manteaux d'or (Guet) (3)",
+      "estimation": "Manteaux d'or (Guet) — nombre incertain, de nuit — Le Donjon Rouge — en déroute, se rallie à la Porte de la tour de la Main",
+      "source": "vu par : Syrax",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "probable",
+      "x": 3505,
+      "y": 1349,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-v2-eclaireurs-1",
+      "pion": "v2-eclaireurs-1",
+      "pion_type": "eclaireurs",
+      "genre": "troupe",
+      "titre": "Éclaireurs à cheval",
+      "estimation": "Éclaireurs à cheval : perdu de vue",
+      "source": "rapport de Daemon Targaryen (tour 22)",
+      "age": "1 jour",
+      "age_heures": 26,
+      "vu_au_tour": 22,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v2-archers-1",
+      "pion": "v2-archers-1",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers (1)",
+      "estimation": "Archers — environ 240 hommes — Le Donjon Rouge — à la Seconde porte, couvre le Guet (4), garde ses dernières volées",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 35)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "confirmé",
+      "x": 3587,
+      "y": 1194,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-v2-coupe-jarrets-1",
+      "pion": "v2-coupe-jarrets-1",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets",
+      "estimation": "Coupe-jarrets : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 10)",
+      "age": "2 jours",
+      "age_heures": 52,
+      "vu_au_tour": 10,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v2-chasseurs-de-dragons-1",
+      "pion": "v2-chasseurs-de-dragons-1",
+      "pion_type": "chasseurs-de-dragons",
+      "genre": "troupe",
+      "titre": "Chasseurs de dragons",
+      "estimation": "Chasseurs de dragons : perdu de vue",
+      "source": "rapport de Daemon Targaryen (tour 22)",
+      "age": "1 jour",
+      "age_heures": 26,
+      "vu_au_tour": 22,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v2-train-1",
+      "pion": "v2-train-1",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages",
+      "estimation": "Train de bagages — nombre incertain, de nuit — La rue de Fer — en marche",
+      "source": "rapport de Daemon Targaryen (tour 35)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "probable",
+      "x": 3550,
+      "y": 1850,
+      "secteur": "rue-fer"
+    },
+    {
+      "id": "obs-v2-garde-juree-1",
+      "pion": "v2-garde-juree-1",
+      "pion_type": "garde-juree",
+      "genre": "troupe",
+      "titre": "Garde jurée",
+      "estimation": "Garde jurée : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 28)",
+      "age": "14 heures",
+      "age_heures": 14,
+      "vu_au_tour": 28,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v2-manteaux-d-or-4",
+      "pion": "v2-manteaux-d-or-4",
+      "pion_type": "manteaux-d-or",
+      "genre": "troupe",
+      "titre": "Manteaux d'or (Guet) (4)",
+      "estimation": "Manteaux d'or (Guet) — environ 280 hommes — Le Donjon Rouge — descendu aux caves de la tour de la Main, a barré la sortie du passage dérobé de Maegor et la tient",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 35)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "confirmé",
+      "x": 3456,
+      "y": 1293,
+      "secteur": "donjon-rouge",
+      "postes": [
+        {
+          "lieu": "caves-main",
+          "effectif": 277
+        }
+      ]
+    },
+    {
+      "id": "obs-v2-batterie-de-scorpions-1",
+      "pion": "v2-batterie-de-scorpions-1",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions (1)",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 9)",
+      "age": "2 jours",
+      "age_heures": 54,
+      "vu_au_tour": 9,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v2-batterie-de-scorpions-2",
+      "pion": "v2-batterie-de-scorpions-2",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions — Le Donjon Rouge — en batterie",
+      "source": "rapport de Daemon Targaryen (tour 35)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "probable",
+      "x": 3592,
+      "y": 1394,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-v2-batterie-de-scorpions-4",
+      "pion": "v2-batterie-de-scorpions-4",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions — Le faubourg royal — en batterie",
+      "source": "rapport de Daemon Targaryen (tour 35)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "probable",
+      "x": 3441,
+      "y": 2985,
+      "secteur": "faubourg-royal"
+    },
+    {
+      "id": "obs-v2-batterie-de-scorpions-6",
+      "pion": "v2-batterie-de-scorpions-6",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "vu du ciel par Fumée-des-Mers, de haut, à la 1ᵉ minute du vol",
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 1,
+      "vu_au_tour": 16,
+      "age_heures": 39.980000000000004,
+      "age": "1 jour"
+    },
+    {
+      "id": "obs-v2-batterie-de-scorpions-8",
+      "pion": "v2-batterie-de-scorpions-8",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "vu par : Syrax",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 26,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v2-archers-2",
+      "pion": "v2-archers-2",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers : perdu de vue",
+      "source": "vu du ciel par Syrax, de haut, à la 1ᵉ minute du vol",
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 0.5,
+      "vu_au_tour": 32,
+      "age_heures": 7.99,
+      "age": "8 heures"
+    },
+    {
+      "id": "obs-v2-archers-3",
+      "pion": "v2-archers-3",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers (3)",
+      "estimation": "Archers — environ 250 hommes — Le Donjon Rouge — au Premier bout de mur, garde ses volées",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 35)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "confirmé",
+      "x": 3674,
+      "y": 1178,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-v2-manteaux-d-or-5",
+      "pion": "v2-manteaux-d-or-5",
+      "pion_type": "manteaux-d-or",
+      "genre": "troupe",
+      "titre": "Manteaux d'or (Guet) (5)",
+      "estimation": "Manteaux d'or (Guet) — environ 240 hommes — Le Donjon Rouge — tiennent la Poterne de l'ouest",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 35)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "confirmé",
+      "x": 3379,
+      "y": 1230,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-v2-levees-1",
+      "pion": "v2-levees-1",
+      "pion_type": "levees",
+      "genre": "troupe",
+      "titre": "Levées",
+      "estimation": "Levées : perdu de vue",
+      "source": "vu du ciel par Syrax, de haut, à la 1ᵉ minute du vol",
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 0.6,
+      "vu_au_tour": 32,
+      "age_heures": 7.99,
+      "age": "8 heures"
+    },
+    {
+      "id": "obs-v2-milice-urbaine-1",
+      "pion": "v2-milice-urbaine-1",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine (1)",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "au contact : Les gens de Mysaria",
+      "age": "1 jour",
+      "age_heures": 28,
+      "vu_au_tour": 21,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v2-garde-royale-1",
+      "pion": "v2-garde-royale-1",
+      "pion_type": "garde-royale",
+      "genre": "troupe",
+      "titre": "Garde Royale et escorte",
+      "estimation": "Garde Royale et escorte : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 29)",
+      "age": "12 heures",
+      "age_heures": 12,
+      "vu_au_tour": 29,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v2-manteaux-d-or-6",
+      "pion": "v2-manteaux-d-or-6",
+      "pion_type": "manteaux-d-or",
+      "genre": "troupe",
+      "titre": "Manteaux d'or (Guet)",
+      "estimation": "Manteaux d'or (Guet) — nombre incertain, de nuit — Le Donjon Rouge — sur le rempart",
+      "source": "vu par : Syrax",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "probable",
+      "x": 3589,
+      "y": 1259,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-v2-manteaux-d-or-7",
+      "pion": "v2-manteaux-d-or-7",
+      "pion_type": "manteaux-d-or",
+      "genre": "troupe",
+      "titre": "Manteaux d'or (Guet) (7)",
+      "estimation": "Manteaux d'or (Guet) : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 25)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-v2-milice-urbaine-2",
+      "pion": "v2-milice-urbaine-2",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine — nombre incertain, de nuit — La rue de Fer — en déroute, sortie par la barbacane sous la passe du dragon, fuit par la rue de Fer",
+      "source": "rapport de Daemon Targaryen (tour 35)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "probable",
+      "x": 3600,
+      "y": 1700,
+      "secteur": "rue-fer"
+    },
+    {
+      "id": "obs-mj-boyau",
+      "genre": "renseignement",
+      "titre": "Le Boyau",
+      "estimation": "Le Boyau est libre de bout en bout jusqu'à Maegor : ni garde, ni porte fermée, et personne au château ne semble le connaître.",
+      "source": "les gens de Mysaria, revenus à la quatorzième heure",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 3,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge",
+      "mj": true
+    },
+    {
+      "id": "obs-reco-n2-espion-r3",
+      "genre": "troupe",
+      "titre": "Rapport d'espion : Scorpions et chasseurs de dragons",
+      "estimation": "3 × Batterie de scorpions (3 engins chacun) ; 1 × Batterie de scorpions mobile (2 engins) ; 1 × Nefs à scorpions (3 nefs)",
+      "source": "votre espion",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": null,
+      "certitude": "probable",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "mj": true
+    }
+  ],
+  "atouts": {
+    "camp": "noirs",
+    "role": "attaquant",
+    "compte": {
+      "role": "attaquant",
+      "budget": 297,
+      "plafond": 30,
+      "atouts": 29,
+      "handicaps": 0,
+      "points_rendus": 0,
+      "reste_pour_l_armee": 268
+    },
+    "atouts": [
+      {
+        "id": "noirs-porte-felee",
+        "atout": "porte-felee",
+        "nom": "Porte fêlée",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "role": "attaquant",
+        "prix": 10,
+        "quantite": 1,
+        "etat": "servi",
+        "usages_restants": null,
+        "duree": {
+          "permanent": true
+        },
+        "choix": {
+          "porte": "La porte de la Gadoue"
+        },
+        "cibles": [
+          {
+            "genre": "porte",
+            "id": "La porte de la Gadoue",
+            "nom": "La porte de la Gadoue",
+            "x": 3384,
+            "y": 612,
+            "servi": false,
+            "revele": true
+          }
+        ],
+        "connu": "jeu",
+        "revele": true,
+        "revele_au_tour": 2,
+        "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+        "marque": {
+          "icone": "porte-felee",
+          "cible": "porte",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "servi_au_tour": 2
+      },
+      {
+        "id": "noirs-poterne-oubliee",
+        "atout": "poterne-oubliee",
+        "nom": "Poterne oubliée",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "role": "attaquant",
+        "prix": 12,
+        "quantite": 1,
+        "etat": "actif",
+        "usages_restants": null,
+        "duree": {
+          "permanent": true
+        },
+        "choix": {
+          "passage": "boyau"
+        },
+        "cibles": [
+          {
+            "genre": "lieu",
+            "sorte": "chateau",
+            "id": "boyau",
+            "nom": "Le boyau",
+            "x": 3358,
+            "y": 1137,
+            "servi": false,
+            "revele": true
+          }
+        ],
+        "connu": "jeu",
+        "revele": true,
+        "revele_au_tour": 6,
+        "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+        "marque": {
+          "icone": "poterne-oubliee",
+          "cible": "lieu",
+          "vue_par": [
+            "acheteur"
+          ]
+        }
+      },
+      {
+        "id": "noirs-brume-sur-la-baie",
+        "atout": "brume-sur-la-baie",
+        "nom": "Brume sur la baie",
+        "famille": "ciel",
+        "camp": "noirs",
+        "role": "attaquant",
+        "prix": 7,
+        "quantite": 1,
+        "etat": "servi",
+        "usages_restants": null,
+        "duree": {
+          "tours": [
+            1,
+            2
+          ]
+        },
+        "choix": {},
+        "cibles": [],
+        "connu": "jamais",
+        "revele": false,
+        "revele_au_tour": null,
+        "regle": "Aux tours 1 et 2, les navires ne se voient qu'à 250 m (au lieu de 3 000), et toute batterie de scorpions tire à −2 sur une cible au-dessus de l'eau ou des quais. La brume gêne aussi les nefs : un tir d'appui depuis une escadre se fait à −2.",
+        "marque": {
+          "icone": "brume-sur-la-baie",
+          "cible": "camp",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "servi_au_tour": 3
+      }
+    ],
+    "adverses": [],
+    "marques": [
+      {
+        "atout": "porte-felee",
+        "entree": "noirs-porte-felee",
+        "nom": "Porte fêlée",
+        "icone": "porte-felee",
+        "camp": "noirs",
+        "a_soi": true,
+        "etat": "servi",
+        "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "porte",
+          "id": "La porte de la Gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3384,
+          "y": 612,
+          "servi": false,
+          "revele": true
+        }
+      },
+      {
+        "atout": "poterne-oubliee",
+        "entree": "noirs-poterne-oubliee",
+        "nom": "Poterne oubliée",
+        "icone": "poterne-oubliee",
+        "camp": "noirs",
+        "a_soi": true,
+        "etat": "actif",
+        "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "lieu",
+          "sorte": "chateau",
+          "id": "boyau",
+          "nom": "Le boyau",
+          "x": 3358,
+          "y": 1137,
+          "servi": false,
+          "revele": true
+        }
+      },
+      {
+        "atout": "brume-sur-la-baie",
+        "entree": "noirs-brume-sur-la-baie",
+        "nom": "Brume sur la baie",
+        "icone": "brume-sur-la-baie",
+        "camp": "noirs",
+        "a_soi": true,
+        "etat": "servi",
+        "regle": "Aux tours 1 et 2, les navires ne se voient qu'à 250 m (au lieu de 3 000), et toute batterie de scorpions tire à −2 sur une cible au-dessus de l'eau ou des quais. La brume gêne aussi les nefs : un tir d'appui depuis une escadre se fait à −2.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "camp"
+        }
+      }
+    ]
+  },
+  "chefs": {},
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "boyau",
+        "nom": "Le boyau",
+        "genre": "passage",
+        "x": 3358,
+        "y": 1137
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  },
+  "peuple": {
+    "_": "La colère des quartiers où vous avez des troupes ou que vous tenez : 0 à 6, et le camp qu'elle vise. 4–5 : troubles ; 6 : émeute. « tenu » : vous y êtes seuls, vous pouvez y distribuer du grain, proclamer, pendre vos pillards.",
+    "quartiers": [
+      {
+        "id": "porte-vieille",
+        "nom": "La Vieille Porte",
+        "colere": 1,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "porte-gadoue",
+        "nom": "La porte de la Gadoue",
+        "colere": 2,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "donjon-rouge",
+        "nom": "Le Donjon Rouge",
+        "colere": 6,
+        "contre": "noirs",
+        "etat": "émeute",
+        "tenu": false,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "abords-vieille-porte",
+        "nom": "Les abords de la Vieille Porte",
+        "colere": 2,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "quai-royal",
+        "nom": "Le quai royal",
+        "colere": 2,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "faubourg-rosby",
+        "nom": "Le faubourg de Rosby",
+        "colere": 6,
+        "contre": "verts",
+        "etat": "émeute",
+        "tenu": true,
+        "pillards_a_pendre": false
+      }
+    ]
+  },
+  "vivres": {
+    "_": "Vos vivres. Une ration nourrit un homme un jour ; le compte se fait à chaque aube. Une troupe qui ne mange pas perd du moral.",
+    "besoin_par_jour": 2093,
+    "dans_l_enceinte": 0,
+    "hors_de_l_enceinte": 2093,
+    "reserve_du_donjon": null,
+    "enceinte_coupee": null,
+    "quartiers_tenus": 2,
+    "part_gratuite_par_jour": 600,
+    "magasins": 0,
+    "rations_des_trains": 14700,
+    "jours_dans_l_enceinte": null,
+    "jours_hors_de_l_enceinte": 9,
+    "affamees": []
+  },
+  "cavaliers": {
+    "total": 2,
+    "libres": 2,
+    "en_course": [],
+    "bulles": false,
+    "en_reconnaissance": false,
+    "rapports": [
+      {
+        "id": "bulle-cav-n-30-126",
+        "course": "cav-n-30-126",
+        "remis_au_tour": 32,
+        "parti_au_tour": 30,
+        "heure_depart": "Deuxième jour, la nuit — troisième heure de la nuit",
+        "bataille": null,
+        "bataille_nom": null,
+        "commandant_nom": null,
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "quai-royal",
+          "nom": "Le quai royal",
+          "x": 4640,
+          "y": 1000
+        },
+        "ordre": "Intimider sans brûler — Le Donjon Rouge — Les cours ; but : Une passe basse et rapide, SANS UNE FLAMME, sur la masse verte entrée dans les cours par la Poterne de l'ouest (Guet et archers, plus de sept cents), pour qu'elle ne se jette pas …",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-n-31-134"
+      },
+      {
+        "id": "bulle-cav-n-31-131",
+        "course": "cav-n-31-131",
+        "remis_au_tour": 32,
+        "parti_au_tour": 31,
+        "heure_depart": "Deuxième jour, la nuit — quatrième heure de la nuit",
+        "bataille": "rhaenyra-la-colonne-de-la-gadoue",
+        "bataille_nom": "La colonne de la Gadoue",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Ma lettre de la troisième heure tient : la chambre royale se force sans feu et les royaux se prennent VIVANTS. Ce qui s'y ajoute pour l'heure qui suit : dès que le roi Aegon, la reine Helaena, leurs enfants et la reine Alicent sont à nous, ils ne restent pas dans Maegor à portée des huit cents des cours. Les chevaliers à pied les font passer par le Boyau, le roi en litière, cinquante hommes d'escorte au plus, guidés par les gens de Mysaria, jusqu'au marché aux poissons où je les attends, puis à la place des Entrepôts près du train. Maegor reste tenu par les Hommes d'armes (1) tant que la tête du Pont-levis de Maegor tient (Garde de maison et marins). Les Archers (1) sont arrivés : ils tiennent la porte de la Gadoue et son rempart, ce qui vous rend les Hommes d'armes (1) qui y restaient, sauf cent. Une troupe en ordre de la bataille distribue du grain au marché aux poissons (300 rations d — LIMITE : Pas de feu, nulle part. Pas de pillage. Nul ne blesse le roi, les reines ni les enfants. Personne dans les cours sous les scorpions ni au-delà de la Seconde porte. La porte de la Gadoue ne descend pas sous cent hommes. Le Boyau ne se montre pas : on n'y passe pas si un ennemi voit sa sortie. — DEVANT L'IMPRÉVU : Si le Guet de la Poterne de l'ouest guette la sortie du Boyau : les royaux restent dans Maegor sous bonne garde et on tient Maegor et la tête du pont ; dites-le-moi. Si la masse des cours reprend la tête du pont : Maegor tient avec les royaux, les blessés et les fuyards repassent par le Boyau, et l'Escalier de la courtine sud et la Courtine sud restent à nous. Si la Garde Royale ou Otto parle ou montre un drapeau blanc : cessez le combat de ce côté, quartier et honneurs pour la Garde, parlementaire envoyé à moi, sans rien lâcher. Si la foule se lève à l'aube : porte de la Gadoue fermée, postes tenus, repoussée sans massacre ni poursuite. — COMPTE RENDU ATTENDU : Par cavalier dès que les royaux sont pris ou que le pont change de main, au plus tard à la fin de l'heure : qui est saisi et où il est ; qui tient la tête du pont et Maegor ; ce que font les cours ; le Boyau découvert ou non ; le grain donné ; les ralliés (Hommes d'armes (2), (3), sapeurs). Je suis au-dessus du marché aux poissons.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-n-31-132"
+      },
+      {
+        "id": "bulle-rap-n-31-132",
+        "course": "rap-n-31-132",
+        "remis_au_tour": 32,
+        "parti_au_tour": 31,
+        "heure_depart": "Deuxième jour, la nuit — cinquième heure de la nuit",
+        "bataille": "rhaenyra-la-colonne-de-la-gadoue",
+        "bataille_nom": "La colonne de la Gadoue",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "commandant": {
+          "texte": "Reçu votre lettre de la quatrième heure. La chambre royale a été forcée au bélier, sans feu : elle était VIDE. Personne de saisi. Nous ne savons pas où sont passés le roi, les reines et les enfants : Maegor est fouillé en ce moment. Je suppose qu'ils sont dans la tour de la Main, ou qu'ils sont partis par un passage, mais je n'en ai rien vu. Maegor est tenu par 164 Hommes d'armes (1) et 100 chevaliers à pied ; 150 Hommes d'armes (1) restent à la porte de la Gadoue. La tête du Pont-levis de Maegor est à nous, reprise par la Garde de maison (~120, ébranlée) et les marins (~260), toujours au corps à corps. Les arbalétriers (~170) sont sur la Courtine sud avec une seule volée. Les cours n'ont pas été revues depuis deux heures ; on les y croyait à huit cents, avec le Guet de la Poterne de l'ouest. Le Boyau n'a pas été découvert à ma connaissance. Les Hommes d'armes (2) (~300), (3) (~250) et les sapeurs (~70) sont toujours en déroute, et je les envoie se rallier à la place des Entrepôts. Aucun grain n'a été donné : je n'ai pas de troupe en ordre libre au marché. Vhagar a été vu en vol au-dessus du faubourg de Rosby, après avoir brûlé les levées devant la porte de Fer. Mes hommes sont fatigués et ébranlés, et ils ont perdu un homme sur six depuis l'assaut.",
+          "intention": "Je tiens Maegor et la tête du pont sans entrer dans les cours, je finis la fouille de Maegor, et je rallie les fuyards près du train.",
+          "demande": "Les royaux ne sont pas dans Maegor : dites-moi si je garde Maegor et le pont pour un autre coup, ou si je ramène la colonne derrière la porte de la Gadoue.",
+          "ordres": [
+            "toute la bataille Tenir — J'improvise sur l'ordre reçu au tour 31, devenu sans objet : la chambre royale, forcée sans feu, était vide. On garde Maegor et la tête du Pont-levis de Maegor, qui sont la porte de nos hommes,…",
+            "fer-belier Se replier — J'exécute l'ordre de la reine (tour 30) : les Hommes d'armes (3), en déroute, se rallient à la place des Entrepôts, derrière la porte de la Gadoue, près du train, pour s'y refaire et s'y ravitail…",
+            "gadoue-hda2 Se replier — J'exécute l'ordre de la reine (tour 30) : les Hommes d'armes (2), en déroute au pied de la courtine sud, se rallient à la place des Entrepôts près du train, pour s'y refaire et redevenir une rés…"
+          ]
+        },
+        "releve": "9 troupes, 1686 hommes — Le Donjon Rouge, Le marché aux poissons, La porte de la Gadoue ; Hommes d'armes (1) (ébranlé), Garde de maison (ébranlé), Hommes d'armes (2) (en déroute), Hommes d'armes (3) (en déroute), Sapeurs (en déroute) ; 1 ennemi en vue",
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-32-135",
+            "parti_au_tour": 32,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : la chambre royale de Maegor a été forcée et elle est vide. Le roi et les siens ont été emmenés avant nous. La mission change : 1) Tenez Maegor et la tête du Pont-levis de Maegor : Maegor est le réduit du château, il reste à nous. 2) Fouillez Maegor pièce par pièce, sans feu ni pillage, pour trouver par où on les a sortis (passage, escalier dérobé, porte vers la Salle du Trône ou la tour de la Main) ; interrogez la Garde Royale prise ou blessée et les serviteurs : depuis quand, par où, vers où, en litière ou non, avec quelle escorte. 3) Rassemblez à la place des Entrepôts, près du train, les Hommes d'armes (2), (3) et les sapeurs, et laissez-les s'y refaire. 4) Une troupe en ordre distribue du grain au marché aux poissons, s'il ne l'a pas été. Tout cela sert à une chose : savoir où sont les royaux avant que le jour ne se lève. — LIMITE : Pas de feu, nulle part. Pas de pillage. Nul ne blesse un royal, ni un serviteur qui parle. Personne dans les cours sous les scorpions ni au-delà de la Seconde porte. Si vous trouvez un passage, n'y engagez pas plus de cinquante hommes et pas au-delà de sa sortie sans mon ordre. La porte de la Gadoue ne descend pas sous cent hommes avec les Archers (1). Le Boyau ne se montre pas. — DEVANT L'IMPRÉVU : Si vous apprenez où sont les royaux : ne courez pas après eux, faites-le-moi dire aussitôt, par cavalier, avec le lieu et l'escorte. Si la masse des cours se jette sur la tête du pont : tenez Maegor, l'Escalier de la courtine sud et la Courtine sud ; les fuyards repassent par le Boyau. Si la Garde Royale ou Otto parle ou montre un drapeau blanc : cessez le combat de ce côté et envoyez-moi le parlementaire au marché aux poissons. Si la foule se lève à l'aube : porte de la Gadoue fermée, postes tenus, repoussée sans massacre ni poursuite. — COMPTE RENDU ATTENDU : Par cavalier dès que vous savez par où et vers où les royaux sont partis, et au plus tard à la fin de l'heure : ce qu'a donné la fouille de Maegor, ce qu'ont dit les prisonniers, qui tient la tête du pont, ce que font les cours et le Guet de la Poterne, les ralliés, le grain donné. Je suis au marché aux poissons ou haut au-dessus."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-31-133",
+        "course": "rap-n-31-133",
+        "remis_au_tour": 32,
+        "parti_au_tour": 31,
+        "heure_depart": "Deuxième jour, la nuit — cinquième heure de la nuit",
+        "bataille": "rhaenyra-la-colonne-de-la-porte-de-fer",
+        "bataille_nom": "La colonne de la porte de Fer",
+        "commandant_nom": "le capitaine des Levées (1)",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Levées (1)",
+        "vient_de": {
+          "secteur": "quai-royal",
+          "nom": "Le quai royal",
+          "x": 4640,
+          "y": 1000
+        },
+        "commandant": {
+          "texte": "Ta lettre du tour 29 est reçue et exécutée. Les Archers (1) tiennent le rempart et les tours de la porte de la Gadoue, porte fermée. Ils sont 300, en ordre, avec 12 volées, et n'ont pas tiré. Ils ne sont pas entrés au château. Les Levées (1) sont au quai royal : environ 300 hommes, toujours en déroute, pas encore ralliées. Vhagar a été vu à l'instant au-dessus du faubourg de Rosby, qui brûle toujours. Les archers verts de Fer, perdus de vue depuis quatorze heures. Aucune sortie vue.",
+          "intention": "Les archers tiennent la Gadoue. Les Levées se reposent sous les hangars ; ralliées, et Vhagar parti, elles éteindront Rosby par l'est, hors de portée de Fer.",
+          "demande": null,
+          "ordres": [
+            "fer-levees Se reposer — J'exécute la lettre de la reine du tour 29 : les Levées (1), en déroute, se rallient à couvert sous les hangars du quai royal. Elles ne retournent pas au feu de Rosby avant d'être remises en ordr…"
+          ]
+        },
+        "releve": "2 troupes, 608 hommes — Le quai royal, La porte de la Gadoue ; Levées (1) (en déroute) ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-31-134",
+        "course": "rap-n-31-134",
+        "remis_au_tour": 32,
+        "parti_au_tour": 31,
+        "heure_depart": "Deuxième jour, la nuit — cinquième heure de la nuit",
+        "bataille": "chef-daemon",
+        "bataille_nom": "Daemon Targaryen en personne",
+        "commandant_nom": "Daemon Targaryen",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier de Daemon Targaryen",
+        "vient_de": {
+          "secteur": "quai-royal",
+          "nom": "Le quai royal",
+          "x": 4640,
+          "y": 1000
+        },
+        "commandant": {
+          "texte": "Votre ordre du tour 31 est reçu : une passe basse sur les cours, sans feu. Caraxès est revenu tenir haut le quai royal. Il a toujours une seule blessure ; Daemon est indemne. Vhagar vient de brûler nos levées devant la porte de Fer et je le vois tourner au-dessus du faubourg de Rosby. Il est probable qu'il soit seul, à un millier de pas au sud du quai. Du haut, je n'ai pas pu juger de l'effet de ma passe sur la masse verte des cours.",
+          "intention": "Je reste en garde haute au-dessus du quai royal et de l'eau, sans flamme. Je ne prends Vhagar qu'avec Syrax et Fumée-des-Mers, au-dessus de l'eau.",
+          "demande": null,
+          "ordres": [
+            "caraxes Couvrir une colonne — J'exécute la suite de l'ordre reçu au tour 31 : la passe sur les cours est faite (ou annulée), il n'y en aura pas de seconde. Je reprends la garde haute du quai royal, au-dessus de l'eau, p…"
+          ]
+        },
+        "releve": "1 troupe — Le quai royal ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-cav-n-32-135",
+        "course": "cav-n-32-135",
+        "remis_au_tour": 33,
+        "parti_au_tour": 32,
+        "heure_depart": "Deuxième jour, la nuit — cinquième heure de la nuit",
+        "bataille": "rhaenyra-la-colonne-de-la-gadoue",
+        "bataille_nom": "La colonne de la Gadoue",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : la chambre royale de Maegor a été forcée et elle est vide. Le roi et les siens ont été emmenés avant nous. La mission change : 1) Tenez Maegor et la tête du Pont-levis de Maegor : Maegor est le réduit du château, il reste à nous. 2) Fouillez Maegor pièce par pièce, sans feu ni pillage, pour trouver par où on les a sortis (passage, escalier dérobé, porte vers la Salle du Trône ou la tour de la Main) ; interrogez la Garde Royale prise ou blessée et les serviteurs : depuis quand, par où, vers où, en litière ou non, avec quelle escorte. 3) Rassemblez à la place des Entrepôts, près du train, les Hommes d'armes (2), (3) et les sapeurs, et laissez-les s'y refaire. 4) Une troupe en ordre distribue du grain au marché aux poissons, s'il ne l'a pas été. Tout cela sert à une chose : savoir où sont les royaux avant que le jour ne se lève. — LIMITE : Pas de feu, nulle part. Pas de pillage. Nul ne blesse un royal, ni un serviteur qui parle. Personne dans les cours sous les scorpions ni au-delà de la Seconde porte. Si vous trouvez un passage, n'y engagez pas plus de cinquante hommes et pas au-delà de sa sortie sans mon ordre. La porte de la Gadoue ne descend pas sous cent hommes avec les Archers (1). Le Boyau ne se montre pas. — DEVANT L'IMPRÉVU : Si vous apprenez où sont les royaux : ne courez pas après eux, faites-le-moi dire aussitôt, par cavalier, avec le lieu et l'escorte. Si la masse des cours se jette sur la tête du pont : tenez Maegor, l'Escalier de la courtine sud et la Courtine sud ; les fuyards repassent par le Boyau. Si la Garde Royale ou Otto parle ou montre un drapeau blanc : cessez le combat de ce côté et envoyez-moi le parlementaire au marché aux poissons. Si la foule se lève à l'aube : porte de la Gadoue fermée, postes tenus, repoussée sans massacre ni poursuite. — COMPTE RENDU ATTENDU : Par cavalier dès que vous savez par où et vers où les royaux sont partis, et au plus tard à la fin de l'heure : ce qu'a donné la fouille de Maegor, ce qu'ont dit les prisonniers, qui tient la tête du pont, ce que font les cours et le Guet de la Poterne, les ralliés, le grain donné. Je suis au marché aux poissons ou haut au-dessus.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-n-32-137"
+      },
+      {
+        "id": "bulle-rap-n-32-137",
+        "course": "rap-n-32-137",
+        "remis_au_tour": 33,
+        "parti_au_tour": 32,
+        "heure_depart": "Deuxième jour, la nuit — sixième heure de la nuit",
+        "bataille": "rhaenyra-la-colonne-de-la-gadoue",
+        "bataille_nom": "La colonne de la Gadoue",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "commandant": {
+          "texte": "Reçu votre lettre du tour 32, je l'exécute. Maegor est à nous : 164 hommes d'armes et les chevaliers à pied y sont. La fouille a trouvé derrière une tenture l'entrée d'un passage dérobé qui descend vers le nord, du côté de la Salle du Trône et de la tour de la Main. Je le fais suivre par cinquante chevaliers au plus, sans dépasser sa sortie. Je ne sais pas encore où il mène ni si les royaux l'ont pris, et je n'ai rien tiré de sûr des prisonniers pour l'instant. Pont-levis de Maegor : tenu côté Maegor par la Garde de maison (moins de 120, ébranlée) et les marins (250, en ordre). Courtine sud : tenue par les arbalétriers (170, en ordre). Ils n'ont plus qu'une volée chacun, comme la Garde et les marins. Porte de la Gadoue : 150 hommes d'armes. Les cours : environ 300 hommes du Guet chassés en déroute de la courtine sud ; scorpions en batterie près du Mur du nord. Guet, archers et Guet de la Poterne vus il y a six heures, sans nouvelles depuis. Vhagar a été vu en vol au-dessus de Rosby après avoir brûlé devant la porte de Fer. Ralliés : Hommes d'armes (2) (300) et (3) (250) toujours en déroute, sur la place des Entrepôts. J'y envoie les sapeurs (moins de 70). Grain du marché aux poissons pas encore donné : aucune troupe libre en ordre pour le faire. Un homme sur cinq est tombé depuis l'entrée ; tous fatigués.",
+          "intention": "Je tiens Maegor, la tête du pont et la Courtine sud. Je fais reconnaître le passage dérobé jusqu'à sa sortie, pas plus loin, et je vous écris dès que je sais où il mène. Les fuyards se refont près du train.",
+          "demande": "Si le passage mène aux royaux, faut-il les suivre avec les cinquante, ou seulement garder sa sortie et vous attendre ?",
+          "ordres": [
+            "toute la bataille Tenir — J'exécute l'ordre de la reine reçu au tour 32 : tenir Maegor, le réduit du château, et la tête du Pont-levis de Maegor, sans feu ni pillage. Fouiller Maegor pièce par pièce et interroger la Gar…",
+            "fer-chevaliers Reconnaître — J'exécute l'ordre de la reine (point 2) : la fouille a trouvé derrière une tenture un passage dérobé qui descend vers le nord. On ne le suit qu'avec cinquante chevaliers à pied au plus, à la…",
+            "fer-sapeurs Se replier — J'exécute l'ordre de la reine (point 3) : les sapeurs, en déroute au pied de la courtine sud, se replient à la place des Entrepôts. Ils s'y rallient près du train avec les Hommes d'armes (2) et…"
+          ]
+        },
+        "releve": "9 troupes, 1679 hommes — Le Donjon Rouge, La porte de la Gadoue, Le marché aux poissons ; Hommes d'armes (1) (ébranlé), Garde de maison (ébranlé), Hommes d'armes (2) (en déroute), Hommes d'armes (3) (en déroute), Sapeurs (en déroute) ; 3 ennemis en vue",
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-33-141",
+            "parti_au_tour": 33,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Réponse à votre demande : vous gardez Maegor et la tête du Pont-levis de Maegor. Maegor est le réduit du château et la Salle du Trône est à côté : on ne le rend pas. Fait nouveau : vos hommes ont trouvé derrière une tenture de Maegor l'entrée d'un passage dérobé qui descend vers le nord (le passage dérobé de Maegor). C'est très probablement par là que le roi et les siens sont sortis, en litière, cette nuit ; une litière sous escorte en capes sombres a été vue au Crochet, partant vers l'ouest par la rue de l'Acier, vers la colline de Visenya. Faites descendre dans ce passage cinquante hommes en ordre au plus (des chevaliers à pied), sans torches inutiles et sans feu, pour savoir où il débouche (caves de la tour de la Main, Salle du Trône, Crochet ou ailleurs) et s'il est gardé. Le reste tient Maegor, le pont, l'Escalier de la courtine sud et la Courtine sud. Les Hommes d'armes (2), (3) et — LIMITE : Pas de feu, nulle part. Pas de pillage. Nul ne blesse un royal ni un serviteur qui parle. Les cinquante du passage ne vont pas au-delà de sa sortie : ils regardent, ils reviennent, ils y laissent une garde de dix hommes. Personne dans les cours sous les scorpions ni au-delà de la Seconde porte. La porte de la Gadoue ne descend pas sous cent hommes avec les Archers (1). Le Boyau ne se montre pas. — DEVANT L'IMPRÉVU : Si le passage débouche dans un lieu tenu par l'ennemi en force : ne pas s'y battre, le tenir fermé de notre côté (garde à l'entrée, côté Maegor) et me le dire. Si la masse des cours se jette sur la tête du pont : tenez Maegor, l'Escalier de la courtine sud et la Courtine sud, les fuyards repassent par le Boyau. Si la foule du Donjon Rouge se lève à l'aube : porte de la Gadoue fermée, postes tenus, repoussée sans massacre ni poursuite. Si Otto, la Garde Royale ou quiconque parle sous drapeau blanc : cessez le combat de ce côté et envoyez-moi le parlementaire au marché aux poissons. — COMPTE RENDU ATTENDU : Par cavalier dès que vous savez où débouche le passage, au plus tard à la fin de l'heure : où il mène, s'il est gardé, traces de la litière ou des royaux ; ce qu'ont dit prisonniers et serviteurs ; qui tient la tête du pont ; ce que font les cours ; les ralliés. Je suis en l'air puis au marché aux poissons."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-32-138",
+        "course": "rap-n-32-138",
+        "remis_au_tour": 33,
+        "parti_au_tour": 32,
+        "heure_depart": "Deuxième jour, la nuit — sixième heure de la nuit",
+        "bataille": "rhaenyra-la-colonne-de-la-porte-de-fer",
+        "bataille_nom": "La colonne de la porte de Fer",
+        "commandant_nom": "le capitaine des Levées (1)",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Levées (1)",
+        "vient_de": {
+          "secteur": "quai-royal",
+          "nom": "Le quai royal",
+          "x": 4640,
+          "y": 1000
+        },
+        "commandant": {
+          "texte": "Ordre du tour 30 reçu, toujours en cours. Archers (1) : 300 hommes en ordre, frais, 12 volées, sur le rempart et les tours de la porte de la Gadoue, porte fermée. Ils n'ont rien eu à tirer. Levées (1) : 308 hommes sur 450, 33 morts, toujours en déroute et ébranlées, au quai royal. Rosby brûle toujours. Vhagar a été vu en vol au-dessus du faubourg de Rosby, il venait de brûler des levées devant la porte de Fer. Les archers verts de Fer ne sont plus en vue depuis le tour 24, et nous n'avons vu aucune sortie.",
+          "intention": "Les Levées se rallient sous les hangars du quai royal. Une fois en ordre, et si Vhagar a quitté le ciel, elles iront éteindre Rosby par l'est, hors de portée de la porte de Fer. Les Archers tiennent la Gadoue sans bouger.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Se reposer — J'exécute l'ordre de la reine reçu au tour 30 : les Levées (1), en déroute, se rallient sous les hangars du quai royal, à couvert de Vhagar et hors de portée de la porte de Fer ; les Arche…"
+          ]
+        },
+        "releve": "2 troupes, 608 hommes — Le quai royal, La porte de la Gadoue ; Levées (1) (en déroute) ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-32-139",
+        "course": "rap-n-32-139",
+        "remis_au_tour": 33,
+        "parti_au_tour": 32,
+        "heure_depart": "Deuxième jour, la nuit — sixième heure de la nuit",
+        "bataille": "rhaenyra-la-feinte-de-la-porte-des-dragons",
+        "bataille_nom": "La feinte de la porte des Dragons",
+        "commandant_nom": "le capitaine des Levées",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Levées",
+        "vient_de": {
+          "secteur": "porte-vieille",
+          "nom": "La Vieille Porte",
+          "x": 1830,
+          "y": 2620
+        },
+        "commandant": {
+          "texte": "Reçu votre ordre du tour 17, je l'exécute toujours. La Vieille Porte est à nous, fermée et barrée. Les levées tiennent le rempart et la voûte. Aucun ennemi en vue de ce côté. Aucune perte depuis le début, hommes frais, moral bon. Les éclaireurs, dehors à l'ouest, ne voient rien sur la route du couchant ni vers la porte du Lion : ni troupe ni dragon posé. Au dernier tour, Vhagar était en vol au-dessus du faubourg de Rosby, à l'est, après avoir brûlé des levées devant la porte de Fer (probable). La batterie du faubourg royal est toujours en place. Les archers continuent la feinte devant la porte des Dragons, hors de sa portée, sans pertes.",
+          "intention": "Je garde la Vieille Porte fermée, la feinte continue au nord, et les éclaireurs veillent le couchant. Si Vhagar vient vers l'ouest, on se met à couvert sous la voûte.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir un rempart — J'exécute l'ordre de la reine reçu au tour 17 : garder la Vieille Porte fermée pour elle, avec sa voûte, son rempart et ses abords. Ainsi la reine garde une seconde entrée dans la vi…"
+          ]
+        },
+        "releve": "3 troupes, 810 hommes — La Vieille Porte, La plaine du nord, Les abords de la Vieille Porte ; 2 ennemis en vue",
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-33-142",
+            "parti_au_tour": 33,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Mission changée pour vos Éclaireurs à cheval ; les Levées (2) et les Archers (2) restent sur leur mission. Le roi Aegon, alité, porté en litière sous une escorte en capes sombres, a quitté le Donjon Rouge cette nuit et a été vu partant vers l'ouest, vers la colline de Visenya. Il cherchera peut-être à sortir de la ville par la porte du Roi, la porte des Dieux ou la porte du Lion. Vos éclaireurs, par le dehors des murs, surveillent ces trois portes et les routes qui en partent vers le couchant et vers le sud (la rive de la Néra), et reconnaissent le pied de la colline de Visenya s'ils peuvent y passer. Il me faut savoir avant le plein jour si une litière, un convoi ou une escorte est sortie de la ville, par où et vers où. — LIMITE : Pas de feu, pas de pillage. Aucune attaque contre une porte ou un rempart tenu : personne à portée de tir des murs. Nul ne blesse le roi, les reines ni les enfants. La Vieille Porte reste à nous, fermée, avec les Levées (2). — DEVANT L'IMPRÉVU : Si une litière ou une escorte sort de la ville : la suivre à vue et me le faire dire aussitôt. Si elle est hors des murs et gardée par moins d'une quarantaine d'hommes, l'arrêter et prendre ses passagers vivants, avec égards, et les conduire à la Vieille Porte ; si elle est plus forte, la suivre seulement. Si Vhagar descend : à couvert, puis reprendre la garde. Si une troupe verte vient du couchant : prévenez-moi avant tout. — COMPTE RENDU ATTENDU : Par cavalier dès que vous voyez une litière, un convoi ou une escorte, et au plus tard à l'aube : ce qui est sorti ou non par la porte du Roi, des Dieux et du Lion ; ce qui garde ces portes ; l'état de la Vieille Porte. Je suis au-dessus du marché aux poissons."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-32-140",
+        "course": "rap-n-32-140",
+        "remis_au_tour": 33,
+        "parti_au_tour": 32,
+        "heure_depart": "Deuxième jour, la nuit — sixième heure de la nuit",
+        "bataille": "chef-daemon",
+        "bataille_nom": "Daemon Targaryen en personne",
+        "commandant_nom": "Daemon Targaryen",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier de Daemon Targaryen",
+        "vient_de": {
+          "secteur": "quai-royal",
+          "nom": "Le quai royal",
+          "x": 4640,
+          "y": 1000
+        },
+        "commandant": {
+          "texte": "Reçu votre ordre de reconnaître la rue de Fer et la porte de Fer, et je l'exécute. Je pars du quai royal. Caraxès a toujours une blessure, il vole bien. Vhagar tourne au-dessus de Rosby, à 300 m de la porte de Fer, après avoir brûlé nos levées. Depuis le quai, je n'ai vu ni litière ni escorte.",
+          "intention": "Une passe haute sur la rue de Fer. Je regarde la porte de Fer et les routes de l'est et du nord de loin, par l'ouest, pour ne pas passer sous Vhagar. Ensuite, je rentre haut au-dessus de l'eau du quai royal. Si je vois les royaux, je les suis de haut sans frapper et je vous le fais dire. Si Vhagar vient, je romps vers l'eau.",
+          "demande": null,
+          "ordres": [
+            "caraxes Reconnaître — J'exécute l'ordre de la reine reçu ce tour : une passe haute, sans flamme, sur la rue de Fer, puis en vue de la porte de Fer et des routes qui sortent vers l'est et le nord, pour repérer une litièr…"
+          ]
+        },
+        "releve": "1 troupe — Le quai royal ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-cav-n-32-136",
+        "course": "cav-n-32-136",
+        "remis_au_tour": 34,
+        "parti_au_tour": 32,
+        "heure_depart": "Deuxième jour, la nuit — cinquième heure de la nuit",
+        "bataille": null,
+        "bataille_nom": null,
+        "commandant_nom": null,
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "quai-royal",
+          "nom": "Le quai royal",
+          "x": 4640,
+          "y": 1000
+        },
+        "ordre": "reconnaitre — La rue de Fer — 60 m au sud-ouest de : La place du Petit-Septuaire ; but : Les royaux ont quitté Maegor avant que nous forcions la chambre. Une passe haute, sans flamme, sur la rue de Fer, la porte de Fer et les routes qui en…",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-n-33-145"
+      },
+      {
+        "id": "bulle-cav-n-33-141",
+        "course": "cav-n-33-141",
+        "remis_au_tour": 34,
+        "parti_au_tour": 33,
+        "heure_depart": "Deuxième jour, la nuit — sixième heure de la nuit",
+        "bataille": "rhaenyra-la-colonne-de-la-gadoue",
+        "bataille_nom": "La colonne de la Gadoue",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Réponse à votre demande : vous gardez Maegor et la tête du Pont-levis de Maegor. Maegor est le réduit du château et la Salle du Trône est à côté : on ne le rend pas. Fait nouveau : vos hommes ont trouvé derrière une tenture de Maegor l'entrée d'un passage dérobé qui descend vers le nord (le passage dérobé de Maegor). C'est très probablement par là que le roi et les siens sont sortis, en litière, cette nuit ; une litière sous escorte en capes sombres a été vue au Crochet, partant vers l'ouest par la rue de l'Acier, vers la colline de Visenya. Faites descendre dans ce passage cinquante hommes en ordre au plus (des chevaliers à pied), sans torches inutiles et sans feu, pour savoir où il débouche (caves de la tour de la Main, Salle du Trône, Crochet ou ailleurs) et s'il est gardé. Le reste tient Maegor, le pont, l'Escalier de la courtine sud et la Courtine sud. Les Hommes d'armes (2), (3) et — LIMITE : Pas de feu, nulle part. Pas de pillage. Nul ne blesse un royal ni un serviteur qui parle. Les cinquante du passage ne vont pas au-delà de sa sortie : ils regardent, ils reviennent, ils y laissent une garde de dix hommes. Personne dans les cours sous les scorpions ni au-delà de la Seconde porte. La porte de la Gadoue ne descend pas sous cent hommes avec les Archers (1). Le Boyau ne se montre pas. — DEVANT L'IMPRÉVU : Si le passage débouche dans un lieu tenu par l'ennemi en force : ne pas s'y battre, le tenir fermé de notre côté (garde à l'entrée, côté Maegor) et me le dire. Si la masse des cours se jette sur la tête du pont : tenez Maegor, l'Escalier de la courtine sud et la Courtine sud, les fuyards repassent par le Boyau. Si la foule du Donjon Rouge se lève à l'aube : porte de la Gadoue fermée, postes tenus, repoussée sans massacre ni poursuite. Si Otto, la Garde Royale ou quiconque parle sous drapeau blanc : cessez le combat de ce côté et envoyez-moi le parlementaire au marché aux poissons. — COMPTE RENDU ATTENDU : Par cavalier dès que vous savez où débouche le passage, au plus tard à la fin de l'heure : où il mène, s'il est gardé, traces de la litière ou des royaux ; ce qu'ont dit prisonniers et serviteurs ; qui tient la tête du pont ; ce que font les cours ; les ralliés. Je suis en l'air puis au marché aux poissons.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-n-33-143"
+      },
+      {
+        "id": "bulle-rap-n-33-143",
+        "course": "rap-n-33-143",
+        "remis_au_tour": 34,
+        "parti_au_tour": 33,
+        "heure_depart": "Deuxième jour, la nuit — septième heure de la nuit",
+        "bataille": "rhaenyra-la-colonne-de-la-gadoue",
+        "bataille_nom": "La colonne de la Gadoue",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "commandant": {
+          "texte": "Reçu votre lettre du tour 33, j'exécute. Cinquante chevaliers à pied descendent maintenant le passage dérobé de Maegor, sans feu ; je ne sais pas encore où il débouche, je vous le ferai dire dès leur retour. Nous tenons : Maegor (164 Hommes d'armes (1) et 84 chevaliers à pied, à l'entrée du passage) ; le Pont-levis de Maegor (Garde de maison, 115, et marins, 248, une seule volée chacun) ; la Courtine sud et son escalier (Arbalétriers, 172, une volée). 150 Hommes d'armes (1) sont à la porte de la Gadoue avec les Archers (1). Hommes d'armes (2) (environ 300), (3) (environ 250) et sapeurs (environ 70) sont encore rompus et se refont à la place des Entrepôts près du train. Tout le monde est fatigué ; un homme sur six des troupes du château est tombé depuis l'assaut. Dans les cours : le Guet (environ 300) chassé de la Courtine sud est en déroute vers le nord ; une batterie de scorpions en place près du Mur du nord. Rien vu du reste des cours ni du Guet de la Poterne depuis des heures. Vhagar a été vu au-dessus du faubourg de Rosby, après avoir brûlé les levées devant la porte de Fer. Le grain du marché aux poissons n'a toujours pas été donné : je n'ai aucune troupe en ordre pour le faire.",
+          "intention": "Tenir Maegor, le pont et la Courtine sud ; reconnaître le passage jusqu'à sa sortie sans la dépasser ; remettre en ordre les rompus près du train ; envoyer les Hommes d'armes (3) donner le grain au marché aux poissons dès qu'ils seront en ordre.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — J'exécute la lettre de la reine du tour 33 : Maegor, réduit du château à côté de la Salle du Trône, et la tête du Pont-levis de Maegor restent à nous ; la Courtine sud et son escalier aussi. Le…",
+            "fer-chevaliers Reconnaître — J'exécute la lettre de la reine du tour 33 : cinquante chevaliers à pied au plus descendent le passage dérobé de Maegor, sans feu et une seule lanterne couverte, pour savoir où il débouche (…"
+          ]
+        },
+        "releve": "9 troupes, 1672 hommes — Le Donjon Rouge, La porte de la Gadoue ; Hommes d'armes (1) (ébranlé), Garde de maison (ébranlé), Hommes d'armes (2) (en déroute), Hommes d'armes (3) (en déroute), Sapeurs (en déroute) ; 3 ennemis en vue"
+      },
+      {
+        "id": "bulle-rap-n-33-144",
+        "course": "rap-n-33-144",
+        "remis_au_tour": 34,
+        "parti_au_tour": 33,
+        "heure_depart": "Deuxième jour, la nuit — septième heure de la nuit",
+        "bataille": "rhaenyra-la-colonne-de-la-porte-de-fer",
+        "bataille_nom": "La colonne de la porte de Fer",
+        "commandant_nom": "le capitaine des Levées (1)",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Levées (1)",
+        "vient_de": {
+          "secteur": "quai-royal",
+          "nom": "Le quai royal",
+          "x": 4640,
+          "y": 1000
+        },
+        "commandant": {
+          "texte": "Ordres des tours 27 et 30 reçus, j'exécute. Les archers tiennent toujours le rempart et les tours de la porte de la Gadoue, porte fermée, au complet (300), en ordre, douze volées. Les Levées sont au quai royal, sous les hangars : environ 300 hommes, toujours en déroute, pas encore remises. Elles ont perdu un homme sur trois depuis le départ de Fer. Vhagar était encore à l'instant au-dessus du faubourg de Rosby, qui brûle toujours. On ne voit plus les archers verts de Fer depuis dix-huit heures, et aucune sortie de Fer n'a été vue.",
+          "intention": "Les archers tiennent la Gadoue. Les Levées se reposent au quai royal. Quand elles seront en ordre et que Vhagar aura quitté ce ciel, elles iront éteindre Rosby par le côté est, hors de portée de Fer.",
+          "demande": null,
+          "ordres": [
+            "fer-archers Tenir un rempart — J'exécute l'ordre de la reine reçu au tour 30 : tenir la porte de la Gadoue et son rempart, porte fermée, pour que le capitaine des Hommes d'armes puisse porter les siens au Pont-levis de…"
+          ]
+        },
+        "releve": "2 troupes, 608 hommes — Le quai royal, La porte de la Gadoue ; Levées (1) (en déroute) ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-33-145",
+        "course": "rap-n-33-145",
+        "remis_au_tour": 34,
+        "parti_au_tour": 33,
+        "heure_depart": "Deuxième jour, la nuit — septième heure de la nuit",
+        "bataille": "chef-daemon",
+        "bataille_nom": "Daemon Targaryen en personne",
+        "commandant_nom": "Daemon Targaryen",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier de Daemon Targaryen",
+        "vient_de": {
+          "secteur": "rue-fer",
+          "nom": "La rue de Fer",
+          "x": 3550,
+          "y": 1850
+        },
+        "commandant": {
+          "texte": "Reçu l'ordre du tour 33, je l'exécute. Caraxès est haut au-dessus de la rue de Fer, sans flamme, et porte toujours une blessure. Ce qu'on voit, de nuit et sans compter juste : un train de bagages vert en marche dans la rue de Fer, vers le Puits-de-Fer et le Petit-Septuaire ; une milice verte en déroute qui sort de la barbacane et fuit par la même rue ; Vhagar en vol au-dessus du faubourg de Rosby, après avoir brûlé des levées devant la porte de Fer. Je n'ai encore vu ni litière ni escorte de chevaliers. Le Guet tient le mur nord du Donjon, avec une batterie de scorpions vers le Puits-de-Fer.",
+          "intention": "Je suis ce train de haut, sans frapper, pour voir ce qu'il porte et par où il sort. S'il approche de Vhagar ou de la porte de Fer, je romps et je rentre au-dessus de l'eau du quai royal.",
+          "demande": "Si le train porte le trésor ou les royaux, je ne peux pas le prendre seul et sans feu : faut-il envoyer des troupes à pied dans la rue de Fer, ou dois-je lui barrer la route en me montrant bas ?",
+          "ordres": [
+            "caraxes Reconnaître — J'exécute l'ordre de la reine reçu au tour 33 (reconnaître la rue de Fer et les routes de sortie), et je le resserre sur ce que j'y ai trouvé : un train de bagages vert qui avance de nuit dans la r…"
+          ]
+        },
+        "releve": "1 troupe — La rue de Fer ; 6 ennemis en vue"
+      },
+      {
+        "id": "bulle-cav-n-33-142",
+        "course": "cav-n-33-142",
+        "remis_au_tour": 35,
+        "parti_au_tour": 33,
+        "heure_depart": "Deuxième jour, la nuit — sixième heure de la nuit",
+        "bataille": "rhaenyra-la-feinte-de-la-porte-des-dragons",
+        "bataille_nom": "La feinte de la porte des Dragons",
+        "commandant_nom": "le capitaine des Levées",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "porte-vieille",
+          "nom": "La Vieille Porte",
+          "x": 1830,
+          "y": 2620
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Mission changée pour vos Éclaireurs à cheval ; les Levées (2) et les Archers (2) restent sur leur mission. Le roi Aegon, alité, porté en litière sous une escorte en capes sombres, a quitté le Donjon Rouge cette nuit et a été vu partant vers l'ouest, vers la colline de Visenya. Il cherchera peut-être à sortir de la ville par la porte du Roi, la porte des Dieux ou la porte du Lion. Vos éclaireurs, par le dehors des murs, surveillent ces trois portes et les routes qui en partent vers le couchant et vers le sud (la rive de la Néra), et reconnaissent le pied de la colline de Visenya s'ils peuvent y passer. Il me faut savoir avant le plein jour si une litière, un convoi ou une escorte est sortie de la ville, par où et vers où. — LIMITE : Pas de feu, pas de pillage. Aucune attaque contre une porte ou un rempart tenu : personne à portée de tir des murs. Nul ne blesse le roi, les reines ni les enfants. La Vieille Porte reste à nous, fermée, avec les Levées (2). — DEVANT L'IMPRÉVU : Si une litière ou une escorte sort de la ville : la suivre à vue et me le faire dire aussitôt. Si elle est hors des murs et gardée par moins d'une quarantaine d'hommes, l'arrêter et prendre ses passagers vivants, avec égards, et les conduire à la Vieille Porte ; si elle est plus forte, la suivre seulement. Si Vhagar descend : à couvert, puis reprendre la garde. Si une troupe verte vient du couchant : prévenez-moi avant tout. — COMPTE RENDU ATTENDU : Par cavalier dès que vous voyez une litière, un convoi ou une escorte, et au plus tard à l'aube : ce qui est sorti ou non par la porte du Roi, des Dieux et du Lion ; ce qui garde ces portes ; l'état de la Vieille Porte. Je suis au-dessus du marché aux poissons.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-n-34-148"
+      },
+      {
+        "id": "bulle-rap-n-34-146",
+        "course": "rap-n-34-146",
+        "remis_au_tour": 35,
+        "parti_au_tour": 34,
+        "heure_depart": "Deuxième jour, la nuit — huitième heure de la nuit",
+        "bataille": "rhaenyra-la-colonne-de-la-gadoue",
+        "bataille_nom": "La colonne de la Gadoue",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "commandant": {
+          "texte": "Reçu votre lettre du tour 33, exécutée. Cinquante chevaliers à pied sont descendus sans feu dans le passage dérobé de Maegor. Il débouche dans une cave sombre ; je crois que ce sont les caves de la tour de la Main, sans en être sûr. Dix y gardent la sortie sans la passer, les quarante autres sont remontés. On ne m'a signalé là-dessous ni royal ni trace de litière. Je n'ai rien de neuf de la part des prisonniers ou des serviteurs. Postes : Maegor et l'entrée du passage, 164 Hommes d'armes (1) et 124 chevaliers ; Pont-levis de Maegor, la Garde de maison (115, ébranlée) et les marins (248) ; Courtine sud et son escalier, les arbalétriers (172) ; porte de la Gadoue, 150 Hommes d'armes (1) avec les Archers (1). Le Guet (4), à peu près 280 hommes, a tâté le pied du pont de nuit, il a trouvé la tête tenue et il est reparti à la Seconde porte. Les Archers (1) des Verts y sont aussi, à peu près 240, et les Archers (3), à peu près 250, sont au Premier bout de mur. Le Guet (3) se rallie à la Porte de la tour de la Main, près de la sortie supposée du passage. Le Guet (5), à peu près 240, tient la Poterne de l'ouest. Les scorpions sont au Mur du nord. Mes hommes au contact sont fatigués et n'ont plus qu'une volée chacun. Hommes d'armes (2), (3) et sapeurs encore en déroute, ils se rallient près du train. Le grain du marché aux poissons n'a pas encore été donné : j'en ai chargé cinquante hommes de la Gadoue.",
+          "intention": "Je tiens Maegor, la tête du pont et la Courtine sud. La sortie du passage reste gardée sans être montrée. Les troupes en déroute se refont près du train.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — J'exécute la lettre de la reine du tour 33 : tenir Maegor, réduit du château à côté de la Salle du Trône, et la tête du Pont-levis de Maegor, garder fermé de notre côté le passage dérobé mainte…"
+          ]
+        },
+        "releve": "9 troupes, 1672 hommes — Le Donjon Rouge, La porte de la Gadoue ; Hommes d'armes (1) (ébranlé), Garde de maison (ébranlé), Hommes d'armes (2) (en déroute), Hommes d'armes (3) (en déroute), Sapeurs (en déroute) ; 6 ennemis en vue"
+      },
+      {
+        "id": "bulle-rap-n-34-147",
+        "course": "rap-n-34-147",
+        "remis_au_tour": 35,
+        "parti_au_tour": 34,
+        "heure_depart": "Deuxième jour, la nuit — huitième heure de la nuit",
+        "bataille": "rhaenyra-la-colonne-de-la-porte-de-fer",
+        "bataille_nom": "La colonne de la porte de Fer",
+        "commandant_nom": "le capitaine des Levées (1)",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Levées (1)",
+        "vient_de": {
+          "secteur": "quai-royal",
+          "nom": "Le quai royal",
+          "x": 4640,
+          "y": 1000
+        },
+        "commandant": {
+          "texte": "Ordre du tour 30 toujours en cours. Archers (1) : 300 hommes, en ordre, frais, 12 volées, sur le rempart et les tours de la porte de la Gadoue, porte fermée. Levées (1) : un peu plus de 300 hommes au quai royal, toujours en déroute, pas encore ralliées ; je les laisse au repos sous les hangars. Rosby brûle toujours, d'après ce qu'on en voyait il y a deux heures ; Vhagar tournait alors au-dessus du faubourg. Rien de neuf vu des archers verts de Fer.",
+          "intention": "Les archers tiennent la Gadoue. Les levées restent au repos au quai royal ; une fois ralliées, et si Vhagar a quitté le ciel de Rosby, elles iront éteindre le feu par le côté est, hors de portée de la porte de Fer.",
+          "demande": null,
+          "ordres": [
+            "fer-archers Tenir un rempart — J'exécute l'ordre de la reine reçu au tour 30 : tenir la porte de la Gadoue et son rempart, porte fermée, pour que les hommes d'armes puissent porter leur effort au Pont-levis de Maegor. É…"
+          ]
+        },
+        "releve": "2 troupes, 608 hommes — Le quai royal, La porte de la Gadoue ; Levées (1) (en déroute) ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-34-148",
+        "course": "rap-n-34-148",
+        "remis_au_tour": 35,
+        "parti_au_tour": 34,
+        "heure_depart": "Deuxième jour, la nuit — huitième heure de la nuit",
+        "bataille": "rhaenyra-la-feinte-de-la-porte-des-dragons",
+        "bataille_nom": "La feinte de la porte des Dragons",
+        "commandant_nom": "le capitaine des Levées",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Levées",
+        "vient_de": {
+          "secteur": "porte-vieille",
+          "nom": "La Vieille Porte",
+          "x": 1830,
+          "y": 2620
+        },
+        "commandant": {
+          "texte": "Reçu l'ordre parti au tour 33, je l'exécute. La Vieille Porte est à nous, fermée, et les Levées (2) tiennent son rempart : 450 hommes, en ordre, sans perte. Les Archers (2) continuent la feinte à cinq cents pas au nord de la porte des Dragons, hors de portée de la batterie du faubourg royal, qui est toujours en batterie : 300 hommes, sans perte. Les éclaireurs (60, frais) sont sortis par le dehors vers la plaine du couchant. Jusqu'ici, ils n'ont encore vu ni litière, ni escorte, ni convoi, mais ils ne sont pas encore en place devant les portes. Je ne sais pas encore qui garde la porte des Dieux, la porte du Lion et la porte du Roi. Vhagar a été vu au-dessus du faubourg de Rosby il y a deux heures, après avoir brûlé des levées devant la porte de Fer. Je n'ai pas de nouvelles de lui depuis.",
+          "intention": "Les éclaireurs se postent à quatre cents pas à l'ouest, entre la porte des Dieux et la porte du Lion. Deux paires partent, l'une vers la porte du Roi et la rive de la Néra, l'autre au pied de la colline de Visenya. Une escorte faible sera prise avec égards et menée à la Vieille Porte ; une escorte forte sera suivie. Le rapport suivra dès qu'on voit quelque chose, au plus tard à l'aube.",
+          "demande": null,
+          "ordres": [
+            "nord-eclaireurs Surveiller une route — J'exécute l'ordre de la reine reçu au tour 34 : par le dehors des murs, à quatre cents pas de la muraille et hors de portée des scorpions, surveiller la porte des Dieux, la porte d…"
+          ]
+        },
+        "releve": "3 troupes, 810 hommes — La Vieille Porte, La plaine du nord, Les abords de la Vieille Porte ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-34-149",
+        "course": "rap-n-34-149",
+        "remis_au_tour": 35,
+        "parti_au_tour": 34,
+        "heure_depart": "Deuxième jour, la nuit — huitième heure de la nuit",
+        "bataille": "chef-daemon",
+        "bataille_nom": "Daemon Targaryen en personne",
+        "commandant_nom": "Daemon Targaryen",
+        "arrive_a": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3450,
+          "y": 880
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier de Daemon Targaryen",
+        "vient_de": {
+          "secteur": "rue-fer",
+          "nom": "La rue de Fer",
+          "x": 3550,
+          "y": 1850
+        },
+        "commandant": {
+          "texte": "Reçu votre ordre du tour 33 : je l'exécute, haut et sans flamme. Caraxès est au-dessus de la rue de Fer, il porte toujours une blessure ancienne et n'a rien pris de neuf. Ce que je vois : un train de bagages vert qui marche dans la rue de Fer, vers (3550,1850), au sud-ouest de la place du Puits-de-Fer. De nuit, je ne peux pas compter ses chariots. Je n'y ai vu ni litière ni escorte, mais je ne l'exclus pas. Une milice verte en déroute est sortie par la barbacane et fuit par la même rue. Le Guet tient le rempart nord du Donjon. Il y a des scorpions en batterie au mur nord du Donjon et au faubourg royal. Vhagar était au-dessus de Rosby il y a deux heures, après avoir brûlé nos levées devant la porte de Fer, et je ne l'ai pas revu depuis.",
+          "intention": "Je suis le train de haut pour voir où il va (une porte, la Fosse, un lieu fermé) sans le frapper, puis je reprends la garde haute du quai royal. Je romps si Vhagar vient.",
+          "demande": "Si ce train vous importe, envoyez des troupes à pied ou des cavaliers vers la rue de Fer pour le prendre, ou permettez-moi de lui couper la route en me montrant bas, sans flamme.",
+          "ordres": [
+            "caraxes Reconnaître — J'exécute l'ordre de la reine reçu au tour 33 : reconnaître de haut, sans flamme, les routes par où les royaux ont pu quitter Maegor. Je suis de haut le train vert vu dans la rue de Fer : sa route,…"
+          ]
+        },
+        "releve": "1 troupe — La rue de Fer ; 4 ennemis en vue"
+      }
+    ],
+    "attendus": {
+      "les_miens": [
+        {
+          "id": "cav-n-35-150",
+          "genre": "retour",
+          "vers": "caraxes",
+          "bataille": null,
+          "ordre": "Couper une route — Le faubourg de Rosby — 400 m à l'est de : La porte de Fer ; but : Réponse à votre demande : suivez le train de haut, sans frapper, tant qu'il est dans la ville. S'il sort par la porte de Fer, barrez-lui la route dehors, …",
+          "parti_au_tour": 35,
+          "arrivee_prevue_au_tour": 35,
+          "attendu_au_tour": 36,
+          "silence_tours": 0,
+          "etat": "en route"
+        },
+        {
+          "id": "cav-n-35-151",
+          "genre": "retour",
+          "vers": "reseau-mysaria",
+          "bataille": null,
+          "ordre": "Reconnaître — La porte du Roi — La porte du Roi ; but : Avant de rentrer, passer par la porte du Roi et la rive de la Néra : qui garde la porte, s'est-elle ouverte cette nuit, une litière ou une escorte en capes sombres y a-t-elle été vue …",
+          "parti_au_tour": 35,
+          "arrivee_prevue_au_tour": 36,
+          "attendu_au_tour": 37,
+          "silence_tours": 0,
+          "etat": "en route"
+        }
+      ],
+      "des_batailles": [
+        {
+          "bataille": "rhaenyra-la-colonne-de-la-gadoue",
+          "nom": "La colonne de la Gadoue",
+          "commandant": "le capitaine des Hommes d'armes",
+          "dernier_rapport_au_tour": 35,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": "rap-n-35-152",
+          "parti_au_tour": 35,
+          "attendu_au_tour": 36,
+          "silence_tours": 0,
+          "etat": "en route"
+        },
+        {
+          "bataille": "rhaenyra-la-flotte-du-port",
+          "nom": "La flotte du port",
+          "commandant": "le capitaine des Escadre de nefs de guerre",
+          "dernier_rapport_au_tour": 1,
+          "sans_rapport_depuis_tours": 34,
+          "premier_cavalier_a_venir": true,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        },
+        {
+          "bataille": "rhaenyra-la-colonne-de-la-porte-de-fer",
+          "nom": "La colonne de la porte de Fer",
+          "commandant": "le capitaine des Levées (1)",
+          "dernier_rapport_au_tour": 34,
+          "sans_rapport_depuis_tours": 1,
+          "cavalier": "rap-n-35-153",
+          "parti_au_tour": 35,
+          "attendu_au_tour": 36,
+          "silence_tours": 0,
+          "etat": "en route"
+        },
+        {
+          "bataille": "rhaenyra-la-feinte-de-la-porte-des-dragons",
+          "nom": "La feinte de la porte des Dragons",
+          "commandant": "le capitaine des Levées",
+          "dernier_rapport_au_tour": 34,
+          "sans_rapport_depuis_tours": 1,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        },
+        {
+          "bataille": "chef-daemon",
+          "nom": "Daemon Targaryen en personne",
+          "commandant": "Daemon Targaryen",
+          "dernier_rapport_au_tour": 35,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": "rap-n-35-154",
+          "parti_au_tour": 35,
+          "attendu_au_tour": 36,
+          "silence_tours": 0,
+          "etat": "en route"
+        }
+      ]
+    },
+    "batailles": [
+      {
+        "id": "rhaenyra-la-colonne-de-la-gadoue",
+        "nom": "La colonne de la Gadoue",
+        "chef": "le capitaine des Hommes d'armes",
+        "rapport_du_tour": 35,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "rhaenyra-la-flotte-du-port",
+        "nom": "La flotte du port",
+        "chef": "le capitaine des Escadre de nefs de guerre",
+        "rapport_du_tour": 1,
+        "cavalier_en_route": false
+      },
+      {
+        "id": "rhaenyra-la-colonne-de-la-porte-de-fer",
+        "nom": "La colonne de la porte de Fer",
+        "chef": "le capitaine des Levées (1)",
+        "rapport_du_tour": 34,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "rhaenyra-la-feinte-de-la-porte-des-dragons",
+        "nom": "La feinte de la porte des Dragons",
+        "chef": "le capitaine des Levées",
+        "rapport_du_tour": 34,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "chef-daemon",
+        "nom": "Daemon Targaryen en personne",
+        "chef": "Daemon Targaryen",
+        "rapport_du_tour": 35,
+        "cavalier_en_route": true
+      }
+    ]
+  },
+  "messagers": [
+    {
+      "id": "cav-n-35-150",
+      "porteur": "cavalier",
+      "nom": "Cavalier du souverain",
+      "vers": "caraxes",
+      "ordre": "Couper une route — Le faubourg de Rosby — 400 m à l'est de : La porte de Fer ; but : Réponse à votre demande : suivez le train de haut, sans frapper, tant qu'il est dans la ville. S'il sort par la porte de Fer, barrez-lui la route dehors, …",
+      "x": 3450,
+      "y": 880,
+      "depart": "au tour 35",
+      "arrivee_prevue": "arrivé",
+      "etat": "arrivé",
+      "trajet": [
+        [
+          3456,
+          950
+        ],
+        [
+          3400,
+          1500
+        ],
+        [
+          3550,
+          1850
+        ]
+      ]
+    },
+    {
+      "id": "cav-n-35-151",
+      "porteur": "cavalier",
+      "nom": "Cavalier du souverain",
+      "vers": "reseau-mysaria",
+      "ordre": "Reconnaître — La porte du Roi — La porte du Roi ; but : Avant de rentrer, passer par la porte du Roi et la rive de la Néra : qui garde la porte, s'est-elle ouverte cette nuit, une litière ou une escorte en capes sombres y a-t-elle été vue …",
+      "x": 3450,
+      "y": 880,
+      "depart": "au tour 35",
+      "arrivee_prevue": "au tour 36",
+      "etat": "en route",
+      "trajet": [
+        [
+          3456,
+          950
+        ],
+        [
+          2840,
+          1040
+        ],
+        [
+          2200,
+          1380
+        ],
+        [
+          1800,
+          1330
+        ]
+      ]
+    }
+  ],
+  "plis": {
+    "recus": [
+      {
+        "id": "pli-v-8-3",
+        "de": "Ser Otto Hightower",
+        "texte": "À la princesse Rhaenyra. Votre pli m'est parvenu, mais tronqué : sa fin manque, et c'est elle qui dit ce que vaudrait votre protection. Je ne remets pas le château du roi sur une moitié de promesse. Le roi Aegon est souffrant ; je ne déciderai rien sans lui ni sans la reine Alicent, et je ne puis les consulter avant le jour. Faites-moi tenir votre offre entière, avec le nom de ceux qui s'en porteraient garants. Je vous répondrai à l'aube. — Otto Hightower, Main du roi.",
+        "parti_au_tour": 8,
+        "recu_au_tour": 9,
+        "messager": "reparti"
+      },
+      {
+        "id": "pli-v-9-5",
+        "de": "Ser Otto Hightower",
+        "texte": "À la princesse Rhaenyra. Votre second pli est arrivé, aussi tronqué que le premier : la fin, celle qui dit ce que vaudrait votre parole, manque encore. La reine Alicent et le roi délibèrent ; je vous ai promis une réponse à l'aube, vous l'aurez à l'aube. D'ici là, faites-moi tenir votre offre entière et le nom de ses garants. — Otto Hightower, Main du roi.",
+        "parti_au_tour": 9,
+        "recu_au_tour": 10,
+        "messager": "reparti"
+      },
+      {
+        "id": "pli-v-11-7",
+        "de": "Ser Otto Hightower",
+        "texte": "À la princesse Rhaenyra. Votre offre m'est enfin parvenue entière, avec ses garants. Le roi est souffrant et doit être porté ; la reine Alicent, la reine Helaena et les enfants sont enfermés dans Maegor avec lui ; mes manteaux d'or sont dispersés dans la ville et ne quittent pas leurs postes sans un ordre porté de ma main. Mettre en place vos demandes sans qu'une seule épée ne parte de travers demande plus que les trois heures qui nous séparent de l'aube. Je vous demande une trêve jusqu'à midi : d'ici là, que nul des deux camps n'attaque l'autre, ni dans le château, ni aux portes, ni du ciel. Faites-moi savoir par ce même messager si vous l'accordez. — Otto Hightower, Main du roi.",
+        "parti_au_tour": 11,
+        "recu_au_tour": 12,
+        "messager": "reparti"
+      },
+      {
+        "id": "pli-v-15-9",
+        "de": "Ser Otto Hightower",
+        "texte": "À la princesse Rhaenyra. Vous avez vu ce matin le prince Aemond au-dessus de la porte du Lion. Je tiens la trêve, comme je l'ai dit, jusqu'à midi. Je vous offre d'en user : retirez vos hommes du château par où ils sont entrés, avec leurs armes, et nul des miens ne les inquiétera jusqu'aux quais ou jusqu'à vos lignes. Passé midi, ce que vous laisserez dans le Donjon Rouge, je le reprendrai. — Otto Hightower, Main du roi.",
+        "parti_au_tour": 15,
+        "recu_au_tour": 16,
+        "messager": "reparti"
+      },
+      {
+        "id": "pli-v-32-16",
+        "de": "Ser Otto Hightower",
+        "texte": "À la princesse Rhaenyra. Votre dernier pli m'est parvenu. La Garde Royale ne dépose l'épée que sur l'ordre du roi, et le roi, brûlé et fiévreux, ne parle plus guère depuis hier ; ses mestres sont auprès de lui. Je ne ferai pas ouvrir sa porte sans sa parole ni celle de la reine sa mère. Que vos hommes ne forcent pas cette porte cette nuit : une mêlée dans ce couloir serait la mort de tous ceux que vous dites vouloir sauver. Je vous ferai connaître la volonté du roi au jour levé. — Otto Hightower, Main du roi.",
+        "parti_au_tour": 32,
+        "recu_au_tour": 33,
+        "messager": "reparti"
+      }
+    ],
+    "envoyes": [
+      {
+        "id": "pli-n-7-1",
+        "siege": "rhaenyra",
+        "vers": "Ser Otto Hightower",
+        "texte": "À ser Otto Hightower, Main du roi Aegon. Mes hommes sont dans votre château et au pied de Maegor ; mes dragons sont au-dessus de la ville et aucun des vôtres ne s'est levé. Il ne tient qu'à vous que cela finisse sans un mort de plus et sans une flamme. Je vous offre ceci : abaissez le pont-levis de Maegor et remettez-moi le Donjon Rouge. Mon frère Aegon, la reine Helaena, ses enfants et la reine Alicent auront la vie sauve, leur rang et leurs appartements, sous ma protection personnelle, et nul ne portera la main sur eux. Vous-même et les chevaliers qui déposeront l'épée partirez libres pour Villevieille avec vos gens. La Garde Royale qui se rendra ne sera pas châtiée. Les manteaux d'or qui rentreront dans leurs casernes garderont leur solde. Refusez, et ce qui suivra ne sera pas de mon fait. Rhaenyra Targaryen, première du nom.",
+        "parti_au_tour": 7,
+        "arrivee_prevue": 7,
+        "retour_prevu": 8,
+        "etat": "remis : le cavalier est rentré"
+      },
+      {
+        "id": "pli-n-8-2",
+        "siege": "rhaenyra",
+        "vers": "Ser Otto Hightower",
+        "texte": "À ser Otto Hightower. Vous avez reçu mes conditions et n'y avez pas répondu ; je les tiens encore, jusqu'à l'aube et pas au-delà. Ma garde est au pied de Maegor, mes hommes sur vos murs, et aucun secours ne viendra avant que les vivres du réduit ne manquent. Chaque heure que vous laissez passer coûte des vies de manteaux d'or qui n'ont rien juré à votre maison. Abaissez le pont-levis de Maegor avant l'aube : la vie, le rang et la sûreté de mon frère, de la reine Helaena, de ses enfants et de la reine Alicent, sous ma garde personnelle ; vous-même et vos chevaliers libres de partir pour Villevieille avec vos armes ; la Garde Royale qui dépose l'épée, sans châtiment. Après l'aube, je ne traiterai plus qu'avec celui qui m'ouvrira la porte. Envoyez-moi votre réponse par mon messager, ou un des vôtres sous drapeau blanc à la porte de la Gadoue : il sera reçu et rendu. Rhaenyra Targaryen, première du nom.",
+        "parti_au_tour": 8,
+        "arrivee_prevue": 8,
+        "retour_prevu": 9,
+        "etat": "remis : le cavalier est rentré"
+      },
+      {
+        "id": "pli-n-9-4",
+        "siege": "rhaenyra",
+        "vers": "Ser Otto Hightower",
+        "texte": "À ser Otto Hightower. Voici mon offre entière, que vous avez déjà reçue deux fois. Un : le pont-levis de Maegor s'abaisse et le Donjon Rouge m'est remis à l'aube. Deux : mon frère Aegon, la reine Helaena, ses enfants et la reine Alicent ont la vie sauve, leur rang, leurs appartements et les soins de leurs mestres, sous ma protection personnelle ; nul ne porte la main sur eux. Trois : vous-même et les chevaliers qui déposent l'épée partez libres pour Villevieille avec vos gens. Quatre : la Garde Royale qui se rend n'est pas châtiée. Cinq : les manteaux d'or qui rentrent à leurs casernes gardent leur solde. Garants : moi, Rhaenyra Targaryen, sur mon nom et mon sang ; le prince Daemon Targaryen ; ser Addam Velaryon, pour la maison Velaryon. Ces conditions tiennent jusqu'à l'aube, et seulement si personne ne sort de Maegor d'ici là ni ne tente d'en emmener le roi ou les siens. Votre réponse, à l'aube, par drapeau blanc à mes hommes au pied du pont-levis de Maegor ou à la porte de la Gadoue. Après l'aube, je ne traite plus. Rhaenyra Targaryen, première du nom.",
+        "parti_au_tour": 9,
+        "arrivee_prevue": 9,
+        "retour_prevu": 10,
+        "etat": "remis : le cavalier est rentré"
+      },
+      {
+        "id": "pli-n-10-6",
+        "siege": "rhaenyra",
+        "vers": "Ser Otto Hightower",
+        "texte": "À ser Otto Hightower. Puisque mes plis vous arrivent tronqués, voici l'offre en peu de mots. 1. Le pont-levis de Maegor s'abaisse, le Donjon Rouge m'est remis à l'aube. 2. Aegon, Helaena, leurs enfants et la reine Alicent : vie sauve, rang, appartements, mestres, sous ma protection. 3. Vous et vos chevaliers qui déposent l'épée : libres pour Villevieille. 4. La Garde Royale qui se rend : sans châtiment. 5. Les manteaux d'or rentrés aux casernes : leur solde. Garants : moi, le prince Daemon, ser Addam Velaryon. Valable jusqu'à l'aube, si nul ne sort de Maegor. Votre Guet qui assaille mes murs cette nuit ne change rien aux articles, mais chaque homme qu'il perd est perdu pour rien. Rhaenyra.",
+        "parti_au_tour": 10,
+        "arrivee_prevue": 11,
+        "retour_prevu": 11,
+        "etat": "remis : le cavalier est rentré"
+      },
+      {
+        "id": "pli-n-12-8",
+        "siege": "rhaenyra",
+        "vers": "Ser Otto Hightower",
+        "texte": "À ser Otto Hightower. J'accorde la trêve jusqu'à midi, à ces articles et à eux seuls. 1. Elle vaut dès la remise de ce pli : de ce moment, aucun de mes hommes n'attaque les vôtres dans le château, aux portes que vos hommes gardent, ni du ciel. 2. Le Guet au pied de la courtine sud cesse de tirer et se retire à deux cents pas du mur ; chacun garde ses autres postes et nul ne s'avance vers ceux de l'autre. 3. Nul ne sort de Maegor, nul n'emmène le roi ni les siens, aucun dragon ne quitte la Fosse ni le château. 4. En gage, le Grand Mestre Orwyle ou ser Tyland Lannister se présente sous drapeau blanc à la porte de la Gadoue avant la troisième heure du jour ; il sera bien traité et rendu à midi. 5. Ce qui se fait hors des murs et loin de vos postes n'est pas couvert. 6. À midi, le pont-levis de Maegor s'abaisse et les cinq articles de mon offre s'appliquent, sous les mêmes garants ; sinon la trêve finit à midi sans autre avis. Un seul trait tiré contre mes hommes après la remise de ce pli, et elle est rompue. Rhaenyra Targaryen, première du nom.",
+        "parti_au_tour": 12,
+        "arrivee_prevue": 13,
+        "retour_prevu": 13,
+        "etat": "remis : le cavalier est rentré"
+      },
+      {
+        "id": "pli-n-16-10",
+        "siege": "rhaenyra",
+        "vers": "Ser Otto Hightower",
+        "texte": "À ser Otto Hightower. Vous dites tenir la trêve ; votre Guet l'a rompue la nuit même où elle devait commencer, en se jetant sur mes hommes dans la grande cour. Il n'y a donc plus de trêve à tenir, et je n'ai rien à retirer. Mes hommes sont au pied de Maegor et ils y restent. Le prince Aemond peut voler au-dessus de la ville : il ne brûlera pas la grande cour sans brûler le pont de Maegor, et derrière, son frère le roi, sa mère, sa sœur et leurs enfants. Mon offre tient toujours, article par article : le pont-levis s'abaisse ; Aegon, Helaena, leurs enfants et la reine Alicent ont la vie, le rang, leurs appartements et leurs mestres, sous ma protection ; vous et les chevaliers qui déposent l'épée partez libres pour Villevieille ; la Garde Royale qui se rend n'est pas châtiée ; les manteaux d'or rentrés aux casernes gardent leur solde. Mêmes garants. Votre réponse sous drapeau blanc au pied du pont-levis ou à la porte de la Gadoue : on le recevra et on cessera le tir de ce côté. Rhaenyra Targaryen, première du nom.",
+        "parti_au_tour": 16,
+        "arrivee_prevue": 17,
+        "retour_prevu": 17,
+        "etat": "remis : le cavalier est rentré"
+      },
+      {
+        "id": "pli-n-20-12",
+        "siege": "rhaenyra",
+        "vers": "Ser Otto Hightower",
+        "texte": "À ser Otto Hightower. Le prince Aemond tourne au-dessus de la porte du Lion ; il ne brûlera pas la grande cour sans brûler le pont de Maegor et ceux qui sont derrière. Mon offre tient, article par article, et je n'y ajoute rien : 1. Le pont-levis de Maegor s'abaisse. 2. Aegon, Helaena, leurs enfants et la reine Alicent : la vie, leur rang, leurs appartements et leurs mestres, sous ma protection. 3. Vous et les chevaliers qui déposent l'épée : libres pour Villevieille avec vos gens. 4. La Garde Royale qui se rend : sans châtiment. 5. Les manteaux d'or rentrés aux casernes : leur solde. Garants : moi, le prince Daemon, ser Addam Velaryon. Elle tient jusqu'à la tombée du jour, pas au-delà. Après, ce qui adviendra au pont de Maegor ne sera plus à discuter. Votre réponse sous drapeau blanc au pied du pont-levis : on cessera le tir de ce côté. Rhaenyra Targaryen, première du nom.",
+        "parti_au_tour": 20,
+        "arrivee_prevue": 21,
+        "retour_prevu": 21,
+        "etat": "remis : le cavalier est rentré"
+      },
+      {
+        "id": "pli-n-24-13",
+        "siege": "rhaenyra",
+        "vers": "Ser Otto Hightower",
+        "texte": "À ser Otto Hightower, Main du roi Aegon. Le jour décline. Je vous ai écrit que mon offre tenait jusqu'à la tombée du jour ; elle tient encore, et je vous la redis une dernière fois, article par article. 1. Le pont-levis de Maegor s'abaisse. 2. Aegon, Helaena, leurs enfants et la reine Alicent : la vie, leur rang, leurs appartements et leurs mestres, sous ma protection personnelle. 3. Vous et les chevaliers qui déposent l'épée : libres pour Villevieille avec vos gens. 4. La Garde Royale qui se rend : sans châtiment. 5. Les manteaux d'or rentrés aux casernes : leur solde. Garants : moi, le prince Daemon, ser Addam Velaryon. Le pont de Maegor ne vous gardera plus longtemps, et vous le savez. Je ne veux pas que mon frère et ses enfants apprennent la fin de ce siège au bruit des haches. Votre réponse sous drapeau blanc au pied du pont-levis : mes hommes cesseront le tir de ce côté et vous conduiront à moi. Après la tombée du jour, je ne traiterai plus. Rhaenyra Targaryen, première du nom.",
+        "parti_au_tour": 24,
+        "arrivee_prevue": 25,
+        "retour_prevu": 25,
+        "etat": "remis : le cavalier est rentré"
+      },
+      {
+        "id": "pli-n-27-14",
+        "siege": "rhaenyra",
+        "vers": "Ser Otto Hightower",
+        "texte": "À ser Otto Hightower, Main du roi Aegon. Mes hommes sont dans Maegor, devant la porte de la chambre où la Garde Royale garde mon frère, la reine Helaena, leurs enfants et la reine Alicent. Je ne veux pas qu'ils meurent dans une mêlée de couloir. Faites porter cet ordre à ser Criston ou à qui commande la Garde : qu'elle dépose l'épée et ouvre la porte. Ce que j'ai offert tient encore, article par article : 1. Aegon, Helaena, leurs enfants et la reine Alicent : la vie, le rang, leurs appartements et leurs mestres, sous ma protection personnelle. 2. La Garde Royale qui se rend : sans châtiment. 3. Vous et les chevaliers qui déposent l'épée : libres pour Villevieille avec vos gens. 4. Les manteaux d'or qui rentrent aux casernes : leur solde. 5. Le prince Aemond, s'il descend de Vhagar sans brûler, aura la vie et son rang. Garants : moi, le prince Daemon, ser Addam Velaryon. Un drapeau blanc à la porte de la chambre ou au pont-levis suffit : mes hommes cesseront aussitôt. Si un seul des miens est brûlé ou si l'on tente d'emmener le roi, ce qui suivra ne sera plus de mon fait. Rhaenyra Targaryen, première du nom.",
+        "parti_au_tour": 27,
+        "arrivee_prevue": 28,
+        "retour_prevu": 28,
+        "etat": "remis : le cavalier est rentré"
+      },
+      {
+        "id": "pli-n-31-15",
+        "siege": "rhaenyra",
+        "vers": "Ser Otto Hightower",
+        "texte": "À ser Otto Hightower, Main du roi Aegon. Mes hommes tiennent Maegor et le pont-levis ; la Garde Royale, une dizaine d'hommes, garde encore une porte derrière laquelle sont mon frère, la reine Helaena, leurs enfants et la reine Alicent. Si vos hommes des cours se jettent sur le pont, c'est jusqu'à cette porte que la mêlée ira, de nuit, et ni vous ni moi ne la tiendrons. Je ne le veux pas. Faites dire à la Garde de déposer l'épée et d'ouvrir. Mes articles tiennent : 1. Aegon, Helaena, leurs enfants et la reine Alicent : la vie, leur rang, leurs mestres, sous ma protection personnelle. 2. La Garde Royale qui se rend : sans châtiment, avec ses honneurs. 3. Vous et les chevaliers qui déposent l'épée : libres pour Villevieille avec vos gens. 4. Les manteaux d'or rentrés aux casernes : leur solde. Garants : moi, le prince Daemon, ser Addam Velaryon. Un drapeau blanc à la porte de la chambre ou au pont suffit : mes hommes cesseront aussitôt de ce côté. Rhaenyra Targaryen, première du nom.",
+        "parti_au_tour": 31,
+        "arrivee_prevue": 31,
+        "retour_prevu": 32,
+        "etat": "remis : le cavalier est rentré"
+      }
+    ]
+  }
+}

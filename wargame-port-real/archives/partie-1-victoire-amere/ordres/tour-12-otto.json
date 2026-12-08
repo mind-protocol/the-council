@@ -1,0 +1,132 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 12,
+  "phase": "assaut",
+  "moment": "Deuxième jour, neuvième heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-04T18:43:29.823Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "p-alicent",
+        "nom": "Alicent Hightower",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "parlementer",
+        "libelle": "Parlementer : proposer de prolonger la trêve jusqu'à l'aube",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3750,
+        "y": 1200,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 107,
+          "distance_texte": "100 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "Le Donjon Rouge — 100 m au sud-ouest de : Le sommet d'Aegon"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-escadre-2",
+        "nom": "Escadre du centre"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Obtenir que la trêve dure la nuit entière, jusqu'à l'aube. Par un héraut sous bannière blanche, crié de la muraille de mer vers l'escadre du quai royal (pas par la porte de la Gadoue), la reine Alicent dit à la princesse : nos gens et les vôtres combattent le même feu, une nuit de combat le rendrait maître de la ville que vous voulez entière ; gardons les quatre conditions jusqu'à l'aube, et à l'aube je vous dirai de vive voix, en un lieu convenu, ce que la Couronne peut entendre.",
+      "condition": "Ne rien promettre d'autre que la parole à l'aube ; ne laisser personne entrer au château ni approcher le roi (ses mestres le défendent). Si elle refuse, demander au moins que la trêve tienne tant que le feu n'est pas éteint. Si l'ennemi approche d'un mur ou amène un dragon sur le château, la bannière blanche tombe et chacun reprend son plan. Ne jamais rien dire qui désigne la ville basse.",
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v-milice-2",
+        "nom": "Milice du port",
+        "type": "milice-urbaine",
+        "categorie": "colonne",
+        "commandant": "le maître de port",
+        "position": {
+          "x": 3491,
+          "y": 984,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 91,
+            "distance_texte": "90 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le marché aux poissons — 90 m au nord-est de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Combattre l'incendie de la rue de Fer",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3800,
+        "y": 1750,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-fer",
+          "nom": "La rue de Fer"
+        },
+        "repere": {
+          "nom": "La place du Petit-Septuaire",
+          "id": "petit-septuaire",
+          "distance_m": 104,
+          "distance_texte": "100 m",
+          "direction": "au sud"
+        },
+        "texte": "La rue de Fer — 100 m au sud de : La place du Petit-Septuaire"
+      },
+      "cible": null,
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Tenir la parole donnée pour la trêve et sauver les quartiers de l'est : la milice du port marche avec seaux, crocs et haches à la lisière sud-ouest du brasier de la rue de Fer, abat les maisons pour couper le feu et l'empêche de descendre vers le château et la porte de Fer, en liaison avec le Guet de la porte de Fer. Elle marche armes au dos, bien en vue, pour que l'ennemi voie que la condition est remplie. Aucun combat avec les levées ennemies qui travaillent au nord du brasier.",
+      "condition": "Si la trêve casse (bannière blanche amenée, trompes, assaut sur un mur) ou si l'ennemi l'attaque, elle rompt sans combattre et revient derrière les barricades de l'est du château, aux ordres de ser Gwayne ; elle ne retourne pas vers la ville basse.",
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

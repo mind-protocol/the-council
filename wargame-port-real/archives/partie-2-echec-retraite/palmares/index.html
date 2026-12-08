@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La ville brûle, le Donjon tient — fin de partie</title>
+<style>
+  /* pour le PDF : les fonds sombres et les images s'impriment, sans marge blanche ; un moment ne se coupe pas entre deux pages */
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 0; }
+  @media print { .moment, .paire, blockquote { break-inside: avoid; } }
+  :root { --fond: #14110f; --encre: #efe6d6; --pale: #a89c88; --or: #c9a24a; --rouge: #a3182b; --vert: #2f6b45; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--fond); color: var(--encre); font: 18px/1.55 Georgia, 'Times New Roman', serif; }
+  header { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 6vh 6vw;
+    background: radial-gradient(ellipse at 50% 30%, #2a211a 0%, var(--fond) 70%); }
+  .fin { letter-spacing: .5em; text-transform: uppercase; color: var(--pale); font-size: .8rem; }
+  h1 { font-size: clamp(2.6rem, 8vw, 7rem); line-height: 1.02; font-weight: 400; margin: 2vh 0; text-wrap: balance; }
+  .issue { font-size: clamp(1.4rem, 3.4vw, 2.6rem); color: var(--or); letter-spacing: .12em; text-transform: uppercase; }
+  .sous { color: var(--pale); max-width: 46rem; margin-top: 2vh; font-style: italic; text-wrap: balance; }
+  .points { font-size: clamp(3rem, 9vw, 7rem); color: var(--or); line-height: 1; margin-top: 4vh; }
+  .points small { display: block; font-size: .9rem; letter-spacing: .3em; text-transform: uppercase; color: var(--pale); margin-top: .6rem; }
+  main { max-width: 1180px; margin: 0 auto; padding: 0 5vw 12vh; }
+  h2 { font-weight: 400; font-size: .85rem; letter-spacing: .45em; text-transform: uppercase; color: var(--pale); text-align: center; margin: 10vh 0 5vh; }
+  .moment { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; margin-bottom: 9vh; }
+  .moment:nth-child(even) { grid-template-columns: 1fr 1.35fr; } .moment:nth-child(even) .vue { order: 2; }
+  .vue img, .sans-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #3a2f25; background: #1d1814; }
+  .rang { font-size: clamp(4rem, 9vw, 7.5rem); line-height: .85; color: var(--or); }
+  .rang sup { font-size: .22em; letter-spacing: .3em; color: var(--pale); vertical-align: top; margin-left: .5em; text-transform: uppercase; }
+  .moment h3 { font-weight: 400; font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.15; margin: 1rem 0 .9rem; text-wrap: balance; }
+  .camp { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--pale); }
+  .camp.noirs { color: #d9727f; } .camp.verts { color: #7fc29a; }
+  .premier { display: block; } .premier .vue { margin-bottom: 2.5rem; } .premier .dit { text-align: center; max-width: 48rem; margin: 0 auto; }
+  table { margin: 0 auto; border-collapse: collapse; min-width: min(36rem, 100%); }
+  td { padding: .55rem 1rem; border-bottom: 1px solid #2c241d; } td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--or); white-space: nowrap; }
+  tr.total td { border-top: 2px solid var(--or); border-bottom: 0; font-size: 1.4rem; padding-top: 1rem; }
+  .paire { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 8vh; }
+  .paire h4 { font-weight: 400; font-size: .75rem; letter-spacing: .35em; text-transform: uppercase; color: var(--pale); margin-bottom: .6rem; }
+  .paire strong { display: block; font-weight: 400; font-size: 1.5rem; color: var(--or); margin-bottom: .4rem; }
+  blockquote { margin: 14vh auto 0; max-width: 52rem; text-align: center; font-size: clamp(1.5rem, 3.6vw, 2.7rem); line-height: 1.3; font-style: italic; text-wrap: balance; }
+  @media (max-width: 800px) { .moment, .moment:nth-child(even), .paire { grid-template-columns: 1fr; gap: 1.5rem; } .moment:nth-child(even) .vue { order: 0; } }
+</style></head><body>
+<header>
+  <p class="fin">Fin de la partie</p>
+  <h1>La ville brûle, le Donjon tient</h1>
+  <p class="issue">Échec des Noirs : retraite générale de Rhaenyra Targaryen, le Donjon Rouge tient</p>
+  <p class="sous">Victoire des Verts : au quatrième jour, devant une brèche barricadée et deux collines en feu, la reine Rhaenyra fait sonner la retraite générale.</p>
+  <p class="points">-5<small>points pour les Noirs</small></p>
+</header>
+<main>
+  <h2>Les cinq moments de la partie</h2>
+  <section class="moment">
+    <div class="vue"><img src="moment-5.png" alt=""></div>
+    <div class="dit"><p class="rang">5<sup>tour 7</sup></p><h3>La porte des Dragons cède</h3><p class="camp noirs">noirs</p><p>Au crépuscule du troisième jour, le rempart jeta poix et fagots sur les mantelets, qui prirent feu au pied du mur. Mais dans la même heure, le bélier et les sapeurs vinrent à bout des vantaux. Quand la porte céda, la grande cloche du Donjon Rouge sonna l'alarme sur toute la ville.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-4.png" alt=""></div>
+    <div class="dit"><p class="rang">4<sup>tour 18</sup></p><h3>Un châtelet contre six nefs</h3><p class="camp les deux">les deux</p><p>À l'aube du quatrième jour, Caraxès embrasa les hourds du châtelet, et toute la garnison verte de la porte décrocha en ordre vers le Donjon Rouge. Au même moment, Vhagar fondit sur l'escadre à l'embouchure : six nefs brûlèrent à l'ancre, et les deux dernières coupèrent leurs câbles. Les Noirs tenaient la porte, mais le blocus du fleuve était rompu.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-3.png" alt=""></div>
+    <div class="dit"><p class="rang">3<sup>tour 27</sup></p><h3>Trois dragons sur Vhagar</h3><p class="camp les deux">les deux</p><p>La reine vola elle-même par-dessus le fleuve pour donner de vive voix l'ordre qu'aucun cavalier ne pouvait porter. À sa voix, Syrax, Caraxès et Voleur-de-Moutons fondirent ensemble sur Vhagar, cloué au sol près de l'essart du Bac. Le vieux dragon ne prit pas l'air, mais il tint : il fut mordu une fois, et Caraxès repartit avec une seconde blessure.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-2.png" alt=""></div>
+    <div class="dit"><p class="rang">2<sup>tour 36</sup></p><h3>Une flamme, et tout s'arrête</h3><p class="camp les deux">les deux</p><p>À la cinquième heure de la nuit, la brèche était praticable au montant sapé de la barbacane, et la porte ne tenait plus qu'à un fil. Syrax lança alors une flamme haute dans le ciel, et selon la convention des lettres, une flamme voulait dire attendre sur place. Le bruit de l'assaut retomba, les enfants du roi rentrèrent à Maegor, et à l'heure suivante les maçons verts barricadaient la voûte.</p></div>
+  </section>
+  <section class="moment premier">
+    <div class="vue"><img src="moment-1.png" alt=""></div>
+    <div class="dit"><p class="rang">1<sup>tour 21</sup></p><h3>La chute de Dreamfyre</h3><p class="camp les deux">les deux</p><p>Vhagar venait de cracher son feu sur les hommes d'armes massés devant la Fosse quand Dreamfyre, déchaînée et sans cavalière, sortit furieuse dans la fumée et brûla ceux qui s'abritaient sous les toits. De leur propre mouvement, Caraxès en tête, les trois dragons noirs tombèrent sur elle et l'abattirent sans une blessure. Son corps s'écrasa sur la Guilde des Alchimistes, qui s'embrasa, et la colère de ce quartier se tourna contre ceux qui l'avaient tuée.</p></div>
+  </section>
+  <h2>Le compte de l'arbitre</h2>
+  <table><tr><td>Quatre secteurs au feu, niveau 3</td><td>-4</td></tr><tr><td>Colère contre les Noirs (somme 11)</td><td>-2</td></tr><tr><td>Colère de la ville contre les Verts (somme 11)</td><td>+2</td></tr><tr><td>Pertes noires (600 hommes)</td><td>-1</td></tr><tr><td>Donjon Rouge non pris, aucune personne prise, trésor non pris</td><td>0</td></tr>
+    <tr class="total"><td>Échec des Noirs : retraite générale de Rhaenyra Targaryen, le Donjon Rouge tient</td><td>-5</td></tr></table>
+  <div class="paire">
+    <div><h4>Le héros de la partie</h4><strong>Vhagar, monté par le prince Aemond</strong><p>Rappelé en pleine nuit, il brûla plus de cent archers au pied de la porte des Dragons, six nefs à l'ancre et les hommes d'armes devant la Fosse. Puis, cloué au sol à bout de souffle, il tint seul contre deux dragons, puis contre trois.</p></div>
+    <div><h4>La décision la plus chère</h4><strong>Rhaenyra Targaryen</strong><p>Avoir retiré le centre et la cavalerie de la barbacane pour combattre le feu de Rhaenys, alors que la brèche était praticable. Les maçons verts barricadèrent la voûte dans l'heure, et il ne resta que la retraite.</p></div>
+  </div>
+  <blockquote>La reine a pris les portes, la rue et la colline, mais c'est le feu qui a pris la ville, et le Donjon Rouge est resté debout derrière une porte qui ne tenait plus qu'à un fil.</blockquote>
+</main></body></html>

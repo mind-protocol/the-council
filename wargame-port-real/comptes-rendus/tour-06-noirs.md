@@ -1,50 +1,13 @@
-# Deuxième jour, troisième heure de l'assaut — compte rendu aux Noirs
+# Tour 06 — aux Noirs (cinquième heure de la nuit, premier jour)
 
-**Le cor du nord a sonné en fin d'heure.** Aucune perte dans l'heure.
+**Devant la porte du Roi**, vous avez vu de vos yeux la bataille 1 donner l'assaut dans le noir. Les hommes d'armes (1) ont porté le bélier jusqu'au pied de la porte, les hommes d'armes (2) derrière eux pour les relever, les levées à deux cent cinquante pas en arrière.
 
-## Ce qui s'est passé
+**Les archers (1) et (2)**, à cent cinquante pas du mur, ont tiré sur les créneaux au-dessus de la porte, sans faire taire le rempart : il est garni, et l'on y tient.
 
-**Coureurs du Conflans.** En vedettes au nord du camp. En fin d'heure ils ont sonné l'alerte, reprise de relais en relais jusqu'au camp : un dragon colossal vient droit sur la ville, haut, au-dessus de la route royale. Il n'est pas encore sur l'ost.
+**Le rempart** a tiré sur les hommes au bélier. Un engin, depuis la tour de la porte, a fait mouche : une dizaine d'hommes d'armes sont tombés, dont la moitié ne se relèveront pas.
 
-**Levées du Trident, 1re bande.** Le messager du prince les a jointes en dix minutes. Chaîne des seaux et auvents abattus dans la rue du mur, cent hommes restés sous la voûte. Le feu de la Vieille Porte n'a pas gagné ; il brûle encore par foyers, contenu, pas éteint. Personne n'a pillé. Une partie des prisonniers a travaillé sur parole, sans incident.
+**Le bélier** a frappé la porte du Roi pendant l'heure. Elle a tremblé, mais elle tient.
 
-**Hommes d'armes de Daemon.** Montés par l'artère jusqu'à la Fosse aux Dragons, ils en gardent les issues. Les portes de la Fosse sont closes, les gardiens sont dedans. Personne ne s'est opposé à eux.
+**Le trébuchet** est presque monté : encore une heure de travail.
 
-**Levées du Trident, 2e bande.** Gardent la porte des Dragons. **Hommes d'armes des Piper et des Vance.** Sur son rempart. **Hommes d'armes des Frey, Archers du Conflans.** À la Vieille Porte, avec les prisonniers.
-
-**Voleur-de-Moutons.** Haut au-dessus de la Néra en amont et de la porte du Roi. Rien n'est sorti de l'heure.
-
-**Escadre du fleuve.** L'ordre de la reine ne l'a jointe qu'aux trois quarts de l'heure. Elle remonte la Néra par la rive sud, à hauteur du port ; elle sera devant la porte du Roi au début de l'heure qui vient.
-
-**Vermithor.** Resté haut auprès de la reine, sans descendre. **Syrax.** Au-dessus de l'ost. **Caraxès.** Devant la porte des Dragons. **Aile-d'Argent.** Au-dessus de la Fosse aux Dragons. **Fumée-des-Mers.** Au-dessus des quartiers du nord.
-
-**Les gens de Mysaria.** Ils font dire que personne n'est sorti du Donjon Rouge : ni le roi, ni les siens, ni la Main, ni coffre.
-
-Le reste de l'ost, la flotte, les Lances et ser Alfred Broome n'ont pas bougé.
-
-## Ce qu'on a vu de l'ennemi
-
-**Dans le ciel du nord** (Coureurs du Conflans, fin de l'heure). Un dragon colossal, monté, venant sur la ville.
-
-**Devant le Donjon Rouge** (Aile-d'Argent, de haut). Le Guet se retranche dans les rues qui montent à la barbacane, derrière charrettes et tonneaux : trois bandes en ligne, peut-être trois cent cinquante hommes ; deux autres bandes, peut-être quatre cents, tenues à l'écart sous les murs. La garnison est sur la courtine.
-
-**La porte du Roi** (Voleur-de-Moutons). Rempart vide, porte fermée.
-
-**La porte de la Gadoue, la porte de Fer.** Toujours gardées.
-
-**Le héraut de la Main.** Il attend toujours sa réponse chez les Frey. Ses deux cavaliers sont repartis vers le château.
-
-Dreamfyre n'a pas paru ; le dôme est fermé.
-
-## Ce qui n'a pas été exécuté
-
-**L'Escadre du fleuve n'est pas encore devant la porte du Roi** : l'ordre a mis les trois quarts de l'heure à lui parvenir.
-
-**Aucune réponse n'a été donnée au héraut de la Main.**
-
-## Ce qu'on ignore
-
-- Qui monte le dragon du nord, et ce qu'il fera en arrivant.
-- Où est la première bande de la réserve du Guet.
-- Ce qui se prépare dans le Donjon Rouge : le réseau ne voit que ce qui en sort.
-- Si le feu de la Vieille Porte reprendra : le vent a tourné à l'ouest.
+Tous vos ordres sont partis. Vous ne savez rien, de vos yeux, de ce qui se passe à la Vieille Porte.

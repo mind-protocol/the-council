@@ -1,0 +1,912 @@
+{
+  "_lisez_moi": "Ce que sait un capitaine de renom, qui commande « La garde — la porte des Dragons » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 37,
+  "bataille": {
+    "id": "verts-b2",
+    "nom": "La garde — la porte des Dragons",
+    "chef": "un capitaine de renom",
+    "avec": "reserve-marche",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "porte-dragons-garde",
+      "nom": "Garde de maison (1)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 185,
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Voûte de la barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "morts": 10,
+      "x": 3705,
+      "y": 1156,
+      "revenus": 5,
+      "postes": [
+        {
+          "lieu": "voute",
+          "effectif": 185
+        }
+      ]
+    },
+    {
+      "id": "reserve-marche",
+      "nom": "Garde de maison (8)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "chef": "un capitaine de renom",
+      "capitaine_de_renom": true,
+      "effectif": 200,
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Voûte de la barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "occupe_au_tour": 2,
+      "x": 3824,
+      "y": 1244,
+      "postes": [
+        {
+          "lieu": "voute",
+          "effectif": 200
+        }
+      ]
+    },
+    {
+      "id": "donjon-arbaletes-sud",
+      "nom": "Arbalétriers (2)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Voûte de la barbacane",
+      "posture": "sur le rempart",
+      "recharge": 8,
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 9,
+      "x": 3735,
+      "y": 1286,
+      "postes": [
+        {
+          "lieu": "voute",
+          "effectif": 200
+        }
+      ]
+    },
+    {
+      "id": "porte-dieux-garde",
+      "nom": "Garde de maison (3)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 198,
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Voûte de la barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "supprime_au_tour": 18,
+      "x": 3783,
+      "y": 1317,
+      "morts": 2,
+      "postes": [
+        {
+          "lieu": "voute",
+          "effectif": 198
+        }
+      ]
+    },
+    {
+      "id": "porte-roi-garde",
+      "nom": "Garde de maison (5)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 194,
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Voûte de la barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "fleches": 9,
+      "x": 3734,
+      "y": 1241,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "morts": 3,
+      "postes": [
+        {
+          "lieu": "voute",
+          "effectif": 100,
+          "engage": "melee",
+          "vu": true
+        },
+        {
+          "lieu": "salle-assommoirs",
+          "effectif": 94
+        }
+      ]
+    },
+    {
+      "id": "porte-fer-garde",
+      "nom": "Garde de maison (7)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 199,
+      "effectif_depart": 200,
+      "x": 3788,
+      "y": 1169,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Voûte de la barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "morts": 1,
+      "postes": [
+        {
+          "lieu": "voute",
+          "effectif": 199
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Garde de maison (1)",
+      "age": "1 jour",
+      "age_heures": 42,
+      "vu_au_tour": 23,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-voleur-de-moutons",
+      "pion": "voleur-de-moutons",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Voleur-de-Moutons",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Garde de maison (1)",
+      "age": "1 jour",
+      "age_heures": 42,
+      "vu_au_tour": 23,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-1",
+      "pion": "n2-hommes-d-armes-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (1)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Garde de maison (1)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-2",
+      "pion": "n2-hommes-d-armes-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (2)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Garde de maison (1)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-3",
+      "pion": "n2-hommes-d-armes-3",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (3)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Garde de maison (1)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-sapeurs-1",
+      "pion": "n2-sapeurs-1",
+      "pion_type": "sapeurs",
+      "genre": "troupe",
+      "titre": "Sapeurs",
+      "estimation": "Sapeurs : perdu de vue",
+      "source": "au contact : Garde de maison (1)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-coupe-jarrets-1",
+      "pion": "n2-coupe-jarrets-1",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets",
+      "estimation": "Coupe-jarrets — nombre incertain, de nuit — Le Crochet — en déroute : repoussés derrière la barbacane, refluent dans le noir jusqu'aux Rues de la poterne",
+      "source": "vu par : Garde de maison (3)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 36,
+      "certitude": "probable",
+      "x": 3305,
+      "y": 1229,
+      "secteur": "crochet"
+    },
+    {
+      "id": "obs-n2-chevaliers-1",
+      "pion": "n2-chevaliers-1",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances (1)",
+      "estimation": "Chevaliers et lances : perdu de vue",
+      "source": "au contact : Garde de maison (1)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-4",
+      "pion": "n2-hommes-d-armes-4",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (4)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Garde de maison (1)",
+      "age": "2 jours",
+      "age_heures": 54,
+      "vu_au_tour": 17,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-coupe-jarrets-2",
+      "pion": "n2-coupe-jarrets-2",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets (2)",
+      "estimation": "Coupe-jarrets : perdu de vue",
+      "source": "au contact : Garde de maison (1)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 31,
+      "parti_au_tour": 31,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La mission ne change pas : tenir la courtine nord, la barbacane et la poterne, sans sortir. Réponses : la dragonne de la reine s'est posée au rempart du levant, vers 3850, 2550, derrière la colline en feu, et le quartier autour d'elle est plein de troupes ennemies au repos ; la colonne cuirassée n'a pas été revue. La nuit tombe à la fin de cette heure : un assaut de nuit peut partir du levant ou de la colline, sous le couvert de la foule. Le pain a calmé la foule : on n'en donne plus, sauf si elle redevient menaçante. Les scorpions et les chasseurs prêtés ne sont plus à vous : ils sont rentrés à la garnison. Le Train (2) rentre aux magasins. — LIMITE : Aucune porte, aucune poterne ne s'ouvre, pas même pour la foule. Personne ne sort, sauf les Chasseurs (2) de la garnison, « Hautetour » / « Villevieille ». On ne tire pas sur la foule tant qu'elle ne bat ni porte ni mur. — DEVANT L'IMPRÉVU : 1) Flamme en plein ciel, dragon qui s'envole du levant, échelles, bélier ou troupes armées sortant de la foule : tous sous la pierre à la passe du dragon, puis sur le mur, réserve prête, je suis prévenu aussitôt. 2) La foule met le feu à la barbacane : seaux, tir sur les meneurs seulement. 3) Officiers rendus ou hérauts qui viennent parler : on ne les écoute pas, on les écarte du mur. — COMPTE RENDU ATTENDU : Chaque heure : la foule (restée, partie, plus hostile), tout dragon en vol ou posé, toute troupe au levant ou sur la colline ; aussitôt si l'assaut vient.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "reserve-marche",
+          "nom": "Garde de maison (8)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "un capitaine de renom",
+          "position": {
+            "x": 3636,
+            "y": 1450,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "donjon-rouge",
+              "nom": "Le Donjon Rouge"
+            },
+            "repere": {
+              "nom": "Le carrefour des Cuisines",
+              "id": "carrefour-cuisines",
+              "distance_m": 195,
+              "distance_texte": "200 m",
+              "direction": "au sud-est"
+            },
+            "texte": "Le Donjon Rouge — 200 m au sud-est de : Le carrefour des Cuisines"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3604,
+          "y": 1178,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 178,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La mission ne change pas : tenir la courtine nord, la barbacane et la poterne, sans sortir. Réponses : la dragonne de la reine s'est posée au rempart du levant, vers 3850, 2550, derrière la colline en feu, et le quartier autour d'elle est plein de troupes ennemies au repos ; la colonne cuirassée n'a pas été revue. La nuit tombe à la fin de cette heure : un assaut de nuit peut partir du levant ou de la colline, sous le couvert de la foule. Le pain a calmé la foule : on n'en donne plus, sauf si elle redevient menaçante. Les scorpions et les chasseurs prêtés ne sont plus à vous : ils sont rentrés à la garnison. Le Train (2) rentre aux magasins.",
+        "condition": "1) Flamme en plein ciel, dragon qui s'envole du levant, échelles, bélier ou troupes armées sortant de la foule : tous sous la pierre à la passe du dragon, puis sur le mur, réserve prête, je suis prévenu aussitôt. 2) La foule met le feu à la barbacane : seaux, tir sur les meneurs seulement. 3) Officiers rendus ou hérauts qui viennent parler : on ne les écoute pas, on les écarte du mur.",
+        "suite": null,
+        "arret": "Aucune porte, aucune poterne ne s'ouvre, pas même pour la foule. Personne ne sort, sauf les Chasseurs (2) de la garnison, « Hautetour » / « Villevieille ». On ne tire pas sur la foule tant qu'elle ne bat ni porte ni mur.",
+        "roles": "",
+        "message": {
+          "mission": "La mission ne change pas : tenir la courtine nord, la barbacane et la poterne, sans sortir. Réponses : la dragonne de la reine s'est posée au rempart du levant, vers 3850, 2550, derrière la colline en feu, et le quartier autour d'elle est plein de troupes ennemies au repos ; la colonne cuirassée n'a pas été revue. La nuit tombe à la fin de cette heure : un assaut de nuit peut partir du levant ou de la colline, sous le couvert de la foule. Le pain a calmé la foule : on n'en donne plus, sauf si elle redevient menaçante. Les scorpions et les chasseurs prêtés ne sont plus à vous : ils sont rentrés à la garnison. Le Train (2) rentre aux magasins.",
+          "limite": "Aucune porte, aucune poterne ne s'ouvre, pas même pour la foule. Personne ne sort, sauf les Chasseurs (2) de la garnison, « Hautetour » / « Villevieille ». On ne tire pas sur la foule tant qu'elle ne bat ni porte ni mur.",
+          "imprevu": "1) Flamme en plein ciel, dragon qui s'envole du levant, échelles, bélier ou troupes armées sortant de la foule : tous sous la pierre à la passe du dragon, puis sur le mur, réserve prête, je suis prévenu aussitôt. 2) La foule met le feu à la barbacane : seaux, tir sur les meneurs seulement. 3) Officiers rendus ou hérauts qui viennent parler : on ne les écoute pas, on les écarte du mur.",
+          "compte_rendu": "Chaque heure : la foule (restée, partie, plus hostile), tout dragon en vol ou posé, toute troupe au levant ou sur la colline ; aussitôt si l'assaut vient."
+        },
+        "bataille": {
+          "id": "verts-b2",
+          "nom": "La garde — la porte des Dragons",
+          "chef": "un capitaine de renom",
+          "membres": [
+            {
+              "id": "porte-dragons-garde",
+              "nom": "Garde de maison (1)"
+            },
+            {
+              "id": "reserve-marche",
+              "nom": "Garde de maison (8)"
+            },
+            {
+              "id": "donjon-arbaletes-sud",
+              "nom": "Arbalétriers (2)"
+            },
+            {
+              "id": "porte-dieux-garde",
+              "nom": "Garde de maison (3)"
+            },
+            {
+              "id": "porte-roi-garde",
+              "nom": "Garde de maison (5)"
+            },
+            {
+              "id": "porte-fer-garde",
+              "nom": "Garde de maison (7)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 33,
+      "parti_au_tour": 33,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Repousser cette nuit l'assaut de la barbacane. Devant vous : environ mille hommes d'armes cuirassés, un bélier sous pavois en tête, des échelles, une centaine de sapeurs derrière le bélier. Vos arbalétriers tirent sur les porteurs du bélier, les sapeurs et la tête cuirassée (leurs carreaux percent l'armure) ; les archers et la poix sur le bélier et ses pavois ; les échelles renversées ; la Garde (8) en réserve se jette sur le point où ils prennent pied. La garnison vous envoie des scorpions sur les tours qui flanquent la barbacane, les maçons au revers de la porte, les seaux et une garde jurée derrière vous. Chaque heure tenue rapproche l'ost : on ne cède pas la barbacane à bon marché. — LIMITE : Aucune porte ne s'ouvre. Seule exception : si le bélier est arrêté au pied de la porte, qu'aucun dragon n'est en l'air et que la colonne est désunie par les carreaux, une sortie courte par la poterne pour brûler le bélier, pas à plus de cent pas du mur, puis on rentre aussitôt. On ne poursuit jamais au-delà du fossé. — DEVANT L'IMPRÉVU : 1) Flamme en plein ciel ou dragon en vol : sous la pierre à la passe, puis tout le monde remonte aussitôt ; c'est l'assaut général dans l'heure. 2) Porte de la barbacane enfoncée : la réserve tient le passage ; si la barbacane est perdue, repli en ordre derrière la porte principale, herse baissée, la Garde jurée (1) de la garnison vous couvre. 3) Hérauts ou officiers rendus : on ne les écoute pas. 4) L'assaut reflué : pas de poursuite ; on répare, on remet les traits en place, et l'on me dit où ils se sont retirés. — COMPTE RENDU ATTENDU : Aussitôt : l'état de la porte de la barbacane et du bélier, vos pertes, tout dragon vu. Puis à chaque heure.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "reserve-marche",
+          "nom": "Garde de maison (8)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "un capitaine de renom",
+          "position": {
+            "x": 3636,
+            "y": 1450,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "donjon-rouge",
+              "nom": "Le Donjon Rouge"
+            },
+            "repere": {
+              "nom": "Le carrefour des Cuisines",
+              "id": "carrefour-cuisines",
+              "distance_m": 195,
+              "distance_texte": "200 m",
+              "direction": "au sud-est"
+            },
+            "texte": "Le Donjon Rouge — 200 m au sud-est de : Le carrefour des Cuisines"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3720,
+          "y": 1240,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 106,
+            "distance_texte": "100 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Donjon Rouge — 100 m au sud-ouest de : Le sommet d'Aegon"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Repousser cette nuit l'assaut de la barbacane. Devant vous : environ mille hommes d'armes cuirassés, un bélier sous pavois en tête, des échelles, une centaine de sapeurs derrière le bélier. Vos arbalétriers tirent sur les porteurs du bélier, les sapeurs et la tête cuirassée (leurs carreaux percent l'armure) ; les archers et la poix sur le bélier et ses pavois ; les échelles renversées ; la Garde (8) en réserve se jette sur le point où ils prennent pied. La garnison vous envoie des scorpions sur les tours qui flanquent la barbacane, les maçons au revers de la porte, les seaux et une garde jurée derrière vous. Chaque heure tenue rapproche l'ost : on ne cède pas la barbacane à bon marché.",
+        "condition": "1) Flamme en plein ciel ou dragon en vol : sous la pierre à la passe, puis tout le monde remonte aussitôt ; c'est l'assaut général dans l'heure. 2) Porte de la barbacane enfoncée : la réserve tient le passage ; si la barbacane est perdue, repli en ordre derrière la porte principale, herse baissée, la Garde jurée (1) de la garnison vous couvre. 3) Hérauts ou officiers rendus : on ne les écoute pas. 4) L'assaut reflué : pas de poursuite ; on répare, on remet les traits en place, et l'on me dit où ils se sont retirés.",
+        "suite": null,
+        "arret": "Aucune porte ne s'ouvre. Seule exception : si le bélier est arrêté au pied de la porte, qu'aucun dragon n'est en l'air et que la colonne est désunie par les carreaux, une sortie courte par la poterne pour brûler le bélier, pas à plus de cent pas du mur, puis on rentre aussitôt. On ne poursuit jamais au-delà du fossé.",
+        "roles": "",
+        "message": {
+          "mission": "Repousser cette nuit l'assaut de la barbacane. Devant vous : environ mille hommes d'armes cuirassés, un bélier sous pavois en tête, des échelles, une centaine de sapeurs derrière le bélier. Vos arbalétriers tirent sur les porteurs du bélier, les sapeurs et la tête cuirassée (leurs carreaux percent l'armure) ; les archers et la poix sur le bélier et ses pavois ; les échelles renversées ; la Garde (8) en réserve se jette sur le point où ils prennent pied. La garnison vous envoie des scorpions sur les tours qui flanquent la barbacane, les maçons au revers de la porte, les seaux et une garde jurée derrière vous. Chaque heure tenue rapproche l'ost : on ne cède pas la barbacane à bon marché.",
+          "limite": "Aucune porte ne s'ouvre. Seule exception : si le bélier est arrêté au pied de la porte, qu'aucun dragon n'est en l'air et que la colonne est désunie par les carreaux, une sortie courte par la poterne pour brûler le bélier, pas à plus de cent pas du mur, puis on rentre aussitôt. On ne poursuit jamais au-delà du fossé.",
+          "imprevu": "1) Flamme en plein ciel ou dragon en vol : sous la pierre à la passe, puis tout le monde remonte aussitôt ; c'est l'assaut général dans l'heure. 2) Porte de la barbacane enfoncée : la réserve tient le passage ; si la barbacane est perdue, repli en ordre derrière la porte principale, herse baissée, la Garde jurée (1) de la garnison vous couvre. 3) Hérauts ou officiers rendus : on ne les écoute pas. 4) L'assaut reflué : pas de poursuite ; on répare, on remet les traits en place, et l'on me dit où ils se sont retirés.",
+          "compte_rendu": "Aussitôt : l'état de la porte de la barbacane et du bélier, vos pertes, tout dragon vu. Puis à chaque heure."
+        },
+        "bataille": {
+          "id": "verts-b2",
+          "nom": "La garde — la porte des Dragons",
+          "chef": "un capitaine de renom",
+          "membres": [
+            {
+              "id": "porte-dragons-garde",
+              "nom": "Garde de maison (1)"
+            },
+            {
+              "id": "reserve-marche",
+              "nom": "Garde de maison (8)"
+            },
+            {
+              "id": "donjon-arbaletes-sud",
+              "nom": "Arbalétriers (2)"
+            },
+            {
+              "id": "porte-dieux-garde",
+              "nom": "Garde de maison (3)"
+            },
+            {
+              "id": "porte-roi-garde",
+              "nom": "Garde de maison (5)"
+            },
+            {
+              "id": "porte-fer-garde",
+              "nom": "Garde de maison (7)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 35,
+      "parti_au_tour": 35,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La mission ne change pas : repousser l'assaut de la barbacane, ne pas la céder à bon marché, sortie courte seulement pour brûler le bélier si l'occasion se présente. Fait nouveau pour la Poterne de l'ouest, que tient la Garde (3) : à partir de la cinquième heure de la nuit, les enfants royaux peuvent y arriver par les rues depuis la Gadoue, avec la Garde jurée (2) et la Garde Royale (1), mot « Hautetour » / « Villevieille ». La Garde (3) leur ouvre, le temps qu'ils passent, et les remet à la garnison qui les conduit à Maegor. Avant leur arrivée, elle tire et tient à distance les coupe-jarrets vus aux Rues de la poterne, depuis le mur, pour que la rue soit libre. — LIMITE : La Poterne de l'ouest ne s'ouvre qu'à ce mot et devant la Garde royale qui escorte les enfants, et se referme aussitôt. Aucune sortie par la Poterne au-delà de la portée d'un trait du mur. La barbacane n'est quittée que pour la Herse. — DEVANT L'IMPRÉVU : 1) Les enfants arrivent poursuivis : la Garde (3) sort à vingt pas pour les couvrir, rentre avec eux, referme. 2) La barbacane tombe : repli derrière la Herse et la Seconde porte comme dit, la Poterne reste gardée. 3) Les chevaliers chargent par la voûte : arbalétriers et scorpions sur eux, la Garde (8) au point qui cède. — COMPTE RENDU ATTENDU : À la voix, à la fin de cette heure : état de la porte de la barbacane et du bélier, pertes, et si la rue de la Poterne est libre ; aussitôt si les enfants sont entrés.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "reserve-marche",
+          "nom": "Garde de maison (8)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "un capitaine de renom",
+          "position": {
+            "x": 3589,
+            "y": 1259,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "donjon-rouge",
+              "nom": "Le Donjon Rouge"
+            },
+            "repere": {
+              "nom": "Le Donjon Rouge",
+              "distance_m": 161,
+              "distance_texte": "150 m",
+              "direction": "à l'est"
+            },
+            "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3379,
+          "y": 1230,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 38,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — La place des Officiers"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La mission ne change pas : repousser l'assaut de la barbacane, ne pas la céder à bon marché, sortie courte seulement pour brûler le bélier si l'occasion se présente. Fait nouveau pour la Poterne de l'ouest, que tient la Garde (3) : à partir de la cinquième heure de la nuit, les enfants royaux peuvent y arriver par les rues depuis la Gadoue, avec la Garde jurée (2) et la Garde Royale (1), mot « Hautetour » / « Villevieille ». La Garde (3) leur ouvre, le temps qu'ils passent, et les remet à la garnison qui les conduit à Maegor. Avant leur arrivée, elle tire et tient à distance les coupe-jarrets vus aux Rues de la poterne, depuis le mur, pour que la rue soit libre.",
+        "condition": "1) Les enfants arrivent poursuivis : la Garde (3) sort à vingt pas pour les couvrir, rentre avec eux, referme. 2) La barbacane tombe : repli derrière la Herse et la Seconde porte comme dit, la Poterne reste gardée. 3) Les chevaliers chargent par la voûte : arbalétriers et scorpions sur eux, la Garde (8) au point qui cède.",
+        "suite": null,
+        "arret": "La Poterne de l'ouest ne s'ouvre qu'à ce mot et devant la Garde royale qui escorte les enfants, et se referme aussitôt. Aucune sortie par la Poterne au-delà de la portée d'un trait du mur. La barbacane n'est quittée que pour la Herse.",
+        "roles": "",
+        "message": {
+          "mission": "La mission ne change pas : repousser l'assaut de la barbacane, ne pas la céder à bon marché, sortie courte seulement pour brûler le bélier si l'occasion se présente. Fait nouveau pour la Poterne de l'ouest, que tient la Garde (3) : à partir de la cinquième heure de la nuit, les enfants royaux peuvent y arriver par les rues depuis la Gadoue, avec la Garde jurée (2) et la Garde Royale (1), mot « Hautetour » / « Villevieille ». La Garde (3) leur ouvre, le temps qu'ils passent, et les remet à la garnison qui les conduit à Maegor. Avant leur arrivée, elle tire et tient à distance les coupe-jarrets vus aux Rues de la poterne, depuis le mur, pour que la rue soit libre.",
+          "limite": "La Poterne de l'ouest ne s'ouvre qu'à ce mot et devant la Garde royale qui escorte les enfants, et se referme aussitôt. Aucune sortie par la Poterne au-delà de la portée d'un trait du mur. La barbacane n'est quittée que pour la Herse.",
+          "imprevu": "1) Les enfants arrivent poursuivis : la Garde (3) sort à vingt pas pour les couvrir, rentre avec eux, referme. 2) La barbacane tombe : repli derrière la Herse et la Seconde porte comme dit, la Poterne reste gardée. 3) Les chevaliers chargent par la voûte : arbalétriers et scorpions sur eux, la Garde (8) au point qui cède.",
+          "compte_rendu": "À la voix, à la fin de cette heure : état de la porte de la barbacane et du bélier, pertes, et si la rue de la Poterne est libre ; aussitôt si les enfants sont entrés."
+        },
+        "bataille": {
+          "id": "verts-b2",
+          "nom": "La garde — la porte des Dragons",
+          "chef": "un capitaine de renom",
+          "membres": [
+            {
+              "id": "porte-dragons-garde",
+              "nom": "Garde de maison (1)"
+            },
+            {
+              "id": "reserve-marche",
+              "nom": "Garde de maison (8)"
+            },
+            {
+              "id": "donjon-arbaletes-sud",
+              "nom": "Arbalétriers (2)"
+            },
+            {
+              "id": "porte-dieux-garde",
+              "nom": "Garde de maison (3)"
+            },
+            {
+              "id": "porte-roi-garde",
+              "nom": "Garde de maison (5)"
+            },
+            {
+              "id": "porte-fer-garde",
+              "nom": "Garde de maison (7)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "inutile : ton souverain est dans ton quartier, tu lui parles de vive voix",
+    "part": true,
+    "de_vive_voix": true,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 18
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas.",
+    "lieux": [
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "boyau",
+        "nom": "Le boyau",
+        "genre": "passage",
+        "x": 3358,
+        "y": 1137
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  }
+}

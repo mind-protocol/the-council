@@ -1,0 +1,7 @@
+{
+  "_lisez_moi": "Les feux que l'arbitre pose à la main sur la carte, en plus du niveau de feu des secteurs (etat/verite.json, tenu par la règle : un secteur dont le feu vaut 1, 2 ou 3 se dessine tout seul). Un feu : id, nom, niveau (1 foyers, 2 incendie, 3 embrasement), note (une ligne dite au survol), et sa place : `lieu` (le nom d'un repère, d'une porte, d'un secteur ou d'un lieu du château) ou `x`, `y` en mètres de carte, avec `rayon_m` (par défaut 25, 60 ou 110 m selon le niveau) ; ou bien `secteur` seul (son id) pour faire brûler tout un quartier sans toucher à son niveau de règle. `connu_de` : [\"noirs\"] ou [\"verts\"] pour un feu qu'un seul camp voit ; absent, tout le monde le voit (un incendie se voit de partout). Retire un feu éteint. Lu par le serveur à chaque chargement de la page : rien à relancer.",
+  "feux": [
+    { "id": "porte-maegor", "nom": "Le pont-levis et la porte de Maegor", "lieu": "Pont-levis de Maegor", "niveau": 1, "rayon_m": 20, "note": "tablier calciné, porte noircie et fendue ; feu noyé", "cendres": true },
+    { "id": "tour-sud-est", "nom": "Le sommet de la tour du sud-est", "lieu": "Tour du sud-est", "niveau": 1, "rayon_m": 20, "note": "hourds noircis par le feu de Vhagar, éteint par les marins", "cendres": true }
+  ]
+}

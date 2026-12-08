@@ -245,23 +245,29 @@ export function poserChateau({ carte, svg, d, Z = 1, seuil = 0, seuilNoms = 0.6 
   // du plus bas au plus haut : les cours, les souterrains, les salles, puis murs, escaliers, tours, portes
   const ordre = { cour: 1, cave: 2, passage: 3, batiment: 4, salle: 4.5, barricade: 5, escalier: 5, mur: 6, tour: 7, porte: 8, echelle: 9 };
   const dessines = plan.lieux.filter((l) => l.genre !== 'dehors' && !l.hors_plan).sort((a, b) => (ordre[a.genre] ?? 5) - (ordre[b.genre] ?? 5));
-  for (const l of dessines) h += `<g class="lieu g-${l.genre} t-${tenu(l)}${l.niveau ? ' n-' + l.niveau : ''}${l.petite ? ' petite' : ''}${l.cache_aux_noirs ? ' cache' : ''}${plan.riche && l.decor ? ' ' + String(l.decor).split(' ').map((m) => 'd-' + m).join(' ') : ''}${etatPorte(l, d.lieux?.[l.id]) ? ' p-' + etatPorte(l, d.lieux?.[l.id]) : ''}" data-lieu="${esc(l.id)}">${forme(l, etatPorte(l, d.lieux?.[l.id]), !!plan.riche)}</g>`;
+  const classeLieu = (l) => `lieu g-${l.genre} t-${tenu(l)}${l.niveau ? ' n-' + l.niveau : ''}${l.petite ? ' petite' : ''}${l.cache_aux_noirs ? ' cache' : ''}${plan.riche && l.decor ? ' ' + String(l.decor).split(' ').map((m) => 'd-' + m).join(' ') : ''}${etatPorte(l, d.lieux?.[l.id]) ? ' p-' + etatPorte(l, d.lieux?.[l.id]) : ''}`;
+  const corpsLieu = (l) => forme(l, etatPorte(l, d.lieux?.[l.id]), !!plan.riche);
+  for (const l of dessines) h += `<g class="${classeLieu(l)}" data-lieu="${esc(l.id)}">${corpsLieu(l)}</g>`;
   if (plan.riche) h += decorPlan(plan);
   g.innerHTML = h;
 
   const notes = [], noms = [];      // noms : toutes les étiquettes de lieux ; elles ne paraissent qu'au survol (table.js)
   // ---- les noms des lieux : des étiquettes de carte, à taille d'écran constante, visibles de près
-  for (const l of plan.lieux) {
-    if (l.sans_nom || l.hors_plan || !l.point) continue;
+  const ecrireNom = (m, l) => {
     const noteDite = d.lieux?.[l.id]?.note || l.note || '', ep = etatPorte(l, d.lieux?.[l.id]), mot = ep ? 'porte ' + ETATS_PORTE[ep] : '';
     const note = mot && !new RegExp(ETATS_PORTE[ep].split(' ').pop().slice(0, 4), 'i').test(l.nom + ' ' + noteDite) ? (noteDite ? mot + ' — ' + noteDite : mot) : noteDite;
+    const haut = occupe.has(l.id) ? -34 : 4;      // au-dessus du pion qui s'y tient
+    const cache = m.detail ? '' : ' style="display:none"';      // le détail d'un lieu ne paraît que lorsque le pointeur s'en approche (table.js)
+    m.el.innerHTML = `<text y="${haut}"${cache}>${l.signe ? esc(l.signe) + ' ' : ''}${esc(l.nom)}</text>` + (note ? `<text class="note" y="${haut - 13}"${cache}>${esc(note)}</text>` : '');
+    return !!note;
+  };
+  for (const l of plan.lieux) {
+    if (l.sans_nom || l.hors_plan || !l.point) continue;
     const ou = Array.isArray(l.nom_en) ? monde(l.nom_en) : l.point;      // nom_en : où écrire le nom, quand le centre du lieu est encombré
     const m = carte.marque(carte.gEtiquettes, ou[0], ou[1], (k) => k / Z >= seuilNoms);
     m.el.setAttribute('class', `nom-lieu-chateau g-${l.genre} t-${tenu(l)}${l.niveau ? ' n-' + l.niveau : ''}`);
-    const haut = occupe.has(l.id) ? -34 : 4;      // au-dessus du pion qui s'y tient
-    if (note) notes.push(m);      // le détail d'un lieu ne paraît que lorsque le pointeur s'en approche (table.js)
-    m.ptLieu = l.point; noms.push(m);
-    m.el.innerHTML = `<text y="${haut}" style="display:none">${l.signe ? esc(l.signe) + ' ' : ''}${esc(l.nom)}</text>` + (note ? `<text class="note" y="${haut - 13}" style="display:none">${esc(note)}</text>` : '');
+    m.ptLieu = l.point; m.lieuPlan = l; noms.push(m);
+    if (ecrireNom(m, l)) notes.push(m);
   }
 
   // ---- le plan n'apparaît que de près ; un bouton y mène
@@ -293,5 +299,23 @@ export function poserChateau({ carte, svg, d, Z = 1, seuil = 0, seuilNoms = 0.6 
       if (e.key === 'c' || e.key === 'C') aller();
     });
   }
-  return { notes, noms, cadre, monde, nomDe: (id) => plan.lieux.find((l) => l.id === id)?.nom || id };
+  // En cours de tour, les détachements ont bougé, une porte a cédé : qui tient chaque lieu se reteinte, chaque lieu
+  // (porte ouverte, enfoncée…) et sa note se redessinent, sans refaire le plan.
+  const majTenue = (d2) => {
+    d = d2; occupe.clear();
+    for (const t of d.troupes || []) for (const p of t.postes || []) (occupe.get(p.lieu) || occupe.set(p.lieu, new Set()).get(p.lieu)).add(t.camp);
+    for (const el of g.querySelectorAll('.lieu[data-lieu]')) {
+      const l = plan.lieux.find((q) => q.id === el.dataset.lieu);
+      if (!l) continue;
+      el.setAttribute('class', classeLieu(l));
+      el.innerHTML = corpsLieu(l);
+    }
+    notes.length = 0;
+    for (const m of noms) {
+      for (const c of [...m.el.classList]) if (c.startsWith('t-')) m.el.classList.remove(c);
+      m.el.classList.add('t-' + tenu(m.lieuPlan));
+      if (ecrireNom(m, m.lieuPlan)) notes.push(m);
+    }
+  };
+  return { notes, noms, cadre, monde, majTenue, nomDe: (id) => plan.lieux.find((l) => l.id === id)?.nom || id };
 }

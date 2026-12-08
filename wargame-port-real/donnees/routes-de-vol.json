@@ -1,0 +1,14 @@
+{
+  "_lisez_moi": "Les routes de vol de reconnaissance toutes faites (outils/routes-vol.mjs). Un siège tenu par l'IA ne dessine pas de route : il en choisit une ici, par son identifiant, dans sa feuille (« vols »). Le dragon part d'où il est, rejoint le bout de la route le plus proche, la suit, puis revient se poser d'où il est parti. « points » : la passe elle-même, en mètres de carte (x vers le levant, y vers le nord). L'aller et le retour se font toujours de haut ; la passe se fait à l'altitude demandée (« haut » par défaut, « bas » : on voit mieux, et les scorpions tirent).",
+  "routes": [
+    { "id": "exterieur-nord", "nom": "L'extérieur nord", "dit": "la plaine du nord et les faubourgs devant la porte des Dragons et la Vieille Porte, hors des murs", "points": [[1100, 3300], [2200, 3700], [3300, 3700], [4500, 3200]] },
+    { "id": "exterieur-ouest", "nom": "L'extérieur ouest", "dit": "la plaine du couchant et les faubourgs de la Rose et du Lion, hors des murs", "points": [[700, 2900], [300, 2000], [300, 1300], [800, 600]] },
+    { "id": "exterieur-sud", "nom": "L'extérieur sud", "dit": "la Néra, le gué et la rive sud, de l'amont à l'embouchure", "points": [[1000, 300], [2400, -300], [3900, -100], [5000, -300]] },
+    { "id": "mer", "nom": "La mer", "dit": "la baie de la Néra, le large du quai royal et l'embouchure", "points": [[5000, 2400], [5900, 1500], [5900, 600], [5300, -200]] },
+    { "id": "nord-ville", "nom": "Le nord de la ville", "dit": "dans les murs : la Vieille Porte, les quartiers du nord, la colline de Rhaenys, la porte des Dragons, le rempart du levant", "points": [[1700, 2450], [2450, 2550], [3250, 2500], [3900, 2400]] },
+    { "id": "sud-ville", "nom": "Le sud de la ville", "dit": "dans les murs : la colline de Visenya, la porte du Roi, la rive de la Néra, le Culpucier, le marché aux poissons", "points": [[1750, 1250], [2100, 850], [2700, 850], [3350, 900]] },
+    { "id": "ouest-ville", "nom": "L'ouest de la ville", "dit": "dans les murs : le rempart du couchant, la porte des Dieux, le marché aux chevaux, la porte du Lion", "points": [[1600, 2500], [1450, 2000], [1500, 1500], [1900, 1100]] },
+    { "id": "est-ville", "nom": "L'est de la ville", "dit": "la porte de Fer, la rue de Fer, le quartier de la mer, le quai royal et le port", "points": [[4000, 2300], [4300, 1800], [4400, 1200], [4000, 550]] },
+    { "id": "donjon", "nom": "Le Donjon Rouge", "dit": "un tour autour du château, par le Crochet, la mer et le marché aux poissons ; les batteries y sont nombreuses, de bas c'est un risque", "points": [[3300, 1450], [3650, 1600], [3980, 1250], [3700, 900], [3350, 1050]] }
+  ]
+}

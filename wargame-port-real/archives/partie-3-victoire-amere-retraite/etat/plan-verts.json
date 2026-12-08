@@ -1,0 +1,259 @@
+{
+  "camp": "verts",
+  "par": "otto",
+  "pose_au_tour": 15,
+  "id": "A",
+  "nom": "Midi sous Vhagar",
+  "idee": "On tient la trêve jusqu'à midi, Vhagar posé à l'abri, on somme la princesse de vider le château ; à midi, si elle reste, Vhagar et les Volants nettoient la grande cour.",
+  "effort": "otto-bataille-5 (Volants), sous Vhagar",
+  "batailles": [
+    {
+      "bataille": {
+        "id": "otto-bataille-5",
+        "nom": "Volants",
+        "siege": "otto"
+      },
+      "verbe": "tenir les cours jusqu'à midi, puis dégager le pied de Maegor",
+      "lieu": {
+        "x": 3589,
+        "y": 1146,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "La grande cour",
+          "distance_m": 0,
+          "distance_texte": "",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — La grande cour",
+        "chateau": "grande-cour"
+      },
+      "but": "rendre au roi la sortie de Maegor",
+      "roles": "",
+      "suite": {
+        "verbe": "tenir le pied du pont-levis",
+        "lieu": {
+          "x": 3510,
+          "y": 1148,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Pont-levis de Maegor",
+            "distance_m": 0,
+            "distance_texte": "",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Pont-levis de Maegor",
+          "chateau": "pont-maegor"
+        },
+        "si": "la grande cour est nette"
+      },
+      "arret": "pas avant midi ; ne monte pas sur la courtine"
+    },
+    {
+      "bataille": {
+        "id": "otto-bataille-3",
+        "nom": "Dragons",
+        "siege": "otto"
+      },
+      "verbe": "rester à deux cents pas, puis revenir au pied du mur à midi",
+      "lieu": {
+        "x": 3541,
+        "y": 1009,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Pied de la courtine sud",
+          "distance_m": 0,
+          "distance_texte": "",
+          "direction": null
+        },
+        "texte": "Le marché aux poissons — Pied de la courtine sud",
+        "chateau": "pied-sud"
+      },
+      "but": "couper la courtine de la mer",
+      "roles": "",
+      "suite": {
+        "verbe": "tirer sur le parapet",
+        "lieu": {
+          "x": 3523,
+          "y": 1067,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Courtine sud",
+            "distance_m": 0,
+            "distance_texte": "",
+            "direction": null
+          },
+          "texte": "Le marché aux poissons — Courtine sud",
+          "chateau": "courtine-sud"
+        },
+        "si": "midi passé"
+      },
+      "arret": "n'entre pas au marché aux poissons"
+    },
+    {
+      "bataille": {
+        "id": "otto-bataille-1",
+        "nom": "Donjon",
+        "siege": "otto"
+      },
+      "verbe": "tenir Maegor et la Seconde porte",
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Maegor",
+          "distance_m": 0,
+          "distance_texte": "",
+          "direction": null
+        },
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
+      },
+      "but": "garder le roi",
+      "roles": "",
+      "suite": {
+        "verbe": "faire sortir le roi par la poterne",
+        "lieu": {
+          "x": 3379,
+          "y": 1230,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Poterne de l'ouest",
+            "distance_m": 0,
+            "distance_texte": "",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Poterne de l'ouest",
+          "chateau": "poterne"
+        },
+        "si": "le pied du pont est libre"
+      },
+      "arret": "on n'abaisse pas le pont sous l'ennemi"
+    },
+    {
+      "bataille": {
+        "id": "otto-bataille-4",
+        "nom": "Fer",
+        "siege": "otto"
+      },
+      "verbe": "tenir la porte de Fer",
+      "lieu": {
+        "x": 4440,
+        "y": 1992,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "but": "fixer Rosby",
+      "roles": "",
+      "suite": {
+        "verbe": "défendre les barricades",
+        "lieu": {
+          "x": 4440,
+          "y": 1992,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La porte de Fer"
+        },
+        "si": "l'ennemi attaque"
+      },
+      "arret": "ne sort pas des murs"
+    }
+  ],
+  "directs": [
+    {
+      "unite": {
+        "id": "vhagar",
+        "nom": "Vhagar"
+      },
+      "verbe": "se-poser",
+      "lieu": {
+        "x": 1086,
+        "y": 1404,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-lion",
+          "nom": "La porte du Lion"
+        },
+        "repere": {
+          "nom": "La porte du Lion",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte du Lion — La porte du Lion"
+      },
+      "but": "se reposer sous nos scorpions et peser sur la parole jusqu'à midi"
+    }
+  ],
+  "refus": "Pas de rupture de trêve avant midi ; pas de feu dans les rues ; Vhagar ne brûle pas le château.",
+  "hypotheses": "La princesse tient la trêve, et Caraxès ne vient pas chercher Vhagar posé.",
+  "cavaliers": "Trois lettres et trois cavaliers maintenant (Volants, Dragons, Donjon), plus le pli : tout part ce tour et agit au tour suivant, bien avant midi.",
+  "prix": "Quatre heures de plus à attendre, pendant lesquelles l'ennemi se refait aussi ; Vhagar posé reste une cible si Caraxès vient.",
+  "sans_role": [
+    "Eclaireurs"
+  ],
+  "precedent": {
+    "nom": "Tenir la trêve",
+    "pose_au_tour": 13
+  },
+  "historique": [
+    {
+      "tour": 16,
+      "etat": "tient",
+      "note": "Toutes nos batailles tiennent la trêve à leurs postes, et Vhagar est posé à l'abri ; midi reste l'heure du coup."
+    },
+    {
+      "tour": 17,
+      "etat": "tient",
+      "note": "Vhagar tient le ciel de la Fosse et les Volants sont prêts, mais la trêve est morte : les chevaliers ennemis frappent déjà nos Dragons au marché aux poissons."
+    },
+    {
+      "tour": 18,
+      "etat": "tient",
+      "note": "Les Volants chargent à midi avec Vhagar en l'air, tandis que nos Dragons retiennent 480 ennemis au marché aux poissons ; mais trois dragons ennemis réunis au-dessus du port pèsent sur la passe de Vhagar."
+    }
+  ]
+}

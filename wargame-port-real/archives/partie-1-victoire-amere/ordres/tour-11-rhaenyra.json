@@ -1,0 +1,198 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 11,
+  "phase": "assaut",
+  "moment": "Deuxième jour, huitième heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-04T18:38:50.182Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "vermithor",
+        "nom": "Vermithor",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Hugh le Marteau",
+        "position": {
+          "x": 5100,
+          "y": 1400,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai royal",
+            "distance_m": 583,
+            "distance_texte": "600 m",
+            "direction": "au nord-est"
+          },
+          "texte": "La baie de la Néra — 600 m au nord-est de : Le quai royal"
+        }
+      },
+      "verbe": {
+        "id": "se-poser",
+        "libelle": "Se poser",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 5250,
+        "y": 2050,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "baie",
+          "nom": "La baie de la Néra"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 812,
+          "distance_texte": "800 m",
+          "direction": "à l'est"
+        },
+        "texte": "La baie de la Néra — 800 m à l'est de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 667,
+        "duree_h": 0.01,
+        "distance_texte": "650 m",
+        "duree_texte": "moins d'une minute",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 5100,
+          "y": 1400,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai royal",
+            "distance_m": 583,
+            "distance_texte": "600 m",
+            "direction": "au nord-est"
+          },
+          "texte": "La baie de la Néra — 600 m au nord-est de : Le quai royal"
+        },
+        "arrivee": {
+          "x": 5250,
+          "y": 2050,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 812,
+            "distance_texte": "800 m",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 800 m à l'est de : La porte de Fer"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [5100, 1400], [5250, 2050]
+        ]
+      },
+      "quand": "immédiatement",
+      "but": "Se poser sur la grève de Rosby, derrière les hommes de ser Alfred Broome, et refaire ses forces pour le coup de nuit sur Vhagar",
+      "condition": "Se poser hors de portée des scorpions de la porte de Fer ; le cavalier reste en selle ou au flanc du dragon ; reprendre l'air aussitôt à la flamme d'alerte d'Aile-d'Argent ou à la voix de la reine ; ne rien brûler",
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "sous la main du chef : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "aile-d-argent",
+        "nom": "Aile-d'Argent",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Ulf le Blanc",
+        "position": {
+          "x": 5150,
+          "y": 1300,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baie",
+            "nom": "La baie de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai royal",
+            "distance_m": 597,
+            "distance_texte": "600 m",
+            "direction": "à l'est"
+          },
+          "texte": "La baie de la Néra — 600 m à l'est de : Le quai royal"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Veiller haut sur Vhagar et donner l'alerte",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 5150,
+        "y": 1300,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "baie",
+          "nom": "La baie de la Néra"
+        },
+        "repere": {
+          "nom": "Le quai royal",
+          "distance_m": 597,
+          "distance_texte": "600 m",
+          "direction": "à l'est"
+        },
+        "texte": "La baie de la Néra — 600 m à l'est de : Le quai royal"
+      },
+      "cible": {
+        "genre": "observation",
+        "id": "obs-vhagar",
+        "nom": "Vhagar"
+      },
+      "axe": null,
+      "quand": "immédiatement",
+      "but": "Rester haut au-dessus de la baie, les yeux sur Vhagar posé dans la cour du Donjon Rouge, et donner l'alerte d'un jet de flamme en plein ciel s'il décolle",
+      "condition": "Ne pas descendre, ne pas approcher du Donjon Rouge, ne rien brûler ; si Vhagar décolle, donner l'alerte et ne pas l'engager seule : se replier vers la reine jusqu'à ce que Vermithor et Voleur-de-Moutons soient en l'air",
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "sous la main du chef : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    }
+  ]
+}

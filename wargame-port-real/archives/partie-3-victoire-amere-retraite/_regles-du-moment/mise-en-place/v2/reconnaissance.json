@@ -1,0 +1,416 @@
+{
+ "_lisez_moi": "SECRET. La reconnaissance d'avant la bataille (outils/reconnaissance.mjs) : les prises, les décisions et les rapports des DEUX camps. Ne se montre à personne en entier.",
+ "etape": "close",
+ "depuis": "2026-12-07T16:36:48.933Z",
+ "camps": {
+  "noirs": {
+   "prises": [],
+   "prises_decidees": true,
+   "rapport": {
+    "eclaireurs": [
+     {
+      "id": "n2-eclaireurs-avances-r1",
+      "nom": "Éclaireurs 1",
+      "x": 3620,
+      "y": 1150,
+      "lieu": "Le Donjon Rouge — 200 m à l'est de : Le Donjon Rouge",
+      "rentre": true,
+      "vus": [
+       {
+        "pion": "v2-manteaux-d-or-1",
+        "ref": "manteaux-d-or",
+        "type": "manteaux-d-or",
+        "genre": "troupe",
+        "nom": "Manteaux d'or (Guet)",
+        "detail": "300 hommes",
+        "x": 3674,
+        "y": 1241,
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon"
+       },
+       {
+        "pion": "v2-manteaux-d-or-2",
+        "ref": "manteaux-d-or",
+        "type": "manteaux-d-or",
+        "genre": "troupe",
+        "nom": "Manteaux d'or (Guet)",
+        "detail": "300 hommes",
+        "x": 3589,
+        "y": 1259,
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+       },
+       {
+        "pion": "v2-manteaux-d-or-3",
+        "ref": "manteaux-d-or",
+        "type": "manteaux-d-or",
+        "genre": "troupe",
+        "nom": "Manteaux d'or (Guet)",
+        "detail": "300 hommes",
+        "x": 3407,
+        "y": 1276,
+        "secteur": "crochet",
+        "lieu": "Le Crochet — 60 m au nord-ouest de : Le Donjon Rouge"
+       },
+       {
+        "pion": "v2-train-1",
+        "ref": "train",
+        "type": "train",
+        "genre": "troupe",
+        "nom": "Train de bagages",
+        "detail": "60 hommes",
+        "x": 3589,
+        "y": 1146,
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — 200 m au sud-est de : Le Donjon Rouge"
+       },
+       {
+        "pion": "v2-garde-juree-1",
+        "ref": "garde-juree",
+        "type": "garde-juree",
+        "genre": "troupe",
+        "nom": "Garde jurée",
+        "detail": "100 hommes",
+        "x": 3589,
+        "y": 1259,
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+       },
+       {
+        "pion": "v2-batterie-de-scorpions-1",
+        "ref": "batterie-de-scorpions",
+        "type": "batterie-de-scorpions",
+        "genre": "engin",
+        "nom": "Batterie de scorpions",
+        "detail": "3 engins",
+        "x": 3676,
+        "y": 1290,
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon"
+       },
+       {
+        "pion": "v2-batterie-de-scorpions-2",
+        "ref": "batterie-de-scorpions",
+        "type": "batterie-de-scorpions",
+        "genre": "engin",
+        "nom": "Batterie de scorpions",
+        "detail": "3 engins",
+        "x": 3673,
+        "y": 1130,
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — 200 m au sud-ouest de : Le sommet d'Aegon"
+       },
+       {
+        "pion": "v2-garde-royale-1",
+        "ref": "garde-royale",
+        "type": "garde-royale",
+        "genre": "troupe",
+        "nom": "Garde Royale et escorte",
+        "detail": "30 hommes",
+        "x": 3432,
+        "y": 1224,
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — Le Donjon Rouge"
+       }
+      ]
+     }
+    ],
+    "espions": [
+     {
+      "id": "n2-espion-r3",
+      "nom": "Espion 1",
+      "sujet": "contre-dragons",
+      "sujet_nom": "Scorpions et chasseurs de dragons",
+      "question": "Qu'ont-ils contre un dragon ?",
+      "rentre": true,
+      "_retourne": true,
+      "lignes": [
+       {
+        "ref": "batterie-de-scorpions",
+        "nom": "Batterie de scorpions",
+        "nombre": 3,
+        "detail": "3 engins chacun"
+       },
+       {
+        "ref": "scorpions-mobiles",
+        "nom": "Batterie de scorpions mobile",
+        "nombre": 1,
+        "detail": "2 engins"
+       },
+       {
+        "ref": "nefs-a-scorpions",
+        "nom": "Nefs à scorpions",
+        "nombre": 1,
+        "detail": "3 nefs"
+       }
+      ],
+      "texte": "3 × Batterie de scorpions (3 engins chacun) ; 1 × Batterie de scorpions mobile (2 engins) ; 1 × Nefs à scorpions (3 nefs)"
+     }
+    ]
+   },
+   "redeploiement": {
+    "max": 6,
+    "origine": {
+     "dragon-syrax": [
+      6800,
+      900
+     ],
+     "dragon-caraxes": [
+      3100,
+      4900
+     ],
+     "dragon-fumee": [
+      5200,
+      400
+     ],
+     "flotte-escadre": [
+      3800,
+      200
+     ],
+     "flotte-cogues": [
+      3600,
+      200
+     ],
+     "flotte-galeres": [
+      4000,
+      200
+     ],
+     "flotte-scorpions": [
+      3900,
+      200
+     ],
+     "gadoue-belier": [
+      4200,
+      400
+     ],
+     "gadoue-garde": [
+      4000,
+      400
+     ],
+     "fer-belier": [
+      4600,
+      2600
+     ],
+     "fer-levees": [
+      4630,
+      2580
+     ],
+     "fer-archers": [
+      4650,
+      2600
+     ],
+     "fer-sapeurs": [
+      4620,
+      2560
+     ],
+     "fer-chevaliers": [
+      4660,
+      2560
+     ],
+     "nord-levees": [
+      3200,
+      3400
+     ],
+     "nord-archers": [
+      3400,
+      3400
+     ],
+     "nord-eclaireurs": [
+      3300,
+      3400
+     ]
+    },
+    "deplaces": [],
+    "pret": true
+   }
+  },
+  "verts": {
+   "prises": [
+    {
+     "id": "prise-1",
+     "genre": "espion",
+     "_piece": "n2-espion-r3",
+     "sujet": "contre-dragons",
+     "sujet_nom": "Scorpions et chasseurs de dragons",
+     "par": "v2-chasseur-d-espions-1",
+     "vrai": [
+      {
+       "ref": "chasseurs-de-dragons",
+       "nom": "Chasseurs de dragons",
+       "nombre": 1,
+       "detail": "60 hommes"
+      },
+      {
+       "ref": "batterie-de-scorpions",
+       "nom": "Batterie de scorpions",
+       "nombre": 5,
+       "detail": "3 engins chacun"
+      }
+     ],
+     "decision": {
+      "sort": "retourner",
+      "faux": [
+       {
+        "ref": "batterie-de-scorpions",
+        "nom": "Batterie de scorpions",
+        "nombre": 3,
+        "detail": "3 engins chacun"
+       },
+       {
+        "ref": "scorpions-mobiles",
+        "nom": "Batterie de scorpions mobile",
+        "nombre": 1,
+        "detail": "2 engins"
+       },
+       {
+        "ref": "nefs-a-scorpions",
+        "nom": "Nefs à scorpions",
+        "nombre": 1,
+        "detail": "3 nefs"
+       }
+      ]
+     }
+    }
+   ],
+   "prises_decidees": true,
+   "rapport": {
+    "eclaireurs": [],
+    "espions": [
+     {
+      "id": "v2-espion-1",
+      "nom": "Espion 1",
+      "sujet": "dragons",
+      "sujet_nom": "Les dragons",
+      "question": "Quels dragons ont-ils ?",
+      "rentre": true,
+      "lignes": [
+       {
+        "ref": "dragon:syrax",
+        "nom": "Syrax",
+        "nombre": 1,
+        "detail": "taille 3"
+       },
+       {
+        "ref": "dragon:caraxes",
+        "nom": "Caraxès",
+        "nombre": 1,
+        "detail": "taille 3"
+       },
+       {
+        "ref": "dragon:fumee-des-mers",
+        "nom": "Fumée-des-Mers",
+        "nombre": 1,
+        "detail": "taille 2"
+       }
+      ],
+      "texte": "1 × Syrax (taille 3) ; 1 × Caraxès (taille 3) ; 1 × Fumée-des-Mers (taille 2)"
+     }
+    ]
+   },
+   "redeploiement": {
+    "max": 8,
+    "origine": {
+     "v2-manteaux-d-or-1": [
+      3674,
+      1241
+     ],
+     "v2-manteaux-d-or-2": [
+      3589,
+      1259
+     ],
+     "v2-manteaux-d-or-3": [
+      3407,
+      1276
+     ],
+     "v2-eclaireurs-1": [
+      2257,
+      3119
+     ],
+     "v2-archers-1": [
+      3200,
+      2877
+     ],
+     "v2-coupe-jarrets-1": [
+      4273,
+      1953
+     ],
+     "v2-chasseurs-de-dragons-1": [
+      2092,
+      3076
+     ],
+     "v2-train-1": [
+      3589,
+      1146
+     ],
+     "v2-garde-juree-1": [
+      3589,
+      1259
+     ],
+     "v2-manteaux-d-or-4": [
+      3010,
+      2646
+     ],
+     "v2-batterie-de-scorpions-1": [
+      3676,
+      1290
+     ],
+     "v2-batterie-de-scorpions-2": [
+      3673,
+      1130
+     ],
+     "v2-batterie-de-scorpions-4": [
+      3441,
+      2985
+     ],
+     "v2-batterie-de-scorpions-6": [
+      1057,
+      1661
+     ],
+     "v2-batterie-de-scorpions-8": [
+      4486,
+      1686
+     ],
+     "v2-archers-2": [
+      4268,
+      1844
+     ],
+     "v2-archers-3": [
+      3015,
+      2872
+     ],
+     "v2-manteaux-d-or-5": [
+      3263,
+      2678
+     ],
+     "v2-levees-1": [
+      4314,
+      2112
+     ],
+     "v2-milice-urbaine-1": [
+      4387,
+      1869
+     ],
+     "v2-garde-royale-1": [
+      3432,
+      1224
+     ],
+     "v2-manteaux-d-or-6": [
+      2076,
+      1888
+     ],
+     "v2-manteaux-d-or-7": [
+      2127,
+      1744
+     ],
+     "v2-milice-urbaine-2": [
+      2282,
+      1788
+     ]
+    },
+    "deplaces": [],
+    "pret": true
+   }
+  }
+ },
+ "close_le": "2026-12-07T16:39:27.205Z"
+}

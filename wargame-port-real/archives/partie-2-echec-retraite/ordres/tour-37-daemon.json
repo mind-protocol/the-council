@@ -1,0 +1,579 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 37,
+  "phase": "assaut",
+  "moment": "Quatrième jour, la nuit — sixième heure de la nuit",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-07T14:55:32.639Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 2460,
+          "y": 3600,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La ferme des Clos",
+            "id": "ferme-clos",
+            "distance_m": 566,
+            "distance_texte": "550 m",
+            "direction": "au sud"
+          },
+          "texte": "La plaine du nord — 550 m au sud de : La ferme des Clos"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "Se tenir en réserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2460,
+        "y": 3600,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La ferme des Clos",
+          "id": "ferme-clos",
+          "distance_m": 566,
+          "distance_texte": "550 m",
+          "direction": "au sud"
+        },
+        "texte": "La plaine du nord — 550 m au sud de : La ferme des Clos"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise, faute d'ordre exécutable : la chasse reçue au tour 25 est devenue absurde (Caraxès a deux blessures, une de plus l'abat ; Vhagar perdu depuis 34 h). Garder Caraxès en vie et prêt, au poste du nord-ouest, pour une mission sans duel ou une chasse à trois sur ordre exprès de la reine.",
+      "condition": "Jamais de duel seul ; jamais sous les scorpions du Donjon ; aucun feu.",
+      "suite": null,
+      "arret": "Si un dragon ennemi ou des troupes ennemies approchent du poste : rompre au nord, au-delà de Hauteborne, sans combattre.",
+      "roles": "Caraxès posé, au repos ; une veille au sol garde le poste et guette le ciel au sud.",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n2-chevaliers-1",
+        "nom": "Chevaliers et lances (1)",
+        "type": "chevaliers",
+        "categorie": "cavalerie",
+        "commandant": "",
+        "position": {
+          "x": 3837,
+          "y": 1352,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 71,
+            "distance_texte": "70 m",
+            "direction": "au nord"
+          },
+          "texte": "Le Donjon Rouge — 70 m au nord de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3312,
+        "y": 2472,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rhaenys",
+          "nom": "La colline de Rhaenys"
+        },
+        "repere": {
+          "nom": "Le sommet de Rhaenys",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La colline de Rhaenys — Le sommet de Rhaenys"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine (parti au tour 35) : nous sommes en sous-nombre, on quitte la barbacane et on va aider le centre à éteindre le feu de la colline de Rhaenys. Aucun verbe « éteindre » pour la cavalerie : on se porte au feu, puis on met pied à terre pour couper et étouffer le feu (seaux, abattre les appentis). C'est un geste pour les habitants : ni pillage, ni coup contre eux.",
+      "condition": "On ne retourne pas aux échelles et on n'attaque pas le château sans nouvel ordre de la reine.",
+      "suite": null,
+      "arret": "Si le feu nous gagne, on recule au sud en sauvant les chevaux. Si un dragon vert vole, on se met sous les porches et on se disperse. Si une sortie forte nous tombe dessus, on se dérobe vers l'est et on prévient le centre. Avec moins de 140 hommes, on se replie sur le rempart du levant (3865, 2668).",
+      "roles": "On décroche du Pied des échelles par pelotons, à couvert, en sortant d'abord de la portée des arbalètes. 120 hommes démontent au feu, aux côtés du centre, pour faire la chaîne et dégager un coupe-feu. 60 restent en selle et gardent les chevaux et les rues au sud du feu. Un officier se met aux ordres du commandant du centre.",
+      "bataille": {
+        "id": "rhaenyra-cavalerie",
+        "nom": "La cavalerie",
+        "chef": "le capitaine des Chevaliers et lances (1)",
+        "membres": [
+          {
+            "id": "n2-chevaliers-1",
+            "nom": "Chevaliers et lances (1)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "n2-chevaliers-2",
+            "nom": "Chevaliers et lances (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n2-hommes-d-armes-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3841,
+          "y": 1242,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 49,
+            "distance_texte": "50 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Donjon Rouge — 50 m au sud-est de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "eteindre-feu",
+        "libelle": "Éteindre un feu",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3290,
+        "y": 2300,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rhaenys",
+          "nom": "La colline de Rhaenys"
+        },
+        "repere": {
+          "nom": "Le sommet de Rhaenys",
+          "distance_m": 173,
+          "distance_texte": "150 m",
+          "direction": "au sud"
+        },
+        "texte": "La colline de Rhaenys — 150 m au sud de : Le sommet de Rhaenys"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu au tour 36 (parti au tour 35) : rompre devant la barbacane et éteindre le feu de la colline de Rhaenys, pour sauver le quartier et regagner les habitants. Le siège remplace l'assaut : la brèche de la barbacane est abandonnée sur ordre.",
+      "condition": "",
+      "suite": null,
+      "arret": "Ne plus repasser sous les arbalètes du château. Si la garnison sort en force, tenir le carrefour des Cuisines (3488,1576). À un quart des hommes hors de combat, rompre.",
+      "roles": "HdA1 rompt le premier sous ses pavois et emporte le bélier ; les sapeurs le suivent avec leurs outils, qui serviront à abattre des maisons pour faire la part du feu. HdA2 et HdA3 couvrent le décrochage face aux tours de la barbacane puis suivent, en laissant les échelles hors de portée. Arrivés sur la colline, toutes les compagnies font la chaîne, abattent les maisons pour faire la part du feu et ",
+      "bataille": {
+        "id": "rhaenyra-plaine-nord",
+        "nom": "Le centre",
+        "chef": "le capitaine des Hommes d'armes (1)",
+        "membres": [
+          {
+            "id": "n2-hommes-d-armes-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "n2-hommes-d-armes-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "n2-hommes-d-armes-3",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "n2-sapeurs-1",
+            "nom": "Sapeurs"
+          },
+          {
+            "id": "n2-hommes-d-armes-4",
+            "nom": "Hommes d'armes (4)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "n2-hommes-d-armes-4",
+        "nom": "Hommes d'armes (4)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3890,
+          "y": 1318,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 80 m au nord-est de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3900,
+        "y": 1320,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 91,
+          "distance_texte": "90 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le Donjon Rouge — 90 m au nord-est de : Le sommet d'Aegon"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Exception que je décide : la compagnie la plus fraîche reste devant le château pour que l'est demeure investi pendant que le reste éteint le feu. Elle couvre le décrochage et empêche une sortie de tomber dans le dos de nos colonnes.",
+      "condition": "Rester hors de portée des arbalètes, sans attaquer. Si la garnison sort en force, se replier en ordre sur le carrefour des Cuisines (3488,1576) et prévenir. Si elle voit les maçons fermer la brèche, ne pas intervenir, seulement le noter.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "n2-levees-1",
+        "nom": "Levées (1)",
+        "type": "levees",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3369,
+          "y": 1460,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le puits du Crochet",
+            "id": "puits-crochet",
+            "distance_m": 43,
+            "distance_texte": "40 m",
+            "direction": "au sud"
+          },
+          "texte": "Le Crochet — 40 m au sud de : Le puits du Crochet"
+        }
+      },
+      "verbe": {
+        "id": "eteindre-feu",
+        "libelle": "Éteindre un feu",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2832,
+        "y": 1848,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "guilde",
+          "nom": "La Guilde des Alchimistes"
+        },
+        "repere": {
+          "nom": "La Guilde des Alchimistes",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La Guilde des Alchimistes — La Guilde des Alchimistes"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre du tour 35 : finir d'éteindre le feu de la Guilde des Alchimistes pour sauver le quartier et gagner sa faveur, puis investir le Donjon par l'ouest au Crochet pour un siège, sans assaut.",
+      "condition": "Si le feu gagne malgré la chaîne et menace d'encercler les Levées, reculer d'une rue et faire coupe-feu plutôt que d'y laisser des hommes.",
+      "suite": null,
+      "arret": "Une sortie de la garnison plus forte que les Coupe-jarrets (2) vers la Guilde : laisser le feu et se replier en bloc au Crochet. Ne jamais attaquer la poterne ni entrer dans le boyau.",
+      "roles": "Levées (1) font la chaîne contre le feu et tiennent la lisière. Coupe-jarrets (2) couvrent la Guilde du côté du château, à l'affût, sans engager. Levées (2) restent détachées en patrouille au sud des dragons (ordre du tour 32), hors de cet ordre.",
+      "bataille": {
+        "id": "rhaenyra-reserve",
+        "nom": "La réserve",
+        "chef": "le capitaine des Levées (1)",
+        "membres": [
+          {
+            "id": "n2-levees-1",
+            "nom": "Levées (1)"
+          },
+          {
+            "id": "n2-coupe-jarrets-1",
+            "nom": "Coupe-jarrets (1)"
+          },
+          {
+            "id": "n2-coupe-jarrets-2",
+            "nom": "Coupe-jarrets (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "n2-levees-2",
+            "nom": "Levées (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "n2-coupe-jarrets-1",
+        "nom": "Coupe-jarrets (1)",
+        "type": "coupe-jarrets",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3305,
+          "y": 1229,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 45,
+            "distance_texte": "50 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le Crochet — 50 m au nord-ouest de : La place des Officiers"
+        }
+      },
+      "verbe": {
+        "id": "se-replier",
+        "libelle": "Se replier",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3369,
+        "y": 1460,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le puits du Crochet",
+          "id": "puits-crochet",
+          "distance_m": 43,
+          "distance_texte": "40 m",
+          "direction": "au sud"
+        },
+        "texte": "Le Crochet — 40 m au sud de : Le puits du Crochet"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise : Coupe-jarrets (1) sont en déroute dans les Rues de la poterne, sous les murs. Les ramener au Crochet, hors de vue des remparts, pour qu'ils s'y rallient et y gardent les échelles en attendant les Levées.",
+      "condition": "Ne pas se battre dans les rues ; si on les poursuit, continuer vers la Guilde rejoindre les Levées (1).",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "n2-archers-2",
+        "nom": "Archers (2)",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3080,
+          "y": 3330,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-royal",
+            "nom": "Le faubourg royal"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 324,
+            "distance_texte": "300 m",
+            "direction": "au nord"
+          },
+          "texte": "Le faubourg royal — 300 m au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3080,
+        "y": 3330,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-royal",
+          "nom": "Le faubourg royal"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 324,
+          "distance_texte": "300 m",
+          "direction": "au nord"
+        },
+        "texte": "Le faubourg royal — 300 m au nord de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu au tour 34 : rester à couvert devant la porte des Dragons, garder le train et le grain, ne pas forcer la foule. Troupe disciplinée qui protège le quartier, sans tir ni pillage, pour faire tomber la colère et libérer la voûte.",
+      "condition": "Si la foule attaque : repli au nord, à couvert, sans riposter. Si un dragon ennemi paraît : sous les toits et dans les fossés.",
+      "suite": null,
+      "arret": "Foule qui charge, ou dragon ennemi en vue.",
+      "roles": "Toute la compagnie à couvert près du train ; un guet de dix hommes surveille la voûte ; personne ne bande l'arc contre les habitants.",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "n2-archers-1",
+        "nom": "Archers (1)",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3180,
+          "y": 4200,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "Hauteborne",
+            "id": "hauteborne",
+            "distance_m": 148,
+            "distance_texte": "150 m",
+            "direction": "au sud"
+          },
+          "texte": "La plaine du nord — 150 m au sud de : Hauteborne"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3180,
+        "y": 4200,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "Hauteborne",
+          "id": "hauteborne",
+          "distance_m": 148,
+          "distance_texte": "150 m",
+          "direction": "au sud"
+        },
+        "texte": "La plaine du nord — 150 m au sud de : Hauteborne"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu au tour 33 : les Archers (1) tiennent à Hauteborne et se refont sous les toits, en attendant d'être ralliés.",
+      "condition": "Si l'ennemi marche sur le bourg : se dérober au nord sans combat.",
+      "suite": null,
+      "arret": "Ennemi en force sur Hauteborne.",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+{
+ "_lisez_moi": "SECRET. La reconnaissance d'avant la bataille (outils/reconnaissance.mjs) : les prises, les décisions et les rapports des DEUX camps. Ne se montre à personne en entier.",
+ "etape": "close",
+ "depuis": "2026-12-06T19:25:33.054Z",
+ "camps": {
+  "noirs": {
+   "prises": [],
+   "prises_decidees": true,
+   "rapport": {
+    "eclaireurs": [
+     {
+      "id": "n2-eclaireurs-avances-1",
+      "nom": "Éclaireurs 1",
+      "x": 4440,
+      "y": 1992,
+      "lieu": "La porte de Fer — La porte de Fer",
+      "rentre": true,
+      "vus": [
+       {
+        "pion": "porte-fer-garde",
+        "ref": "garde-de-maison",
+        "type": "garde-de-maison",
+        "genre": "troupe",
+        "nom": "Garde de maison",
+        "detail": "200 hommes",
+        "x": 4400,
+        "y": 2000,
+        "secteur": "porte-fer",
+        "lieu": "La porte de Fer — 40 m à l'ouest de : La porte de Fer"
+       },
+       {
+        "pion": "chasseurs-rosby",
+        "ref": "chasseurs-de-dragons",
+        "type": "chasseurs-de-dragons",
+        "genre": "troupe",
+        "nom": "Chasseurs de dragons",
+        "detail": "60 hommes",
+        "x": 4400,
+        "y": 2200,
+        "secteur": "faubourg-rosby",
+        "lieu": "Le faubourg de Rosby — 200 m au nord de : La porte de Fer"
+       }
+      ]
+     },
+     {
+      "id": "n2-eclaireurs-avances-2",
+      "nom": "Éclaireurs 2",
+      "x": 3432,
+      "y": 1224,
+      "lieu": "Le Donjon Rouge — Le Donjon Rouge",
+      "rentre": true,
+      "_retourne": true,
+      "vus": []
+     },
+     {
+      "id": "n2-eclaireurs-avances-3",
+      "nom": "Éclaireurs 3",
+      "x": 4248,
+      "y": 204,
+      "lieu": "L'embouchure de la Néra — Le mole des marchands",
+      "rentre": true,
+      "vus": []
+     }
+    ],
+    "espions": []
+   },
+   "redeploiement": {
+    "max": 6,
+    "origine": {
+     "dragon-syrax": [
+      6800,
+      900
+     ],
+     "dragon-caraxes": [
+      3100,
+      4900
+     ],
+     "n2-dragon-voleur-de-moutons-1": [
+      6246,
+      3611
+     ],
+     "n2-hommes-d-armes-1": [
+      4680,
+      3720
+     ],
+     "n2-hommes-d-armes-2": [
+      4730,
+      3720
+     ],
+     "n2-hommes-d-armes-3": [
+      4680,
+      3770
+     ],
+     "n2-archers-1": [
+      4630,
+      3720
+     ],
+     "n2-sapeurs-1": [
+      4680,
+      3670
+     ],
+     "n2-archers-2": [
+      4780,
+      3720
+     ],
+     "n2-coupe-jarrets-1": [
+      4769,
+      3766
+     ],
+     "n2-levees-1": [
+      3676,
+      3869
+     ],
+     "n2-levees-2": [
+      3726,
+      3869
+     ],
+     "n2-chevaliers-1": [
+      4433,
+      3310
+     ],
+     "n2-chevaliers-2": [
+      4483,
+      3310
+     ],
+     "n2-hommes-d-armes-4": [
+      4433,
+      3360
+     ],
+     "n2-escadre-1": [
+      5300,
+      -200
+     ],
+     "n2-barques-1": [
+      4728,
+      840
+     ],
+     "n2-coupe-jarrets-2": [
+      4692,
+      3819
+     ]
+    },
+    "deplaces": [
+     "n2-hommes-d-armes-1",
+     "n2-hommes-d-armes-2",
+     "n2-hommes-d-armes-3",
+     "n2-archers-1",
+     "n2-sapeurs-1",
+     "n2-archers-2"
+    ],
+    "pret": true
+   }
+  },
+  "verts": {
+   "prises": [
+    {
+     "id": "prise-1",
+     "genre": "eclaireur",
+     "_piece": "n2-eclaireurs-avances-2",
+     "x": 3432,
+     "y": 1224,
+     "lieu": "Le Donjon Rouge — Le Donjon Rouge",
+     "par": "v2-piquets-r2",
+     "par_lieu": "Le Donjon Rouge — 200 m au sud-ouest de : Le sommet d'Aegon",
+     "en_vue": [
+      {
+       "pion": "porte-gadoue-garde",
+       "ref": "garde-de-maison",
+       "type": "garde-de-maison",
+       "genre": "troupe",
+       "nom": "Garde de maison",
+       "detail": "200 hommes",
+       "x": 3400,
+       "y": 800,
+       "secteur": "porte-gadoue",
+       "lieu": "La porte de la Gadoue — Le carrefour des Marées"
+      },
+      {
+       "pion": "reserve-marche",
+       "ref": "garde-de-maison",
+       "type": "garde-de-maison",
+       "genre": "troupe",
+       "nom": "Garde de maison",
+       "detail": "200 hommes",
+       "x": 3400,
+       "y": 1000,
+       "secteur": "marche-poissons",
+       "lieu": "Le marché aux poissons — 100 m au nord-est de : Le coin des Fours"
+      },
+      {
+       "pion": "donjon-garde-ouest",
+       "ref": "garde-de-maison",
+       "type": "garde-de-maison",
+       "genre": "troupe",
+       "nom": "Garde de maison",
+       "detail": "200 hommes",
+       "x": 3400,
+       "y": 1200,
+       "secteur": "donjon-rouge",
+       "lieu": "Le Donjon Rouge — 40 m au sud-ouest de : Le Donjon Rouge"
+      },
+      {
+       "pion": "donjon-garde-nord",
+       "ref": "garde-de-maison",
+       "type": "garde-de-maison",
+       "genre": "troupe",
+       "nom": "Garde de maison",
+       "detail": "200 hommes",
+       "x": 3600,
+       "y": 1400,
+       "secteur": "donjon-rouge",
+       "lieu": "Le Donjon Rouge — 200 m à l'est de : Le coude de la Geôle"
+      },
+      {
+       "pion": "donjon-juree-porte",
+       "ref": "garde-juree",
+       "type": "garde-juree",
+       "genre": "troupe",
+       "nom": "Garde jurée",
+       "detail": "100 hommes",
+       "x": 3600,
+       "y": 1200,
+       "secteur": "donjon-rouge",
+       "lieu": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+      },
+      {
+       "pion": "donjon-juree-maegor",
+       "ref": "garde-juree",
+       "type": "garde-juree",
+       "genre": "troupe",
+       "nom": "Garde jurée",
+       "detail": "100 hommes",
+       "x": 3800,
+       "y": 1400,
+       "secteur": "donjon-rouge",
+       "lieu": "Le Donjon Rouge — 100 m au nord de : Le sommet d'Aegon"
+      },
+      {
+       "pion": "donjon-arbaletes-ouest",
+       "ref": "arbaletriers",
+       "type": "arbaletriers",
+       "genre": "troupe",
+       "nom": "Arbalétriers",
+       "detail": "200 hommes",
+       "x": 3550,
+       "y": 1250,
+       "secteur": "donjon-rouge",
+       "lieu": "Le Donjon Rouge — 100 m à l'est de : Le Donjon Rouge"
+      },
+      {
+       "pion": "donjon-arbaletes-sud",
+       "ref": "arbaletriers",
+       "type": "arbaletriers",
+       "genre": "troupe",
+       "nom": "Arbalétriers",
+       "detail": "200 hommes",
+       "x": 3800,
+       "y": 1000,
+       "secteur": "donjon-rouge",
+       "lieu": "Le Donjon Rouge — 300 m au sud de : Le sommet d'Aegon"
+      },
+      {
+       "pion": "garde-royale-1",
+       "ref": "garde-royale",
+       "type": "garde-royale",
+       "genre": "troupe",
+       "nom": "Garde Royale et escorte",
+       "detail": "30 hommes",
+       "x": 3800,
+       "y": 1200,
+       "secteur": "donjon-rouge",
+       "lieu": "Le Donjon Rouge — 90 m au sud de : Le sommet d'Aegon"
+      },
+      {
+       "pion": "garde-royale-2",
+       "ref": "garde-royale",
+       "type": "garde-royale",
+       "genre": "troupe",
+       "nom": "Garde Royale et escorte",
+       "detail": "30 hommes",
+       "x": 3850,
+       "y": 1250,
+       "secteur": "donjon-rouge",
+       "lieu": "Le Donjon Rouge — 50 m au sud-est de : Le sommet d'Aegon"
+      },
+      {
+       "pion": "scorpions-ouest",
+       "ref": "batterie-de-scorpions",
+       "type": "batterie-de-scorpions",
+       "genre": "engin",
+       "nom": "Batterie de scorpions",
+       "detail": "6 engins",
+       "x": 3450,
+       "y": 1200,
+       "secteur": "donjon-rouge",
+       "lieu": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      {
+       "pion": "scorpions-centre",
+       "ref": "batterie-de-scorpions",
+       "type": "batterie-de-scorpions",
+       "genre": "engin",
+       "nom": "Batterie de scorpions",
+       "detail": "6 engins",
+       "x": 3700,
+       "y": 1300,
+       "secteur": "donjon-rouge",
+       "lieu": "Le Donjon Rouge — 100 m à l'ouest de : Le sommet d'Aegon"
+      },
+      {
+       "pion": "macons-donjon",
+       "ref": "macons",
+       "type": "macons",
+       "genre": "troupe",
+       "nom": "Maçons et charpentiers",
+       "detail": "150 hommes",
+       "x": 3650,
+       "y": 1200,
+       "secteur": "donjon-rouge",
+       "lieu": "Le Donjon Rouge — 200 m au sud-ouest de : Le sommet d'Aegon"
+      }
+     ],
+     "decision": {
+      "sort": "retourner",
+      "montre": [],
+      "fausses": []
+     }
+    }
+   ],
+   "prises_decidees": true,
+   "rapport": {
+    "eclaireurs": [
+     {
+      "id": "v2-eclaireurs-avances-r1",
+      "nom": "Éclaireurs 1",
+      "x": 3200,
+      "y": 4100,
+      "lieu": "La plaine du nord — 250 m au sud de : Hauteborne",
+      "rentre": true,
+      "vus": [
+       {
+        "pion": "dragon-caraxes",
+        "ref": "dragon:caraxes",
+        "type": "dragon",
+        "genre": "dragon",
+        "nom": "Caraxès",
+        "detail": "taille 3",
+        "x": 3100,
+        "y": 4900,
+        "secteur": "plaine-nord",
+        "lieu": "La plaine du nord — 550 m au nord de : Hauteborne"
+       },
+       {
+        "pion": "n2-levees-1",
+        "ref": "levees",
+        "type": "levees",
+        "genre": "troupe",
+        "nom": "Levées",
+        "detail": "450 hommes",
+        "x": 3676,
+        "y": 3869,
+        "secteur": "plaine-nord",
+        "lieu": "La plaine du nord — La Grange-aux-Dîmes"
+       },
+       {
+        "pion": "n2-levees-2",
+        "ref": "levees",
+        "type": "levees",
+        "genre": "troupe",
+        "nom": "Levées",
+        "detail": "450 hommes",
+        "x": 3726,
+        "y": 3869,
+        "secteur": "plaine-nord",
+        "lieu": "La plaine du nord — 50 m à l'est de : La Grange-aux-Dîmes"
+       }
+      ]
+     }
+    ],
+    "espions": []
+   },
+   "redeploiement": {
+    "max": 8,
+    "origine": {
+     "porte-dragons-garde": [
+      3200,
+      3000
+     ],
+     "porte-vieille-garde": [
+      1800,
+      2600
+     ],
+     "porte-dieux-garde": [
+      1200,
+      2000
+     ],
+     "porte-lion-garde": [
+      1200,
+      1400
+     ],
+     "porte-roi-garde": [
+      2000,
+      800
+     ],
+     "porte-gadoue-garde": [
+      3400,
+      800
+     ],
+     "porte-fer-garde": [
+      4400,
+      2000
+     ],
+     "reserve-marche": [
+      3400,
+      1000
+     ],
+     "donjon-garde-ouest": [
+      3400,
+      1200
+     ],
+     "donjon-garde-nord": [
+      3600,
+      1400
+     ],
+     "donjon-juree-porte": [
+      3600,
+      1200
+     ],
+     "donjon-juree-maegor": [
+      3800,
+      1400
+     ],
+     "donjon-arbaletes-ouest": [
+      3550,
+      1250
+     ],
+     "donjon-arbaletes-sud": [
+      3800,
+      1000
+     ],
+     "garde-royale-1": [
+      3800,
+      1200
+     ],
+     "garde-royale-2": [
+      3850,
+      1250
+     ],
+     "scorpions-ouest": [
+      3450,
+      1200
+     ],
+     "scorpions-centre": [
+      3700,
+      1300
+     ],
+     "scorpions-est": [
+      4000,
+      1000
+     ],
+     "macons-donjon": [
+      3650,
+      1200
+     ],
+     "seaux-donjon": [
+      4000,
+      1200
+     ],
+     "chasseurs-port": [
+      3400,
+      400
+     ],
+     "chasseurs-rosby": [
+      4400,
+      2200
+     ],
+     "boutre-quai-royal": [
+      4600,
+      1200
+     ]
+    },
+    "deplaces": [
+     "reserve-marche",
+     "chasseurs-rosby",
+     "chasseurs-port"
+    ],
+    "pret": true
+   }
+  }
+ },
+ "close_le": "2026-12-06T19:35:49.279Z"
+}

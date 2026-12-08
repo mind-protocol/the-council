@@ -1,0 +1,160 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 29,
+  "phase": "assaut",
+  "moment": "Quatrième jour, douzième heure du jour",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-07T02:03:36.455Z",
+  "avertissements": [
+    "L'ordre 1 ne désigne aucun lieu."
+  ],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Rhaenyra Targaryen",
+        "position": {
+          "x": 3850,
+          "y": 2550,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rempart-levant",
+            "nom": "Le rempart du levant"
+          },
+          "repere": {
+            "nom": "Le sommet de Rhaenys",
+            "distance_m": 544,
+            "distance_texte": "550 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le rempart du levant — 550 m à l'est de : Le sommet de Rhaenys"
+        }
+      },
+      "verbe": {
+        "id": "couvrir",
+        "libelle": "Couvrir une colonne",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "pendant l'avance de l'armée",
+      "but": "Couvrir l'armée (le centre et la cavalerie) pendant son avance, avec Caraxès",
+      "condition": "",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "le chef en personne : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n2-archers-1",
+        "nom": "Archers (1)",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3180,
+          "y": 4200,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "Hauteborne",
+            "id": "hauteborne",
+            "distance_m": 148,
+            "distance_texte": "150 m",
+            "direction": "au sud"
+          },
+          "texte": "La plaine du nord — 150 m au sud de : Hauteborne"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3140,
+        "y": 2850,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "Le carrefour du Dragon-Tombé",
+          "id": "dragon-tombe",
+          "distance_m": 86,
+          "distance_texte": "90 m",
+          "direction": "au sud-est"
+        },
+        "texte": "La porte des Dragons — 90 m au sud-est de : Le carrefour du Dragon-Tombé"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Montez à la porte des Dragons.",
+      "condition": "",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "message": {
+        "mission": "Montez à la porte des Dragons.",
+        "limite": "",
+        "imprevu": "",
+        "compte_rendu": ""
+      },
+      "bataille": {
+        "id": "rhaenyra-tir",
+        "nom": "Le tir",
+        "chef": "le capitaine des Archers (1)",
+        "membres": [
+          {
+            "id": "n2-archers-1",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "n2-archers-2",
+            "nom": "Archers (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

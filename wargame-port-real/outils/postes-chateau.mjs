@@ -3,6 +3,9 @@
 // Travaille sur les `postes` des pions de etat/verite.json (les mêmes que `node outils/chateau.mjs poster`), avec le
 // plan de la partie et ses liaisons (outils/chemin-chateau.mjs). Outil de l'ARBITRE.
 //
+//   compte
+//        LECTURE SEULE, sans rien nommer : par camp, combien de pions de l'enceinte close sont sans poste, avec poste,
+//        combien de lieux distincts ils tiennent, et combien de points de la carte en portent deux ou plus.
 //   tableau [--camp noirs|verts]
 //        les postes lieu par lieu, les lieux disputés, les totaux par camp, les écarts de compte, l'état des portes.
 //   deplacer <pion> <de> <vers> <N|tout> [--minutes 60] [--retard M] [--note "en bas"] [--note-arrivee "en haut"]
@@ -34,6 +37,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chemin } from './chemin-chateau.mjs';
+import { enceintesCloses, compterPostes } from './lieux-chateau.mjs';
 
 const RACINE = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const abs = (rel) => (path.isAbsolute(rel) ? rel : path.join(RACINE, ...rel.split('/')));
@@ -66,7 +70,14 @@ const liste = (nom) => (opt(nom) || '').split(',').map((t) => t.trim()).filter(B
 // les postes d'un pion en un lieu, restreints à une note si on en donne une
 const lotsDe = (p, L, note) => postes(p).filter((q) => q.lieu === L.id && (note == null || norme(q.note) === norme(note)));
 
-if (cmd === 'tableau') {
+if (cmd === 'compte') {
+  // des nombres seulement, par camp : ni pion, ni lieu, ni effectif nommé ; n'écrit rien
+  const types = (() => { try { return lire('donnees/types-pions.json'); } catch { return null; } })(), enceintes = enceintesCloses(RACINE);
+  const c = compterPostes(verite, enceintes, types), camps = Object.keys(c).sort();
+  console.log(`Pions dans l'enceinte close (${enceintes.length} secteur(s)) qui doivent tenir un lieu du plan :`);
+  for (const k of camps) console.log(`  ${k} : ${c[k].sans} sans poste, ${c[k].avec} avec (${c[k].lieux} lieu(x) distinct(s) tenu(s)) ; ${c[k].points_partages} point(s) de la carte où se tiennent deux de ses pions ou plus`);
+  if (!camps.length) console.log('  aucun');
+} else if (cmd === 'tableau') {
   const camp = opt('camp'), parLieu = new Map();
   for (const p of verite.pions || []) { if (camp && campDe(p) !== camp) continue; for (const q of postes(p)) { if (!parLieu.has(q.lieu)) parLieu.set(q.lieu, []); parLieu.get(q.lieu).push({ p, q }); } }
   if (!parLieu.size) fin('Aucun pion n\'a de poste dans le château.');
@@ -182,10 +193,14 @@ if (cmd === 'tableau') {
       // --par : le chemin est imposé, tronçon par tronçon
       const points = [A.id, ...par.map((x) => trouver(x).id), B.id]; let r = null;
       for (let j = 0; j + 1 < points.length; j++) {
-        const t = chemin(plan, points[j], points[j + 1], { ...o, camp, eviter: [...o.eviter, ...ennemis.filter((id) => id !== points[j] && id !== points[j + 1])], hommes: n, minutes });
+        // deux points qui se touchent : on prend la liaison directe, même si un détour est plus rapide
+        const direct = par.length && (plan.liens || []).some((x) => (x.de === points[j] && x.vers === points[j + 1]) || (x.sens !== 'aller' && x.de === points[j + 1] && x.vers === points[j]));
+        let t, ev = [...o.eviter, ...ennemis.filter((id) => id !== points[j] && id !== points[j + 1])];
+        for (let tour = 0; tour < 8; tour++) { t = chemin(plan, points[j], points[j + 1], { ...o, camp, eviter: ev, hommes: n, minutes }); if (!direct || t.erreur || t.coupe || t.etapes.length <= 2) break; ev = [...ev, ...t.etapes.slice(1, -1).map((x) => x.id)]; }
         if (t.erreur || t.coupe) { r = t; break; }
         if (!r) r = t; else { r.etapes.push(...t.etapes.slice(1)); r.portes_fermees = [...(r.portes_fermees || []), ...(t.portes_fermees || [])]; if (t.goulot && (!r.goulot || t.goulot.par_heure < r.goulot.par_heure)) r.goulot = t.goulot; }
       }
+      if (!r.erreur && !r.coupe) { const vus = new Set(); for (const x of r.etapes) { if (vus.has(x.id)) { r = { erreur: 'ce chemin imposé repasse deux fois par « ' + x.nom + ' » : le découper en deux ordres, ou revoir --par' }; break; } vus.add(x.id); } }
       if (r.erreur || r.coupe) { erreurs.push(ligne + '\n    → ' + (r.erreur || 'chemin coupé par : ' + r.portes_fermees.join(', ')) + (ennemis.length && r.erreur ? ' (lieux ennemis évités : ' + ennemis.join(', ') + ')' : '')); continue; }
       const enFile = ici.filter((q) => q.note === 'en file vers ' + B.id).reduce((t, q) => t + q.effectif, 0) >= n;
       prendre(p, ici, n);      // ces hommes sont en marche : une autre ligne ne peut plus les prendre
@@ -230,7 +245,8 @@ if (cmd === 'tableau') {
         const fait = x.T0 + (minutes - x.quand); let j = 0; while (j + 1 < e.length - 1 && m.cum[j + 1] <= fait) j++;      // encore en marche : là où la minute les trouve
         poser(e[j].id, x.c, 'en route vers ' + B.id); }
       poser(B.id, arrives, m.noteArrivee || '');
-      m.files.forEach((f, k) => { const c = f.reduce((s2, x) => s2 + x.c, 0), rang = Math.max(0, m.brides[k].rang - 1); poser(e[rang].id, c, 'en file vers ' + B.id); });
+      // devant une bride : en file s'ils y sont déjà, en route s'ils marchent encore vers elle
+      m.files.forEach((f, k) => { const rang = Math.max(0, m.brides[k].rang - 1), la = f.filter((x) => x.t <= minutes).reduce((s2, x) => s2 + x.c, 0), enRoute = f.filter((x) => x.t > minutes).reduce((s2, x) => s2 + x.c, 0); poser(e[rang].id, la, 'en file vers ' + B.id); poser(e[rang].id, enRoute, 'en route vers ' + B.id); });
       poserPion(p);
       const g = m.r.goulot;
       console.log(nomDe(p) + ' : ' + m.n + ' hommes, ' + A.nom + ' → ' + B.nom + (m.depart ? ' (départ à la minute ' + m.depart + ')' : ''));
@@ -278,4 +294,4 @@ if (cmd === 'tableau') {
   console.log('\nTotaux : ' + Object.entries(apres).map(([c, n]) => c + ' ' + n + ((avant[c] || 0) !== n ? ' (' + (n - (avant[c] || 0) > 0 ? '+' : '') + (n - (avant[c] || 0)) + ')' : '')).join(' ; '));
   if (essai) console.log('(essai : rien n\'est écrit)');
   else { ecrire(); if (planChange) fs.writeFileSync(abs(FICHIER_PLAN), JSON.stringify(plan, null, 2) + '\n'); console.log('Écrit. « annuler » défait toute la passe' + (planChange ? ' (sauf l\'état des portes)' : '') + '. Relire : node outils/postes-chateau.mjs tableau'); }
-} else fin('usage : node outils/postes-chateau.mjs tableau | passe <fichier> | deplacer … | pertes … | noter … | creer … | annuler   (détail en tête du fichier)');
+} else fin('usage : node outils/postes-chateau.mjs compte | tableau | passe <fichier> | deplacer … | pertes … | noter … | creer … | annuler   (détail en tête du fichier)');

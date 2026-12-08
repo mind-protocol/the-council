@@ -1,0 +1,542 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 6,
+  "phase": "approche",
+  "moment": "Troisième jour, treizième heure du jour",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-06T22:32:38.071Z",
+  "avertissements": [],
+  "signaux": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "porte-dragons-garde",
+        "nom": "Garde de maison (1)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3200,
+          "y": 3000,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 57,
+            "distance_texte": "60 m",
+            "direction": "à l'est"
+          },
+          "texte": "La porte des Dragons — 60 m à l'est de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3140,
+        "y": 3000,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 13,
+          "distance_texte": "10 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "Fait nouveau : tout le pied de l'ennemi (quatre compagnies d'hommes d'armes, deux d'archers, bélier sous mantelets) est rangé devant la porte des Dragons et attend un signal de trois flammes. Tenir la porte et ses courtines toute la nuit et faire payer chaque heure : c'est du temps que j'achète pour le château. Dès que le bélier approche, flèches enflammées, poix et fagots sur le bélier et les mantelets, pierres au pied de la porte ; crocs sur les échelles. Les maçons murent la porte et dressent une barricade derrière ; les Arbalétriers (2) arrivent dans les tours et tirent les cuirassés.",
+      "condition": "",
+      "suite": {
+        "verbe": "Se replier en ordre vers le Donjon Rouge par la colline de Rhaenys, la Garde (8) fermant la marche",
+        "lieu": {
+          "x": 3432,
+          "y": 1224,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        },
+        "si": "si la porte est forcée ET la barricade perdue, ou si la cloche de la tour de la Main sonne le repli"
+      },
+      "arret": "Au tiers de pertes de la bataille entière, ou si un dragon brûle le châtelet deux fois : on quitte le mur pour la barricade, puis repli vers le château. Aucune sortie hors des murs. Un dragon qui passe bas sans cracher n'est pas une raison de quitter la pierre. Ni reddition, ni héraut, ni officier rendu écouté.",
+      "roles": "Garde (1) sur le châtelet et les courtines, par moitiés, à couvert des hourds contre les archers. Garde (8) et son capitaine de renom en réserve dans les maisons de pierre du carrefour du Dragon-Tombé : elle ne monte au mur que là où une échelle a pris pied, et tient la barricade derrière la porte si les vantaux cèdent. Personne à découvert dans la rue sous un dragon.",
+      "bataille": {
+        "id": "otto-porte-dragons",
+        "nom": "Bataille de porte-dragons",
+        "chef": "le capitaine des Garde de maison (1)",
+        "membres": [
+          {
+            "id": "porte-dragons-garde",
+            "nom": "Garde de maison (1)"
+          },
+          {
+            "id": "reserve-marche",
+            "nom": "Garde de maison (8)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "macons-donjon",
+        "nom": "Maçons et charpentiers",
+        "type": "macons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3650,
+          "y": 1200,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 186,
+            "distance_texte": "200 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Donjon Rouge — 200 m au sud-ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "renforcer",
+        "libelle": "Renforcer un poste",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3140,
+        "y": 3000,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 13,
+          "distance_texte": "10 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "Faire à la porte des Dragons ce qu'ils ont fait à la porte de Fer : murer et étayer les vantaux par l'intérieur (pierre, poutres, terre, chariots renversés), puis dresser une barricade en travers de la rue cinquante pas derrière, avec les habitants de la rue. Le bélier ennemi est déjà en ligne à cinq cents pas : il faut que ce soit fait avant la mi-nuit. Ensuite ils restent à couvert derrière la barricade et réparent la porte à chaque coup de bélier.",
+      "condition": "Si l'assaut commence avant la fin du travail, finir la barricade d'abord. Si la porte est forcée et la barricade menacée, rentrer au Donjon Rouge sans attendre, par la colline de Rhaenys : ce ne sont pas des combattants.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "donjon-arbaletes-sud",
+        "nom": "Arbalétriers (2)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4197,
+          "y": 1957,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "Le carrefour des Dix-Tavernes",
+            "id": "carrefour-dix-tavernes",
+            "distance_m": 32,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — Le carrefour des Dix-Tavernes"
+        }
+      },
+      "verbe": {
+        "id": "renforcer",
+        "libelle": "Renforcer un poste",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3160,
+        "y": 2990,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 27,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "Fait nouveau : les colonnes de l'est ont quitté la porte de Fer et se sont rangées devant la porte des Dragons, cuirassées, bélier en tête. Les Arbalétriers (2) y vont par l'intérieur des murs, sans tarder, et se mettent aux ordres du capitaine de la Garde (1) : dans les tours du châtelet et sous les hourds, jamais à découvert. Leurs carreaux sont pour les hommes d'armes qui servent le bélier et portent les échelles : une volée à bonne portée, puis recharger à couvert, et recommencer.",
+      "condition": "Si un dragon brûle le châtelet, quitter le feu pour les maisons de pierre derrière la barricade et revenir quand la flamme tombe. Si la porte et la barricade sont perdues, repli en ordre vers le Donjon Rouge avec la bataille de la porte. Si, en chemin, l'alarme sonne à la porte de Fer et non aux Dragons, faire demi-tour. Ni reddition ni héraut écouté.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "chasseurs-rosby",
+        "nom": "Chasseurs de dragons (2)",
+        "type": "chasseurs-de-dragons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3264,
+          "y": 2040,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rhaenys",
+            "nom": "La colline de Rhaenys"
+          },
+          "repere": {
+            "nom": "La Fosse aux Dragons",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La colline de Rhaenys — La Fosse aux Dragons"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Ruse : donner moi-même le signal ennemi des trois flammes, depuis le dôme de la Fosse aux Dragons",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3264,
+        "y": 2040,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rhaenys",
+          "nom": "La colline de Rhaenys"
+        },
+        "repere": {
+          "nom": "La Fosse aux Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La colline de Rhaenys — La Fosse aux Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "quand la condition est remplie",
+      "but": "Mes guetteurs savent que la ligne ennemie du nord attend « les trois flammes » pour lancer le bélier. Je veux qu'elle parte à faux, de nuit, sans ses dragons et sans son chef, contre une porte murée, garnie d'arbalètes et prévenue. Dix hommes des Chasseurs montent au dôme de la Fosse (le point le plus haut vu du nord) et y lancent trois grandes flammes brèves, l'une après l'autre : trois barils de poix et d'huile allumés d'un coup sur des brasiers préparés, masqués puis découverts, comme trois souffles de dragon derrière la colline. Les cinquante autres restent en embuscade autour de la Fosse, discrets, pour le dragon ennemi qui viendrait s'y poser.",
+      "condition": "Seulement à la nuit noire, quand la porte des Dragons est murée, la barricade dressée et les Arbalétriers (2) en place (vers la mi-nuit) ; pas si un dragon ennemi est en vue dans le ciel. Si l'ennemi ne bouge pas, ne pas recommencer. Après le signal, tout le monde à couvert ; si la ville basse est envahie, les Chasseurs rentrent au Donjon Rouge.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "p-maelor",
+        "nom": "le prince Maelor",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "Fuir la ville",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2560,
+        "y": -1480,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "Le Bac-du-Roi",
+          "id": "bac-du-roi",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — Le Bac-du-Roi"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la nuit tombée",
+      "but": "Sortir le prince Maelor de la ville cette nuit, avant que le fleuve soit fermé, par la route du sud que lord Larys a préparée et que mes hommes ont trouvée vide ce matin : par les passages de Larys jusqu'au quai d'amont, première barque, passeurs sûrs, à la rame et sans lumière jusqu'au Bac-du-Roi, puis les guides et les montures vers la maison sûre au-delà, et de là plus au sud, loin du fleuve. Escorte : dix hommes de la Garde Royale (2) en habits de bateliers, une nourrice. Aucun insigne.",
+      "condition": "Si des nefs ennemies sont dans le fleuve en amont de l'embouchure, si un dragon croise sur l'eau ou si la rive sud montre des feux : on attend sous le mur, et si rien ne s'ouvre avant la dernière heure de la nuit on rentre dans Maegor par le même passage. Pris à partie en route : fuir, ne pas combattre. À qui demande, les enfants sont dans Maegor avec le roi.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "p-jaehaera",
+        "nom": "la princesse Jaehaera",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "Fuir la ville",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2560,
+        "y": -1480,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "Le Bac-du-Roi",
+          "id": "bac-du-roi",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — Le Bac-du-Roi"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la nuit tombée",
+      "but": "Sortir la princesse Jaehaera cette nuit par la même route du sud, mais dans la seconde barque, une demi-heure après son frère, avec ses propres passeurs et ses propres guides : dix autres hommes de la Garde Royale (2) déguisés, une suivante. Au-delà du Bac-du-Roi, elle prend une autre maison sûre que celle de Maelor : jamais les deux enfants sous le même toit ni sur le même chemin, pour qu'une seule prise ne les livre pas tous deux.",
+      "condition": "Mêmes arrêts que pour Maelor : nefs dans le fleuve, dragon sur l'eau ou feux sur la rive sud, on attend sous le mur ; sans ouverture avant la fin de la nuit, retour dans Maegor. Si la première barque est prise ou tirée, la seconde ne part pas.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "p-larys",
+        "nom": "lord Larys Fort",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3430,
+          "y": 1220,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 4,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Conduire en secret la sortie des deux enfants par le fleuve, et faire chercher les dragons et les sapeurs ennemis",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 384,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'amont",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le port et ses hangars — Le quai d'amont"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "au crépuscule",
+      "but": "Lord Larys donne lui-même ses signes dès le crépuscule pour que les enfants soient sur l'eau à la nuit noire : passages du château au quai d'amont, les deux barques gardées, passeurs, guides et montures au Bac-du-Roi, deux maisons sûres distinctes au sud. Il ne passe pas le fleuve lui-même : il reste au château. La Garde (6) lui prête la poterne de la Gadoue et se tait. En même temps, ses oreilles me disent avant l'aube : où sont Syrax et Caraxès et les autres dragons, où sont les sapeurs que l'on dit exister (une mine ? vers quel mur ?), ce que fait l'escadre de l'embouchure, et si quelqu'un regarde le rempart du levant ou la porte du Lion pendant que tout se montre au nord.",
+      "condition": "Si la route du sud n'est plus sûre, il me le dit et les enfants restent dans Maegor. Rien de ceci ne se dit en ville : le roi et les enfants sont dans Maegor. Si l'on trouve un travail de sape, me le rapporter sur l'heure.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "porte-fer-garde",
+        "nom": "Garde de maison (7)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4400,
+          "y": 2000,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 41,
+            "distance_texte": "40 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "La porte de Fer — 40 m à l'ouest de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4440,
+        "y": 2000,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 8,
+          "distance_texte": "10 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "Les colonnes sont parties au nord et les arbalétriers les suivent, mais ce qui se montre au nord peut cacher un coup ici : la Garde (7) reste avec la Garde (4) sur les courtines de la porte de Fer, murée, et étend ses guetteurs sur tout le rempart du levant jusqu'à mi-chemin de la porte des Dragons, de nuit, sans lumière, à l'écoute d'échelles posées en silence ou de bruits de pioche au pied du mur. Fagots et poix prêts ; alarme à la trompe au premier homme sur le mur.",
+      "condition": "Aucune sortie. Si l'assaut est donné aux Dragons et que rien ne paraît au levant de toute la nuit, on ne bouge pas quand même. Si le mur est pris ou au tiers de pertes : repli en ordre vers le Donjon Rouge avec la Garde (4). Ni reddition ni parlementaire écouté.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

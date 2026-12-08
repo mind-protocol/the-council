@@ -91,6 +91,17 @@ export function normaliserSecteur(s) {
   return { ...s, contour, eau, dedans, rayon: s.rayon_m ?? s.rayon ?? null };
 }
 
+// Le terrain hors les murs (donnees/terrain.json : forêts, fermes, bourgs). Rend la fonction qui dit sur quoi se
+// tient un point : la liste des éléments dont le contour le contient, vide en rase campagne.
+//   const terrainEn = creerTerrain(terrain.elements);  terrainEn(x, y).some((e) => e.type === 'foret')
+export function creerTerrain(elements) {
+  const E = (elements || []).map((e) => {
+    const xs = e.contour.map((p) => p[0]), ys = e.contour.map((p) => p[1]);
+    return { e, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  });
+  return (x, y) => E.filter((q) => x >= q.x0 && x <= q.x1 && y >= q.y0 && y <= q.y1 && dansPolygone(x, y, q.e.contour)).map((q) => q.e);
+}
+
 // Traduit un point en nom : secteur + repère nommé le plus proche.
 // C'est LA fonction qui évite au joueur de taper une coordonnée ou un nom de rue.
 // anneau : la courtine (null s'il n'y a pas de murs à cette échelle) ; eau : polygones d'eau (facultatif).

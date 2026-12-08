@@ -1,0 +1,133 @@
+{
+  "format": "ticket-horloge/1",
+  "id": "t24-lecture-rhaenyra-1",
+  "type": "interpretation",
+  "minute": 0,
+  "echeance": 10,
+  "bloque": [
+    "caraxes"
+  ],
+  "question": "Caraxès a reçu un ordre écrit en phrases : « se-porter ». À quel ordre du moteur revient-il, contre qui, où, et part-il tout de suite ?",
+  "dossier": {
+    "troupes": [
+      {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "camp": "noirs",
+        "type": "dragon",
+        "secteur": "plaine-nord",
+        "lieu": "La plaine du nord — entre la Vieille Porte et la porte des Dragons",
+        "posture": "posé au repos près de Syrax, au poste du nord-ouest",
+        "fiche": {
+          "famille": "dragons",
+          "tir": null
+        }
+      }
+    ],
+    "quartiers": [
+      {
+        "id": "plaine-nord",
+        "nom": "La plaine du nord",
+        "nature": "campagne",
+        "etat": {
+          "feu": 0,
+          "colere": 0,
+          "contre": null,
+          "tenu_par": null
+        }
+      },
+      {
+        "id": "embouchure",
+        "nom": "L'embouchure de la Néra",
+        "nature": "eau",
+        "etat": {
+          "feu": 0,
+          "colere": 0,
+          "contre": null,
+          "tenu_par": null
+        }
+      }
+    ],
+    "ordre": {
+      "verbe": "se-porter",
+      "quand": "dès le début du tour",
+      "but": "Rejoindre Voleur-de-Moutons, puis partir en chasse de Vhagar avec lui, en quadrillant partout",
+      "condition": null,
+      "suite": {
+        "verbe": "chasser-dragon",
+        "lieu": null,
+        "si": "Voleur-de-Moutons rejoint"
+      },
+      "lieu": "L'embouchure de la Néra — 1,0 km au sud-est de : Le quai aux poissons",
+      "cible": null
+    }
+  },
+  "perimetre": {
+    "pions": [
+      "caraxes"
+    ],
+    "secteurs": [
+      "plaine-nord",
+      "embouchure"
+    ],
+    "sorties": [
+      "faubourg-royal",
+      "abords-vieille-porte",
+      "port",
+      "baie",
+      "nera-amont",
+      "rive-sud"
+    ]
+  },
+  "reponses": {
+    "cles": [
+      "intention",
+      "recit",
+      "demande",
+      "raison"
+    ],
+    "champs": {
+      "pion": [],
+      "secteur": []
+    },
+    "verbes": [
+      "tenir",
+      "tenir-rempart",
+      "marcher",
+      "renforcer",
+      "contre-attaquer",
+      "assaillir-rempart",
+      "assaillir-porte",
+      "faire-sortie",
+      "tirer-colonne",
+      "couvrir",
+      "retenir-tir",
+      "barricader",
+      "se-replier",
+      "se-cacher",
+      "eteindre",
+      "garder",
+      "parlementer"
+    ],
+    "quand": [
+      "maintenant",
+      "attendre"
+    ]
+  },
+  "defaut": {
+    "ticket": "t24-lecture-rhaenyra-1",
+    "par": "règle par défaut",
+    "intention": {
+      "verbe": "tenir",
+      "cible": null,
+      "secteur": "embouchure",
+      "quand": "attendre"
+    }
+  },
+  "graine": "t24-lecture-rhaenyra-1",
+  "feuille": {
+    "siege": "rhaenyra",
+    "rang": 1,
+    "bataille": null
+  }
+}

@@ -1,0 +1,9 @@
+Troisième jour, quatrième heure de la nuit.
+
+**Vhagar :** le prince Aemond a fondu vers Hauteborne, mais n'a pas trouvé les dragons ennemis au sol. Caraxès et la dragonne de la reine venaient de prendre l'air ensemble, et il les a rencontrés au-dessus de la plaine. À un contre deux, il a rompu comme vous l'aviez voulu, et ils ne l'ont pas suivi. Vhagar tourne de nouveau haut au-dessus du Donjon Rouge, indemne. L'ennemi sait désormais qu'il est revenu. Les deux dragons ennemis se sont reposés plus à l'ouest, devant le rempart, entre la Vieille Porte et la porte des Dragons.
+
+**La porte des Dragons :** l'ennemi n'a pas redonné l'assaut. Deux compagnies d'archers sont venues se masser au pied de la porte, côté faubourg ; la Garde de maison (1) leur a jeté des traits, sans résultat visible dans le noir. Derrière la voûte, des sapeurs dressent un abri de charrettes et de madriers en travers de la rue. Un convoi de charrettes est arrivé de la plaine jusqu'à la porte. Les Arbalétriers (2) ont rechargé. La barricade n'a pas été attaquée.
+
+**Le prince Maelor** est sorti par les passages de lord Larys jusqu'aux cales du chantier, mais il n'a pas pu traverser. Il est caché avec sa nourrice et ses deux gardes dans une maison de passeurs, près des cales, en ville. La princesse Jaehaera n'a pas pu repartir cette heure-ci : il faut laisser passer une heure de plus avant de retenter. La reine Helaena et la reine Alicent n'ont pas quitté le château. Selon les gens de lord Larys, ce qui a arrêté la barque de la princesse est une ronde de bateliers du quai, qui n'est pas aux ordres de l'ennemi : les passeurs se sont effrayés.
+
+**Les Chasseurs de dragons (2)** sont remontés à la corde du rempart du levant et se tiennent auprès de la Garde de maison (7). La Garde de maison (5) arrive au château.

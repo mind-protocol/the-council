@@ -1,0 +1,485 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 4,
+  "phase": "assaut",
+  "moment": "Premier jour, la nuit — première heure de la nuit — une heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-07T17:08:20.363Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "gadoue-belier",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3397,
+          "y": 612,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 13,
+            "distance_texte": "10 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "On n'attend plus le signal : le roi prépare son départ, on frappe cette nuit. La garde de maison entre tout de suite par le Boyau, guidée par les gens de Mysaria, cinquante hommes par heure, en silence. Les premiers attendent cachés au bout du passage sous Maegor jusqu'à être une centaine, puis prennent Maegor et le Pont-levis de Maegor de l'intérieur et saisissent vivants le roi, la reine Helaena et les enfants. Les Hommes d'armes (2) suivent par le Boyau derrière la garde. Le reste tient la porte de la Gadoue et la place des Entrepôts ; les marins guettent le marché aux poissons pour couper une fuite vers le fleuve.",
+      "condition": "Si la litière part avant que vous soyez cent : frappe avec ce qui est passé, le roi d'abord, et barre la sortie de Maegor. Si le Boyau est gardé ou découvert à la sortie : tiens l'entrée côté ville, ne force pas, rends-moi compte. Si une sortie forte vient sur la place : les Hommes d'armes (1) et les arbalétriers tiennent la porte et son rempart. Si un dragon ennemi paraît : à l'abri des entrepôts et de la voûte.",
+      "suite": null,
+      "arret": "Personnes royales vivantes : on ne frappe pas le roi alité, quartier à la Garde Royale qui se rend. Pas de feu, pas de pillage. Ni Salle du Trône ni tour de la Main tant que Maegor n'est pas à nous. Personne ne se montre à l'entrée du Boyau plus que le passage ne l'exige.",
+      "roles": "",
+      "message": {
+        "mission": "On n'attend plus le signal : le roi prépare son départ, on frappe cette nuit. La garde de maison entre tout de suite par le Boyau, guidée par les gens de Mysaria, cinquante hommes par heure, en silence. Les premiers attendent cachés au bout du passage sous Maegor jusqu'à être une centaine, puis prennent Maegor et le Pont-levis de Maegor de l'intérieur et saisissent vivants le roi, la reine Helaena et les enfants. Les Hommes d'armes (2) suivent par le Boyau derrière la garde. Le reste tient la porte de la Gadoue et la place des Entrepôts ; les marins guettent le marché aux poissons pour couper une fuite vers le fleuve.",
+        "limite": "Personnes royales vivantes : on ne frappe pas le roi alité, quartier à la Garde Royale qui se rend. Pas de feu, pas de pillage. Ni Salle du Trône ni tour de la Main tant que Maegor n'est pas à nous. Personne ne se montre à l'entrée du Boyau plus que le passage ne l'exige.",
+        "imprevu": "Si la litière part avant que vous soyez cent : frappe avec ce qui est passé, le roi d'abord, et barre la sortie de Maegor. Si le Boyau est gardé ou découvert à la sortie : tiens l'entrée côté ville, ne force pas, rends-moi compte. Si une sortie forte vient sur la place : les Hommes d'armes (1) et les arbalétriers tiennent la porte et son rempart. Si un dragon ennemi paraît : à l'abri des entrepôts et de la voûte.",
+        "compte_rendu": "Chaque heure, de vive voix : combien sont passés par le Boyau, ce qu'ils voient à Maegor, où est le roi et sa litière, la Garde Royale, tes pertes, tout dragon vu."
+      },
+      "bataille": {
+        "id": "rhaenyra-la-colonne-de-la-gadoue",
+        "nom": "La colonne de la Gadoue",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "gadoue-belier",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "gadoue-garde",
+            "nom": "Garde de maison"
+          },
+          {
+            "id": "gadoue-hda2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "gadoue-arbal",
+            "nom": "Arbalétriers"
+          },
+          {
+            "id": "gadoue-marins",
+            "nom": "Marins armés"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "gadoue-train",
+            "nom": "Train de bagages"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "fer-belier",
+        "nom": "Hommes d'armes (3)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4640,
+          "y": 2080,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 219,
+            "distance_texte": "200 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg de Rosby — 200 m au nord-est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4440,
+        "y": 1992,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Dès cette lettre reçue, pression forte sur la porte de Fer toute la nuit, pour y tirer la garnison loin du château : la sape continue sous les mantelets, les archers font baisser la tête au rempart, les levées montrent leurs échelles en nombre avec torches et trompes. Le bélier ne va sur la porte que si la sape l'a affaiblie ou si le rempart se vide. Brèche faite : prends la porte et tiens-la, sans t'enfoncer dans la ville. Les chevaliers restent montés en réserve pour couper tout convoi qui sortirait vers l'est ou le quai royal.",
+      "condition": "Si un convoi ou une litière sort par une porte de l'est ou vers le quai royal : les chevaliers le coupent et prennent vivants ceux qu'il porte, sans les blesser. Si une sortie frappe les sapeurs : les chevaliers la rejettent sans entrer. Si un dragon ennemi paraît : à l'abri du faubourg, la sape reprend ensuite.",
+      "suite": null,
+      "arret": "Pas d'escalade, pas de combat de rues, pas de feu dans les quartiers. Personne ne poursuit au-delà de la place derrière la porte.",
+      "roles": "",
+      "message": {
+        "mission": "Dès cette lettre reçue, pression forte sur la porte de Fer toute la nuit, pour y tirer la garnison loin du château : la sape continue sous les mantelets, les archers font baisser la tête au rempart, les levées montrent leurs échelles en nombre avec torches et trompes. Le bélier ne va sur la porte que si la sape l'a affaiblie ou si le rempart se vide. Brèche faite : prends la porte et tiens-la, sans t'enfoncer dans la ville. Les chevaliers restent montés en réserve pour couper tout convoi qui sortirait vers l'est ou le quai royal.",
+        "limite": "Pas d'escalade, pas de combat de rues, pas de feu dans les quartiers. Personne ne poursuit au-delà de la place derrière la porte.",
+        "imprevu": "Si un convoi ou une litière sort par une porte de l'est ou vers le quai royal : les chevaliers le coupent et prennent vivants ceux qu'il porte, sans les blesser. Si une sortie frappe les sapeurs : les chevaliers la rejettent sans entrer. Si un dragon ennemi paraît : à l'abri du faubourg, la sape reprend ensuite.",
+        "compte_rendu": "À chaque tour : la sape, le rempart et ses scorpions, toute troupe qui quitte ou rejoint la porte, tes pertes, tout dragon vu."
+      },
+      "bataille": {
+        "id": "rhaenyra-la-colonne-de-la-porte-de-fer",
+        "nom": "La colonne de la porte de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "fer-belier",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "fer-levees",
+            "nom": "Levées (1)"
+          },
+          {
+            "id": "fer-archers",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "fer-sapeurs",
+            "nom": "Sapeurs"
+          },
+          {
+            "id": "fer-chevaliers",
+            "nom": "Chevaliers et lances"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "nord-levees",
+        "nom": "Levées (2)",
+        "type": "levees",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3301,
+          "y": 3495,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 508,
+            "distance_texte": "500 m",
+            "direction": "au nord"
+          },
+          "texte": "La plaine du nord — 500 m au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Cette nuit, fais croire à un assaut imminent sur la porte des Dragons : feux nombreux, trompes, échelles montrées, hors de portée des scorpions. Surtout, guette les sorties : le roi prépare peut-être son départ du château avec litière et coffres. Tes éclaireurs surveillent les routes qui sortent de la porte des Dragons, de la Vieille Porte et de la porte des Dieux.",
+      "condition": "Si une litière ou un convoi sort : les éclaireurs le suivent et me préviennent ; s'il est faiblement escorté, coupez-le et prenez vivants ceux qu'il porte, sans les blesser. Si une sortie forte vient : replie-toi vers la plaine du nord. Si un dragon ennemi paraît : disperse-toi dans les maisons.",
+      "suite": null,
+      "arret": "Pas d'escalade ni d'assaut de porte. Pas à moins de 400 m d'une batterie. Pas de feu ni de pillage dans les faubourgs.",
+      "roles": "",
+      "message": {
+        "mission": "Cette nuit, fais croire à un assaut imminent sur la porte des Dragons : feux nombreux, trompes, échelles montrées, hors de portée des scorpions. Surtout, guette les sorties : le roi prépare peut-être son départ du château avec litière et coffres. Tes éclaireurs surveillent les routes qui sortent de la porte des Dragons, de la Vieille Porte et de la porte des Dieux.",
+        "limite": "Pas d'escalade ni d'assaut de porte. Pas à moins de 400 m d'une batterie. Pas de feu ni de pillage dans les faubourgs.",
+        "imprevu": "Si une litière ou un convoi sort : les éclaireurs le suivent et me préviennent ; s'il est faiblement escorté, coupez-le et prenez vivants ceux qu'il porte, sans les blesser. Si une sortie forte vient : replie-toi vers la plaine du nord. Si un dragon ennemi paraît : disperse-toi dans les maisons.",
+        "compte_rendu": "À chaque tour : toute sortie, tout convoi, ce qui garde les portes du nord et de l'ouest, tout dragon vu, tes pertes."
+      },
+      "bataille": {
+        "id": "rhaenyra-la-feinte-de-la-porte-des-dragons",
+        "nom": "La feinte de la porte des Dragons",
+        "chef": "le capitaine des Levées",
+        "membres": [
+          {
+            "id": "nord-levees",
+            "nom": "Levées (2)"
+          },
+          {
+            "id": "nord-archers",
+            "nom": "Archers (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "nord-eclaireurs",
+            "nom": "Éclaireurs à cheval"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "reseau-mysaria",
+        "nom": "Les gens de Mysaria",
+        "type": "reseau",
+        "categorie": "agents",
+        "commandant": "Mysaria, le Ver blanc",
+        "position": {
+          "x": 3300,
+          "y": 780,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "Le carrefour des Marées",
+            "id": "carrefour-marees",
+            "distance_m": 97,
+            "distance_texte": "100 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "La porte de la Gadoue — 100 m à l'ouest de : Le carrefour des Marées"
+        }
+      },
+      "verbe": {
+        "id": "saisir-personne",
+        "libelle": "saisir-personne",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Guider la garde de maison par le Boyau jusqu'à Maegor, cette nuit, et l'y conduire droit aux appartements royaux pour saisir vivants le roi Aegon, la reine Helaena et les enfants avant que la litière parte.",
+      "condition": "N'agir contre les personnes qu'avec la garde de maison : seuls, les gens de Mysaria observent et ne se montrent pas. Si la litière part, la suivre en secret et me faire dire par où elle sort du château.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "fumee-des-mers",
+        "nom": "Fumée-des-Mers",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Addam Velaryon",
+        "position": {
+          "x": 4000,
+          "y": 250,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole des marchands",
+            "distance_m": 252,
+            "distance_texte": "250 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le port et ses hangars — 250 m à l'ouest de : Le mole des marchands"
+        }
+      },
+      "verbe": {
+        "id": "couper-route",
+        "libelle": "couper-route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4200,
+        "y": 1150,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "quartier-mer",
+          "nom": "Le quartier de la mer"
+        },
+        "repere": {
+          "nom": "Le quai royal",
+          "distance_m": 372,
+          "distance_texte": "350 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Le quartier de la mer — 350 m à l'ouest de : Le quai royal"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Couper de haut la route du château vers le quai royal et la mer, cette nuit : si une litière, un convoi ou une barque quitte le Donjon Rouge, l'arrêter par l'intimidation, sans flamme sur les personnes royales, et le signaler à la flotte.",
+      "condition": "Rester hors de portée des scorpions (plus de 350 m des batteries du château). Si un dragon ennemi paraît, revenir couvrir la flotte sans l'engager seul.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Rhaenyra Targaryen",
+        "position": {
+          "x": 3409,
+          "y": 722,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "Le carrefour des Marées",
+            "id": "carrefour-marees",
+            "distance_m": 60,
+            "distance_texte": "60 m",
+            "direction": "au sud"
+          },
+          "texte": "La porte de la Gadoue — 60 m au sud de : Le carrefour des Marées"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "placer-reserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3409,
+        "y": 722,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "Le carrefour des Marées",
+          "id": "carrefour-marees",
+          "distance_m": 60,
+          "distance_texte": "60 m",
+          "direction": "au sud"
+        },
+        "texte": "La porte de la Gadoue — 60 m au sud de : Le carrefour des Marées"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Rester posée à la porte de la Gadoue avec la reine, prête à s'élever pour intimider un convoi royal qui s'enfuirait ou pour couvrir la colonne si une sortie vient.",
+      "condition": "Si un dragon ennemi paraît ou si une batterie tire sur la porte : s'élever haut au-dessus du port, hors de portée, sans engager seule. Jamais de flamme dans la ville.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

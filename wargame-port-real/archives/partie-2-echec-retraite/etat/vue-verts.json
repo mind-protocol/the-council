@@ -1,0 +1,2608 @@
+{
+  "_lisez_moi": "Ce que le camp des Verts voit et sait. forces : les pions du camp, recopiés de la vérité. observations : ce que le camp croit savoir de l'autre (certitude : confirmé | probable | douteux | rumeur ; x, y null = sans lieu). RECALCULÉ à chaque tour par outils/vues.mjs ; une observation portant \"mj\": true appartient au MJ et n'est jamais recalculée.",
+  "camp": "verts",
+  "tour": 37,
+  "situation": "Aube. La ville est fermée et ses murs sont garnis. L'ennemi a pris ses positions pendant la nuit, hors de portée ; personne ne sait encore ce qu'il a rassemblé.",
+  "soutiens": [
+    {
+      "type": "messagers",
+      "nom": "Messagers montés",
+      "quantite": 1,
+      "capacite": "Deux cavaliers de plus à la main du souverain (camp qui commande par cavaliers) ; sinon deux ordres par tour sans délai."
+    }
+  ],
+  "forces": [
+    {
+      "id": "vhagar",
+      "nom": "Vhagar",
+      "type": "dragon",
+      "cavalier": "Aemond Targaryen",
+      "taille": 5,
+      "feu": 4,
+      "endurance": 3,
+      "experience": 5,
+      "blessures": 1,
+      "notes": "L'horloge de la partie. L'arbitre tire en secret le tour de son retour possible, puis le corbeau qui l'appelle doit encore partir et arriver.",
+      "endurance_max": 3,
+      "joueur": "otto",
+      "retour": "revenu au tour 10",
+      "secteur": "rive-sud",
+      "lieu": "posé à l'essart du Bac, épuisé ; s'est battu contre deux dragons à la neuvième heure",
+      "posture": "posé à l'essart du Bac, épuisé et blessé ; a tenu contre trois dragons",
+      "a_bord_de": null,
+      "repos_tours": 0,
+      "x": 2379,
+      "y": -1616,
+      "surpris_pose": true,
+      "etat": null,
+      "statut": null,
+      "garde": null
+    },
+    {
+      "id": "dreamfyre",
+      "nom": "Dreamfyre",
+      "type": "dragon",
+      "cavalier": "Helaena Targaryen",
+      "taille": 4,
+      "feu": 4,
+      "endurance": 1,
+      "experience": 0,
+      "notes_mj": "expérience mise à 0 au tour 21 : elle vole sans cavalière",
+      "blessures": 0,
+      "etat_cavalier": "sans cavalière : la reine Helaena n'était pas en selle (passée sur la rive sud au tour 13)",
+      "notes": "Grand dragon, mais la reine Helaena est brisée depuis la mort de son fils : l'arbitre tire en secret si elle peut monter.",
+      "endurance_max": 3,
+      "joueur": "otto",
+      "secteur": "guilde",
+      "lieu": "La Guilde des Alchimistes",
+      "posture": "abattue au-dessus de la colline de Rhaenys par Caraxès, Syrax et Voleur-de-Moutons ; tombée morte sur la Guilde des Alchimistes, qui brûle",
+      "a_bord_de": null,
+      "repos_tours": 0,
+      "etat": "abattu",
+      "x": 2790,
+      "y": 1862
+    },
+    {
+      "id": "shrykos",
+      "nom": "Shrykos",
+      "type": "dragon-enchaine",
+      "taille": 1,
+      "joueur": "otto",
+      "x": 3265,
+      "y": 2085,
+      "secteur": "rhaenys",
+      "lieu": "La Fosse aux Dragons",
+      "posture": "à la chaîne",
+      "a_bord_de": null
+    },
+    {
+      "id": "morghul",
+      "nom": "Morghul",
+      "type": "dragon-enchaine",
+      "taille": 1,
+      "joueur": "otto",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys",
+      "lieu": "La Fosse aux Dragons",
+      "posture": "à la chaîne",
+      "a_bord_de": null
+    },
+    {
+      "id": "p-aegon",
+      "nom": "Aegon II Targaryen",
+      "type": "personne",
+      "valeur": 10,
+      "etat": "à l'abri",
+      "garde": "v-garde-royale",
+      "joueur": "otto",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "lieu": "hors de Port-Réal",
+      "posture": "absent : à l'abri hors de la ville",
+      "a_bord_de": null,
+      "avant_abri": {
+        "x": 3440,
+        "y": 1250,
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge, appartements royaux",
+        "posture": null
+      },
+      "pret_au_tour": 11
+    },
+    {
+      "id": "p-alicent",
+      "nom": "Alicent Hightower",
+      "type": "personne",
+      "valeur": 6,
+      "etat": "valide",
+      "garde": "v-hightower",
+      "joueur": "otto",
+      "secteur": "rive-sud",
+      "lieu": "La rive sud — une maison sûre, à l'ouest du Bac-du-Roi",
+      "posture": "passée sur la rive sud en barque de la garnison, abordage à l'ouest du Bac-du-Roi ; logée par le guide de lord Larys dans une maison sûre, autre hameau",
+      "a_bord_de": null,
+      "pret_au_tour": 9,
+      "statut": "sorti de la ville",
+      "dernier_test_fuite": 14,
+      "x": 2200,
+      "y": -1700
+    },
+    {
+      "id": "p-otto",
+      "nom": "ser Otto Hightower",
+      "type": "personne",
+      "valeur": 6,
+      "etat": "valide ; Main du roi, il commande la défense",
+      "garde": "v-hightower",
+      "joueur": "otto",
+      "x": 3456,
+      "y": 1147,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Le Donjon Rouge",
+      "posture": "à Maegor, à la voix de la garnison",
+      "a_bord_de": null,
+      "pret_au_tour": 9
+    },
+    {
+      "id": "p-helaena",
+      "nom": "Helaena Targaryen",
+      "type": "personne",
+      "valeur": 5,
+      "etat": "n'a pas pu monter Dreamfyre (essais des tours 1 et 4, à la Fosse) ; rentrée au château avant la mi-nuit",
+      "garde": "v-garde-royale",
+      "joueur": "otto",
+      "x": 2900,
+      "y": -1800,
+      "secteur": "rive-sud",
+      "lieu": "La rive sud — une maison sûre, loin du fleuve",
+      "posture": "passée sur la rive sud en barque de la garnison ; logée par le guide de lord Larys dans une maison sûre loin de l'eau",
+      "a_bord_de": null,
+      "pret_au_tour": 9,
+      "statut": "sorti de la ville",
+      "dernier_test_fuite": 13
+    },
+    {
+      "id": "p-jaehaera",
+      "nom": "la princesse Jaehaera",
+      "type": "personne",
+      "valeur": 4,
+      "etat": "enfant",
+      "garde": "v-garde-royale",
+      "joueur": "otto",
+      "secteur": "donjon-rouge",
+      "lieu": "La porte de la Gadoue — le corps de garde de la poterne d'eau",
+      "posture": "rentrée par les rues et la poterne de l'ouest avec son escorte, à Maegor",
+      "a_bord_de": null,
+      "pret_au_tour": 9,
+      "statut": "arrêté en chemin",
+      "dernier_test_fuite": 35,
+      "x": 3456,
+      "y": 1147
+    },
+    {
+      "id": "p-maelor",
+      "nom": "le prince Maelor",
+      "type": "personne",
+      "valeur": 5,
+      "etat": "enfant en bas âge",
+      "garde": "v-garde-royale",
+      "joueur": "otto",
+      "secteur": "donjon-rouge",
+      "lieu": "La porte de la Gadoue — le corps de garde de la poterne d'eau",
+      "posture": "rentré par les rues et la poterne de l'ouest avec son escorte, à Maegor",
+      "a_bord_de": null,
+      "pret_au_tour": 9,
+      "statut": "arrêté en chemin",
+      "dernier_test_fuite": 17,
+      "x": 3456,
+      "y": 1147
+    },
+    {
+      "id": "p-larys",
+      "nom": "lord Larys Fort",
+      "type": "personne",
+      "valeur": 3,
+      "etat": "valide ; connaît les passages du château",
+      "garde": null,
+      "notes": "C'est par lui que passe toute fuite secrète : tant qu'il est libre, le test de fuite du roi est facilité.",
+      "joueur": "otto",
+      "x": 3452,
+      "y": 1144,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge",
+      "posture": "à Maegor ; ses gens guident la garnison vers la porte ferrée",
+      "a_bord_de": null,
+      "pret_au_tour": 9
+    },
+    {
+      "id": "p-tyland",
+      "nom": "ser Tyland Lannister",
+      "type": "personne",
+      "valeur": 3,
+      "etat": "valide ; maître des finances, sait où est l'or",
+      "garde": "v-donjon",
+      "joueur": "otto",
+      "x": 3460,
+      "y": 1150,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge",
+      "posture": "à Maegor",
+      "a_bord_de": null,
+      "pret_au_tour": 9
+    },
+    {
+      "id": "p-orwyle",
+      "nom": "le Grand Mestre Orwyle",
+      "type": "personne",
+      "valeur": 2,
+      "etat": "valide ; tient la roukerie et les corbeaux",
+      "garde": "v-donjon",
+      "notes": "Tant qu'il est libre et que la roukerie tient, un corbeau peut partir appeler Vhagar.",
+      "joueur": "otto",
+      "x": 3420,
+      "y": 1235,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge, roukerie",
+      "posture": null,
+      "a_bord_de": null,
+      "pret_au_tour": 9
+    },
+    {
+      "id": "p-tresor",
+      "nom": "Le trésor royal",
+      "type": "tresor",
+      "valeur": 6,
+      "etat": "tirage : part déjà sortie de la ville",
+      "garde": "v-donjon",
+      "joueur": "otto",
+      "x": 3430,
+      "y": 1215,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge, caves",
+      "posture": "réparti en trois lots ; celui des caves de la tour de la Main est monté à Maegor au tour 35 : deux lots à Maegor, un à la tour de la cuisine",
+      "a_bord_de": null
+    },
+    {
+      "id": "porte-dragons-garde",
+      "nom": "Garde de maison (1)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 185,
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Voûte de la barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "morts": 10,
+      "x": 3705,
+      "y": 1156,
+      "revenus": 5,
+      "postes": [
+        {
+          "lieu": "voute",
+          "effectif": 185
+        }
+      ]
+    },
+    {
+      "id": "porte-vieille-garde",
+      "nom": "Garde de maison (2)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "x": 3568,
+      "y": 1372,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 200,
+          "vu": true
+        }
+      ]
+    },
+    {
+      "id": "porte-dieux-garde",
+      "nom": "Garde de maison (3)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 198,
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Voûte de la barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "supprime_au_tour": 18,
+      "x": 3783,
+      "y": 1317,
+      "morts": 2,
+      "postes": [
+        {
+          "lieu": "voute",
+          "effectif": 198
+        }
+      ]
+    },
+    {
+      "id": "porte-lion-garde",
+      "nom": "Garde de maison (4)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "x": 3641,
+      "y": 1420,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 200
+        }
+      ]
+    },
+    {
+      "id": "porte-roi-garde",
+      "nom": "Garde de maison (5)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 194,
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Voûte de la barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "fleches": 9,
+      "x": 3734,
+      "y": 1241,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "morts": 3,
+      "postes": [
+        {
+          "lieu": "voute",
+          "effectif": 100,
+          "engage": "melee",
+          "vu": true
+        },
+        {
+          "lieu": "salle-assommoirs",
+          "effectif": 94
+        }
+      ]
+    },
+    {
+      "id": "porte-gadoue-garde",
+      "nom": "Garde de maison (6)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 3400,
+      "y": 800,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — Le carrefour des Marées",
+      "posture": "porte de la Gadoue fermée et barrée ; soixante hommes ont pris la cave de l'entrepôt de la rive et barré sa porte basse, un poste de vingt dedans",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "nouvelles_du_tour": 37
+    },
+    {
+      "id": "porte-fer-garde",
+      "nom": "Garde de maison (7)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 199,
+      "effectif_depart": 200,
+      "x": 3788,
+      "y": 1169,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Voûte de la barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "morts": 1,
+      "postes": [
+        {
+          "lieu": "voute",
+          "effectif": 199
+        }
+      ]
+    },
+    {
+      "id": "reserve-marche",
+      "nom": "Garde de maison (8)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "chef": "un capitaine de renom",
+      "capitaine_de_renom": true,
+      "effectif": 200,
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Voûte de la barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "occupe_au_tour": 2,
+      "x": 3824,
+      "y": 1244,
+      "postes": [
+        {
+          "lieu": "voute",
+          "effectif": 200
+        }
+      ]
+    },
+    {
+      "id": "donjon-garde-ouest",
+      "nom": "Garde de maison (9)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 199,
+      "effectif_depart": 200,
+      "x": 3641,
+      "y": 1373,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "morts": 1,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 199
+        }
+      ]
+    },
+    {
+      "id": "donjon-garde-nord",
+      "nom": "Garde de maison (10)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 188,
+      "effectif_depart": 200,
+      "x": 3725,
+      "y": 1366,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "fleches": 10,
+      "morts": 8,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 188
+        }
+      ]
+    },
+    {
+      "id": "donjon-juree-porte",
+      "nom": "Garde jurée (1)",
+      "type": "garde-juree",
+      "joueur": "otto",
+      "effectif": 100,
+      "notes": "Ne teste jamais le moral, ne se rend pas : elle tient ou elle meurt sur place.",
+      "effectif_depart": 100,
+      "x": 3611,
+      "y": 1228,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 10,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 100
+        }
+      ]
+    },
+    {
+      "id": "donjon-juree-maegor",
+      "nom": "Garde jurée (2)",
+      "type": "garde-juree",
+      "joueur": "otto",
+      "effectif": 100,
+      "notes": "Ne teste jamais le moral, ne se rend pas : elle tient ou elle meurt sur place.",
+      "effectif_depart": 100,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "a ramené les enfants à Maegor par la poterne de l'ouest",
+      "a_bord_de": null,
+      "moral": 10,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 3588,
+      "y": 1309,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 100
+        }
+      ]
+    },
+    {
+      "id": "donjon-arbaletes-ouest",
+      "nom": "Arbalétriers (1)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "x": 3675,
+      "y": 1245,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 200
+        }
+      ]
+    },
+    {
+      "id": "donjon-arbaletes-sud",
+      "nom": "Arbalétriers (2)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Voûte de la barbacane",
+      "posture": "sur le rempart",
+      "recharge": 8,
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 9,
+      "x": 3735,
+      "y": 1286,
+      "postes": [
+        {
+          "lieu": "voute",
+          "effectif": 200
+        }
+      ]
+    },
+    {
+      "id": "garde-royale-1",
+      "nom": "Garde Royale et escorte (1)",
+      "type": "garde-royale",
+      "joueur": "otto",
+      "effectif": 30,
+      "effectif_depart": 30,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "auprès des enfants, à Maegor",
+      "a_bord_de": null,
+      "moral": 10,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 3690,
+      "y": 1201,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 30
+        }
+      ]
+    },
+    {
+      "id": "garde-royale-2",
+      "nom": "Garde Royale et escorte (2)",
+      "type": "garde-royale",
+      "joueur": "otto",
+      "effectif": 30,
+      "effectif_depart": 30,
+      "x": 3686,
+      "y": 1425,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 10,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 30
+        }
+      ]
+    },
+    {
+      "id": "scorpions-ouest",
+      "nom": "Batterie de scorpions (1)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 6,
+      "x": 3604,
+      "y": 1176,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "effectif": 24,
+      "effectif_depart": 24,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 24
+        }
+      ]
+    },
+    {
+      "id": "scorpions-centre",
+      "nom": "Batterie de scorpions (2)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 6,
+      "x": 3541,
+      "y": 1288,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "effectif": 24,
+      "effectif_depart": 24,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 24
+        }
+      ]
+    },
+    {
+      "id": "scorpions-est",
+      "nom": "Batterie de scorpions (3)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 6,
+      "x": 3570,
+      "y": 1206,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "effectif": 24,
+      "effectif_depart": 24,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 24
+        }
+      ]
+    },
+    {
+      "id": "macons-donjon",
+      "nom": "Maçons et charpentiers",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 150,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "occupe_au_tour": 37,
+      "x": 3631,
+      "y": 1324,
+      "postes": [
+        {
+          "lieu": "voute-barricade",
+          "effectif": 150
+        }
+      ]
+    },
+    {
+      "id": "seaux-donjon",
+      "nom": "Compagnie du guet et des seaux",
+      "type": "guet-et-seaux",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Baisse le feu de son secteur d'un niveau par tour ; un feu de niveau 3 ne cède que sur 8 ou plus (2d6).",
+      "effectif_depart": 200,
+      "x": 3766,
+      "y": 1390,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 200
+        }
+      ]
+    },
+    {
+      "id": "chasseurs-port",
+      "nom": "Chasseurs de dragons (1)",
+      "type": "chasseurs-de-dragons",
+      "joueur": "otto",
+      "effectif": 60,
+      "notes": "Contre un dragon posé à 150 m ou moins : 2d6 + 3 − taille du dragon, blessure sur 9 ou plus. Discrets.",
+      "effectif_depart": 60,
+      "x": 3676,
+      "y": 1290,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 60
+        }
+      ]
+    },
+    {
+      "id": "chasseurs-rosby",
+      "nom": "Chasseurs de dragons (2)",
+      "type": "chasseurs-de-dragons",
+      "joueur": "otto",
+      "effectif": 56,
+      "notes": "Contre un dragon posé à 150 m ou moins : 2d6 + 3 − taille du dragon, blessure sur 9 ou plus. Discrets.",
+      "effectif_depart": 60,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour côté barbacane",
+      "posture": "rentrés par la poterne ; vus à 250 m de la dragonne au rempart du levant, ils se sont dérobés sans tirer",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 10,
+      "morts": 3,
+      "x": 3677,
+      "y": 1335,
+      "revenus": 2,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 56
+        }
+      ]
+    },
+    {
+      "id": "boutre-quai-royal",
+      "nom": "Boutre de contrebandiers",
+      "type": "boutre",
+      "joueur": "otto",
+      "nefs": 1,
+      "notes": "Discret. Passe un blocus de nuit sur 6 ou plus (2d6). Emporte une personne.",
+      "x": 4420,
+      "y": 1100,
+      "secteur": "quai-royal",
+      "lieu": "Le quai royal — 150 m à l'ouest de : Le quai royal",
+      "posture": "déhalé à la gaffe sous le rocher du château, au pied de l'escalier de la poterne de la mer ; amarré, voile ferlée, sans feu, attend un passager",
+      "a_bord_de": null,
+      "moral": 6,
+      "nefs_depart": 1,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "nouvelles_du_tour": 36,
+      "nouvelles": "d'après le rapport de le capitaine des Boutre de contrebandiers, au tour 36"
+    },
+    {
+      "id": "v-train-1",
+      "nom": "Train de bagages (1)",
+      "type": "train",
+      "joueur": "otto",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge",
+      "posture": "entré par la poterne du nord, vivres déchargés aux magasins de Maegor",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "arrive_au_tour": 13,
+      "x": 3505,
+      "y": 1223,
+      "postes": [
+        {
+          "lieu": "maegor",
+          "effectif": 60
+        }
+      ]
+    },
+    {
+      "id": "v-train-2",
+      "nom": "Train de bagages (2)",
+      "type": "train",
+      "joueur": "otto",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Le Donjon Rouge",
+      "posture": "le reste du pain rentré aux magasins de Maegor",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "arrive_au_tour": 13,
+      "x": 3537,
+      "y": 1108,
+      "postes": [
+        {
+          "lieu": "maegor",
+          "effectif": 60
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Un dragon monté, venu du nord-ouest, s'est posé vers le rempart du levant, derrière la colline en feu",
+      "source": "vu par : le guetteur de la Garde de maison (1), à la onzième heure",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 28,
+      "certitude": "probable",
+      "x": 3850,
+      "y": 2550,
+      "secteur": "rempart-levant",
+      "mj": true
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "au contact : toute la ville",
+      "age": "1 jour",
+      "age_heures": 46,
+      "vu_au_tour": 21,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-voleur-de-moutons",
+      "pion": "voleur-de-moutons",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Voleur-de-Moutons",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Garde de maison (1)",
+      "age": "1 jour",
+      "age_heures": 42,
+      "vu_au_tour": 23,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-1",
+      "pion": "n2-hommes-d-armes-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (1)",
+      "estimation": "Hommes d'armes — environ 380 hommes — Le Donjon Rouge — couvre la sape de ses pavois, bélier prêt",
+      "source": "au contact : la Garde de maison (5), à la voûte de la barbacane",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 36,
+      "certitude": "probable",
+      "x": 3841,
+      "y": 1242,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-2",
+      "pion": "n2-hommes-d-armes-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (2)",
+      "estimation": "Hommes d'armes — environ 280 hommes — Le Donjon Rouge — échelles levées face à une tour de la barbacane, hors de portée, menace à chaque heure",
+      "source": "au contact : la Garde de maison (2), sur la tour côté barbacane",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 36,
+      "certitude": "probable",
+      "x": 3842,
+      "y": 1287,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-3",
+      "pion": "n2-hommes-d-armes-3",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (3)",
+      "estimation": "Hommes d'armes — environ 350 hommes — Le Donjon Rouge — échelles levées face à l'autre tour de la barbacane, hors de portée, menace à chaque heure",
+      "source": "au contact : les tours de la barbacane",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 36,
+      "certitude": "probable",
+      "x": 3840,
+      "y": 1197,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-n2-archers-1",
+      "pion": "n2-archers-1",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers (1)",
+      "estimation": "Archers : perdu de vue",
+      "source": "au contact : le prince Aemond et la Garde (1) du haut du châtelet",
+      "age": "3 jours",
+      "age_heures": 68,
+      "vu_au_tour": 12,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-sapeurs-1",
+      "pion": "n2-sapeurs-1",
+      "pion_type": "sapeurs",
+      "genre": "troupe",
+      "titre": "Sapeurs",
+      "estimation": "Sapeurs — environ 100 hommes — Le Donjon Rouge — 3e tour de sape : le montant de la porte de la barbacane est ouvert, brèche praticable à côté de la porte",
+      "source": "au contact : la Garde de maison (5)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 36,
+      "certitude": "probable",
+      "x": 3776,
+      "y": 1180,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-n2-archers-2",
+      "pion": "n2-archers-2",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers (2)",
+      "estimation": "Archers : perdu de vue",
+      "source": "au contact : le prince Aemond et la Garde (1) du haut du châtelet",
+      "age": "3 jours",
+      "age_heures": 68,
+      "vu_au_tour": 12,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-coupe-jarrets-1",
+      "pion": "n2-coupe-jarrets-1",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets (1)",
+      "estimation": "Les coupe-jarrets entraient par un passage oublié : un vieux couloir qui débouche dans le boyau au pied de l'escalier et ressort vers les Rues de la poterne, hors les murs. La Garde (10) les y a vus disparaître quand ils ont lâché le boyau ; la porte ferrée est fermée et murée derrière",
+      "source": "la Garde de maison (10), dans l'escalier du boyau, à la cinquième heure de la nuit",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 35,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 1240,
+      "secteur": "donjon-rouge",
+      "mj": true
+    },
+    {
+      "id": "obs-n2-levees-1",
+      "pion": "n2-levees-1",
+      "pion_type": "levees",
+      "genre": "troupe",
+      "titre": "Levées",
+      "estimation": "Levées : on sait qu'il existe, ni où ni combien",
+      "source": "Chasseurs de dragons (2)",
+      "age": "3 jours",
+      "age_heures": 72,
+      "vu_au_tour": 10,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-levees-2",
+      "pion": "n2-levees-2",
+      "pion_type": "levees",
+      "genre": "troupe",
+      "titre": "Levées (2)",
+      "estimation": "Levées : perdu de vue",
+      "source": "au contact : Chasseurs de dragons (2)",
+      "age": "3 jours",
+      "age_heures": 72,
+      "vu_au_tour": 10,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-chevaliers-1",
+      "pion": "n2-chevaliers-1",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances (1)",
+      "estimation": "Chevaliers et lances — environ 180 hommes — Le Donjon Rouge — à 350 m du levis, dans les rues au nord-est de la barbacane, à couvert ; attend les ordres du chef du centre",
+      "source": "au contact : les tours de la barbacane",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 36,
+      "certitude": "probable",
+      "x": 3837,
+      "y": 1352,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-n2-chevaliers-2",
+      "pion": "n2-chevaliers-2",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances",
+      "estimation": "Chevaliers et lances : perdu de vue",
+      "source": "rapport de le capitaine des Boutre de contrebandiers (tour 30)",
+      "age": "1 jour",
+      "age_heures": 28,
+      "vu_au_tour": 30,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-4",
+      "pion": "n2-hommes-d-armes-4",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (4)",
+      "estimation": "Hommes d'armes — environ 380 hommes — Le Donjon Rouge — devant la barbacane, aux torches",
+      "source": "vu du haut de la barbacane",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 37,
+      "certitude": "confirmé",
+      "x": 3900,
+      "y": 1320,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-n2-escadre-1",
+      "pion": "n2-escadre-1",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre : perdu de vue",
+      "source": "rapport de le capitaine des Boutre de contrebandiers (tour 30)",
+      "age": "1 jour",
+      "age_heures": 28,
+      "vu_au_tour": 30,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-coupe-jarrets-2",
+      "pion": "n2-coupe-jarrets-2",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets (2)",
+      "estimation": "Coupe-jarrets — environ 60 hommes — La Guilde des Alchimistes — couvrent la Guilde du côté du château",
+      "source": "au contact : la Garde de maison (10), dans l'escalier du boyau",
+      "age": "4 heures",
+      "age_heures": 4,
+      "vu_au_tour": 36,
+      "certitude": "douteux",
+      "x": 3050,
+      "y": 1800,
+      "secteur": "guilde"
+    },
+    {
+      "id": "obs-mj-t20-rhaenys",
+      "genre": "troupe",
+      "titre": "Cuirassés ennemis sur la colline de Rhaenys",
+      "estimation": "Une forte colonne de cuirassés, plus d'un millier d'hommes, est montée de la porte des Dragons sur la colline de Rhaenys ; elle tient le sommet et se tient devant les portes de la Fosse aux Dragons. Trois dragons ennemis tournaient haut au-dessus d'elle.",
+      "source": "les guetteurs des tours du nord",
+      "age": "cette heure",
+      "age_heures": 0,
+      "vu_au_tour": 20,
+      "certitude": "confirmé",
+      "x": 3290,
+      "y": 2300,
+      "secteur": "rhaenys",
+      "mj": true
+    },
+    {
+      "id": "obs-mj-t20-dreamfyre",
+      "genre": "lieu",
+      "titre": "Dreamfyre déchaînée",
+      "estimation": "Les gardiens de la Fosse, rentrés au château, disent avoir défait les chaînes de Dreamfyre et ouvert les grandes portes de bronze avant l'arrivée de l'ennemi. Elle ne s'est pas envolée : elle est restée tapie au fond de la Fosse. Shrykos et Morghul sont toujours à la chaîne.",
+      "source": "les gardiens de la Fosse",
+      "age": "cette heure",
+      "age_heures": 0,
+      "vu_au_tour": 20,
+      "certitude": "confirmé",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys",
+      "mj": true
+    },
+    {
+      "id": "obs-mj-t14-larys-troisieme-dragon",
+      "genre": "lieu",
+      "titre": "Le troisième dragon",
+      "estimation": "Des pêcheurs de la baie l'ont dit aux gens de lord Larys : le troisième dragon est une bête brune et sauvage, Voleur-de-Moutons, qui vivait sur la côte et volait les moutons ; il est monté par une fille du peuple de Peyredragon que l'on nomme Orties. Il nichait sur la grève de la baie avant de rejoindre la prétendante.",
+      "source": "les gens de lord Larys",
+      "age": "cette nuit",
+      "age_heures": 0,
+      "vu_au_tour": 14,
+      "certitude": "confirmé",
+      "x": 6485,
+      "y": 749,
+      "secteur": "baie",
+      "mj": true
+    },
+    {
+      "id": "obs-mj-t12-archers-brules",
+      "genre": "troupe",
+      "titre": "Archers ennemis brûlés et rompus",
+      "estimation": "Deux compagnies d'archers, environ six cents hommes, massées au pied de la porte des Dragons côté faubourg : le feu de Vhagar en a couché plus d'une centaine ; le reste a fui en désordre vers le nord, dans la plaine. Le convoi de charrettes, un peu à l'écart, n'a pas été pris dans la passe et s'est éloigné vers le nord.",
+      "source": "le prince Aemond et la Garde de maison (1)",
+      "age": "cette heure",
+      "age_heures": 0,
+      "vu_au_tour": 12,
+      "certitude": "confirmé",
+      "x": 3150,
+      "y": 3100,
+      "secteur": "faubourg-royal",
+      "mj": true
+    },
+    {
+      "id": "obs-mj-larys-ver-blanc",
+      "genre": "lieu",
+      "titre": "Des gens du Ver blanc",
+      "estimation": "Les gens de lord Larys ont surpris dans le quartier de la porte de Fer des gens connus pour être à Mysaria, le Ver blanc : ils questionnaient sur la garde de la porte, sa relève, et sur un sergent du poste.",
+      "source": "les oreilles de lord Larys",
+      "age": "ce jour",
+      "age_heures": 6,
+      "vu_au_tour": 3,
+      "certitude": "confirmé",
+      "x": 4300,
+      "y": 1950,
+      "secteur": "rue-fer",
+      "mj": true
+    },
+    {
+      "id": "obs-mj-eclaireurs-rosby",
+      "genre": "troupe",
+      "titre": "Éclaireurs ennemis",
+      "estimation": "Une bande légère, peut-être quatre-vingts hommes, s'est glissée dans le faubourg de Rosby sous la porte de Fer ; découverte et tirée, elle a fui vers l'est sans perte visible.",
+      "source": "Garde de maison (7)",
+      "age": "ce matin",
+      "age_heures": 8,
+      "vu_au_tour": 3,
+      "certitude": "confirmé",
+      "x": 4680,
+      "y": 2030,
+      "secteur": "faubourg-rosby",
+      "mj": true
+    },
+    {
+      "id": "obs-mj-eclaireurs-levant",
+      "genre": "troupe",
+      "titre": "Éclaireurs ennemis",
+      "estimation": "Une autre bande, à couvert des haies, longeait le rempart du levant ; repérée des tours, elle a rompu vers le nord.",
+      "source": "guetteurs de la porte des Dragons",
+      "age": "ce matin",
+      "age_heures": 8,
+      "vu_au_tour": 3,
+      "certitude": "probable",
+      "x": 3800,
+      "y": 2900,
+      "secteur": "plaine-nord",
+      "mj": true
+    },
+    {
+      "id": "obs-dragon-caraxes",
+      "pion": "dragon-caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Caraxès — taille 3 — La plaine du nord — 550 m au nord de : Hauteborne",
+      "source": "vu par : éclaireurs avancés, la veille",
+      "age": "9 jours",
+      "age_heures": 212,
+      "vu_au_tour": null,
+      "certitude": "probable",
+      "x": 3100,
+      "y": 4900,
+      "secteur": "plaine-nord"
+    },
+    {
+      "id": "obs-reco-prise-1",
+      "genre": "lieu",
+      "titre": "Éclaireurs ennemis pris",
+      "estimation": "Un parti d'éclaireurs ennemis a été pris ici (Le Donjon Rouge — Le Donjon Rouge) : l'ennemi regardait de ce côté. Il est reparti avec le rapport que vous lui avez dicté.",
+      "source": "vos piquets",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": null,
+      "certitude": "confirmé",
+      "x": 3432,
+      "y": 1224,
+      "secteur": null,
+      "mj": true
+    }
+  ],
+  "atouts": {
+    "camp": "verts",
+    "role": "defenseur",
+    "compte": {
+      "role": "defenseur",
+      "budget": 237,
+      "plafond": 30,
+      "atouts": 29,
+      "handicaps": 0,
+      "points_rendus": 0,
+      "reste_pour_l_armee": 208
+    },
+    "atouts": [
+      {
+        "id": "verts-personne-a-l-abri",
+        "atout": "personne-a-l-abri",
+        "nom": "Personne mise à l'abri",
+        "famille": "personnes",
+        "camp": "verts",
+        "role": "defenseur",
+        "prix": 7,
+        "quantite": 1,
+        "etat": "actif",
+        "usages_restants": null,
+        "duree": {
+          "permanent": true
+        },
+        "choix": {
+          "personne": "p-aegon"
+        },
+        "cibles": [
+          {
+            "genre": "pion",
+            "id": "p-aegon",
+            "nom": "Aegon II Targaryen",
+            "servi": false,
+            "revele": false
+          }
+        ],
+        "connu": "jeu",
+        "revele": false,
+        "revele_au_tour": null,
+        "regle": "Cette personne a quitté Port-Réal avant la bataille. Elle n'est sur aucune carte, ne peut être ni prise ni tuée, et ne rapporte rien au barème. Elle ne donne aucun ordre, aucun bonus de chef, aucune aide à une fuite, et ne revient pas. L'attaquant ne l'apprend que lorsqu'il tient le lieu où il la cherchait ou qu'un prisonnier parle.",
+        "marque": {
+          "icone": "personne-a-l-abri",
+          "cible": "pion",
+          "vue_par": [
+            "acheteur"
+          ]
+        }
+      },
+      {
+        "id": "verts-cloches-d-alarme",
+        "atout": "cloches-d-alarme",
+        "nom": "Cloches d'alarme",
+        "famille": "preparatifs",
+        "camp": "verts",
+        "role": "defenseur",
+        "prix": 4,
+        "quantite": 1,
+        "etat": "servi",
+        "usages_restants": 0,
+        "duree": {
+          "usages": 1
+        },
+        "choix": {},
+        "cibles": [],
+        "connu": "jeu",
+        "revele": false,
+        "revele_au_tour": null,
+        "regle": "Au premier assaut donné de nuit contre un rempart, une porte ou un quai, l'attaquant n'a aucun bonus de surprise (pas de +2 au combat, pas de −2 aux batteries surprises) et l'alarme du château est donnée aussitôt. Servi après ce premier assaut de nuit.",
+        "marque": {
+          "icone": "cloches-d-alarme",
+          "cible": "camp",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "servi_au_tour": 10
+      },
+      {
+        "id": "verts-vhagar-rappele",
+        "atout": "vhagar-rappele",
+        "nom": "Vhagar rappelé",
+        "famille": "ciel",
+        "camp": "verts",
+        "role": "defenseur",
+        "prix": 18,
+        "quantite": 1,
+        "etat": "servi",
+        "usages_restants": 0,
+        "duree": {
+          "usages": 1
+        },
+        "choix": {},
+        "cibles": [],
+        "connu": "jeu",
+        "revele": true,
+        "revele_au_tour": 11,
+        "regle": "Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.",
+        "marque": {
+          "icone": "vhagar-rappele",
+          "cible": "camp",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "servi_au_tour": 10
+      }
+    ],
+    "adverses": [
+      {
+        "id": "noirs-porte-achetee",
+        "atout": "porte-achetee",
+        "nom": "Porte achetée",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "etat": "servi",
+        "regle": "Une fois dans la partie, sur un signal convenu écrit dans le plan ou dans un ordre et qui peut être perçu de la porte, cette porte s'ouvre de l'intérieur : tous ses points tombent d'un coup, sans jet, et elle reste ouverte un tour entier avant que le défenseur puisse la refermer (il lui faut une troupe sur place). Sans effet si la porte est murée, si elle brûle au niveau 2, ou si une troupe de qualité 4 ou plus la garde à cet instant : l'atout est alors perdu et le sergent pris.",
+        "revele_au_tour": 4,
+        "marque": {
+          "icone": "porte-achetee",
+          "cible": "porte",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "cibles": [
+          {
+            "genre": "porte",
+            "id": "La porte de Fer",
+            "nom": "La porte de Fer",
+            "x": 4440,
+            "y": 1992,
+            "servi": false,
+            "revele": true
+          }
+        ]
+      },
+      {
+        "id": "noirs-poterne-oubliee",
+        "atout": "poterne-oubliee",
+        "nom": "Poterne oubliée",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "etat": "actif",
+        "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+        "revele_au_tour": 35,
+        "marque": {
+          "icone": "poterne-oubliee",
+          "cible": "lieu",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "cibles": [
+          {
+            "genre": "lieu",
+            "sorte": "chateau",
+            "id": "rues-poterne",
+            "nom": "Rues de la poterne",
+            "x": 3305,
+            "y": 1229,
+            "servi": false,
+            "revele": true
+          }
+        ]
+      }
+    ],
+    "marques": [
+      {
+        "atout": "personne-a-l-abri",
+        "entree": "verts-personne-a-l-abri",
+        "nom": "Personne mise à l'abri",
+        "icone": "personne-a-l-abri",
+        "camp": "verts",
+        "a_soi": true,
+        "etat": "actif",
+        "regle": "Cette personne a quitté Port-Réal avant la bataille. Elle n'est sur aucune carte, ne peut être ni prise ni tuée, et ne rapporte rien au barème. Elle ne donne aucun ordre, aucun bonus de chef, aucune aide à une fuite, et ne revient pas. L'attaquant ne l'apprend que lorsqu'il tient le lieu où il la cherchait ou qu'un prisonnier parle.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "pion",
+          "id": "p-aegon",
+          "nom": "Aegon II Targaryen",
+          "servi": false,
+          "revele": false
+        }
+      },
+      {
+        "atout": "cloches-d-alarme",
+        "entree": "verts-cloches-d-alarme",
+        "nom": "Cloches d'alarme",
+        "icone": "cloches-d-alarme",
+        "camp": "verts",
+        "a_soi": true,
+        "etat": "servi",
+        "regle": "Au premier assaut donné de nuit contre un rempart, une porte ou un quai, l'attaquant n'a aucun bonus de surprise (pas de +2 au combat, pas de −2 aux batteries surprises) et l'alarme du château est donnée aussitôt. Servi après ce premier assaut de nuit.",
+        "usages_restants": 0,
+        "quantite": 1,
+        "cible": {
+          "genre": "camp"
+        }
+      },
+      {
+        "atout": "vhagar-rappele",
+        "entree": "verts-vhagar-rappele",
+        "nom": "Vhagar rappelé",
+        "icone": "vhagar-rappele",
+        "camp": "verts",
+        "a_soi": true,
+        "etat": "servi",
+        "regle": "Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.",
+        "usages_restants": 0,
+        "quantite": 1,
+        "cible": {
+          "genre": "camp"
+        }
+      },
+      {
+        "atout": "porte-achetee",
+        "entree": "noirs-porte-achetee",
+        "nom": "Porte achetée",
+        "icone": "porte-achetee",
+        "camp": "noirs",
+        "a_soi": false,
+        "etat": "servi",
+        "regle": "Une fois dans la partie, sur un signal convenu écrit dans le plan ou dans un ordre et qui peut être perçu de la porte, cette porte s'ouvre de l'intérieur : tous ses points tombent d'un coup, sans jet, et elle reste ouverte un tour entier avant que le défenseur puisse la refermer (il lui faut une troupe sur place). Sans effet si la porte est murée, si elle brûle au niveau 2, ou si une troupe de qualité 4 ou plus la garde à cet instant : l'atout est alors perdu et le sergent pris.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "porte",
+          "id": "La porte de Fer",
+          "nom": "La porte de Fer",
+          "x": 4440,
+          "y": 1992,
+          "servi": false,
+          "revele": true
+        }
+      },
+      {
+        "atout": "poterne-oubliee",
+        "entree": "noirs-poterne-oubliee",
+        "nom": "Poterne oubliée",
+        "icone": "poterne-oubliee",
+        "camp": "noirs",
+        "a_soi": false,
+        "etat": "actif",
+        "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "lieu",
+          "sorte": "chateau",
+          "id": "rues-poterne",
+          "nom": "Rues de la poterne",
+          "x": 3305,
+          "y": 1229,
+          "servi": false,
+          "revele": true
+        }
+      }
+    ]
+  },
+  "chefs": {
+    "otto": {
+      "x": 3456,
+      "y": 1147,
+      "lieu": "Le Donjon Rouge — Le Donjon Rouge"
+    }
+  },
+  "messagers": [
+    {
+      "id": "cav-v-37-92",
+      "porteur": "cavalier",
+      "nom": "Cavalier du souverain",
+      "vers": "porte-gadoue-garde",
+      "ordre": "MESSAGE AU COMMANDANT — MISSION : Les enfants sont arrivés à Maegor par la Poterne de l'ouest : votre mission de passage est accomplie, merci. Désormais : tenir la porte de la Gadoue fermée et barrée, la cave de l'entrepôt de la rive barrée avec son poste, et le carrefour des Marées, pour que le quartier reste à nous et que le boyau reste bouché par en bas. Gardez le quartier en ordre : pas de pillage, aidez les habitants au feu s'il en vient. Ménagez vos flèches. — LIMITE : La porte de la Gadoue ne s'ouvre à personne et n'est jamais donnée ni promise. Aucune barque vers l'aval ni vers le Bac. Ne descendez pas dans le boyau. Vous ne vous laissez pas couper du château. — DEVANT L'IMPRÉVU : 1) Ennemi en force dans la ville basse ou barques qui abordent en nombre : tenez la porte tant que vous le pouvez sans être pris, puis remontez en ordre par les rues jusqu'à la Poterne de l'ouest, mot « Hautetour » / « Villevieille », en barrant la cave derrière vous. 2) Dragon en vol : sous la pierre, puis on remonte. 3) Officiers ennemis ou hommes rendus qui viennent parler à vos postes : on ne les écoute pas, on les écarte. — COMPTE RENDU ATTENDU : Un cavalier à l'aube : état de la porte et de la cave, flèches, ce que vous voyez sur le fleuve et dans la ville basse. Aussitôt si l'ennemi entre dans le quartier.",
+      "x": 3456,
+      "y": 1147,
+      "depart": "au tour 37",
+      "arrivee_prevue": "arrivé",
+      "etat": "arrivé",
+      "trajet": [
+        [
+          3640,
+          1220
+        ],
+        [
+          3456,
+          950
+        ],
+        [
+          3330,
+          730
+        ]
+      ]
+    }
+  ],
+  "cavaliers": {
+    "total": 4,
+    "libres": 4,
+    "en_course": [],
+    "bulles": false,
+    "en_reconnaissance": false,
+    "rapports": [
+      {
+        "id": "bulle-voix-verts-b1-34",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 34,
+        "parti_au_tour": 34,
+        "heure_depart": null,
+        "bataille": "verts-b1",
+        "bataille_nom": "La garnison — le Donjon Rouge",
+        "commandant_nom": "le capitaine des Garde de maison (2)",
+        "qui": "le capitaine des Garde de maison (2)",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Reçu votre ordre de l'assaut, je l'exécute. Nos dernières nouvelles de l'ennemi ont six heures. Il y a environ mille hommes d'armes devant la barbacane, avec le bélier et des échelles, et une centaine de sapeurs. Environ deux cents chevaliers sont à couvert dans les rues au nord-est, en réserve. Une cinquantaine de coupe-jarrets tiennent le haut du boyau côté château, et une trentaine sont aux rues de la poterne. Nous n'avons perdu qu'un homme. Tout le monde est frais, les flèches sont pleines, aucun dragon n'a été revu. La Garde Royale (1) était en marche vers le château par le boyau. La Jurée (2) est au corps de garde de la Gadoue. Je ne sais pas si les enfants sont avec l'une ou l'autre.",
+          "intention": "Barbacane tenue comme vous l'avez dit : scorpions (2) et (3) sur les tours du flanc, maçons et seaux derrière la porte, Jurée (1) au dernier bouchon, Maegor, l'ouest et les caves gardés. La Garde (10) va reprendre le haut du boyau. La Garde Royale (1) retourne à la Gadoue avec les enfants tant que le boyau n'est pas à nous.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir un rempart — J'exécute l'ordre de ser Otto reçu au tour 33. Nous soutenons la barbacane du levant contre le bélier et les échelles, sans dégarnir Maegor, l'ouest, l'eau ni les caves. Elle doit te…",
+            "donjon-garde-nord Contre-attaquer — J'exécute l'imprévu 2 de ser Otto (ennemi dans un passage : les Gardes bouchent). Je chasse les coupe-jarrets du débouché du boyau, côté château, puis je tiens l'escalier. Le passage…",
+            "garde-royale-1 Se replier — J'improvise : le haut du boyau est tenu par l'ennemi et la barbacane est assaillie. La Garde Royale (1) ne doit pas mener les enfants dans les coupe-jarrets. Elle retourne au corps de garde d…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-voix-verts-b2-34",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 34,
+        "parti_au_tour": 34,
+        "heure_depart": null,
+        "bataille": "verts-b2",
+        "bataille_nom": "La garde — la porte des Dragons",
+        "commandant_nom": "un capitaine de renom",
+        "qui": "un capitaine de renom",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Reçu, j'exécute. Nous tenons tous la barbacane, la courtine nord et la poterne. Pertes légères à la dernière vue : une quinzaine de tués à la Garde (1), quelques-uns à la Garde (5). Hommes frais et en ordre, flèches et carreaux suffisants pour cette nuit. Devant nous à ma dernière vue, la barbacane : Hommes d'armes (1), environ 390 hommes, avec le bélier sous pavois, déjà frappés par nos carreaux ; Hommes d'armes (2) et (3), environ 640 hommes, avec des échelles ; une centaine de sapeurs derrière le bélier. Environ 200 chevaliers sont à couvert à 350 m du pont-levis : je crois qu'ils attendent que la porte cède pour charger. Quatre-vingts coupe-jarrets tiennent le débouché du boyau qui mène aux caves de la tour de la Main, et une trentaine sont aux rues de la poterne. Aucun dragon vu depuis hier. Je n'ai pas encore de nouvelle sûre de l'état de la porte de la barbacane ni du bélier.",
+          "intention": "Tout le monde est sur le mur. On tire sur le bélier et ses porteurs, la poix sur ses pavois, et on renverse les échelles. La Garde (8) est en réserve pour le point où ils prennent pied. Si la barbacane tombe, repli derrière la herse de la porte principale. Pas de sortie, sauf pour brûler le bélier si vos conditions sont réunies.",
+          "demande": "Les coupe-jarrets du boyau menacent vos caves de la tour de la Main : ma bataille ne peut les en chasser sans quitter le mur, il faut que la garnison s'en charge.",
+          "ordres": [
+            "toute la bataille Tenir un rempart — J'exécute l'ordre reçu au tour 33 : repousser cette nuit l'assaut de la barbacane et ne pas la céder à bon marché. Chaque heure tenue rapproche l'ost. Le bélier doit rester au pied d…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-cav-v-33-82",
+        "course": "cav-v-33-82",
+        "remis_au_tour": 34,
+        "parti_au_tour": 33,
+        "heure_depart": "Quatrième jour, la nuit — deuxième heure de la nuit",
+        "bataille": "verts-b5",
+        "bataille_nom": "La garde — la porte de la Gadoue",
+        "commandant_nom": "le capitaine des Garde de maison (6)",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : le château est assailli à la barbacane du levant depuis la fin de la première heure de nuit. Les enfants restent sous la pierre du corps de garde. Une seule nouvelle tentative cette nuit : d'abord une barque vide, rameurs en pêcheurs, reconnaît le fleuve vers l'amont ; si elle ne trouve ni barques ennemies, ni dragon, ni feu, les deux passagers partent séparément vers l'amont, guides et mots inchangés (« Sept-Lances » / « Sel-et-Pierre »), le pli de lord Larys dans la première barque. Sinon, ou si l'on n'est pas parti avant la sixième heure de la nuit, ils remontent à Maegor par le passage avec la Garde jurée (2) et la Garde Royale (1). — LIMITE : La porte ne s'ouvre à personne. Aucune barque vers l'aval, vers le Bac ni sous un dragon. Les enfants ne sont jamais au corps de garde au jour levé. Vous ne vous laissez pas couper du château. — DEVANT L'IMPRÉVU : 1) Barques ennemies qui abordent, ou ennemi dans la ville basse : les enfants remontent aussitôt par le passage, la garde tient la porte le temps qu'ils passent, puis remonte « Hautetour » / « Villevieille », barques brûlées. 2) Dragon en vol sur le fleuve : personne ne part. 3) La barque de reconnaissance ne revient pas : personne ne part, les enfants remontent. — COMPTE RENDU ATTENDU : Un cavalier dès que les enfants sont partis ou remontés, et ce qu'étaient les rames entendues sur le fleuve.",
+        "trouve": true,
+        "commandant": {
+          "texte": "J'ai reçu l'ordre parti au tour 33 et je l'exécute. La garde de maison tient la porte de la Gadoue, porte barrée, avec ses 200 hommes. Ils sont frais et le moral est bon, mais il nous reste peu de flèches. De chez nous, on n'a vu ni ennemi, ni foule, ni dragon. Les dernières bêtes et nefs ennemies vues d'ici l'ont été il y a plus d'un jour. Les enfants sont sous la pierre du corps de garde. De ma propre vue, je ne sais rien de plus sur les rames entendues : la barque de reconnaissance me le dira.",
+          "intention": "La barque vide part d'abord vers l'amont. Si elle revient sans rien avoir trouvé, les deux passagers partent séparément vers l'amont, avec le pli dans la première barque. Sinon, ou s'ils ne sont pas partis à la sixième heure de la nuit, ils remontent à Maegor par le passage avec la Garde jurée et la Garde Royale. Le cavalier suivant vous dira lequel des deux.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Mettre en sûreté — J'exécute l'ordre du souverain reçu au tour 33. Porte et rempart restent fermés et barrés. D'abord une barque vide, avec des rameurs habillés en pêcheurs, reconnaît le fleuve vers l'…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-rap-v-33-84",
+        "course": "rap-v-33-84",
+        "remis_au_tour": 34,
+        "parti_au_tour": 33,
+        "heure_depart": "Quatrième jour, la nuit — troisième heure de la nuit",
+        "bataille": "verts-b6",
+        "bataille_nom": "La flotte",
+        "commandant_nom": "le capitaine des Boutre de contrebandiers",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Boutre de contrebandiers",
+        "vient_de": {
+          "secteur": "quai-royal",
+          "nom": "Le quai royal",
+          "x": 4640,
+          "y": 1000
+        },
+        "commandant": {
+          "texte": "Toujours amarré sous le rocher, au pied de l'escalier de la poterne de la mer, voile ferlée, sans feu. Aucune perte, équipage frais et calme. Personne n'est encore descendu ; pas de signal vu. Rien de l'ennemi en vue sur la rade, l'embouchure ou le fleuve : les deux nefs vues il y a plus d'une demi-journée n'ont pas reparu, pas de dragon vu depuis plus d'un jour, pas de cavaliers sur les quais.",
+          "intention": "Je tiens ce mouillage, caché, et j'attends le passager : trois éclats, je réponds deux, je l'embarque et je pars de nuit en serrant la côte.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — J'exécute l'ordre reçu au tour 27 : rester amarré sous le rocher, au pied de l'escalier de la poterne de la mer, caché, sans feu, voile ferlée, prêt à embarquer UNE personne (sceau de ser Otto…"
+          ]
+        },
+        "releve": "1 troupe — Le quai royal ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-v-34-86",
+        "course": "rap-v-34-86",
+        "remis_au_tour": 34,
+        "parti_au_tour": 34,
+        "heure_depart": "Quatrième jour, la nuit — quatrième heure de la nuit",
+        "bataille": "verts-b5",
+        "bataille_nom": "La garde — la porte de la Gadoue",
+        "commandant_nom": "le capitaine des Garde de maison (6)",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Garde de maison (6)",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "J'ai reçu l'ordre parti au tour 33 et je l'exécute. La garde de maison tient la porte de la Gadoue, porte barrée, avec ses 200 hommes. Ils sont frais et le moral est bon, mais il nous reste peu de flèches. De chez nous, on n'a vu ni ennemi, ni foule, ni dragon. Les dernières bêtes et nefs ennemies vues d'ici l'ont été il y a plus d'un jour. Les enfants sont sous la pierre du corps de garde. De ma propre vue, je ne sais rien de plus sur les rames entendues : la barque de reconnaissance me le dira.",
+          "intention": "La barque vide part d'abord vers l'amont. Si elle revient sans rien avoir trouvé, les deux passagers partent séparément vers l'amont, avec le pli dans la première barque. Sinon, ou s'ils ne sont pas partis à la sixième heure de la nuit, ils remontent à Maegor par le passage avec la Garde jurée et la Garde Royale. Le cavalier suivant vous dira lequel des deux.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Mettre en sûreté — J'exécute l'ordre du souverain reçu au tour 33. Porte et rempart restent fermés et barrés. D'abord une barque vide, avec des rameurs habillés en pêcheurs, reconnaît le fleuve vers l'…"
+          ],
+          "ecrit_au_tour": 34
+        },
+        "releve": "1 troupe, 200 hommes — La porte de la Gadoue ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-voix-verts-b1-35",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 35,
+        "parti_au_tour": 35,
+        "heure_depart": null,
+        "bataille": "verts-b1",
+        "bataille_nom": "La garnison — le Donjon Rouge",
+        "commandant_nom": "le capitaine des Garde de maison (2)",
+        "qui": "le capitaine des Garde de maison (2)",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Reçu, j'exécute. La Garde (10) est au contact dans l'escalier du boyau ; elle a perdu une douzaine d'hommes sur deux cents. Les maçons sont aux caves de la tour de la Main. La Garde (9) a vu des coupe-jarrets en déroute, nombre incertain, refluer dans le noir par le Crochet vers les rues de la poterne, donc dehors. Je ne sais pas encore combien sont restés dans les caves, ni si la porte ferrée est fermée. Le reste tient : Garde (2) à la tour côté barbacane, arbalétriers au premier bout de mur, Jurée (1) à la herse, scorpions (1) en t-nw, (2) au second bout de parapet, (3) en t-ne, seaux dans la grande cour, Chasseurs (1) aux voûtes du pied est, Chasseurs (2) en t-o, Garde (4) et Garde Royale (2) dans Maegor. La Jurée (2) et la Garde Royale (1) sont à la Gadoue. Aucun dragon vu en vol. Les hommes sont frais, tous en ordre.",
+          "intention": "La Garde (10) finit de nettoyer l'escalier, ferme la porte ferrée et tient devant ; les maçons la murent derrière elle. La Garde (9) fouille la tour de la Main et les caves, et la moitié reste à la poterne pour les enfants.",
+          "demande": null,
+          "ordres": [
+            "donjon-garde-nord Contre-attaquer — J'exécute l'ordre du tour 34 : chasser des caves de la tour de la Main et de l'escalier du boyau les coupe-jarrets qui y restent, puis fermer la porte ferrée. Le trésor caché dans ces…",
+            "macons-donjon Barricader une rue — J'exécute l'ordre du tour 34 : murer la porte ferrée du bas de l'escalier du boyau, guidés par les gens de lord Larys. Le verbe est le plus proche de « murer » : c'est un mur de pierre…",
+            "donjon-garde-ouest Patrouiller — J'exécute l'imprévu 1 de l'ordre du tour 34 : fouiller la tour de la Main, ses caves, la cour et les magasins jusqu'au jour pour trouver un coupe-jarret qui se serait caché dans le châte…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-voix-verts-b2-35",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 35,
+        "parti_au_tour": 35,
+        "heure_depart": null,
+        "bataille": "verts-b2",
+        "bataille_nom": "La garde — la porte des Dragons",
+        "commandant_nom": "un capitaine de renom",
+        "qui": "un capitaine de renom",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Reçu votre ordre de la nuit, je l'exécute. On se bat à la voûte de la barbacane. La Garde (5) tient la voûte et la salle des assommoirs, au corps à corps ; les arbalétriers tirent depuis les deux tours de la barbacane. Les coupe-jarrets qui s'étaient glissés derrière la barbacane ont été repoussés et refluent en désordre dans le noir vers les rues de la poterne. La poterne est restée fermée. Pertes légères jusqu'ici : une quinzaine de morts à la Garde (1) sur le mur du nord, quelques-uns ailleurs. Nos hommes sont frais et ont encore leurs traits ; les arbalétriers sont un peu ébranlés. La colonne cuirassée, les sapeurs et les chevaliers sont dans le noir : je ne les vois pas, mais je les crois toujours devant la porte. Je n'ai vu aucun dragon depuis le jour.",
+          "intention": "Je tiens les postes : la Garde (5) à la voûte, la (7) sur la courtine est, la (1) sur le mur du nord, la (3) à la poterne fermée, et la (8) en réserve aux cours pour le premier point où ils prennent pied. Je ne ferai la sortie contre le bélier qu'aux trois conditions que vous avez posées.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir un rempart — J'exécute l'ordre reçu au tour 33 : repousser l'assaut de nuit et ne pas céder la barbacane à bon marché. On se bat à la voûte : c'est là que la bataille pèse. Chaque heure tenue rap…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-cav-v-34-85",
+        "course": "cav-v-34-85",
+        "remis_au_tour": 35,
+        "parti_au_tour": 34,
+        "heure_depart": "Quatrième jour, la nuit — troisième heure de la nuit",
+        "bataille": "verts-b5",
+        "bataille_nom": "La garde — la porte de la Gadoue",
+        "commandant_nom": "le capitaine des Garde de maison (6)",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau, qui modifie mon message précédent : l'ennemi connaît le boyau ; des coupe-jarrets le tiennent et en sortent par la cave de l'entrepôt de la rive (porte basse ouverte, à deux cents pas au nord de votre carrefour) et par les Rues de la poterne. Les enfants NE REMONTENT PAS par le boyau. 1) Prenez cette nuit la cave de l'entrepôt de la rive, fermez et barrez sa porte basse, un poste dedans : le boyau est alors bouché par en bas pendant que la garnison le ferme par en haut. 2) Les barques vers l'amont restent la voie préférée, comme dit : barque vide d'abord, puis les deux passagers séparément, guides et mots inchangés. 3) Si elles ne sont pas parties à la cinquième heure de la nuit, la Garde jurée (2) et la Garde Royale (1) ramènent les enfants par les rues jusqu'à la poterne de l'ouest du château, mot « Hautetour » / « Villevieille » ; la garnison les y attend et chasse les c — LIMITE : La porte de la Gadoue ne s'ouvre à personne et n'est jamais donnée. Les enfants ne sont jamais au corps de garde au jour levé, jamais dans le boyau, jamais sous un dragon. Aucune barque vers l'aval ni vers le Bac. — DEVANT L'IMPRÉVU : 1) Ennemi en force dans la ville basse ou barques ennemies qui abordent : les enfants partent aussitôt par les rues vers la poterne de l'ouest avec la Jurée (2) et la Garde Royale (1), sans attendre la cinquième heure ; vous couvrez leur départ puis tenez ou remontez en ordre. 2) Dragon en vol : personne ne bouge, sous la pierre ; on reprend quand le ciel est vide. 3) Coupe-jarrets dans vos rues : la Jurée (2) reste collée aux enfants, vous les chassez, sans les poursuivre dans le boyau. — COMPTE RENDU ATTENDU : Un cavalier dès que les enfants sont partis en barque ou en route vers le château, avec l'heure ; et si la cave de l'entrepôt est tenue.",
+        "trouve": true,
+        "commandant": {
+          "texte": "Ordre du tour 34 reçu, je l'exécute. La porte de la Gadoue est fermée et barrée. La garde est entière, 200 hommes frais, en ordre, mais il nous reste peu de flèches. De chez nous, aucun dragon vu depuis la veille. Nous n'avons encore vu ni ennemi ni foule dans nos rues. Nous n'avons pas pu reconnaître ce qu'étaient les rames : rien n'a abordé chez nous.",
+          "intention": "Soixante hommes prennent maintenant la cave de l'entrepôt : ils barrent la porte basse et y laissent un poste de 20, sans descendre dans le boyau. Cent hommes restent au mur. Quarante mettent à l'eau la barque de reconnaissance vers l'amont, puis les deux passagers séparément si la voie est libre. Sinon, à la cinquième heure de la nuit, ou plus tôt si l'ennemi descend, les enfants partent par les rues vers la poterne de l'ouest, et je couvre leur départ.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Bloquer une porte — J'exécute l'ordre reçu au tour 34 : prendre cette nuit la cave de l'entrepôt de la rive, à environ 150 m au nord du carrefour des Marées. On ferme et on barre sa porte basse et on l…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-rap-v-34-87",
+        "course": "rap-v-34-87",
+        "remis_au_tour": 35,
+        "parti_au_tour": 34,
+        "heure_depart": "Quatrième jour, la nuit — quatrième heure de la nuit",
+        "bataille": "verts-b6",
+        "bataille_nom": "La flotte",
+        "commandant_nom": "le capitaine des Boutre de contrebandiers",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Boutre de contrebandiers",
+        "vient_de": {
+          "secteur": "quai-royal",
+          "nom": "Le quai royal",
+          "x": 4640,
+          "y": 1000
+        },
+        "commandant": {
+          "texte": "Toujours amarré sous le rocher, au pied de l'escalier de la poterne de la mer, voile ferlée, sans feu. Personne n'est venu, aucun signe vu. Pas de perte, hommes frais. Rien vu sur la rade, à l'embouchure ni sur le fleuve : ni nef, ni dragon, ni troupe sur les quais. Les nefs ennemies du large n'ont pas été revues depuis environ dix-huit heures.",
+          "intention": "J'attends le passager au signe convenu (trois éclats, je réponds deux) et je ne bouge pas sans lui.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — J'exécute l'ordre reçu au tour 27 : rester amarré, caché, sous le rocher au pied de l'escalier de la poterne de la mer, prêt à embarquer UNE personne (sceau de ser Otto ou signe de lord Larys)…"
+          ]
+        },
+        "releve": "1 troupe — Le quai royal ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-voix-verts-b1-36",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 36,
+        "parti_au_tour": 36,
+        "heure_depart": null,
+        "bataille": "verts-b1",
+        "bataille_nom": "La garnison — le Donjon Rouge",
+        "commandant_nom": "le capitaine des Garde de maison (2)",
+        "qui": "le capitaine des Garde de maison (2)",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Reçu, j'exécute. Garde (10) tient l'Escalier du boyau, huit morts depuis hier, en ordre ; les maçons sont à Ses caves et murent la Porte ferrée avec les gens de lord Larys : pas encore annoncée murée à l'heure où je parle. Coupe-jarrets : ceux qu'on voit ont reflué dehors par le Crochet vers les Rues de la poterne, en déroute ; combien restent dans le boyau, je ne sais pas. Barbacane : la Garde (2) tient la Tour côté barbacane, la Jurée (1) la Herse, rien de neuf devant nous depuis douze heures. Maegor et le Pont-levis : Garde (4). Mur de l'ouest : Garde (9). Hommes frais, moral bon, les maçons et les seaux moins sûrs. Les enfants ne sont pas encore à la Poterne.",
+          "intention": "Murer la Porte ferrée cette heure, puis remonter la Garde (10) dans Ses caves. La Garde Royale (2) attend les enfants à la Poterne de l'ouest et les mène à Maegor ; la Garde (4) garde Maegor. Les seaux passent aux Cours près de la barbacane.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — J'exécute l'ordre de ser Otto du tour 35 : le boyau d'abord fermé et muré, la barbacane tenue, Maegor, le Pont-levis de Maegor et le Mur de l'ouest jamais dégarnis, la Poterne de l'ouest prête…",
+            "macons-donjon Barricader une rue — J'exécute l'ordre de ser Otto : fermer et murer la Porte ferrée cette heure même, guidés par les gens de lord Larys, derrière la Garde (10). « Barricader » est le verbe le plus proche…",
+            "garde-royale-2 Escorter — J'exécute l'ordre de ser Otto : la troupe sûre postée à la Poterne de l'ouest pour recevoir les enfants qui arrivent de la Gadoue à partir de la cinquième heure de la nuit, avec la Garde jurée…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-voix-verts-b2-36",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 36,
+        "parti_au_tour": 36,
+        "heure_depart": null,
+        "bataille": "verts-b2",
+        "bataille_nom": "La garde — la porte des Dragons",
+        "commandant_nom": "un capitaine de renom",
+        "qui": "un capitaine de renom",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Ordre reçu, je l'exécute. On se bat toujours au corps à corps à la voûte de la barbacane, et la porte tient. La Garde (5) tient la Voûte et la Salle des assommoirs. Les Arbalétriers (2) sont sur les tours de la barbacane. La Garde (7) tient la courtine est, la Garde (1) le Mur du nord, la Garde (3) la Poterne de l'ouest, fermée. La Garde (8) est en réserve aux Cours, fraîche. Pertes légères depuis le début de la nuit : une quinzaine de morts sur le mur du nord, quelques-uns à la voûte. Les hommes sont en ordre. Les arbalétriers sont un peu ébranlés, mais ils ont leurs carreaux. Le bélier, les cuirasses et les sapeurs sont dans le noir devant la voûte : je ne peux pas encore dire l'état du bélier. Les coupe-jarrets repoussés ont reflué vers les Rues de la poterne. Pour l'instant, la rue de la Poterne n'est donc pas libre : la Garde (3) les tient sous le tir depuis le mur. Aucun dragon vu cette nuit. Les enfants ne sont pas encore entrés.",
+          "intention": "Tenir la voûte, et brûler le bélier par une sortie courte si l'occasion s'offre. Tenir les coupe-jarrets à distance de la Poterne, et ouvrir aux enfants au mot, devant la Garde royale, puis refermer aussitôt.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir un rempart — J'exécute l'ordre du tour 35 : repousser l'assaut de la barbacane sans la céder à bon marché, et tenir la rue de la Poterne libre pour l'arrivée des enfants royaux. Chaque heure tenu…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-rap-v-35-88",
+        "course": "rap-v-35-88",
+        "remis_au_tour": 36,
+        "parti_au_tour": 35,
+        "heure_depart": "Quatrième jour, la nuit — cinquième heure de la nuit",
+        "bataille": "verts-b5",
+        "bataille_nom": "La garde — la porte de la Gadoue",
+        "commandant_nom": "le capitaine des Garde de maison (6)",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Garde de maison (6)",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "Reçu l'ordre du tour 34, j'exécute. La cave de l'entrepôt de la rive est prise, sa porte basse fermée et barrée, un poste de vingt dedans. Porte de la Gadoue fermée et barrée. Pas de perte, hommes frais, moral bon, peu de flèches. Mes hommes n'ont vu ni dragon, ni barques ennemies, ni foule depuis la nuit tombée. Je ne sais toujours pas ce qu'étaient les rames entendues.",
+          "intention": "À la cinquième heure de la nuit : barques vers l'amont si la reconnaissance est rentrée sans rien trouver, sinon les enfants partent par les rues vers la poterne de l'ouest avec la Jurée et la Garde Royale. Je tiens porte, cave et carrefour et je couvre leur départ. Un cavalier vous dira l'heure de leur départ.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — J'exécute l'ordre du tour 34. On approche de la cinquième heure de la nuit : si la barque de reconnaissance est rentrée sans rien trouver (ni barques ennemies, ni dragon, ni feu), les deux pass…"
+          ]
+        },
+        "releve": "1 troupe, 200 hommes — La porte de la Gadoue ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-v-35-89",
+        "course": "rap-v-35-89",
+        "remis_au_tour": 36,
+        "parti_au_tour": 35,
+        "heure_depart": "Quatrième jour, la nuit — cinquième heure de la nuit",
+        "bataille": "verts-b6",
+        "bataille_nom": "La flotte",
+        "commandant_nom": "le capitaine des Boutre de contrebandiers",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Boutre de contrebandiers",
+        "vient_de": {
+          "secteur": "quai-royal",
+          "nom": "Le quai royal",
+          "x": 4640,
+          "y": 1000
+        },
+        "commandant": {
+          "texte": "Toujours amarré sous le rocher, au pied de l'escalier de la poterne de la mer, voile ferlée et sans feu. Rien n'a changé depuis mon dernier homme. Personne n'est encore venu, ni signe ni passager. Je n'ai pas revu l'escadre ennemie ni ses chevaliers depuis une vingtaine d'heures, ni les dragons depuis plus d'un jour. Rien sur la rade, à l'embouchure ou sur le fleuve que mes hommes puissent voir. L'équipage est au complet et l'esprit tient.",
+          "intention": "Je reste où je suis et j'attends la lanterne : trois éclats, je réponds deux, j'embarque la personne et je pars de nuit en serrant la côte.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — J'exécute l'ordre reçu de ser Otto. Rester amarré, caché sous le rocher du château, au pied de l'escalier de la poterne de la mer, prêt à embarquer UNE personne porteuse du sceau de ser Otto ou…"
+          ]
+        },
+        "releve": "1 troupe — Le quai royal ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-v-36-90",
+        "course": "rap-v-36-90",
+        "remis_au_tour": 36,
+        "parti_au_tour": 36,
+        "heure_depart": "Quatrième jour, la nuit — sixième heure de la nuit",
+        "bataille": "verts-b5",
+        "bataille_nom": "La garde — la porte de la Gadoue",
+        "commandant_nom": "le capitaine des Garde de maison (6)",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Garde de maison (6)",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "Reçu l'ordre du tour 34, j'exécute. La cave de l'entrepôt de la rive est prise, sa porte basse fermée et barrée, un poste de vingt dedans. Porte de la Gadoue fermée et barrée. Pas de perte, hommes frais, moral bon, peu de flèches. Mes hommes n'ont vu ni dragon, ni barques ennemies, ni foule depuis la nuit tombée. Je ne sais toujours pas ce qu'étaient les rames entendues.",
+          "intention": "À la cinquième heure de la nuit : barques vers l'amont si la reconnaissance est rentrée sans rien trouver, sinon les enfants partent par les rues vers la poterne de l'ouest avec la Jurée et la Garde Royale. Je tiens porte, cave et carrefour et je couvre leur départ. Un cavalier vous dira l'heure de leur départ.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — J'exécute l'ordre du tour 34. On approche de la cinquième heure de la nuit : si la barque de reconnaissance est rentrée sans rien trouver (ni barques ennemies, ni dragon, ni feu), les deux pass…"
+          ],
+          "ecrit_au_tour": 36
+        },
+        "releve": "1 troupe, 200 hommes — La porte de la Gadoue ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-voix-verts-b1-37",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 37,
+        "parti_au_tour": 37,
+        "heure_depart": null,
+        "bataille": "verts-b1",
+        "bataille_nom": "La garnison — le Donjon Rouge",
+        "commandant_nom": "le capitaine des Garde de maison (2)",
+        "qui": "le capitaine des Garde de maison (2)",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Reçu, j'exécute. Les enfants sont à Maegor, rentrés par la poterne de l'ouest avec la Garde jurée (2) et la Garde Royale (1) ; la poterne est refermée. La Garde (10) tient l'Escalier du boyau (huit tués dans les caves, les hommes sont un peu las) ; les maçons étaient à la Porte ferrée l'heure dernière, je ne peux pas encore jurer que le mur a pris. Ce qui reste des coupe-jarrets a fui dans le noir, par le Crochet, vers les rues de la poterne, hors des murs ; je ne sais pas combien. Barbacane tenue par la Garde (2) depuis la tour qui la flanque ; rien vu devant elle depuis hier, ni dragon depuis deux jours. Postes : Jurée (1) à la Herse, Garde (4) et Garde Royale (2) à Maegor, Garde (9) au Mur de l'ouest, Arbalétriers au Premier bout de mur, Scorpions (2) au Second bout de parapet, (1) et (3) sur les tours du nord, Seaux à la grande cour, Chasseurs (1) aux voûtes du pied est, (2) à la tour de l'ouest. Tous frais et en ordre.",
+          "intention": "On finit de murer la Porte ferrée cette heure, puis la Garde (10) remonte garder Ses caves et les maçons vont étayer la porte de la barbacane. Plus aucun passage ne s'ouvre.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — J'exécute l'ordre de ser Otto du tour 35. Les enfants sont rentrés à Maegor : on ferme désormais TOUT passage vers le dehors, et le château tient chaque entrée jusqu'au jour. Maegor, son pont-l…",
+            "macons-donjon Barricader une rue — J'exécute l'ordre de ser Otto : fermer et murer la Porte ferrée du boyau, guidés par les gens de lord Larys, à l'abri de la Garde (10). Le passage n'a plus à rester ouvert : les enfant…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-voix-verts-b2-37",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 37,
+        "parti_au_tour": 37,
+        "heure_depart": null,
+        "bataille": "verts-b2",
+        "bataille_nom": "La garde — la porte des Dragons",
+        "commandant_nom": "un capitaine de renom",
+        "qui": "un capitaine de renom",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Reçu, j'exécute. On se bat toujours à la voûte de la barbacane : cent hommes de la Garde (5) y sont au corps à corps, et le reste de la Garde (5) est à la salle des assommoirs. La barbacane tient. Le bélier, je ne le vois pas dans le noir. Nos pertes depuis le début sont légères : une vingtaine de morts sur toute la bataille, et à peine trois à la voûte. Les arbalétriers sont dans les tours de la barbacane, il leur reste presque tous leurs carreaux. La Garde (7) tient la courtine est, la Garde (1) le Mur du nord, la Garde (8) est fraîche en réserve aux cours. Les coupe-jarrets ont été repoussés de derrière la barbacane : ils refluent en déroute vers les Rues de la poterne. La Garde (3) les tient sous le tir depuis la Poterne de l'ouest, mais la rue n'est pas encore sûre. Les cuirasses, les sapeurs et les chevaliers ne sont pas vus de nuit, je les crois devant la voûte. Aucun dragon vu. Les enfants ne sont pas encore entrés.",
+          "intention": "On tient la voûte et la barbacane, la Garde (8) reste prête à relever la voûte ou à frapper au point qui cède. La Garde (3) dégage la rue de la Poterne par le tir et n'ouvre qu'au mot, devant la Garde royale.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir un rempart — J'exécute l'ordre reçu au tour 35 : repousser l'assaut de la barbacane et ne pas la céder à bon marché. La Poterne de l'ouest doit rester tenue et la rue libre pour l'arrivée des enf…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-rap-v-36-91",
+        "course": "rap-v-36-91",
+        "remis_au_tour": 37,
+        "parti_au_tour": 36,
+        "heure_depart": "Quatrième jour, la nuit — sixième heure de la nuit",
+        "bataille": "verts-b6",
+        "bataille_nom": "La flotte",
+        "commandant_nom": "le capitaine des Boutre de contrebandiers",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Boutre de contrebandiers",
+        "vient_de": {
+          "secteur": "quai-royal",
+          "nom": "Le quai royal",
+          "x": 4640,
+          "y": 1000
+        },
+        "commandant": {
+          "texte": "Ordre reçu, je l'exécute toujours. Le boutre est amarré sous le rocher, au pied de l'escalier de la poterne de la mer, voile ferlée et sans feu. Personne n'est venu. Je n'ai perdu personne et les hommes sont reposés. Aucun ennemi en vue sur la rade, à l'embouchure ou sur le fleuve. Ni l'escadre ni les chevaliers ne sont revus depuis plus d'un jour, et aucun dragon n'est passé au-dessus de nous depuis bientôt deux jours.",
+          "intention": "Je reste amarré là et je guette les trois éclats. Je réponds deux et j'embarque le passager qui portera le sceau ou le signe.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — J'exécute l'ordre reçu de ser Otto : rester amarré sous le rocher au pied de l'escalier de la poterne de la mer, caché, sans feu, prêt à embarquer UNE personne qui portera son sceau ou le signe…"
+          ]
+        },
+        "releve": "1 troupe — Le quai royal ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-v-37-93",
+        "course": "rap-v-37-93",
+        "remis_au_tour": 37,
+        "parti_au_tour": 37,
+        "heure_depart": "Quatrième jour, la nuit — septième heure de la nuit",
+        "bataille": "verts-b5",
+        "bataille_nom": "La garde — la porte de la Gadoue",
+        "commandant_nom": "le capitaine des Garde de maison (6)",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3456,
+          "y": 1147
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Garde de maison (6)",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "Reçu, j'exécute. Porte de la Gadoue fermée et barrée. La cave de l'entrepôt de la rive est toujours à nous, porte basse barrée, vingt hommes dedans. Nous n'avons perdu personne. Aucun ennemi, aucune foule et aucun dragon vus de chez nous cette nuit, et aucun coupe-jarret sorti dans nos rues. Les hommes sont frais et en ordre, mais il ne reste que douze traits. Je ne sais pas encore si la barque de reconnaissance est rentrée : l'heure fixée pour les barques étant passée, je tiens que les enfants partent par les rues vers la poterne de l'ouest avec la Jurée et la Garde Royale.",
+          "intention": "Je tiens la porte et la cave, et je garde la rue qui monte ouverte jusqu'à ce que les enfants soient passés, puis jusqu'à l'aube. Je brûle les barques si je dois remonter, ou au jour levé.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — J'exécute l'ordre reçu au tour 34. L'heure fixée pour les barques est passée. Je tiens la porte de la Gadoue fermée et barrée, et la cave de l'entrepôt de la rive bouchée, pour couvrir les enfa…"
+          ],
+          "ecrit_au_tour": 37
+        },
+        "releve": "1 troupe, 200 hommes — La porte de la Gadoue ; aucun ennemi en vue"
+      }
+    ],
+    "attendus": {
+      "les_miens": [
+        {
+          "id": "cav-v-37-92",
+          "genre": "retour",
+          "vers": "porte-gadoue-garde",
+          "bataille": "verts-b5",
+          "ordre": "MESSAGE AU COMMANDANT — MISSION : Les enfants sont arrivés à Maegor par la Poterne de l'ouest : votre mission de passage est accomplie, merci. Désormais : tenir la porte de la Gadoue fermée et barrée, la cave de l'entrepôt de la rive barrée avec son poste, et le carrefour des Marées, pour que le quartier reste à nous et que le boyau reste bouché par en bas. Gardez le quartier en ordre : pas de pillage, aidez les habitants au feu s'il en vient. Ménagez vos flèches. — LIMITE : La porte de la Gadoue ne s'ouvre à personne et n'est jamais donnée ni promise. Aucune barque vers l'aval ni vers le Bac. Ne descendez pas dans le boyau. Vous ne vous laissez pas couper du château. — DEVANT L'IMPRÉVU : 1) Ennemi en force dans la ville basse ou barques qui abordent en nombre : tenez la porte tant que vous le pouvez sans être pris, puis remontez en ordre par les rues jusqu'à la Poterne de l'ouest, mot « Hautetour » / « Villevieille », en barrant la cave derrière vous. 2) Dragon en vol : sous la pierre, puis on remonte. 3) Officiers ennemis ou hommes rendus qui viennent parler à vos postes : on ne les écoute pas, on les écarte. — COMPTE RENDU ATTENDU : Un cavalier à l'aube : état de la porte et de la cave, flèches, ce que vous voyez sur le fleuve et dans la ville basse. Aussitôt si l'ennemi entre dans le quartier.",
+          "parti_au_tour": 37,
+          "arrivee_prevue_au_tour": 37,
+          "attendu_au_tour": 38,
+          "silence_tours": 0,
+          "etat": "en route"
+        }
+      ],
+      "des_batailles": [
+        {
+          "bataille": "verts-b1",
+          "nom": "La garnison — le Donjon Rouge",
+          "commandant": "le capitaine des Garde de maison (2)",
+          "dernier_rapport_au_tour": 37,
+          "sans_rapport_depuis_tours": 0,
+          "premier_cavalier_a_venir": true,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        },
+        {
+          "bataille": "verts-b2",
+          "nom": "La garde — la porte des Dragons",
+          "commandant": "un capitaine de renom",
+          "dernier_rapport_au_tour": 37,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        },
+        {
+          "bataille": "verts-b5",
+          "nom": "La garde — la porte de la Gadoue",
+          "commandant": "le capitaine des Garde de maison (6)",
+          "dernier_rapport_au_tour": 37,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        },
+        {
+          "bataille": "verts-b6",
+          "nom": "La flotte",
+          "commandant": "le capitaine des Boutre de contrebandiers",
+          "dernier_rapport_au_tour": 36,
+          "sans_rapport_depuis_tours": 1,
+          "cavalier": "rap-v-37-94",
+          "parti_au_tour": 37,
+          "attendu_au_tour": 38,
+          "silence_tours": 0,
+          "etat": "en route"
+        }
+      ]
+    },
+    "batailles": [
+      {
+        "id": "verts-b1",
+        "nom": "La garnison — le Donjon Rouge",
+        "chef": "le capitaine des Garde de maison (2)",
+        "rapport_du_tour": 37,
+        "cavalier_en_route": false
+      },
+      {
+        "id": "verts-b2",
+        "nom": "La garde — la porte des Dragons",
+        "chef": "un capitaine de renom",
+        "rapport_du_tour": 37,
+        "cavalier_en_route": false
+      },
+      {
+        "id": "verts-b5",
+        "nom": "La garde — la porte de la Gadoue",
+        "chef": "le capitaine des Garde de maison (6)",
+        "rapport_du_tour": 37,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "verts-b6",
+        "nom": "La flotte",
+        "chef": "le capitaine des Boutre de contrebandiers",
+        "rapport_du_tour": 36,
+        "cavalier_en_route": true
+      }
+    ]
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas.",
+    "lieux": [
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "boyau",
+        "nom": "Le boyau",
+        "genre": "passage",
+        "x": 3358,
+        "y": 1137
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  },
+  "vivres": {
+    "_": "Vos vivres. Une ration nourrit un homme un jour ; le compte se fait à chaque aube. Une troupe qui ne mange pas perd du moral.",
+    "besoin_par_jour": 3161,
+    "dans_l_enceinte": 0,
+    "hors_de_l_enceinte": 3161,
+    "reserve_du_donjon": null,
+    "enceinte_coupee": null,
+    "quartiers_tenus": 20,
+    "part_gratuite_par_jour": 5850,
+    "magasins": 0,
+    "rations_des_trains": 15805,
+    "jours_dans_l_enceinte": null,
+    "jours_hors_de_l_enceinte": null,
+    "affamees": []
+  }
+}

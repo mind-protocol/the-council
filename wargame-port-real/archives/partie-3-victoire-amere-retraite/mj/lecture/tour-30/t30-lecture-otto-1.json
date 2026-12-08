@@ -1,0 +1,118 @@
+{
+  "format": "ticket-horloge/1",
+  "id": "t30-lecture-otto-1",
+  "type": "interpretation",
+  "minute": 0,
+  "echeance": 10,
+  "bloque": [
+    "p-larys"
+  ],
+  "question": "lord Larys Fort a reçu un ordre écrit en phrases : « Faire fuir le roi et les siens par les passages secrets de Maegor ». À quel ordre du moteur revient-il, contre qui, où, et part-il tout de suite ?",
+  "dossier": {
+    "troupes": [
+      {
+        "id": "p-larys",
+        "nom": "lord Larys Fort",
+        "camp": "verts",
+        "type": "personne",
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge",
+        "etat": "valide ; connaît les passages du château",
+        "fiche": {
+          "famille": "personnes",
+          "tir": null
+        }
+      }
+    ],
+    "quartiers": [
+      {
+        "id": "donjon-rouge",
+        "nom": "Le Donjon Rouge",
+        "nature": "chateau",
+        "etat": {
+          "feu": 0,
+          "colere": 6,
+          "contre": "noirs",
+          "tenu_par": "verts",
+          "colere_epargnee": {
+            "verts": 0
+          }
+        }
+      }
+    ],
+    "ordre": {
+      "verbe": "Faire fuir le roi et les siens par les passages secrets de Maegor",
+      "quand": "immédiatement",
+      "but": "Sortir le roi Aegon (porté), les reines Alicent et Helaena, Jaehaera et Maelor de la chambre royale cernée, par les passages qu'il est seul à connaître, jusqu'aux caves de la tour de la Main, puis par la Poterne de l'ouest (tenue par le Guet 5) jusqu'aux casernes du Guet, où les attend ser Otto. La vie et la liberté du roi passent avant le château.",
+      "condition": "Si le passage de la chambre est éventé ou tenu, rester avec eux et ne rien tenter à découvert : mieux vaut un roi captif vivant qu'un roi tué dans un couloir. À la seconde heure, s'ils sont sortis, continuer vers les casernes sans s'arrêter.",
+      "suite": null,
+      "lieu": "Le Donjon Rouge — Ses caves",
+      "cible": null
+    }
+  },
+  "perimetre": {
+    "pions": [
+      "p-larys"
+    ],
+    "secteurs": [
+      "donjon-rouge"
+    ],
+    "sorties": [
+      "crochet",
+      "marche-poissons",
+      "quartier-mer",
+      "rue-fer"
+    ]
+  },
+  "reponses": {
+    "cles": [
+      "intention",
+      "recit",
+      "demande",
+      "raison"
+    ],
+    "champs": {
+      "pion": [],
+      "secteur": []
+    },
+    "verbes": [
+      "tenir",
+      "tenir-rempart",
+      "marcher",
+      "renforcer",
+      "contre-attaquer",
+      "assaillir-rempart",
+      "assaillir-porte",
+      "faire-sortie",
+      "tirer-colonne",
+      "couvrir",
+      "retenir-tir",
+      "barricader",
+      "se-replier",
+      "se-cacher",
+      "eteindre",
+      "garder",
+      "parlementer"
+    ],
+    "quand": [
+      "maintenant",
+      "attendre"
+    ]
+  },
+  "defaut": {
+    "ticket": "t30-lecture-otto-1",
+    "par": "règle par défaut",
+    "intention": {
+      "verbe": "tenir",
+      "cible": null,
+      "secteur": "donjon-rouge",
+      "quand": "maintenant"
+    }
+  },
+  "graine": "t30-lecture-otto-1",
+  "feuille": {
+    "siege": "otto",
+    "rang": 1,
+    "bataille": null
+  }
+}

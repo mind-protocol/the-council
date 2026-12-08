@@ -1,0 +1,13 @@
+# Tour 11 — huitième heure de la nuit
+
+**La Seconde porte.** Dès le début de l'heure, les arbalétriers de la courtine sud lâchent leur volée rechargée sur les Manteaux d'or (1), qui tiennent la Seconde porte : six hommes tombent. Le Guet répond de derrière sa barricade et en abat douze sur le parapet. Les arbalétriers rechargent ensuite. Leur capitaine a reçu l'ordre de tirer désormais sur le Guet du pied du mur, mais la volée était déjà partie.
+
+**Le pied de la courtine sud.** Les Archers (1) et (3) des Verts visent les arbalétriers du parapet. Les arbalétriers sont bien protégés et les merlons arrêtent tout. Les cent marins du parapet répondent sur les Archers (3) et en abattent vingt-sept. Le capitaine tient ses hommes. Les Manteaux d'or (4) et (5) gardent le pied du mur, sans échelles. Deux cents marins tiennent la Tour du sud-est et ses scorpions.
+
+**Les Volants entrent au château.** Partis du marché de Fer au début de l'heure, les Manteaux d'or (7) et (6) passent le Crochet vers la demi-heure, puis entrent par la barbacane et la Herse. Peu avant la fin de l'heure, ils sont dans les cours, derrière la Seconde porte. La Milice urbaine (2) suit et se trouve sous la voûte de la barbacane quand l'heure sonne. Du haut de la Tour du sud-est, les marins entendent la colonne et voient ses torches, sans pouvoir la compter. Il n'y a pas encore de combat. Dans Maegor, la Garde Royale se repose avec le roi, et deux blessés légers reprennent leur place grâce aux barbiers.
+
+**La porte de Fer.** Les sapeurs reculent derrière le bélier, hors de portée. Ils se reprennent : ils sont de nouveau en ordre. Les archers noirs se replient eux aussi hors de portée pour garder leurs cinq volées. Les levées montrent leurs échelles et leurs torches. Elles s'avancent à soixante pas pour lâcher une volée sans effet, puis reculent. Les Archers (2) verts ne répondent pas. La porte tient toujours à cinq points.
+
+**La Vieille Porte.** Les Levées (2) quittent la plaine du nord et se rangent devant la Vieille Porte vers la demi-heure, à côté des éclaireurs. Personne ne garde la porte ni le rempart. Mais la porte est fermée, et leur ordre leur interdit l'escalade : elles attendent devant. Les Archers (2) noirs entretiennent les feux de la feinte devant la porte des Dragons.
+
+**À l'ouest et sur l'eau.** Ser Otto, à la porte du Lion, envoie deux cavaliers au château et au pied du mur. Les chasseurs de dragons gardent la voûte, et les vedettes ne voient rien sur la route du Pas-de-la-Rose. La flotte tient la passe. Caraxès veille au-dessus de la Fosse, Fumée-des-Mers au-dessus du port, et Syrax est posée près de la reine. La reine envoie deux cavaliers : l'un à la colonne de la porte de Fer, l'autre à la feinte du nord.

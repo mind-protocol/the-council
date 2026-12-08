@@ -1,0 +1,515 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 34,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — septième heure de la nuit",
+  "joueur": "capitaines_verts",
+  "joueur_nom": "Les capitaines des Verts",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-07T22:16:15.182Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "v2-manteaux-d-or-1",
+        "nom": "Manteaux d'or (Guet) (1)",
+        "type": "manteaux-d-or",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3587,
+          "y": 1194,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 158,
+            "distance_texte": "150 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3587,
+        "y": 1194,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 158,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — Seconde porte",
+        "chateau": "seconde-porte"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu au tour 31 : tenir le château comme si le roi était encore dans Maegor, pour que l'ennemi ne le cherche pas en ville, et couvrir la poterne et les caves du trésor. Ne rien risquer pour Maegor : on tient derrière la pierre, sans sortir.",
+      "condition": "À la seconde heure, même consigne. Si un dragon se pose ou brûle aux Portes de la salle du Trône, les hommes passent sous la voûte de la Salle du Trône, puis remontent tenir les portes dès qu'il s'éloigne.",
+      "suite": {
+        "verbe": "se-replier",
+        "lieu": {
+          "x": 3379,
+          "y": 1230,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 38,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Poterne de l'ouest",
+          "chateau": "poterne"
+        },
+        "si": "les Portes de la salle du Trône ou la Seconde porte cèdent : se replier en ordre par la Poterne de l'ouest vers la place des Officiers. La Garde jurée ferme la marche, Guet 3 tient la Poterne ouverte jusqu'au passage du dernier homme."
+      },
+      "arret": "Aucune contre-attaque sur le pont de Maegor ni dans la grande cour. Si la bataille perd encore un quart de ses hommes, ou si la Garde jurée tombe sous 30 hommes, repli par la Poterne. Personne ne dit, même sous drapeau blanc, que le roi est sorti.",
+      "roles": "Guet 2 (le plus solide) tient les Portes de la salle du Trône, sur les Degrés, sans poursuivre vers le pont de Maegor. La Garde jurée se tient en arrière, juste derrière les Portes de la salle du Trône, et bouche toute brèche. Guet 1 tient la Seconde porte barricadée de l'intérieur et se rallie derrière la barricade. Guet 3 et les servants de la Batterie 2 se rallient à la Porte de la tour de la M",
+      "bataille": {
+        "id": "otto-bataille-1",
+        "nom": "Donjon",
+        "chef": "le capitaine des Manteaux d'or (Guet)",
+        "membres": [
+          {
+            "id": "v2-manteaux-d-or-1",
+            "nom": "Manteaux d'or (Guet) (1)"
+          },
+          {
+            "id": "v2-manteaux-d-or-2",
+            "nom": "Manteaux d'or (Guet) (2)"
+          },
+          {
+            "id": "v2-garde-juree-1",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "v2-batterie-de-scorpions-1",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "v2-batterie-de-scorpions-2",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "v2-manteaux-d-or-3",
+            "nom": "Manteaux d'or (Guet) (3)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "v2-train-1",
+            "nom": "Train de bagages"
+          },
+          {
+            "id": "v2-garde-royale-1",
+            "nom": "Garde Royale et escorte"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v2-batterie-de-scorpions-1",
+        "nom": "Batterie de scorpions (1)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3433,
+          "y": 1274,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 50,
+            "distance_texte": "50 m",
+            "direction": "au nord"
+          },
+          "texte": "Le Donjon Rouge — 50 m au nord de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "guetter-ciel",
+        "libelle": "Guetter le ciel",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3509,
+        "y": 1228,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 77,
+          "distance_texte": "80 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — Portes de la salle du Trône",
+        "chateau": "portes-trone"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise une exception dans l'ordre reçu : Syrax tourne sur le marché aux poissons. La batterie, la seule qui me reste en état, garde le ciel au-dessus des Portes de la salle du Trône pour couvrir les hommes qui tiennent sous la pierre.",
+      "condition": "Tirer sur tout dragon qui descend à portée des Portes de la salle du Trône ou de la Poterne. Ne pas se déplacer. Si les Portes cèdent, abandonner les engins et se replier avec la Garde jurée par la Poterne.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "v2-eclaireurs-1",
+        "nom": "Éclaireurs à cheval",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "",
+        "position": {
+          "x": -300,
+          "y": 1700,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "La futaie de la Crête",
+            "id": "futaie-crete",
+            "distance_m": 170,
+            "distance_texte": "150 m",
+            "direction": "à l'est"
+          },
+          "texte": "La plaine du couchant — 150 m à l'est de : La futaie de la Crête"
+        }
+      },
+      "verbe": {
+        "id": "surveiller-route",
+        "libelle": "Surveiller une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": -470,
+        "y": 1700,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-couchant",
+          "nom": "La plaine du couchant"
+        },
+        "repere": {
+          "nom": "La futaie de la Crête",
+          "id": "futaie-crete",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La plaine du couchant — La futaie de la Crête"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu de vive voix au t33, dans sa suite : la famille royale est à la futaie de la Crête, on tient la lisière à couvert. Les éclaireurs gardent la plaine et la route qui vient de la porte des Dieux pour que personne n'approche de la futaie sans qu'on le sache.",
+      "condition": "Si un dragon tourne au-dessus de la plaine, tout le monde se met sous les arbres et ne bouge plus. À la seconde heure, si rien n'est venu, on garde les mêmes postes.",
+      "suite": {
+        "verbe": "donner-alerte",
+        "lieu": null,
+        "si": "une troupe ennemie ou un dragon approche de la futaie : les vedettes préviennent aussitôt ser Otto et la colonne"
+      },
+      "arret": "Pas de combat. Si une troupe ennemie marche sur la futaie, les éclaireurs se replient sur la colonne et la couvrent pendant qu'elle s'enfonce dans le bois, à l'opposé de l'ennemi. Si la moitié de la bataille est perdue, tout le monde se replie sur la colonne.",
+      "roles": "Éclaireurs : par petits groupes, en vedettes sur la lisière est et sur les flancs nord et sud de la futaie, un groupe à mi-chemin de la porte des Dieux, sans se montrer et sans se battre. Chasseurs de dragons : sous les arbres avec la reine Helaena et les enfants, à couvert, et ils ne tirent que sur un dragon qui se pose à 150 m ou moins.",
+      "bataille": {
+        "id": "otto-bataille-2",
+        "nom": "Eclaireurs",
+        "chef": "le capitaine des Éclaireurs à cheval",
+        "membres": [
+          {
+            "id": "v2-eclaireurs-1",
+            "nom": "Éclaireurs à cheval"
+          },
+          {
+            "id": "v2-chasseurs-de-dragons-1",
+            "nom": "Chasseurs de dragons"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "v2-archers-1",
+        "nom": "Archers (1)",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3590,
+          "y": 1304,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 177,
+            "distance_texte": "200 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Donjon Rouge — 200 m au nord-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3510,
+        "y": 1148,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 109,
+          "distance_texte": "100 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le Donjon Rouge — Pont-levis de Maegor",
+        "chateau": "pont-maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu « Montez au Donjon pour secourir » : je ne vois plus l'ennemi de Maegor depuis huit heures. Je tâte le Pont-levis de Maegor pour savoir s'il est encore tenu avant d'y engager des hommes, et sans user mes dernières flèches à l'aveugle.",
+      "condition": "Pendant la seconde heure, si la première a mal tourné, la bataille tient les cours et la Poterne. Elle ne charge pas.",
+      "suite": null,
+      "arret": "Si l'ennemi sort de Maegor en force, si un dragon descend sur le château ou si une de mes troupes vacille : tout le monde rentre à couvert dans les cours, et le Guet (5) tient la Poterne.",
+      "roles": "Le Guet (4) reconnaît en tête jusqu'au Pont-levis de Maegor. Les Archers (1) et (3) le suivent jusqu'à la Seconde porte et le couvrent de là : chacun garde 1 volée de réserve. Le Guet (5), ébranlé, tient la Poterne de l'ouest et ne bouge pas.",
+      "bataille": {
+        "id": "otto-bataille-3",
+        "nom": "Dragons",
+        "chef": "le capitaine des Archers",
+        "membres": [
+          {
+            "id": "v2-archers-1",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "v2-manteaux-d-or-4",
+            "nom": "Manteaux d'or (Guet) (4)"
+          },
+          {
+            "id": "v2-archers-3",
+            "nom": "Archers (3)"
+          },
+          {
+            "id": "v2-manteaux-d-or-5",
+            "nom": "Manteaux d'or (Guet) (5)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "v2-coupe-jarrets-1",
+        "nom": "Coupe-jarrets",
+        "type": "coupe-jarrets",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4348,
+          "y": 1960,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La fourche des Courtines",
+            "id": "fourche-courtines",
+            "distance_m": 22,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La fourche des Courtines"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3541,
+        "y": 1009,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 138,
+          "distance_texte": "150 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le marché aux poissons — Pied de la courtine sud",
+        "chateau": "pied-sud"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la nuit, une fois ralliés (plus en déroute), et quand aucun dragon ennemi ne survole la rue de Fer ni le marché aux poissons",
+      "but": "J'exécute l'ordre reçu au tour 20 : rejoindre la bataille des Dragons au pied de la courtine sud du Donjon Rouge et s'y mettre sous son commandement. De nuit, par les ruelles, pour rester invisibles et ne pas s'offrir à Caraxès ou à Syrax.",
+      "condition": "Tant qu'ils sont en déroute ou que Caraxès tourne au-dessus de la porte de Fer, rester à se reposer à couvert derrière la barricade de la fourche des Courtines. En route, ne frapper personne : si un ennemi barre le chemin, se cacher dans les maisons et attendre qu'il passe.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "v2-manteaux-d-or-7",
+        "nom": "Manteaux d'or (Guet) (7)",
+        "type": "manteaux-d-or",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3624,
+          "y": 1264,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 193,
+            "distance_texte": "200 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Donjon Rouge — 200 m à l'ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3587,
+        "y": 1194,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 158,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — Seconde porte",
+        "chateau": "seconde-porte"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre du t18 dans son cas imprévu : l'ennemi est trop fort, je tiens la ligne gagnée. Je garde la Seconde porte, la clé des cours et du chemin du roi vers le pont de Maegor, le temps que mes troupes rompues se rallient. Je n'attaque pas avec des hommes ébranlés.",
+      "condition": "Si MdO 7 tombe sous 150 hommes ou est mise en déroute, MdO 6 (si elle est ralliée) prend sa place à la Seconde porte ; sinon, les deux se replient sur les Portes de la salle du Trône.",
+      "suite": null,
+      "arret": "Ni la courtine sud ni aucune poursuite hors du château. Pas de feu. Si un dragon descend bas : tout le monde à couvert sous la voûte et dans les bâtiments jusqu'à ce qu'il soit passé, puis on reprend les postes. Si la Seconde porte est chargée en force et cède : repli en ordre sur les Portes de la salle du Trône (3509, 1228), sans se faire tailler en pièces.",
+      "roles": "MdO 7 tient la Seconde porte et tire sur tout ce qui s'en approche depuis la grande cour, en ménageant ses flèches. MdO 6 se rallie derrière, dans Les cours (3589, 1259), à couvert, et reste en réserve. La milice se rallie à la place du Puits-de-Fer : elle n'attaque rien et ne rentre pas au château tant qu'elle n'est pas remise en ordre.",
+      "bataille": {
+        "id": "otto-bataille-5",
+        "nom": "Volants",
+        "chef": "le capitaine des Manteaux d'or (Guet)",
+        "membres": [
+          {
+            "id": "v2-manteaux-d-or-7",
+            "nom": "Manteaux d'or (Guet) (7)"
+          },
+          {
+            "id": "v2-manteaux-d-or-6",
+            "nom": "Manteaux d'or (Guet) (6)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "v2-milice-urbaine-2",
+            "nom": "Milice urbaine (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

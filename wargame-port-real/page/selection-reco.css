@@ -1,0 +1,42 @@
+/* La reconnaissance d'avant la bataille (page/selection-reco.js) : portées sur la carte, panneau des prises et du rapport. */
+
+/* Les portées des pièces posées : ce qu'un parti d'éclaireurs voit, ce qu'un piquet garde. */
+.portee-reco { fill: rgba(217, 164, 65, .10); stroke: #b98a2e; stroke-width: 1.5; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; pointer-events: none; }
+.portee-reco.piquet { fill: rgba(47, 107, 143, .10); stroke: #2f6b8f; }
+/* Les éclaireurs vont partout : pas de voile sur la zone adverse quand on les tient. */
+body.pose-partout .zone-voile { display: none; }
+
+/* Le redéploiement : l'armée est scellée, mais les pions posés se déplacent. */
+body.fige.redeploie #carte [data-prise] { pointer-events: auto; }
+
+#reco { margin: 8px 10px 4px; padding: 10px 12px; max-height: 58%; overflow-y: auto; background: #fbf6e9; border: 1px solid #c9b98f; border-radius: 6px; color: #2b2419; font-size: 13.5px; line-height: 1.4; }
+#reco[hidden] { display: none; }
+#reco h3 { margin: 0 0 6px; font-size: 15px; }
+#reco h4 { margin: 10px 0 4px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #6b5a36; }
+#reco p { margin: 4px 0; }
+#reco small { color: #6b5a36; }
+#reco .erreur { color: #a3182b; font-weight: 600; }
+#reco ul.rapport, #reco ul.rapport ul { margin: 0; padding-left: 16px; }
+#reco ul.rapport > li { margin-bottom: 6px; }
+#reco li.perdu { color: #a3182b; }
+#reco button.lien { padding: 0; border: 0; background: none; color: #1f4e79; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+#reco button.principal { display: block; width: 100%; margin-top: 8px; padding: 8px 10px; border: 1px solid #1f7a3c; border-radius: 5px; background: #2f8f4e; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+#reco button.principal:hover { background: #26783f; }
+#reco .prise { margin: 8px 0; padding: 8px; border: 1px solid #d8caa3; border-radius: 5px; background: #fffdf6; }
+#reco .sorts label, #reco fieldset label { display: block; margin: 3px 0; }
+#reco .sorts small { display: block; margin-left: 20px; }
+#reco fieldset { margin: 8px 0 4px; padding: 6px 8px; border: 1px solid #d8caa3; border-radius: 4px; }
+#reco legend { padding: 0 4px; font-size: 12px; color: #6b5a36; }
+#reco select { display: block; width: 100%; margin: 3px 0; font: inherit; }
+#reco label.nombre input { width: 3.4em; font: inherit; }
+#reco .redeploiement { margin-top: 10px; padding-top: 8px; border-top: 1px solid #d8caa3; }
+
+/* Le sujet d'un espion ou d'un chasseur, sur sa carte du catalogue. */
+#cartes .carte-type select[data-sujet] { max-width: 100%; margin: 2px 0; font: inherit; font-size: 12px; }
+
+/* Sur la carte : ce que les éclaireurs ont vu, où ils ont disparu, où l'on a pris quelqu'un. */
+.marque-reco circle { fill: rgba(217, 164, 65, .35); stroke: #8a6414; stroke-width: 2; }
+.marque-reco text { font: 600 11px Georgia, serif; fill: #2b2419; paint-order: stroke; stroke: #fbf6e9; stroke-width: 3px; }
+.marque-reco.perdu circle { fill: rgba(163, 24, 43, .30); stroke: #a3182b; }
+.marque-reco.perdu text { fill: #a3182b; }
+.marque-reco.prise circle { fill: rgba(47, 107, 143, .30); stroke: #2f6b8f; }

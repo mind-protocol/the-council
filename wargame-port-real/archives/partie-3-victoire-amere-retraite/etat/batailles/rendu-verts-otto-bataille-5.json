@@ -1,0 +1,58 @@
+{
+  "tour": 36,
+  "dernier": "f63967e14cebe265c24f14bd6ff517f5f150a2c9",
+  "a_message": false,
+  "rendus": {
+    "f63967e14cebe265c24f14bd6ff517f5f150a2c9": {
+      "ordres": [
+        {
+          "bataille": "otto-bataille-5",
+          "unite": "v2-manteaux-d-or-7",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3587,
+            "y": 1194,
+            "chateau": "seconde-porte"
+          },
+          "quand": "immédiatement",
+          "but": "J'improvise : l'ordre du t27 ne tient plus, la milice est en déroute. Mes éclaireurs ont vu le pied du pont-levis de Maegor tenu, et mes deux troupes sont trop usées pour l'attaquer. Je tiens la Seconde porte. Elle ferme la grande cour depuis Les cours, ce qui protège la salle du Trône et Maegor par l'est.",
+          "roles": "MdO 7 (230 hommes, ébranlée) tient la Seconde porte et garde des guetteurs face au pont de Maegor, sans l'attaquer. MdO 6, en déroute, se rallie derrière dans Les cours, sous la pierre, sans combattre. Il ne faut tirer qu'à coup sûr : il reste peu de flèches.",
+          "suite": {
+            "quand": "si MdO 6 est ralliée et que rien ne charge la Seconde porte pendant deux heures",
+            "faire": "MdO 6 relève MdO 7 à la Seconde porte, et MdO 7 se repose dans Les cours."
+          },
+          "arret": "Si la Seconde porte est chargée en force, se replier sur les Portes de la salle du Trône (3509, 1228) et les tenir. Ne rien poursuivre hors du château, ne pas monter sur la courtine sud, ne pas allumer de feu.",
+          "condition": "Sous un dragon, se mettre à couvert sous la voûte et dans les bâtiments des cours, puis revenir à la porte."
+        },
+        {
+          "unite": "v2-milice-urbaine-2",
+          "verbe": {
+            "id": "se-replier",
+            "libelle": "Se replier",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3592,
+            "y": 1696
+          },
+          "quand": "immédiatement",
+          "but": "J'improvise. La milice a fui par la rue de Fer : la regrouper à la place du Puits-de-Fer, loin du château, sans combattre, pour ne pas perdre ces 395 hommes.",
+          "condition": "Si un ennemi arrive sur la place, se replier vers le Petit-Septuaire (3829, 1850) sans engager."
+        }
+      ],
+      "rapport": {
+        "texte": "Reçu l'ordre du t27, je ne peux plus l'exécuter. La milice a tenté la barbacane, a rompu sous la passe d'un dragon et s'enfuit par la rue de Fer : 395 hommes, presque sans pertes, mais sans plus aucun cœur. Au château, Manteaux d'or 7 tient la Seconde porte avec environ 230 hommes, ébranlés et épuisés, et il leur reste peu de flèches. Manteaux d'or 6 (250 hommes) est en déroute et se rallie dans Les cours. Mes éclaireurs ont trouvé le pied du pont-levis de Maegor tenu. Je ne sais pas par combien d'hommes. Syrax tourne haut au-dessus du marché aux poissons, la reine en selle. Caraxès reconnaît la rue de Fer, au-dessus de notre train.",
+        "intention": "Je tiens la Seconde porte avec MdO 7, MdO 6 se rallie derrière dans Les cours, et la milice se regroupe au Puits-de-Fer. Pas d'attaque sur Maegor avec des troupes dans cet état. Si on me charge en force, je me replie sur les Portes de la salle du Trône.",
+        "demande": "Une troupe fraîche si vous voulez qu'on reprenne le pied du pont de Maegor : avec les miennes, je ne peux que tenir.",
+        "ordres": [
+          "toute la bataille Tenir — J'improvise : l'ordre du t27 ne tient plus, la milice est en déroute. Mes éclaireurs ont vu le pied du pont-levis de Maegor tenu, et mes deux troupes sont trop usées pour l'attaquer. Je tiens la Seconde porte. Elle ferme la grande cour depuis Les cours, ce qui protège la salle du Trône et Maegor par l'est.",
+          "v2-milice-urbaine-2 Se replier — J'improvise. La milice a fui par la rue de Fer : la regrouper à la place du Puits-de-Fer, loin du château, sans combattre, pour ne pas perdre ces 395 hommes."
+        ]
+      }
+    }
+  }
+}

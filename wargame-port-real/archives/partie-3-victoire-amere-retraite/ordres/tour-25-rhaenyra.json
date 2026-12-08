@@ -1,0 +1,344 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 25,
+  "phase": "assaut",
+  "moment": "Deuxième jour, douzième heure du jour — une heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-07T21:32:44.313Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "fer-levees",
+        "nom": "Levées (1)",
+        "type": "levees",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4647,
+          "y": 2185,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 283,
+            "distance_texte": "300 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg de Rosby — 300 m au nord-est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3384,
+        "y": 612,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "La porte de Fer est assez fixée. Laissez les Archers (1) seuls devant elle, hors de portée, trompes et torches en vue, pour continuer la feinte. Menez les Levées (1) par l'extérieur des murs, le long de la rive, jusqu'à la porte de la Gadoue, et présentez-vous au capitaine des Hommes d'armes : elles serviront de réserve pour tenir la porte de la Gadoue, le marché aux poissons et la grande cour pendant que ses troupes entrent dans Maegor. Arrivée attendue avant la nuit.",
+      "condition": "Si une sortie forte vient de la porte de Fer avant le départ : les levées restent et couvrent le repli des archers dans le faubourg, puis partent. Si Vhagar paraît au-dessus de la colonne en marche : à couvert dans les maisons du faubourg ou contre le mur, puis reprendre la route. Si la route de la rive est barrée : revenir au faubourg de Rosby et me le faire dire.",
+      "suite": null,
+      "arret": "Aucune attaque contre la porte de Fer, aucune escalade. Pas de feu, pas de pillage en route ni dans les quartiers. Les archers ne s'approchent pas à portée du rempart.",
+      "roles": "",
+      "message": {
+        "mission": "La porte de Fer est assez fixée. Laissez les Archers (1) seuls devant elle, hors de portée, trompes et torches en vue, pour continuer la feinte. Menez les Levées (1) par l'extérieur des murs, le long de la rive, jusqu'à la porte de la Gadoue, et présentez-vous au capitaine des Hommes d'armes : elles serviront de réserve pour tenir la porte de la Gadoue, le marché aux poissons et la grande cour pendant que ses troupes entrent dans Maegor. Arrivée attendue avant la nuit.",
+        "limite": "Aucune attaque contre la porte de Fer, aucune escalade. Pas de feu, pas de pillage en route ni dans les quartiers. Les archers ne s'approchent pas à portée du rempart.",
+        "imprevu": "Si une sortie forte vient de la porte de Fer avant le départ : les levées restent et couvrent le repli des archers dans le faubourg, puis partent. Si Vhagar paraît au-dessus de la colonne en marche : à couvert dans les maisons du faubourg ou contre le mur, puis reprendre la route. Si la route de la rive est barrée : revenir au faubourg de Rosby et me le faire dire.",
+        "compte_rendu": "Un cavalier à votre départ, un autre à votre arrivée à la porte de la Gadoue : effectifs, ce que vous avez vu en route, ce que font les archers verts de la porte de Fer."
+      },
+      "bataille": {
+        "id": "rhaenyra-la-colonne-de-la-porte-de-fer",
+        "nom": "La colonne de la porte de Fer",
+        "chef": "le capitaine des Levées (1)",
+        "membres": [
+          {
+            "id": "fer-levees",
+            "nom": "Levées (1)"
+          },
+          {
+            "id": "fer-archers",
+            "nom": "Archers (1)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 3650,
+          "y": 450,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'amont",
+            "distance_m": 205,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le port et ses hangars — 200 m à l'est de : Le quai d'amont"
+        }
+      },
+      "verbe": {
+        "id": "couvrir",
+        "libelle": "couvrir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3600,
+        "y": 1180,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 174,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Couvrir de haut la grande cour et la tête du pont de Maegor pendant que la colonne de la Gadoue entre par la brèche : faire rompre par des passes sans flamme tout Guet ou milice qui sortirait de la Seconde porte ou des cours contre nos arrières. Aucune flamme sur le château : le roi et les siens sont dedans.",
+      "condition": "Rester hors de portée de la batterie des cours tant qu'elle tire. Si Vhagar se dirige vers le château ou le port, rejoindre Syrax et Fumée-des-Mers haut au-dessus de l'eau : on ne le combat qu'à trois et au-dessus de l'eau.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Rhaenyra Targaryen",
+        "position": {
+          "x": 3550,
+          "y": 420,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'amont",
+            "distance_m": 101,
+            "distance_texte": "100 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le port et ses hangars — 100 m à l'est de : Le quai d'amont"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "placer-reserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3550,
+        "y": 420,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'amont",
+          "distance_m": 101,
+          "distance_texte": "100 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le port et ses hangars — 100 m à l'est de : Le quai d'amont"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Rester haut au-dessus du port, visible de la porte de la Gadoue et du château pendant que le signal est donné : la reine voit la brèche et Vhagar, et reste hors des harpons et des scorpions.",
+      "condition": "Ne pas se poser tant que des chasseurs de dragons peuvent rôder au port. Si Vhagar vient vers le port ou le château, se joindre à Caraxès et Fumée-des-Mers au-dessus de l'eau, sans engager seule.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "fumee-des-mers",
+        "nom": "Fumée-des-Mers",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Addam Velaryon",
+        "position": {
+          "x": 3600,
+          "y": 300,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'amont",
+            "distance_m": 167,
+            "distance_texte": "150 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le port et ses hangars — 150 m au sud-est de : Le quai d'amont"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "placer-reserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4500,
+        "y": 450,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "embouchure",
+          "nom": "L'embouchure de la Néra"
+        },
+        "repere": {
+          "nom": "Le quai aux poissons",
+          "distance_m": 200,
+          "distance_texte": "200 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "L'embouchure de la Néra — 200 m au sud-ouest de : Le quai aux poissons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Garder le ciel de la flotte à l'embouchure et du port : si Vhagar ou un dragon vert vient sur les nefs, les prévenir et rejoindre Syrax et Caraxès pour le prendre à trois au-dessus de l'eau.",
+      "condition": "Aucun combat seul contre Vhagar. Rester hors de portée des scorpions du quartier de la mer.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "reseau-mysaria",
+        "nom": "Les gens de Mysaria",
+        "type": "reseau",
+        "categorie": "agents",
+        "commandant": "Mysaria, le Ver blanc",
+        "position": {
+          "x": 3408,
+          "y": 906,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 48,
+            "distance_texte": "50 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le marché aux poissons — 50 m à l'ouest de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "reconnaitre",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3408,
+        "y": 906,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 48,
+          "distance_texte": "50 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Le marché aux poissons — 50 m à l'ouest de : Le marché aux poissons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Sans vous découvrir, surveiller la sortie du boyau, la Poterne de l'ouest et les rues de la poterne : quand nos hommes entreront dans Maegor, Otto voudra faire sortir le roi, les reines ou les enfants par là. Me dire aussitôt qui sort et vers où.",
+      "condition": "Si l'on voit sortir le roi ou les siens : les suivre de loin et prévenir les chevaliers au coin des Fours ; ne rien tenter seuls contre la Garde Royale.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

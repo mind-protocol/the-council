@@ -1,0 +1,9 @@
+Troisième jour, cinquième heure de la nuit.
+
+**Vhagar :** le prince Aemond est descendu du haut du ciel par l'est et a fait sa passe de feu le long du rempart, au nord du mur, sur les deux compagnies d'archers massées au pied de la porte des Dragons. Plus d'une centaine d'hommes sont restés dans le feu ; les survivants ont rompu et fui en désordre vers le nord, dans la plaine. Le convoi de charrettes, un peu à l'écart, n'était pas dans la ligne de la passe : il s'est éloigné vers le nord, intact. Aucun dragon ennemi ne s'est levé. Vhagar a viré au sud par-dessus la ville et tourne de nouveau haut au-dessus du Donjon Rouge, indemne, mais il commence à se fatiguer.
+
+**La porte des Dragons :** vos ordres à la Garde de maison (1), à la Garde de maison (8) et aux Arbalétriers (2) n'y arriveront qu'à l'heure prochaine ; cette heure-ci, ils ont tenu comme avant. Dans la rue, il fait toujours noir : la lueur du feu, dehors, ne passe guère la voûte. L'ennemi n'a pas bougé dans la rue ni sous la voûte ; on l'entend travailler derrière son abri de charrettes. Personne n'a attaqué la barricade ni le châtelet. La Garde de maison (3) est arrivée en fin d'heure sur le chemin de ronde du levant, à cent vingt pas du châtelet, prête à relever la Garde (1).
+
+**La princesse Jaehaera** est repartie à la demie vers la grève sous le quai d'amont, mais la barque de la Garde de maison (6) n'y était pas : votre ordre à la Garde (6) et au sergent ne leur parviendra qu'à l'heure prochaine, et la ronde des bateliers tenait encore le quai. Elle n'a pas pu passer et, comme vous l'aviez voulu, elle est rentrée dans Maegor par le passage de lord Larys, sans être vue ; elle ne repartira pas cette nuit. **Le prince Maelor** reste caché près des cales : votre ordre pour lui part avec celui de la Garde (6) et n'arrivera qu'à l'heure prochaine.
+
+La Garde de maison (5) est au château.

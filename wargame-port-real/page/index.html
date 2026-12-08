@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La prise de Port-Réal — table de jeu</title>
 <link rel="stylesheet" href="/page/style.css">
+<link rel="stylesheet" href="/page/vol.css">
 </head>
 <body>
 
@@ -29,6 +30,7 @@
       <span class="phase" id="phase"></span>
     </div>
     <div class="reglages">
+      <a id="lien-batailles" href="/page/batailles.html" onclick="this.href='/page/batailles.html'+location.search" title="Ranger vos troupes en batailles (librement avant votre première feuille)" style="color:inherit;font-size:13px">Batailles</a>
       <div id="choix-echelle" class="bascule" role="group" aria-label="Échelle de la carte"></div>
       <label class="siege"><span class="pastille"></span><span class="visuellement-cache">Siège</span>
         <select id="choix-siege" aria-label="Changer de siège ou de camp"></select></label>
@@ -53,25 +55,13 @@
   <section id="zone-carte">
     <div id="carte"></div>
 
+    <div id="zones-combat" hidden></div>
+
+    <!-- Trois outils seulement : la voix, le château, le vol de reconnaissance (ces deux derniers posés par page/chateau.js et page/vol.js).
+         Le zoom se fait à la molette, les calques sont tous montrés. Tout autre groupe qu'un module ajouterait ici est masqué (style.css). -->
     <div id="outils-carte">
-      <div class="groupe">
-        <button type="button" data-zoom="1.5" title="Zoom avant" aria-label="Zoom avant">+</button>
-        <button type="button" data-zoom="0.667" title="Zoom arrière" aria-label="Zoom arrière">−</button>
-      </div>
-      <div class="groupe">
-        <button type="button" data-cadre="ville" id="bouton-cadre-ville" title="Cadrer le cœur de la carte">Ville</button>
-        <button type="button" data-cadre="forces" title="Cadrer mes forces">Forces</button>
-        <button type="button" data-cadre="tout" title="Voir toute la carte de jeu">Tout</button>
-      </div>
-      <div class="groupe calques">
-        <label><input type="checkbox" data-calque="secteurs" checked> Secteurs</label>
-        <label><input type="checkbox" data-calque="reperes" checked> Repères</label>
-        <label><input type="checkbox" data-calque="observations" checked> Ennemi</label>
-        <label title="Un disque autour de chaque troupe, à la mesure de sa force ; les disques d'un même camp se fondent"><input type="checkbox" data-calque="puissance" checked> Puissance</label>
-        <label><input type="checkbox" data-calque="feuille" checked> Ordres</label>
-      </div>
-      <div class="groupe calques" id="groupe-dire" hidden>
-        <label title="Lire chaque bulle à voix haute (ElevenLabs)"><input type="checkbox" id="lire-bulles"> 🔊 Voix</label>
+      <div class="groupe" id="groupe-dire" hidden>
+        <label class="bascule-voix" title="Lire chaque bulle à voix haute (ElevenLabs)"><input type="checkbox" id="lire-bulles"><span>Voix</span></label>
         <span id="etat-dire" role="status"></span>
       </div>
     </div>
@@ -84,6 +74,11 @@
   </section>
 
   <aside id="panneau">
+    <!-- Où en est le tour (qui a rendu sa feuille, où en est l'arbitre) : tout en haut du panneau -->
+    <section id="section-tour">
+      <div id="etat-tour" aria-live="polite"></div>
+    </section>
+
     <!-- L'ordre en cours de rédaction -->
     <section id="redaction">
       <h2 id="titre-redaction">Nouvel ordre</h2>
@@ -153,7 +148,6 @@
         <button type="button" id="annuler-rendre" hidden>Pas encore</button>
       </div>
       <div id="message"></div>
-      <div id="etat-tour" aria-live="polite"></div>
     </section>
 
     <details id="bloc-forces" open>
@@ -165,6 +159,12 @@
       <summary>Ce que l'on sait de l'ennemi</summary>
       <ul id="observations" class="liste"></ul>
     </details>
+
+    <!-- Les atouts du camp (page/atouts-marques.js, bandeauAtouts) : montré seulement s'il y en a -->
+    <details id="bloc-atouts" hidden>
+      <summary>Atouts</summary>
+      <div id="atouts"></div>
+    </details>
   </aside>
 </main>
 
@@ -172,6 +172,9 @@
 <script type="module" src="/page/voix.js"></script>
 <script type="module" src="/page/dire.js"></script>
 <script type="module" src="/page/debug.js"></script>
+<script type="module" src="/page/vol.js"></script>
+<script type="module" src="/page/dragon.js"></script>
+<script type="module" src="/page/pli.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,677 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 18,
+  "phase": "assaut",
+  "moment": "Deuxième jour, cinquième heure du jour — une heure",
+  "joueur": "daemon",
+  "joueur_nom": "Daemon Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-07T20:02:29.021Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 3650,
+          "y": 450,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'amont",
+            "distance_m": 205,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le port et ses hangars — 200 m à l'est de : Le quai d'amont"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "Se tenir en réserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3600,
+        "y": 500,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'amont",
+          "distance_m": 185,
+          "distance_texte": "200 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le port et ses hangars — 200 m au nord-est de : Le quai d'amont"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine reçu au tour 16 : je reste en réserve haut au-dessus du port et de la porte de la Gadoue, avec Syrax et Fumée-des-Mers. Nos trois dragons restent ensemble pour que Vhagar ne trouve personne seul et que la reine et l'escadre soient couvertes.",
+      "condition": "Je ne combats jamais Vhagar seul ni à deux, et jamais au-dessus des toits. Pas une flamme sur la ville. Si un scorpion blesse Caraxès, je me pose au quai d'amont, près de Syrax.",
+      "suite": null,
+      "arret": "Un nouvel ordre de la reine.",
+      "roles": "Caraxès tourne haut, hors de portée des scorpions, et surveille la Fosse aux Dragons, le Donjon Rouge et le fleuve.",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "gadoue-belier",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3397,
+          "y": 612,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 13,
+            "distance_texte": "10 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3589,
+        "y": 1146,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 175,
+          "distance_texte": "200 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le Donjon Rouge — La grande cour",
+        "chateau": "grande-cour"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine du tour 17 : tenir tout ce qui est pris. La porte de la Gadoue, la Courtine sud, la Tour du sud-est, la grande cour, le pied du Pont-levis de Maegor, le Pied de la courtine sud et la place du marché aux poissons face aux Fours-Bas, sans y entrer. Maegor doit rester enfermé jusqu'à ce que son pont tombe.",
+      "condition": "",
+      "suite": null,
+      "arret": "Pas une flamme, pas de pillage. On ne passe pas la Seconde porte et on n'entre pas dans les Fours-Bas. Si Vhagar vient bas : ceux qui sont au contact y restent, les autres vont sous les voûtes, les toits ou au pied des murs, personne à découvert dans une cour vide ; les chevaliers rentrent à la porte. Si la grande cour cède : repli par l'escalier sur la Courtine sud et la Tour du sud-est ; si la c",
+      "roles": "Hommes d'armes (2) : tiennent la grande cour, entre la cour et le pont. Garde de maison : bloque le pied du Pont-levis de Maegor ; son héraut répète les conditions de la reine pour le roi, les reines et les enfants. Arbalétriers : sur la Courtine sud, volée chargée ; ils tirent sur toute troupe du Guet qui revient vers la cour ou vers le pied du mur, puis rechargent. Marins : tiennent la Tour du s",
+      "bataille": {
+        "id": "rhaenyra-la-colonne-de-la-gadoue",
+        "nom": "La colonne de la Gadoue",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "gadoue-belier",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "gadoue-train",
+            "nom": "Train de bagages"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "gadoue-garde",
+            "nom": "Garde de maison"
+          },
+          {
+            "id": "gadoue-hda2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "gadoue-arbal",
+            "nom": "Arbalétriers"
+          },
+          {
+            "id": "gadoue-marins",
+            "nom": "Marins armés"
+          },
+          {
+            "id": "fer-chevaliers",
+            "nom": "Chevaliers et lances"
+          },
+          {
+            "id": "fer-belier",
+            "nom": "Hommes d'armes (3)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "gadoue-belier",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3397,
+          "y": 612,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 13,
+            "distance_texte": "10 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
+        }
+      },
+      "verbe": {
+        "id": "coup-interieur",
+        "libelle": "Déclencher un coup de l'intérieur",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3358,
+        "y": 1137,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 75,
+          "distance_texte": "70 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Le boyau",
+        "chateau": "boyau"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine du tour 17. Une cinquantaine d'hommes frais, pris aux Hommes d'armes (1), sans engin et sans bruit, suivent les gens de Mysaria dans Le boyau, qui les guident. Ils tiennent la sortie du boyau dans Maegor et aident à abaisser le Pont-levis de Maegor de l'intérieur. Le gros des Hommes d'armes (1), environ 350 hommes, ne quitte pas la porte de la Gadoue. Le verbe est le plus proche : c'est un détachement, pas toute la troupe.",
+      "condition": "Si Le boyau est gardé ou si le détachement y est découvert, il ressort sans combattre et rentre à la porte de la Gadoue. Si le Guet repart contre la grande cour ou le pont, le détachement attend à la sortie du boyau sans bouger tant que le pont n'est pas sûr. Personne ne porte la main sur le roi, les reines ni les enfants ; on offre la vie à la Garde Royale qui dépose l'épée. Pas une flamme.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "fer-chevaliers",
+        "nom": "Chevaliers et lances",
+        "type": "chevaliers",
+        "categorie": "cavalerie",
+        "commandant": "",
+        "position": {
+          "x": 3330,
+          "y": 960,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le coin des Fours",
+            "id": "coin-fours",
+            "distance_m": 30,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le marché aux poissons — Le coin des Fours"
+        }
+      },
+      "verbe": {
+        "id": "escorter",
+        "libelle": "Escorter",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3358,
+        "y": 1137,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 75,
+          "distance_texte": "70 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Le boyau",
+        "chateau": "boyau"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise pour servir l'ordre de la reine : le détachement du boyau passe à 150 m du Guet des Fours-Bas. Les chevaliers couvrent son passage sur la place du marché jusqu'à l'entrée du boyau, face aux Fours-Bas. Ensuite, ils reprennent leur place sur le marché, en réserve, sans entrer aux Fours-Bas.",
+      "condition": "Si le Guet sort des Fours-Bas contre le détachement, ils le chargent à découvert et le rejettent dans ses rues, sans l'y poursuivre. Si Vhagar vient bas, ils rentrent à la porte de la Gadoue.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "fer-levees",
+        "nom": "Levées (1)",
+        "type": "levees",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4640,
+          "y": 2150,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 255,
+            "distance_texte": "250 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg de Rosby — 250 m au nord-est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4670,
+        "y": 2150,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-rosby",
+          "nom": "Le faubourg de Rosby"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 279,
+          "distance_texte": "300 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le faubourg de Rosby — 300 m au nord-est de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la lettre du tour 12 : fixer la garnison de la porte de Fer sans entrer et sans assaillir. Les levées montrent échelles, torches et trompes, à environ 280 m du rempart, en vue mais hors de portée des arcs.",
+      "condition": "",
+      "suite": null,
+      "arret": "Personne n'entre dans la ville ni ne monte au rempart, pas de feu. Si un dragon ennemi vient sur nous : tout le monde s'abrite dans les maisons du faubourg et reprend ensuite sa place. Si la porte s'ouvre ou que le rempart se vide : on reste sur place, on regarde, on prévient la reine.",
+      "roles": "Levées (1) : en ligne face à la porte, échelles dressées en vue, torches et trompes la nuit, ne montent pas. Sapeurs : sous leurs mantelets derrière les levées, hors de portée, pas de sape à découvert. Archers (1) : en arrière, hors de portée, ils gardent leurs 5 dernières flèches pour repousser une sortie.",
+      "bataille": {
+        "id": "rhaenyra-la-colonne-de-la-porte-de-fer",
+        "nom": "La colonne de la porte de Fer",
+        "chef": "le capitaine des Levées (1)",
+        "membres": [
+          {
+            "id": "fer-levees",
+            "nom": "Levées (1)"
+          },
+          {
+            "id": "fer-archers",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "fer-sapeurs",
+            "nom": "Sapeurs"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "fer-archers",
+        "nom": "Archers (1)",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4651,
+          "y": 2275,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 353,
+            "distance_texte": "350 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg de Rosby — 350 m au nord-est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "se-replier",
+        "libelle": "Se replier",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4760,
+        "y": 2340,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "baie",
+          "nom": "La baie de la Néra"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 473,
+          "distance_texte": "450 m",
+          "direction": "au nord-est"
+        },
+        "texte": "La baie de la Néra — 450 m au nord-est de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Exception à l'ordre de bataille. J'improvise pour tenir la lettre du tour 12, qui dit de ne plus user les flèches : les archers sont encore engagés au tir à environ 300 m du rempart. Ils rompent le duel et vont à plus de 400 m, hors de portée des arcs et des scorpions, pour garder leurs dernières flèches.",
+      "condition": "Ils ne tirent que sur une sortie qui frappe les levées ou les sapeurs, et reviennent ensuite à ce point. Si un dragon les survole, ils s'abritent sous les toits du faubourg.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "nord-levees",
+        "nom": "Levées (2)",
+        "type": "levees",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1844,
+          "y": 2784,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-vieille",
+            "nom": "La Vieille Porte"
+          },
+          "repere": {
+            "nom": "La Vieille Porte",
+            "distance_m": 92,
+            "distance_texte": "90 m",
+            "direction": "à l'est"
+          },
+          "texte": "La Vieille Porte — 90 m à l'est de : La Vieille Porte"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1844,
+        "y": 2784,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-vieille",
+          "nom": "La Vieille Porte"
+        },
+        "repere": {
+          "nom": "La Vieille Porte",
+          "distance_m": 92,
+          "distance_texte": "90 m",
+          "direction": "à l'est"
+        },
+        "texte": "La Vieille Porte — 90 m à l'est de : La Vieille Porte"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine reçu au tour 17 : garder la Vieille Porte fermée pour elle, avec sa voûte, son rempart et ses abords. C'est sa seconde entrée dans la ville, et ce quartier doit rester ami : ni feu ni pillage. La proclamation est faite ; on ne la refait pas avant l'aube.",
+      "condition": "Si la première heure tourne mal (troupe ennemie au contact, plus forte que nous), on se replie à la seconde heure par la porte, en ordre, vers la plaine du nord.",
+      "suite": null,
+      "arret": "On ne s'enfonce pas dans la ville au-delà des Tavernes-Basses, on ne se bat pas contre Vhagar, pas de feu, pas de pillage. Si une troupe réglée vient en force et qu'on ne peut pas tenir : on ressort en ordre par la porte, on la referme si possible et on rejoint les Archers dans la plaine du nord.",
+      "roles": "Les Levées (2) tiennent le rempart et la voûte de la Vieille Porte. La porte reste barrée, avec un poste de garde sous la voûte et des sentinelles sur le mur des deux côtés. Les sergents interdisent le pillage : un homme qui pille est pendu. Les Éclaireurs à cheval sont détachés et regardent depuis les Tavernes-Basses (ordre à part). Les Archers (2), détachés, continuent la feinte devant la porte ",
+      "bataille": {
+        "id": "rhaenyra-la-feinte-de-la-porte-des-dragons",
+        "nom": "La feinte de la porte des Dragons",
+        "chef": "le capitaine des Levées",
+        "membres": [
+          {
+            "id": "nord-levees",
+            "nom": "Levées (2)"
+          },
+          {
+            "id": "nord-eclaireurs",
+            "nom": "Éclaireurs à cheval"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "nord-archers",
+            "nom": "Archers (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "nord-eclaireurs",
+        "nom": "Éclaireurs à cheval",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "",
+        "position": {
+          "x": 1624,
+          "y": 2784,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "abords-vieille-porte",
+            "nom": "Les abords de la Vieille Porte"
+          },
+          "repere": {
+            "nom": "La Vieille Porte",
+            "distance_m": 128,
+            "distance_texte": "150 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Les abords de la Vieille Porte — 150 m à l'ouest de : La Vieille Porte"
+        }
+      },
+      "verbe": {
+        "id": "surveiller-route",
+        "libelle": "Surveiller une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1812,
+        "y": 2628,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-vieille",
+          "nom": "La Vieille Porte"
+        },
+        "repere": {
+          "nom": "Le carrefour des Tavernes-Basses",
+          "id": "tavernes-basses",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La Vieille Porte — Le carrefour des Tavernes-Basses"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine reçu au tour 17 : se poster au carrefour des Tavernes-Basses et regarder vers la porte du Lion et les rues qui y mènent, ainsi que la route du couchant. On guette une armée verte qui arriverait et Vhagar, posé ou en vol. Toute armée verte vue doit être signalée sans attendre.",
+      "condition": "Si une troupe ennemie en force approche des Tavernes-Basses, se replier à la seconde heure sur la Vieille Porte et donner l'alerte aux Levées. On ne s'engage jamais au contact, et on ne va jamais au-delà des Tavernes-Basses.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 9,
+      "unite": {
+        "id": "flotte-escadre",
+        "nom": "Escadre de nefs de guerre",
+        "type": "escadre",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 4700,
+          "y": 350,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 259,
+            "distance_texte": "250 m",
+            "direction": "au sud"
+          },
+          "texte": "L'embouchure de la Néra — 250 m au sud de : Le quai aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "bloquer-rade",
+        "libelle": "Bloquer la rade",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4700,
+        "y": 350,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "embouchure",
+          "nom": "L'embouchure de la Néra"
+        },
+        "repere": {
+          "nom": "Le quai aux poissons",
+          "distance_m": 259,
+          "distance_texte": "250 m",
+          "direction": "au sud"
+        },
+        "texte": "L'embouchure de la Néra — 250 m au sud de : Le quai aux poissons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise, faute d'ordre de la reine : je garde la rade fermée à toute barque ou nef verte, et je garde le ciel bas au-dessus de l'eau pour couvrir Caraxès s'il revient poursuivi. Je ne laisse pas l'escadre se faire brûler en paquet par Vhagar.",
+      "condition": "À la seconde heure, si Vhagar a frappé la flotte sans être touché, rester dispersé à l'est (5100-5300, 300) au lieu de reprendre la ligne.",
+      "suite": null,
+      "arret": "Si plus d'un tiers des nefs brûlent ou si le moral tombe à 4 : toute la flotte se replie vers (5300, 300), hors de portée, et attend. Un ordre de la reine prime sur celui-ci.",
+      "roles": "Les nefs à scorpions au centre gardent le ciel : elles tirent sur tout dragon ennemi qui descend à 350 m ou moins. Les nefs de guerre et les galères tiennent la ligne en ordre ouvert, nef par nef espacées, pour qu'un seul souffle n'en prenne pas plusieurs. Les galères éperonnent toute embarcation qui tente de passer. Les cogues restent en réserve en arrière, vers (4900, 300), hors de la ligne.",
+      "bataille": {
+        "id": "rhaenyra-la-flotte-du-port",
+        "nom": "La flotte du port",
+        "chef": "le capitaine des Escadre de nefs de guerre",
+        "membres": [
+          {
+            "id": "flotte-escadre",
+            "nom": "Escadre de nefs de guerre"
+          },
+          {
+            "id": "flotte-galeres",
+            "nom": "Galères de guerre"
+          },
+          {
+            "id": "flotte-scorpions",
+            "nom": "Nefs à scorpions"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "flotte-cogues",
+            "nom": "Cogues de transport"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

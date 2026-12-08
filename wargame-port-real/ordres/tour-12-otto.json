@@ -4,127 +4,295 @@
   "echelle": "ville",
   "tour": 12,
   "phase": "assaut",
-  "moment": "Deuxième jour, neuvième heure",
+  "moment": "Deuxième jour, l'aube — première heure du jour — accalmie de six heures",
   "joueur": "otto",
   "joueur_nom": "Ser Otto Hightower",
   "camp": "verts",
   "rendu_par": "ia",
-  "rendu_le": "2026-12-04T18:43:29.823Z",
+  "rendu_le": "2026-12-08T15:13:12.113Z",
   "avertissements": [],
   "signaux": [],
+  "plis": [],
   "ordres": [
     {
       "rang": 1,
       "unite": {
-        "id": "p-alicent",
-        "nom": "Alicent Hightower",
-        "type": "personne",
-        "categorie": "personne",
+        "id": "dr-garde-a",
+        "nom": "Garde de maison (1)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 3440,
-          "y": 1250,
+          "x": 3735,
+          "y": 1286,
           "dans_les_murs": true,
           "secteur": {
             "id": "donjon-rouge",
             "nom": "Le Donjon Rouge"
           },
           "repere": {
-            "nom": "Le Donjon Rouge",
-            "distance_m": 27,
-            "distance_texte": "30 m",
-            "direction": null
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "à l'ouest"
           },
-          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+          "texte": "Le Donjon Rouge — 80 m à l'ouest de : Le sommet d'Aegon"
         }
       },
       "verbe": {
-        "id": "parlementer",
-        "libelle": "Parlementer : proposer de prolonger la trêve jusqu'à l'aube",
-        "libre": false,
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
         "lourd": false
       },
       "lieu": {
-        "x": 3750,
-        "y": 1200,
+        "x": 3358,
+        "y": 1137,
         "dans_les_murs": true,
         "secteur": {
-          "id": "donjon-rouge",
-          "nom": "Le Donjon Rouge"
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
         },
         "repere": {
-          "nom": "Le sommet d'Aegon",
-          "distance_m": 107,
-          "distance_texte": "100 m",
-          "direction": "au sud-ouest"
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 75,
+          "distance_texte": "70 m",
+          "direction": "au sud"
         },
-        "texte": "Le Donjon Rouge — 100 m au sud-ouest de : Le sommet d'Aegon"
+        "texte": "Le marché aux poissons — 70 m au sud de : La place des Officiers"
       },
-      "cible": {
-        "genre": "observation",
-        "id": "obs-escadre-2",
-        "nom": "Escadre du centre"
-      },
+      "cible": null,
       "axe": null,
+      "formation": null,
       "quand": "immédiatement",
-      "but": "Obtenir que la trêve dure la nuit entière, jusqu'à l'aube. Par un héraut sous bannière blanche, crié de la muraille de mer vers l'escadre du quai royal (pas par la porte de la Gadoue), la reine Alicent dit à la princesse : nos gens et les vôtres combattent le même feu, une nuit de combat le rendrait maître de la ville que vous voulez entière ; gardons les quatre conditions jusqu'à l'aube, et à l'aube je vous dirai de vive voix, en un lieu convenu, ce que la Couronne peut entendre.",
-      "condition": "Ne rien promettre d'autre que la parole à l'aube ; ne laisser personne entrer au château ni approcher le roi (ses mestres le défendent). Si elle refuse, demander au moins que la trêve tienne tant que le feu n'est pas éteint. Si l'ennemi approche d'un mur ou amène un dragon sur le château, la bannière blanche tombe et chacun reprend son plan. Ne jamais rien dire qui désigne la ville basse.",
+      "but": "Profitez de l'accalmie de six heures pour fermer le château pour de bon. D'abord, et avant toute autre chose : les maçons murent Le boyau, sans plus attendre ; ensuite ils barricadent la Seconde porte. Je n'ai pas de compagnie à vous envoyer : prenez ce qu'il faut sur la Garde de maison (1) à la Voûte de la barbacane pour garnir le Premier bout de mur et la Tour du sud-est ; la Voûte et la Herse restent tenues, car l'ennemi est à l'ouest et non devant la barbacane. La Garde Royale (2), l'escorte des enfants étant faite, tient la Poterne de l'ouest et l'Escalier du boyau avec la garde jurée à la Porte ferrée : c'est par là, et par-dessous, que viendra le coup de main. La Garde Royale (1) ne quitte pas Maegor. La batterie reste sur la Tour côté barbacane et guette le ciel. Les chasseurs de dragons restent cachés sur la colline de Visenya : si un dragon ennemi se pose à 150 m d'eux, ils tir",
+      "condition": "Si l'ennemi paraît devant la Poterne ou par une cave : la jurée et la Garde Royale (2) tiennent, la Garde de maison (2) descend les recueillir, et vous me faites prévenir à la tour de la Main. Si un dragon ennemi passe au-dessus du château : tout le monde à couvert sous la pierre, seule la batterie tire. Si la réserve de la ville reflue vers le château par la colline d'Aegon : ouvrez-lui la Seconde porte et recueillez-la dans Les cours.",
+      "suite": null,
+      "arret": "Personne ne sort du château, sauf les chasseurs, qui restent sur Visenya. Aucun mur ne reste vide du côté de la ville. Ne dégarnissez pas Maegor ni la Porte ferrée.",
+      "roles": "",
+      "message": {
+        "mission": "Profitez de l'accalmie de six heures pour fermer le château pour de bon. D'abord, et avant toute autre chose : les maçons murent Le boyau, sans plus attendre ; ensuite ils barricadent la Seconde porte. Je n'ai pas de compagnie à vous envoyer : prenez ce qu'il faut sur la Garde de maison (1) à la Voûte de la barbacane pour garnir le Premier bout de mur et la Tour du sud-est ; la Voûte et la Herse restent tenues, car l'ennemi est à l'ouest et non devant la barbacane. La Garde Royale (2), l'escorte des enfants étant faite, tient la Poterne de l'ouest et l'Escalier du boyau avec la garde jurée à la Porte ferrée : c'est par là, et par-dessous, que viendra le coup de main. La Garde Royale (1) ne quitte pas Maegor. La batterie reste sur la Tour côté barbacane et guette le ciel. Les chasseurs de dragons restent cachés sur la colline de Visenya : si un dragon ennemi se pose à 150 m d'eux, ils tir",
+        "limite": "Personne ne sort du château, sauf les chasseurs, qui restent sur Visenya. Aucun mur ne reste vide du côté de la ville. Ne dégarnissez pas Maegor ni la Porte ferrée.",
+        "imprevu": "Si l'ennemi paraît devant la Poterne ou par une cave : la jurée et la Garde Royale (2) tiennent, la Garde de maison (2) descend les recueillir, et vous me faites prévenir à la tour de la Main. Si un dragon ennemi passe au-dessus du château : tout le monde à couvert sous la pierre, seule la batterie tire. Si la réserve de la ville reflue vers le château par la colline d'Aegon : ouvrez-lui la Seconde porte et recueillez-la dans Les cours.",
+        "compte_rendu": "Dites-moi dès que le boyau est muré, puis qui tient le Premier bout de mur et la Tour du sud-est. Ensuite, un rapport à chaque heure, et aussitôt à la moindre alerte."
+      },
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dr-garde-a",
+            "nom": "Garde de maison (1)"
+          },
+          {
+            "id": "dr-garde-b",
+            "nom": "Garde de maison (2)"
+          },
+          {
+            "id": "dr-juree",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "dr-garde-royale-1",
+            "nom": "Garde Royale et escorte (1)"
+          },
+          {
+            "id": "dr-garde-royale-2",
+            "nom": "Garde Royale et escorte (2)"
+          },
+          {
+            "id": "dr-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dr-scorpions",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dr-macons",
+            "nom": "Maçons et charpentiers (1)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "dr-chasseurs",
+            "nom": "Chasseurs de dragons"
+          }
+        ]
+      },
+      "reorganisation": null,
       "transmission": null,
       "porte_ordre": null
     },
     {
       "rang": 2,
       "unite": {
-        "id": "v-milice-2",
-        "nom": "Milice du port",
-        "type": "milice-urbaine",
+        "id": "reserve-hommes-d-armes",
+        "nom": "Hommes d'armes",
+        "type": "hommes-d-armes",
         "categorie": "colonne",
-        "commandant": "le maître de port",
+        "commandant": "",
         "position": {
-          "x": 3491,
-          "y": 984,
+          "x": 2199,
+          "y": 1335,
           "dans_les_murs": true,
           "secteur": {
-            "id": "marche-poissons",
-            "nom": "Le marché aux poissons"
+            "id": "rue-acier",
+            "nom": "La rue d'Acier"
           },
           "repere": {
-            "nom": "Le marché aux poissons",
-            "distance_m": 91,
-            "distance_texte": "90 m",
-            "direction": "au nord-est"
+            "nom": "Le carrefour des Trempes",
+            "id": "carrefour-trempes",
+            "distance_m": 75,
+            "distance_texte": "80 m",
+            "direction": "au nord"
           },
-          "texte": "Le marché aux poissons — 90 m au nord-est de : Le marché aux poissons"
+          "texte": "La rue d'Acier — 80 m au nord de : Le carrefour des Trempes"
         }
       },
       "verbe": {
-        "id": "autre",
-        "libelle": "Combattre l'incendie de la rue de Fer",
-        "libre": true,
+        "id": "reorganiser",
+        "libelle": "Rattacher Piquiers (1) à « La réserve de la grande place »",
+        "libre": false,
         "lourd": false
       },
-      "lieu": {
-        "x": 3800,
-        "y": 1750,
-        "dans_les_murs": true,
-        "secteur": {
-          "id": "rue-fer",
-          "nom": "La rue de Fer"
-        },
-        "repere": {
-          "nom": "La place du Petit-Septuaire",
-          "id": "petit-septuaire",
-          "distance_m": 104,
-          "distance_texte": "100 m",
-          "direction": "au sud"
-        },
-        "texte": "La rue de Fer — 100 m au sud de : La place du Petit-Septuaire"
-      },
+      "lieu": null,
       "cible": null,
       "axe": null,
-      "quand": "immédiatement",
-      "but": "Tenir la parole donnée pour la trêve et sauver les quartiers de l'est : la milice du port marche avec seaux, crocs et haches à la lisière sud-ouest du brasier de la rue de Fer, abat les maisons pour couper le feu et l'empêche de descendre vers le château et la porte de Fer, en liaison avec le Guet de la porte de Fer. Elle marche armes au dos, bien en vue, pour que l'ennemi voie que la condition est remplie. Aucun combat avec les levées ennemies qui travaillent au nord du brasier.",
-      "condition": "Si la trêve casse (bannière blanche amenée, trompes, assaut sur un mur) ou si l'ennemi l'attaque, elle rompt sans combattre et revient derrière les barricades de l'est du château, aux ordres de ser Gwayne ; elle ne retourne pas vers la ville basse.",
+      "formation": null,
+      "quand": "",
+      "but": "Rattacher Piquiers (1) à « La réserve de la grande place »",
+      "condition": "",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": {
+        "id": "otto-la-reserve-de-la-grande-place",
+        "nom": "La réserve de la grande place",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "reserve-hommes-d-armes",
+            "nom": "Hommes d'armes"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "reserve-scorpions",
+            "nom": "Batterie de scorpions mobile"
+          },
+          {
+            "id": "reserve-seaux",
+            "nom": "Compagnie du guet et des seaux"
+          },
+          {
+            "id": "reserve-milice",
+            "nom": "Milice urbaine (2)"
+          },
+          {
+            "id": "gadoue-scorpions",
+            "nom": "Batterie de scorpions (2)"
+          }
+        ]
+      },
+      "reorganisation": {
+        "action": "rattacher",
+        "troupe": {
+          "id": "gadoue-piques",
+          "nom": "Piquiers (1)"
+        },
+        "de": {
+          "id": "otto-la-garde-de-la-porte-de-la-gadoue",
+          "nom": "La garde de la porte de la Gadoue"
+        }
+      },
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "reserve-hommes-d-armes",
+        "nom": "Hommes d'armes",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 2199,
+          "y": 1335,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rue-acier",
+            "nom": "La rue d'Acier"
+          },
+          "repere": {
+            "nom": "Le carrefour des Trempes",
+            "id": "carrefour-trempes",
+            "distance_m": 75,
+            "distance_texte": "80 m",
+            "direction": "au nord"
+          },
+          "texte": "La rue d'Acier — 80 m au nord de : Le carrefour des Trempes"
+        }
+      },
+      "verbe": {
+        "id": "reorganiser",
+        "libelle": "Rattacher Manteaux d'or (Guet) (2) à « La réserve de la grande place »",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "",
+      "but": "Rattacher Manteaux d'or (Guet) (2) à « La réserve de la grande place »",
+      "condition": "",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": {
+        "id": "otto-la-reserve-de-la-grande-place",
+        "nom": "La réserve de la grande place",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "reserve-hommes-d-armes",
+            "nom": "Hommes d'armes"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "reserve-scorpions",
+            "nom": "Batterie de scorpions mobile"
+          },
+          {
+            "id": "reserve-seaux",
+            "nom": "Compagnie du guet et des seaux"
+          },
+          {
+            "id": "reserve-milice",
+            "nom": "Milice urbaine (2)"
+          },
+          {
+            "id": "gadoue-scorpions",
+            "nom": "Batterie de scorpions (2)"
+          }
+        ]
+      },
+      "reorganisation": {
+        "action": "rattacher",
+        "troupe": {
+          "id": "fer-guet",
+          "nom": "Manteaux d'or (Guet) (2)"
+        },
+        "de": {
+          "id": "otto-la-garde-de-la-porte-de-fer",
+          "nom": "La garde de la porte de Fer"
+        }
+      },
       "transmission": null,
       "porte_ordre": null
     }

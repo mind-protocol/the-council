@@ -1,0 +1,9 @@
+# Tour 35 — deuxième jour, huitième heure de la nuit (récit de l'arbitre)
+
+**Le départ du roi.** Sur l'ordre d'Otto, de vive voix, les deux éclaireurs mènent Vhagar de la lisière de la futaie au pré derrière la ferme de la Crête. Aucun dragon ennemi n'est en vue : Caraxès est au-dessus de la rue de Fer et Syrax au-dessus du marché, à plus de cinq kilomètres. La Garde Royale hisse le roi, sanglé dans sa litière. Montent ensuite la reine Helaena, Jaehaera et Maelor, puis la reine Alicent, puisque la bête a la place. Vhagar s'élève de nuit, haut, plein couchant, et quitte la carte vers la route de Villevieille. Je n'ai pas fait de jet : rien ne s'y opposait, la nuit était noire et aucun ennemi n'était à moins de deux kilomètres. **Le roi, les deux reines et les enfants sont hors de la carte ; Vhagar aussi.** Otto, Larys, la Garde Royale, les chasseurs et les éclaireurs restent cachés à la ferme. Les éclaireurs noirs, qui s'installent entre les portes des Dieux et du Lion, sont à plus de deux kilomètres et n'ont rien vu.
+
+**Les caves de la tour de la Main.** Le Guet (4) descend au débouché du passage dérobé de Maegor (ordre des capitaines). Les dix chevaliers noirs qui en gardaient la sortie voient arriver une troupe nombreuse : sans ordre de se battre, ils se replient dans le passage. Le Guet (4) barre la sortie de meubles et de poutres et la tient. Il n'y a pas eu de combat.
+
+**Le château.** La colonne de la Gadoue tient Maegor, le pont et la Courtine sud. Cinquante hommes d'armes distribuent 300 rations du train au marché aux poissons (ordre de Daemon) : la colère contre les Noirs y tombe à 4. Les éclaireurs du Guet (7) voient le pied du pont tenu. Rien ne bouge d'autre.
+
+**Ailleurs.** Caraxès suit de haut le train vert, qui ne sort pas. La Batterie (3), sur sa tour au-dessus du faubourg royal en flammes, perd encore un homme (8). Les émeutes sont reportées à l'aube.

@@ -1,0 +1,512 @@
+{
+  "tour": 14,
+  "heures": 1,
+  "moment": {
+    "jour": 2,
+    "heure": 1,
+    "heures": 1
+  },
+  "cav": {
+    "voix": 1,
+    "ce_tour": 1,
+    "plus_tard": 1,
+    "pas": 0,
+    "arrives": 0,
+    "recentres": 1
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "donjon-rouge"
+      ],
+      "pions": [
+        "gadoue-arbal"
+      ],
+      "motifs": [
+        "Arbalétriers : Tirer sur une troupe — « dès qu'ils ont rechargé »"
+      ],
+      "asynchrone": true
+    },
+    {
+      "minute": 0,
+      "type": "personne",
+      "par": "arbitre",
+      "secteurs": [
+        "donjon-rouge"
+      ],
+      "pions": [
+        "gadoue-garde"
+      ],
+      "motifs": [
+        "Garde de maison : Sommer ou parlementer"
+      ],
+      "asynchrone": true,
+      "verbe": "sommer",
+      "libre": false,
+      "famille": "troupes",
+      "bouge": false,
+      "ennemi_ici": true,
+      "vise": false,
+      "camp": "noirs"
+    },
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "donjon-rouge"
+      ],
+      "pions": [
+        "gadoue-marins",
+        "v2-manteaux-d-or-1"
+      ],
+      "motifs": [
+        "Marins armés : Tirer sur une troupe"
+      ],
+      "tireur": "gadoue-marins",
+      "cible": "v2-manteaux-d-or-1"
+    },
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "donjon-rouge"
+      ],
+      "pions": [
+        "v2-manteaux-d-or-1",
+        "gadoue-marins"
+      ],
+      "motifs": [
+        "Manteaux d'or (Guet) (1) riposte sur Marins armés"
+      ],
+      "tireur": "v2-manteaux-d-or-1",
+      "cible": "gadoue-marins",
+      "riposte": true
+    },
+    {
+      "minute": 16,
+      "type": "dragon",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "fumee-des-mers"
+      ],
+      "motifs": [
+        "Fumée-des-Mers : Intimider sans brûler"
+      ],
+      "dragon": "fumee-des-mers",
+      "verbe": "intimider",
+      "cible": null,
+      "vise": "marche-poissons",
+      "attend": false
+    },
+    {
+      "minute": 16,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "v2-archers-1",
+        "v2-manteaux-d-or-4",
+        "v2-archers-3",
+        "v2-manteaux-d-or-5"
+      ],
+      "motifs": [
+        "Fumée-des-Mers agit sur ce quartier dès la minute 16, et l'ordre de Archers (1), Manteaux d'or (Guet) (4), Archers (3), Manteaux d'or (Guet) (5) parle des dragons (« Si un dragon descend bas, tout le monde sous les toits, et les archers tirent des fenêtres seulement s'il attaque. ») : la clause joue-t-elle (repli, mise à couvert) ? Elle ne joue qu'APRÈS cette passe : les pertes de ce feu-ci sont subies d'abord"
+      ],
+      "asynchrone": true,
+      "clause": true,
+      "apres_passe": true,
+      "feu": false
+    }
+  ],
+  "faces": [
+    {
+      "minute": 0,
+      "pion": "v2-manteaux-d-or-1",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "gadoue-garde",
+        "gadoue-hda2",
+        "gadoue-arbal",
+        "gadoue-marins"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "v2-garde-juree-1",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "gadoue-garde",
+        "gadoue-hda2",
+        "gadoue-arbal",
+        "gadoue-marins"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "v2-batterie-de-scorpions-1",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "gadoue-garde",
+        "gadoue-hda2",
+        "gadoue-arbal",
+        "gadoue-marins"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "v2-garde-royale-1",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "gadoue-garde",
+        "gadoue-hda2",
+        "gadoue-arbal",
+        "gadoue-marins"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "v2-manteaux-d-or-7",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "gadoue-garde",
+        "gadoue-hda2",
+        "gadoue-arbal",
+        "gadoue-marins"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "v2-manteaux-d-or-6",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "gadoue-garde",
+        "gadoue-hda2",
+        "gadoue-arbal",
+        "gadoue-marins"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "v2-milice-urbaine-2",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "gadoue-garde",
+        "gadoue-hda2",
+        "gadoue-arbal",
+        "gadoue-marins"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "gadoue-hda2",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "v2-manteaux-d-or-1",
+        "v2-garde-juree-1",
+        "v2-batterie-de-scorpions-1",
+        "v2-garde-royale-1",
+        "v2-manteaux-d-or-6",
+        "v2-manteaux-d-or-7",
+        "v2-milice-urbaine-2"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 14,
+      "pion": "fer-chevaliers",
+      "secteur": "marche-poissons",
+      "avec": [
+        "v2-archers-1",
+        "v2-manteaux-d-or-4",
+        "v2-archers-3",
+        "v2-manteaux-d-or-5"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 16,
+      "pion": "gadoue-belier",
+      "secteur": "marche-poissons",
+      "avec": [
+        "v2-archers-1",
+        "v2-manteaux-d-or-4",
+        "v2-archers-3",
+        "v2-manteaux-d-or-5"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 16,
+      "pion": "fer-belier",
+      "secteur": "marche-poissons",
+      "avec": [
+        "v2-archers-1",
+        "v2-manteaux-d-or-4",
+        "v2-archers-3",
+        "v2-manteaux-d-or-5"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 27,
+      "pion": "gadoue-train",
+      "secteur": "marche-poissons",
+      "avec": [
+        "v2-archers-1",
+        "v2-manteaux-d-or-4",
+        "v2-archers-3",
+        "v2-manteaux-d-or-5"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    }
+  ],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "v2-manteaux-d-or-3",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "v2-coupe-jarrets-1",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "dragon : Se tenir en réserve",
+      "pion": "caraxes",
+      "secteur": "rhaenys"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "flotte-escadre",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "flotte-galeres",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "flotte-scorpions",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "refus : la troupe est en déroute, elle n'obéit pas",
+      "pion": "v2-batterie-de-scorpions-2",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "refus : la troupe est en déroute, elle n'obéit pas",
+      "pion": "v2-manteaux-d-or-3",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "refus : la troupe est en déroute, elle n'obéit pas",
+      "pion": "v2-coupe-jarrets-1",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « Pont-levis de Maegor » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « donjon-rouge:ruelle » : dernier effet inconnu : pas de reprise sans ordre",
+      "pion": null,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « donjon-rouge:escalade » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « chemin de ronde de la Tour du sud-est » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-levees",
+      "secteur": "faubourg-rosby"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-archers",
+      "secteur": "faubourg-rosby"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-sapeurs",
+      "secteur": "faubourg-rosby"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "nord-levees",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "v2-manteaux-d-or-1",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "v2-garde-juree-1",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "v2-batterie-de-scorpions-1",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "v2-garde-royale-1",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "v2-eclaireurs-1",
+      "secteur": "faubourg-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "v2-archers-1",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "v2-manteaux-d-or-4",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "v2-archers-3",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "v2-manteaux-d-or-5",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "v2-levees-1",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "v2-milice-urbaine-1",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "v2-archers-2",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "v2-manteaux-d-or-7",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "v2-manteaux-d-or-6",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "v2-milice-urbaine-2",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "gadoue-hda2",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 14,
+      "quoi": "face à face",
+      "pion": "fer-chevaliers",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 16,
+      "quoi": "face à face",
+      "pion": "gadoue-belier",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 16,
+      "quoi": "face à face",
+      "pion": "fer-belier",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 18,
+      "quoi": "arrive",
+      "pion": "nord-eclaireurs",
+      "secteur": "porte-vieille",
+      "de": "abords-vieille-porte"
+    },
+    {
+      "minute": 27,
+      "quoi": "face à face",
+      "pion": "gadoue-train",
+      "secteur": "marche-poissons"
+    }
+  ],
+  "part_validee": 0.9149425287356322
+}

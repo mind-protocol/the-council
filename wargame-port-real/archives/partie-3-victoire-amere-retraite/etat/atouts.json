@@ -1,0 +1,209 @@
+{
+  "_lisez_moi": "ARBITRE SEUL. Le registre des atouts de la partie : qui possède quoi, sur quelle cible, servi ou non. Écrit par outils/atouts.mjs, tenu ensuite par l'arbitre (node outils/atouts.mjs servir | eteindre | reveler). `secret` ne sort jamais de ce fichier. Ce qu'un camp en voit : outils/atouts-vue.mjs. etat : actif | servi. `secret.dejoue` : l'atout a échoué à la mise en place et son camp l'ignore.",
+  "roles": {
+    "attaquant": "noirs",
+    "defenseur": "verts"
+  },
+  "premier_tour": 1,
+  "comptes": {
+    "noirs": {
+      "role": "attaquant",
+      "budget": 297,
+      "plafond": 30,
+      "atouts": 29,
+      "handicaps": 0,
+      "points_rendus": 0,
+      "reste_pour_l_armee": 268
+    },
+    "verts": {
+      "role": "defenseur",
+      "budget": 297,
+      "plafond": 30,
+      "atouts": 8,
+      "handicaps": 0,
+      "points_rendus": 0,
+      "reste_pour_l_armee": 289
+    }
+  },
+  "atouts": [
+    {
+      "id": "verts-mestre-et-barbiers",
+      "atout": "mestre-et-barbiers",
+      "nom": "Mestre et barbiers",
+      "famille": "personnes",
+      "camp": "verts",
+      "role": "defenseur",
+      "prix": 4,
+      "quantite": 1,
+      "etat": "actif",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {},
+      "cibles": [],
+      "connu": "jamais",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "À chaque tour, une troupe de ce camp qui passe le tour entier au repos, hors de vue de l'ennemi, récupère un quart de ses pertes cumulées (arrondi au-dessous). Une seule troupe par tour, et une seule fois par troupe : note `soignee: true` sur le pion.",
+      "marque": {
+        "icone": "mestre-et-barbiers",
+        "cible": "camp",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {}
+    },
+    {
+      "id": "verts-reserve-de-vivres",
+      "atout": "reserve-de-vivres",
+      "nom": "Réserve de vivres et d'eau",
+      "famille": "preparatifs",
+      "camp": "verts",
+      "role": "defenseur",
+      "prix": 4,
+      "quantite": 1,
+      "etat": "actif",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {},
+      "cibles": [],
+      "connu": "jamais",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "Dans chaque secteur dans les murs, les deux premiers points de colère contre le défenseur ne comptent pas : chaque secteur porte `colere_epargnee`, que l'arbitre décompte avant d'ajouter à `colere`. La colère contre l'attaquant monte comme d'habitude. Sans effet dans un secteur dont les greniers ont brûlé (feu de niveau 3).",
+      "marque": {
+        "icone": "reserve-de-vivres",
+        "cible": "camp",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {}
+    },
+    {
+      "id": "noirs-porte-felee",
+      "atout": "porte-felee",
+      "nom": "Porte fêlée",
+      "famille": "intelligences",
+      "camp": "noirs",
+      "role": "attaquant",
+      "prix": 10,
+      "quantite": 1,
+      "etat": "servi",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {
+        "porte": "La porte de la Gadoue"
+      },
+      "cibles": [
+        {
+          "genre": "porte",
+          "id": "La porte de la Gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3384,
+          "y": 612,
+          "servi": false,
+          "revele": true
+        }
+      ],
+      "connu": "jeu",
+      "revele": true,
+      "revele_au_tour": 2,
+      "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+      "marque": {
+        "icone": "porte-felee",
+        "cible": "porte",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {},
+      "servi_au_tour": 2
+    },
+    {
+      "id": "noirs-poterne-oubliee",
+      "atout": "poterne-oubliee",
+      "nom": "Poterne oubliée",
+      "famille": "intelligences",
+      "camp": "noirs",
+      "role": "attaquant",
+      "prix": 12,
+      "quantite": 1,
+      "etat": "actif",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {
+        "passage": "boyau"
+      },
+      "cibles": [
+        {
+          "genre": "lieu",
+          "sorte": "chateau",
+          "id": "boyau",
+          "nom": "Le boyau",
+          "x": 3358,
+          "y": 1137,
+          "servi": false,
+          "revele": true
+        }
+      ],
+      "connu": "jeu",
+      "revele": true,
+      "revele_au_tour": 6,
+      "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+      "marque": {
+        "icone": "poterne-oubliee",
+        "cible": "lieu",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {
+        "tire_au_sort": [
+          "passage"
+        ]
+      }
+    },
+    {
+      "id": "noirs-brume-sur-la-baie",
+      "atout": "brume-sur-la-baie",
+      "nom": "Brume sur la baie",
+      "famille": "ciel",
+      "camp": "noirs",
+      "role": "attaquant",
+      "prix": 7,
+      "quantite": 1,
+      "etat": "servi",
+      "usages_restants": null,
+      "duree": {
+        "tours": [
+          1,
+          2
+        ]
+      },
+      "choix": {},
+      "cibles": [],
+      "connu": "jamais",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "Aux tours 1 et 2, les navires ne se voient qu'à 250 m (au lieu de 3 000), et toute batterie de scorpions tire à −2 sur une cible au-dessus de l'eau ou des quais. La brume gêne aussi les nefs : un tir d'appui depuis une escadre se fait à −2.",
+      "marque": {
+        "icone": "brume-sur-la-baie",
+        "cible": "camp",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {},
+      "servi_au_tour": 3
+    }
+  ]
+}

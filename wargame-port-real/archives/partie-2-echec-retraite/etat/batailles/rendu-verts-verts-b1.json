@@ -1,0 +1,92 @@
+{
+  "tour": 38,
+  "dernier": "bbda94d28c20f84aa271ae8b6f6c98c7b80211f5",
+  "a_message": false,
+  "rendus": {
+    "bbda94d28c20f84aa271ae8b6f6c98c7b80211f5": {
+      "ordres": [
+        {
+          "bataille": "verts-b1",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3674,
+            "y": 1241,
+            "chateau": "herse"
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre de ser Otto reçu au tour 37. On garde d'abord les personnes et le trésor, et on tient la Herse et la Seconde porte contre l'assaut général qu'annonce la flamme de la cinquième heure. Chaque heure tenue rapproche l'ost.",
+          "roles": "Garde jurée (1) : la Herse, sans reculer. Garde de maison (2) : la Tour côté barbacane et le Premier bout de mur, au-dessus de la Herse. Garde de maison (9) : la Poterne de l'ouest, fermée ; elle détache vingt hommes à l'Escalier du boyau, devant le mur de la Porte ferrée. Arbalétriers (1) : la Salle des assommoirs ; ils tirent dans la voûte sur les hommes cuirassés, puis rechargent. Scorpions (1), (2) et (3) : à leurs engins ; ils guettent le ciel et tirent sur ce qui charge par la voûte. Maçons : un quart double le mur de la Porte ferrée, les autres dressent derrière la Herse de quoi barrer la voûte. Guet et seaux : aux Cours, prêts à éteindre tout feu. Chasseurs de dragons (1) et (2) : sous la pierre, à la Tour du sud-est et à la Tour côté barbacane, masqués. Ce que je donne à part : Garde (10) en réserve aux Cours, Garde Royale (2) à Maegor, Garde (4) au Pont-levis de Maegor.",
+          "suite": {
+            "si": "la barbacane tombe",
+            "alors": "La Jurée (1) tient la Herse et la Garde (10) la Seconde porte. Les scorpions et les arbalétriers tirent dans la voûte, et l'on brûle la voûte derrière soi. Les maçons ferment leur barrage derrière la Herse. Les seaux se tiennent prêts pour que le feu ne gagne pas les Cours."
+          },
+          "condition": "Si l'ennemi prend pied dans les Cours ou la grande cour, on lève le Pont-levis de Maegor et toute la garde des enfants entre dans Maegor. Si un dragon vole ou se pose près des murs, tout le monde passe sous la pierre et les scorpions servent. Les chasseurs ne tirent que sur un dragon posé à moins de 150 m, et jamais à découvert.",
+          "arret": "Maegor, le Pont-levis de Maegor, le mur de l'ouest et la Poterne de l'ouest ne sont jamais dégarnis. Personne ne rouvre la Porte ferrée. Aucune sortie au-delà d'un trait du mur."
+        },
+        {
+          "unite": "donjon-garde-nord",
+          "verbe": {
+            "id": "placer-reserve",
+            "libelle": "Placer une réserve",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3589,
+            "y": 1259,
+            "chateau": "cours"
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre de ser Otto. La Garde (10) remonte de l'Escalier du boyau et redevient la réserve de la garnison aux Cours, prête à soutenir la Herse et la Seconde porte. Elle laisse vingt hommes de la Garde (9) devant le mur de la Porte ferrée.",
+          "condition": "Si la barbacane tombe, elle tient la Seconde porte et n'en recule pas. Si l'ennemi prend pied dans les Cours, elle le contient et couvre la levée du Pont-levis de Maegor."
+        },
+        {
+          "unite": "garde-royale-2",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3456,
+            "y": 1147,
+            "chateau": "maegor"
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre de ser Otto. La Garde Royale (2) se joint à la Garde jurée (2) et à la Garde Royale (1), et elles restent collées au prince et à la princesse dans Maegor. Personne ne les en sort sans un ordre écrit de ser Otto.",
+          "condition": "Si l'ennemi entre dans les Cours, elle reste dans Maegor, le pont levé, et défend les enfants jusqu'au dernier homme."
+        },
+        {
+          "unite": "porte-lion-garde",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3510,
+            "y": 1148,
+            "chateau": "pont-maegor"
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre de ser Otto. La Garde (4) tient le Pont-levis de Maegor, seule entrée de la tour où sont les enfants.",
+          "condition": "Si l'ennemi prend pied dans les Cours ou la grande cour, elle lève le pont et se retire dans Maegor. Elle ne sort jamais au-devant de lui."
+        }
+      ],
+      "rapport": {
+        "texte": "Reçu, j'exécute. La Porte ferrée est murée, avec un poste de vingt à l'Escalier du boyau, et les maçons doublent le mur. La Garde (10) remonte en réserve aux Cours. Elle a perdu une douzaine d'hommes au boyau. La Garde Royale (2) rejoint les enfants à Maegor et la Garde (4) tient le Pont-levis de Maegor. La Jurée (1) est à la Herse et la Garde (2) au-dessus d'elle, sur la Tour côté barbacane. Les arbalétriers sont à la Salle des assommoirs, les scorpions à leurs engins. La Garde (9) tient la Poterne de l'ouest, fermée. La Herse et la Seconde porte sont entières. Devant nous, rien de vu cette nuit, sinon les coupe-jarrets en fuite vers les Rues de la poterne. Aucun dragon depuis longtemps. Nos hommes sont frais, sauf la Garde (10), un peu fatiguée. Nous avons nos flèches.",
+        "intention": "Nous tenons la Herse et la Seconde porte, avec la réserve aux Cours, et nous gardons les enfants à Maegor, le pont prêt à se lever. Les maçons dressent derrière la Herse de quoi barrer la voûte.",
+        "demande": "",
+        "ordres": [
+          "toute la bataille Tenir — J'exécute l'ordre de ser Otto reçu au tour 37. On garde d'abord les personnes et le trésor, et on tient la Herse et la Seconde porte contre l'assaut général qu'annonce la flamme de la cinquième heure. Chaque heure tenue rapproche l'ost.",
+          "donjon-garde-nord Placer une réserve — J'exécute l'ordre de ser Otto. La Garde (10) remonte de l'Escalier du boyau et redevient la réserve de la garnison aux Cours, prête à soutenir la Herse et la Seconde porte. Elle laisse vingt hommes de la Garde (9) devant le mur de la Porte ferrée.",
+          "garde-royale-2 Tenir — J'exécute l'ordre de ser Otto. La Garde Royale (2) se joint à la Garde jurée (2) et à la Garde Royale (1), et elles restent collées au prince et à la princesse dans Maegor. Personne ne les en sort sans un ordre écrit de ser Otto.",
+          "porte-lion-garde Tenir — J'exécute l'ordre de ser Otto. La Garde (4) tient le Pont-levis de Maegor, seule entrée de la tour où sont les enfants."
+        ]
+      }
+    }
+  }
+}

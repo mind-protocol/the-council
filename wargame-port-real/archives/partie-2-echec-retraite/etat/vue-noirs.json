@@ -1,0 +1,2612 @@
+{
+  "_lisez_moi": "Ce que le camp des Noirs voit et sait. forces : les pions du camp, recopiés de la vérité. observations : ce que le camp croit savoir de l'autre (certitude : confirmé | probable | douteux | rumeur ; x, y null = sans lieu). RECALCULÉ à chaque tour par outils/vues.mjs ; une observation portant \"mj\": true appartient au MJ et n'est jamais recalculée.",
+  "camp": "noirs",
+  "tour": 37,
+  "situation": "Aube. L'armée de la reine a pris ses positions pendant la nuit, hors de portée des murs. La ville est fermée ; personne ne sait encore ce que l'autre a rassemblé.",
+  "soutiens": [
+    {
+      "type": "messagers",
+      "nom": "Messagers montés",
+      "quantite": 1,
+      "capacite": "Deux cavaliers de plus à la main du souverain (camp qui commande par cavaliers) ; sinon deux ordres par tour sans délai."
+    },
+    {
+      "type": "commandant",
+      "nom": "Commandant de bataille",
+      "quantite": 1,
+      "capacite": "Un commandant de bataille de plus. Un camp qui commande par cavaliers range ses troupes en deux batailles sans rien payer ; chaque commandant acheté lui en permet une de plus (les troupes en trop rejoignent la bataille la plus proche)."
+    },
+    {
+      "type": "commandant",
+      "nom": "Commandant de bataille",
+      "quantite": 1,
+      "capacite": "Un commandant de bataille de plus. Un camp qui commande par cavaliers range ses troupes en deux batailles sans rien payer ; chaque commandant acheté lui en permet une de plus (les troupes en trop rejoignent la bataille la plus proche)."
+    }
+  ],
+  "forces": [
+    {
+      "id": "reseau-mysaria",
+      "nom": "Les gens de Mysaria",
+      "type": "reseau",
+      "joueur": "rhaenyra",
+      "chef": "Mysaria, le Ver blanc",
+      "notes": "Position donnée pour l'arbitre seulement. Jamais posé sur la carte des Verts.",
+      "x": 2900,
+      "y": 1000,
+      "secteur": "culpucier",
+      "lieu": "dans la ville, autour de Culpucier",
+      "posture": "caché",
+      "a_bord_de": null
+    },
+    {
+      "id": "syrax",
+      "nom": "Syrax",
+      "type": "dragon",
+      "joueur": "rhaenyra",
+      "cavalier": "Rhaenyra Targaryen",
+      "taille": 3,
+      "feu": 3,
+      "endurance": 1,
+      "experience": 1,
+      "blessures": 0,
+      "notes": "Grande et bien nourrie, jamais menée au combat. La reine est dessus : sa perte finit la partie.",
+      "endurance_max": 3,
+      "secteur": "rempart-levant",
+      "lieu": "La plaine du nord — entre la Vieille Porte et la porte des Dragons",
+      "posture": "posée au rempart du levant ; la reine a lancé une flamme haute au-dessus de la ville",
+      "a_bord_de": null,
+      "repos_tours": 0,
+      "x": 3850,
+      "y": 2550
+    },
+    {
+      "id": "caraxes",
+      "nom": "Caraxès",
+      "type": "dragon",
+      "joueur": "daemon",
+      "cavalier": "Daemon Targaryen",
+      "taille": 3,
+      "feu": 2,
+      "endurance": 2,
+      "experience": 5,
+      "blessures": 2,
+      "notes": "Le Ver de sang : maigre, vif, rompu à la guerre. Le meilleur couple cavalier-dragon du plateau.",
+      "endurance_max": 2,
+      "secteur": "plaine-nord",
+      "lieu": "La plaine du nord — entre la Vieille Porte et la porte des Dragons",
+      "posture": "posé au poste du nord-ouest, deux blessures, au repos",
+      "a_bord_de": null,
+      "repos_tours": 0,
+      "x": 2460,
+      "y": 3600,
+      "nouvelles_du_tour": 36,
+      "nouvelles": "d'après le rapport de Daemon Targaryen, au tour 36"
+    },
+    {
+      "id": "voleur-de-moutons",
+      "nom": "Voleur-de-Moutons",
+      "type": "dragon",
+      "joueur": "rhaenyra",
+      "cavalier": "Orties",
+      "taille": 3,
+      "feu": 3,
+      "endurance": 3,
+      "experience": 2,
+      "blessures": 0,
+      "notes": "Dragon sauvage, laid et hargneux, qui n'obéit qu'à elle. Semence : loyauté tirée en secret.",
+      "endurance_max": 3,
+      "secteur": "baie",
+      "lieu": "La baie de la Néra — la grève",
+      "posture": "posé sur la grève de la baie, à bout de souffle, au repos",
+      "a_bord_de": null,
+      "repos_tours": 1,
+      "x": 6485,
+      "y": 749
+    },
+    {
+      "id": "n2-hommes-d-armes-1",
+      "nom": "Hommes d'armes (1)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 346,
+      "equipements": [
+        "bélier",
+        "pavois"
+      ],
+      "notes_mj": "mantelets brûlés par la poix et les fagots du rempart au tour 7 ; environ 90 pavois sous la voûte au tour 13 (une quarantaine taillés par les sapeurs, une cinquantaine portés de la Grange par les Coupe-jarrets (1)) ; environ 130 au tour 14 ; environ 170 au tour 15 ; environ 210 au tour 16 — valent mantelets pour une compagnie à l'assaut de la barricade",
+      "effectif_depart": 400,
+      "secteur": "rhaenys",
+      "lieu": "La rue de Fer",
+      "posture": "a rompu devant la barbacane ; fait la part du feu sur la colline de Rhaenys",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "test_voisin_au_tour": 12,
+      "morts": 29,
+      "x": 3420,
+      "y": 2250,
+      "nouvelles_du_tour": 37
+    },
+    {
+      "id": "n2-hommes-d-armes-2",
+      "nom": "Hommes d'armes (2)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 254,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 400,
+      "secteur": "rhaenys",
+      "lieu": "La rue de Fer",
+      "posture": "fait la chaîne contre le feu de la colline de Rhaenys",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "morts": 23,
+      "x": 3380,
+      "y": 2200,
+      "nouvelles_du_tour": 37
+    },
+    {
+      "id": "n2-hommes-d-armes-3",
+      "nom": "Hommes d'armes (3)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 313,
+      "equipements": [
+        "échelles"
+      ],
+      "notes_mj": "échelles prises aux Hommes d'armes (4) au pied de la porte, tour 10",
+      "effectif_depart": 400,
+      "secteur": "rhaenys",
+      "lieu": "La rue de Fer",
+      "posture": "fait la chaîne contre le feu de la colline de Rhaenys",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "morts": 45,
+      "test_voisin_au_tour": 12,
+      "x": 3460,
+      "y": 2200,
+      "nouvelles_du_tour": 37
+    },
+    {
+      "id": "n2-archers-1",
+      "nom": "Archers (1)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 240,
+      "effectif_depart": 300,
+      "x": 3180,
+      "y": 4200,
+      "secteur": "plaine-nord",
+      "lieu": "Hauteborne",
+      "posture": "en déroute ; refluent par petits groupes sur Hauteborne, sous les toits, sans chef pour les rallier",
+      "a_bord_de": null,
+      "moral": 2,
+      "fatigue": 0,
+      "etat": "en déroute",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "nouvelles_du_tour": 36,
+      "nouvelles": "d'après le rapport de le capitaine des Archers (1), au tour 36"
+    },
+    {
+      "id": "n2-sapeurs-1",
+      "nom": "Sapeurs",
+      "type": "sapeurs",
+      "joueur": "rhaenyra",
+      "effectif": 88,
+      "notes": "Retirent 1d3+1 points par tour à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois tours de sape au même endroit.",
+      "effectif_depart": 100,
+      "secteur": "rhaenys",
+      "lieu": "La rue de Fer",
+      "posture": "abattent des maisons pour faire la part du feu sur la colline",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "occupe_au_tour": 23,
+      "morts": 7,
+      "x": 3401,
+      "y": 2325,
+      "nouvelles_du_tour": 37
+    },
+    {
+      "id": "n2-archers-2",
+      "nom": "Archers (2)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 270,
+      "effectif_depart": 300,
+      "secteur": "faubourg-royal",
+      "lieu": "Le faubourg royal — 300 m au nord de : La porte des Dragons",
+      "posture": "arrêtés à couvert devant la porte des Dragons : une foule hostile tient la voûte ; près du train",
+      "a_bord_de": null,
+      "moral": 2,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "x": 3080,
+      "y": 3330,
+      "revenus": 30
+    },
+    {
+      "id": "n2-coupe-jarrets-1",
+      "nom": "Coupe-jarrets (1)",
+      "type": "coupe-jarrets",
+      "joueur": "rhaenyra",
+      "effectif": 46,
+      "notes": "Discrets ; de nuit, invisibles tant qu'ils n'ont pas frappé. Mêlée 5 quand ils frappent par surprise.",
+      "effectif_depart": 80,
+      "secteur": "crochet",
+      "lieu": "en marche vers Le Donjon Rouge — 150 m au sud-ouest de : Le sommet d'Aegon",
+      "posture": "en déroute : repoussés derrière la barbacane, refluent dans le noir jusqu'aux Rues de la poterne",
+      "a_bord_de": null,
+      "moral": 2,
+      "fatigue": 1,
+      "etat": "en déroute",
+      "fleches": 11,
+      "morts": 18,
+      "x": 3305,
+      "y": 1229,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      },
+      "postes": [
+        {
+          "lieu": "rues-poterne",
+          "effectif": 46
+        }
+      ],
+      "nouvelles_du_tour": 36,
+      "nouvelles": "d'après le rapport de le capitaine des Levées (1), au tour 36"
+    },
+    {
+      "id": "n2-levees-1",
+      "nom": "Levées (1)",
+      "type": "levees",
+      "joueur": "rhaenyra",
+      "effectif": 405,
+      "morts": 22,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 450,
+      "secteur": "guilde",
+      "lieu": "La Guilde des Alchimistes — à la lisière du feu",
+      "posture": "fait la chaîne contre le feu de la Guilde, échelles laissées sous garde au Crochet",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 11,
+      "test_voisin_au_tour": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "x": 2900,
+      "y": 1950,
+      "nouvelles_du_tour": 36,
+      "nouvelles": "d'après le rapport de le capitaine des Levées (1), au tour 36"
+    },
+    {
+      "id": "n2-levees-2",
+      "nom": "Levées (2)",
+      "type": "levees",
+      "joueur": "rhaenyra",
+      "effectif": 450,
+      "effectif_depart": 450,
+      "x": 2420,
+      "y": 3640,
+      "secteur": "plaine-nord",
+      "lieu": "La plaine du nord — 450 m au sud de : La ferme des Clos",
+      "posture": "en patrouille",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "defense",
+        "rang": "cercle"
+      },
+      "nouvelles_du_tour": 36,
+      "nouvelles": "d'après le rapport de le capitaine des Levées (1), au tour 36"
+    },
+    {
+      "id": "n2-chevaliers-1",
+      "nom": "Chevaliers et lances (1)",
+      "type": "chevaliers",
+      "joueur": "rhaenyra",
+      "effectif": 163,
+      "effectif_depart": 200,
+      "secteur": "rhaenys",
+      "lieu": "en marche vers La colline de Rhaenys — Le sommet de Rhaenys",
+      "posture": "120 à pied au feu aux côtés du centre, 60 en selle gardent les rues au sud du feu",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "morts": 19,
+      "x": 3480,
+      "y": 2300
+    },
+    {
+      "id": "n2-chevaliers-2",
+      "nom": "Chevaliers et lances (2)",
+      "type": "chevaliers",
+      "joueur": "rhaenyra",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "secteur": "faubourg-rosby",
+      "lieu": "Le faubourg de Rosby — 200 m à l'est de : La porte de Fer",
+      "posture": "par pelotons à couvert, à 300 m de la porte de Fer, la guettent",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 4639,
+      "y": 2073,
+      "nouvelles_du_tour": 37
+    },
+    {
+      "id": "n2-hommes-d-armes-4",
+      "nom": "Hommes d'armes (4)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 378,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 400,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — 90 m au nord-est de : Le sommet d'Aegon",
+      "posture": "en réserve derrière le centre devant la barbacane, couvre un éventuel repli",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "morts": 12,
+      "x": 3900,
+      "y": 1320,
+      "postes": [
+        {
+          "lieu": "devant-barbacane",
+          "effectif": 378
+        }
+      ],
+      "nouvelles_du_tour": 37
+    },
+    {
+      "id": "n2-escadre-1",
+      "nom": "Escadre de nefs de guerre",
+      "type": "escadre",
+      "joueur": "rhaenyra",
+      "nefs": 2,
+      "x": 6900,
+      "y": 300,
+      "secteur": "baie",
+      "lieu": "La baie de la Néra — au large, à l'est de l'embouchure",
+      "posture": "en déroute : six nefs brûlées par Vhagar à l'aube, les deux restantes ont coupé leurs câbles et fui vers le large ; le blocus de l'embouchure est levé",
+      "a_bord_de": null,
+      "moral": 4,
+      "nefs_depart": 8,
+      "etat": "en déroute"
+    },
+    {
+      "id": "n2-barques-1",
+      "nom": "Barques de reconnaissance",
+      "type": "barques",
+      "joueur": "rhaenyra",
+      "nefs": 6,
+      "x": 4900,
+      "y": -420,
+      "secteur": "embouchure",
+      "lieu": "L'embouchure de la Néra — le long de la rive sud",
+      "posture": "au large, le long de la rive sud, en attente de la nuit",
+      "a_bord_de": null,
+      "moral": 6,
+      "nefs_depart": 6,
+      "test_voisin_au_tour": 18
+    },
+    {
+      "id": "n2-coupe-jarrets-2",
+      "nom": "Coupe-jarrets (2)",
+      "type": "coupe-jarrets",
+      "joueur": "rhaenyra",
+      "effectif": 59,
+      "notes": "Discrets ; de nuit, invisibles tant qu'ils n'ont pas frappé. Mêlée 5 quand ils frappent par surprise.",
+      "effectif_depart": 80,
+      "secteur": "guilde",
+      "lieu": "La Guilde des Alchimistes — côté château",
+      "posture": "couvrent la Guilde du côté du château",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      },
+      "morts": 10,
+      "x": 3050,
+      "y": 1800,
+      "nouvelles_du_tour": 36,
+      "nouvelles": "d'après le rapport de le capitaine des Levées (1), au tour 36"
+    },
+    {
+      "id": "n-train-1",
+      "nom": "Train de bagages",
+      "type": "train",
+      "joueur": "rhaenyra",
+      "effectif": 54,
+      "morts": 3,
+      "notes_mj": "mantelets brûlés par la poix et les fagots du rempart au tour 7 ; tour 29 : chassé de la voûte par la foule de la Guilde, grain perdu, 6 hors de combat",
+      "effectif_depart": 60,
+      "secteur": "faubourg-royal",
+      "lieu": "La porte des Dragons — sous la voûte",
+      "posture": "sorti par la porte des Dragons devant une foule venue de la Guilde ; le grain de la Grange est resté sous la voûte, pillé",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "test_voisin_au_tour": 12,
+      "arrive_au_tour": 13,
+      "x": 3120,
+      "y": 3250
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-vhagar",
+      "pion": "vhagar",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Vhagar",
+      "estimation": "Vhagar, Aemond en selle — posé à 250 m à l'est de l'essart du Bac, sur la rive sud ; assailli au sol deux fois, il n'a pas pris l'air ; à la dixième heure, il a été mordu une fois par les trois dragons",
+      "source": "au contact : la reine, le prince Daemon et Orties, à la dixième heure",
+      "age": "0 heure",
+      "age_heures": 0,
+      "vu_au_tour": 27,
+      "certitude": "confirmé",
+      "x": 2379,
+      "y": -1616,
+      "secteur": "rive-sud",
+      "mj": true
+    },
+    {
+      "id": "obs-dreamfyre",
+      "pion": "dreamfyre",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Dragon monté",
+      "estimation": "Dragon monté : on sait qu'il existe, ni où ni combien",
+      "source": "les Hommes d'armes (2), aux portes de la Fosse",
+      "age": "2 jours",
+      "age_heures": 48,
+      "vu_au_tour": 20,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-shrykos",
+      "pion": "shrykos",
+      "pion_type": "dragon-enchaine",
+      "genre": "dragon",
+      "titre": "Shrykos",
+      "estimation": "Dragon sans cavalier, à la chaîne — La colline de Rhaenys — à la chaîne",
+      "source": "rapport de le capitaine des Hommes d'armes (1) (tour 37)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 37,
+      "certitude": "confirmé",
+      "x": 3265,
+      "y": 2085,
+      "secteur": "rhaenys"
+    },
+    {
+      "id": "obs-morghul",
+      "pion": "morghul",
+      "pion_type": "dragon-enchaine",
+      "genre": "dragon",
+      "titre": "Morghul",
+      "estimation": "Dragon sans cavalier, à la chaîne — La colline de Rhaenys — à la chaîne",
+      "source": "rapport de le capitaine des Hommes d'armes (1) (tour 37)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 37,
+      "certitude": "confirmé",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys"
+    },
+    {
+      "id": "obs-p-aegon",
+      "pion": "p-aegon",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Aegon II Targaryen",
+      "estimation": "Personne clé — Le Donjon Rouge, appartements royaux",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "9 jours",
+      "age_heures": 212,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-alicent",
+      "pion": "p-alicent",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Alicent Hightower",
+      "estimation": "Personne clé — Le Donjon Rouge",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "9 jours",
+      "age_heures": 212,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-otto",
+      "pion": "p-otto",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "ser Otto Hightower",
+      "estimation": "Personne clé — Le Donjon Rouge, tour de la Main",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "9 jours",
+      "age_heures": 212,
+      "certitude": "confirmé",
+      "x": 3450,
+      "y": 1230,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-helaena",
+      "pion": "p-helaena",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Helaena Targaryen",
+      "estimation": "Personne clé — Le Donjon Rouge, appartements royaux",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "9 jours",
+      "age_heures": 212,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-jaehaera",
+      "pion": "p-jaehaera",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "la princesse Jaehaera",
+      "estimation": "Personne clé — Le Donjon Rouge, appartements royaux",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "9 jours",
+      "age_heures": 212,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-maelor",
+      "pion": "p-maelor",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "le prince Maelor",
+      "estimation": "Personne clé — Le Donjon Rouge, appartements royaux",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "9 jours",
+      "age_heures": 212,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-larys",
+      "pion": "p-larys",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "lord Larys Fort",
+      "estimation": "Personne clé : on sait qu'il existe, ni où ni combien",
+      "source": "bruits de la ville",
+      "age": "12 jours",
+      "age_heures": 284,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-p-tyland",
+      "pion": "p-tyland",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "ser Tyland Lannister",
+      "estimation": "Personne clé — Le Donjon Rouge",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "9 jours",
+      "age_heures": 212,
+      "certitude": "confirmé",
+      "x": 3430,
+      "y": 1220,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-orwyle",
+      "pion": "p-orwyle",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "le Grand Mestre Orwyle",
+      "estimation": "Personne clé — Le Donjon Rouge, roukerie",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "9 jours",
+      "age_heures": 212,
+      "certitude": "confirmé",
+      "x": 3420,
+      "y": 1235,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-tresor",
+      "pion": "p-tresor",
+      "pion_type": "tresor",
+      "genre": "lieu",
+      "titre": "Le trésor royal",
+      "estimation": "Trésor : on sait qu'il existe, ni où ni combien",
+      "source": "bruits de la ville",
+      "age": "12 jours",
+      "age_heures": 284,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-porte-dragons-garde",
+      "pion": "porte-dragons-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 34)",
+      "age": "12 heures",
+      "age_heures": 12,
+      "vu_au_tour": 34,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-porte-vieille-garde",
+      "pion": "porte-vieille-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (2)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-porte-dieux-garde",
+      "pion": "porte-dieux-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 35)",
+      "age": "8 heures",
+      "age_heures": 8,
+      "vu_au_tour": 35,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-porte-lion-garde",
+      "pion": "porte-lion-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (4)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-porte-roi-garde",
+      "pion": "porte-roi-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (5)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "au contact : les Hommes d'armes au pied de la barbacane",
+      "age": "14 heures",
+      "age_heures": 14,
+      "vu_au_tour": 33,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-porte-gadoue-garde",
+      "pion": "porte-gadoue-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "vu par : Les gens de Mysaria",
+      "age": "1 jour",
+      "age_heures": 32,
+      "vu_au_tour": 28,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-porte-fer-garde",
+      "pion": "porte-fer-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (7)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-reserve-marche",
+      "pion": "reserve-marche",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (8)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-donjon-garde-ouest",
+      "pion": "donjon-garde-ouest",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 35)",
+      "age": "8 heures",
+      "age_heures": 8,
+      "vu_au_tour": 35,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-donjon-garde-nord",
+      "pion": "donjon-garde-nord",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 35)",
+      "age": "8 heures",
+      "age_heures": 8,
+      "vu_au_tour": 35,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-donjon-juree-porte",
+      "pion": "donjon-juree-porte",
+      "pion_type": "garde-juree",
+      "genre": "troupe",
+      "titre": "Garde jurée (1)",
+      "estimation": "Garde jurée : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-donjon-arbaletes-ouest",
+      "pion": "donjon-arbaletes-ouest",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers (1)",
+      "estimation": "Arbalétriers : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-donjon-arbaletes-sud",
+      "pion": "donjon-arbaletes-sud",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers (2)",
+      "estimation": "Arbalétriers : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-garde-royale-2",
+      "pion": "garde-royale-2",
+      "pion_type": "garde-royale",
+      "genre": "troupe",
+      "titre": "Garde Royale et escorte (2)",
+      "estimation": "Garde Royale et escorte : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-scorpions-ouest",
+      "pion": "scorpions-ouest",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions (1)",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-scorpions-centre",
+      "pion": "scorpions-centre",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions (2)",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-scorpions-est",
+      "pion": "scorpions-est",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions (3)",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-macons-donjon",
+      "pion": "macons-donjon",
+      "pion_type": "macons",
+      "genre": "troupe",
+      "titre": "Maçons et charpentiers",
+      "estimation": "Maçons et charpentiers : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-seaux-donjon",
+      "pion": "seaux-donjon",
+      "pion_type": "guet-et-seaux",
+      "genre": "troupe",
+      "titre": "Compagnie du guet et des seaux",
+      "estimation": "Compagnie du guet et des seaux : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-chasseurs-port",
+      "pion": "chasseurs-port",
+      "pion_type": "chasseurs-de-dragons",
+      "genre": "troupe",
+      "titre": "Chasseurs de dragons (1)",
+      "estimation": "Chasseurs de dragons : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-chasseurs-rosby",
+      "pion": "chasseurs-rosby",
+      "pion_type": "chasseurs-de-dragons",
+      "genre": "troupe",
+      "titre": "Une petite troupe armée",
+      "estimation": "Une cinquantaine d'hommes armés, à pied et sans bannière, montaient par les rues du sud vers le rempart du levant ; vus à 250 pas par les sentinelles, ils ont fait demi-tour vers le château",
+      "source": "les sentinelles des Coupe-jarrets (1), à la treizième heure",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 30,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 2330,
+      "secteur": "rempart-levant",
+      "mj": true
+    },
+    {
+      "id": "obs-v-train-1",
+      "pion": "v-train-1",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages (1)",
+      "estimation": "Train de bagages — environ 60 hommes — Le Donjon Rouge — entré par la poterne du nord, vivres déchargés aux magasins de Maegor",
+      "source": "rapport de le capitaine des Hommes d'armes (1) (tour 37)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 37,
+      "certitude": "confirmé",
+      "x": 3505,
+      "y": 1223,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-v-train-2",
+      "pion": "v-train-2",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages (2)",
+      "estimation": "Train de bagages : perdu de vue",
+      "source": "rapport de le capitaine des Levées (1) (tour 32)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 32,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-mj-t12-feu-porte",
+      "genre": "lieu",
+      "titre": "Une flamme de dragon devant la porte des Dragons",
+      "estimation": "Au début de l'heure, une longue flamme a traversé la plaine juste devant la porte des Dragons, d'est en ouest, puis une masse énorme a viré au sud par-dessus la ville. Des feux d'herbe et de corps brûlent encore au pied du mur ; des hommes refluent vers le nord.",
+      "source": "vu de loin, depuis le poste des dragons",
+      "age": "cette heure",
+      "age_heures": 0,
+      "vu_au_tour": 12,
+      "certitude": "confirmé",
+      "x": 3150,
+      "y": 3100,
+      "secteur": "faubourg-royal",
+      "mj": true
+    },
+    {
+      "id": "obs-mj-barricade-dragons",
+      "genre": "lieu",
+      "titre": "Barricade derrière la porte des Dragons",
+      "estimation": "Vue du ciel, une barricade de charrettes et de poutres barre la rue, une centaine de pas derrière la porte des Dragons. Aucun engin sur les tours de la porte ; des casques sous les hourds, impossibles à compter.",
+      "source": "Caraxès, au soir",
+      "age": "une demi-journée",
+      "age_heures": 11,
+      "vu_au_tour": 4,
+      "certitude": "confirmé",
+      "x": 3120,
+      "y": 2930,
+      "secteur": "porte-dragons",
+      "mj": true
+    },
+    {
+      "id": "obs-mj-porte-fer-soir",
+      "genre": "lieu",
+      "titre": "La porte de Fer, au soir",
+      "estimation": "À la tombée du jour, il y avait davantage de casques sur la porte de Fer et ses courtines qu'au matin ; une autre compagnie semble être venue de l'intérieur. Jusqu'à tard, on a entendu sous la voûte des coups de maillet et des chariots qu'on déchargeait.",
+      "source": "Coupe-jarrets (1), à 500 m",
+      "age": "une demi-journée",
+      "age_heures": 10,
+      "vu_au_tour": 4,
+      "certitude": "probable",
+      "x": 4400,
+      "y": 2000,
+      "secteur": "porte-fer",
+      "mj": true
+    },
+    {
+      "id": "obs-mj-rempart-levant",
+      "genre": "lieu",
+      "titre": "Le rempart du levant",
+      "estimation": "Entre la porte des Dragons et la porte de Fer, les Coupe-jarrets (2) n'ont vu que des guetteurs aux tours, et personne en nombre sur le chemin de ronde. Ils ont été repérés avant d'avoir tout compté.",
+      "source": "Coupe-jarrets (2)",
+      "age": "ce matin",
+      "age_heures": 8,
+      "vu_au_tour": 3,
+      "certitude": "probable",
+      "x": 3800,
+      "y": 2650,
+      "secteur": "rempart-levant",
+      "mj": true
+    },
+    {
+      "id": "obs-mj-mysaria-porte-fer",
+      "genre": "lieu",
+      "titre": "La porte de Fer, côté ville",
+      "estimation": "Les gens de Mysaria disent que la porte de Fer n'est plus gardée côté ville que par une compagnie du Guet ; la garde de maison qui y logeait serait montée vers la porte des Dragons.",
+      "source": "les gens de Mysaria",
+      "age": "une demi-journée",
+      "age_heures": 12,
+      "vu_au_tour": 2,
+      "certitude": "rapporté",
+      "x": 4400,
+      "y": 2000,
+      "secteur": "porte-fer",
+      "mj": true
+    },
+    {
+      "id": "obs-mj-alerte-nuit",
+      "genre": "troupe",
+      "titre": "Tireurs de nuit près de Caraxès",
+      "estimation": "Une troupe à pied, peut-être une cinquantaine d'hommes, a tiré de grands traits sur Caraxès posé, en pleine nuit, puis s'est dispersée vers l'est sans qu'on la rattrape.",
+      "source": "le camp de la plaine du nord, cette nuit",
+      "age": "quelques heures",
+      "age_heures": 5,
+      "vu_au_tour": 2,
+      "certitude": "probable",
+      "x": 3500,
+      "y": 4300,
+      "secteur": "plaine-nord",
+      "mj": true
+    }
+  ],
+  "atouts": {
+    "camp": "noirs",
+    "role": "attaquant",
+    "compte": {
+      "role": "attaquant",
+      "budget": 297,
+      "plafond": 30,
+      "atouts": 28,
+      "handicaps": 0,
+      "points_rendus": 0,
+      "reste_pour_l_armee": 269
+    },
+    "atouts": [
+      {
+        "id": "noirs-porte-achetee",
+        "atout": "porte-achetee",
+        "nom": "Porte achetée",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "role": "attaquant",
+        "prix": 16,
+        "quantite": 1,
+        "etat": "servi",
+        "usages_restants": 1,
+        "duree": {
+          "usages": 1
+        },
+        "choix": {
+          "porte": "La porte de Fer"
+        },
+        "cibles": [
+          {
+            "genre": "porte",
+            "id": "La porte de Fer",
+            "nom": "La porte de Fer",
+            "x": 4440,
+            "y": 1992,
+            "servi": false,
+            "revele": true
+          }
+        ],
+        "connu": "jeu",
+        "revele": true,
+        "revele_au_tour": 4,
+        "regle": "Une fois dans la partie, sur un signal convenu écrit dans le plan ou dans un ordre et qui peut être perçu de la porte, cette porte s'ouvre de l'intérieur : tous ses points tombent d'un coup, sans jet, et elle reste ouverte un tour entier avant que le défenseur puisse la refermer (il lui faut une troupe sur place). Sans effet si la porte est murée, si elle brûle au niveau 2, ou si une troupe de qualité 4 ou plus la garde à cet instant : l'atout est alors perdu et le sergent pris.",
+        "marque": {
+          "icone": "porte-achetee",
+          "cible": "porte",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "servi_au_tour": 4
+      },
+      {
+        "id": "noirs-poterne-oubliee",
+        "atout": "poterne-oubliee",
+        "nom": "Poterne oubliée",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "role": "attaquant",
+        "prix": 12,
+        "quantite": 1,
+        "etat": "actif",
+        "usages_restants": null,
+        "duree": {
+          "permanent": true
+        },
+        "choix": {
+          "passage": "rues-poterne"
+        },
+        "cibles": [
+          {
+            "genre": "lieu",
+            "sorte": "chateau",
+            "id": "rues-poterne",
+            "nom": "Rues de la poterne",
+            "x": 3305,
+            "y": 1229,
+            "servi": false,
+            "revele": true
+          }
+        ],
+        "connu": "jeu",
+        "revele": true,
+        "revele_au_tour": 35,
+        "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+        "marque": {
+          "icone": "poterne-oubliee",
+          "cible": "lieu",
+          "vue_par": [
+            "acheteur"
+          ]
+        }
+      }
+    ],
+    "adverses": [
+      {
+        "id": "verts-vhagar-rappele",
+        "atout": "vhagar-rappele",
+        "nom": "Vhagar rappelé",
+        "famille": "ciel",
+        "camp": "verts",
+        "etat": "servi",
+        "regle": "Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.",
+        "revele_au_tour": 11,
+        "marque": {
+          "icone": "vhagar-rappele",
+          "cible": "camp",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "cibles": []
+      }
+    ],
+    "marques": [
+      {
+        "atout": "porte-achetee",
+        "entree": "noirs-porte-achetee",
+        "nom": "Porte achetée",
+        "icone": "porte-achetee",
+        "camp": "noirs",
+        "a_soi": true,
+        "etat": "servi",
+        "regle": "Une fois dans la partie, sur un signal convenu écrit dans le plan ou dans un ordre et qui peut être perçu de la porte, cette porte s'ouvre de l'intérieur : tous ses points tombent d'un coup, sans jet, et elle reste ouverte un tour entier avant que le défenseur puisse la refermer (il lui faut une troupe sur place). Sans effet si la porte est murée, si elle brûle au niveau 2, ou si une troupe de qualité 4 ou plus la garde à cet instant : l'atout est alors perdu et le sergent pris.",
+        "usages_restants": 1,
+        "quantite": 1,
+        "cible": {
+          "genre": "porte",
+          "id": "La porte de Fer",
+          "nom": "La porte de Fer",
+          "x": 4440,
+          "y": 1992,
+          "servi": false,
+          "revele": true
+        }
+      },
+      {
+        "atout": "poterne-oubliee",
+        "entree": "noirs-poterne-oubliee",
+        "nom": "Poterne oubliée",
+        "icone": "poterne-oubliee",
+        "camp": "noirs",
+        "a_soi": true,
+        "etat": "actif",
+        "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "lieu",
+          "sorte": "chateau",
+          "id": "rues-poterne",
+          "nom": "Rues de la poterne",
+          "x": 3305,
+          "y": 1229,
+          "servi": false,
+          "revele": true
+        }
+      },
+      {
+        "atout": "vhagar-rappele",
+        "entree": "verts-vhagar-rappele",
+        "nom": "Vhagar rappelé",
+        "icone": "vhagar-rappele",
+        "camp": "verts",
+        "a_soi": false,
+        "etat": "servi",
+        "regle": "Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "camp"
+        }
+      }
+    ]
+  },
+  "chefs": {},
+  "cavaliers": {
+    "total": 4,
+    "libres": 4,
+    "en_course": [],
+    "bulles": false,
+    "en_reconnaissance": false,
+    "rapports": [
+      {
+        "id": "bulle-cav-n-32-94",
+        "course": "cav-n-32-94",
+        "remis_au_tour": 34,
+        "parti_au_tour": 32,
+        "heure_depart": "Quatrième jour, la nuit — première heure de la nuit",
+        "bataille": "rhaenyra-tir",
+        "bataille_nom": "Le tir",
+        "commandant_nom": "le capitaine des Archers (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "plaine-nord",
+          "nom": "La plaine du nord",
+          "x": 3150,
+          "y": 4400
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Votre mission ne change pas. RÉPONSE À VOTRE DEMANDE (« Les dragons sans archers ? Un chef à Hauteborne ») : Les Levées (2) gardent les dragons, montez sans crainte. Personne ne peut aller à Hauteborne cette nuit : les Archers (1) tiennent et se refont.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-n-33-104"
+      },
+      {
+        "id": "bulle-cav-n-33-102",
+        "course": "cav-n-33-102",
+        "remis_au_tour": 34,
+        "parti_au_tour": 33,
+        "heure_depart": "Quatrième jour, la nuit — deuxième heure de la nuit",
+        "bataille": "rhaenyra-reserve",
+        "bataille_nom": "La réserve",
+        "commandant_nom": "le capitaine des Levées (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "crochet",
+          "nom": "Le Crochet",
+          "x": 3400,
+          "y": 1500
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : C'est vous qui portez l'effort cette nuit : forcez la poterne de l'ouest, Coupe-jarrets en tête, pendant que le centre retient la garnison à la barbacane. Entrez, gagnez les cours et ouvrez une porte au centre. — LIMITE : La poterne gardée en force : vous n'insistez pas. — DEVANT L'IMPRÉVU : Si la poterne est gardée en force, tenez le Crochet et faites-le dire. Si vous êtes découverts avant d'entrer, repliez-vous au Crochet sans vous battre dans les rues. Si vous entrez sans résistance, ne vous dispersez pas : gagnez les cours d'un seul bloc. — COMPTE RENDU ATTENDU : Dès que la poterne est prise ou refusée, puis à chaque heure.",
+        "trouve": true,
+        "commandant": {
+          "texte": "Ordre du tour 33 bien reçu. Nous avons tenté la poterne de l'ouest et elle est refusée : les Coupe-jarrets (1) ont été repoussés dans le noir et ont perdu près de vingt hommes sur quatre-vingts. Ils sont en débandade et se rallient au Crochet. La garnison est alertée. Au contact du rempart, nous avons vu la poterne et la face ouest bien garnies : gardes de maison, arbalétriers et scorpions. Les Coupe-jarrets (2), quatre-vingts hommes frais, tiennent toujours le boyau et l'entrée du passage, que l'ennemi n'a pas repris. Les Levées (1) sont au Crochet, intactes, quatre cent cinquante hommes avec leurs échelles. Au poste du nord-ouest, les Levées (2) n'ont vu venir personne vers les dragons.",
+          "intention": "Comme vous l'avez ordonné pour ce cas, je tiens le Crochet et je garde le boyau, sans me battre dans les rues. Je repars dès que le centre ouvre une porte ou que la poterne se dégarnit.",
+          "demande": "Le boyau descend aux caves de la tour de la Main : nous y engageons-nous plutôt qu'à la poterne, et à quelle heure ?",
+          "ordres": [
+            "toute la bataille Tenir — J'exécute la consigne reçue au tour 33 pour l'imprévu : la poterne de l'ouest est gardée en force et nous sommes découverts (Coupe-jarrets (1) repoussés, un homme sur quatre tué). On n'insiste…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-rap-n-33-103",
+        "course": "rap-n-33-103",
+        "remis_au_tour": 34,
+        "parti_au_tour": 33,
+        "heure_depart": "Quatrième jour, la nuit — troisième heure de la nuit",
+        "bataille": "rhaenyra-plaine-nord",
+        "bataille_nom": "Le centre",
+        "commandant_nom": "le capitaine des Hommes d'armes (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes (1)",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "commandant": {
+          "texte": "Votre ordre de vive voix est reçu et je l'exécute : j'attaque la barbacane. Mes quatre compagnies et les sapeurs sont devant la porte, environ quinze cents hommes en ordre, frais, avec des pertes légères. La porte est sapée depuis onze tours. Il y a six heures, la garnison se montrait massée à l'est du château : environ deux mille gardes, quatre cents arbalétriers, trois batteries de scorpions, des maçons et des seaux. Elle a reçu du pain par la poterne du nord. Je n'ai aucun cavalier dans ma bataille. Aucun dragon ennemi en vue depuis plus d'un jour.",
+          "intention": "Je force la porte au bélier sous les pavois, avec la sape au montant. Une compagnie monte aux échelles sur la tour voisine pour diviser leurs tirs, et une compagnie reste en réserve pour la brèche. Si je perds un quart de mes hommes ou si un dragon paraît, je romps et je me replie hors de portée.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Assaillir une porte — J'exécute l'ordre reçu de vive voix : passer par la barbacane en ordre serré et attaquer sans attendre de signal. La porte est sapée depuis onze tours. On la force au bélier, sous…"
+          ]
+        },
+        "releve": "5 troupes, 1508 hommes — Le Donjon Rouge ; aucun ennemi en vue",
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-33-101",
+            "parti_au_tour": 33,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Ne vous usez plus contre la barbacane : retenez-y la garnison, assez fort pour qu'elle garde ses hommes sur les murs de l'est, pendant que la réserve force la poterne de l'ouest. Vous commandez toujours la cavalerie. — LIMITE : Pas d'assaut général sous les arbalètes ; un quart de vos hommes hors de combat, et vous rompez. — DEVANT L'IMPRÉVU : Si la barbacane cède ou si la réserve vous ouvre une porte de l'intérieur, poussez jusqu'au pont-levis de Maegor. Si la garnison sort en force, tenez le carrefour des Cuisines et faites charger la cavalerie. Si la porte tient sans que la réserve paraisse, tenez le carrefour des Cuisines jusqu'au jour. — COMPTE RENDU ATTENDU : Vos pertes, ce que vous voyez sur les murs, et tout signe de la réserve à l'intérieur : à chaque heure."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-33-104",
+        "course": "rap-n-33-104",
+        "remis_au_tour": 34,
+        "parti_au_tour": 33,
+        "heure_depart": "Quatrième jour, la nuit — troisième heure de la nuit",
+        "bataille": "rhaenyra-tir",
+        "bataille_nom": "Le tir",
+        "commandant_nom": "le capitaine des Archers (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Archers (1)",
+        "vient_de": {
+          "secteur": "plaine-nord",
+          "nom": "La plaine du nord",
+          "x": 3150,
+          "y": 4400
+        },
+        "commandant": {
+          "texte": "Reçu votre réponse : j'exécute. Les Archers (2) sont toujours à couvert à 300 m au nord de la porte des Dragons, près du train : une foule hostile tient la voûte. Je ne la force pas et je ne tire pas sur elle. La compagnie est en ordre, deux cent cinquante hommes (une douzaine de traînards revenus), flèches pleines, mais le moral est bas. Aucune troupe ennemie en vue. Les Archers (1) tiennent à Hauteborne, toujours débandés.",
+          "intention": "Les Archers (2) restent disciplinés devant la porte pour calmer le quartier. Ils passent par petits groupes dès que la voûte se libère, ou se glissent le long des tours si la foule s'écarte. Les Archers (1) se refont.",
+          "demande": "Si vous pouvez faire lire une proclamation ou envoyer un héraut au faubourg devant la porte des Dragons, la voûte se libérera plus vite ; sans cela, j'attends.",
+          "ordres": [
+            "n2-archers-2 Tenir — J'exécute l'ordre reçu (monter à la porte des Dragons), mais sans forcer la voûte : rester à couvert devant la porte en troupe disciplinée qui protège le quartier, sans tirer ni piller, pour que la…",
+            "n2-archers-1 Tenir — J'exécute l'ordre reçu : les Archers (1) tiennent à Hauteborne et se refont, sous les toits, sans feu ni lumière."
+          ]
+        },
+        "releve": "2 troupes, 492 hommes — La plaine du nord, Le faubourg royal ; Archers (1) (en déroute) ; aucun ennemi en vue",
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-33-100",
+            "parti_au_tour": 33,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Votre mission ne change pas. RÉPONSE À VOTRE DEMANDE (« Dégager la voûte sans sang, ou un autre chemin ») : Ne forcez pas la foule. Restez à couvert devant la porte, gardez le train et le grain, et montez au châtelet quand la voûte se libère."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-33-105",
+        "course": "rap-n-33-105",
+        "remis_au_tour": 34,
+        "parti_au_tour": 33,
+        "heure_depart": "Quatrième jour, la nuit — troisième heure de la nuit",
+        "bataille": "rhaenyra-cavalerie",
+        "bataille_nom": "La cavalerie",
+        "commandant_nom": "le capitaine des Chevaliers et lances (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Chevaliers et lances (1)",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "commandant": {
+          "texte": "Ordre du tour 32 reçu, je l'exécute. Les (1) sont à 350 m au nord-est du levis, à couvert dans les rues, deux cents hommes, frais, aucune perte. Du rempart, mes hommes ont compté environ dix-huit cents gardes de maison, cent gardes jurés, quatre cents arbalétriers, dix-huit scorpions (dont six dans la grande cour, là où un dragon se poserait), des chasseurs de dragons et une trentaine de la Garde Royale. Un convoi de vivres vient encore d'entrer par la poterne du nord : le château se ravitaille. Les (2) gardent la porte de Fer, rien n'en sort.",
+          "intention": "J'attaque la barbacane avec le centre : soixante démontés montent avec lui, le reste en selle prêt à passer la voûte. Si l'assaut est repoussé, je couvre le centre et je me reforme à 350 m.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Contre-attaquer — J'exécute l'ordre reçu au tour 32 (« marchez serrés avec le centre par la barbacane, on attaque dès l'arrivée, sans signal ») : nous sommes arrivés, nous attaquons avec le centre, sou…"
+          ]
+        },
+        "releve": "2 troupes, 400 hommes — Le Donjon Rouge, Le faubourg de Rosby ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-33-107",
+        "course": "rap-n-33-107",
+        "remis_au_tour": 34,
+        "parti_au_tour": 33,
+        "heure_depart": "Quatrième jour, la nuit — troisième heure de la nuit",
+        "bataille": "chef-daemon",
+        "bataille_nom": "Daemon Targaryen en personne",
+        "commandant_nom": "Daemon Targaryen",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier de Daemon Targaryen",
+        "vient_de": {
+          "secteur": "plaine-nord",
+          "nom": "La plaine du nord",
+          "x": 3150,
+          "y": 4400
+        },
+        "commandant": {
+          "texte": "Rien de neuf depuis mon dernier cavalier. Caraxès est toujours posé au poste du nord-ouest, dans la plaine. Il a deux blessures qui ne guériront pas, mais il est reposé. Une blessure de plus et il tombe. Pas trace de Vhagar depuis vingt-deux heures, et ce n'est qu'une rumeur. Aucun ennemi en vue du poste.",
+          "intention": "Je reste en réserve, sous bonne garde. Je décolle sur votre ordre ou avec un dragon ami : porter un ordre, couvrir une colonne loin des engins, ou appuyer une chasse si nous sommes trois.",
+          "demande": null,
+          "ordres": [
+            "caraxes Se tenir en réserve — J'improvise, sans ordre nouveau : l'ordre de chasse du tour 25 n'a plus de sens, car avec deux blessures Caraxès serait abattu à la première riposte. Je garde le dragon du prince intact et…"
+          ]
+        },
+        "releve": "1 troupe — La plaine du nord ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-34-111",
+        "course": "rap-n-34-111",
+        "remis_au_tour": 34,
+        "parti_au_tour": 34,
+        "heure_depart": "Quatrième jour, la nuit — quatrième heure de la nuit",
+        "bataille": "rhaenyra-reserve",
+        "bataille_nom": "La réserve",
+        "commandant_nom": "le capitaine des Levées (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Levées (1)",
+        "vient_de": {
+          "secteur": "crochet",
+          "nom": "Le Crochet",
+          "x": 3400,
+          "y": 1500
+        },
+        "commandant": {
+          "texte": "Ordre du tour 33 bien reçu. Nous avons tenté la poterne de l'ouest et elle est refusée : les Coupe-jarrets (1) ont été repoussés dans le noir et ont perdu près de vingt hommes sur quatre-vingts. Ils sont en débandade et se rallient au Crochet. La garnison est alertée. Au contact du rempart, nous avons vu la poterne et la face ouest bien garnies : gardes de maison, arbalétriers et scorpions. Les Coupe-jarrets (2), quatre-vingts hommes frais, tiennent toujours le boyau et l'entrée du passage, que l'ennemi n'a pas repris. Les Levées (1) sont au Crochet, intactes, quatre cent cinquante hommes avec leurs échelles. Au poste du nord-ouest, les Levées (2) n'ont vu venir personne vers les dragons.",
+          "intention": "Comme vous l'avez ordonné pour ce cas, je tiens le Crochet et je garde le boyau, sans me battre dans les rues. Je repars dès que le centre ouvre une porte ou que la poterne se dégarnit.",
+          "demande": "Le boyau descend aux caves de la tour de la Main : nous y engageons-nous plutôt qu'à la poterne, et à quelle heure ?",
+          "ordres": [
+            "toute la bataille Tenir — J'exécute la consigne reçue au tour 33 pour l'imprévu : la poterne de l'ouest est gardée en force et nous sommes découverts (Coupe-jarrets (1) repoussés, un homme sur quatre tué). On n'insiste…"
+          ],
+          "ecrit_au_tour": 34
+        },
+        "releve": "4 troupes, 1012 hommes — Le Crochet, La plaine du nord ; Coupe-jarrets (1) (en déroute) ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-cav-n-33-100",
+        "course": "cav-n-33-100",
+        "remis_au_tour": 35,
+        "parti_au_tour": 33,
+        "heure_depart": "Quatrième jour, la nuit — deuxième heure de la nuit",
+        "bataille": "rhaenyra-tir",
+        "bataille_nom": "Le tir",
+        "commandant_nom": "le capitaine des Archers (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "plaine-nord",
+          "nom": "La plaine du nord",
+          "x": 3150,
+          "y": 4400
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Votre mission ne change pas. RÉPONSE À VOTRE DEMANDE (« Dégager la voûte sans sang, ou un autre chemin ») : Ne forcez pas la foule. Restez à couvert devant la porte, gardez le train et le grain, et montez au châtelet quand la voûte se libère.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-n-34-109"
+      },
+      {
+        "id": "bulle-cav-n-33-101",
+        "course": "cav-n-33-101",
+        "remis_au_tour": 35,
+        "parti_au_tour": 33,
+        "heure_depart": "Quatrième jour, la nuit — deuxième heure de la nuit",
+        "bataille": "rhaenyra-plaine-nord",
+        "bataille_nom": "Le centre",
+        "commandant_nom": "le capitaine des Hommes d'armes (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Ne vous usez plus contre la barbacane : retenez-y la garnison, assez fort pour qu'elle garde ses hommes sur les murs de l'est, pendant que la réserve force la poterne de l'ouest. Vous commandez toujours la cavalerie. — LIMITE : Pas d'assaut général sous les arbalètes ; un quart de vos hommes hors de combat, et vous rompez. — DEVANT L'IMPRÉVU : Si la barbacane cède ou si la réserve vous ouvre une porte de l'intérieur, poussez jusqu'au pont-levis de Maegor. Si la garnison sort en force, tenez le carrefour des Cuisines et faites charger la cavalerie. Si la porte tient sans que la réserve paraisse, tenez le carrefour des Cuisines jusqu'au jour. — COMPTE RENDU ATTENDU : Vos pertes, ce que vous voyez sur les murs, et tout signe de la réserve à l'intérieur : à chaque heure.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-n-34-108"
+      },
+      {
+        "id": "bulle-rap-n-34-108",
+        "course": "rap-n-34-108",
+        "remis_au_tour": 35,
+        "parti_au_tour": 34,
+        "heure_depart": "Quatrième jour, la nuit — quatrième heure de la nuit",
+        "bataille": "rhaenyra-plaine-nord",
+        "bataille_nom": "Le centre",
+        "commandant_nom": "le capitaine des Hommes d'armes (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes (1)",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "commandant": {
+          "texte": "Reçu votre ordre du tour 33, j'exécute : plus d'assaut sur la barbacane. Nous sommes tous devant elle. Les sapeurs continuent au montant de la porte, sous les pavois des Hommes d'armes (1), et le bélier attend. Les Hommes d'armes (2) et (3) font mine d'escalader les deux tours, échelles levées hors de portée. Les Hommes d'armes (4) sont en réserve derrière. Depuis le départ, nous avons perdu à peu près un homme sur huit : environ 1 490 sur 1 700. La dernière heure a coûté peu, quelques hommes. Les hommes sont en ordre et peu fatigués, le moral tient. Sur les murs, nous n'avons rien observé de précis depuis dix heures : nous supposons que la garnison de l'est est toujours là. Aucun signe de la réserve à l'intérieur. Aucun dragon ennemi en vue. Pas un cavalier dans ma bataille : je n'ai sous la main que les quatre compagnies d'hommes d'armes et les sapeurs.",
+          "intention": "Je tiens la garnison en alerte par la sape et de fausses escalades, sans assaut. Si la porte cède ou si la réserve nous ouvre, je pousse jusqu'au pont-levis de Maegor. À un quart de pertes, si la garnison sort ou si le jour vient sans nouvelles de la réserve, je me replie tenir le carrefour des Cuisines.",
+          "demande": "Votre ordre me dit de faire charger la cavalerie, mais je n'en ai aucune : dites-moi où elle est, ou envoyez-la-moi, si vous voulez qu'elle charge en cas de sortie.",
+          "ordres": [
+            "toute la bataille Saper un mur ou une porte — J'exécute l'ordre reçu au tour 34 : fixer la garnison de la barbacane sur les murs de l'est sans nous user, pendant que la réserve force la poterne de l'ouest. La sape conti…"
+          ]
+        },
+        "releve": "5 troupes, 1490 hommes — Le Donjon Rouge ; aucun ennemi en vue",
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-35-113",
+            "parti_au_tour": 35,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Changement : nous sommes en sous-nombre. Rompez devant la barbacane et allez éteindre le feu de la colline de Rhaenys, avec la cavalerie. Ensuite, investissez le Donjon par l'est et attendez : c'est un siège. — LIMITE : Ne repassez plus sous les arbalètes du château."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-34-109",
+        "course": "rap-n-34-109",
+        "remis_au_tour": 35,
+        "parti_au_tour": 34,
+        "heure_depart": "Quatrième jour, la nuit — quatrième heure de la nuit",
+        "bataille": "rhaenyra-tir",
+        "bataille_nom": "Le tir",
+        "commandant_nom": "le capitaine des Archers (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Archers (1)",
+        "vient_de": {
+          "secteur": "plaine-nord",
+          "nom": "La plaine du nord",
+          "x": 3150,
+          "y": 4400
+        },
+        "commandant": {
+          "texte": "Reçu votre réponse du tour 33, j'exécute : nous ne forçons pas la foule. Les Archers (2) sont toujours à couvert à 300 m au nord de la porte des Dragons, près du train et du grain : un peu plus de 250 hommes en ordre, dix-huit traînards revenus, flèches pleines, moral fragile mais tenus. La foule tient toujours la voûte ; aucune troupe ennemie en vue. Les Archers (1) sont toujours en déroute à Hauteborne, 240 hommes, sans chef pour les rallier.",
+          "intention": "Les Archers (2) tiennent sans tirer et sans bousculer personne, gardent le train et le grain, et montent au châtelet dès que la voûte se libère. Les Archers (1) restent à Hauteborne.",
+          "demande": null,
+          "ordres": [
+            "n2-archers-2 Tenir — J'exécute l'ordre reçu au tour 34 : rester à couvert devant la porte des Dragons sans forcer la foule, garder le train et le grain, en troupe disciplinée qui protège le quartier (ni tir, ni pillage,…",
+            "n2-archers-1 Tenir — J'exécute l'ordre reçu au tour 33 : les Archers (1) tiennent à Hauteborne sous les toits et se refont, en attendant qu'on les rallie."
+          ]
+        },
+        "releve": "2 troupes, 498 hommes — La plaine du nord, Le faubourg royal ; Archers (1) (en déroute) ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-34-110",
+        "course": "rap-n-34-110",
+        "remis_au_tour": 35,
+        "parti_au_tour": 34,
+        "heure_depart": "Quatrième jour, la nuit — quatrième heure de la nuit",
+        "bataille": "rhaenyra-cavalerie",
+        "bataille_nom": "La cavalerie",
+        "commandant_nom": "le capitaine des Chevaliers et lances (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Chevaliers et lances (1)",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "commandant": {
+          "texte": "Reçu l'ordre de marcher avec le centre et d'attaquer dès l'arrivée : j'exécute. Les Chevaliers (1) sont au Pied des échelles, au nord-est de la barbacane, 181 hommes sur 200 (dix tués, les autres hors de combat), fatigués mais en ordre, moral tenu. L'attaque n'est pas encore partie de notre côté : nous attendions le centre. Vu à l'instant : un convoi d'environ 60 hommes entré par la poterne du nord, vivres déchargés aux magasins de Maegor ; c'est le deuxième en deux tours, le château est ravitaillé. Les Chevaliers (2) guettent toujours la porte de Fer, rien n'en est sorti.",
+          "intention": "J'attaque la barbacane avec le centre : soixante démontés montent par les échelles des Frey avec lui, le reste en selle devant la barbacane pour passer la voûte dès qu'elle cède. Si le centre recule, je couvre son repli et me reforme à 350 m.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Contre-attaquer — J'exécute l'ordre reçu au tour 32 (marcher serrés avec le centre, attaquer dès l'arrivée) : nous sommes arrivés, nous attaquons la barbacane avec le centre, sous son commandement. Le…"
+          ]
+        },
+        "releve": "2 troupes, 381 hommes — Le Donjon Rouge, Le faubourg de Rosby ; 1 ennemi en vue",
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-35-114",
+            "parti_au_tour": 35,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Changement : nous sommes en sous-nombre. Quittez la barbacane et aidez le centre à éteindre le feu de la colline de Rhaenys. Ensuite, gardez les routes autour du Donjon : c'est un siège."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-34-112",
+        "course": "rap-n-34-112",
+        "remis_au_tour": 35,
+        "parti_au_tour": 34,
+        "heure_depart": "Quatrième jour, la nuit — quatrième heure de la nuit",
+        "bataille": "chef-daemon",
+        "bataille_nom": "Daemon Targaryen en personne",
+        "commandant_nom": "Daemon Targaryen",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier de Daemon Targaryen",
+        "vient_de": {
+          "secteur": "plaine-nord",
+          "nom": "La plaine du nord",
+          "x": 3150,
+          "y": 4400
+        },
+        "commandant": {
+          "texte": "Rien de neuf. Caraxès est toujours posé au poste du nord-ouest, dans la plaine du nord, avec deux blessures. Il a repris son souffle, mais ses blessures ne guériront pas : il est bon pour un vol, pas pour un combat. Mes guetteurs n'ont pas revu Vhagar depuis plus d'un jour.",
+          "intention": "Je reste en réserve au même poste. Je décollerai sur ton ordre pour porter un ordre ou couvrir de haut, loin des engins. Je ne combattrai Vhagar qu'à trois.",
+          "demande": null,
+          "ordres": [
+            "caraxes Se tenir en réserve — J'improvise, l'ordre de chasse du tour 25 étant devenu absurde : avec deux blessures, Caraxès serait abattu à la première riposte de Vhagar. Je le garde en réserve, posé au poste du nord-ou…"
+          ]
+        },
+        "releve": "1 troupe — La plaine du nord ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-35-119",
+        "course": "rap-n-35-119",
+        "remis_au_tour": 35,
+        "parti_au_tour": 35,
+        "heure_depart": "Quatrième jour, la nuit — cinquième heure de la nuit",
+        "bataille": "rhaenyra-reserve",
+        "bataille_nom": "La réserve",
+        "commandant_nom": "le capitaine des Levées (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Levées (1)",
+        "vient_de": {
+          "secteur": "crochet",
+          "nom": "Le Crochet",
+          "x": 3400,
+          "y": 1500
+        },
+        "commandant": {
+          "texte": "Ordre du tour 33 reçu : la poterne de l'ouest est refusée, gardée en force et alertée ; nos Coupe-jarrets de tête y ont perdu près de la moitié des leurs et sont rejetés en désordre dans les Rues de la poterne. J'applique votre consigne : je tiens le Crochet. Les Levées (1) sont entières et fraîches au puits du Crochet, avec leurs échelles. Les Coupe-jarrets (2), frais et de bon cœur, tiennent toujours le boyau sous l'escalier, au corps à corps, et guettent les Rues de la poterne. Sur le mur du nord, de la garde de maison, nombre incertain dans le noir. Les Levées (2) éclairent au nord-ouest, près des dragons : elles n'ont vu venir personne.",
+          "intention": "Je tiens le Crochet et le boyau sans relancer la poterne ; je rallie les Coupe-jarrets battus derrière les Levées. Si le centre ouvre une porte ou tient les cours, j'y monte d'un seul bloc.",
+          "demande": "Voulez-vous que j'entre par le boyau vers les caves de la tour de la Main, ou que je le garde seulement ?",
+          "ordres": [
+            "toute la bataille Tenir — J'exécute l'imprévu prévu par l'ordre du tour 33 : la poterne est gardée en force et nous a repoussés, donc je tiens le Crochet sans la relancer et sans me battre dans les rues. Je garde le boy…"
+          ],
+          "ecrit_au_tour": 35
+        },
+        "releve": "4 troupes, 1012 hommes — Le Crochet, La plaine du nord ; Coupe-jarrets (1) (en déroute) ; 3 ennemis en vue"
+      },
+      {
+        "id": "bulle-cav-n-35-115",
+        "course": "cav-n-35-115",
+        "remis_au_tour": 36,
+        "parti_au_tour": 35,
+        "heure_depart": "Quatrième jour, la nuit — quatrième heure de la nuit",
+        "bataille": "rhaenyra-reserve",
+        "bataille_nom": "La réserve",
+        "commandant_nom": "le capitaine des Levées (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "crochet",
+          "nom": "Le Crochet",
+          "x": 3400,
+          "y": 1500
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Changement : nous sommes en sous-nombre. Sortez du boyau et allez éteindre le feu de la Guilde des Alchimistes. Ensuite, investissez le Donjon par l'ouest, au Crochet, et attendez : c'est un siège.",
+        "trouve": true,
+        "commandant": {
+          "texte": "Reçu votre ordre du tour 35 : j'exécute. La poterne a été refusée : gardée en force, de la garde de maison sur le mur du nord, à la poterne et au-dessus du boyau, vue cette heure même. Les Coupe-jarrets (2) ont lâché le boyau devant plus fort qu'eux, 66 hommes, en ordre. Les Coupe-jarrets (1) sont en déroute, 46 sur 80, je les rallie au Crochet. Les Levées (1), 450, sont fraîches. Les Levées (2) patrouillent au nord-ouest près des dragons : rien vu venir.",
+          "intention": "Toute la réserve va éteindre le feu de la Guilde, Levées (1) aux seaux, Coupe-jarrets (2) en couverture ; puis retour au Crochet pour tenir le siège à l'ouest, sans assaut.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Éteindre un feu — J'exécute l'ordre reçu au tour 35 : sortir des abords de la poterne, éteindre le feu de la Guilde des Alchimistes avant qu'il ne gagne la ville et ne la tourne contre nous, puis reven…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-rap-n-35-116",
+        "course": "rap-n-35-116",
+        "remis_au_tour": 36,
+        "parti_au_tour": 35,
+        "heure_depart": "Quatrième jour, la nuit — cinquième heure de la nuit",
+        "bataille": "rhaenyra-plaine-nord",
+        "bataille_nom": "Le centre",
+        "commandant_nom": "le capitaine des Hommes d'armes (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes (1)",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "commandant": {
+          "texte": "Ordre du tour 34 reçu, je l'ai exécuté : la garnison est restée fixée devant la barbacane. Mes pertes depuis le début : un homme sur huit environ (près de 1 490 debout sur 1 700). Hommes fatigués, mais le moral tient. Le fait nouveau : au troisième tour de sape, les sapeurs ont ouvert le montant de la porte de la barbacane, et la brèche à côté est praticable. Je ne vois ni le détail des murs ni de dragon ennemi : mes dernières vues de la garnison ont douze heures (gardes, Garde jurée, arbalétriers, scorpions, maçons). Aucun signe de la réserve à l'intérieur pour l'instant. La cavalerie n'est pas dans ma bataille : je ne peux pas la faire charger.",
+          "intention": "J'applique votre imprévu « si la barbacane cède » sans assaut général. Une compagnie entre par la brèche sous les pavois et se loge dans la voûte et la salle des assommoirs, avec une réserve au pied de la brèche. Les deux autres compagnies gardent les murs sous la menace des échelles. Si la herse tombe, je pousse au pont-levis de Maegor. Si la brèche est balayée, je me replie au carrefour des Cuisines.",
+          "demande": "Faites savoir à la réserve que la barbacane est ouverte, pour qu'elle frappe la poterne en même temps que nous.",
+          "ordres": [
+            "toute la bataille Assaillir une porte — J'exécute l'imprévu de l'ordre du tour 34 : la sape a ouvert une brèche praticable à côté de la porte de la barbacane, la barbacane cède, je pousse. Ce n'est pas un assaut général…"
+          ]
+        },
+        "releve": "5 troupes, 1490 hommes — Le Donjon Rouge ; aucun ennemi en vue",
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-35-113",
+            "parti_au_tour": 35,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Changement : nous sommes en sous-nombre. Rompez devant la barbacane et allez éteindre le feu de la colline de Rhaenys, avec la cavalerie. Ensuite, investissez le Donjon par l'est et attendez : c'est un siège. — LIMITE : Ne repassez plus sous les arbalètes du château."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-35-117",
+        "course": "rap-n-35-117",
+        "remis_au_tour": 36,
+        "parti_au_tour": 35,
+        "heure_depart": "Quatrième jour, la nuit — cinquième heure de la nuit",
+        "bataille": "rhaenyra-tir",
+        "bataille_nom": "Le tir",
+        "commandant_nom": "le capitaine des Archers (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Archers (1)",
+        "vient_de": {
+          "secteur": "plaine-nord",
+          "nom": "La plaine du nord",
+          "x": 3150,
+          "y": 4400
+        },
+        "commandant": {
+          "texte": "Ordre du tour 34 reçu, je l'exécute. Les Archers (2) sont toujours à couvert, à 300 m devant la porte des Dragons, près du train et du grain. Ils sont en ordre, et des traînards reviennent : nous sommes environ 260 sur 300. Les flèches sont entières. La foule tient toujours la voûte ; on ne la force pas. Aucune troupe ennemie en vue. Les Archers (1) sont toujours à Hauteborne, sans chef pour les rallier.",
+          "intention": "Les Archers (2) restent en ordre et à couvert, sans tirer, et montent au châtelet dès que la voûte se libère. Les Archers (1) tiennent à Hauteborne.",
+          "demande": null,
+          "ordres": [
+            "n2-archers-2 Tenir — J'exécute l'ordre reçu au tour 34 : rester à couvert devant la porte des Dragons, en troupe disciplinée qui protège le quartier, garder le train et le grain, sans forcer la foule ; puis monter au ch…",
+            "n2-archers-1 Tenir — J'exécute l'ordre reçu au tour 33 : les Archers (1) tiennent à Hauteborne et se refont sous les toits, en attendant d'être ralliés."
+          ]
+        },
+        "releve": "2 troupes, 504 hommes — La plaine du nord, Le faubourg royal ; Archers (1) (en déroute) ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-35-118",
+        "course": "rap-n-35-118",
+        "remis_au_tour": 36,
+        "parti_au_tour": 35,
+        "heure_depart": "Quatrième jour, la nuit — cinquième heure de la nuit",
+        "bataille": "rhaenyra-cavalerie",
+        "bataille_nom": "La cavalerie",
+        "commandant_nom": "le capitaine des Chevaliers et lances (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Chevaliers et lances (1)",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "commandant": {
+          "texte": "Votre ordre du tour 32 reçu, je l'exécute. Les Chevaliers et lances (1) sont au Pied des échelles avec 181 hommes : 10 tués et une vingtaine hors de combat, surtout sous le tir des murs. Rien perdu de plus cette dernière heure. Ils sont fatigués mais en ordre. L'attaque que j'ai donnée deux fois n'est pas encore partie : ma troupe est restée à attendre le centre, que je ne vois pas d'ici. J'ai vu un convoi d'environ 60 hommes entrer par la poterne du nord et décharger des vivres aux magasins de Maegor : c'est le troisième que nous voyons. Les Chevaliers et lances (2) guettent la porte de Fer, à 300 m, avec 200 hommes frais. Rien n'en est sorti.",
+          "intention": "J'attaque la barbacane maintenant sans attendre d'appel : 60 démontés par les Échelles des Frey avec le centre, 120 en selle prêts à passer la voûte. Si rien n'a cédé à la seconde heure, je les reforme à couvert et je recommence avec le centre.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Contre-attaquer — J'exécute l'ordre reçu au tour 32 (« on attaque dès l'arrivée, sans attendre de signal ») : nous sommes arrivés depuis deux tours, nous n'attendons plus aucun appel ni trompe du centr…"
+          ]
+        },
+        "releve": "2 troupes, 381 hommes — Le Donjon Rouge, Le faubourg de Rosby ; 1 ennemi en vue",
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-35-114",
+            "parti_au_tour": 35,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Changement : nous sommes en sous-nombre. Quittez la barbacane et aidez le centre à éteindre le feu de la colline de Rhaenys. Ensuite, gardez les routes autour du Donjon : c'est un siège."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-35-120",
+        "course": "rap-n-35-120",
+        "remis_au_tour": 36,
+        "parti_au_tour": 35,
+        "heure_depart": "Quatrième jour, la nuit — cinquième heure de la nuit",
+        "bataille": "chef-daemon",
+        "bataille_nom": "Daemon Targaryen en personne",
+        "commandant_nom": "Daemon Targaryen",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier de Daemon Targaryen",
+        "vient_de": {
+          "secteur": "plaine-nord",
+          "nom": "La plaine du nord",
+          "x": 3150,
+          "y": 4400
+        },
+        "commandant": {
+          "texte": "Rien de neuf. Caraxès est toujours posé au poste du nord-ouest, dans la plaine du nord. Il porte deux blessures qui ne guériront pas et ne tiendrait pas un duel de plus ; son souffle est plein. Aucun ennemi en vue. Vhagar n'a pas été revu depuis plus d'un jour.",
+          "intention": "Je reste en réserve, prêt à porter un ordre ou à couvrir une colonne loin des engins. Une chasse, seulement à trois.",
+          "demande": null,
+          "ordres": [
+            "caraxes Se tenir en réserve — J'improvise : l'ordre de chasse du tour 25 est devenu absurde (Caraxès a deux blessures, une de plus l'abat ; Vhagar perdu depuis plus d'un jour). Garder Caraxès en réserve au poste du nord…"
+          ]
+        },
+        "releve": "1 troupe — La plaine du nord ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-cav-n-35-113",
+        "course": "cav-n-35-113",
+        "remis_au_tour": 37,
+        "parti_au_tour": 35,
+        "heure_depart": "Quatrième jour, la nuit — quatrième heure de la nuit",
+        "bataille": "rhaenyra-plaine-nord",
+        "bataille_nom": "Le centre",
+        "commandant_nom": "le capitaine des Hommes d'armes (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Changement : nous sommes en sous-nombre. Rompez devant la barbacane et allez éteindre le feu de la colline de Rhaenys, avec la cavalerie. Ensuite, investissez le Donjon par l'est et attendez : c'est un siège. — LIMITE : Ne repassez plus sous les arbalètes du château.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-n-36-121"
+      },
+      {
+        "id": "bulle-cav-n-35-114",
+        "course": "cav-n-35-114",
+        "remis_au_tour": 37,
+        "parti_au_tour": 35,
+        "heure_depart": "Quatrième jour, la nuit — quatrième heure de la nuit",
+        "bataille": "rhaenyra-cavalerie",
+        "bataille_nom": "La cavalerie",
+        "commandant_nom": "le capitaine des Chevaliers et lances (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Changement : nous sommes en sous-nombre. Quittez la barbacane et aidez le centre à éteindre le feu de la colline de Rhaenys. Ensuite, gardez les routes autour du Donjon : c'est un siège.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-n-36-123"
+      },
+      {
+        "id": "bulle-rap-n-36-121",
+        "course": "rap-n-36-121",
+        "remis_au_tour": 37,
+        "parti_au_tour": 36,
+        "heure_depart": "Quatrième jour, la nuit — sixième heure de la nuit",
+        "bataille": "rhaenyra-plaine-nord",
+        "bataille_nom": "Le centre",
+        "commandant_nom": "le capitaine des Hommes d'armes (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes (1)",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "commandant": {
+          "texte": "Reçu votre ordre de rompre et d'éteindre le feu de Rhaenys : j'exécute. Avant de rompre, nous avions ouvert une brèche praticable à côté de la porte de la barbacane, au troisième tour de sape. Je l'abandonne sur votre ordre ; leurs maçons vont sans doute la refermer. Les pertes restent légères : HdA1 384, HdA2 282, HdA3 348, HdA4 378, sapeurs 98, environ 1 490 hommes debout. Les hommes sont en ordre, fatigués mais pas ébranlés. Aucun dragon vu depuis près de deux jours. La garnison de l'est n'est plus en vue depuis dix-huit heures. Aucun signe de la réserve à l'intérieur. Je n'ai pas de cavalerie dans ma bataille : je ne peux pas la mener au feu.",
+          "intention": "Le gros marche sur la colline de Rhaenys pour faire la chaîne et la part du feu. HdA4 reste devant la barbacane, hors de portée, pour garder l'est investi. Le feu tenu, tout le monde revient s'y établir en siège, sans repasser sous les arbalètes.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Éteindre un feu — J'exécute l'ordre reçu au tour 36 (parti au tour 35) : rompre devant la barbacane et éteindre le feu de la colline de Rhaenys, pour sauver le quartier et regagner les habitants. Le si…",
+            "n2-hommes-d-armes-4 Tenir — Exception que je décide : la compagnie la plus fraîche reste devant le château pour que l'est demeure investi pendant que le reste éteint le feu. Elle couvre le décrochage et empêche une sort…"
+          ]
+        },
+        "releve": "5 troupes, 1490 hommes — Le Donjon Rouge ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-36-122",
+        "course": "rap-n-36-122",
+        "remis_au_tour": 37,
+        "parti_au_tour": 36,
+        "heure_depart": "Quatrième jour, la nuit — sixième heure de la nuit",
+        "bataille": "rhaenyra-tir",
+        "bataille_nom": "Le tir",
+        "commandant_nom": "le capitaine des Archers (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Archers (1)",
+        "vient_de": {
+          "secteur": "plaine-nord",
+          "nom": "La plaine du nord",
+          "x": 3150,
+          "y": 4400
+        },
+        "commandant": {
+          "texte": "Ordre du tour 34 reçu, je l'exécute. Les Archers (2) sont toujours à couvert à 300 m au nord de la porte des Dragons, près du train et du grain. Ils sont 270, en ordre, frais, mais le moral reste bas ; ils ont toutes leurs flèches. La foule tient toujours la voûte, et aucun soldat ennemi n'est en vue. Nous n'avons perdu personne et des traînards reviennent. Les Archers (1) sont toujours en déroute à Hauteborne, 240 hommes.",
+          "intention": "Rester disciplinés et à couvert devant la porte sans toucher à la foule, puis monter au châtelet dès que la voûte se libère.",
+          "demande": null,
+          "ordres": [
+            "n2-archers-2 Tenir — J'exécute l'ordre reçu au tour 34 : rester à couvert devant la porte des Dragons, garder le train et le grain, ne pas forcer la foule. Troupe disciplinée qui protège le quartier, sans tir ni pillage…",
+            "n2-archers-1 Tenir — J'exécute l'ordre reçu au tour 33 : les Archers (1) tiennent à Hauteborne et se refont sous les toits, en attendant d'être ralliés."
+          ]
+        },
+        "releve": "2 troupes, 510 hommes — La plaine du nord, Le faubourg royal ; Archers (1) (en déroute) ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-36-123",
+        "course": "rap-n-36-123",
+        "remis_au_tour": 37,
+        "parti_au_tour": 36,
+        "heure_depart": "Quatrième jour, la nuit — sixième heure de la nuit",
+        "bataille": "rhaenyra-cavalerie",
+        "bataille_nom": "La cavalerie",
+        "commandant_nom": "le capitaine des Chevaliers et lances (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Chevaliers et lances (1)",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220
+        },
+        "commandant": {
+          "texte": "Reçu votre ordre du siège, j'exécute. Les (1) étaient au Pied des échelles devant la barbacane : 181 hommes, un sur dix perdu sous le tir des murs, fatigués mais en ordre. L'assaut du centre n'est jamais parti de notre côté. Un convoi d'une soixantaine d'hommes vient encore d'entrer par la poterne du nord et a déchargé aux magasins de Maegor : c'est le quatrième que nous voyons. Les (2) guettent toujours la porte de Fer, à 300 m, au complet et frais ; rien n'en est sorti.",
+          "intention": "Les (1) décrochent et vont au feu de la colline de Rhaenys, démontés pour aider le centre. Le feu maîtrisé, ils coupent les rues de la poterne pour arrêter les convois. Les (2) restent devant la porte de Fer.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Se porter à — J'exécute l'ordre de la reine (parti au tour 35) : nous sommes en sous-nombre, on quitte la barbacane et on va aider le centre à éteindre le feu de la colline de Rhaenys. Aucun verbe « ét…"
+          ]
+        },
+        "releve": "2 troupes, 381 hommes — Le Donjon Rouge, Le faubourg de Rosby ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-36-124",
+        "course": "rap-n-36-124",
+        "remis_au_tour": 37,
+        "parti_au_tour": 36,
+        "heure_depart": "Quatrième jour, la nuit — sixième heure de la nuit",
+        "bataille": "rhaenyra-reserve",
+        "bataille_nom": "La réserve",
+        "commandant_nom": "le capitaine des Levées (1)",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Levées (1)",
+        "vient_de": {
+          "secteur": "guilde",
+          "nom": "La Guilde des Alchimistes",
+          "x": 2850,
+          "y": 1900
+        },
+        "commandant": {
+          "texte": "Ordre du tour 35 reçu, j'exécute. Levées (1) font la chaîne au feu de la Guilde des Alchimistes, environ 400 hommes en ordre, une vingtaine de morts depuis le début. Coupe-jarrets (2), une soixantaine, couvrent la Guilde côté château. Coupe-jarrets (1) ont été repoussés de la poterne et sont en déroute dans les Rues de la poterne : il en reste moins de cinquante, très ébranlés ; je les ramène au Crochet. Rien ne bouge chez l'ennemi que nous voyions ; il y a six heures, de la garde de maison tenait la poterne, le mur du nord et l'escalier du boyau. Levées (2) patrouillent toujours au sud des dragons : elles n'ont vu personne venir.",
+          "intention": "Finir d'éteindre la Guilde, puis porter toute la réserve au Crochet et y tenir le siège face à la poterne, sans assaut.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Éteindre un feu — J'exécute l'ordre du tour 35 : finir d'éteindre le feu de la Guilde des Alchimistes pour sauver le quartier et gagner sa faveur, puis investir le Donjon par l'ouest au Crochet pour un…",
+            "n2-coupe-jarrets-1 Se replier — J'improvise : Coupe-jarrets (1) sont en déroute dans les Rues de la poterne, sous les murs. Les ramener au Crochet, hors de vue des remparts, pour qu'ils s'y rallient et y gardent les éch…"
+          ]
+        },
+        "releve": "4 troupes, 960 hommes — La Guilde des Alchimistes, La plaine du nord, Le Crochet ; Coupe-jarrets (1) (en déroute) ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-36-125",
+        "course": "rap-n-36-125",
+        "remis_au_tour": 37,
+        "parti_au_tour": 36,
+        "heure_depart": "Quatrième jour, la nuit — sixième heure de la nuit",
+        "bataille": "chef-daemon",
+        "bataille_nom": "Daemon Targaryen en personne",
+        "commandant_nom": "Daemon Targaryen",
+        "arrive_a": {
+          "secteur": "rempart-levant",
+          "nom": "Le rempart du levant",
+          "x": 3850,
+          "y": 2550
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier de Daemon Targaryen",
+        "vient_de": {
+          "secteur": "plaine-nord",
+          "nom": "La plaine du nord",
+          "x": 3150,
+          "y": 4400
+        },
+        "commandant": {
+          "texte": "Toujours au poste du nord-ouest, sur la plaine du nord. Caraxès porte deux blessures, qui ne guérissent pas : une de plus et il tombe. Il est reposé, son souffle est plein mais réduit. Rien vu de Vhagar depuis plus d'un jour. Rien d'ennemi autour du poste. Aucun ordre neuf depuis celui de la chasse.",
+          "intention": "Je reste posé en réserve, gardé. Je décolle avec un dragon ami ou sur votre ordre, pour porter un ordre ou couvrir loin des engins, ou pour une chasse à trois seulement.",
+          "demande": null,
+          "ordres": [
+            "caraxes Se tenir en réserve — J'improvise, faute d'ordre exécutable : la chasse reçue au tour 25 est devenue absurde (Caraxès a deux blessures, une de plus l'abat ; Vhagar perdu depuis 34 h). Garder Caraxès en vie et pr…"
+          ]
+        },
+        "releve": "1 troupe — La plaine du nord ; aucun ennemi en vue"
+      }
+    ],
+    "attendus": {
+      "les_miens": [],
+      "des_batailles": [
+        {
+          "bataille": "rhaenyra-plaine-nord",
+          "nom": "Le centre",
+          "commandant": "le capitaine des Hommes d'armes (1)",
+          "dernier_rapport_au_tour": 37,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": "rap-n-37-126",
+          "parti_au_tour": 37,
+          "attendu_au_tour": 38,
+          "silence_tours": 0,
+          "etat": "en route"
+        },
+        {
+          "bataille": "rhaenyra-tir",
+          "nom": "Le tir",
+          "commandant": "le capitaine des Archers (1)",
+          "dernier_rapport_au_tour": 36,
+          "sans_rapport_depuis_tours": 1,
+          "cavalier": "rap-n-37-127",
+          "parti_au_tour": 37,
+          "attendu_au_tour": 38,
+          "silence_tours": 0,
+          "etat": "en route"
+        },
+        {
+          "bataille": "rhaenyra-cavalerie",
+          "nom": "La cavalerie",
+          "commandant": "le capitaine des Chevaliers et lances (1)",
+          "dernier_rapport_au_tour": 37,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": "rap-n-37-128",
+          "parti_au_tour": 37,
+          "attendu_au_tour": 38,
+          "silence_tours": 0,
+          "etat": "en route"
+        },
+        {
+          "bataille": "rhaenyra-reserve",
+          "nom": "La réserve",
+          "commandant": "le capitaine des Levées (1)",
+          "dernier_rapport_au_tour": 36,
+          "sans_rapport_depuis_tours": 1,
+          "cavalier": "rap-n-37-129",
+          "parti_au_tour": 37,
+          "attendu_au_tour": 38,
+          "silence_tours": 0,
+          "etat": "en route"
+        },
+        {
+          "bataille": "chef-daemon",
+          "nom": "Daemon Targaryen en personne",
+          "commandant": "Daemon Targaryen",
+          "dernier_rapport_au_tour": 36,
+          "sans_rapport_depuis_tours": 1,
+          "cavalier": "rap-n-37-130",
+          "parti_au_tour": 37,
+          "attendu_au_tour": 38,
+          "silence_tours": 0,
+          "etat": "en route"
+        }
+      ]
+    },
+    "batailles": [
+      {
+        "id": "rhaenyra-plaine-nord",
+        "nom": "Le centre",
+        "chef": "le capitaine des Hommes d'armes (1)",
+        "rapport_du_tour": 37,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "rhaenyra-tir",
+        "nom": "Le tir",
+        "chef": "le capitaine des Archers (1)",
+        "rapport_du_tour": 36,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "rhaenyra-cavalerie",
+        "nom": "La cavalerie",
+        "chef": "le capitaine des Chevaliers et lances (1)",
+        "rapport_du_tour": 37,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "rhaenyra-reserve",
+        "nom": "La réserve",
+        "chef": "le capitaine des Levées (1)",
+        "rapport_du_tour": 36,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "chef-daemon",
+        "nom": "Daemon Targaryen en personne",
+        "chef": "Daemon Targaryen",
+        "rapport_du_tour": 36,
+        "cavalier_en_route": true
+      }
+    ]
+  },
+  "messagers": [],
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "boyau",
+        "nom": "Le boyau",
+        "genre": "passage",
+        "x": 3358,
+        "y": 1137
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  },
+  "vivres": {
+    "_": "Vos vivres. Une ration nourrit un homme un jour ; le compte se fait à chaque aube. Une troupe qui ne mange pas perd du moral.",
+    "besoin_par_jour": 2880,
+    "dans_l_enceinte": 0,
+    "hors_de_l_enceinte": 2880,
+    "reserve_du_donjon": null,
+    "enceinte_coupee": null,
+    "quartiers_tenus": 1,
+    "part_gratuite_par_jour": 300,
+    "magasins": 0,
+    "rations_des_trains": 14400,
+    "jours_dans_l_enceinte": null,
+    "jours_hors_de_l_enceinte": 5,
+    "affamees": []
+  }
+}

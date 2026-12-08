@@ -2,6 +2,7 @@
 // (outils/selection-serveur.mjs) : même catalogue, mêmes prix, mêmes refus des deux côtés.
 // Module ES sans dépendance, comme page/geo.js.
 import { dansPolygone, dansContour } from './geo.js';
+import { SUJETS } from './reconnaissance-regles.js';
 
 export const FAMILLES = [
   { id: 'troupes', nom: 'Troupes' },
@@ -9,9 +10,10 @@ export const FAMILLES = [
   { id: 'soutiens', nom: 'Soutiens' },
   { id: 'bateaux', nom: 'Bateaux' },
   { id: 'dragons', nom: 'Dragons' },
+  { id: 'reco', nom: 'Reconnaissance' },
   { id: 'atouts', nom: 'Atouts' },
 ];
-// famille de donnees/types-pions-v2.json → onglet de la page
+// famille de donnees/types-pions.json → onglet de la page
 const ONGLET = { troupes: 'troupes', defenses: 'engins', engins: 'engins', soutiens: 'soutiens', navires: 'bateaux' };
 const UNITES = { nef: 'nefs', engin: 'engins', charge: 'charges', niveau: 'niveaux' };
 
@@ -24,10 +26,10 @@ export function catalogueDuCamp(types, catalogue, index, camp) {
   for (const p of index.pions) if (p.camp === camp) { if (p.type && !dessin.has(p.type)) dessin.set(p.type, p.fichier); dessin.set(p.id, p.fichier); }
   const entrees = [];
   for (const [fam, liste] of Object.entries(types)) {
-    const onglet = ONGLET[fam];
-    if (!onglet) continue;
+    if (!ONGLET[fam]) continue;
     for (const [id, t] of Object.entries(liste)) {
       if (id === '_' || !t.camps?.includes(camp)) continue;
+      const onglet = t.reco ? 'reco' : ONGLET[fam];      // les pièces de reconnaissance ont leur onglet
       const clePrix = Object.keys(t).find((k) => k.startsWith('prix_par_'));
       const u = clePrix ? clePrix.slice(9) : null;
       const unite = u ? { nom: u, pluriel: UNITES[u] || u + 's', min: t[`${UNITES[u]}_min`] ?? 1, max: t[`${UNITES[u]}_max`] ?? 99, defaut: t[`${UNITES[u]}_type`] ?? 1 } : null;
@@ -35,7 +37,9 @@ export function catalogueDuCamp(types, catalogue, index, camp) {
       entrees.push({
         ref: id, famille: onglet, nom: t.nom, dessin: dessin.get(id) || dessin.get(`${camp}:${id}`) || null,
         mode: t.sans_pion ? 'sans-pion' : t.attache ? 'attache' : 'pion',
-        sol: t.sans_pion || t.attache ? null : bateau ? 'eau' : 'terre',
+        sol: t.sans_pion || t.attache ? null : t.reco ? 'tout' : bateau ? 'eau' : 'terre',
+        // reconnaissance : eclaireur · piquet (se posent) · espion · chasseur (prennent un sujet). `partout` : se pose hors de sa zone.
+        reco: t.reco || null, partout: !!t.partout, gratuits: t.gratuits || 0, exemplaires_max: t.exemplaires_max ?? null, monte: !!t.monte,
         unite, prix_unitaire: clePrix ? t[clePrix] : t.prix, unique: !!t.unique,
         effectif: fam === 'troupes' ? t.effectif_type : t.effectif_type ?? null,
         servants_par_engin: t.servants_par_engin ?? null,
@@ -63,7 +67,21 @@ export function catalogueDuCamp(types, catalogue, index, camp) {
 export const quantiteDe = (e, q) => (e.unite ? Math.max(e.unite.min, Math.min(e.unite.max, Math.round(Number(q) || e.unite.defaut))) : 1);
 export const prixDe = (e, q) => e.prix_unitaire * quantiteDe(e, q);
 export const texteprix = (p) => `${String(Math.round(p * 10) / 10).replace('.', ',')} pt${p >= 2 ? 's' : ''}`;
-export const coutDe = (unites, entrees) => unites.reduce((s, u) => s + (entrees.get(u.ref) ? prixDe(entrees.get(u.ref), u.quantite) : 0), 0);
+// Le prix de chaque unité DANS une composition : les `gratuits` premiers exemplaires d'une entrée ne coûtent rien. → Map id → prix
+export function prixDesUnites(unites, entrees) {
+  const vus = new Map(), prix = new Map();
+  for (const u of unites) {
+    const e = entrees.get(u.ref);
+    if (!e) { prix.set(u.id, 0); continue; }
+    const n = (vus.get(u.ref) || 0) + 1;
+    vus.set(u.ref, n);
+    prix.set(u.id, n <= (e.gratuits || 0) ? 0 : prixDe(e, u.quantite));
+  }
+  return prix;
+}
+export const coutDe = (unites, entrees) => [...prixDesUnites(unites, entrees).values()].reduce((s, p) => s + p, 0);
+// Ce qu'un exemplaire de plus coûterait.
+export const prixDuSuivant = (e, q, unites) => (unites.filter((u) => u.ref === e.ref).length < (e.gratuits || 0) ? 0 : prixDe(e, q));
 
 // Ce qu'une unité pèse à bord, et ce qu'une nef emporte.
 export const hommesDe = (e, q) => (e.effectif != null ? e.effectif : e.servants_par_engin ? e.servants_par_engin * quantiteDe(e, q) : 0);
@@ -83,8 +101,10 @@ export function refusDePose(e, x, y, zones) {
   if (e.mode !== 'pion') return e.mode === 'attache' ? 'Se pose sur une troupe, pas sur le terrain.' : 'Ne se pose pas sur la carte.';
   const b = zones.emprise;
   if (x < b[0] || x > b[2] || y < b[1] || y > b[3]) return 'Hors de la carte de jeu.';
-  if (!dansZone(zones, x, y)) return zones.role === 'defenseur' ? `Hors de votre zone : la ville et ${zones.bande_m} m autour des murs.` : `Trop près des murs : votre zone commence à ${zones.bande_m} m de l'enceinte.`;
+  if (!e.partout && !dansZone(zones, x, y)) return zones.role === 'defenseur' ? `Hors de votre zone : la ville et ${zones.bande_m} m autour des murs.` : `Trop près des murs : votre zone commence à ${zones.attaquant_m ?? zones.bande_m} m de l'enceinte.`;
   const eau = surEau(zones, x, y);
+  if (e.famille === 'dragons' && eau) return 'Un dragon ne se pose pas sur l’eau : posez-le sur la terre ferme.';
+  if (e.reco) return null;      // éclaireurs et piquets vont à pied comme en barque
   if (e.sol === 'eau' && !eau) return 'Un bateau ne se pose que sur l\'eau.';
   if (e.sol === 'terre' && eau) return 'Une troupe ne se pose que sur la terre ferme (ou à bord d\'une nef).';
   return null;
@@ -125,7 +145,9 @@ export function verifier(unites, { entrees, zones, budget }) {
     if (!e) { erreurs.push(`${u.ref} : ce camp ne peut pas l'acheter.`); continue; }
     vus.set(u.ref, (vus.get(u.ref) || 0) + 1);
     if (e.unite && u.quantite !== quantiteDe(e, u.quantite)) erreurs.push(`${e.nom} : entre ${e.unite.min} et ${e.unite.max} ${e.unite.pluriel}.`);
+    if (e.reco === 'espion' || e.reco === 'chasseur') { if (!SUJETS.some((x) => x.id === u.sujet)) erreurs.push(`${e.nom} : il lui faut un sujet.`); }
     if (e.mode === 'sans-pion') continue;
+    if (e.reco && (u.a_bord_de || u.attache_a)) { erreurs.push(`${e.nom} : se pose sur la carte.`); continue; }
     if (e.mode === 'attache') {
       const c = parId.get(u.attache_a);
       const r = c ? refusDAttacher(e, c, unites, entrees, u.id) : 'Doit être posé sur une troupe.';
@@ -143,6 +165,7 @@ export function verifier(unites, { entrees, zones, budget }) {
     if (r) erreurs.push(`${e.nom} : ${r}`);
   }
   for (const [ref, n] of vus) if (n > 1 && entrees.get(ref).unique) erreurs.push(`${entrees.get(ref).nom} : un seul.`);
+  for (const [ref, n] of vus) { const e = entrees.get(ref); if (e.exemplaires_max && n > e.exemplaires_max) erreurs.push(`${e.nom} : ${e.exemplaires_max} au plus.`); }
   for (const e of entrees.values()) if (e.obligatoire && !vus.has(e.ref)) erreurs.push(`${e.nom} doit être de la partie.`);
   const cout = coutDe(unites, entrees);
   if (cout > budget + 1e-9) erreurs.push(`Budget dépassé : ${texteprix(cout)} pour ${budget}.`);

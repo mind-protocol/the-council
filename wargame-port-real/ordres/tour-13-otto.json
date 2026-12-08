@@ -4,126 +4,376 @@
   "echelle": "ville",
   "tour": 13,
   "phase": "assaut",
-  "moment": "Deuxième jour, dixième heure",
+  "moment": "Deuxième jour, septième heure du jour — accalmie de trois heures",
   "joueur": "otto",
   "joueur_nom": "Ser Otto Hightower",
   "camp": "verts",
   "rendu_par": "ia",
-  "rendu_le": "2026-12-04T18:49:40.518Z",
+  "rendu_le": "2026-12-08T15:18:47.564Z",
   "avertissements": [],
   "signaux": [],
+  "plis": [],
   "ordres": [
     {
       "rang": 1,
       "unite": {
-        "id": "v-guet-fer",
-        "nom": "Guet de la porte de Fer",
-        "type": "manteaux-d-or",
+        "id": "reserve-hommes-d-armes",
+        "nom": "Hommes d'armes",
+        "type": "hommes-d-armes",
         "categorie": "colonne",
-        "commandant": "un capitaine de porte",
+        "commandant": "",
         "position": {
-          "x": 4440,
-          "y": 1992,
-          "dans_les_murs": false,
+          "x": 2291,
+          "y": 1350,
+          "dans_les_murs": true,
           "secteur": {
-            "id": "porte-fer",
-            "nom": "La porte de Fer"
+            "id": "rue-acier",
+            "nom": "La rue d'Acier"
           },
           "repere": {
-            "nom": "La porte de Fer",
-            "distance_m": 0,
-            "distance_texte": "0 m",
-            "direction": null
+            "nom": "La place des Charbons",
+            "id": "place-charbons",
+            "distance_m": 76,
+            "distance_texte": "80 m",
+            "direction": "à l'ouest"
           },
-          "texte": "La porte de Fer — La porte de Fer"
+          "texte": "La rue d'Acier — 80 m à l'ouest de : La place des Charbons"
         }
       },
       "verbe": {
-        "id": "tenir-rempart",
-        "libelle": "Tenir un rempart",
-        "libre": false,
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
         "lourd": false
       },
       "lieu": {
-        "x": 4440,
-        "y": 1992,
-        "dans_les_murs": false,
+        "x": 2196,
+        "y": 1260,
+        "dans_les_murs": true,
         "secteur": {
-          "id": "porte-fer",
-          "nom": "La porte de Fer"
+          "id": "rue-acier",
+          "nom": "La rue d'Acier"
         },
         "repere": {
-          "nom": "La porte de Fer",
+          "nom": "Le carrefour des Trempes",
+          "id": "carrefour-trempes",
           "distance_m": 0,
           "distance_texte": "0 m",
           "direction": null
         },
-        "texte": "La porte de Fer — La porte de Fer"
+        "texte": "La rue d'Acier — Le carrefour des Trempes"
       },
       "cible": null,
       "axe": null,
+      "formation": null,
       "quand": "immédiatement",
-      "but": "Consigne pour la fin de la trêve (crépuscule, sauf prolongation criée du château). Tant que la bannière blanche flotte : tenir la porte fermée, continuer d'éteindre les foyers, ne provoquer personne, mais rappeler tout le monde sur le rempart avant le crépuscule. Après la trêve : repousser échelles et bélier tant qu'il n'y a que des hommes. Je ne veux pas que deux cents manteaux d'or brûlent pour une porte : ils me servent davantage vivants aux barricades du château.",
-      "condition": "Si un dragon vient franchement sur la porte après la trêve : laisser les scorpions tirer leur salve, puis quitter le rempart avant le feu et se replier en ordre par le chemin de ronde et les rues du sud vers les barricades de l'est du château (ser Gwayne), herse baissée et vantaux barrés derrière soi. Ne pas se rendre, ne pas passer par la ville basse. Bannière rouge sur la porte si l'ennemi y prend pied.",
+      "but": "Votre mission du tour 11 tient : barrer la route de la grande place et du château face à la porte du Roi, sur la ligne Enclume, Trempes, place des Charbons, derrière la barricade des maçons. Le Guet (2) et les Piquiers (1) sont à vous. Je vous rattache aussi la milice (1), qui se repose à la place des Charbons : gardez-la en seconde ligne, à couvert, sans l'engager tant qu'elle est ébranlée. Fait à régler pendant l'accalmie : le quartier de la Vieille Porte est à 3 contre nous. Les seaux y donnent du grain (« Distribuer du grain ») une fois, ce tour, sans réquisition. Le quartier de la porte du Roi est en colère contre les Noirs : n'y faites rien qui la retourne, et si le feu reprend vers nos rues, les seaux éteignent avant tout. Il faut durer : chaque heure gagnée rapproche les secours.",
+      "condition": "Si l'ennemi passe les cendres en force : décrochez en ordre sur la grande place et barrez-la ; si elle tombe, repliez-vous sur le Donjon Rouge par la colline d'Aegon, où la Seconde porte vous sera ouverte. Si les dragons ennemis frappent la ligne : à couvert dans les maisons et derrière la barricade, seule la batterie mobile tire, on ne se disperse pas. Si la batterie (2), fixe, est menacée par le feu ou par l'ennemi : ses servants l'abandonnent après avoir démonté ce qu'ils peuvent, mieux vaut un engin perdu que douze hommes. Si une foule se lève à la Vieille Porte : on ne la charge pas, on recule aux Tonnelles et on redonne du grain.",
+      "suite": null,
+      "arret": "Ne pas sortir des murs, ne pas entrer dans les cendres de la porte du Roi pour poursuivre. Ne pas reculer au-delà de la grande place sans que la ligne soit tournée ou enfoncée. Aucune réquisition, aucune violence contre les habitants. Les seaux ne quittent pas la Vieille Porte.",
+      "roles": "",
+      "message": {
+        "mission": "Votre mission du tour 11 tient : barrer la route de la grande place et du château face à la porte du Roi, sur la ligne Enclume, Trempes, place des Charbons, derrière la barricade des maçons. Le Guet (2) et les Piquiers (1) sont à vous. Je vous rattache aussi la milice (1), qui se repose à la place des Charbons : gardez-la en seconde ligne, à couvert, sans l'engager tant qu'elle est ébranlée. Fait à régler pendant l'accalmie : le quartier de la Vieille Porte est à 3 contre nous. Les seaux y donnent du grain (« Distribuer du grain ») une fois, ce tour, sans réquisition. Le quartier de la porte du Roi est en colère contre les Noirs : n'y faites rien qui la retourne, et si le feu reprend vers nos rues, les seaux éteignent avant tout. Il faut durer : chaque heure gagnée rapproche les secours.",
+        "limite": "Ne pas sortir des murs, ne pas entrer dans les cendres de la porte du Roi pour poursuivre. Ne pas reculer au-delà de la grande place sans que la ligne soit tournée ou enfoncée. Aucune réquisition, aucune violence contre les habitants. Les seaux ne quittent pas la Vieille Porte.",
+        "imprevu": "Si l'ennemi passe les cendres en force : décrochez en ordre sur la grande place et barrez-la ; si elle tombe, repliez-vous sur le Donjon Rouge par la colline d'Aegon, où la Seconde porte vous sera ouverte. Si les dragons ennemis frappent la ligne : à couvert dans les maisons et derrière la barricade, seule la batterie mobile tire, on ne se disperse pas. Si la batterie (2), fixe, est menacée par le feu ou par l'ennemi : ses servants l'abandonnent après avoir démonté ce qu'ils peuvent, mieux vaut un engin perdu que douze hommes. Si une foule se lève à la Vieille Porte : on ne la charge pas, on recule aux Tonnelles et on redonne du grain.",
+        "compte_rendu": "À la fin de l'accalmie : où est la ligne, qui l'a rejointe, l'état de la barricade, la colère de la Vieille Porte après le grain, et ce que fait l'ennemi aux baraques du gué (dragons, trébuchet, bannières). Puis aussitôt si l'ennemi passe le feu."
+      },
+      "bataille": {
+        "id": "otto-la-reserve-de-la-grande-place",
+        "nom": "La réserve de la grande place",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "reserve-hommes-d-armes",
+            "nom": "Hommes d'armes"
+          },
+          {
+            "id": "reserve-scorpions",
+            "nom": "Batterie de scorpions mobile"
+          },
+          {
+            "id": "fer-guet",
+            "nom": "Manteaux d'or (Guet) (2)"
+          },
+          {
+            "id": "gadoue-macons",
+            "nom": "Maçons et charpentiers (2)"
+          },
+          {
+            "id": "gadoue-piques",
+            "nom": "Piquiers (1)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "reserve-seaux",
+            "nom": "Compagnie du guet et des seaux"
+          },
+          {
+            "id": "reserve-milice",
+            "nom": "Milice urbaine (2)"
+          },
+          {
+            "id": "gadoue-scorpions",
+            "nom": "Batterie de scorpions (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
       "transmission": null,
       "porte_ordre": null
     },
     {
       "rang": 2,
       "unite": {
-        "id": "v-scorpions-fer",
-        "nom": "Scorpions de la porte de Fer",
-        "type": "batterie-de-scorpions",
-        "categorie": "defense",
+        "id": "dr-garde-a",
+        "nom": "Garde de maison (1)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 4440,
-          "y": 1992,
-          "dans_les_murs": false,
+          "x": 3735,
+          "y": 1286,
+          "dans_les_murs": true,
           "secteur": {
-            "id": "porte-fer",
-            "nom": "La porte de Fer"
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
           },
           "repere": {
-            "nom": "La porte de Fer",
-            "distance_m": 0,
-            "distance_texte": "0 m",
-            "direction": null
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "à l'ouest"
           },
-          "texte": "La porte de Fer — La porte de Fer"
+          "texte": "Le Donjon Rouge — 80 m à l'ouest de : Le sommet d'Aegon"
         }
       },
       "verbe": {
-        "id": "retenir-tir",
-        "libelle": "Retenir le tir jusqu'au signal",
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Profitez de l'accalmie pour finir de fermer le château. D'abord Le boyau, muré pour de bon ; puis la Seconde porte barricadée. Les chasseurs de dragons, à présent dans La grande cour, y restent cachés près de Vhagar : c'est là qu'un dragon ennemi viendrait chercher le roi ou le prince. Garnissez le Premier bout de mur et la Tour du sud-est avec une partie de la Garde de maison (1), la Voûte de la barbacane et la Herse restant tenues. Les quarante hommes de la Garde de maison (2) à l'Escalier des caves et Ses caves suivent lord Larys, qui fouille ce tour toutes les caves et passages, y compris ceux qu'on ne connaît pas : là où il trouve un débouché ouvert, ils le gardent et les maçons le murent après le boyau.",
+      "condition": "Si l'ennemi paraît par une cave ou devant la Poterne de l'ouest : la garde jurée et la Garde Royale (2) tiennent, la Garde de maison (2) descend les appuyer, et on me prévient à la tour de la Main. Si un dragon ennemi passe au-dessus du château : tout le monde sous la pierre, seule la batterie tire ; s'il se pose dans La grande cour, les chasseurs tirent. Si la réserve de la ville reflue par la colline d'Aegon : ouvrez-lui la Seconde porte et recueillez-la dans Les cours.",
+      "suite": null,
+      "arret": "Personne ne sort du château. Ne dégarnissez ni Maegor, ni le Pont-levis de Maegor, ni la Porte ferrée. Aucun mur ne reste vide du côté de la ville.",
+      "roles": "",
+      "message": {
+        "mission": "Profitez de l'accalmie pour finir de fermer le château. D'abord Le boyau, muré pour de bon ; puis la Seconde porte barricadée. Les chasseurs de dragons, à présent dans La grande cour, y restent cachés près de Vhagar : c'est là qu'un dragon ennemi viendrait chercher le roi ou le prince. Garnissez le Premier bout de mur et la Tour du sud-est avec une partie de la Garde de maison (1), la Voûte de la barbacane et la Herse restant tenues. Les quarante hommes de la Garde de maison (2) à l'Escalier des caves et Ses caves suivent lord Larys, qui fouille ce tour toutes les caves et passages, y compris ceux qu'on ne connaît pas : là où il trouve un débouché ouvert, ils le gardent et les maçons le murent après le boyau.",
+        "limite": "Personne ne sort du château. Ne dégarnissez ni Maegor, ni le Pont-levis de Maegor, ni la Porte ferrée. Aucun mur ne reste vide du côté de la ville.",
+        "imprevu": "Si l'ennemi paraît par une cave ou devant la Poterne de l'ouest : la garde jurée et la Garde Royale (2) tiennent, la Garde de maison (2) descend les appuyer, et on me prévient à la tour de la Main. Si un dragon ennemi passe au-dessus du château : tout le monde sous la pierre, seule la batterie tire ; s'il se pose dans La grande cour, les chasseurs tirent. Si la réserve de la ville reflue par la colline d'Aegon : ouvrez-lui la Seconde porte et recueillez-la dans Les cours.",
+        "compte_rendu": "Dès que le boyau est muré, et ce que lord Larys a trouvé sous le château. Puis qui tient le Premier bout de mur et la Tour du sud-est, et aussitôt à la moindre alerte."
+      },
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dr-garde-a",
+            "nom": "Garde de maison (1)"
+          },
+          {
+            "id": "dr-garde-b",
+            "nom": "Garde de maison (2)"
+          },
+          {
+            "id": "dr-juree",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "dr-garde-royale-1",
+            "nom": "Garde Royale et escorte (1)"
+          },
+          {
+            "id": "dr-garde-royale-2",
+            "nom": "Garde Royale et escorte (2)"
+          },
+          {
+            "id": "dr-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dr-scorpions",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dr-macons",
+            "nom": "Maçons et charpentiers (1)"
+          },
+          {
+            "id": "dr-chasseurs",
+            "nom": "Chasseurs de dragons"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "reserve-hommes-d-armes",
+        "nom": "Hommes d'armes",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 2291,
+          "y": 1350,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rue-acier",
+            "nom": "La rue d'Acier"
+          },
+          "repere": {
+            "nom": "La place des Charbons",
+            "id": "place-charbons",
+            "distance_m": 76,
+            "distance_texte": "80 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "La rue d'Acier — 80 m à l'ouest de : La place des Charbons"
+        }
+      },
+      "verbe": {
+        "id": "reorganiser",
+        "libelle": "Rattacher Milice urbaine (1) à « La réserve de la grande place »",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "",
+      "but": "Rattacher Milice urbaine (1) à « La réserve de la grande place »",
+      "condition": "",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": {
+        "id": "otto-la-reserve-de-la-grande-place",
+        "nom": "La réserve de la grande place",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "reserve-hommes-d-armes",
+            "nom": "Hommes d'armes"
+          },
+          {
+            "id": "reserve-scorpions",
+            "nom": "Batterie de scorpions mobile"
+          },
+          {
+            "id": "fer-guet",
+            "nom": "Manteaux d'or (Guet) (2)"
+          },
+          {
+            "id": "gadoue-macons",
+            "nom": "Maçons et charpentiers (2)"
+          },
+          {
+            "id": "gadoue-piques",
+            "nom": "Piquiers (1)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "reserve-seaux",
+            "nom": "Compagnie du guet et des seaux"
+          },
+          {
+            "id": "reserve-milice",
+            "nom": "Milice urbaine (2)"
+          },
+          {
+            "id": "gadoue-scorpions",
+            "nom": "Batterie de scorpions (2)"
+          }
+        ]
+      },
+      "reorganisation": {
+        "action": "rattacher",
+        "troupe": {
+          "id": "dragons-milice",
+          "nom": "Milice urbaine (1)"
+        },
+        "de": {
+          "id": "otto-la-garde-de-la-porte-des-dragons",
+          "nom": "La garde de la porte des Dragons"
+        }
+      },
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "p-larys",
+        "nom": "lord Larys Fort",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3456,
+          "y": 1293,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 73,
+            "distance_texte": "70 m",
+            "direction": "au nord"
+          },
+          "texte": "Le Donjon Rouge — 70 m au nord de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Fouiller les caves et les passages du château",
         "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 4440,
-        "y": 1992,
-        "dans_les_murs": false,
+        "x": 3456,
+        "y": 1293,
+        "dans_les_murs": true,
         "secteur": {
-          "id": "porte-fer",
-          "nom": "La porte de Fer"
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
         },
         "repere": {
-          "nom": "La porte de Fer",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
+          "nom": "Le Donjon Rouge",
+          "distance_m": 73,
+          "distance_texte": "70 m",
+          "direction": "au nord"
         },
-        "texte": "La porte de Fer — La porte de Fer"
+        "texte": "Le Donjon Rouge — Ses caves",
+        "chateau": "caves-main"
       },
-      "cible": {
-        "genre": "observation",
-        "id": "obs-vermithor",
-        "nom": "Vermithor"
-      },
+      "cible": null,
       "axe": null,
+      "formation": null,
       "quand": "immédiatement",
-      "but": "Ne pas rompre la trêve les premiers, puis faire payer le premier dragon qui viendra sur la porte de Fer. Tant que la bannière blanche flotte sur la tour de la Main : aucun tir, engins chargés et pointés sur la grève de Rosby, servants à leurs pièces dès avant le crépuscule. Trêve finie ou rompue par l'ennemi : une salve des quatre engins ensemble, à bonne portée, sur le premier dragon qui vient sur la porte, de préférence le plus grand (Vermithor), en visant le cavalier et l'aile.",
-      "condition": "Ne pas tirer sur un dragon qui reste posé ou qui passe au large. Après la salve, si le dragon continue sur la porte : couper les cordes, abandonner les engins et suivre le Guet de la porte de Fer dans son repli vers le château. Si le dragon est touché et se détourne, recharger et tenir.",
+      "but": "Trouver avant l'ennemi tout passage sous le château, surtout ceux qui ne sont pas sur nos plans : sous la tour de la Main, Ses caves, l'Escalier du boyau, le passage dérobé de Maegor. Chaque débouché trouvé est montré au capitaine de la garnison pour être gardé puis muré.",
+      "condition": "S'il rencontre l'ennemi sous terre : il ne se bat pas, il remonte et fait donner l'alarme à la tour de la Main. Il ne sort pas du château.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
       "transmission": null,
       "porte_ordre": null
     }

@@ -24,7 +24,7 @@ y vers le bas) ; l'export les convertit en kilomètres.
 # Changer ce seul nombre remet tout à l'échelle.
 KM_PAR_UNITE = 5.0
 ORIGINE = "port-real"                         # (0, 0) de la carte de sortie
-BORNES = [-225.0, -120.0, 445.0, 400.0]       # x0, y0, x1, y1 en km
+BORNES = [-440.0, -315.0, 445.0, 670.0]       # x0, y0, x1, y1 en km (du pays de Salvemer au Détroit, des Jumeaux à Accalmie)
 PAS = 1.0                                     # pas du relevé des zones (km)
 
 # Vitesses de campagne, en km par jour. Dérivées des km/h de regles.json
@@ -71,15 +71,15 @@ LIEUX = [
      "Strong (tenu par le prince Daemon)", "noirs", False, 3,
      "Sur la rive nord de l'Œildieu."),
     ("rosby", "rosby", "Rosby", "chateau",
-     "Rosby", "verts", False, 2, None),
+     "Rosby", "verts", False, 2, "Girouette : tient pour qui tient Port-Réal."),
     ("stokeworth", "stokeworth", "Stokeworth", "chateau",
-     "Stokeworth", "verts", False, 2, None),
+     "Stokeworth", "verts", False, 2, "Girouette : tient pour qui tient Port-Réal."),
     ("sombreval", "sombreval", "Sombreval", "ville",
-     "Sombrelyn", "dispute", True, 2,
-     "Ville portuaire ; dans le livre, mise à sac par ser Criston Cole. Camp à fixer."),
+     "Sombrelyn", "noirs", True, 2,
+     "Ville portuaire, pour Rhaenyra ; dans le livre, mise à sac par ser Criston Cole."),
     ("repos-des-freux", "repaire-aux-corneilles", "Repos-des-Freux", "chateau",
-     "Staunton", "dispute", True, 2,
-     "Dans le livre, pris par Cole après la bataille. Camp à fixer."),
+     "Staunton", "noirs", True, 2,
+     "Pour Rhaenyra ; dans le livre, pris par Cole après la bataille."),
     ("viergetang", [272.8, 374.4], "Viergétang", "ville",
      "Mouton", "noirs", True, 2,
      "POSITION RECALÉE SUR LA CÔTE : la source place le bourg 35 km dans les terres "
@@ -109,6 +109,33 @@ LIEUX = [
     ("sweetport-sound", "sweetport-sound", "Sweetport Sound", "chateau",
      "Solverre", "noirs", True, 1,
      "Nom anglais gardé : pas de traduction française connue (La Garde de Nuit)."),
+    # ---- le Conflans, le Val, l'Orage et le haut Bief (carte élargie, déc. 2026)
+    ("vivesaigues", "vivesaigues", "Vivesaigues", "chateau",
+     "Tully", "dispute", False, 3,
+     "Le vieux lord Grover tient pour Aegon, son petit-fils pour Rhaenyra : la maison hésite. À gagner."),
+    ("les-jumeaux", "les-jumeaux", "Les Jumeaux", "chateau",
+     "Frey", "noirs", False, 2, "Le pont de la Verfurque. Les Frey ont pris le parti de Rhaenyra."),
+    ("corneilla", "arbre-aux-corbeaux", "Corneilla", "chateau",
+     "Nerbosc", "noirs", False, 2, "Les Nerbosc, fidèles de Rhaenyra, ennemis jurés des Bracken."),
+    ("la-haye-pierre", "pierhaie", "La Haye-Pierre", "chateau",
+     "Bracken", "verts", False, 2, "Les Bracken tiennent pour Aegon, au milieu d'un Conflans noir."),
+    ("pierremoutier", "pierremou", "Pierremoûtier", "bourg",
+     None, "inconnu", False, 1, "Là où la route de l'Or quitte la route de la Rivière."),
+    ("les-eyrie", "les-eyrie", "Les Eyrié", "chateau",
+     "Arryn", "noirs", False, 3,
+     "Lady Jeyne Arryn tient pour Rhaenyra ; ses chevaliers descendent lentement de leurs montagnes."),
+    ("goeleville", "goeleville", "Goëleville", "ville",
+     "Grafton", "noirs", True, 2, "Le port du Val."),
+    ("accalmie", "accalmie", "Accalmie", "chateau",
+     "Baratheon", "verts", True, 3,
+     "Lord Borros a promis ses lances à Aegon II, et ne bouge pas."),
+    ("pont-l-amer", "pont-amer", "Pont-l'Amer", "bourg",
+     "Caswell", "dispute", False, 2,
+     "Le pont de la route de la Rose sur la Mander. Lord Caswell hésite. À gagner."),
+    ("tumbleton", [226.0, 447.0], "Tumbleton", "ville",
+     "Piète", "dispute", False, 2,
+     "POSITION ESTIMÉE : absent de la source. Ville de marché aux sources de la Mander, "
+     "sur le chemin de toute armée du Bief vers la capitale. La maison Piète hésite. À gagner."),
 ]
 
 # Correspondance avec etat/lieux.json (pour jours_de_pr) quand l'id diffère.
@@ -124,16 +151,27 @@ POINTS_DE_MER = [
     ("large-du-detroit", [339.0, 394.0], "Le large, sur le Détroit"),
     ("cap-de-claquepince", [348.5, 351.5], "Le cap de Claquepince"),
     ("baie-des-crabes", [290.0, 368.0], "La baie des Crabes"),
+    ("baie-des-naufrageurs", [320.0, 478.0], "La baie des Naufrageurs"),
 ]
 
 # Sorties de carte : là où une route de la source quitte le cadre.
 SORTIES = [
-    ("sortie-nord", "route-royale", "Vers le Trident et le Nord (route Royale)"),
-    ("sortie-ouest", "route-riviere", "Vers Vivesaigues et l'Ouest (route de la Rivière)"),
-    ("sortie-sud-ouest", "route-rose", "Vers Hautjardin (route de la Rose)"),
-    # La source n'a pas de route au sud de Port-Réal : sortie POSÉE À LA MAIN
-    # sur le bord sud, dans l'axe d'Accalmie ; le chemin qui y mène est calculé.
-    ("sortie-sud", [274.0, 449.8], "Vers Accalmie (route Royale, par le Bois-du-Roi)"),
+    # id, route de la source (ou [x, y] posé à la main), nom, maison, camp, note.
+    # Ce sont les ROYAUMES HORS CARTE : on ne s'y bat pas, mais leurs osts
+    # entrent par là, et leur parti compte.
+    ("sortie-nord", "route-royale", "Le Nord", "Stark", "noirs",
+     "Lord Cregan Stark a juré pour Rhaenyra ; ses osts sont à des semaines de marche."),
+    ("sortie-ouest", "route-riviere", "L'Ouest, par la Dent d'Or", "Lannister", "verts",
+     "Castral Roc tient pour Aegon II : l'ost de l'Ouest entre par ici."),
+    ("sortie-or", "route-or", "L'Ouest, par la route de l'Or", "Lannister", "verts",
+     "L'autre porte de Castral Roc."),
+    ("sortie-sud-ouest", "route-rose", "Le Bief", "Hightower", "verts",
+     "Villevieille et les Hightower pour Aegon II ; Hautjardin (Tyrell) ne s'engage pas."),
+    # POSÉES À LA MAIN sur le bord du cadre ; le chemin qui y mène est calculé.
+    ("sortie-sud", [272.0, 489.0], "Dorne", "Martell", "inconnu",
+     "Dorne refuse de se mêler de la danse. Par ici passe la route des Osseux."),
+    ("sortie-fer", [173.6, 338.0], "Les Îles de Fer, par Salvemer", "Greyjoy", "dispute",
+     "Le Kraken Rouge se vend au plus offrant. À gagner, ou à craindre."),
 ]
 
 # Noms des routes à l'export. La « route de Sombreval » de la source part de
@@ -163,15 +201,31 @@ LIAISONS_TERRE = [
     ("hayford", "corne-de-truie", "route-royale", []),
     ("corne-de-truie", "harrenhal", "route-royale", []),
     ("harrenhal", "darry", "route-royale", []),
-    ("darry", "sortie-nord", "route-royale", []),
+    ("darry", "les-jumeaux", "route-royale", []),
+    ("les-jumeaux", "sortie-nord", "route-royale", []),
     ("port-real", "rosby", "route-sombreval", []),
     ("rosby", "stokeworth", "route-sombreval", []),
     ("stokeworth", "sombreval", "route-sombreval", []),
     ("sombreval", "viergetang", "route-sombreval", []),
     ("port-real", "gue-cerf", "route-riviere", []),
-    ("gue-cerf", "sortie-ouest", "route-riviere", []),
-    ("port-real", "sortie-sud-ouest", "route-rose", []),
-    ("port-real", "sortie-sud", "chemin", []),
+    ("gue-cerf", "pierremoutier", "route-riviere", []),
+    ("pierremoutier", "vivesaigues", "route-riviere", []),
+    ("vivesaigues", "sortie-ouest", "route-riviere", []),
+    ("pierremoutier", "sortie-or", "route-or", []),
+    ("port-real", "pont-l-amer", "route-rose", []),
+    ("pont-l-amer", "sortie-sud-ouest", "route-rose", []),
+    ("port-real", "tumbleton", "chemin", []),
+    ("tumbleton", "pont-l-amer", "chemin", []),
+    ("port-real", "accalmie", "chemin", []),
+    ("accalmie", "sortie-sud", "chemin", []),
+    ("vivesaigues", "la-haye-pierre", "chemin", []),
+    ("la-haye-pierre", "harrenhal", "chemin", []),
+    ("la-haye-pierre", "corneilla", "chemin", []),
+    ("vivesaigues", "corneilla", "chemin", []),
+    ("corneilla", "les-jumeaux", "chemin", []),
+    ("corneilla", "sortie-fer", "chemin", []),
+    ("salins", "les-eyrie", "chemin", []),
+    ("les-eyrie", "goeleville", "chemin", []),
     ("corne-de-truie", "les-andouillers", "chemin", []),
     ("les-andouillers", "stokeworth", "chemin", []),
     ("les-andouillers", "viergetang", "chemin", []),
@@ -205,6 +259,9 @@ LIAISONS_MER = [
     ("cap-de-claquepince", "baie-des-crabes", []),
     ("baie-des-crabes", "viergetang", []),
     ("baie-des-crabes", "salins", []),
+    ("cap-de-claquepince", "goeleville", []),
+    ("large-du-detroit", "baie-des-naufrageurs", []),
+    ("baie-des-naufrageurs", "accalmie", []),
 ]
 
 # =========================================================================
@@ -239,8 +296,38 @@ ZONES = [
      [[262.0, 436.0], [285.0, 438.0], [240.0, 440.0], [300.0, 436.0], [222.0, 440.0]]),
     ("bec-de-massey", "Le Bec de Massey", "terre",
      [[317.7, 409.7], [325.8, 419.8], [313.2, 420.5], [322.0, 430.0], [312.0, 440.0]]),
-    ("marches-du-val", "Les marches du Val", "hors-theatre",
-     [[292.0, 352.0], [300.0, 348.0], [285.0, 348.0]]),
+    ("marches-du-val", "Le Val d'Arryn", "terre",
+     [[292.0, 352.0], [300.0, 348.0], [285.0, 348.0], [276.1, 322.7], [300.0, 322.0],
+      [320.0, 336.0], [330.1, 344.5], [265.0, 310.0], [290.0, 300.0], [330.0, 310.0]]),
+    ("vivesaigues", "Le pays de Vivesaigues", "terre",
+     [[186.6, 354.7], [180.0, 365.0], [190.0, 372.0]]),
+    ("la-haye-pierre", "Les terres des Bracken", "terre",
+     [[201.2, 356.0], [205.0, 366.0], [213.0, 352.0]]),
+    ("corneilla", "Le pays de Corneilla", "terre",
+     [[183.9, 333.5], [192.0, 341.0], [180.0, 345.0]]),
+    ("les-jumeaux", "Les Jumeaux et la Verfurque", "terre",
+     [[196.4, 298.4], [200.0, 312.0], [188.0, 305.0], [210.0, 300.0]]),
+    ("haut-trident", "Le haut Trident", "terre",
+     [[208.4, 332.4], [222.0, 332.0], [216.0, 318.0]]),
+    ("marches-du-nord", "Vers le Neck et le Nord", "hors-theatre",
+     [[232.0, 295.0], [250.0, 300.0], [228.0, 310.0], [244.0, 316.0]]),
+    ("pierremoutier", "Le pays de Pierremoûtier", "terre",
+     [[202.5, 395.6], [210.0, 398.0], [195.0, 405.0], [205.0, 385.0]]),
+    ("marches-de-l-ouest", "Les marches de l'Ouest", "hors-theatre",
+     [[177.0, 382.0], [177.0, 400.0], [178.0, 420.0], [180.0, 436.0]]),
+    ("tumbleton", "Le pays de Tumbleton", "terre",
+     [[226.0, 447.0], [214.0, 441.0], [236.0, 453.0]]),
+    ("pont-l-amer", "Pont-l'Amer et la haute Mander", "terre",
+     [[198.7, 457.2], [190.0, 465.0], [206.0, 470.0], [186.0, 450.0]]),
+    ("marches-du-bief", "Les marches du Bief", "hors-theatre",
+     [[178.0, 480.0], [196.0, 486.0], [176.0, 466.0]]),
+    ("sud-du-bois-du-roi", "Le sud du Bois-du-Roi", "terre",
+     [[262.0, 456.0], [280.0, 458.0], [245.0, 460.0]]),
+    ("accalmie", "Accalmie et les terres de l'Orage", "terre",
+     [[304.8, 481.3], [295.0, 470.0], [285.0, 482.0], [308.0, 466.0]]),
+    ("collines-de-l-orage", "Les collines de l'Orage", "terre",
+     [[250.0, 478.0], [230.0, 482.0], [268.0, 485.0]]),
+    ("torth", "Torth", "ile", [[338.0, 468.0]]),
     ("peyredragon", "Peyredragon", "ile", [[322.6, 391.6]]),
     ("lamarck", "Lamarck", "ile", [[317.7, 397.1], [308.0, 398.5]]),
     ("pince-isle", "Pince-Isle", "ile", [[336.6, 371.1]]),
@@ -255,6 +342,10 @@ ZONES = [
     ("le-detroit", "Le Détroit", "eau",
      [[339.0, 394.0], [345.0, 375.0], [338.0, 412.0], [340.0, 432.0],
       [330.0, 445.0], [348.5, 351.5]]),
+    ("baie-des-naufrageurs", "La baie des Naufrageurs", "eau",
+     [[320.0, 478.0], [316.0, 488.0], [326.0, 462.0]]),
+    ("baie-des-fer-nes", "La baie des Fer-nés", "eau", [[175.0, 322.0], [176.0, 313.0]]),
+    ("mer-du-val", "La mer du Val", "eau", [[346.0, 342.0], [350.0, 352.0]]),
 ]
 
 # Noms de mers et de lacs posés sur la carte (unités source), À LA MAIN.
@@ -262,7 +353,8 @@ ETIQUETTES_EAU = [
     ([288.0, 424.0], "La baie de la Néra"), ([313.0, 405.5], "Le Gosier"),
     ([292.0, 366.0], "La baie des Crabes"), ([341.0, 400.0], "Le Détroit"),
     ([234.0, 383.0], "L'Œildieu"), ([252.0, 428.5], "La Néra"),
-    ([262.0, 365.5], "Le Trident"),
+    ([262.0, 365.5], "Le Trident"), ([176.5, 322.0], "La baie des Fer-nés"),
+    ([321.0, 474.0], "La baie des Naufrageurs"),
 ]
 
 # =========================================================================

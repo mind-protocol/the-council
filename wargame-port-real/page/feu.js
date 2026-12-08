@@ -44,6 +44,7 @@ export function poserFeux({ carte, svg, feux, secteurs, brancherBulle }) {
   g.innerHTML = '<defs><radialGradient id="lueur-feu"><stop offset="0" stop-color="#ffd35c" stop-opacity=".75"/><stop offset=".45" stop-color="#ff7a1a" stop-opacity=".45"/><stop offset="1" stop-color="#b3200a" stop-opacity="0"/></radialGradient>'
     + '<radialGradient id="fumee-feu"><stop offset="0" stop-color="#1b1512" stop-opacity=".5"/><stop offset="1" stop-color="#1b1512" stop-opacity="0"/></radialGradient></defs>';
   let nFlammes = 0;
+  const marques = [];      // les repères posés : « retirer » les enlève avec le reste
   const lueur = (x, y, r) => svg('circle', { class: 'lueur', cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(1), fill: 'url(#lueur-feu)' }, g);
   const flamme = (x, y, r) => { const f = svg('g', { class: 'flamme', transform: `translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${r.toFixed(2)})` }, g); f.innerHTML = flammeSvg(nFlammes++); };
   const contourDe = (s) => s.contour.map((an) => 'M' + an.map((p) => p.join(' ')).join('L') + 'Z').join('');
@@ -68,7 +69,8 @@ export function poserFeux({ carte, svg, feux, secteurs, brancherBulle }) {
       }
       if (cx == null) continue;
       const m = carte.marque(carte.gEtiquettes, cx, cy, (k) => k >= 0.22);
-      m.el.setAttribute('class', 'cendres-marque');
+      marques.push(m);
+    m.el.setAttribute('class', 'cendres-marque');
       m.el.setAttribute('data-prise', '1');
       m.el.innerHTML = `<circle r="10"/><g transform="translate(0,6.5) scale(4.6,-4.6)"><path d="${LANGUE}"/></g>`;
       brancherBulle?.(m.el, () => `<strong>Cendres — ${esc(f.nom || 'quartier brûlé')}</strong><span class="type">${esc(n === 3 ? 'Embrasé puis éteint : maisons et greniers détruits' : n === 2 ? 'Incendié puis éteint' : 'Des foyers éteints')}</span>` + (f.note ? `<span>${esc(f.note)}</span>` : ''));
@@ -93,6 +95,7 @@ export function poserFeux({ carte, svg, feux, secteurs, brancherBulle }) {
     if (cx == null) continue;
     // le repère : une flamme à taille d'écran constante, qu'on voit de toute la carte
     const m = carte.marque(carte.gEtiquettes, cx, cy);
+    marques.push(m);
     m.el.setAttribute('class', `feu-marque n${n}`);
     m.el.setAttribute('data-prise', '1');
     const e = [0, 5.2, 6.6, 8][n];
@@ -100,5 +103,6 @@ export function poserFeux({ carte, svg, feux, secteurs, brancherBulle }) {
     brancherBulle?.(m.el, () => `<strong>🔥 ${esc(f.nom || 'Feu')}</strong><span class="type">${esc(MOTS[n])}</span>` + (f.note ? `<span>${esc(f.note)}</span>` : '')
       + (f.secteur ? '<span class="note">tout le quartier</span>' : f.rayon ? `<span class="note">sur environ ${Math.round(f.rayon * 2)} m</span>` : ''));
   }
-  return g;
+  // retirer : tout enlever de la carte (table.js repose les feux quand l'état change en cours de tour)
+  return { g, retirer() { for (const m of marques) carte.retirerMarque(m); g.remove(); gCendres.remove(); } };
 }

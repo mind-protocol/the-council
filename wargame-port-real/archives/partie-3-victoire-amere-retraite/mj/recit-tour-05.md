@@ -1,0 +1,9 @@
+# Récit du tour 05 — premier jour, deuxième heure de la nuit (arbitre seul)
+
+**Le Boyau.** 50 autres hommes de la garde de maison passent. Ils sont 100 à l'Escalier du boyau, cachés, à cinquante pas de la garde jurée qui tient la Poterne de l'ouest. Personne ne les voit. Les 100 derniers attendent dans la cave de l'entrepôt de la rive. Leur ordre de frapper Maegor « dès qu'ils sont cent » jouera à la minute 0 du tour 06, à l'heure même où le roi sera prêt à être porté. Les Hommes d'armes (2) éteignent leurs torches, quittent le Pied de la courtine sud et viennent attendre à l'entrepôt de la rive leur tour de passer (ordre du commandant ; la lettre de la reine, qui les voulait au pied du mur, ne sera lue qu'au tour suivant). Les marins se retirent pour garder le marché aux poissons. La fausse escalade cesse.
+
+**Le Donjon.** La garnison tient : les Manteaux d'or (3) sur la courtine sud, les Manteaux d'or (1) à la Herse ; une centaine d'entre eux dresse une barricade à la Seconde porte. La garde jurée tient la poterne, les scorpions sont sur leurs tours, le train dans la grande cour. La Garde Royale reste à Maegor avec le roi et les siens : le roi n'est pas prêt avant le tour 06. (L'horloge avait envoyé toute la bataille sur la courtine sud et la Garde Royale vers la porte du Lion : corrigé.) Les Manteaux d'or (2) attendent à la porte du Lion.
+
+**Porte de Fer.** Les sapeurs, ébranlés, ne reviennent pas au pied de la porte cette heure (la porte reste à 7 points, une heure de sape). Les Archers (2) tirent sur les levées qui montrent leurs échelles à 100 m : 27 hommes hors de combat (14 morts). Les archers noirs tirent sur le rempart, sans effet.
+
+**Ailleurs.** Fumée-des-Mers, sur la lettre de la reine arrivée dans l'heure, tient haut le ciel du quartier de la mer, entre le château et le quai royal. Caraxès reconnaît de nuit la Vieille Porte. La feinte du nord et ses éclaireurs guettent les sorties.

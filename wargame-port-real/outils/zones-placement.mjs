@@ -2,6 +2,8 @@
 //
 //   node outils/zones-placement.mjs              bande de 300 m (ou celle déjà écrite dans le fichier)
 //   node outils/zones-placement.mjs --bande 450  autre largeur de bande, en mètres
+//   node outils/zones-placement.mjs --attaquant 500   l'attaquant ne pose qu'à plus de 500 m de l'enceinte (jamais moins que la bande) ;
+//                                                 entre la bande et cette distance, personne ne pose : un glacis vide au départ
 //
 // Écrit donnees/zones-placement.json. Rien n'y est dessiné à la main :
 //   - le DÉFENSEUR place dans la ville et dans une bande autour de ses murs : l'enceinte (donnees/secteurs.json,
@@ -23,9 +25,13 @@ const arg = process.argv.indexOf('--bande');
 let bande = arg > 0 ? Number(process.argv[arg + 1]) : null;
 if (bande == null) { try { bande = lire(SORTIE).bande_m; } catch { /* premier passage */ } }
 if (!Number.isFinite(bande) || bande < 0) bande = 300;
+const argA = process.argv.indexOf('--attaquant');
+let recul = argA > 0 ? Number(process.argv[argA + 1]) : null;
+if (recul == null) { try { recul = lire(SORTIE).attaquant_m; } catch { /* premier passage */ } }
+if (!Number.isFinite(recul) || recul < bande) recul = bande;
 
 const secteurs = lire('donnees/secteurs.json'), fond = lire('donnees/fond.json'), echelle = lire('echelles/ville.json');
-const catalogue = (() => { try { return lire('mise-en-place/catalogue-v2.json'); } catch { return {}; } })();
+const catalogue = (() => { try { return lire('mise-en-place/catalogue.json'); } catch { return {}; } })();
 const roles = catalogue.roles || { attaquant: 'noirs', defenseur: 'verts' };
 
 // ---- l'enceinte : un anneau fermé, mis dans le sens trigonométrique -------------------------------------------
@@ -61,6 +67,7 @@ function elargir(pts, d) {
 }
 
 const zoneDefenseur = bande > 0 ? elargir(mur, bande) : mur;
+const interdite = recul > bande ? elargir(mur, recul) : zoneDefenseur;      // ce que l'attaquant ne peut pas approcher
 const b = echelle.bornes;
 const emprise = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]];
 
@@ -69,7 +76,7 @@ let pire = 0;
 for (const p of zoneDefenseur) pire = Math.max(pire, Math.abs(distanceContour(p[0], p[1], [mur]) - bande));
 if (bande > 0 && pire > Math.max(8, bande * 0.06)) throw new Error(`La bande s'écarte de ${pire.toFixed(1)} m de sa largeur : l'enceinte n'est pas assez régulière pour ce calcul.`);
 for (const p of mur) if (bande > 0 && !dansPolygone(p[0], p[1], zoneDefenseur)) throw new Error("L'enceinte sort de la zone du défenseur.");
-for (const p of zoneDefenseur) if (p[0] < b[0] || p[0] > b[2] || p[1] < b[1] || p[1] > b[3]) throw new Error('La bande sort de la carte de jeu : réduis-la.');
+for (const p of [...zoneDefenseur, ...interdite]) if (p[0] < b[0] || p[0] > b[2] || p[1] < b[1] || p[1] > b[3]) throw new Error('La bande sort de la carte de jeu : réduis-la.');
 
 const eau = fond.region.eau_polygones.map((poly) => poly.map((p) => [p[0], p[1]]));
 const sortie = {
@@ -77,30 +84,31 @@ const sortie = {
     'LES ZONES DE PLACEMENT de la seconde partie. Engendré par outils/zones-placement.mjs : ne pas modifier à la main, relancer le script.',
     'Repère de la carte : mètres, x vers l\'est, y vers le nord. Un `contour` est une liste d\'anneaux (enveloppe puis trous), règle pair-impair, comme les secteurs.',
     'Le défenseur place dans la ville et dans une bande de `bande_m` autour de ses murs ; l\'attaquant partout ailleurs sur la carte de jeu.',
-    '`eau` : les polygones d\'eau de donnees/fond.json. Un bateau ne se pose que dessus, une troupe que dehors. Un dragon se pose partout dans la zone de son camp.',
+    '`eau` : les polygones d\'eau de donnees/fond.json. Un bateau ne se pose que dessus, une troupe que dehors. Un dragon se pose dans la zone de son camp, à terre.',
     'Pour changer la largeur de la bande :  node outils/zones-placement.mjs --bande 450',
   ],
   bande_m: bande,
+  attaquant_m: recul,
   sources: { enceinte: 'donnees/secteurs.json (muraille)', eau: 'donnees/fond.json (region.eau_polygones)', emprise: 'echelles/ville.json (bornes)' },
   emprise: b,
   roles,
   enceinte: mur,
   zones: {
     defenseur: { camp: roles.defenseur, nom: 'La ville et ses abords', description: `Dans les murs, et jusqu'à ${bande} m en avant de l'enceinte.`, contour: [zoneDefenseur] },
-    attaquant: { camp: roles.attaquant, nom: 'La mer, la campagne et les faubourgs éloignés', description: `Partout sur la carte de jeu à plus de ${bande} m de l'enceinte.`, contour: [emprise, zoneDefenseur] },
+    attaquant: { camp: roles.attaquant, nom: 'La mer, la campagne et les faubourgs éloignés', description: `Partout sur la carte de jeu à plus de ${recul} m de l'enceinte.`, contour: [emprise, interdite] },
   },
   eau,
 };
-fs.writeFileSync(abs(SORTIE), JSON.stringify(sortie).replace(/^\{/, '{\n ').replace(/,"(bande_m|sources|emprise|roles|enceinte|zones|eau)":/g, ',\n "$1":').replace(/\}$/, '\n}\n'));
+fs.writeFileSync(abs(SORTIE), JSON.stringify(sortie).replace(/^\{/, '{\n ').replace(/,"(bande_m|attaquant_m|sources|emprise|roles|enceinte|zones|eau)":/g, ',\n "$1":').replace(/\}$/, '\n}\n'));
 
 const surEau = (x, y) => eau.some((p) => dansPolygone(x, y, p));
 const m2 = (pts) => Math.abs(aire(pts));
-console.log(`Bande de ${bande} m. Zone du défenseur : ${zoneDefenseur.length} points, ${(m2(zoneDefenseur) / 1e4).toFixed(0)} ha (la ville seule : ${(m2(mur) / 1e4).toFixed(0)} ha). Écart maximal à la largeur voulue : ${pire.toFixed(1)} m.`);
+console.log(`Bande de ${bande} m, attaquant à plus de ${recul} m. Zone du défenseur : ${zoneDefenseur.length} points, ${(m2(zoneDefenseur) / 1e4).toFixed(0)} ha (la ville seule : ${(m2(mur) / 1e4).toFixed(0)} ha). Écart maximal à la largeur voulue : ${pire.toFixed(1)} m.`);
 // part d'eau dans chaque zone, sur une grille de 50 m : dit d'un coup d'œil si chaque camp a où mettre ses bateaux
 let dE = 0, dT = 0, aE = 0, aT = 0;
 for (let x = b[0] + 25; x < b[2]; x += 50) for (let y = b[1] + 25; y < b[3]; y += 50) {
   const d = dansPolygone(x, y, zoneDefenseur), e = surEau(x, y);
-  if (d) e ? dE++ : dT++; else e ? aE++ : aT++;
+  if (d) e ? dE++ : dT++; else if (!dansPolygone(x, y, interdite)) e ? aE++ : aT++;
 }
 const ha = (n) => Math.round(n * 0.25);
 console.log(`  défenseur : ${ha(dT)} ha de terre, ${ha(dE)} ha d'eau · attaquant : ${ha(aT)} ha de terre, ${ha(aE)} ha d'eau.`);

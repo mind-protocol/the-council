@@ -184,7 +184,9 @@ def main():
         return B[0] <= p[0] <= B[2] and B[1] <= p[1] <= B[3]
 
     sorties = {}
-    for (sid, rid, nom) in SORTIES:
+    royaumes = {}                       # sortie → (maison, camp, note) : le royaume hors carte
+    for (sid, rid, nom, *plus) in SORTIES:
+        royaumes[sid] = (list(plus) + [None, None, None])[:3]
         if isinstance(rid, list):            # sortie posée à la main (unités source)
             bord = km(rid)
             bord = (min(B[2], max(B[0], bord[0])), min(B[3], max(B[1], bord[1])))
@@ -594,12 +596,14 @@ def main():
                       "note": "Point de passage en mer, pour le graphe."})
     for sid, (q, rid, nom) in sorties.items():
         lieux.append({"id": sid, "nom": nom, "genre": "sortie", "x": round(q[0], 1),
-                      "y": round(q[1], 1), "maison": None, "camp": None, "port": False,
+                      "y": round(q[1], 1), "maison": royaumes[sid][0], "camp": royaumes[sid][1],
+                      "port": False,
                       "importance": 1, "zone": ZONES[zone_en(q, veut_terre=True)][0],
                       "jours_de_pr_source": None,
                       "origine": (f"là où geo.js routes.{rid} quitte le cadre" if rid
                                   else "posé à la main sur le bord du cadre"),
-                      "note": "Bord de carte : par là entrent et sortent les renforts."})
+                      "note": royaumes[sid][2]
+                      or "Bord de carte : par là entrent et sortent les renforts."})
     par_id = {l["id"]: l for l in lieux}
     noms_lieux = {l["id"]: l["nom"] for l in lieux}
 

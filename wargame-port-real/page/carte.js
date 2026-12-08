@@ -17,17 +17,19 @@ export function svg(nom, attrs = {}, parent = null) {
 const COULEURS = {
   terre: '#e6dfca', eau: '#a8c3cc', eauBord: '#7d9fab',
   marais: '#cfd6b4', culture: '#dcd6ad', bois: '#b9c79c', arbre: '#a4b888',
+  champ: '#e3d9a6', sillon: 'rgba(150, 128, 70, 0.32)', haie: 'rgba(110, 130, 80, 0.55)', placette: '#e9dfc6',
   niveau: 'rgba(120, 92, 54, 0.30)', relief: 'rgba(120, 92, 54, 0.16)',
   route: '#b89a6a', chemin: '#c9b48d',
   voie: { artere: '#fbf6e6', rue: '#f3ecd8', ruelle: '#eee6d0', escalier: '#d9cdb0', quai: '#d3c4a0', abord: '#eadfc4' },
   bati: { habitat: '#c8b899', taudis: '#ad9c80', metiers: '#bfa987', vivres: '#c9a24a', militaire: '#8e3b34', monument: '#5b4a48' },
   rempart: '#3b3430', tour: '#3b3430', quai: '#8a7755',
+  toitBourg: '#a9714b', toitBourgBord: 'rgba(92, 56, 32, 0.8)',      // les maisons des bourgs et des fermes : de la tuile, pour qu'on les voie de loin
 };
 const LARGEUR_VOIE = { artere: 9, rue: 5, ruelle: 2.5, escalier: 2.5, quai: 8, abord: 5 };
 
 export class Carte {
   // genre : 'ville' (plan détaillé de Port-Réal) ou 'theatre' (carte de campagne, avec son graphe de liaisons)
-  constructor(conteneur, { fond, bati = null, bornes, genre = 'ville', zoomMax = 8, graphe = null }) {
+  constructor(conteneur, { fond, bati = null, bornes, genre = 'ville', zoomMax = 8, graphe = null, taillePionMin = null }) {
     this.conteneur = conteneur;
     this.genre = genre; this.zoomMax = zoomMax; this.graphe = graphe;
     this.fond = fond;
@@ -36,6 +38,7 @@ export class Carte {
     this.marques = new Set();   // éléments tenus en coordonnées écran
     this.decalages = new Map();  // ancre → [dx, dy] en pixels : les pions écartés pour ne pas s'empiler
     this.ecartMin = 46;          // écart minimal entre deux pions, en pixels (un pion fait 40)
+    this.taillePionMin = Number.isFinite(taillePionMin) ? Math.max(0.2, Math.min(1, taillePionMin)) : 0.55;
     this.taillePion = 1;         // taille des pions selon le zoom (ils rapetissent vue de loin)
     this._palierEcart = null;
     this.ecouteurs = { vue: [], clic: [], survol: [] };
@@ -54,6 +57,16 @@ export class Carte {
     this.gDessus = svg('g', { class: 'dessus' }, this.calque);
 
     this._preparerChemins(bati);
+    // Le terrain hors les murs (forêts, fermes, bourgs : donnees/terrain-dessin.json, écrit par outils/terrain.mjs).
+    // Il est chargé à part, pour que toute page qui montre la carte de la ville l'ait sans rien changer ;
+    // s'il manque, la carte se dessine comme avant.
+    this.terrain = null;
+    if (genre === 'ville') fetch('/donnees/terrain-dessin.json').then((r) => (r.ok ? r.json() : null)).then((t) => {
+      if (!t?.dessin) return;
+      const P = (d) => new Path2D(d || '');
+      this.terrain = Object.fromEntries(Object.entries(t.dessin).map(([k, d]) => [k, P(d)]));
+      this._rendre();
+    }).catch(() => {});
     this._brancherGestes();
     new ResizeObserver(() => this._redimensionner()).observe(conteneur);
     this._redimensionner();
@@ -226,6 +239,16 @@ export class Carte {
     for (const p of ch.cultures) plein(p, COULEURS.culture);
     plein(ch.bois, COULEURS.bois);
     if (k > 0.08) plein(ch.arbres, COULEURS.arbre);
+    // le terrain de jeu autour de la ville : clos des fermes, bois et leurs arbres (sous le relief, l'eau et les routes)
+    const tr = this.terrain;
+    if (tr) {
+      plein(tr.champs, COULEURS.champ);
+      if (k > 0.12) trait(tr.sillons, COULEURS.sillon, Math.max(1.2, 0.6 * px));
+      trait(tr.haies, COULEURS.haie, Math.max(2.5, 1 * px));
+      plein(tr.bois, COULEURS.bois);
+      if (k > 0.08) plein(tr.arbres, COULEURS.arbre);
+      trait(tr.bois, 'rgba(110, 130, 80, 0.45)', 1 * px);
+    }
     for (const p of ch.relief) trait(p, COULEURS.relief, 1 * px);
     plein(ch.eau, COULEURS.eau, 'evenodd');
     trait(ch.eau, COULEURS.eauBord, 1.2 * px);
@@ -233,6 +256,12 @@ export class Carte {
     for (const p of ch.chemins) trait(p, COULEURS.chemin, Math.max(3, 1.2 * px), [5, 4]);
     for (const p of ch.routes) trait(p, COULEURS.route, Math.max(8, 2.4 * px));
     plein(ch.bourgs, COULEURS.bati.habitat);
+    if (tr) {      // les maisons des bourgs et les corps de ferme, par-dessus les routes
+      plein(tr.places, COULEURS.placette);
+      plein(tr.maisons, COULEURS.toitBourg); trait(tr.maisons, COULEURS.toitBourgBord, Math.max(0.5, 1.1 * px));      // cernées d'au moins un pixel : le bourg reste une tache lisible vu de loin
+      plein(tr.granges, COULEURS.bati.vivres); trait(tr.granges, 'rgba(120, 90, 30, 0.6)', Math.max(0.5, 0.9 * px));
+      if (k > 1.6) { trait(tr.maisons, 'rgba(60,45,30,0.35)', 0.6 * px); trait(tr.granges, 'rgba(60,45,30,0.35)', 0.6 * px); }
+    }
 
     // voies
     const ordre = ['abord', 'ruelle', 'escalier', 'rue', 'quai', 'artere'];
@@ -260,9 +289,9 @@ export class Carte {
     }
 
     for (const p of ch.quais) trait(p, COULEURS.quai, Math.max(6, 1.5 * px));
-    trait(ch.courtine, COULEURS.rempart, Math.max(this.fond.rempart.epaisseur_m, 2.6 * px));
+    trait(ch.courtine, COULEURS.rempart, 1.875 * Math.max(this.fond.rempart.epaisseur_m, 2.6 * px));      // le mur se dessine près de deux fois plus large que sa mesure (1,5 × 1,25) : il se lit mieux (le tracé ne change pas)
     plein(ch.tours, COULEURS.tour);
-    if (k < 0.5) trait(ch.tours, COULEURS.tour, 1.5 * px);
+    if (k < 0.5) trait(ch.tours, COULEURS.tour, 2.8 * px);      // de loin, les tours grossies d'autant, pour dépasser encore du mur
 
     this._rendu = { x0, y1, k };
     this._ajusterImage();
@@ -314,9 +343,11 @@ export class Carte {
       } else if (m.fil) m.fil.style.display = 'none';
     }
     if (d) { sx += d[0]; sy += d[1]; }
+    // m.decale : une marque serrée contre son ancre (les cavaliers au pied du souverain), à quelques points d'écran, à la taille des pions
+    if (m.decale) { sx += m.decale[0] * this.taillePion; sy += m.decale[1] * this.taillePion; }
     if (vu) {
       // m.echelle : la taille propre d'un pion (un personnage est plus petit qu'une troupe, un dragon plus gros) ; son nom garde la taille commune
-      const ici = `translate(${sx.toFixed(1)},${sy.toFixed(1)})`, e = m.ecart ? this.taillePion : 1, eP = e * (m.echelle || 1);
+      const ici = `translate(${sx.toFixed(1)},${sy.toFixed(1)})`, e = m.ecart || m.decale ? this.taillePion : 1, eP = e * (m.echelle || 1);
       m.el.setAttribute('transform', ici + (eP !== 1 ? ` scale(${eP.toFixed(3)})` : ''));
       m.jumeau?.setAttribute('transform', ici + (e !== 1 ? ` scale(${e.toFixed(3)})` : '') + (m.echelle ? ` translate(0,${((m.echelle - 1) * 20).toFixed(1)})` : ''));
     }
@@ -336,7 +367,8 @@ export class Carte {
     this._palierEcart = palier;
     const kP = Math.pow(1.6, palier);
     // de 55 % (toute la carte) à 100 % (six fois plus près)
-    this.taillePion = Math.max(0.55, Math.min(1, 0.55 + 0.45 * Math.log(kP * 1.6 / this.kMin()) / Math.log(6)));
+    const tMin = this.taillePionMin;      // 0,55 par défaut ; une échelle peut demander plus petit vue de loin (« taille_pion_min »)
+    this.taillePion = Math.max(tMin, Math.min(1, tMin + (1 - tMin) * Math.log(kP * 1.6 / this.kMin()) / Math.log(6)));
     this.decalages.clear();
     const D0 = this.ecartMin * this.taillePion, P = [];
     for (const m of this.marques) {

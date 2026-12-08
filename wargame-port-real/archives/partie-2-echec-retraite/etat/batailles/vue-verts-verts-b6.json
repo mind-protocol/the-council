@@ -1,0 +1,266 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Boutre de contrebandiers, qui commande « La flotte » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 37,
+  "bataille": {
+    "id": "verts-b6",
+    "nom": "La flotte",
+    "chef": "le capitaine des Boutre de contrebandiers",
+    "avec": "boutre-quai-royal",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "boutre-quai-royal",
+      "nom": "Boutre de contrebandiers",
+      "type": "boutre",
+      "joueur": "otto",
+      "nefs": 1,
+      "notes": "Discret. Passe un blocus de nuit sur 6 ou plus (2d6). Emporte une personne.",
+      "x": 4420,
+      "y": 1100,
+      "secteur": "quai-royal",
+      "lieu": "Le quai royal — 150 m à l'ouest de : Le quai royal",
+      "posture": "déhalé à la gaffe sous le rocher du château, au pied de l'escalier de la poterne de la mer ; amarré, voile ferlée, sans feu, attend un passager",
+      "a_bord_de": null,
+      "moral": 6,
+      "nefs_depart": 1,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Boutre de contrebandiers",
+      "age": "1 jour",
+      "age_heures": 42,
+      "vu_au_tour": 23,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-voleur-de-moutons",
+      "pion": "voleur-de-moutons",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Voleur-de-Moutons",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Boutre de contrebandiers",
+      "age": "1 jour",
+      "age_heures": 42,
+      "vu_au_tour": 23,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-chevaliers-2",
+      "pion": "n2-chevaliers-2",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances",
+      "estimation": "Chevaliers et lances : perdu de vue",
+      "source": "vu par : Boutre de contrebandiers",
+      "age": "1 jour",
+      "age_heures": 28,
+      "vu_au_tour": 30,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-escadre-1",
+      "pion": "n2-escadre-1",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre : perdu de vue",
+      "source": "vu par : Boutre de contrebandiers",
+      "age": "1 jour",
+      "age_heures": 28,
+      "vu_au_tour": 30,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 21,
+      "parti_au_tour": 20,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Votre mission ne change pas : vous êtes ma dernière issue par mer, prêt de jour comme de nuit, caché. Ce qui change : la ville est prise au nord et le château sera assiégé. À la nuit noire, déhalez-vous sans bruit au quai royal le plus près possible de la poterne de la mer, sous le rocher du château, et attendez-y, prêt à embarquer UNE personne qui viendra avec mon sceau ou le signe de lord Larys, de cette nuit à la fin du siège. Vous la portez où elle le dira, de nuit, en serrant la côte. — LIMITE : Vous ne partez pas sans passager, ni sur un autre ordre que le mien ou celui de lord Larys. Vous ne vous battez pas. Pas un mot à quiconque de ce que vous attendez. — DEVANT L'IMPRÉVU : 1) L'ennemi fouille les quais ou débarque : vous vous déhalez sous le rocher et me le faites dire. 2) Dragon ennemi sur la rade : voile basse, immobile. 3) Le château pris et personne venu à la fin de la nuit qui suit : vous sauvez votre navire vers la rive sud. — COMPTE RENDU ATTENDU : Un homme à moi à l'aube et au crépuscule, et aussitôt que vous avez changé de mouillage : où vous êtes, ce que vous voyez sur la rade et le fleuve.",
+      "ordre": {
+        "rang": 4,
+        "unite": {
+          "id": "boutre-quai-royal",
+          "nom": "Boutre de contrebandiers",
+          "type": "boutre",
+          "categorie": "navires",
+          "commandant": "",
+          "position": {
+            "x": 4600,
+            "y": 1200,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "quai-royal",
+              "nom": "Le quai royal"
+            },
+            "repere": {
+              "nom": "Le quai royal",
+              "distance_m": 56,
+              "distance_texte": "60 m",
+              "direction": "au nord-est"
+            },
+            "texte": "Le quai royal — 60 m au nord-est de : Le quai royal"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Votre mission ne change pas : vous êtes ma dernière issue par mer, prêt de jour comme de nuit, caché. Ce qui change : la ville est prise au nord et le château sera assiégé. À la nuit noire, déhalez-vous sans bruit au quai royal le plus près possible de la poterne de la mer, sous le rocher du château, et attendez-y, prêt à embarquer UNE personne qui viendra avec mon sceau ou le signe de lord Larys, de cette nuit à la fin du siège. Vous la portez où elle le dira, de nuit, en serrant la côte.",
+        "condition": "1) L'ennemi fouille les quais ou débarque : vous vous déhalez sous le rocher et me le faites dire. 2) Dragon ennemi sur la rade : voile basse, immobile. 3) Le château pris et personne venu à la fin de la nuit qui suit : vous sauvez votre navire vers la rive sud.",
+        "suite": null,
+        "arret": "Vous ne partez pas sans passager, ni sur un autre ordre que le mien ou celui de lord Larys. Vous ne vous battez pas. Pas un mot à quiconque de ce que vous attendez.",
+        "roles": "",
+        "message": {
+          "mission": "Votre mission ne change pas : vous êtes ma dernière issue par mer, prêt de jour comme de nuit, caché. Ce qui change : la ville est prise au nord et le château sera assiégé. À la nuit noire, déhalez-vous sans bruit au quai royal le plus près possible de la poterne de la mer, sous le rocher du château, et attendez-y, prêt à embarquer UNE personne qui viendra avec mon sceau ou le signe de lord Larys, de cette nuit à la fin du siège. Vous la portez où elle le dira, de nuit, en serrant la côte.",
+          "limite": "Vous ne partez pas sans passager, ni sur un autre ordre que le mien ou celui de lord Larys. Vous ne vous battez pas. Pas un mot à quiconque de ce que vous attendez.",
+          "imprevu": "1) L'ennemi fouille les quais ou débarque : vous vous déhalez sous le rocher et me le faites dire. 2) Dragon ennemi sur la rade : voile basse, immobile. 3) Le château pris et personne venu à la fin de la nuit qui suit : vous sauvez votre navire vers la rive sud.",
+          "compte_rendu": "Un homme à moi à l'aube et au crépuscule, et aussitôt que vous avez changé de mouillage : où vous êtes, ce que vous voyez sur la rade et le fleuve."
+        },
+        "bataille": {
+          "id": "verts-b6",
+          "nom": "La flotte",
+          "chef": "le capitaine des Boutre de contrebandiers",
+          "membres": [
+            {
+              "id": "boutre-quai-royal",
+              "nom": "Boutre de contrebandiers"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 27,
+      "parti_au_tour": 26,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Votre mission ne change pas : à la nuit, déhalez-vous sous le rocher au plus près de la poterne de la mer, qui est toujours à nous, et attendez-y UNE personne jusqu'à la fin du siège. Réponses : le passager descend par la poterne de la mer et l'escalier du rocher jusqu'à l'eau. Signe : lanterne voilée, trois éclats ; vous répondez deux. Un homme du château viendra au crépuscule vous le confirmer et voir votre mouillage. La pluie et la nuit vous couvrent : profitez-en pour vous déhaler dès qu'il fait sombre. — LIMITE : Vous ne partez pas sans passager, ni sur un autre ordre que le mien ou celui de lord Larys. Vous ne vous battez pas. Pas de feu, pas un mot. — DEVANT L'IMPRÉVU : 1) L'ennemi fouille les quais ou débarque : restez sous le rocher, voile basse, et faites-le-moi dire. 2) Dragon ennemi sur la rade : immobile, voile basse. 3) Le château pris et personne venu à la fin de la nuit qui suit : sauvez votre navire vers la rive sud. — COMPTE RENDU ATTENDU : Un homme dès que vous êtes amarré sous le rocher, puis à l'aube : votre mouillage, ce que vous voyez sur la rade, l'embouchure et le fleuve.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "boutre-quai-royal",
+          "nom": "Boutre de contrebandiers",
+          "type": "boutre",
+          "categorie": "navires",
+          "commandant": "",
+          "position": {
+            "x": 4600,
+            "y": 1200,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "quai-royal",
+              "nom": "Le quai royal"
+            },
+            "repere": {
+              "nom": "Le quai royal",
+              "distance_m": 56,
+              "distance_texte": "60 m",
+              "direction": "au nord-est"
+            },
+            "texte": "Le quai royal — 60 m au nord-est de : Le quai royal"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 4300,
+          "y": 1150,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "quartier-mer",
+            "nom": "Le quartier de la mer"
+          },
+          "repere": {
+            "nom": "Le quai royal",
+            "distance_m": 272,
+            "distance_texte": "250 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le quartier de la mer — 250 m à l'ouest de : Le quai royal"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Votre mission ne change pas : à la nuit, déhalez-vous sous le rocher au plus près de la poterne de la mer, qui est toujours à nous, et attendez-y UNE personne jusqu'à la fin du siège. Réponses : le passager descend par la poterne de la mer et l'escalier du rocher jusqu'à l'eau. Signe : lanterne voilée, trois éclats ; vous répondez deux. Un homme du château viendra au crépuscule vous le confirmer et voir votre mouillage. La pluie et la nuit vous couvrent : profitez-en pour vous déhaler dès qu'il fait sombre.",
+        "condition": "1) L'ennemi fouille les quais ou débarque : restez sous le rocher, voile basse, et faites-le-moi dire. 2) Dragon ennemi sur la rade : immobile, voile basse. 3) Le château pris et personne venu à la fin de la nuit qui suit : sauvez votre navire vers la rive sud.",
+        "suite": null,
+        "arret": "Vous ne partez pas sans passager, ni sur un autre ordre que le mien ou celui de lord Larys. Vous ne vous battez pas. Pas de feu, pas un mot.",
+        "roles": "",
+        "message": {
+          "mission": "Votre mission ne change pas : à la nuit, déhalez-vous sous le rocher au plus près de la poterne de la mer, qui est toujours à nous, et attendez-y UNE personne jusqu'à la fin du siège. Réponses : le passager descend par la poterne de la mer et l'escalier du rocher jusqu'à l'eau. Signe : lanterne voilée, trois éclats ; vous répondez deux. Un homme du château viendra au crépuscule vous le confirmer et voir votre mouillage. La pluie et la nuit vous couvrent : profitez-en pour vous déhaler dès qu'il fait sombre.",
+          "limite": "Vous ne partez pas sans passager, ni sur un autre ordre que le mien ou celui de lord Larys. Vous ne vous battez pas. Pas de feu, pas un mot.",
+          "imprevu": "1) L'ennemi fouille les quais ou débarque : restez sous le rocher, voile basse, et faites-le-moi dire. 2) Dragon ennemi sur la rade : immobile, voile basse. 3) Le château pris et personne venu à la fin de la nuit qui suit : sauvez votre navire vers la rive sud.",
+          "compte_rendu": "Un homme dès que vous êtes amarré sous le rocher, puis à l'aube : votre mouillage, ce que vous voyez sur la rade, l'embouchure et le fleuve."
+        },
+        "bataille": {
+          "id": "verts-b6",
+          "nom": "La flotte",
+          "chef": "le capitaine des Boutre de contrebandiers",
+          "membres": [
+            {
+              "id": "boutre-quai-royal",
+              "nom": "Boutre de contrebandiers"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 37
+  }
+}

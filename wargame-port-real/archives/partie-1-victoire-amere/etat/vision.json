@@ -1,0 +1,133 @@
+{
+  "_lisez_moi": "MJ SEUL. Réglages et retouches de la vision ; lu et tenu par outils/vues.mjs. « retouches » : [{camp: noirs|verts, pion: id, voir: oui|vague|non, jusqu_au_tour: N (facultatif), raison}]. « facteurs » : l'erreur d'estimation tirée une fois par camp et par pion, pour qu'un effectif vu de loin ne change pas à chaque tour ; ne pas les montrer.",
+  "reglages": {
+    "_": "Portées en mètres, délais en heures de jeu. Le MJ peut les changer ; le script les relit à chaque lancement.",
+    "a_vue_m": 500,
+    "voisin_m": 1000,
+    "discret_m": 250,
+    "dragon_en_vol_m": 1500,
+    "visible_de_loin_m": 3000,
+    "erreur_estimation": 0.3,
+    "oubli_position_heures": 6,
+    "nuit_a_vue_m": 150,
+    "nuit_voisin_m": 0,
+    "nuit_dragon_en_vol_m": 500,
+    "nuit_visible_de_loin_m": 1000,
+    "colere_qui_renseigne": 4,
+    "messager_oublie_tours": 12
+  },
+  "retouches": [
+    {
+      "camp": "verts",
+      "pion": "n-debarq-5",
+      "voir": "non",
+      "jusqu_au_tour": 47,
+      "raison": "Tour 47 : les marins sont dans le boyau et l'entrepôt ; ceux des caves de la tour de la Main n'ont vu que les premiers hommes de Celtigar. Tour 46 : les marins gagnent de nuit, par paquets, l'entrepôt de la rive et s'y cachent ; la patrouille montée ne les voit pas (jet 5 pour 9+). À rejuger chaque tour tant qu'ils restent cachés."
+    },
+    {
+      "camp": "verts",
+      "pion": "n-eclaireurs",
+      "voir": "non",
+      "jusqu_au_tour": 28,
+      "raison": "Tour 28 : jet 8 pour 7+, les postes restants toujours cachés. Tour 27 : jet 4 pour 6+, un poste vu par la Levée et dérobé vers l'ouest ; les autres restent cachés (observation MJ localisée au marché aux poissons dans la vue des Verts). Tour 26, de jour : jet 8 pour 6+, toujours cachés. Tour 25 : idem ; à rejuger au jour (tour 26). Tour 24 : idem. Tour 23 : personne ne les cherche. Tour 22 : personne ne les cherche. Tour 21 : la colonne de Gwayne passe sans les voir (jet 7 pour 10+). Tour 20 : la patrouille tient les rues sans fouiller, jet 4 pour 9+ : non vus. Tour 16 : les Coureurs se sont glissés de nuit autour de la maison des enfants sans être vus (jet 8 pour 6+). À rejuger chaque tour tant qu'ils restent cachés dans le quartier. Tour 19 : le Guet de la porte de Fer est passé sans les voir (jet 7 pour 10+) ; mais un messager pris a avoué leur présence dans le quartier (observation tenue par le MJ dans la vue des Verts, sans lieu)."
+    },
+    {
+      "camp": "verts",
+      "pion": "n-armes-2",
+      "voir": "non",
+      "jusqu_au_tour": 19,
+      "raison": "Tour 19 : les Frey arrivent de nuit, guidés, à 500 m à l'ouest du marché aux poissons ; ni la levée ni la patrouille ne les entendent (jet 7 pour 8+). À rejuger chaque tour."
+    },
+    {
+      "camp": "verts",
+      "pion": "n-debarq-4",
+      "voir": "vague",
+      "jusqu_au_tour": 24,
+      "raison": "Débarquement de nuit sans torches : la Gadoue compte à l'oreille."
+    },
+    {
+      "camp": "noirs",
+      "pion": "v-milice-3",
+      "voir": "non",
+      "jusqu_au_tour": 13,
+      "raison": "Le réseau ne rapporte qu'un fait par tour (livret, ch. 13) : il ne sert pas de guetteur permanent. À lever dès qu'une troupe ou un dragon noir voit ces barricades, ou si le réseau en fait son fait du tour."
+    },
+    {
+      "camp": "noirs",
+      "pion": "v-guet-dieux",
+      "voir": "oui",
+      "jusqu_au_tour": 2,
+      "source": "Coureurs du Conflans",
+      "raison": "Reconnaissance de nuit des portes de l'ouest, tour 2 : éclaireurs, effectifs justes et engins comptés."
+    },
+    {
+      "camp": "noirs",
+      "pion": "v-scorpions-dieux",
+      "voir": "oui",
+      "jusqu_au_tour": 2,
+      "source": "Coureurs du Conflans",
+      "raison": "Idem."
+    },
+    {
+      "camp": "noirs",
+      "pion": "v-guet-lion",
+      "voir": "oui",
+      "jusqu_au_tour": 2,
+      "source": "Coureurs du Conflans",
+      "raison": "Idem."
+    },
+    {
+      "camp": "noirs",
+      "pion": "v-guet-gadoue",
+      "voir": "oui",
+      "jusqu_au_tour": 2,
+      "source": "Barques de reconnaissance",
+      "raison": "Sondage de nuit des quais, tour 2, réussi sans être vues."
+    },
+    {
+      "camp": "noirs",
+      "pion": "v-scorpions-gadoue",
+      "voir": "oui",
+      "jusqu_au_tour": 2,
+      "source": "Barques de reconnaissance",
+      "raison": "Idem."
+    },
+    {
+      "camp": "noirs",
+      "pion": "v-milice-2",
+      "voir": "oui",
+      "jusqu_au_tour": 2,
+      "source": "Barques de reconnaissance",
+      "raison": "Idem."
+    }
+  ],
+  "facteurs": {
+    "noirs": {
+      "v-guet-gadoue": 1.27,
+      "v-guet-dragons": 1.04,
+      "v-guet-roi": 1.03,
+      "v-guet-fer": 0.8,
+      "v-milice-2": 0.82,
+      "v-milice-3": 1.16,
+      "v-guet-vieille": 1.09,
+      "v-guet-dieux-garde": 0.85,
+      "v-donjon": 1.06,
+      "v-guet-dieux": 1.09,
+      "v-guet-lion": 1.05,
+      "foule-porte-fer": 1.12
+    },
+    "verts": {
+      "n-armes-2": 1.14,
+      "n-chevaliers-2": 0.78,
+      "n-armes-1": 1.02,
+      "n-armes-3": 0.89,
+      "n-archers-2": 1.27,
+      "n-debarq-1": 1.2,
+      "n-levees-1": 1.24,
+      "n-eclaireurs": 1.29,
+      "n-levees-4": 0.82,
+      "foule-rue-fer": 1,
+      "n-debarq-2": 1.25
+    }
+  }
+}

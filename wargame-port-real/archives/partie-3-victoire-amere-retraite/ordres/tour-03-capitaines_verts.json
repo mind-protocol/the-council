@@ -1,0 +1,717 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 3,
+  "phase": "assaut",
+  "moment": "Premier jour, quatorzième heure du jour — une heure",
+  "joueur": "capitaines_verts",
+  "joueur_nom": "Les capitaines des Verts",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-07T17:00:57.210Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "v2-manteaux-d-or-1",
+        "nom": "Manteaux d'or (Guet) (1)",
+        "type": "manteaux-d-or",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3723,
+          "y": 1317,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 99,
+            "distance_texte": "100 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Donjon Rouge — 100 m à l'ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "escorter",
+        "libelle": "Escorter",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1086,
+        "y": 1404,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-lion",
+          "nom": "La porte du Lion"
+        },
+        "repere": {
+          "nom": "La porte du Lion",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte du Lion — La porte du Lion"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la tombée de la nuit",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "nuit"
+          }
+        ]
+      },
+      "but": "J'exécute l'ordre reçu de ser Otto : cette nuit, conduire les personnes royales vivantes du Donjon Rouge jusqu'à la porte du Lion, de nuit pour échapper aux dragons, sans laisser le château dégarni.",
+      "condition": "Ne jamais exposer le roi pour gagner du temps : au moindre doute sur la route, retour à Maegor.",
+      "suite": null,
+      "arret": "Si un dragon ennemi survole la colonne à basse altitude ou si une troupe ennemie coupe la route, la Garde Royale ramène aussitôt les personnes royales à Maegor par la poterne ; Manteaux d'or (2) couvrent le repli puis rentrent.",
+      "roles": "Manteaux d'or (2) partent en tête par la Poterne de l'ouest, ouvrent et tiennent la route jusqu'à la porte du Lion, puis prennent la garde de la porte du Lion à l'arrivée. La Garde Royale et escorte entoure les personnes royales et les mène derrière eux, sans s'arrêter. La Garde jurée tient la Poterne de l'ouest pendant le passage, puis la referme et y reste. Manteaux d'or (1) tiennent la Herse ; ",
+      "bataille": {
+        "id": "otto-bataille-1",
+        "nom": "Donjon",
+        "chef": "le capitaine des Manteaux d'or (Guet)",
+        "membres": [
+          {
+            "id": "v2-manteaux-d-or-1",
+            "nom": "Manteaux d'or (Guet) (1)"
+          },
+          {
+            "id": "v2-manteaux-d-or-2",
+            "nom": "Manteaux d'or (Guet) (2)"
+          },
+          {
+            "id": "v2-train-1",
+            "nom": "Train de bagages"
+          },
+          {
+            "id": "v2-garde-juree-1",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "v2-batterie-de-scorpions-1",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "v2-batterie-de-scorpions-2",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "v2-manteaux-d-or-3",
+            "nom": "Manteaux d'or (Guet) (3)"
+          },
+          {
+            "id": "v2-garde-royale-1",
+            "nom": "Garde Royale et escorte"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "v2-eclaireurs-1",
+        "nom": "Éclaireurs à cheval",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "",
+        "position": {
+          "x": 1800,
+          "y": 2640,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-vieille",
+            "nom": "La Vieille Porte"
+          },
+          "repere": {
+            "nom": "Le carrefour des Tavernes-Basses",
+            "id": "tavernes-basses",
+            "distance_m": 17,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La Vieille Porte — Le carrefour des Tavernes-Basses"
+        }
+      },
+      "verbe": {
+        "id": "surveiller-route",
+        "libelle": "Surveiller une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1830,
+        "y": 2650,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-vieille",
+          "nom": "La Vieille Porte"
+        },
+        "repere": {
+          "nom": "Le carrefour des Tavernes-Basses",
+          "id": "tavernes-basses",
+          "distance_m": 28,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "La Vieille Porte — Le carrefour des Tavernes-Basses"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la clause d'imprévu de l'ordre reçu : Caraxès s'est envolé, nous sommes rentrés par la Vieille Porte sans insister. J'improvise ensuite. Je garde la Vieille Porte et je surveille la route et la plaine du nord, pour donner l'alerte à temps si des colonnes approchent (levées et archers perdus de vue depuis un jour) ou si un dragon se pose près des murs.",
+      "condition": "",
+      "suite": null,
+      "arret": "On ne poursuit aucun dragon en vol. On n'engage aucune troupe ennemie plus forte. Aucune vedette ne se laisse couper de la Vieille Porte : au moindre doute, tout le monde rentre.",
+      "roles": "Éclaireurs : de petites vedettes à la porte et sur la route au nord, pas plus loin que 400 m des murs. Elles signalent toute colonne et tout dragon qui se pose. Chasseurs de dragons : en réserve, à couvert, juste derrière la porte. Ils ne sortent que si un dragon se pose sans escorte à moins de 300 m des murs ; ils l'approchent alors à 150 m pour frapper, couverts par les éclaireurs.",
+      "bataille": {
+        "id": "otto-bataille-2",
+        "nom": "Eclaireurs",
+        "chef": "le capitaine des Éclaireurs à cheval",
+        "membres": [
+          {
+            "id": "v2-eclaireurs-1",
+            "nom": "Éclaireurs à cheval"
+          },
+          {
+            "id": "v2-chasseurs-de-dragons-1",
+            "nom": "Chasseurs de dragons"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "v2-archers-1",
+        "nom": "Archers (1)",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3200,
+          "y": 2992,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 59,
+            "distance_texte": "60 m",
+            "direction": "à l'est"
+          },
+          "texte": "La porte des Dragons — 60 m à l'est de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto (reçu au t1) : tenir la porte des Dragons par le trait et arrêter au mur les levées et les archers du faubourg royal, pour couvrir la ville et le Donjon. Je reste derrière les murs et on n'allume aucun feu.",
+      "condition": "",
+      "suite": null,
+      "arret": "Personne ne sort des murs, même pour poursuivre, et on ne dégarnit pas la porte pour en soutenir une autre. Si un dragon descend bas sur le mur, les archers se mettent à couvert sous la pierre et laissent tirer les scorpions, puis remontent dès qu'il est passé. Si la barricade tombe, on se replie en ordre vers le Donjon Rouge.",
+      "roles": "Archers (1) sur la courtine est (3200,2992) et Archers (3) sur la courtine ouest (3080,2994) : ils tirent sur tout ce qui entre à portée, d'abord les porteurs d'échelles et le bélier, puis les archers ennemis. Guet (4) tient la barricade derrière la porte (3140,2955). Guet (5) reste en réserve à 3144,2915 et ne monte que pour renverser une échelle prise ou pour renforcer la barricade.",
+      "bataille": {
+        "id": "otto-bataille-3",
+        "nom": "Dragons",
+        "chef": "le capitaine des Archers",
+        "membres": [
+          {
+            "id": "v2-archers-1",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "v2-manteaux-d-or-4",
+            "nom": "Manteaux d'or (Guet) (4)"
+          },
+          {
+            "id": "v2-archers-3",
+            "nom": "Archers (3)"
+          },
+          {
+            "id": "v2-manteaux-d-or-5",
+            "nom": "Manteaux d'or (Guet) (5)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "v2-manteaux-d-or-4",
+        "nom": "Manteaux d'or (Guet) (4)",
+        "type": "manteaux-d-or",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3010,
+          "y": 2646,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La fourche des Chantiers",
+            "id": "fourche-chantiers",
+            "distance_m": 192,
+            "distance_texte": "200 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La porte des Dragons — 200 m au sud-est de : La fourche des Chantiers"
+        }
+      },
+      "verbe": {
+        "id": "barricader",
+        "libelle": "Barricader une rue",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3140,
+        "y": 2955,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 57,
+          "distance_texte": "60 m",
+          "direction": "au sud"
+        },
+        "texte": "La porte des Dragons — 60 m au sud de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Exception, j'exécute l'ordre de ser Otto : le Guet (4) se trouve à 400 m en arrière, vers la fourche des Chantiers, au lieu d'être à sa place. Il revient tout de suite derrière la porte des Dragons pour y dresser et tenir la barricade avant que l'ennemi n'arrive au mur.",
+      "condition": "Il ne passe pas la porte. Si la porte cède avant que la barricade soit finie, il tient la rue à cet endroit avec le Guet (5), et les archers se replient derrière lui.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "v2-coupe-jarrets-1",
+        "nom": "Coupe-jarrets",
+        "type": "coupe-jarrets",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4273,
+          "y": 1953,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "Le carrefour des Dix-Tavernes",
+            "id": "carrefour-dix-tavernes",
+            "distance_m": 47,
+            "distance_texte": "50 m",
+            "direction": "à l'est"
+          },
+          "texte": "La porte de Fer — 50 m à l'est de : Le carrefour des Dix-Tavernes"
+        }
+      },
+      "verbe": {
+        "id": "barricader",
+        "libelle": "Barricader une rue",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4395,
+        "y": 1990,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 45,
+          "distance_texte": "50 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "La porte de Fer — 50 m à l'ouest de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu d'Otto : la porte de Fer est sapée, elle peut céder dans les heures qui viennent. La barricade derrière la porte doit être finie et tenue pour que les Volants puissent charger la brèche.",
+      "condition": "",
+      "suite": null,
+      "arret": "Personne ne sort des murs, sauf les coupe-jarrets, de nuit et jusqu'au pied du mur. Pas de feu dans nos rues. Tout nouvel ordre d'Otto prime.",
+      "roles": "Les Levées achèvent et tiennent la barricade derrière la porte, armes en main. Les Archers (2) restent sur le rempart et tirent sur les sapeurs et leurs mantelets. La Milice urbaine (1) dresse la seconde barricade à la fourche des Courtines. Les Coupe-jarrets restent en réserve derrière la barricade jusqu'à la nuit.",
+      "bataille": {
+        "id": "otto-bataille-4",
+        "nom": "Fer",
+        "chef": "le capitaine des Coupe-jarrets",
+        "membres": [
+          {
+            "id": "v2-coupe-jarrets-1",
+            "nom": "Coupe-jarrets"
+          },
+          {
+            "id": "v2-levees-1",
+            "nom": "Levées"
+          },
+          {
+            "id": "v2-milice-urbaine-1",
+            "nom": "Milice urbaine (1)"
+          },
+          {
+            "id": "v2-archers-2",
+            "nom": "Archers (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "v2-archers-2",
+        "nom": "Archers (2)",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4425,
+          "y": 1992,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 15,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "tirer-colonne",
+        "libelle": "Tirer sur une troupe",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4460,
+        "y": 2000,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 22,
+          "distance_texte": "20 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre d'Otto (archers sur les murs). Je fais baisser la tête aux sapeurs pour ralentir la sape de la porte de Fer : chaque heure gagnée compte.",
+      "condition": "Restez sur le rempart, même sous le tir des archers du faubourg. Si les chevaliers ou les hommes d'armes montent à l'assaut de la porte ou du mur, tirez sur eux. Si l'ennemi prend pied sur le mur, repliez-vous derrière la seconde barricade de la fourche.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "v2-milice-urbaine-1",
+        "nom": "Milice urbaine (1)",
+        "type": "milice-urbaine",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4387,
+          "y": 1869,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La fourche des Courtines",
+            "id": "fourche-courtines",
+            "distance_m": 119,
+            "distance_texte": "100 m",
+            "direction": "au sud"
+          },
+          "texte": "La porte de Fer — 100 m au sud de : La fourche des Courtines"
+        }
+      },
+      "verbe": {
+        "id": "barricader",
+        "libelle": "Barricader une rue",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4348,
+        "y": 1982,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La fourche des Courtines",
+          "id": "fourche-courtines",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La fourche des Courtines"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la consigne d'Otto pour le cas où l'ennemi creuse : la sape est engagée à la porte, donc je dresse une seconde barricade en arrière, à la fourche des Courtines.",
+      "condition": "Tenez cette barricade. N'avancez pas vers la porte, même si elle cède : c'est aux Levées et aux Volants de s'y battre. Recueillez les Levées si elles se replient.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "v2-coupe-jarrets-1",
+        "nom": "Coupe-jarrets",
+        "type": "coupe-jarrets",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4273,
+          "y": 1953,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "Le carrefour des Dix-Tavernes",
+            "id": "carrefour-dix-tavernes",
+            "distance_m": 47,
+            "distance_texte": "50 m",
+            "direction": "à l'est"
+          },
+          "texte": "La porte de Fer — 50 m à l'est de : Le carrefour des Dix-Tavernes"
+        }
+      },
+      "verbe": {
+        "id": "faire-sortie",
+        "libelle": "Faire une sortie",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4460,
+        "y": 2000,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 22,
+          "distance_texte": "20 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la nuit tombée",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "nuit"
+          }
+        ]
+      },
+      "but": "Je fais ce qu'Otto permet : frapper de nuit, au pied du mur seulement. Sortir sans bruit par le guichet ou par des cordes depuis le rempart, égorger les sapeurs sous leurs mantelets, renverser les mantelets, puis rentrer. Le but est d'arrêter la sape avant qu'elle n'ouvre la brèche.",
+      "condition": "Ne pas aller au-delà du pied du mur. Pas de feu, ni sur les mantelets ni ailleurs. Si les chevaliers ou les hommes d'armes accourent, ou si les sapeurs sont gardés en force, rentrer aussitôt et reprendre la réserve derrière la barricade. Si la porte a déjà cédé, ne pas sortir : tenir avec les Levées.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 9,
+      "unite": {
+        "id": "v2-manteaux-d-or-7",
+        "nom": "Manteaux d'or (Guet) (7)",
+        "type": "manteaux-d-or",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3969,
+          "y": 1933,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "Le marché de Fer",
+            "id": "marche-fer",
+            "distance_m": 70,
+            "distance_texte": "70 m",
+            "direction": "au nord"
+          },
+          "texte": "La porte de Fer — 70 m au nord de : Le marché de Fer"
+        }
+      },
+      "verbe": {
+        "id": "contre-attaquer",
+        "libelle": "Contre-attaquer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4350,
+        "y": 1980,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La fourche des Courtines",
+          "id": "fourche-courtines",
+          "distance_m": 3,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La fourche des Courtines"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès que la porte de Fer est ouverte, enfoncée ou percée par la sape ; d'ici là, rester en réserve au marché de Fer, hors de vue du mur",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "porte-ouverte",
+            "porte": "porte-fer"
+          }
+        ]
+      },
+      "but": "J'exécute l'ordre reçu de ser Otto : nous sommes la main qui ferme la brèche. Les sapeurs ennemis travaillent au pied de la porte de Fer. Si elle cède, chargez l'ennemi dans le passage avant qu'il ne prenne pied dans la ville, puis refermez le trou.",
+      "condition": "",
+      "suite": null,
+      "arret": "Ne sortez pas des murs. Pas de feu dans nos rues. Si les chevaliers ennemis passent en force et que nous perdons un homme sur trois, repliez-vous en ordre vers le marché de Fer et barricadez la rue.",
+      "roles": "Les Manteaux d'or (7) et (6) chargent de front dans la brèche, côte à côte. La Milice urbaine (2) suit à cinquante pas : elle tient la rue derrière eux et refait la barricade dès que le trou est repris.",
+      "bataille": {
+        "id": "otto-bataille-5",
+        "nom": "Volants",
+        "chef": "le capitaine des Manteaux d'or (Guet)",
+        "membres": [
+          {
+            "id": "v2-manteaux-d-or-7",
+            "nom": "Manteaux d'or (Guet) (7)"
+          },
+          {
+            "id": "v2-manteaux-d-or-6",
+            "nom": "Manteaux d'or (Guet) (6)"
+          },
+          {
+            "id": "v2-milice-urbaine-2",
+            "nom": "Milice urbaine (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Éclaireurs à cheval, qui commande « Bataille 3 » pour les noirs : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "noirs",
+  "tour": 12,
+  "bataille": {
+    "id": "rhaenyra-bataille-3",
+    "nom": "Bataille 3",
+    "chef": "le capitaine des Éclaireurs à cheval",
+    "avec": "n2-eclaireurs-1",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "n2-eclaireurs-1",
+      "nom": "Éclaireurs à cheval (1)",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "x": 705,
+      "y": 1404,
+      "secteur": "faubourg-lion",
+      "lieu": "Le faubourg du Lion — 450 m à l'ouest de : La porte du Lion",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "aile"
+      }
+    },
+    {
+      "id": "n2-eclaireurs-2",
+      "nom": "Éclaireurs à cheval (2)",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "x": 650,
+      "y": 1404,
+      "secteur": "faubourg-lion",
+      "lieu": "Le faubourg du Lion — 450 m à l'ouest de : La porte du Lion",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "aile"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-reserve-milice",
+      "pion": "reserve-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine — environ 400 hommes — La porte des Dieux — sur le rempart",
+      "source": "vu par : Éclaireurs à cheval (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1095,
+      "y": 1920,
+      "secteur": "porte-dieux"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 1,
+      "parti_au_tour": 1,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Surveillez le rempart du couchant, de la porte du Roi à la porte des Dieux, le jour comme la nuit. Vous couvrez le flanc de la bataille 1 pendant qu'elle marche sur la Vieille Porte : signalez toute sortie. — LIMITE : Aucun assaut contre un mur. Restez à plus de 200 m du rempart. Ne vous attardez pas devant la porte du Roi : l'ennemi ne doit pas croire qu'elle nous intéresse. — DEVANT L'IMPRÉVU : Si de la cavalerie sort en nombre, repliez-vous vers la bataille 1 en la prévenant. Si une troupe à pied sort, harcelez-la sans vous engager. Sans nouvelles de moi, cette mission vaut jusqu'à l'aube du jour 2. — COMPTE RENDU ATTENDU : Un rapport à midi et un à la nuit. Un autre aussitôt si quelqu'un sort.",
+      "ordre": {
+        "rang": 5,
+        "unite": {
+          "id": "n2-eclaireurs-1",
+          "nom": "Éclaireurs à cheval (1)",
+          "type": "eclaireurs",
+          "categorie": "eclaireurs",
+          "commandant": "",
+          "position": {
+            "x": -706,
+            "y": 2660,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "plaine-couchant",
+              "nom": "La plaine du couchant"
+            },
+            "repere": {
+              "nom": "Le Pas-de-la-Rose",
+              "id": "pas-de-la-rose",
+              "distance_m": 519,
+              "distance_texte": "500 m",
+              "direction": "au nord-est"
+            },
+            "texte": "La plaine du couchant — 500 m au nord-est de : Le Pas-de-la-Rose"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 1908,
+          "y": 654,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-roi",
+            "nom": "La porte du Roi"
+          },
+          "repere": {
+            "nom": "La porte du Roi",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte du Roi — La porte du Roi"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Surveillez le rempart du couchant, de la porte du Roi à la porte des Dieux, le jour comme la nuit. Vous couvrez le flanc de la bataille 1 pendant qu'elle marche sur la Vieille Porte : signalez toute sortie.",
+        "condition": "Si de la cavalerie sort en nombre, repliez-vous vers la bataille 1 en la prévenant. Si une troupe à pied sort, harcelez-la sans vous engager. Sans nouvelles de moi, cette mission vaut jusqu'à l'aube du jour 2.",
+        "suite": null,
+        "arret": "Aucun assaut contre un mur. Restez à plus de 200 m du rempart. Ne vous attardez pas devant la porte du Roi : l'ennemi ne doit pas croire qu'elle nous intéresse.",
+        "roles": "",
+        "message": {
+          "mission": "Surveillez le rempart du couchant, de la porte du Roi à la porte des Dieux, le jour comme la nuit. Vous couvrez le flanc de la bataille 1 pendant qu'elle marche sur la Vieille Porte : signalez toute sortie.",
+          "limite": "Aucun assaut contre un mur. Restez à plus de 200 m du rempart. Ne vous attardez pas devant la porte du Roi : l'ennemi ne doit pas croire qu'elle nous intéresse.",
+          "imprevu": "Si de la cavalerie sort en nombre, repliez-vous vers la bataille 1 en la prévenant. Si une troupe à pied sort, harcelez-la sans vous engager. Sans nouvelles de moi, cette mission vaut jusqu'à l'aube du jour 2.",
+          "compte_rendu": "Un rapport à midi et un à la nuit. Un autre aussitôt si quelqu'un sort."
+        },
+        "bataille": {
+          "id": "rhaenyra-bataille-3",
+          "nom": "Bataille 3",
+          "chef": "le capitaine des Éclaireurs à cheval",
+          "membres": [
+            {
+              "id": "n2-eclaireurs-1",
+              "nom": "Éclaireurs à cheval (1)"
+            },
+            {
+              "id": "n2-eclaireurs-2",
+              "nom": "Éclaireurs à cheval (2)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 2,
+      "parti_au_tour": 2,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Cette lettre remplace la précédente. Faites la ronde des portes hors les murs, de jour comme de nuit et sans vous arrêter : porte du Roi, porte du Lion, Vieille Porte, porte des Dragons, porte de Fer, puis le chemin inverse. Votre but : intercepter le roi, sa famille ou toute personne de rang qui fuirait la ville, et nous la ramener vivante au camp de la reine. — LIMITE : Ne passez jamais à moins de 350 m d'un mur : il y a des scorpions à la porte des Dragons. N'attaquez pas une troupe en armes. Ne faites aucun mal aux personnes royales, et ne pillez pas les faubourgs. — DEVANT L'IMPRÉVU : Si un groupe bien escorté sort, suivez-le de loin et prévenez aussitôt la reine. Si de la cavalerie sort en nombre, évitez-la et prévenez la bataille 1. Si un dragon descend sur vous, dispersez-vous à couvert. Sans nouvelles de moi, cette mission vaut jusqu'à l'aube du jour 3. — COMPTE RENDU ATTENDU : Un mot à chaque passage devant la porte du Roi. Aussitôt, si vous voyez une personne de rang ou une sortie.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "n2-eclaireurs-1",
+          "nom": "Éclaireurs à cheval (1)",
+          "type": "eclaireurs",
+          "categorie": "eclaireurs",
+          "commandant": "",
+          "position": {
+            "x": -706,
+            "y": 2660,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "plaine-couchant",
+              "nom": "La plaine du couchant"
+            },
+            "repere": {
+              "nom": "Le Pas-de-la-Rose",
+              "id": "pas-de-la-rose",
+              "distance_m": 519,
+              "distance_texte": "500 m",
+              "direction": "au nord-est"
+            },
+            "texte": "La plaine du couchant — 500 m au nord-est de : Le Pas-de-la-Rose"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 1908,
+          "y": 654,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-roi",
+            "nom": "La porte du Roi"
+          },
+          "repere": {
+            "nom": "La porte du Roi",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte du Roi — La porte du Roi"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Cette lettre remplace la précédente. Faites la ronde des portes hors les murs, de jour comme de nuit et sans vous arrêter : porte du Roi, porte du Lion, Vieille Porte, porte des Dragons, porte de Fer, puis le chemin inverse. Votre but : intercepter le roi, sa famille ou toute personne de rang qui fuirait la ville, et nous la ramener vivante au camp de la reine.",
+        "condition": "Si un groupe bien escorté sort, suivez-le de loin et prévenez aussitôt la reine. Si de la cavalerie sort en nombre, évitez-la et prévenez la bataille 1. Si un dragon descend sur vous, dispersez-vous à couvert. Sans nouvelles de moi, cette mission vaut jusqu'à l'aube du jour 3.",
+        "suite": null,
+        "arret": "Ne passez jamais à moins de 350 m d'un mur : il y a des scorpions à la porte des Dragons. N'attaquez pas une troupe en armes. Ne faites aucun mal aux personnes royales, et ne pillez pas les faubourgs.",
+        "roles": "",
+        "message": {
+          "mission": "Cette lettre remplace la précédente. Faites la ronde des portes hors les murs, de jour comme de nuit et sans vous arrêter : porte du Roi, porte du Lion, Vieille Porte, porte des Dragons, porte de Fer, puis le chemin inverse. Votre but : intercepter le roi, sa famille ou toute personne de rang qui fuirait la ville, et nous la ramener vivante au camp de la reine.",
+          "limite": "Ne passez jamais à moins de 350 m d'un mur : il y a des scorpions à la porte des Dragons. N'attaquez pas une troupe en armes. Ne faites aucun mal aux personnes royales, et ne pillez pas les faubourgs.",
+          "imprevu": "Si un groupe bien escorté sort, suivez-le de loin et prévenez aussitôt la reine. Si de la cavalerie sort en nombre, évitez-la et prévenez la bataille 1. Si un dragon descend sur vous, dispersez-vous à couvert. Sans nouvelles de moi, cette mission vaut jusqu'à l'aube du jour 3.",
+          "compte_rendu": "Un mot à chaque passage devant la porte du Roi. Aussitôt, si vous voyez une personne de rang ou une sortie."
+        },
+        "bataille": {
+          "id": "rhaenyra-bataille-3",
+          "nom": "Bataille 3",
+          "chef": "le capitaine des Éclaireurs à cheval",
+          "membres": [
+            {
+              "id": "n2-eclaireurs-1",
+              "nom": "Éclaireurs à cheval (1)"
+            },
+            {
+              "id": "n2-eclaireurs-2",
+              "nom": "Éclaireurs à cheval (2)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Rhaenyra Targaryen",
+    "dernier_lieu_connu": "Les baraques du gué"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 12
+  }
+}

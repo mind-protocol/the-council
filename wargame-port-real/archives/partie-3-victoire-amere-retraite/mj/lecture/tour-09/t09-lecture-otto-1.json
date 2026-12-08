@@ -1,0 +1,138 @@
+{
+  "format": "ticket-horloge/1",
+  "id": "t09-lecture-otto-1",
+  "type": "interpretation",
+  "minute": 0,
+  "echeance": 10,
+  "bloque": [
+    "p-helaena"
+  ],
+  "question": "Helaena Targaryen a reçu un ordre écrit en phrases : « rejoindre Dreamfyre et la monter ». À quel ordre du moteur revient-il, contre qui, où, et part-il tout de suite ?",
+  "dossier": {
+    "troupes": [
+      {
+        "id": "p-helaena",
+        "nom": "Helaena Targaryen",
+        "camp": "verts",
+        "type": "personne",
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge, appartements royaux",
+        "etat": "tirage (lié à celui de Dreamfyre)",
+        "garde": "v-garde-royale",
+        "fiche": {
+          "famille": "personnes",
+          "tir": null
+        }
+      }
+    ],
+    "quartiers": [
+      {
+        "id": "donjon-rouge",
+        "nom": "Le Donjon Rouge",
+        "nature": "chateau",
+        "etat": {
+          "feu": 0,
+          "colere": 0,
+          "contre": "verts",
+          "tenu_par": "verts",
+          "colere_epargnee": {
+            "verts": 1
+          }
+        }
+      },
+      {
+        "id": "rhaenys",
+        "nom": "La colline de Rhaenys",
+        "nature": "ville",
+        "etat": {
+          "feu": 0,
+          "colere": 0,
+          "contre": null,
+          "tenu_par": "verts",
+          "colere_epargnee": {
+            "verts": 2
+          }
+        }
+      }
+    ],
+    "ordre": {
+      "verbe": "rejoindre Dreamfyre et la monter",
+      "quand": "dès le début du tour",
+      "but": "Mettre Dreamfyre en l'air : c'est le seul dragon que nous ayons dans la ville",
+      "condition": "Lord Larys la conduit par les passages du château ; si l'ennemi tient le chemin, ou si elle ne peut se résoudre à monter, elle rentre à Maegor",
+      "suite": null,
+      "lieu": "La colline de Rhaenys — La Fosse aux Dragons",
+      "cible": null
+    }
+  },
+  "perimetre": {
+    "pions": [
+      "p-helaena"
+    ],
+    "secteurs": [
+      "donjon-rouge",
+      "rhaenys"
+    ],
+    "sorties": [
+      "crochet",
+      "marche-poissons",
+      "quartier-mer",
+      "rue-fer",
+      "guilde",
+      "porte-dragons",
+      "quartiers-nord",
+      "rempart-levant"
+    ]
+  },
+  "reponses": {
+    "cles": [
+      "intention",
+      "recit",
+      "demande",
+      "raison"
+    ],
+    "champs": {
+      "pion": [],
+      "secteur": []
+    },
+    "verbes": [
+      "tenir",
+      "tenir-rempart",
+      "marcher",
+      "renforcer",
+      "contre-attaquer",
+      "assaillir-rempart",
+      "assaillir-porte",
+      "faire-sortie",
+      "tirer-colonne",
+      "couvrir",
+      "retenir-tir",
+      "barricader",
+      "se-replier",
+      "se-cacher",
+      "eteindre",
+      "garder",
+      "parlementer"
+    ],
+    "quand": [
+      "maintenant",
+      "attendre"
+    ]
+  },
+  "defaut": {
+    "ticket": "t09-lecture-otto-1",
+    "par": "règle par défaut",
+    "intention": {
+      "verbe": "tenir",
+      "cible": null,
+      "secteur": "rhaenys",
+      "quand": "attendre"
+    }
+  },
+  "graine": "t09-lecture-otto-1",
+  "feuille": {
+    "siege": "otto",
+    "rang": 1,
+    "bataille": null
+  }
+}

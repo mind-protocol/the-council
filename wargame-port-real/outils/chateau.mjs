@@ -10,6 +10,10 @@
 //        l'état d'une porte : ouverte, fermee, barree, muree, feu, enfoncee, herse (ou « rien » pour l'effacer).
 //        Écrit dans le plan (la vérité) ; avec --su-de, aussi dans ce que ces camps en savent (etat/chateau-<camp>.json).
 //   node outils/chateau.mjs connaitre <camp> <n>   ce camp apprend le trajet secret n, en entier (plans qui ont des trajets)
+//   node outils/chateau.mjs lot <fichier>        PLUSIEURS COMMANDES EN UN APPEL : le fichier porte une commande par ligne, sans « node outils/chateau.mjs »
+//        devant (poster …, porte …, connaitre …). Chemin relatif au projet. Elles sont faites dans l'ordre ; une ligne refusée est dite, les autres passent.
+//        Exemple de fichier :   poster n-debarq-4 escalier-est:200:melee premier-bout:100
+//                               porte porte-de-bronze enfoncee --su-de noirs,verts
 //   Une image du château : node outils/photo-chateau.mjs <siège|arbitre>
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,7 +40,20 @@ const trouver = (nom) => plan.lieux.find((l) => l.id === nom) || plan.lieux.find
 const fin = (m) => { console.error(m); process.exit(1); };
 
 const [cmd, ...args] = process.argv.slice(2);
-if (cmd === 'poster') {
+if (cmd === 'lot') {
+  const { execFileSync } = await import('node:child_process');
+  if (!args[0]) fin('usage : node outils/chateau.mjs lot <fichier> — une commande par ligne (poster …, porte …, connaitre …)');
+  let lignes;
+  try { lignes = fs.readFileSync(path.isAbsolute(args[0]) ? args[0] : abs(args[0]), 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')); } catch (e) { fin(`lot : fichier illisible (${e.message})`); }
+  let refus = 0;
+  for (const l of lignes) {
+    const mots = (l.replace(/^node\s+\S*chateau\.mjs\s+/, '').match(/"[^"]*"|\S+/g) || []).map((m) => m.replace(/^"|"$/g, ''));
+    if (!['poster', 'porte', 'connaitre'].includes(mots[0])) { refus++; console.log(`REFUSÉ — ${l} : une ligne commence par poster, porte ou connaitre`); continue; }
+    try { process.stdout.write(execFileSync(process.execPath, [fileURLToPath(import.meta.url), ...mots], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })); }
+    catch (e) { refus++; console.log(`REFUSÉ — ${l} : ${String(e.stderr || e.message).trim().split(/\r?\n/)[0]}`); }
+  }
+  console.log(`${lignes.length - refus} commande(s) faite(s) sur ${lignes.length}${refus ? `, ${refus} refusée(s) : corrige-les et relance-les seules` : ''}.`);
+} else if (cmd === 'poster') {
   const [idPion, ...specs] = args;
   if (!idPion) fin('usage : node outils/chateau.mjs poster <pion> <lieu>[:effectif][:melee|tir][:vu] …');
   const verite = lire('etat', 'verite.json');

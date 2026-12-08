@@ -1,0 +1,159 @@
+{
+  "camp": "noirs",
+  "par": "rhaenyra",
+  "pose_au_tour": 34,
+  "id": "T",
+  "nom": "Éteindre, puis assiéger",
+  "idee": "Nous sommes en sous-nombre : on éteint d'abord les feux pour garder la ville, puis on assiège le Donjon et on attend.",
+  "effort": "rhaenyra-plaine-nord",
+  "batailles": [
+    {
+      "bataille": {
+        "id": "rhaenyra-plaine-nord",
+        "nom": "Le centre",
+        "siege": "rhaenyra"
+      },
+      "verbe": "rompre devant la barbacane et éteindre le feu de la colline de Rhaenys",
+      "lieu": null,
+      "but": "Sauver la ville et calmer les quartiers",
+      "roles": "",
+      "suite": {
+        "verbe": "investir le Donjon par l'est et attendre",
+        "lieu": {
+          "x": 3841,
+          "y": 1242,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Devant la barbacane",
+            "distance_m": 0,
+            "distance_texte": "",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Devant la barbacane",
+          "chateau": "devant-barbacane"
+        },
+        "si": "le feu est éteint"
+      },
+      "arret": "Une sortie de la garnison : on tient le carrefour des Cuisines"
+    },
+    {
+      "bataille": {
+        "id": "rhaenyra-cavalerie",
+        "nom": "La cavalerie",
+        "siege": "rhaenyra"
+      },
+      "verbe": "appuyer le centre pour éteindre la colline de Rhaenys",
+      "lieu": null,
+      "but": "Faire le nombre contre le feu",
+      "roles": "",
+      "suite": {
+        "verbe": "garder les routes autour du Donjon",
+        "lieu": {
+          "x": 3841,
+          "y": 1242,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Devant la barbacane",
+            "distance_m": 0,
+            "distance_texte": "",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Devant la barbacane",
+          "chateau": "devant-barbacane"
+        },
+        "si": "le feu est éteint"
+      },
+      "arret": "Pas de charge sous les arbalètes"
+    },
+    {
+      "bataille": {
+        "id": "rhaenyra-reserve",
+        "nom": "La réserve",
+        "siege": "rhaenyra"
+      },
+      "verbe": "quitter le boyau et éteindre le feu de la Guilde",
+      "lieu": {
+        "x": 2832,
+        "y": 1848,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "guilde",
+          "nom": "La Guilde des Alchimistes"
+        },
+        "repere": {
+          "nom": "La Guilde des Alchimistes",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La Guilde des Alchimistes — La Guilde des Alchimistes"
+      },
+      "but": "Sauver la ville et calmer les quartiers",
+      "roles": "",
+      "suite": {
+        "verbe": "investir le Donjon par l'ouest, au Crochet, et attendre",
+        "lieu": {
+          "x": 3305,
+          "y": 1229,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Rues de la poterne",
+            "distance_m": 0,
+            "distance_texte": "",
+            "direction": null
+          },
+          "texte": "Le Crochet — Rues de la poterne",
+          "chateau": "rues-poterne"
+        },
+        "si": "le feu est éteint"
+      },
+      "arret": "Une sortie en force : on tient le Crochet"
+    }
+  ],
+  "directs": [],
+  "refus": "Plus d'assaut contre les murs ; pas de dragon sous les scorpions.",
+  "hypotheses": "La garnison reste enfermée et ne sort pas pendant qu'on éteint les feux.",
+  "cavaliers": "3 lettres, 3 cavaliers ; elles agissent à la 4e heure de la nuit",
+  "prix": "On abandonne le boyau et l'initiative ; le château est ravitaillé et l'ost du roi approche.",
+  "sans_role": [
+    "Le tir"
+  ],
+  "precedent": {
+    "nom": "Fixer, puis tourner",
+    "pose_au_tour": 33
+  },
+  "historique": [
+    {
+      "tour": 35,
+      "etat": "glisse",
+      "note": "Les lettres du plan T ne sont pas parties : le centre et la cavalerie battent encore la barbacane et la réserve a été repoussée à la poterne ; je les renvoie, elles agiront à la 5e heure."
+    },
+    {
+      "tour": 36,
+      "etat": "tient",
+      "note": "Les lettres du plan T sont remises au centre, à la cavalerie et à la réserve : à la 6e heure, ils quittent les murs pour les feux, et le siège commence."
+    },
+    {
+      "tour": 37,
+      "etat": "tient",
+      "note": "La flamme a fait taire l'assaut, la réserve marche sur la Guilde et le centre et la cavalerie lisent la lettre du siège ; la brèche de la barbacane donne un bon poste pour l'investissement par l'est."
+    },
+    {
+      "tour": 38,
+      "etat": "tient",
+      "note": "Le centre, la cavalerie et la réserve ont quitté les murs pour les feux, et les Hommes d'armes (4) gardent l'est investi : le siège se met en place."
+    }
+  ]
+}
