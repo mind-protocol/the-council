@@ -165,7 +165,29 @@ export function creerVolServeur({ racine, lirePartie, tour, estHumain = null }) 
     return lecture(siege, voulu);
   }
 
+  /** LA TRIBUNE : les vols du tour et du tour d'avant, avec leur route. Pour l'arbitre seul (il voit déjà tout). */
+  function volsPourLaTribune() {
+    let tourN = null;
+    try { tourN = charger(racine).tour; } catch { return { tour: null, vols: [] }; }
+    const vols = [];
+    for (const n of [tourN, tourN - 1]) for (const v of volsDuTour(racine, n)) vols.push({
+      tour: v.tour, dragon: v.dragon, dragon_nom: v.dragon_nom, camp: v.camp, siege: v.siege || null, route: v.route || null,
+      points: v.ordre?.points || [], altitudes: v.ordre?.altitudes || [], longueur_m: v.longueur_m, duree_min: v.duree_min,
+      fin: v.resultat?.fin || null, minute: v.resultat?.minute ?? null, vus: (v.vus || []).length, tirs: (v.tirs || []).filter((t) => t.joue).length,
+    });
+    return { tour: tourN, vols };
+  }
+
   async function traiter(req, res, url) {
+    if (decodeURIComponent(url.pathname) === '/api/vols') {
+      const qui = (url.searchParams.get('joueur') || '').toLowerCase();
+      try {
+        if (qui !== 'arbitre') repondre(res, 403, { erreur: "Les vols de tous les camps ne se montrent qu'à l'arbitre." });
+        else if (req.method !== 'GET') repondre(res, 405, { erreur: 'Méthode non permise.' });
+        else repondre(res, 200, volsPourLaTribune());
+      } catch (e) { repondre(res, 500, { erreur: 'Vols : ' + e.message }); }
+      return true;
+    }
     if (decodeURIComponent(url.pathname) !== '/api/vol') return false;
     const siege = (url.searchParams.get('joueur') || '').toLowerCase(), voulu = url.searchParams.get('dragon') || null;
     try {

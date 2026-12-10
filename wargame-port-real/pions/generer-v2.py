@@ -254,6 +254,18 @@ def i_eclaireurs_avances(I, A, F):
             + rond(50, 46, 3, A))
 
 
+def i_avant_garde(I, A, F):
+    # les chevaliers de l'avant-garde du roi : le cheval lancé, la lance à pennon, la couronne
+    return (trait("M9 59 L25 7", I, 2.8)
+            + plein("M25 7 L21.5 11 L26 12.5 Z", I)
+            + plein("M23.5 12 L6 12 L13 18.5 L8 25 L20 23 Z", A)
+            + plein("M22 59 Q19 43 27 33 Q29 23 37 17 L38 9 L43 15 Q53 19 57 31 L59 40 L53 45 L46 38 Q42 40 41 45 Q47 51 47 59 Z", I)
+            + trait("M30 31 Q27 43 31 56", F, 2.2)
+            + rond(46.5, 25.5, 2, F)
+            + trait("M55 38.5 L57.5 37", F, 1.6)
+            + plein("M45 10 L45 3 L48.5 6.5 L52 2 L55.5 6.5 L59 3 L59 10 Z", OR))
+
+
 # -------------------------------------------------------------- navires
 
 def i_galeres(I, A, F):
@@ -363,6 +375,11 @@ NOUVEAUX = [
     ("boutre", "Boutre", i_boutre, "carre", None),
     ("nef-amirale", "Nef amirale", i_nef_amirale, "carre", None),
 ]
+# Hors roster : des pions qui ne s'achètent pas (ils entrent en jeu par l'horloge ou par l'arbitre). Ils n'ont pas de
+# fiche dans types-pions.json ; un pion les porte par son champ « pion » ("verts:avant-garde") ou par son type.
+HORS_ROSTER = [
+    ("avant-garde", "Avant-garde", i_avant_garde, "carre", None, "troupe", ("noirs", "verts")),
+]
 FAMILLES = (("troupes", "Troupes"), ("defenses", "Défenses"), ("engins", "Engins"), ("soutiens", "Soutiens"), ("navires", "Bateaux"))
 
 
@@ -385,6 +402,12 @@ def main():
             ecrire(os.path.join(ICI, rel), pion(camp, nom, fn(c["encre"], accent, c["fond2"]), forme, ciel=teinte == "ciel", gens=teinte == "gens"))
             index.append({"id": f"{camp}:{ident}", "camp": camp, "famille": fam, "type": ident, "nom": nom, "fichier": rel, "v2": True})
         faits.add(ident)
+    for ident, nom, fn, forme, teinte, fam, camps in HORS_ROSTER:
+        for camp in camps:
+            c = CAMPS[camp]
+            rel = f"v2/{camp}/{ident}.svg"
+            ecrire(os.path.join(ICI, rel), pion(camp, nom, fn(c["encre"], c["bord"], c["fond2"]), forme))
+            index.append({"id": f"{camp}:{ident}", "camp": camp, "famille": fam, "type": ident, "nom": nom, "fichier": rel, "v2": True, "hors_roster": True})
     # tout type achetable doit avoir une icône dans chacun de ses camps
     manque = []
     for ident, (fam, t) in fiche.items():

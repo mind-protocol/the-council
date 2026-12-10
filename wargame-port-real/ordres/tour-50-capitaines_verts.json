@@ -1,0 +1,580 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 50,
+  "phase": "assaut",
+  "moment": "Quatrième jour, la nuit — cinquième heure de la nuit — accalmie de deux heures",
+  "joueur": "capitaines_verts",
+  "joueur_nom": "Les capitaines des Verts",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-10T13:43:02.250Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "gad-scorpions",
+        "nom": "Batterie de scorpions (5)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3305,
+          "y": 1229,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 45,
+            "distance_texte": "50 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le Crochet — 50 m au nord-ouest de : La place des Officiers"
+        }
+      },
+      "verbe": {
+        "id": "deplacer-engins",
+        "libelle": "Déplacer les engins",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3589,
+        "y": 1259,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 161,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — Les cours",
+        "chateau": "cours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto : la batterie ne reste pas exposée, des hommes d'armes ennemis sont à soixante pas d'elle et les arbalétriers sont rompus. Elle lâche ses deux derniers traits à bout portant sur eux, puis rentre au château, dans les cours.",
+      "condition": "Deux derniers traits sur les hommes d'armes à soixante pas, puis départ aussitôt, par la Poterne de l'ouest si on l'ouvre aux siens, sinon par le coude de la Geôle derrière les arbalétriers. Si les engins ne peuvent pas suivre, ou si l'ennemi est sur eux : les mettre hors d'usage (cordes tranchées, arcs brisés) et sauver les servants. Aucun engin en état à l'ennemi.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "fer-piques",
+        "nom": "Piquiers (1)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4440,
+          "y": 1992,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4440,
+        "y": 1992,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de mon père la Main du tour 17. Les Piquiers tiennent la porte de Fer sur le mur même toute la nuit, le guet doublé et des feux au pied de la porte, pour voir venir dans l'ombre les échelles ou les chalands.",
+      "condition": "Si l'ennemi approche la porte ou le mur, l'alarme est donnée aussitôt et les piquiers tiennent le mur et la herse, piques basses, tandis que les maçons réparent. Si la porte cède, ils tiennent la barricade des Courtines face à la porte. Si l'on nous tourne par le rempart du levant, ils se replient en ordre par la rue de Fer sur Devant la barbacane, jamais vers l'ouest. Si un dragon brûle, ils s'abritent sous la pierre, puis reprennent la ligne.",
+      "suite": null,
+      "arret": "La porte de Fer ne s'ouvre à personne. Aucune sortie ni descente vers les quais.",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "dra-piques",
+        "nom": "Piquiers (2)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3272,
+          "y": 2150,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "fosse-dragons",
+            "nom": "La Fosse aux Dragons"
+          },
+          "repere": {
+            "nom": "La porte de la Fosse",
+            "distance_m": 35,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "La Fosse aux Dragons — La porte de la Fosse"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3274,
+        "y": 2185,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rhaenys",
+          "nom": "La colline de Rhaenys"
+        },
+        "repere": {
+          "nom": "La porte de la Fosse",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La colline de Rhaenys — La porte de la Fosse"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la lettre de Ser Otto du tour 48. Les piquiers se postent à la porte de la Fosse, de l'intérieur, piques basses, et la tiennent jusqu'à l'aube. Il serait sage qu'ils ne marchent plus et soient en rang quand le bélier reviendra, peut-être à l'heure grise.",
+      "condition": "Ils ne lèvent jamais l'arme sur la foule ; si elle jette des pierres, ils se couvrent derrière la porte. Si le bélier revient, ils tiennent la porte. Si elle cède, ils tiennent l'entrée en barricade jusqu'à l'arrivée des hommes d'armes de la réserve. Shrykos et Morghul restent enchaînés. Repli sur la rue de Fer seulement si plus de mille hommes nous pressent.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "dj-jures-1",
+        "nom": "Garde jurée (1)",
+        "type": "garde-juree",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3587,
+          "y": 1194,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 158,
+            "distance_texte": "150 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "renforcer",
+        "libelle": "Renforcer un poste",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3393,
+        "y": 1276,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 65,
+          "distance_texte": "70 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Le Crochet — Escalier du boyau",
+        "chateau": "escalier-boyau"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto du tour 50. Cinquante hommes de la Garde jurée (1), et pas un de plus, vont renforcer la Garde jurée (2) à l'Escalier du boyau ; ils y tiennent la pierre avec elle et ne descendent pas dans la rue. Les cinquante autres restent à la Seconde porte : c'est par là que passe le chemin du roi et des enfants si Maegor doit être quitté.",
+      "condition": "Si l'ennemi perce au boyau et entre dans les caves, ils le chargent sur place. Aucune sortie hors du château.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "dj-macons",
+        "nom": "Maçons et charpentiers (1)",
+        "type": "macons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3379,
+          "y": 1230,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 38,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — La place des Officiers"
+        }
+      },
+      "verbe": {
+        "id": "barricader",
+        "libelle": "Barricader une rue",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3393,
+        "y": 1276,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 65,
+          "distance_texte": "70 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Le Crochet — Escalier du boyau",
+        "chateau": "escalier-boyau"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto du tour 50 : les maçons doublent le mur derrière la Garde jurée, à l'Escalier du boyau, pierre et poutres, pour que le boyau tienne même si les jurés reculent. La moitié qui étaie la Poterne y reste.",
+      "condition": "Si l'ennemi monte l'escalier, ils se retirent derrière le nouveau mur et laissent les jurés se battre. Si un bélier frappe la Poterne, la moitié de la Poterne la répare d'abord.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "dj-scorpions-2",
+        "nom": "Batterie de scorpions (2)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3523,
+          "y": 1067,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 180,
+            "distance_texte": "200 m",
+            "direction": "au nord"
+          },
+          "texte": "Le marché aux poissons — 200 m au nord de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "tirer-colonne",
+        "libelle": "Tirer sur une colonne",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3523,
+        "y": 1067,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 180,
+          "distance_texte": "200 m",
+          "direction": "au nord"
+        },
+        "texte": "Le marché aux poissons — Courtine sud",
+        "chateau": "courtine-sud"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto du tour 50 : la batterie (2) tire sans relâche sur l'ennemi qui presse nos hommes d'armes aux Rues de la poterne. Elle tire sur les quelque 310 hommes d'armes ennemis les plus proches, à 178 pas, sous la courtine.",
+      "condition": "Si les sapeurs se remettent au travail au pied de la courtine, elle revient sur eux : une brèche serait pire. Elle ne tire jamais là où nos hommes d'armes sont mêlés à l'ennemi. Si un dragon passe bas, elle tire sur lui d'abord. Elle garde au moins quatre traits pour le ciel.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "dj-arbaletriers",
+        "nom": "Arbalétriers (1)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3523,
+          "y": 1067,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 180,
+            "distance_texte": "200 m",
+            "direction": "au nord"
+          },
+          "texte": "Le marché aux poissons — 200 m au nord de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "tirer-colonne",
+        "libelle": "Tirer sur une troupe",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3523,
+        "y": 1067,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 180,
+          "distance_texte": "200 m",
+          "direction": "au nord"
+        },
+        "texte": "Le marché aux poissons — Courtine sud",
+        "chateau": "courtine-sud"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute les ordres de ser Otto des tours 49 et 50 autant que la portée le permet. Les sapeurs, à 108 pas, sont les seuls ennemis à portée des arbalètes, avec la garde jurée qui sape avec eux. Les arbalétriers les tirent : une sape qui ouvre la courtine perdrait nos hommes d'armes collés à son pied autant que nous.",
+      "condition": "Si l'ennemi qui se bat contre nos hommes d'armes passe à moins de 150 pas, ils tirent sur lui, mais jamais dans une mêlée où sont les nôtres. Si des échelles se dressent, ils tirent sur ceux qui les portent. Cloches : tout le monde aux murs.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "res-hommes-2",
+        "nom": "Hommes d'armes (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3393,
+          "y": 1327,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le coude de la Geôle",
+            "id": "coude-geole",
+            "distance_m": 29,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — Le coude de la Geôle"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3305,
+        "y": 1229,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 45,
+          "distance_texte": "50 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Le Crochet — Rues de la poterne",
+        "chateau": "rues-poterne"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre d'Otto du t50 : les hommes d'armes (2), ébranlés, tiennent collés au pied de la Courtine sud, sous le tir du château, et ne se laissent pas rompre : une troupe en déroute donne un point à l'ennemi. Les (1) arrivent de Rhaenys sur le flanc de l'ennemi.",
+      "condition": "S'ils peuvent rompre le contact, reculer en ordre au pied de la Poterne (3379,1230), que la garnison ouvrira à rue libre. S'ils sont sur le point de rompre, rompre le contact vers le pied de la Courtine sud, jamais vers la ville. Pas de poursuite au marché aux poissons.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 25
+    },
+    {
+      "rang": 9,
+      "unite": {
+        "id": "res-hommes-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3274,
+          "y": 2185,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rhaenys",
+            "nom": "La colline de Rhaenys"
+          },
+          "repere": {
+            "nom": "La porte de la Fosse",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La colline de Rhaenys — La porte de la Fosse"
+        }
+      },
+      "verbe": {
+        "id": "contre-attaquer",
+        "libelle": "Contre-attaquer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3318,
+        "y": 1290,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 84,
+          "distance_texte": "80 m",
+          "direction": "au nord"
+        },
+        "texte": "Le Crochet — 80 m au nord de : La place des Officiers"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre d'Otto du t50, qui confirme le mien : les hommes d'armes du capitaine de renom sont libres à la Fosse, qui tient seule. Ils reviennent par la rue de Fer et le Crochet et prennent de flanc, par le nord, l'ennemi qui assaille les Rues de la poterne, pour dégager les (2).",
+      "condition": "Pas de poursuite au marché aux poissons ni dans le noir. Ne jamais charger la foule. Si les Rues de la poterne sont déjà perdues à leur arrivée, tenir le Crochet ou la rue de Fer, sans s'enfermer. Sous un dragon, à couvert sous la pierre.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 25
+    }
+  ]
+}

@@ -51,7 +51,7 @@
   "_vivres": "Réglages des vivres (outils/vivres.mjs, livret 14 bis) : seules les valeurs écrites ici remplacent celles du code. distribution_rations : ce que coûte « Distribuer du grain » dans un quartier.",
   "vivres": { "distribution_rations": 300 },
   "_peuple": "Réglages du peuple (outils/peuple.mjs, livret chapitre 12). emeute_auto : true = aux comptes d'aube, le moteur fait naître la foule d'un quartier à colère 6 et la fait retomber ; false = l'arbitre le fait à la main, comme avant. ÉTEINT pendant la partie 2 : mettre true pour la partie 3 (relu à chaque aube, sans relance). proclamation_seuil / proclamation_bevue : 2d6, à ce total ou plus elle porte, à ce total ou moins elle se retourne ; proclamations_par_jour : par quartier et par camp ; foule_rentre_a : colère à laquelle la foule rentre chez elle ; colere_apres_dispersion : colère laissée par une foule dispersée au combat.",
-  "peuple": { "emeute_auto": false, "proclamation_seuil": 8, "proclamation_bevue": 4, "proclamations_par_jour": 1, "foule_effectif": 500, "foule_rentre_a": 4, "colere_apres_dispersion": 5 },
+  "peuple": { "emeute_auto": true, "proclamation_seuil": 8, "proclamation_bevue": 4, "proclamations_par_jour": 0, "foule_effectif": 500, "foule_rentre_a": 4, "colere_apres_dispersion": 5 },
   "_alarme": "L'alarme au château (outils/alarme.mjs, livret chapitre 14). Elle est donnée quand une porte de la ville tombe ou qu'un feu prend dans les murs. pret_apres_tours : le nombre de tours qu'il faut ensuite à une personne pour être prête à fuir. par_pion : ceux qui en demandent plus (le roi alité). Un pion qui porte lui-même pret_apres_tours passe devant.",
   "alarme": { "pret_apres_tours": 2, "par_pion": { "p-aegon": 4 } },
   "_remparts": "Les remparts (outils/remparts.mjs, livret chapitres 6 et 8). actif : false = l'horloge ne regarde plus qui est sur un rempart. rayon_m : une troupe à cette distance du mur de la ville, côté ville, est sur le rempart. tour_m : à cette distance d'une tour nommée (donnees/tours-rempart.json), elle y est postée. L'escalade : escalade_mod = malus de l'assaillant à l'échelle ; escalade_front = hommes engagés par troupe à échelles ; dresser_min = minutes passées à dresser les échelles avant la mêlée, sous le tir (+2 pour qui tire sur elle) ; echelles_perdues = un assaut repoussé perd ses échelles.",
@@ -95,7 +95,7 @@
         "auto": true,
         "_auto": "Vrai : la durée du tour suivant est calculée par outils/accalmie.mjs après l'arbitre (il ne la décide plus), et un tour long est coupé au premier combat par outils/horloge-tour.mjs. Faux ou absent : l'arbitre décide, comme avant.",
         "_": "Quand personne ne se bat, l'arbitre peut faire durer le tour suivant plus d'une heure. Il l'écrit dans partie.json : echelles.ville.duree_tour_heures. Absent ou 1 : le tour dure une heure.",
-        "heures_permises": [1, 2, 3],
+        "heures_permises": [1, 2, 3, 6],
         "distance_de_contact_m": 400
       },
       "duree_tour_heures": 2,
@@ -288,6 +288,12 @@
           "fleche": "tenir"
         },
         {
+          "id": "ouvrir-porte",
+          "libelle": "Ouvrir une porte aux siens",
+          "emoji": "🚪",
+          "fleche": "tenir"
+        },
+        {
           "id": "barricader",
           "libelle": "Barricader une rue",
           "emoji": "🪵",
@@ -340,6 +346,12 @@
           "libelle": "Se reposer",
           "emoji": "💤",
           "fleche": "tenir"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "cavalerie": [
@@ -416,6 +428,12 @@
           "fleche": "tenir"
         },
         {
+          "id": "ouvrir-porte",
+          "libelle": "Ouvrir une porte aux siens",
+          "emoji": "🚪",
+          "fleche": "tenir"
+        },
+        {
           "id": "barricader",
           "libelle": "Barricader une rue",
           "emoji": "🪵",
@@ -450,6 +468,12 @@
           "libelle": "Se reposer",
           "emoji": "💤",
           "fleche": "tenir"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "navires": [
@@ -494,6 +518,12 @@
           "libelle": "Sommer ou parlementer",
           "emoji": "📜",
           "fleche": "messager"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "dragon": [
@@ -551,6 +581,12 @@
           "lourd": true,
           "emoji": "📨",
           "fleche": "messager"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "agents": [
@@ -691,6 +727,12 @@
           "libelle": "Se replier",
           "emoji": "🏃",
           "fleche": "marche"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "barques": [
@@ -735,6 +777,12 @@
           "libelle": "Se replier",
           "emoji": "🏃",
           "fleche": "eau"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ]
     },
@@ -870,6 +918,12 @@
           "fleche": "tenir"
         },
         {
+          "id": "ouvrir-porte",
+          "libelle": "Ouvrir une porte aux siens",
+          "emoji": "🚪",
+          "fleche": "tenir"
+        },
+        {
           "id": "barricader",
           "libelle": "Barricader une rue",
           "emoji": "🪵",
@@ -928,6 +982,12 @@
           "libelle": "Se reposer",
           "emoji": "💤",
           "fleche": "tenir"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "cavalerie": [
@@ -1034,6 +1094,12 @@
           "fleche": "tenir"
         },
         {
+          "id": "ouvrir-porte",
+          "libelle": "Ouvrir une porte aux siens",
+          "emoji": "🚪",
+          "fleche": "tenir"
+        },
+        {
           "id": "barricader",
           "libelle": "Barricader une rue",
           "emoji": "🪵",
@@ -1068,6 +1134,12 @@
           "libelle": "Se reposer",
           "emoji": "💤",
           "fleche": "tenir"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "dragon": [
@@ -1128,6 +1200,12 @@
           "lourd": true,
           "emoji": "📨",
           "fleche": "messager"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "navires": [
@@ -1184,6 +1262,12 @@
           "libelle": "Autoriser le pillage",
           "emoji": "🏴",
           "fleche": "tenir"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "agents": [
@@ -1336,6 +1420,12 @@
           "libelle": "Se replier",
           "emoji": "🏃",
           "fleche": "marche"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "barques": [
@@ -1380,6 +1470,12 @@
           "libelle": "Se replier",
           "emoji": "🏃",
           "fleche": "eau"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ]
     },
@@ -1515,6 +1611,12 @@
           "fleche": "tenir"
         },
         {
+          "id": "ouvrir-porte",
+          "libelle": "Ouvrir une porte aux siens",
+          "emoji": "🚪",
+          "fleche": "tenir"
+        },
+        {
           "id": "barricader",
           "libelle": "Barricader une rue",
           "emoji": "🪵",
@@ -1573,6 +1675,12 @@
           "libelle": "Se reposer",
           "emoji": "💤",
           "fleche": "tenir"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "cavalerie": [
@@ -1679,6 +1787,12 @@
           "fleche": "tenir"
         },
         {
+          "id": "ouvrir-porte",
+          "libelle": "Ouvrir une porte aux siens",
+          "emoji": "🚪",
+          "fleche": "tenir"
+        },
+        {
           "id": "barricader",
           "libelle": "Barricader une rue",
           "emoji": "🪵",
@@ -1713,6 +1827,12 @@
           "libelle": "Se reposer",
           "emoji": "💤",
           "fleche": "tenir"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "dragon": [
@@ -1773,6 +1893,12 @@
           "lourd": true,
           "emoji": "📨",
           "fleche": "messager"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "navires": [
@@ -1829,6 +1955,12 @@
           "libelle": "Autoriser le pillage",
           "emoji": "🏴",
           "fleche": "tenir"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "agents": [
@@ -1981,6 +2113,12 @@
           "libelle": "Se replier",
           "emoji": "🏃",
           "fleche": "marche"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ],
       "barques": [
@@ -2025,6 +2163,12 @@
           "libelle": "Se replier",
           "emoji": "🏃",
           "fleche": "eau"
+        },
+        {
+          "id": "quitter-la-carte",
+          "libelle": "Quitter le champ de bataille",
+          "emoji": "🚩",
+          "fleche": "marche"
         }
       ]
     }

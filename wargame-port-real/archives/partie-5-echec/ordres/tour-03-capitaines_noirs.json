@@ -1,0 +1,624 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 3,
+  "phase": "approche",
+  "moment": "Deuxième jour, l'aube — première heure du jour",
+  "joueur": "capitaines_noirs",
+  "joueur_nom": "Les capitaines des Noirs",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T17:09:44.681Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "fer-hda-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 4668,
+          "y": 2450,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 512,
+            "distance_texte": "500 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg de Rosby — 500 m au nord-est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "assaillir-porte",
+        "libelle": "Assaillir une porte",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4440,
+        "y": 1992,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "au signal convenu, de jour",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "signal"
+          },
+          {
+            "fait": "jour"
+          }
+        ]
+      },
+      "but": "J'exécute l'ordre reçu : au signal seulement, forcer la porte de Fer au bélier sous mantelets et la tenir ouverte pour la suite, sans feu ni pillage. Jusqu'au signal, la colonne reste à 450-500 m, hors de portée des scorpions, et achève bélier, mantelets et échelles.",
+      "condition": "Si l'ennemi sort de la porte avant le signal : recevoir la sortie en ordre, la repousser jusqu'au fossé sans la suivre sous les murs. Si la porte s'ouvre ou est abandonnée avant le signal : la saisir aussitôt. Si un dragon ennemi paraît : à couvert sous les mantelets et dans les maisons du faubourg, ne pas fuir en plaine.",
+      "suite": null,
+      "arret": "Si l'assaut est repoussé avec de lourdes pertes (un homme sur trois), se replier à 450 m sous les mantelets et me rendre compte. Pas de poursuite au-delà de la fourche des Courtines. Aucun feu.",
+      "roles": "Hommes d'armes (1) en tête avec le bélier sous les mantelets ; Sapeurs avec eux au pied de la porte, à couvert des mantelets, pour saper si le bélier ne suffit pas ; Arbalétriers à 150 m du rempart, tirent sur le rempart et la batterie de scorpions de la porte pour faire baisser les têtes ; Hommes d'armes (2) en second, avec les échelles, prêts à passer la porte ou à escalader une courtine vidée p",
+      "bataille": {
+        "id": "rhaenyra-la-colonne-de-fer",
+        "nom": "La colonne de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "fer-hda-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "fer-hda-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "fer-merc",
+            "nom": "Mercenaires"
+          },
+          {
+            "id": "fer-arb",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "fer-jures",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "fer-sapeurs",
+            "nom": "Sapeurs"
+          },
+          {
+            "id": "fer-train-1",
+            "nom": "Train de bagages (1)"
+          },
+          {
+            "id": "fer-train-2",
+            "nom": "Train de bagages (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "fer-train-1",
+        "nom": "Train de bagages (1)",
+        "type": "train",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4638,
+          "y": 2025,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 201,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le faubourg de Rosby — 200 m à l'est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "se-replier",
+        "libelle": "Se replier",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4600,
+        "y": 2950,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La métairie de la Saline",
+          "id": "metairie-saline",
+          "distance_m": 397,
+          "distance_texte": "400 m",
+          "direction": "au sud-est"
+        },
+        "texte": "La plaine du nord — 400 m au sud-est de : La métairie de la Saline"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la limite reçue : le train est à 200 m des murs, il doit être à plus de 800 m, en arrière et gardé.",
+      "condition": "Si un dragon ennemi paraît : rester sous les arbres et les granges de la plaine, ne pas courir à découvert.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "fer-train-2",
+        "nom": "Train de bagages (2)",
+        "type": "train",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4673,
+          "y": 2502,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 561,
+            "distance_texte": "550 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg de Rosby — 550 m au nord-est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "se-replier",
+        "libelle": "Se replier",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4660,
+        "y": 2950,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La métairie de la Saline",
+          "id": "metairie-saline",
+          "distance_m": 426,
+          "distance_texte": "450 m",
+          "direction": "au sud-est"
+        },
+        "texte": "La plaine du nord — 450 m au sud-est de : La métairie de la Saline"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la limite reçue : mettre le train à plus de 800 m des murs, à côté du premier, sous la même garde.",
+      "condition": "Si un dragon ennemi paraît : rester à couvert près des fermes, ne pas fuir en plaine.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "fer-merc",
+        "nom": "Mercenaires",
+        "type": "mercenaires",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4450,
+          "y": 2450,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 458,
+            "distance_texte": "450 m",
+            "direction": "au nord"
+          },
+          "texte": "Le faubourg de Rosby — 450 m au nord de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "escorter",
+        "libelle": "Escorter",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4630,
+        "y": 2900,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La métairie de la Saline",
+          "id": "metairie-saline",
+          "distance_m": 455,
+          "distance_texte": "450 m",
+          "direction": "au sud-est"
+        },
+        "texte": "La plaine du nord — 450 m au sud-est de : La métairie de la Saline"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la limite reçue : les mercenaires ne vont pas en tête ; ils gardent les deux trains à plus de 800 m des murs contre une sortie ou des coureurs.",
+      "condition": "Ne jamais s'approcher du rempart ; aucune réquisition ni pillage dans le faubourg. Attaqués, tenir sur les trains et attendre la colonne.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "fer-jures",
+        "nom": "Garde jurée",
+        "type": "garde-juree",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4677,
+          "y": 2537,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 594,
+            "distance_texte": "600 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg de Rosby — 600 m au nord-est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4300,
+        "y": 2470,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La fourche des Courtines",
+          "id": "fourche-courtines",
+          "distance_m": 491,
+          "distance_texte": "500 m",
+          "direction": "au nord"
+        },
+        "texte": "La plaine du nord — 500 m au nord de : La fourche des Courtines"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : reconnaître la porte de Fer et le rempart du levant de part et d'autre, à 450 m au moins : nombre et armes de la garnison, emplacement des scorpions, état de la porte.",
+      "condition": "Rester hors de portée des scorpions (plus de 450 m). Revenir ensuite derrière les Hommes d'armes (1), vers 4660,2500, pour être prête au signal. Ne pas engager le combat.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "flotte-escadre",
+        "nom": "Escadre de nefs de guerre",
+        "type": "escadre",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 5100,
+          "y": 400,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 509,
+            "distance_texte": "500 m",
+            "direction": "au sud-est"
+          },
+          "texte": "L'embouchure de la Néra — 500 m au sud-est de : Le quai aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "debarquer",
+        "libelle": "Débarquer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4200,
+        "y": 300,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le mole des marchands",
+          "distance_m": 107,
+          "distance_texte": "100 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Le port et ses hangars — 100 m au nord-ouest de : Le mole des marchands"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine : porter le débarquement au port (mole des marchands et quai d'aval, hors les murs) et le mettre à terre cette nuit, tout en fermant la Néra et la baie à toute nef qui voudrait fuir avec le roi ou sa famille. Le port et ses greniers doivent rester entiers.",
+      "condition": "Si le débarquement est repoussé ou si les quais sont tenus en force, rembarquer ce qui peut l'être et se replier à 500 m au large en gardant le blocus.",
+      "suite": null,
+      "arret": "Ne jamais entrer à moins de 350 m de la batterie de la porte de la Gadoue (vers 3000, 600) ni du rempart : pas de mole au grain si l'approche y mène à portée. Ne rien brûler à quai. Ne pas poursuivre au large au-delà de la baie. Si une flotte ennemie paraît : galères à l'éperon en tête, l'escadre reste couvrir le débarquement. Si un dragon ennemi attaque les nefs : se disperser hors de son passage",
+      "roles": "L'escadre de nefs porte et met à terre les troupes embarquées au mole des marchands et au quai d'aval (vers 4200, 300), sans rien brûler à quai. Les galères restent à la rame en travers de l'embouchure (vers 4600, 450), barrant la Néra : toute nef, barque ou galère qui quitte les quais est arrêtée et abordée, les passagers de rang pris vivants et sans mal. Les nefs à scorpions se tiennent à 200 m ",
+      "bataille": {
+        "id": "rhaenyra-la-flotte",
+        "nom": "La flotte",
+        "chef": "le capitaine des Escadre de nefs de guerre",
+        "membres": [
+          {
+            "id": "flotte-escadre",
+            "nom": "Escadre de nefs de guerre"
+          },
+          {
+            "id": "flotte-galeres",
+            "nom": "Galères de guerre"
+          },
+          {
+            "id": "flotte-scorpions",
+            "nom": "Nefs à scorpions"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "couchant-chev-1",
+        "nom": "Chevaliers et lances (1)",
+        "type": "chevaliers",
+        "categorie": "cavalerie",
+        "commandant": "",
+        "position": {
+          "x": 568,
+          "y": 1650,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "La porte du Lion",
+            "distance_m": 573,
+            "distance_texte": "550 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "La plaine du couchant — 550 m au nord-ouest de : La porte du Lion"
+        }
+      },
+      "verbe": {
+        "id": "couper-route",
+        "libelle": "Couper une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 560,
+        "y": 1650,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-couchant",
+          "nom": "La plaine du couchant"
+        },
+        "repere": {
+          "nom": "La porte des Dieux",
+          "distance_m": 581,
+          "distance_texte": "600 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "La plaine du couchant — 600 m au sud-ouest de : La porte des Dieux"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu de la reine : fermer les sorties ouest (portes du Lion et des Dieux) pour que ni le roi ni sa famille ne fuient vers l'ouest ou le sud, en restant à plus de 450 m des murs et hors de portée des scorpions vus à la porte du Lion.",
+      "condition": "",
+      "suite": null,
+      "arret": "Jamais à moins de 450 m des murs, ne pas assaillir de porte, ne pas entrer en ville, aucun feu ni pillage. Troupe ennemie plus forte qui sort : repli vers la futaie de la Crête, éclaireurs gardent le contact. Dragon ennemi au-dessus : se disperser dans les bois et prévenir la reine.",
+      "roles": "Chevaliers (1) tiennent la route de la porte du Lion vers la Croix-du-Lion, vers (580, 1480), à plus de 500 m de la porte. Chevaliers (2) tiennent la route de la porte des Dieux vers le Pas-de-la-Rose, vers (580, 1800), à plus de 500 m de la porte. Éclaireurs : vedettes jour et nuit sur les deux portes (à 500 m au moins, la porte des Dieux surtout, encore mal vue) et une vedette sur la rive amont ",
+      "bataille": {
+        "id": "rhaenyra-la-garde-du-couchant",
+        "nom": "La garde du couchant",
+        "chef": "le capitaine des Chevaliers et lances",
+        "membres": [
+          {
+            "id": "couchant-chev-1",
+            "nom": "Chevaliers et lances (1)"
+          },
+          {
+            "id": "couchant-chev-2",
+            "nom": "Chevaliers et lances (2)"
+          },
+          {
+            "id": "couchant-eclaireurs",
+            "nom": "Éclaireurs à cheval"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "port-hda",
+        "nom": "Hommes d'armes (3)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 5200,
+          "y": 200,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 695,
+            "distance_texte": "700 m",
+            "direction": "au sud-est"
+          },
+          "texte": "L'embouchure de la Néra — 700 m au sud-est de : Le quai aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "debarquer",
+        "libelle": "Débarquer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4128,
+        "y": 504,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'aval",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le port et ses hangars — Le quai d'aval"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu de la reine : débarquer de nuit au port, quai d'aval et mole des marchands, et le tenir en ordre pour garder ses greniers et entrepôts intacts, à plus de 350 m de la porte de la Gadoue, en attendant le signal.",
+      "condition": "Si les coupe-jarrets trouvent le port tenu en force (troupe nombreuse, scorpions sur les quais) : ne pas s'obstiner, rester à bord et débarquer plutôt au quai royal (4572, 1152) pour rejoindre la colonne de Fer. Si une troupe sort de la Gadoue : la recevoir en ordre au quai, la repousser sans la poursuivre sous le mur. Si un dragon ennemi paraît : à couvert dans les hangars, ne pas fuir sur les quais.",
+      "suite": null,
+      "arret": "Pas d'assaut de la Gadoue avant le signal, sauf si elle est ouverte ou abandonnée. Personne à moins de 350 m de la Gadoue avant le signal. Aucun feu, aucun pillage.",
+      "roles": "Coupe-jarrets à terre les premiers, par les galères, sans bruit : reconnaître les quais et hangars, faire taire les corps de garde, puis guetter la porte de la Gadoue et son rempart depuis l'ombre, sans s'en approcher à moins de 350 m. Marins (1) ensuite sur le quai d'aval, Marins (2) sur le mole des marchands (4248, 204). Hommes d'armes avec bélier et mantelets débarquent derrière eux et se tienn",
+      "bataille": {
+        "id": "rhaenyra-le-debarquement-du-port",
+        "nom": "Le débarquement du port",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "port-hda",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "port-marins-1",
+            "nom": "Marins armés (1)"
+          },
+          {
+            "id": "port-marins-2",
+            "nom": "Marins armés (2)"
+          },
+          {
+            "id": "port-arb",
+            "nom": "Arbalétriers (2)"
+          },
+          {
+            "id": "port-coupe",
+            "nom": "Coupe-jarrets"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

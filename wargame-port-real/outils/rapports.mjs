@@ -15,7 +15,9 @@
 // E-1. Son texte s'attache donc à la course de rapport partie au tour E-1, et au cavalier du souverain arrivé chez lui
 // au tour E-1. Une course ne parle qu'une fois le texte écrit :
 //   - un rapport est REMIS à la fin du tour max(arrivée, départ + 1) ;
-//   - SANS CAVALIER POUR LE PORTER (première lettre de la partie, cavalier pas rentré), ce que le commandant a écrit au
+//   - À L'OUVERTURE, le cavalier de chaque bataille part dès le premier calcul des vues (outils/vues.mjs) : ce que le
+//     commandant écrit au tour 1 part avec lui ;
+//   - SANS CAVALIER POUR LE PORTER (cavalier pas rentré), ce que le commandant a écrit au
 //     début du tour E ATTEND le cavalier qui part à la fin de ce même tour E : il l'emporte tel quel (la bulle le dit :
 //     « écrit au début du tour E ») et parle dès son arrivée, sans attendre un tour de plus. Si ce cavalier est encore en
 //     route au début du tour E+1, le commandant lui confie son texte du tour E+1, plus frais, à la place ;
@@ -109,6 +111,15 @@ function ordresPasEncoreRecus(s, c, tour) {
 /** « du capitaine », « de ser Harys », « d'Otto » : le français, pas « de le ». */
 const deQui = (nom) => !nom ? 'de la bataille' : /^le /i.test(nom) ? 'du ' + nom.slice(3) : /^les /i.test(nom) ? 'des ' + nom.slice(4) : /^[aeiouyhéèê]/i.test(nom) ? "d'" + nom : 'de ' + nom;
 
+
+/** La dernière lettre du souverain que la bataille avait reçue au départ de ce rapport (registre s.recus), dite en clair. */
+function lettreEnMain(s, c) {
+  const r = (s.recus || []).filter((x) => x.bataille && x.bataille === c.bataille && x.recu <= c.part).sort((a, b) => a.recu - b.recu || a.parti - b.parti).at(-1);
+  if (!r) return null;
+  const n = c.part - r.recu;
+  return { parti_au_tour: r.parti, recu_au_tour: r.recu, moyen: r.moyen || null,
+    texte: `J'ai en main votre lettre partie au tour ${r.parti}, reçue au tour ${r.recu}${r.moyen === 'voix' ? ' (de vive voix)' : ''} ; aucune autre ne m'est parvenue depuis${n > 0 ? ` (${n} tour${n > 1 ? 's' : ''})` : ''}.` };
+}
 export function remettre(s, tour, ctx) {
   const neuves = [];
   // LE SOUVERAIN EN RECONNAISSANCE (ctx.absent) : monté sur son dragon, il ne reçoit personne. Les cavaliers l'attendent au
@@ -124,10 +135,10 @@ export function remettre(s, tour, ctx) {
       ...(tourDeRemise(c) < tour ? { attendait_depuis_tour: tourDeRemise(c) } : {}),      // il attendait le souverain au quartier général
     };
     if (c.sens === 'rapport') {
-      const avant = ordresPasEncoreRecus(s, c, tour);
+      const avant = ordresPasEncoreRecus(s, c, tour), enMain = c.bataille ? lettreEnMain(s, c) : null;
       neuves.push({ ...base, genre: 'rapport', qui: `Le cavalier ${deQui(base.commandant_nom)}`, vient_de: ctx.lieu(c.de),
         commandant: c.dit ? { texte: c.dit.texte || null, intention: c.dit.intention || null, demande: c.dit.demande || null, ...(c.dit.ordres?.length ? { ordres: c.dit.ordres } : {}), ...(dejaEcrit(c) ? { ecrit_au_tour: c.dit.ecrit_au_tour } : {}) } : null,
-        releve: ctx.releve?.(c) || null, ...(avant.length ? { ecrit_avant_ordre: avant } : {}) });
+        releve: ctx.releve?.(c) || null, ...(enMain ? { lettre_en_main: enMain } : {}), ...(avant.length ? { ecrit_avant_ordre: avant } : {}) });
     } else {
       const trouve = !c.introuvable;
       // il revient de là où il a porté l'ordre ; l'heure dite est celle où il a quitté le souverain
@@ -200,10 +211,10 @@ export function releveRapport(r, nomSecteur) {
 }
 
 /** Dans la vue d'un commandant, à la fin du tour : qui est là pour porter ce qu'il écrira au début du tour suivant. */
-export function pourLeCommandant(s, b, tour, aupres) {
+export function pourLeCommandant(s, b, tour, aupres, la = false) {      // la : son cavalier est auprès de lui (outils/cavaliers.mjs, cavalierDeBataille)
   const mien = (s.courses || []).find((c) => c.sens === 'rapport' && c.bataille === b.id && c.part === tour && !c.perdu);
   const attend = (s.courses || []).filter((c) => c.sens === 'ordre' && !c.perdu && !c.introuvable && !c.remis && c.arrive === tour && pourBataille(c, b)).map((c) => ({ ordre: c.texte, parti_au_tour: c.part }));
-  return { ton_cavalier: mien ? 'il part avec ce que tu écris' : aupres ? 'inutile : ton souverain est dans ton quartier, tu lui parles de vive voix' : "il n'est pas rentré : ce que tu écris ne partira pas ce tour, sauf par un cavalier du souverain",
+  return { ton_cavalier: mien ? 'il part avec ce que tu écris' : aupres ? 'inutile : ton souverain est dans ton quartier, tu lui parles de vive voix' : la ? "il est auprès de toi, mais il ne trouve aucun chemin jusqu'à ton souverain : ce que tu écris ne partira pas ce tour, sauf par un cavalier du souverain" : "il n'est pas rentré : ce que tu écris ne partira pas ce tour, sauf par un cavalier du souverain",
     part: !!mien || aupres || attend.length > 0, de_vive_voix: aupres, cavalier_du_souverain: attend.length ? attend : null,
     dernier_rapport_parti_au_tour: (s.courses || []).filter((c) => c.sens === 'rapport' && c.bataille === b.id).reduce((m, c) => Math.max(m, c.part), -1) };
 }

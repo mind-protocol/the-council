@@ -12,7 +12,7 @@
 export const ATTAQUANT = 'noirs', DEFENSEUR = 'verts';
 export const LIBELLE_POINTS = "points de l'attaquant (les Noirs)";
 
-export const issueDuTotal = (total) => (total >= 30 ? 'TRIOMPHE' : total >= 20 ? 'VICTOIRE' : total >= 10 ? 'VICTOIRE AMÈRE' : 'ÉCHEC');
+export const issueDuTotal = (total) => (total >= 45 ? 'TRIOMPHE' : total >= 35 ? 'VICTOIRE' : total >= 20 ? 'VICTOIRE AMÈRE' : 'ÉCHEC');
 
 const sansAccent = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 // le grade de la table, lu dans le texte de l'issue (écrit par l'arbitre, en capitales ou non)

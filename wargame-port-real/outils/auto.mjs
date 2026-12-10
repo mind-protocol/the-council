@@ -7,6 +7,8 @@
 
 import { dire, changer, ensuite, jet, secteurCarte } from './moteur.mjs';
 import { compteAube, lireReglages as reglagesVivres } from './vivres.mjs';
+import { lirePlan } from './lieux-chateau.mjs';
+import { monterContre, direColere } from './colere.mjs';
 import { emeutes, lireReglages as reglagesPeuple } from './peuple.mjs';
 
 // ------------------------------------------------------------------ l'horloge
@@ -45,7 +47,7 @@ export function ost(j, moment) {
   if (reste <= 0) {
     o.arrivee_au_jour = moment.jour; o.arrivee_moment = moment.quoi;
     changer(j, `L'OST DU ROI ARRIVE : l'avant-garde à cheval est devant la ville (${moment.quoi === 'soir' ? 'au soir' : "à l'aube"} du jour ${moment.jour})`);
-    ensuite(j, `l'ost du roi entre sur la carte par la route d'où elle vient, aux ordres des Verts : pose ses pions (poser …) et dis-le aux DEUX camps. La partie continue.`);
+    ensuite(j, `l'ost du roi entre sur la carte PAR UN BORD, celui de la route d'où elle vient, aux ordres des Verts : fais-la entrer avec « node outils/resoudre.mjs entrer --bord <quartier de bord> --camp verts --lot […] » (l'outil pose ses pions sur le bord même ; jamais devant une porte ni dans la ville), et dis-le aux DEUX camps. Sa marche vers la ville se fait ensuite par ses ordres. La partie continue.`);
     return;
   }
   // LA VEILLE AU SOIR : quand l'avant-garde sera là à l'aube, ses feux se voient des murs
@@ -106,12 +108,13 @@ function colere(j, jour, assaillant) {
     if ((s.apaise_au_jour ?? -9) >= jour - 1) { s.aubes_occupe = 0; dire(j, `  secteur ${id} : apaisé ou ravitaillé la veille, la colère ne monte pas`); continue; }
     s.aubes_occupe = (s.aubes_occupe || 0) + 1;
     const avant = s.colere || 0;
-    if (avant >= PLAFOND_OCCUPATION) continue;
+    if (avant >= PLAFOND_OCCUPATION && s.contre === assaillant) continue;      // le plafond ne vaut que pour la colère tournée contre l'occupant
     if (!s.a_brule && s.aubes_occupe % 2) continue;      // quartier intact : une aube sur deux
-    const epargne = s.colere_epargnee?.[assaillant] || 0;      // réserve de vivres (atout) : la colère épargnée d'abord
-    if (epargne > 0) { s.colere_epargnee[assaillant] = epargne - 1; changer(j, `secteur ${id} : la réserve de vivres épargne la colère (reste ${epargne - 1})`); continue; }
-    s.colere = avant + 1; s.contre = assaillant;
-    changer(j, `secteur ${id} : occupé${s.a_brule ? ' et brûlé' : ' depuis deux jours'}, colère ${avant} → ${s.colere} contre les ${assaillant}`);
+    // le compte signé (outils/colere.mjs) : la réserve de vivres (atout) épargne d'abord ; sinon l'occupation retire à la
+    // colère que le quartier avait contre l'autre camp, et il ne se retourne contre l'occupant qu'en passant par zéro
+    const dAvant = direColere(s), c = monterContre(s, 1, assaillant);
+    if (c.epargne) { changer(j, `secteur ${id} : la réserve de vivres épargne la colère (reste ${s.colere_epargnee?.[assaillant] || 0})`); continue; }
+    changer(j, `secteur ${id} : occupé${s.a_brule ? ' et brûlé' : ' depuis deux jours'}, 1 de plus contre les ${assaillant} : ${dAvant} → ${direColere(s)}`);
   }
 }
 function garnison(j, jour, assaillant) {
@@ -154,8 +157,20 @@ export function comptesDuMoment(j, moment) {
 
 // ------------------------------------------------------------------ les scorpions tirent d'abord (chapitre 9)
 // Un tir de batterie sur un dragon. Rend 'rompt', 'blesse', 'manque' ou 'muette'.
+// D'où part le trait : le lieu où le pion est posté (plan du château), à défaut son quartier. Le nom d'une batterie
+// peut dire un autre endroit que celui où elle se trouve ; c'est ce lieu-ci que le récit doit reprendre.
+export function lieuDeTir(j, b) {
+  let lieu = null;
+  try { const plan = lirePlan(); for (const x of Array.isArray(b.postes) ? b.postes : []) { const l = (plan.lieux || []).find((q) => q.id === x.lieu); if (l) { lieu = l.nom || l.id; break; } } } catch { lieu = null; }
+  let sect = b.secteur || null;
+  try { sect = b.secteur ? secteurCarte(j, b.secteur)?.nom || b.secteur : null; } catch { /* un vol tracé sans la carte (outils/vol.mjs) : le nom du quartier manque, son identifiant suffit */ }
+  return lieu ? `${lieu}${sect ? ` (${sect})` : ''}` : sect || 'lieu inconnu';
+}
+// Combien de batteries ont tiré sur la dernière passe (lu par resoudre.mjs : une intimidation sous les traits coûte).
+export const dernierePasse = { batteries: 0 };
 export function tirScorpions(j, b, d, { vise = false, surprise = false, fumee = false } = {}, blesser) {
   dire(j, `SCORPIONS — ${b.nom} (${b.engins} engins) sur ${d.nom} (taille ${d.taille})`);
+  dire(j, `  le trait part de : ${lieuDeTir(j, b)}`);
   if (b.etat === 'détruite' || !b.engins) { dire(j, '  batterie détruite : pas de tir'); return 'muette'; }
   if (b.supprime_au_tour === j.tour) { dire(j, '  batterie supprimée ce tour : pas de tir'); return 'muette'; }
   const mods = [[Math.floor(b.engins / 2), 'engins ÷ 2'], [-Math.ceil(d.taille / 2), 'moitié de la taille du dragon']];
@@ -180,11 +195,17 @@ export function tirScorpions(j, b, d, { vise = false, surprise = false, fumee = 
 // Toutes les batteries ennemies à moins de 350 m du point visé tirent AVANT l'action basse du dragon.
 // Rend true si l'action a lieu, false si le dragon a rompu, est abattu, ou a perdu son cavalier.
 export const PORTEE_SCORPIONS = 350;
+// UN ENGIN PRIS ET RETOURNÉ. Une batterie prise garde le `camp` de ceux qui l'ont perdue et l'état « rendu » : elle
+// est muette. Si le preneur y met des servants, l'arbitre le note sur le pion (`servie_par`: "noirs" | "verts",
+// resoudre.mjs poser --servie-par) : elle tire alors POUR ce camp, garde ses dragons posés, et tire CONTRE l'autre.
+export const campEngin = (b) => b.servie_par || b.camp;
+export const enginMuet = (b) => b.etat === 'détruite' || (b.etat === 'rendu' && !b.servie_par);
 // Le tir groupé : sur une même passe, seules les batteries les plus proches ont l'angle. Les autres ne tirent pas.
 export const SCORPIONS_PAR_PASSE = 4;
 export function scorpionsAvant(j, d, { point, secteur, visee = null, surprise = false, fumee = false }, blesser) {
+  dernierePasse.batteries = 0;
   const batteries = j.verite.pions.filter((b) => {
-    if (!b.engins || b.camp === d.camp || !b.camp || ['détruite', 'rendu'].includes(b.etat)) return false;
+    if (!b.engins || campEngin(b) === d.camp || !b.camp || enginMuet(b)) return false;
     if (b === visee) return true;
     if (point && Number.isFinite(b.x) && Number.isFinite(b.y)) return Math.hypot(b.x - point[0], b.y - point[1]) <= PORTEE_SCORPIONS;
     return b.secteur === secteur;      // sans coordonnées : la batterie du même secteur
@@ -196,7 +217,8 @@ export function scorpionsAvant(j, d, { point, secteur, visee = null, surprise = 
     const sans = batteries.splice(SCORPIONS_PAR_PASSE);
     dire(j, `  ${sans.length} autre(s) batterie(s) à portée n'ont pas l'angle sur cette passe et ne tirent pas (${SCORPIONS_PAR_PASSE} au plus par passe)`);
   }
-  dire(j, `  ${batteries.length} batterie(s) à portée tirent d'abord : ${batteries.map((b) => b.nom).join(', ')}`);
+  dernierePasse.batteries = batteries.length;
+  dire(j, `  ${batteries.length} batterie(s) à portée tirent d'abord : ${batteries.map((b) => `${b.nom} [depuis ${lieuDeTir(j, b)}]`).join(', ')}`);
   let rompu = false;
   for (const b of batteries) {
     const issue = tirScorpions(j, b, d, { vise: b === visee, surprise, fumee }, blesser);

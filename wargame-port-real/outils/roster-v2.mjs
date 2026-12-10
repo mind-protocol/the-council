@@ -95,7 +95,7 @@ Object.assign(sortie.troupes, {
     'test d\'obéissance ; pillage (chapitre 12) ; colère du quartier',
     ['faire nombre', 'allumer une émeute', 'connaît les ruelles'], ['n\'obéit que sur 7+', 'pille', 'fuit au premier choc']),
   'sapeurs': troupe('Sapeurs', 100, 3, 6, 25, V(3.5, 2, 1), 1.0, 2, 0, 0, 2, 6, ['noirs'],
-    'Retirent 1d3+1 points par tour à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois tours de sape au même endroit.',
+    'Retirent 1d3+1 points par heure à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois heures de sape au même endroit.',
     'points des portes et des murs ; brèche',
     ['saper une porte ou un mur', 'combler un fossé', 'ouvrir une brèche'], ['sans défense pendant le travail', 'le tir du rempart les arrête s\'ils n\'ont pas de mantelets']),
   'train': troupe('Train de bagages', 60, 1, 4, 20, V(2.5, 1.5, 0.5), 1.0, 0, 0, 0, 1, 3, LES_DEUX,

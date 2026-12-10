@@ -1,0 +1,9 @@
+# Récit complet — tour 13 (troisième jour, sixième heure de la nuit)
+
+**Puits-de-Fer.** Les Arbalétriers (2) du débarquement tirent sur la barricade de la place du Puits-de-Fer : la volée se perd dans les charrettes, sans effet. Caraxès descend et passe bas, en rugissant, au-dessus de la barricade : personne n'y fuit. Les Hommes d'armes (3) montent alors à l'assaut, les Marins armés (2) derrière eux. Les Arbalétriers (3) verts tirent sur la tête de colonne (4 hommes), et les Piquiers, arrivés du Coude de la Geôle vers la 27e minute, garnissent la barricade. L'assaut est **repoussé** : les Noirs perdent 33 hommes (19 hommes d'armes, 14 marins), les Verts 11. Les Hommes d'armes (3), ébranlés, reculent pour se refaire ; les marins tiennent la rue à portée d'arbalète. Les maçons verts en déroute refluent au carrefour des Cuisines.
+
+**Colonne de Fer.** Elle tient la porte de Fer, le marché et le Petit-Septuaire. Les Arbalétriers (1) viennent se placer derrière les marins pour tirer à l'heure suivante. La barricade du sud et la garde jurée noire se font face sans combattre.
+
+**Le roi.** À la septième heure, le roi, la reine Helaena et la reine douairière Alicent quittent Maegor par le passage dérobé pour gagner la barque de lord Larys. La barque ne peut pas passer : ils restent cachés dans une maison du Culpucier, sous la Garde Royale, en attendant la prochaine occasion. Le trésor reste à Maegor. Le réseau de Mysaria, au Culpucier, ne remarque rien.
+
+**Ailleurs.** Les maçons de la porte des Dragons dressent une barricade à deux faces dans la rue derrière la porte. La batterie de scorpions mobile traverse la Vieille Porte vers Rhaenys. Les Marins (1) amènent les vivres débarqués à la porte de Fer. Les coupe-jarrets restent terrés au Crochet ; la Garde jurée verte tient l'Escalier du boyau et la Poterne de l'ouest.

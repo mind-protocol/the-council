@@ -1,0 +1,58 @@
+{
+  "tour": 49,
+  "dernier": "d851682b4cc1bd5da7df8327bef05253fb4f89fd",
+  "a_message": false,
+  "rendus": {
+    "d851682b4cc1bd5da7df8327bef05253fb4f89fd": {
+      "ordres": [
+        {
+          "bataille": "otto-la-garnison-du-donjon-rouge",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3589,
+            "y": 1259,
+            "chateau": "cours"
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre reçu au tour 48 : tenir la barricade des Cours, puis la Seconde porte, puis le Pont-levis de Maegor, jusqu'à l'ost. La Gadoue bat la Herse et le bélier depuis les Cours et le Premier bout de mur, et l'Escalier du boyau reste gardé pour le trésor.",
+          "roles": "Arbalétriers (2) de la Gadoue : 140 derrière la barricade des Cours, 60 au Premier bout de mur. Ils tirent sur la Herse : les sapeurs et les porteurs du bélier d'abord, puis tout ce qui sort de la Herse vers les Cours. Ils tirent une heure, rechargent la suivante, et ne quittent pas leurs postes. Garde de maison : 51 tiennent la barricade des Cours, sans la passer ; les Bouts de mur et la Tour du sud-est jettent pierres et huile sur le bélier s'il bouge ; 8 à la Courtine sud, 25 aux caves de la Tour de la Main. Arbalétriers (1) : 67 en second rang aux Cours, 100 à la Poterne de l'ouest, sans bouger. Garde jurée : tient l'Escalier du boyau et laisse passer ser Tyland et le trésor. Garde Royale : à Maegor, avec ceux dont elle a la garde. Maçons : renforcent la barricade des Cours et achèvent la seconde barricade devant la Seconde porte. Batterie (2) : derrière la Seconde porte, ses six traits gardés pour un dragon. Train : dans la grande cour.",
+          "suite": {
+            "texte": "À l'aube, quand Vhagar repasse sur la Herse, tous à couvert derrière la barricade et les merlons le temps du passage, puis la Gadoue tire sur ce qui reste debout. Si le bélier avance sur la barricade des Cours, tous les traits sur ses porteurs et ses sapeurs, pierres et huile des Bouts de mur. Si l'ennemi de la brèche demande à se rendre, on le reçoit désarmé, un par un, sans ouvrir la barricade. Si les Cours cèdent, repli en ordre sur la Seconde porte, les arbalétriers d'abord, la Garde de maison en dernier ; puis sur Maegor, train compris si on le peut."
+          },
+          "arret": "La Seconde porte et le Pont-levis de Maegor ne s'ouvrent pour personne, ni héraut, ni pli, ni rendu. Personne ne sort par la brèche. On ne dégarnit ni la Poterne de l'ouest ni l'Escalier du boyau. Le train ne quitte pas la grande cour. On ne tire pas sur la foule.",
+          "condition": "Si un dragon ennemi descend sur la cour, tout ce qui a des traits tire sur lui. Si des ennemis sortent d'une cave ou des Rues de la poterne, la Garde jurée et les arbalétriers de la Poterne les arrêtent."
+        },
+        {
+          "unite": "gad-arbaletriers",
+          "verbe": {
+            "id": "tirer-colonne",
+            "libelle": "Tirer sur une troupe",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3589,
+            "y": 1259,
+            "chateau": "cours"
+          },
+          "cible": "obs-fer-sapeurs",
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre du tour 48 : battre la Herse et le bélier avant qu'on le mène aux Cours. Les arbalétriers restent où ils sont, 140 aux Cours et 60 au Premier bout de mur : ils ne marchent plus vers le Pied de la courtine sud ni ailleurs. Ils tirent sur les sapeurs et les porteurs du bélier, à la Herse.",
+          "condition": "Ils ne bougent pas de leurs postes. Ils tirent une heure, rechargent la suivante. Au passage de Vhagar, à couvert, puis on reprend le tir. Si les sapeurs sont hors de vue, ils tirent sur les hommes d'armes sans mantelets qui sortent de la Herse ou de la Voûte."
+        }
+      ],
+      "rapport": {
+        "texte": "Reçu l'ordre du tour 48, je l'exécute. Les arbalétriers de la Gadoue sont entrés, les 200, carquois pleins (douze tours de traits) : 140 aux Cours, derrière la barricade, et 60 au Premier bout de mur. Devant nous, tous en garde : environ 180 hommes d'armes, 30 jurés et 50 sapeurs avec le bélier dans la Herse, et environ 290 hommes d'armes à la Voûte. Le bélier n'a pas avancé ; la barricade des Cours tient. Pas de pertes. Les autres postes ne changent pas : Garde de maison, 51 aux Cours, 20 au Premier bout de mur, 20 au Second bout de parapet, 15 à la Tour du sud-est, 8 à la Courtine sud, 25 dans les caves de la Tour de la Main. Arbalétriers (1) : 67 aux Cours, 100 à la Poterne de l'ouest. Garde jurée : 96 à l'Escalier du boyau. Garde Royale : 30 à Maegor. Maçons : 146 aux Cours. La Garde de maison et les Arbalétriers (1) n'ont toujours aucun trait.",
+        "intention": "La Gadoue tire sur les sapeurs et les porteurs du bélier, à la Herse. Tous les autres tiennent leurs postes et se mettent à couvert au passage de Vhagar à l'aube.",
+        "demande": "",
+        "ordres": [
+          "toute la bataille Tenir — J'exécute l'ordre reçu au tour 48 : tenir la barricade des Cours, puis la Seconde porte, puis le Pont-levis de Maegor, jusqu'à l'ost. La Gadoue bat la Herse et le bélier depuis les Cours et le Premier bout de mur, et l'Escalier du boyau reste gardé pour le trésor.",
+          "gad-arbaletriers Tirer sur une troupe — J'exécute l'ordre du tour 48 : battre la Herse et le bélier avant qu'on le mène aux Cours. Les arbalétriers restent où ils sont, 140 aux Cours et 60 au Premier bout de mur : ils ne marchent plus vers le Pied de la courtine sud ni ailleurs. Ils tirent sur les sapeurs et les porteurs du bélier, à la Herse."
+        ]
+      }
+    }
+  }
+}

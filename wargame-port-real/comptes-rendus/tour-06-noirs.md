@@ -1,13 +1,9 @@
-# Tour 06 — aux Noirs (cinquième heure de la nuit, premier jour)
+Deuxième jour, quatrième heure. Vous êtes posée au quai d'amont.
 
-**Devant la porte du Roi**, vous avez vu de vos yeux la bataille 1 donner l'assaut dans le noir. Les hommes d'armes (1) ont porté le bélier jusqu'au pied de la porte, les hommes d'armes (2) derrière eux pour les relever, les levées à deux cent cinquante pas en arrière.
+Caraxès a refait sur votre ordre sa passe basse, sans flamme, au-dessus de la Gadoue, puis il s'est reposé près de vous.
 
-**Les archers (1) et (2)**, à cent cinquante pas du mur, ont tiré sur les créneaux au-dessus de la porte, sans faire taire le rempart : il est garni, et l'on y tient.
+De votre place, vous avez vu les hommes d'armes (3) suivre le chemin de ronde depuis leur pan escaladé et se jeter sur les arbalétriers du parapet de la Gadoue. Les arbalétriers ennemis ont lâché pied et reflué à l'est de la porte, où se tient une troupe en armures. Vos hommes tiennent maintenant le haut du mur à l'ouest et au-dessus de la brèche.
 
-**Le rempart** a tiré sur les hommes au bélier. Un engin, depuis la tour de la porte, a fait mouche : une dizaine d'hommes d'armes sont tombés, dont la moitié ne se relèveront pas.
+À la fin de l'heure, les hommes d'armes (1) entrent dans la brèche. Le combat s'y engage à peine.
 
-**Le bélier** a frappé la porte du Roi pendant l'heure. Elle a tremblé, mais elle tient.
-
-**Le trébuchet** est presque monté : encore une heure de travail.
-
-Tous vos ordres sont partis. Vous ne savez rien, de vos yeux, de ce qui se passe à la Vieille Porte.
+Au nord-ouest, du côté de la Vieille Porte, on entend un bruit de combat lointain. Vous n'en voyez rien d'ici.

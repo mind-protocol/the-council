@@ -217,7 +217,7 @@ export function creerReconnaissance({ racine, lirePartie, selection, estHumain =
     let consignes = {}, pieces = [], raison = '';
     try {
       const reste = Math.round((K.c.budget - (K.f.reserve_atouts || 0) - K.f.unites.filter((u) => !K.E(u)?.reco).reduce((s, u) => s + (u.prix || 0), 0)) * 10) / 10;
-      const bac = ouvrirBac(`bac-reconnaissance-${siege}`, K, {
+      const bac = ouvrirBac(`bac-${siege}`, K, {      // le même dossier que ses tours : sa session y est reprise
         'mon-armee.json': { _: 'Ton armée scellée : elle ne change pas ici.', unites: monArmee(K) },
         'pieces.json': { _: "Ce que tu peux poser. `gratuits` : les premiers exemplaires ne coûtent rien. `exemplaires_max` : au plus. Les autres se paient sur `points_restants`.", points_restants: reste, portees_m: RECO,
           pieces: [...K.c.entrees.values()].filter((e) => e.reco).map((e) => ({ ref: e.ref, nom: e.nom, genre: e.reco, prix: e.prix_unitaire, gratuits: e.gratuits, exemplaires_max: e.exemplaires_max, se_pose: e.mode === 'pion' ? (e.partout ? "n'importe où sur la carte (dans `emprise`)" : 'dans ta zone') : 'non : il lui faut un `sujet`', regle: e.capacite })),
@@ -249,7 +249,7 @@ export function creerReconnaissance({ racine, lirePartie, selection, estHumain =
     const st0 = lireEtat(), K = camp_(camp), moi = st0.camps[camp];
     let positions = [];
     try {
-      const bac = ouvrirBac(`bac-redeploiement-${siege}`, K, {
+      const bac = ouvrirBac(`bac-${siege}`, K, {      // le même dossier que ses tours : sa session y est reprise
         'mon-armee.json': { _: 'Ton armée, là où elle est posée.', unites: monArmee(K) },
         'rapport.json': { _: "Ce que tes éclaireurs et tes espions rapportent. `rentre: false` : la pièce n'est pas rentrée, l'ennemi garde cet endroit ou ce sujet. Un rapport peut être faux si la pièce a été prise et retournée : rien ne le signale.", ...sansSecret(moi.rapport) },
         'mes-prises.json': { _: "Ce que tes piquets et tes chasseurs ont pris : l'ennemi regardait là, ou s'intéressait à ce sujet.", prises: sansSecret(moi.prises).map((p) => ({ genre: p.genre, lieu: p.lieu, x: p.x, y: p.y, sujet: p.sujet_nom, sort: p.decision?.sort })) },

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Port-Réal n'est pas tombée — fin de partie</title>
+<style>
+  /* pour le PDF : les fonds sombres et les images s'impriment, sans marge blanche ; un moment ne se coupe pas entre deux pages */
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 0; }
+  @media print { .moment, .paire, blockquote { break-inside: avoid; } }
+  :root { --fond: #14110f; --encre: #efe6d6; --pale: #a89c88; --or: #c9a24a; --rouge: #a3182b; --vert: #2f6b45; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--fond); color: var(--encre); font: 18px/1.55 Georgia, 'Times New Roman', serif; }
+  header { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 6vh 6vw;
+    background: radial-gradient(ellipse at 50% 30%, #2a211a 0%, var(--fond) 70%); }
+  .fin { letter-spacing: .5em; text-transform: uppercase; color: var(--pale); font-size: .8rem; }
+  h1 { font-size: clamp(2.6rem, 8vw, 7rem); line-height: 1.02; font-weight: 400; margin: 2vh 0; text-wrap: balance; }
+  .issue { font-size: clamp(1.4rem, 3.4vw, 2.6rem); color: var(--or); letter-spacing: .12em; text-transform: uppercase; }
+  .sous { color: var(--pale); max-width: 46rem; margin-top: 2vh; font-style: italic; text-wrap: balance; }
+  .points { font-size: clamp(3rem, 9vw, 7rem); color: var(--or); line-height: 1; margin-top: 4vh; }
+  .points small { display: block; font-size: .9rem; letter-spacing: .3em; text-transform: uppercase; color: var(--pale); margin-top: .6rem; }
+  main { max-width: 1180px; margin: 0 auto; padding: 0 5vw 12vh; }
+  h2 { font-weight: 400; font-size: .85rem; letter-spacing: .45em; text-transform: uppercase; color: var(--pale); text-align: center; margin: 10vh 0 5vh; }
+  .moment { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; margin-bottom: 9vh; }
+  .moment:nth-child(even) { grid-template-columns: 1fr 1.35fr; } .moment:nth-child(even) .vue { order: 2; }
+  .vue img, .sans-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #3a2f25; background: #1d1814; }
+  .rang { font-size: clamp(4rem, 9vw, 7.5rem); line-height: .85; color: var(--or); }
+  .rang sup { font-size: .22em; letter-spacing: .3em; color: var(--pale); vertical-align: top; margin-left: .5em; text-transform: uppercase; }
+  .moment h3 { font-weight: 400; font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.15; margin: 1rem 0 .9rem; text-wrap: balance; }
+  .camp { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--pale); }
+  .camp.noirs { color: #d9727f; } .camp.verts { color: #7fc29a; }
+  .premier { display: block; } .premier .vue { margin-bottom: 2.5rem; } .premier .dit { text-align: center; max-width: 48rem; margin: 0 auto; }
+  table { margin: 0 auto; border-collapse: collapse; min-width: min(36rem, 100%); }
+  td { padding: .55rem 1rem; border-bottom: 1px solid #2c241d; } td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--or); white-space: nowrap; }
+  tr.total td { border-top: 2px solid var(--or); border-bottom: 0; font-size: 1.4rem; padding-top: 1rem; }
+  .paire { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 8vh; }
+  .paire h4 { font-weight: 400; font-size: .75rem; letter-spacing: .35em; text-transform: uppercase; color: var(--pale); margin-bottom: .6rem; }
+  .paire strong { display: block; font-weight: 400; font-size: 1.5rem; color: var(--or); margin-bottom: .4rem; }
+  blockquote { margin: 14vh auto 0; max-width: 52rem; text-align: center; font-size: clamp(1.5rem, 3.6vw, 2.7rem); line-height: 1.3; font-style: italic; text-wrap: balance; }
+  @media (max-width: 800px) { .moment, .moment:nth-child(even), .paire { grid-template-columns: 1fr; gap: 1.5rem; } .moment:nth-child(even) .vue { order: 0; } }
+</style></head><body>
+<header>
+  <p class="fin">Fin de la partie</p>
+  <h1>Port-Réal n'est pas tombée</h1>
+  <p class="issue">Échec des Noirs — victoire de la défense</p>
+  <p class="sous">Victoire des Verts : le Donjon Rouge, muré par-dessous et gardé par Vhagar, n'a jamais été touché, et la reine a sonné la retraite au soir du deuxième jour.</p>
+  <p class="points">0<small>points de l'attaquant (les Noirs)</small></p>
+</header>
+<main>
+  <h2>Les cinq moments de la partie</h2>
+  <section class="moment">
+    <div class="vue"><img src="moment-5.png" alt=""></div>
+    <div class="dit"><p class="rang">5<sup>tour 2</sup></p><h3>Les échelles de la nuit</h3><p class="camp noirs">noirs</p><p>À la première heure de la nuit, les coupe-jarrets dressèrent leurs échelles contre un rempart où nul ne veillait, et ouvrirent la Vieille Porte de l'intérieur sans tirer l'épée. Alors les septuaires se mirent à sonner, d'abord de ce côté, puis par toute la ville. Mais personne n'attendait dehors pour entrer : la reine avait envoyé sa grande bataille au bélier, devant la porte du Roi.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-4.png" alt=""></div>
+    <div class="dit"><p class="rang">4<sup>tour 7</sup></p><h3>La porte reprise sans combat</h3><p class="camp verts">verts</p><p>La réserve verte marcha de nuit sur la Vieille Porte, à demi-vitesse dans un quartier qui grondait contre elle. Les coupe-jarrets et les septons n'avaient que quatre-vingt-quinze mètres à faire : ils sortirent avant le contact, et la réserve referma sur le vide la seule porte que les Noirs eussent ouverte. Les hommes aux seaux la barricadèrent dans l'heure.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-3.png" alt=""></div>
+    <div class="dit"><p class="rang">3<sup>tour 8</sup></p><h3>Vhagar sur le bélier</h3><p class="camp les deux">les deux</p><p>Vers le milieu de l'heure, Vhagar surgit de la nuit et couvrit de flammes les hommes d'armes qui attendaient au second bélier : un homme sur cinq tomba, les autres lâchèrent pied, et quatre troupes flanchèrent derrière eux. Seuls les hommes d'armes du premier bélier restèrent sous la porte. Dans la même heure, leur bélier enfonça la porte du Roi, qui était fêlée depuis le premier jour.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-2.png" alt=""></div>
+    <div class="dit"><p class="rang">2<sup>tour 10</sup></p><h3>Le feu ferme la porte</h3><p class="camp noirs">noirs</p><p>La reine et son prince piquèrent ensemble sur la porte du Roi : le Guet se débanda sous la voûte, la milice quitta le rempart. Mais le quartier flamba tout entier, et l'incendie interdit pendant une nuit la brèche que l'armée venait de payer de son sang, tandis que l'escadre restait en panne dans la baie. « C'était une mauvaise décision », dit ensuite la reine.</p></div>
+  </section>
+  <section class="moment premier">
+    <div class="vue"><img src="moment-1.png" alt=""></div>
+    <div class="dit"><p class="rang">1<sup>tour 3</sup></p><h3>Le boyau est muré</h3><p class="camp verts">verts</p><p>Douze heures de fouille sous la tour de la Main avaient livré aux Verts le passage oublié ; à la deuxième heure de la nuit, les maçons le fermèrent en pierre au pied de l'Escalier du boyau, sous la garde jurée. Les Noirs n'en surent rien jusqu'à la fin. Tout leur plan menait à cette poterne, par où des coupe-jarrets devaient saisir le roi : il se serait brisé contre la pierre.</p></div>
+  </section>
+  <h2>Le compte de l'arbitre</h2>
+  <table><tr><td>Secteurs embrasés (niveau 3)</td><td>-2</td></tr><tr><td>Colère de la ville contre les Verts (somme 16)</td><td>+2</td></tr>
+    <tr class="total"><td>Échec (points de l'attaquant (les Noirs))</td><td>0</td></tr></table>
+  <div class="paire">
+    <div><h4>Le héros de la partie</h4><strong>Les hommes d'armes (1) de la bataille 1</strong><p>Ils tinrent le bélier trois heures sous les traits du rempart, restèrent seuls sous la porte quand Vhagar mit le reste de la bataille en fuite, et enfoncèrent la porte du Roi.</p></div>
+    <div><h4>La décision la plus chère</h4><strong>Rhaenyra Targaryen</strong><p>Au tour 10, brûler la porte du Roi avec Syrax et Caraxès : le feu tint sa propre armée dehors toute une nuit, tourna le quartier contre elle et laissa aux Verts le temps de barricader la rue d'Acier.</p></div>
+  </div>
+  <blockquote>La reine prit une porte et brûla un quartier, mais la ville s'était gagnée dès la première nuit, sous le château, avec quelques pierres et du mortier.</blockquote>
+</main></body></html>

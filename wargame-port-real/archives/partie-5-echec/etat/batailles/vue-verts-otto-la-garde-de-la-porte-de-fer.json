@@ -1,0 +1,972 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Hommes d'armes, qui commande « La garde de la porte de Fer » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 49,
+  "bataille": {
+    "id": "otto-la-garde-de-la-porte-de-fer",
+    "nom": "La garde de la porte de Fer",
+    "chef": "le capitaine des Hommes d'armes",
+    "avec": "fer-hommes-d-armes",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "fer-hommes-d-armes",
+      "nom": "Hommes d'armes (1)",
+      "type": "hommes-d-armes",
+      "joueur": "otto",
+      "effectif": 356,
+      "effectif_depart": 400,
+      "secteur": "crochet",
+      "lieu": "Le Crochet — Le coude de la Geôle",
+      "posture": "en patrouille",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 3,
+      "etat": "ébranlé",
+      "morts": 29,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "x": 3400,
+      "y": 1370,
+      "occupe_au_tour": 27
+    },
+    {
+      "id": "fer-arbaletriers",
+      "nom": "Arbalétriers (3)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 178,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "secteur": "crochet",
+      "lieu": "Le Crochet — Le coude de la Geôle",
+      "posture": "en patrouille",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 3,
+      "etat": "ébranlé",
+      "fleches": 9,
+      "morts": 18,
+      "formation": {
+        "id": "ligne",
+        "rang": "tir"
+      },
+      "x": 3380,
+      "y": 1335
+    },
+    {
+      "id": "fer-macons",
+      "nom": "Maçons et charpentiers (3)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 135,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "secteur": "crochet",
+      "lieu": "La rue de Fer",
+      "posture": "en déroute, refluent au carrefour des Cuisines",
+      "a_bord_de": null,
+      "moral": 2,
+      "fatigue": 3,
+      "etat": "en déroute",
+      "occupe_au_tour": 3,
+      "morts": 15,
+      "x": 3526,
+      "y": 1553
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 37,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "12 heures",
+      "age_heures": 12,
+      "vu_au_tour": 43,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fumee-des-mers",
+      "pion": "fumee-des-mers",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Fumée-des-Mers",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "22 heures",
+      "age_heures": 22,
+      "vu_au_tour": 38,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-hda-1",
+      "pion": "fer-hda-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (1)",
+      "estimation": "Hommes d'armes : n'est plus là où on l'avait vu (Le Crochet) — parti on ne sait où",
+      "source": "lieu revu vide par Hommes d'armes (1) au tour 44",
+      "age": "12 heures",
+      "age_heures": 12,
+      "vu_au_tour": 43,
+      "certitude": "rumeur",
+      "vu_en_marche": true,
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 44
+    },
+    {
+      "id": "obs-fer-hda-2",
+      "pion": "fer-hda-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (2)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Hommes d'armes (1)",
+      "age": "2 jours",
+      "age_heures": 58,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-merc",
+      "pion": "fer-merc",
+      "pion_type": "mercenaires",
+      "genre": "troupe",
+      "titre": "Mercenaires",
+      "estimation": "Mercenaires : perdu de vue",
+      "source": "au contact : Hommes d'armes (1)",
+      "age": "2 jours",
+      "age_heures": 58,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-arb",
+      "pion": "fer-arb",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers (1)",
+      "estimation": "Arbalétriers : perdu de vue",
+      "source": "au contact : Hommes d'armes (1)",
+      "age": "2 jours",
+      "age_heures": 58,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-jures",
+      "pion": "fer-jures",
+      "pion_type": "garde-juree",
+      "genre": "troupe",
+      "titre": "Garde jurée",
+      "estimation": "Garde jurée : perdu de vue",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 37,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-sapeurs",
+      "pion": "fer-sapeurs",
+      "pion_type": "sapeurs",
+      "genre": "troupe",
+      "titre": "Sapeurs",
+      "estimation": "Sapeurs : perdu de vue",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "5 jours",
+      "age_heures": 114,
+      "vu_au_tour": 4,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-train-1",
+      "pion": "fer-train-1",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages (1)",
+      "estimation": "Train de bagages : perdu de vue",
+      "source": "au contact : Hommes d'armes (1)",
+      "age": "3 jours",
+      "age_heures": 60,
+      "vu_au_tour": 24,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-train-2",
+      "pion": "fer-train-2",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages",
+      "estimation": "Train de bagages : perdu de vue",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "6 jours",
+      "age_heures": 138,
+      "vu_au_tour": 2,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-septons-1",
+      "pion": "septons-1",
+      "pion_type": "septons",
+      "genre": "troupe",
+      "titre": "Septons et prêcheurs",
+      "estimation": "Septons et prêcheurs : perdu de vue",
+      "source": "au contact : Hommes d'armes (1)",
+      "age": "2 jours",
+      "age_heures": 58,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-flotte-escadre",
+      "pion": "flotte-escadre",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 10 nefs — L'embouchure de la Néra",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "probable",
+      "x": 4700,
+      "y": -30,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-flotte-galeres",
+      "pion": "flotte-galeres",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre — 6 nefs — L'embouchure de la Néra",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "probable",
+      "x": 4700,
+      "y": -30,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-flotte-scorpions",
+      "pion": "flotte-scorpions",
+      "pion_type": "nefs-a-scorpions",
+      "genre": "navires",
+      "titre": "Nefs à scorpions",
+      "estimation": "Nefs à scorpions — 2 nefs — L'embouchure de la Néra — en batterie",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "probable",
+      "x": 4700,
+      "y": -30,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-port-hda",
+      "pion": "port-hda",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (3)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Hommes d'armes (1)",
+      "age": "2 jours",
+      "age_heures": 58,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-port-marins-2",
+      "pion": "port-marins-2",
+      "pion_type": "marins-armes",
+      "genre": "troupe",
+      "titre": "Marins armés (2)",
+      "estimation": "Marins armés : perdu de vue",
+      "source": "au contact : Hommes d'armes (1)",
+      "age": "2 jours",
+      "age_heures": 58,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-port-arb",
+      "pion": "port-arb",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers (2)",
+      "estimation": "Arbalétriers : perdu de vue",
+      "source": "au contact : Hommes d'armes (1)",
+      "age": "2 jours",
+      "age_heures": 58,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-port-coupe",
+      "pion": "port-coupe",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets",
+      "estimation": "Coupe-jarrets — environ 80 hommes — Le Crochet — en marche",
+      "source": "au contact : Hommes d'armes (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "confirmé",
+      "x": 3290,
+      "y": 1300,
+      "secteur": "crochet"
+    },
+    {
+      "id": "obs-foule-rue-fer",
+      "pion": "foule-rue-fer",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule de la rue de Fer",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "au contact : Hommes d'armes (1)",
+      "age": "2 jours",
+      "age_heures": 58,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 38,
+      "parti_au_tour": 38,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Six cents chevaliers de l'ost entrent par la Gadoue et se rassemblent au marché aux poissons. Au signal convenu (vu de loin), ils chargent les mercenaires Devant la barbacane, et les Piquiers sortent des Cuisines pour les frapper de flanc. Pendant cette sortie, vous tenez seuls la barricade du carrefour des Cuisines : c'est la porte de retour des Piquiers et le chemin du château. Attendez le signal ; au signal, vos arbalétriers tirent une volée sur les mercenaires s'ils sont à portée, sinon gardez vos carreaux pour qui monte sur vous. — LIMITE : Personne de chez vous ne sort derrière les Piquiers. Ne pas descendre la rue de Fer ; ne pas attaquer la garde jurée du Petit-Septuaire. Ne pas laisser couper le chemin du Coude de la Geôle. — DEVANT L'IMPRÉVU : Si la garde jurée ou d'autres troupes montent sur les Cuisines pendant la sortie, tenez et faites-le dire aux Piquiers pour qu'ils rentrent. Si l'on vous prend de deux côtés, repliez-vous en ordre sur le Coude de la Geôle, en couvrant l'Escalier du boyau, et laissez-y passer les Piquiers. Si l'ennemi a passé la Herse, tenez le Coude contre tout ce qui sortirait du château vers vous. — COMPTE RENDU ATTENDU : Au prochain cavalier : ce qui est devant vous, si vous voyez les Piquiers et les chevaliers, vos carreaux restants. Après le signal : pertes et position.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "fer-hommes-d-armes",
+          "nom": "Hommes d'armes (1)",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3500,
+            "y": 1590,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "crochet",
+              "nom": "Le Crochet"
+            },
+            "repere": {
+              "nom": "Le carrefour des Cuisines",
+              "id": "carrefour-cuisines",
+              "distance_m": 19,
+              "distance_texte": "20 m",
+              "direction": null
+            },
+            "texte": "Le Crochet — Le carrefour des Cuisines"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3488,
+          "y": 1576,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le carrefour des Cuisines",
+            "id": "carrefour-cuisines",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — Le carrefour des Cuisines"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Six cents chevaliers de l'ost entrent par la Gadoue et se rassemblent au marché aux poissons. Au signal convenu (vu de loin), ils chargent les mercenaires Devant la barbacane, et les Piquiers sortent des Cuisines pour les frapper de flanc. Pendant cette sortie, vous tenez seuls la barricade du carrefour des Cuisines : c'est la porte de retour des Piquiers et le chemin du château. Attendez le signal ; au signal, vos arbalétriers tirent une volée sur les mercenaires s'ils sont à portée, sinon gardez vos carreaux pour qui monte sur vous.",
+        "condition": "Si la garde jurée ou d'autres troupes montent sur les Cuisines pendant la sortie, tenez et faites-le dire aux Piquiers pour qu'ils rentrent. Si l'on vous prend de deux côtés, repliez-vous en ordre sur le Coude de la Geôle, en couvrant l'Escalier du boyau, et laissez-y passer les Piquiers. Si l'ennemi a passé la Herse, tenez le Coude contre tout ce qui sortirait du château vers vous.",
+        "suite": null,
+        "arret": "Personne de chez vous ne sort derrière les Piquiers. Ne pas descendre la rue de Fer ; ne pas attaquer la garde jurée du Petit-Septuaire. Ne pas laisser couper le chemin du Coude de la Geôle.",
+        "roles": "",
+        "message": {
+          "mission": "Six cents chevaliers de l'ost entrent par la Gadoue et se rassemblent au marché aux poissons. Au signal convenu (vu de loin), ils chargent les mercenaires Devant la barbacane, et les Piquiers sortent des Cuisines pour les frapper de flanc. Pendant cette sortie, vous tenez seuls la barricade du carrefour des Cuisines : c'est la porte de retour des Piquiers et le chemin du château. Attendez le signal ; au signal, vos arbalétriers tirent une volée sur les mercenaires s'ils sont à portée, sinon gardez vos carreaux pour qui monte sur vous.",
+          "limite": "Personne de chez vous ne sort derrière les Piquiers. Ne pas descendre la rue de Fer ; ne pas attaquer la garde jurée du Petit-Septuaire. Ne pas laisser couper le chemin du Coude de la Geôle.",
+          "imprevu": "Si la garde jurée ou d'autres troupes montent sur les Cuisines pendant la sortie, tenez et faites-le dire aux Piquiers pour qu'ils rentrent. Si l'on vous prend de deux côtés, repliez-vous en ordre sur le Coude de la Geôle, en couvrant l'Escalier du boyau, et laissez-y passer les Piquiers. Si l'ennemi a passé la Herse, tenez le Coude contre tout ce qui sortirait du château vers vous.",
+          "compte_rendu": "Au prochain cavalier : ce qui est devant vous, si vous voyez les Piquiers et les chevaliers, vos carreaux restants. Après le signal : pertes et position."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-porte-de-fer",
+          "nom": "La garde de la porte de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "fer-hommes-d-armes",
+              "nom": "Hommes d'armes (1)"
+            },
+            {
+              "id": "fer-arbaletriers",
+              "nom": "Arbalétriers (3)"
+            },
+            {
+              "id": "fer-macons",
+              "nom": "Maçons et charpentiers (3)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "fer-scorpions",
+              "nom": "Batterie de scorpions (4)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 43,
+      "parti_au_tour": 43,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Tenir la barricade du carrefour des Cuisines, chemin du château et porte de retour des Piquiers. Vos carreaux sont bas : envoyez vos arbalétriers, une moitié après l'autre, par le Coude de la Geôle et l'Escalier du boyau jusqu'au train de la grande cour du Donjon Rouge pour y remplir leurs carquois, puis qu'ils reviennent. Les maçons se rallient au Coude et y dressent la barricade de repli. — LIMITE : Jamais plus de la moitié des arbalétriers loin de la barricade. On ne descend pas la rue de Fer. On ne sort pas derrière les Piquiers. — DEVANT L'IMPRÉVU : Si l'ennemi monte sur les Cuisines, rappelez vos arbalétriers et tenez. Pris de deux côtés, repliez-vous en ordre sur le Coude de la Geôle en couvrant l'Escalier du boyau. Si le chemin du boyau est coupé, gardez vos carreaux pour qui monte sur vous. — COMPTE RENDU ATTENDU : Au prochain cavalier : ce qui est devant vous dans la rue de Fer, vos carreaux après le ravitaillement, l'état des maçons, vos pertes.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "fer-hommes-d-armes",
+          "nom": "Hommes d'armes (1)",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3500,
+            "y": 1590,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "crochet",
+              "nom": "Le Crochet"
+            },
+            "repere": {
+              "nom": "Le carrefour des Cuisines",
+              "id": "carrefour-cuisines",
+              "distance_m": 19,
+              "distance_texte": "20 m",
+              "direction": null
+            },
+            "texte": "Le Crochet — Le carrefour des Cuisines"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3500,
+          "y": 1590,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le carrefour des Cuisines",
+            "id": "carrefour-cuisines",
+            "distance_m": 19,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — Le carrefour des Cuisines"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Tenir la barricade du carrefour des Cuisines, chemin du château et porte de retour des Piquiers. Vos carreaux sont bas : envoyez vos arbalétriers, une moitié après l'autre, par le Coude de la Geôle et l'Escalier du boyau jusqu'au train de la grande cour du Donjon Rouge pour y remplir leurs carquois, puis qu'ils reviennent. Les maçons se rallient au Coude et y dressent la barricade de repli.",
+        "condition": "Si l'ennemi monte sur les Cuisines, rappelez vos arbalétriers et tenez. Pris de deux côtés, repliez-vous en ordre sur le Coude de la Geôle en couvrant l'Escalier du boyau. Si le chemin du boyau est coupé, gardez vos carreaux pour qui monte sur vous.",
+        "suite": null,
+        "arret": "Jamais plus de la moitié des arbalétriers loin de la barricade. On ne descend pas la rue de Fer. On ne sort pas derrière les Piquiers.",
+        "roles": "",
+        "message": {
+          "mission": "Tenir la barricade du carrefour des Cuisines, chemin du château et porte de retour des Piquiers. Vos carreaux sont bas : envoyez vos arbalétriers, une moitié après l'autre, par le Coude de la Geôle et l'Escalier du boyau jusqu'au train de la grande cour du Donjon Rouge pour y remplir leurs carquois, puis qu'ils reviennent. Les maçons se rallient au Coude et y dressent la barricade de repli.",
+          "limite": "Jamais plus de la moitié des arbalétriers loin de la barricade. On ne descend pas la rue de Fer. On ne sort pas derrière les Piquiers.",
+          "imprevu": "Si l'ennemi monte sur les Cuisines, rappelez vos arbalétriers et tenez. Pris de deux côtés, repliez-vous en ordre sur le Coude de la Geôle en couvrant l'Escalier du boyau. Si le chemin du boyau est coupé, gardez vos carreaux pour qui monte sur vous.",
+          "compte_rendu": "Au prochain cavalier : ce qui est devant vous dans la rue de Fer, vos carreaux après le ravitaillement, l'état des maçons, vos pertes."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-porte-de-fer",
+          "nom": "La garde de la porte de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "fer-hommes-d-armes",
+              "nom": "Hommes d'armes (1)"
+            },
+            {
+              "id": "fer-arbaletriers",
+              "nom": "Arbalétriers (3)"
+            },
+            {
+              "id": "fer-macons",
+              "nom": "Maçons et charpentiers (3)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "fer-scorpions",
+              "nom": "Batterie de scorpions (4)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 45,
+      "parti_au_tour": 45,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Vous avez bien fait de tenir le Coude de la Geôle. Tenez-le, et l'Escalier du boyau avec lui : c'est le chemin du château. La garnison fait porter deux charges de carreaux du train à l'Escalier du boyau : envoyez-y vos arbalétriers les prendre dès que le chemin du Coude au boyau est libre, puis qu'ils reviennent. La réserve de la Fosse monte aux Cuisines rejoindre les Piquiers : liez-vous à eux. Les maçons, s'ils se rallient, finissent la barricade du Coude. — LIMITE : On ne descend pas la rue de Fer. On ne sort pas derrière les Piquiers. On ne laisse jamais l'Escalier du boyau sans garde. Jamais d'armes contre la foule. — DEVANT L'IMPRÉVU : Si l'ennemi monte sur le Coude, tenez avec ce que vous avez et gardez vos carreaux pour lui. Si l'on vous coupe du boyau, tenez le Coude et prévenez la Tour de la Main. Si les Piquiers ou la réserve sortent au signal, couvrez leur retour sans les suivre. — COMPTE RENDU ATTENDU : Au prochain cavalier : vos carreaux après ravitaillement, ce qui est dans le Crochet, l'état des maçons, vos pertes.",
+      "ordre": {
+        "rang": 3,
+        "unite": {
+          "id": "fer-hommes-d-armes",
+          "nom": "Hommes d'armes (1)",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3500,
+            "y": 1590,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "crochet",
+              "nom": "Le Crochet"
+            },
+            "repere": {
+              "nom": "Le carrefour des Cuisines",
+              "id": "carrefour-cuisines",
+              "distance_m": 19,
+              "distance_texte": "20 m",
+              "direction": null
+            },
+            "texte": "Le Crochet — Le carrefour des Cuisines"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3396,
+          "y": 1356,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le coude de la Geôle",
+            "id": "coude-geole",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — Le coude de la Geôle"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Vous avez bien fait de tenir le Coude de la Geôle. Tenez-le, et l'Escalier du boyau avec lui : c'est le chemin du château. La garnison fait porter deux charges de carreaux du train à l'Escalier du boyau : envoyez-y vos arbalétriers les prendre dès que le chemin du Coude au boyau est libre, puis qu'ils reviennent. La réserve de la Fosse monte aux Cuisines rejoindre les Piquiers : liez-vous à eux. Les maçons, s'ils se rallient, finissent la barricade du Coude.",
+        "condition": "Si l'ennemi monte sur le Coude, tenez avec ce que vous avez et gardez vos carreaux pour lui. Si l'on vous coupe du boyau, tenez le Coude et prévenez la Tour de la Main. Si les Piquiers ou la réserve sortent au signal, couvrez leur retour sans les suivre.",
+        "suite": null,
+        "arret": "On ne descend pas la rue de Fer. On ne sort pas derrière les Piquiers. On ne laisse jamais l'Escalier du boyau sans garde. Jamais d'armes contre la foule.",
+        "roles": "",
+        "message": {
+          "mission": "Vous avez bien fait de tenir le Coude de la Geôle. Tenez-le, et l'Escalier du boyau avec lui : c'est le chemin du château. La garnison fait porter deux charges de carreaux du train à l'Escalier du boyau : envoyez-y vos arbalétriers les prendre dès que le chemin du Coude au boyau est libre, puis qu'ils reviennent. La réserve de la Fosse monte aux Cuisines rejoindre les Piquiers : liez-vous à eux. Les maçons, s'ils se rallient, finissent la barricade du Coude.",
+          "limite": "On ne descend pas la rue de Fer. On ne sort pas derrière les Piquiers. On ne laisse jamais l'Escalier du boyau sans garde. Jamais d'armes contre la foule.",
+          "imprevu": "Si l'ennemi monte sur le Coude, tenez avec ce que vous avez et gardez vos carreaux pour lui. Si l'on vous coupe du boyau, tenez le Coude et prévenez la Tour de la Main. Si les Piquiers ou la réserve sortent au signal, couvrez leur retour sans les suivre.",
+          "compte_rendu": "Au prochain cavalier : vos carreaux après ravitaillement, ce qui est dans le Crochet, l'état des maçons, vos pertes."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-porte-de-fer",
+          "nom": "La garde de la porte de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "fer-hommes-d-armes",
+              "nom": "Hommes d'armes (1)"
+            },
+            {
+              "id": "fer-arbaletriers",
+              "nom": "Arbalétriers (3)"
+            },
+            {
+              "id": "fer-macons",
+              "nom": "Maçons et charpentiers (3)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "fer-scorpions",
+              "nom": "Batterie de scorpions (4)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 49
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "boyau",
+        "nom": "Le boyau",
+        "genre": "passage",
+        "x": 3358,
+        "y": 1137
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  }
+}

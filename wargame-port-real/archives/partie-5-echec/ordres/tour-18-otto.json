@@ -1,0 +1,465 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 18,
+  "phase": "assaut",
+  "moment": "Quatrième jour, troisième heure du jour — une heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T18:11:16.653Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "dr-garde-maison",
+        "nom": "Garde de maison",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3736,
+          "y": 1331,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 93,
+            "distance_texte": "90 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le Donjon Rouge — 90 m au nord-ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3523,
+        "y": 1067,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 180,
+          "distance_texte": "200 m",
+          "direction": "au nord"
+        },
+        "texte": "Le marché aux poissons — 200 m au nord de : Le marché aux poissons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : lord Larys m'apprend qu'une dizaine de nefs ennemies sont venues s'amarrer au quai d'aval, en contrebas du château. Le trésor et ser Tyland RESTENT à Maegor, pont-levis levé, sous la Garde Royale : ils ne partent plus de jour. Ils ne partiront qu'à la nuit, et seulement si le fleuve est vide de nefs et de barques ennemies entre le quai d'aval et l'amont, et qu'aucun dragon n'est en l'air au-dessus du fleuve. À votre demande sur le sud : faites veiller la Courtine sud et la Tour du sud-est, qui regardent le fleuve et le quai, par un poste de guet pris où vous le jugerez le moins coûteux (une part de la Herse ou des arbalétriers), sans dégarnir la Voûte de la barbacane, la Poterne de l'ouest, l'Escalier du boyau, Ses caves ni la Porte ferrée. Le reste de vos postes ne change pas : on tient jusqu'à l'ost du roi.",
+      "condition": "Si des hommes débarquent du quai d'aval et montent vers le Pied de la courtine sud : le poste de guet donne l'alarme, la Garde de maison de la Herse renforce la Courtine sud, et l'on me prévient aussitôt ; Vhagar sortira contre eux. Si les coupe-jarrets du Crochet attaquent la Poterne pendant ce temps : la Poterne et l'Escalier du boyau tiennent d'abord. Si Caraxès plonge sur le château : tout le monde sous la pierre, la batterie (2) tire.",
+      "suite": null,
+      "arret": "Aucune sortie hors des murs du château. Le Pont-levis de Maegor ne s'abaisse pas pour le trésor avant la nuit. Personne ne quitte la Voûte ni la Poterne.",
+      "roles": "",
+      "message": {
+        "mission": "Fait nouveau : lord Larys m'apprend qu'une dizaine de nefs ennemies sont venues s'amarrer au quai d'aval, en contrebas du château. Le trésor et ser Tyland RESTENT à Maegor, pont-levis levé, sous la Garde Royale : ils ne partent plus de jour. Ils ne partiront qu'à la nuit, et seulement si le fleuve est vide de nefs et de barques ennemies entre le quai d'aval et l'amont, et qu'aucun dragon n'est en l'air au-dessus du fleuve. À votre demande sur le sud : faites veiller la Courtine sud et la Tour du sud-est, qui regardent le fleuve et le quai, par un poste de guet pris où vous le jugerez le moins coûteux (une part de la Herse ou des arbalétriers), sans dégarnir la Voûte de la barbacane, la Poterne de l'ouest, l'Escalier du boyau, Ses caves ni la Porte ferrée. Le reste de vos postes ne change pas : on tient jusqu'à l'ost du roi.",
+        "limite": "Aucune sortie hors des murs du château. Le Pont-levis de Maegor ne s'abaisse pas pour le trésor avant la nuit. Personne ne quitte la Voûte ni la Poterne.",
+        "imprevu": "Si des hommes débarquent du quai d'aval et montent vers le Pied de la courtine sud : le poste de guet donne l'alarme, la Garde de maison de la Herse renforce la Courtine sud, et l'on me prévient aussitôt ; Vhagar sortira contre eux. Si les coupe-jarrets du Crochet attaquent la Poterne pendant ce temps : la Poterne et l'Escalier du boyau tiennent d'abord. Si Caraxès plonge sur le château : tout le monde sous la pierre, la batterie (2) tire.",
+        "compte_rendu": "Chaque heure : ce que font les nefs du quai d'aval (débarquent-elles, combien), si la Courtine sud est veillée et par qui, l'état du murage de la Porte ferrée, et si les coupe-jarrets ont bougé."
+      },
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dr-garde-maison",
+            "nom": "Garde de maison"
+          },
+          {
+            "id": "dr-garde-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "dr-garde-juree",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "dr-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dr-scorpions-b",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "dr-train",
+            "nom": "Train de bagages"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "dr-scorpions-a",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dr-macons",
+            "nom": "Maçons et charpentiers (1)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "gad-piquiers",
+        "nom": "Piquiers",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3560,
+          "y": 1700,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "La place du Puits-de-Fer",
+            "id": "puits-fer",
+            "distance_m": 32,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — La place du Puits-de-Fer"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3384,
+        "y": 612,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau pour la porte de la Gadoue : une dizaine de nefs ennemies sont amarrées au quai d'aval, à l'est de la porte, sur le fleuve. Elles peuvent jeter des hommes sur les quais contre la Gadoue. La porte tient seule : arbalétriers et scorpions au mur battent les quais et toute barque qui approche, les maçons renforcent la porte et barricadent la rue derrière elle. Les Piquiers restent au Puits-de-Fer : leur mission là ne change pas.",
+      "condition": "Si la Gadoue est attaquée par des hommes débarqués : elle tient du mur et me le fait dire aussitôt ; je réponds par Vhagar. Si un dragon frappe la porte : à couvert, les scorpions tirent. Si la barricade du Puits-de-Fer cède : repli en ordre sur le Coude de la Geôle, en couvrant l'Escalier du boyau, comme prévu.",
+      "suite": null,
+      "arret": "La Gadoue n'ouvre à personne et ne sort pas. Les Piquiers ne quittent pas le Puits-de-Fer pour la Gadoue.",
+      "roles": "",
+      "message": {
+        "mission": "Fait nouveau pour la porte de la Gadoue : une dizaine de nefs ennemies sont amarrées au quai d'aval, à l'est de la porte, sur le fleuve. Elles peuvent jeter des hommes sur les quais contre la Gadoue. La porte tient seule : arbalétriers et scorpions au mur battent les quais et toute barque qui approche, les maçons renforcent la porte et barricadent la rue derrière elle. Les Piquiers restent au Puits-de-Fer : leur mission là ne change pas.",
+        "limite": "La Gadoue n'ouvre à personne et ne sort pas. Les Piquiers ne quittent pas le Puits-de-Fer pour la Gadoue.",
+        "imprevu": "Si la Gadoue est attaquée par des hommes débarqués : elle tient du mur et me le fait dire aussitôt ; je réponds par Vhagar. Si un dragon frappe la porte : à couvert, les scorpions tirent. Si la barricade du Puits-de-Fer cède : repli en ordre sur le Coude de la Geôle, en couvrant l'Escalier du boyau, comme prévu.",
+        "compte_rendu": "Chaque heure : ce que font les nefs du quai d'aval vues de la Gadoue, l'état de la porte, et, pour le Puits-de-Fer, vos pertes et ce que fait la colonne du port."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-de-la-gadoue",
+        "nom": "La garde de la porte de la Gadoue",
+        "chef": "le capitaine des Piquiers",
+        "membres": [
+          {
+            "id": "gad-piquiers",
+            "nom": "Piquiers"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (2)"
+          },
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (3)"
+          },
+          {
+            "id": "gad-macons",
+            "nom": "Maçons et charpentiers (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "p-tresor",
+        "nom": "Le trésor royal",
+        "type": "tresor",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3456,
+          "y": 1147,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "au sud"
+          },
+          "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "rester",
+        "libelle": "rester",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Le trésor reste à Maegor, derrière le pont-levis levé, tant que l'escadre ennemie est amarrée au quai d'aval : une barque de jour sous ces nefs et sous Caraxès risquerait l'or du roi pour rien, Maegor tient jusqu'à l'ost.",
+      "condition": "Ne part qu'à la nuit, et seulement si le fleuve est vide d'ennemis et qu'aucun dragon ennemi n'est en l'air au-dessus de l'eau.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "p-tyland",
+        "nom": "ser Tyland Lannister",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3430,
+          "y": 1220,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 4,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "rester",
+        "libelle": "rester",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Ser Tyland reste à Maegor avec le trésor et ne s'en sépare pas : il partira avec lui, de nuit, ou pas du tout.",
+      "condition": "Si Maegor est menacé de prise, il se met en sûreté dans le passage dérobé de Maegor avec la Garde Royale.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "vhagar",
+        "nom": "Vhagar",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Aemond Targaryen",
+        "position": {
+          "x": 3589,
+          "y": 1146,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 175,
+            "distance_texte": "200 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Donjon Rouge — 200 m au sud-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "placer-reserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3589,
+        "y": 1146,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 175,
+          "distance_texte": "200 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le Donjon Rouge — La grande cour",
+        "chateau": "grande-cour"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Vhagar reste posé dans la grande cour, sous les batteries du château : sa seule présence retient Caraxès et l'assaut. Il ne sort que pour une passe brève d'intimidation, sans brûler dans la ville, puis rentre aussitôt sous les scorpions.",
+      "condition": "Il sort une seule fois dans l'heure : si Caraxès brûle une barricade du Puits-de-Fer ou de la rue de Fer, si la colonne fraîche donne l'assaut au Puits-de-Fer, ou si des hommes débarquent du quai d'aval contre la Gadoue ou le pied de la courtine sud. Jamais contre deux dragons à la fois, jamais au-dessus de la rive sud, pas de feu sur les quais de notre ville.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "p-larys",
+        "nom": "lord Larys Fort",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3455,
+          "y": 1228,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 23,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Faire parler ses chuchoteurs dans la rue de Fer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3700,
+        "y": 1850,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-fer",
+          "nom": "La rue de Fer"
+        },
+        "repere": {
+          "nom": "La place du Petit-Septuaire",
+          "id": "petit-septuaire",
+          "distance_m": 129,
+          "distance_texte": "150 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "La rue de Fer — 150 m à l'ouest de : La place du Petit-Septuaire"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "La colère de la rue de Fer est à 5 contre nous : avant l'aube de demain, il faut qu'elle tourne. Les chuchoteurs de lord Larys font dire dans les maisons de la rue de Fer que ce sont les gens de la princesse qui ont forcé la porte, logent chez l'habitant, mangent son pain et attirent le feu des dragons sur le quartier, et que le roi paiera les dommages à ceux qui ferment leur porte aux Noirs.",
+      "condition": "Lord Larys reste lui-même au Donjon Rouge, à la Salle du Trône : seuls ses agents vont en ville. S'ils sont démasqués, ils se taisent et rentrent ; on ne risque pas Larys.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

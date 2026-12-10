@@ -1,0 +1,391 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 2,
+  "phase": "approche",
+  "moment": "Premier jour, treizième heure du jour",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T17:05:47.126Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [
+    {
+      "texte": "Ser Otto Hightower, Main du roi Aegon, deuxième du nom, à la princesse Rhaenyra. Votre lettre est parvenue. Le roi est souffrant, et une réponse qui engage la couronne, la ville et le sang de votre père ne se donne pas en une nuit. Ni sur un ultimatum. Si vous voulez épargner la ville, comme vous l'écrivez, retenez vos dragons et vos hommes hors des murs. Envoyez demain, à midi, un parlementaire sous drapeau blanc à la porte des Dragons : il sera reçu et respecté, et il rapportera la parole du roi. D'ici là, toute attaque sera tenue pour un refus de parler, et la ville saura qui l'a voulue."
+    }
+  ],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "dr-garde-maison",
+        "nom": "Garde de maison",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3734,
+          "y": 1241,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 93,
+            "distance_texte": "90 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Donjon Rouge — 90 m au sud-ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Tenir le Donjon Rouge et garder le roi à Maegor. Avant la nuit : faites revenir au château les Maçons (1), laissés à la porte du Lion, pour murer le boyau et la Porte ferrée. Jusqu'à leur arrivée, gardez ces deux lieux, l'escalier du boyau et les caves de la tour de la Main. Le passage dérobé de Maegor n'est pas muré : c'est notre sortie. La Garde Royale le garde avec le pont-levis de Maegor. La Garde de maison tient la voûte de la barbacane et la herse, la Garde jurée la poterne de l'ouest. La batterie (2) reste sur la barricade du bas. Les Arbalétriers (1) et la Batterie (1) restent au couchant, à la porte des Dieux et à la porte du Lion. Une petite troupe de la Garde de maison, guidée par les gens de lord Larys, va saisir l'agent de Mysaria au Culpucier et le ramène au château.",
+      "condition": "Si un dragon ennemi vient sur le château : tout le monde à couvert, les scorpions tirent. Si l'on entend ou voit quelqu'un sous la pierre (caves, boyau, Porte ferrée) : on tient le débouché, on frappe et on me le fait dire aussitôt. Si la petite troupe tombe sur plus fort qu'elle au Culpucier : elle rentre sans combattre.",
+      "suite": null,
+      "arret": "Le château ne s'ouvre à personne sans mon ordre écrit, ni à un héraut ni à un parlementaire. On ne sort pas, sauf la petite troupe qui va au Culpucier. Elle rentre avant la nuit, qu'elle ait pris l'agent ou non, et elle ne se bat pas au-delà du Culpucier.",
+      "roles": "",
+      "message": {
+        "mission": "Tenir le Donjon Rouge et garder le roi à Maegor. Avant la nuit : faites revenir au château les Maçons (1), laissés à la porte du Lion, pour murer le boyau et la Porte ferrée. Jusqu'à leur arrivée, gardez ces deux lieux, l'escalier du boyau et les caves de la tour de la Main. Le passage dérobé de Maegor n'est pas muré : c'est notre sortie. La Garde Royale le garde avec le pont-levis de Maegor. La Garde de maison tient la voûte de la barbacane et la herse, la Garde jurée la poterne de l'ouest. La batterie (2) reste sur la barricade du bas. Les Arbalétriers (1) et la Batterie (1) restent au couchant, à la porte des Dieux et à la porte du Lion. Une petite troupe de la Garde de maison, guidée par les gens de lord Larys, va saisir l'agent de Mysaria au Culpucier et le ramène au château.",
+        "limite": "Le château ne s'ouvre à personne sans mon ordre écrit, ni à un héraut ni à un parlementaire. On ne sort pas, sauf la petite troupe qui va au Culpucier. Elle rentre avant la nuit, qu'elle ait pris l'agent ou non, et elle ne se bat pas au-delà du Culpucier.",
+        "imprevu": "Si un dragon ennemi vient sur le château : tout le monde à couvert, les scorpions tirent. Si l'on entend ou voit quelqu'un sous la pierre (caves, boyau, Porte ferrée) : on tient le débouché, on frappe et on me le fait dire aussitôt. Si la petite troupe tombe sur plus fort qu'elle au Culpucier : elle rentre sans combattre.",
+        "compte_rendu": "Ce soir : le boyau et la Porte ferrée sont-ils murés ? L'agent est-il pris ? Aussitôt : tout bruit sous la pierre et tout dragon au-dessus du château."
+      },
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dr-garde-maison",
+            "nom": "Garde de maison"
+          },
+          {
+            "id": "dr-garde-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "dr-garde-juree",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "dr-scorpions-b",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "dr-train",
+            "nom": "Train de bagages"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "dr-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dr-scorpions-a",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dr-macons",
+            "nom": "Maçons et charpentiers (1)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "p-larys",
+        "nom": "lord Larys Fort",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3430,
+          "y": 1220,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 4,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fouiller-et-saisir",
+        "libelle": "Fouiller les passages et faire saisir l'agent",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1293,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 73,
+          "distance_texte": "70 m",
+          "direction": "au nord"
+        },
+        "texte": "Le Donjon Rouge — Ses caves",
+        "chateau": "caves-main"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "Continuer à chercher sous le château et sous les murs les passages que nous ignorons : caves, égouts, couloirs, galeries anciennes. L'ennemi entrera par-dessous au moment où il frappera une porte. Guider la petite troupe de la Garde de maison jusqu'à l'agent de Mysaria au Culpucier, et faire dire aux gens du quartier que c'est la princesse qui menace la ville. Rapporter tout renseignement sur les troupes ennemies qui s'approchent des murs.",
+      "condition": "Larys ne sort jamais en personne du château : ce sont ses gens qui vont au Culpucier. S'il trouve un passage inconnu, il le fait garder par la garnison et me le dit aussitôt.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "p-maelor",
+        "nom": "le prince Maelor",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "Fuir la ville",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 79,
+        "y": -1374,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "Le Bois-du-Roi, lisière du couchant",
+          "id": "bois-du-roi-couchant",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — Le Bois-du-Roi, lisière du couchant"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la nuit",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "nuit"
+          }
+        ]
+      },
+      "but": "Mettre l'héritier hors de portée avant que la flotte ne ferme le fleuve. Il sort par le passage dérobé de Maegor, avec sa sœur et une escorte de la Garde Royale, et passe la Néra en barque, de nuit, en amont du quai, loin de l'embouchure. Il gagne ensuite le Bois-du-Roi, puis la route du sud.",
+      "condition": "Si des nefs ennemies remontent le fleuve devant la ville, ou si un dragon ennemi tourne au-dessus du fleuve : il attend une heure à couvert sur la berge, puis rentre à Maegor si le passage n'est pas libre. Il repart la nuit suivante.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "p-jaehaera",
+        "nom": "la princesse Jaehaera",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "Fuir la ville",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 79,
+        "y": -1374,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "Le Bois-du-Roi, lisière du couchant",
+          "id": "bois-du-roi-couchant",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — Le Bois-du-Roi, lisière du couchant"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la nuit",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "nuit"
+          }
+        ]
+      },
+      "but": "Partir avec le prince Maelor, dans la même barque et sous la même escorte, pour gagner le Bois-du-Roi. Elle doit être hors de la ville avant l'encerclement.",
+      "condition": "Elle suit le prince Maelor en tout : s'il rentre, elle rentre.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "p-tresor",
+        "nom": "Le trésor royal",
+        "type": "tresor",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3430,
+          "y": 1215,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 9,
+            "distance_texte": "10 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "mettre-surete",
+        "libelle": "Se mettre en sûreté",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "Ser Tyland fait porter à Maegor ce qui reste de l'or, derrière le pont-levis. Il y sera sous la garde du roi, et prêt à partir avec lui par le passage dérobé si le château devait tomber.",
+      "condition": "Si le transport doit traverser une cour sous un dragon ennemi : on attend dans les caves.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

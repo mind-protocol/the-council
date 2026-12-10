@@ -1,0 +1,534 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 21,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — neuvième heure de la nuit — une heure",
+  "joueur": "capitaines_verts",
+  "joueur_nom": "Les capitaines des Verts",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-09T01:03:18.491Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "gad-arbaletriers",
+        "nom": "Arbalétriers (3)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3320,
+          "y": 980,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le coin des Fours",
+            "id": "coin-fours",
+            "distance_m": 35,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "Le marché aux poissons — Le coin des Fours"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3320,
+        "y": 980,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le coin des Fours",
+          "id": "coin-fours",
+          "distance_m": 35,
+          "distance_texte": "40 m",
+          "direction": null
+        },
+        "texte": "Le marché aux poissons — Le coin des Fours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto : rester au coin des Fours avec les hommes d'armes (2). Trois cents marins tiennent le rempart du fleuve à l'est du marché aux poissons ; ils peuvent prendre la barricade de flanc par l'est. On les attend derrière la pierre.",
+      "condition": "",
+      "suite": null,
+      "arret": "Ne monter ni au rempart ni vers la Gadoue ou le port. Les tireurs ne se replient jamais seuls.",
+      "roles": "Arbalétriers (3) : derrière la barricade, une moitié tournée vers l'est. Ils ne tirent que sur les marins qui descendent du mur et viennent à cent cinquante pas ; pas un carreau sur le rempart. Batterie (5) : sous son ordre propre, elle tire sur les marins du rempart tant que le ciel est vide.",
+      "bataille": {
+        "id": "otto-la-garde-de-la-gadoue-muree",
+        "nom": "La garde de la Gadoue murée",
+        "chef": "le capitaine des Arbalétriers",
+        "membres": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (3)"
+          },
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (5)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 18
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "gad-scorpions",
+        "nom": "Batterie de scorpions (5)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3267,
+          "y": 988,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le coin des Fours",
+            "id": "coin-fours",
+            "distance_m": 52,
+            "distance_texte": "50 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le marché aux poissons — 50 m au nord-ouest de : Le coin des Fours"
+        }
+      },
+      "verbe": {
+        "id": "tirer-colonne",
+        "libelle": "Tirer sur une colonne",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3267,
+        "y": 988,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le coin des Fours",
+          "id": "coin-fours",
+          "distance_m": 52,
+          "distance_texte": "50 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Le marché aux poissons — 50 m au nord-ouest de : Le coin des Fours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto : tant que le ciel est vide, la batterie tire sur les trois cents marins qui tiennent le rempart à l'est du marché aux poissons, à deux cent quarante pas. Chaque marin tombé sur le mur ne descend pas sur notre flanc.",
+      "condition": "Un dragon paraît (Syrax est en l'air au-dessus du port) : tout sur lui, avant tout. Si les marins descendent du mur vers la batterie et arrivent à moins de cent cinquante pas, cesser le tir et reculer derrière les hommes d'armes (2) de la barricade, vers (3280,1010). Si la barricade tombe, reculer avec la bataille vers les Rues de la poterne ; les engins qui ne peuvent pas suivre sont mis hors d'usage.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 18
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "fer-scorpions",
+        "nom": "Batterie de scorpions (3)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3400,
+          "y": 1500,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le puits du Crochet",
+            "id": "puits-crochet",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — Le puits du Crochet"
+        }
+      },
+      "verbe": {
+        "id": "deplacer-engins",
+        "libelle": "Déplacer les engins",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3969,
+        "y": 1863,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "Le marché de Fer",
+          "id": "marche-fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — Le marché de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de mon père la Main du tour 17, par étapes. La batterie est encore arrêtée au Crochet. Je lui donne d'abord le marché de Fer, en passant par la place du Puits-de-Fer : c'est une étape sûre par l'intérieur. De là, au tour suivant, elle ira à la tour de la porte de Fer, pour y tenir le ciel contre Caraxès.",
+      "condition": "Arrivée au marché de Fer, elle poursuit vers la porte de Fer (4445,1985) et se met en batterie sur la tour de la porte. Si Caraxès approche en chemin, elle s'abrite dans les rues et ne s'expose pas en marche. Elle ne tire sur Caraxès qu'une fois en batterie.",
+      "suite": null,
+      "arret": "On n'abandonne pas les engins. On ne sort pas de la ville et on ne passe pas par les quais.",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "dra-archers",
+        "nom": "Archers",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3110,
+          "y": 3000,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 36,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3110,
+        "y": 3000,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 36,
+          "distance_texte": "40 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de Ser Otto : les archers gardent le mur, sans quoi la porte se prendrait à l'échelle sans combat. Le tir venu du dehors nous coûte quelques hommes chaque heure ; il serait sage de les tenir plus bas encore, courbés derrière les merlons, et de ne montrer que des guetteurs.",
+      "condition": "Ils ne tirent que sur ce qu'ils voient à cent quatre-vingts pas ou moins : échelles, bélier ou sapeurs d'abord, puis ce qui assaille la barricade du Dragon-Tombé. Si les pertes dépassent une vingtaine d'hommes dans le tour, le gros descend derrière la barricade du Dragon-Tombé (3084,2916) en laissant des guetteurs au mur, prêt à remonter. Si les piquiers quittent la barricade, si quelque chose se dresse contre la porte, ou au signal, ils se replient devant les piquiers par la colline de Rhaenys sur la Fosse aux Dragons (3264,2040). Jamais vers l'ouest.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "dj-scorpions-2",
+        "nom": "Batterie de scorpions (2)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3523,
+          "y": 1067,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 180,
+            "distance_texte": "200 m",
+            "direction": "au nord"
+          },
+          "texte": "Le marché aux poissons — 200 m au nord de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "tirer-colonne",
+        "libelle": "Tirer sur une colonne",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3523,
+        "y": 1067,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 180,
+          "distance_texte": "200 m",
+          "direction": "au nord"
+        },
+        "texte": "Le marché aux poissons — Courtine sud",
+        "chateau": "courtine-sud"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto du tour 21 : la batterie (2) tire sans relâche, à couvert du parapet, sur les 300 marins du rempart du fleuve, à 190 pas. Chaque heure qu'ils passent là doit leur coûter.",
+      "condition": "Si un dragon paraît, elle quitte les marins et tire sur lui, et tous se mettent à couvert. Elle garde au moins quatre traits pour le ciel.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "dj-arbaletriers",
+        "nom": "Arbalétriers (1)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3523,
+          "y": 1067,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 180,
+            "distance_texte": "200 m",
+            "direction": "au nord"
+          },
+          "texte": "Le marché aux poissons — 200 m au nord de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3523,
+        "y": 1067,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 180,
+          "distance_texte": "200 m",
+          "direction": "au nord"
+        },
+        "texte": "Le marché aux poissons — Courtine sud",
+        "chateau": "courtine-sud"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto du tour 21, en l'ajustant : les marins sont à 190 pas, hors de portée de nos arbalètes, qui ne portent qu'à 150. Les arbalétriers tiennent la Courtine sud à couvert du parapet et tirent dès que les marins approchent ; s'ils viennent au Pied de la courtine sud, d'abord sur les porteurs d'échelles. Ils ne gâchent pas un carreau d'ici là.",
+      "condition": "Ils ne descendent pas de la courtine. Une heure ils tirent, la suivante ils rechargent. Si des échelles se dressent, ils les repoussent avec les gardes de la courtine. Au passage d'un dragon, à couvert sous la pierre.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "dj-scorpions-1",
+        "nom": "Batterie de scorpions (1)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3734,
+          "y": 1241,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 93,
+            "distance_texte": "90 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Donjon Rouge — 90 m au sud-ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "guetter-ciel",
+        "libelle": "Guetter le ciel",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3734,
+        "y": 1241,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 93,
+          "distance_texte": "90 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "Le Donjon Rouge — Voûte de la barbacane",
+        "chateau": "voute"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto du tour 21 : la batterie (1), à la Voûte, garde le ciel ; Syrax était en l'air au port. Elle ne tire ni sur nos hommes d'armes au sommet d'Aegon ni sur les Manteaux d'or.",
+      "condition": "Un dragon passe avant tout. Si l'ennemi monte du quartier de la mer vers la barbacane, elle tire sur lui, et sur lui seul.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "res-hommes-2",
+        "nom": "Hommes d'armes (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3301,
+          "y": 904,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le coin des Fours",
+            "id": "coin-fours",
+            "distance_m": 45,
+            "distance_texte": "50 m",
+            "direction": "au sud"
+          },
+          "texte": "Le marché aux poissons — 50 m au sud de : Le coin des Fours"
+        }
+      },
+      "verbe": {
+        "id": "renforcer",
+        "libelle": "Renforcer un poste",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3301,
+        "y": 904,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le coin des Fours",
+          "id": "coin-fours",
+          "distance_m": 45,
+          "distance_texte": "50 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — 50 m au sud de : Le coin des Fours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre d'Otto : la barricade du coin des Fours ferme au roi la route du marché aux poissons. Environ 300 marins armés sont venus au contact. Les hommes d'armes (2) les reçoivent derrière la pierre, couvrent les arbalétriers et font payer chaque pas. Trois cents, ce n'est pas huit cents : on tient.",
+      "condition": "S'ils rompent, les bousculer jusqu'au bout de la rue, sans les suivre vers la Gadoue ni le port, puis revenir derrière la barricade. Si Syrax brûle la barricade, à couvert sous la pierre, puis la reprendre. Si plus de huit cents assaillent ou si la barricade est tournée par le marché aux poissons ou le Crochet : repli en ordre avec les arbalétriers sur les Rues de la poterne (3305,1229). Jamais vers l'ouest.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

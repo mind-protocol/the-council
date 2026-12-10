@@ -20,6 +20,8 @@ import { creerBatailleRoyaume } from './bataille-royaume.js';
 import { creerMaisonsRoyaume } from './maisons-royaume.js';
 import { creerFilmPage } from './film.js';
 import { creerEstafettesPage } from './estafettes.js';
+import { creerPlisTribune } from './plis-tribune.js';
+import { creerVolsTribune } from './vols-tribune.js';
 import { creerReponsesPage } from './reponses.js';
 
 const $ = (id) => document.getElementById(id);
@@ -136,6 +138,22 @@ async function demarrer() {
   const batailles = [];
   const batParId = new Map();
   const batDe = new Map();      // id du pion -> sa bataille
+  // LES COMMANDANTS NOMMÉS (outils/commandants-nommes.mjs, page/commandants.html) : bataille -> personnage. Son écu
+  // (page/icones-commandants/<id>.svg) remplace le fanion sur la troupe du chef et sur son jeton. Sans personnage, ou si
+  // le serveur ne connaît pas la route, le fanion reste.
+  const cmdNommes = new Map();
+  const ecuCmd = (p) => `/page/icones-commandants/${encodeURIComponent(p.id)}.svg`;
+  async function chargerCommandants() {
+    try {
+      const r = await fetch(`/api/commandants?joueur=${encodeURIComponent(siege)}`, { cache: 'no-store' });
+      if (!r.ok) return;
+      const d = await r.json(), avant = JSON.stringify([...cmdNommes].map(([b, p]) => [b, p.id]));
+      cmdNommes.clear();
+      for (const c of d.camps || []) for (const p of c.personnages || []) if (p.bataille) cmdNommes.set(p.bataille, p);
+      if (avant !== JSON.stringify([...cmdNommes].map(([b, p]) => [b, p.id]))) { try { poserPions(); poserSuite(); } catch { /* la carte n'est pas encore posée : elle lira le registre en se posant */ } }
+    } catch { /* sans réseau : les fanions restent */ }
+  }
+  chargerCommandants(); setInterval(chargerCommandants, 60000);
   // une teinte stable par bataille : tirée de son identifiant (la suivante de libre si elle est prise)
   const TEINTES_BATAILLE = ['#2f5f95', '#6a5a9e', '#2f7f84', '#96702c', '#93506c'];      // des tons sourds, voisins : on distingue les batailles sans bariolage
   function preparerBatailles() {      // rejoué quand l'état change en cours de tour
@@ -281,6 +299,23 @@ async function demarrer() {
       el = svg('path', { d, 'fill-rule': 'evenodd' }, carte.gSecteurs);
     } else el = svg('circle', { cx: s.centre[0], cy: s.centre[1], r: s.rayon }, carte.gSecteurs);
     if (s.eau) el.setAttribute('class', 'eau');
+    // LA FOSSE AUX DRAGONS (nature « fosse ») : un bâtiment — mur de pierre épais, sol sombre, et l'arène au milieu
+    else if (s.nature === 'fosse') {
+      el.setAttribute('class', 'fosse');
+      // un calque à part, remonté au-dessus de la teinte des camps (gPuissance, plus bas) : le bâtiment ne se laisse pas teinter
+      carte.gFosse ||= svg('g', { class: 'secteurs fosse-bati' }, carte.gMonde);
+      carte.gFosse.appendChild(el);
+      const k = 0.62, c = s.centre;
+      if (c && s.contour) svg('path', { class: 'fosse-arene', d: s.contour.map((an) => 'M' + an.map(([x, y]) => `${c[0] + (x - c[0]) * k} ${c[1] + (y - c[1]) * k}`).join('L') + 'Z').join('') }, carte.gFosse);
+      // sa porte (donnees/secteurs.json, portes : celle dont le dedans est la Fosse), dessinée dans le mur : deux tours et le vantail
+      for (const P of (dSecteurs.portes || []).filter((x) => x.dedans === s.id && Number.isFinite(x.x) && Number.isFinite(x.y))) {
+        const a = c ? (Math.atan2(P.y - c[1], P.x - c[0]) * 180) / Math.PI : 0;
+        const g = svg('g', { class: 'fosse-porte', transform: `translate(${P.x} ${P.y}) rotate(${a})` }, carte.gFosse);
+        svg('rect', { class: 'vantail', x: -7, y: -10, width: 14, height: 20 }, g);
+        svg('line', { class: 'battant', x1: -7, y1: 0, x2: 7, y2: 0 }, g);
+        for (const dy of [-13, 13]) svg('circle', { class: 'tour', cx: 0, cy: dy, r: 6 }, g);
+      }
+    }
     tracesSecteur.set(s.id, el);
     const court = s.nom_court ?? (s.dedans && /porte/i.test(s.nom) ? '' : s.nom.replace(/^(Le |La |Les |L')/, ''));
     if (!court || !s.centre) continue;
@@ -402,6 +437,7 @@ async function demarrer() {
       + (f.nouvelles ? `<span class="note">Nouvelles datées : ${esc(f.nouvelles)}. Elle a pu bouger, se battre ou fondre depuis.</span>` : '')
       + (f.combat ? `<span class="combat">${MOT_COMBAT[f.combat]}</span>` : '')
       + (surRempart(f) ? `<span>🏰 Sur le rempart${tourTenue(f) ? ' : ' + esc(tourTenue(f).nom) : ''}</span>` : '')
+      + ((f.consigne || f.fiche?.consigne)?.libelle ? `<span title="Personne ne lui a rien ordonné : elle applique sa consigne permanente. Tout ordre la remplace.">📜 Sans ordre : ${esc((f.consigne || f.fiche.consigne).libelle)}</span>` : '')
       + (bord ? `<span>À bord : ${esc(bord)}</span>` : '')
       + (particularites(f) ? `<span>👁️ ${esc(particularites(f))}</span>` : '')
       + (equipDe(f).length ? `<span>${esc(texteEquip(f))}</span>` : porteEngins(f) ? '<span class="note">sans engin de siège</span>' : '')
@@ -410,7 +446,7 @@ async function demarrer() {
   };
   // La bulle d'une bataille (au survol du fanion) : son nom, son chef, ses troupes.
   const bulleBataille = (b) => `<strong>${esc(b.nom)}</strong><span class="type">Bataille${b.siege && etat.sieges[b.siege] ? ' — ' + esc(etat.sieges[b.siege].nom) : ''}</span>`
-    + `<span>Chef : ${esc(b.chef?.nom || '—')}${forces.get(b.chef?.pion) ? ', avec ' + esc(forces.get(b.chef.pion).nom) : ''}</span>`
+    + `<span>${cmdNommes.get(b.id) ? 'Commandant : ' + esc(cmdNommes.get(b.id).nom) + ' <i class="note">(' + esc(cmdNommes.get(b.id).titre) + ')</i>' : 'Chef : ' + esc(b.chef?.nom || '—')}${forces.get(b.chef?.pion) ? ', avec ' + esc(forces.get(b.chef.pion).nom) : ''}</span>`
     + (b.membres || []).map((m) => `<span>· ${esc(m.nom)}${m.detachee ? ' <i class="note">(détachée)</i>' : ''}</span>`).join('')
     + (bataillePour(b.id) && !lectureSeule() ? '<span class="note">Cliquer le fanion : un ordre pour toute la bataille</span>' : '');
   const bulleObs = (o) => `<strong>${esc(o.titre)}</strong><span class="type">Observation — ${esc(o.certitude)}${o.vu_au_tour != null && o.age_heures ? `, vue il y a ${esc(o.age)}` : ''}</span>`
@@ -461,7 +497,10 @@ async function demarrer() {
     const L = T / 2 + 8;
     const rL = (cl) => `<rect class="${cl}" x="${-T / 2 - 5.5}" y="${-T / 2 - 5.5}" width="${T + 11}" height="${T + 11}" rx="6"/>`;
     const lisere = bat ? rL('lisere-fond') + rL('lisere' + (detachee ? ' detachee' : '')) : '';
-    const fanion = bat && bat.chef?.pion === f.id ? `<g class="fanion" transform="translate(${L + 4},10)"><rect class="prise" x="-4" y="-22" width="20" height="26"/><path class="hampe" d="M0 2V-19"/><path class="toile" d="M0-19L14-14.5L0-10Z"/></g>` : '';
+    const nomme = bat ? cmdNommes.get(bat.id) : null;      // un commandant nommé : son écu à la place du fanion (même prise, même clic)
+    const fanion = bat && bat.chef?.pion === f.id ? (nomme
+      ? `<g class="fanion nomme" transform="translate(${L + 4},10)"><rect class="prise" x="-5" y="-25" width="26" height="31"/><image href="${ecuCmd(nomme)}" x="-4" y="-24" width="24" height="28"/></g>`
+      : `<g class="fanion" transform="translate(${L + 4},10)"><rect class="prise" x="-4" y="-22" width="20" height="26"/><path class="hampe" d="M0 2V-19"/><path class="toile" d="M0-19L14-14.5L0-10Z"/></g>`) : '';
     const bord = tr?.etat?.length && tr.pire && !['bon', 'neutre'].includes(tr.pire) && tr.couleur_pire
       ? `<rect x="${-T / 2 - 1.5}" y="${-T / 2 - 1.5}" width="${T + 3}" height="${T + 3}" rx="4" fill="none" stroke="${esc(tr.couleur_pire)}" stroke-width="3"/>` : '';
     // les cavaliers du souverain : un cheval et leur nombre, sur le pion avec lequel il se tient
@@ -537,6 +576,7 @@ async function demarrer() {
     };
     const gPuissance = svg('g', { class: 'puissance' }, carte.gMonde);
     carte.gMonde.insertBefore(gPuissance, carte.gTraces);
+    if (carte.gFosse) carte.gMonde.insertBefore(carte.gFosse, carte.gTraces);      // la Fosse aux Dragons, au-dessus de la teinte des camps
     const peindre = (sources, teintes, classe) => {
       if (!sources.length) return;
       const MARGE = 600;
@@ -729,6 +769,11 @@ async function demarrer() {
   const marquesPostes = [];      // les pions des détachements
   let planChateau = null;
   if (dChateau?.plan?.monde) planChateau = poserChateau({ carte, svg, d: dChateau, Z });
+  // LE VIEUX SEPTUAIRE (donnees/septuaire.json) : un second plan, dessiné comme le château, avec son bouton (touche S)
+  if (!km) lire('/donnees/septuaire.json').then((plan) => {
+    for (const l of plan?.lieux || []) l.point ??= pointLieu(plan, l);
+    poserChateau({ carte, svg, d: { plan, lieux: {}, troupes: [] }, Z, bouton: { id: 'bouton-septuaire', texte: '✶ Septuaire', titre: 'Zoomer sur le vieux septuaire, sur la colline de Visenya (touche S)', touche: 's' } });
+  }).catch(() => {});
   function poserPostes() {
     for (const m of marquesPostes) { aNom.delete(m); carte.retirerMarque(m); }
     marquesPostes.length = 0;
@@ -1093,8 +1138,8 @@ async function demarrer() {
       const f = forces.get(b.chef?.pion);
       if (!f || f.x == null || f.a_bord_de || !f.a_moi) continue;
       const court = String(b.nom || '').replace(/^(Bataille (de |du |des |d')?|Le |La |Les |L')/i, '').slice(0, 14);
-      const m = jeton('cmd-' + b.id, f.x, f.y, 'commandant', '<circle class="tranche" r="11" cy="2"/><circle class="face" r="11"/><circle class="filet" r="8.2"/><path class="hampe" d="M-2.6 5.6V-5.8"/><path class="toile" d="M-2.6-5.8L5.2-3.1L-2.6-0.4Z"/>',
-        () => `<strong>${esc(b.chef?.nom || 'Le commandant')}</strong><span class="type">commande « ${esc(b.nom)} » (${b.membres.length} troupes)</span><span class="note">Il marche avec ${esc(f.nom)}. Cliquer le fanion de cette troupe : un ordre pour toute la bataille.</span>`);
+      const m = jeton('cmd-' + b.id, f.x, f.y, 'commandant', cmdNommes.get(b.id) ? `<circle class="tranche" r="11" cy="2"/><circle class="face" r="11"/><image href="${ecuCmd(cmdNommes.get(b.id))}" x="-7.5" y="-9" width="15" height="17.5"/>` : '<circle class="tranche" r="11" cy="2"/><circle class="face" r="11"/><circle class="filet" r="8.2"/><path class="hampe" d="M-2.6 5.6V-5.8"/><path class="toile" d="M-2.6-5.8L5.2-3.1L-2.6-0.4Z"/>',
+        () => `<strong>${esc(cmdNommes.get(b.id)?.nom || b.chef?.nom || 'Le commandant')}</strong><span class="type">commande « ${esc(b.nom)} » (${b.membres.length} troupes)</span><span class="note">Il marche avec ${esc(f.nom)}. Cliquer le fanion de cette troupe : un ordre pour toute la bataille.</span>`);
       m.el.style.setProperty('--bat', b.teinte);
     }
     // Les cavaliers libres du souverain : de vrais petits pions, rangés contre lui, à sa gauche (ils suivent son pion, même écarté).
@@ -1944,14 +1989,32 @@ async function demarrer() {
   function majEtatTour() {
     const t = etat.tour_etat;
     const ia = (s) => !!t.auto || (partie.mode === 'ia' && s.tenu_par === 'ia');
-    const puces = Object.entries(etat.sieges).map(([id, s]) =>
-      `<li class="${t.rendues[id] ? 'rendu' : ''}">${esc(s.nom)}${ia(s) ? ' (IA)' : ''} : ${t.rendues[id] ? 'tour fini' : 'en cours'}</li>`).join('');
+    // Une médaille par siège : couronne pour un souverain, bannière pour les capitaines ; halo à la couleur du siège.
+    // Trois états : « rendu » (coche), « joue » (l'IA écrit en ce moment, ou l'humain a la main : halo qui bat), « attend ».
+    // Le décalage --t cale l'animation sur l'heure : elle ne repart pas de zéro à chaque rafraîchissement de la liste.
+    const ICONE_SIEGE = {
+      souverain: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5h18l1-10-5.2 4.3L12 5l-4.8 7.8L2 8.5z"/><rect x="3" y="19.6" width="18" height="2" rx=".8"/></svg>',
+      capitaines: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h1.8v19H5z"/><path d="M7.6 4h12.2l-3 4.2 3 4.2H7.6z"/></svg>',
+    };
+    const calage = `--t:-${Date.now() % 2400}ms`, rendusVus = majEtatTour.rendus, rendusNeufs = new Set();
+    const puces = Object.entries(etat.sieges).map(([id, s]) => {
+      const rendu = !!t.rendues[id], auto = ia(s), ecrit = !rendu && (auto ? (t.ia_en_cours || []).includes(id) || (t.en_cours?.quoi === 'ia' && t.en_cours.siege === id) : true);
+      const classe = rendu ? 'rendu' : ecrit ? 'joue' : 'attend';
+      const mot = rendu ? 'tour fini' : ecrit ? (auto ? 'écrit ses ordres' : 'à vous de jouer') : 'en attente';
+      const signe = rendu ? '<svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>' : ecrit ? '<span class="points" aria-hidden="true"><i></i><i></i><i></i></span>' : '<span class="sablier" aria-hidden="true">⧗</span>';
+      const neuf = rendu && rendusVus && !rendusVus.has(id);
+      if (rendu) rendusNeufs.add(id);
+      return `<li class="${classe}${id === siege ? ' moi' : ''}${neuf ? ' neuf' : ''}" style="--c:${esc(s.couleur || '#6b5a4a')};${calage}" title="${esc(s.role || '')}">`
+        + `<span class="medaille">${s.etat_major ? ICONE_SIEGE.capitaines : ICONE_SIEGE.souverain}</span>`
+        + `<span class="qui"><b>${esc(s.nom)}</b><small>${auto ? '<span class="ia">IA</span>' : ''}${mot}</small></span>${signe}</li>`;
+    }).join('');
+    majEtatTour.rendus = rendusNeufs;      // la coche ne se trace qu'une fois, quand le siège vient de rendre
     const noms = (l) => l.map((s) => etat.sieges[s]?.nom || s).join(', ');
     let phrase = '', classe = '';
     if (t.ia_en_cours?.length > 1) { phrase = `Les IA jouent en même temps : ${esc(noms(t.ia_en_cours))}…`; classe = 'actif'; }
     else if (t.en_cours?.quoi === 'ia') { phrase = `L'IA joue ${esc(etat.sieges[t.en_cours.siege]?.nom || '')}…`; classe = 'actif'; }
     else if (t.en_cours?.quoi === 'mj') { const d = t.en_cours.detail_arbitre || t.en_cours.detail; phrase = (d ? `Le MJ résout le tour : ${esc(d)}…` : 'Le MJ résout le tour…') + '<span id="compte-arbitre"></span>'; classe = 'actif'; }      // detail : où en est l'arbitrage par zones (serveur.mjs)
-    else if (t.abandon_en_cours) { phrase = "La retraite générale est sonnée : l'arbitre fait le compte final…"; classe = 'actif'; }
+    else if (t.abandon_en_cours) { phrase = t.arret_table ? "La table arrête la partie : l'arbitre fait le compte final…" : "La retraite générale est sonnée : l'arbitre fait le compte final…"; classe = 'actif'; }
     else if (t.etape === 'finie') { phrase = 'La partie est terminée' + (t.fin?.issue_lue || t.fin?.issue ? ' : ' + esc(t.fin.issue_lue || t.fin.issue) : '') + '. Le compte final est dans le compte rendu.' + (t.palmares ? ` <a class="lien-palmares" href="${esc(t.palmares)}">Voir le palmarès illustré</a>` : t.palmares_en_cours ? ' Le chroniqueur écrit le palmarès…' : ''); classe = 'actif'; }
     else if (t.etape === 'ordres') phrase = `On attend : ${esc(noms(t.attend))}.` + (t.lanceur_actif && Object.entries(etat.sieges).some(([id, s]) => ia(s) && !t.rendues[id]) ? " L'IA adverse prépare ses ordres en même temps." : '');
     else if (t.etape === 'ia') { phrase = "Toutes les feuilles humaines sont rendues : l'IA adverse va jouer."; classe = 'actif'; }
@@ -1963,6 +2026,13 @@ async function demarrer() {
     const auto = !t.lanceur_actif ? '' : t.auto
       ? `<p class="auto-ia actif">▶ Tous les sièges sont joués par l'IA ${t.auto.continu ? 'en continu' : 'pour ce tour'}. <button type="button" data-auto="stop">■ Arrêter</button>${arbitre ? '' : ' <a href="?joueur=arbitre" target="_blank" rel="noopener">Ouvrir la tribune (commentaire)</a>'}</p>`
       : `<p class="auto-ia"><button type="button" data-auto="tour" title="Les trois sièges sont joués par l'IA pour ce tour, puis l'arbitre résout ; ensuite chacun reprend son siège">▶ Jouer ce tour en IA</button> <button type="button" data-auto="continu" title="Tous les tours s'enchaînent en IA jusqu'à ce qu'on arrête">▶▶ Enchaîner</button></p>`;
+    // la pause, depuis la tribune : coupe ou rallume le lancement automatique, quel que soit le mode
+    const occupe = !!t.en_cours || (t.ia_en_cours || []).length > 0;
+    // la fin décidée par la table (tribune seule) : deux clics, puis l'arbitre fait le compte final sans résoudre le tour ouvert
+    const finTable = !arbitre || t.etape === 'finie' || t.abandon_en_cours ? '' : `<p class="fin-table"><button type="button" data-fin-table${t.en_cours?.quoi === 'mj' ? ' disabled' : ''} title="${t.en_cours?.quoi === 'mj' ? "L'arbitre résout le tour : attendez qu'il ait fini" : "Arrête la partie ici : le tour ouvert n'est pas joué, l'arbitre fait le compte final, puis viennent les leçons et le palmarès"}">⏹ Mettre fin à la partie</button></p>`;
+    const pause = (!arbitre || t.etape === 'finie' ? '' : t.lanceur_actif
+      ? `<p class="pause-partie">${Number.isFinite(t.pause_apres_tour) ? `<small>Pause prévue quand l'arbitre aura résolu le tour ${t.pause_apres_tour}.</small> ` : ''}<button type="button" data-lanceur="pause" title="Plus rien ne repart : ce qui tourne déjà (une IA qui écrit, l'arbitre qui résout) va à son terme, puis la partie attend">⏸ Mettre la partie en pause</button></p>`
+      : `<p class="pause-partie en-pause"><strong>⏸ Partie en pause.</strong> ${occupe ? 'Ce qui tournait encore se termine, puis tout attend. ' : ''}<button type="button" data-lanceur="reprise">▶ Reprendre</button> <button type="button" data-lanceur="reprise-tour" title="Rallume la partie jusqu'à ce que l'arbitre ait résolu le tour ouvert, puis elle se remet seule en pause">▶| Reprendre pour 1 tour</button></p>`) + finTable;
     // où en est l'arbitre, étape par étape (tour_etat.progression, serveur.mjs) : une barre et la liste des étapes
     const pr = t.en_cours?.quoi === 'mj' && Array.isArray(t.progression?.etapes) ? t.progression : null, pc = pr ? Math.round(fBarreArbitre(pr) * 1000) / 10 : 0;      // au temps, recalée sur les étapes (fBarreArbitre)
     const barre = !pr ? '' : `<div class="barre-arbitre" role="progressbar" aria-label="Avancement de l'arbitre" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><span style="width:${pc}%"></span></div>${pr.total ? `<p class="compte-items">${pr.faits} sur ${pr.total} réglés</p>` : ''}`
@@ -1976,7 +2046,7 @@ async function demarrer() {
     const armee = Date.now() - prochaineArmee < 6000;
     const prochaine = t.etape !== 'finie' || !t.prochaine || tenuParIA ? ''
       : `<p class="prochaine-partie"><button type="button" class="principal" data-prochaine ${t.prochaine.possible ? '' : 'disabled'} title="Range cette partie dans les archives (avec son palmarès), puis ouvre la composition de la suivante : chacun y choisit son siège et son armée">${armee ? 'Confirmer : ranger cette partie et ouvrir la suivante' : '⚑ Poser la prochaine partie'}</button>${t.prochaine.possible ? '' : ` <small>${esc(t.prochaine.attend || '')}</small>`}</p>`;
-    $('etat-tour').innerHTML = `<ul class="sieges-tour">${puces}</ul><p class="${classe}">${phrase}</p>${barre}${erreur}${auto}${abandon}${prochaine}`;
+    $('etat-tour').innerHTML = `<ul class="sieges-tour">${puces}</ul><p class="${classe}">${phrase}</p>${barre}${erreur}${auto}${pause}${abandon}${prochaine}`;
     majCompteArbitre();
     if (t.etape === 'finie' && t.palmares && !arbitre) ouvrirPalmares(t.palmares);
   }
@@ -2015,12 +2085,27 @@ async function demarrer() {
       setTimeout(guetter, 3000);
       return;
     }
+    const ft = e.target.closest('button[data-fin-table]');
+    if (ft) {      // deux clics : le premier arme, le second arrête la partie
+      if (!ft.dataset.arme) { ft.dataset.arme = '1'; ft.textContent = "Confirmer : la partie s'arrête ici"; setTimeout(() => { if (ft.isConnected) majEtatTour(); }, 6000); return; }
+      ft.disabled = true;
+      try { await envoyer(`/api/fin-partie${location.search}`, 'POST', { confirmer: true }); ft.textContent = 'Fin de partie demandée…'; }
+      catch (err) { ft.disabled = false; ft.textContent = err.message; }
+      return;
+    }
     const ab = e.target.closest('button[data-abandon]');
     if (ab) {      // deux clics : le premier arme, le second sonne la retraite
       if (!ab.dataset.arme) { ab.dataset.arme = '1'; ab.textContent = "Confirmer : la partie s'arrête ici"; setTimeout(() => { if (ab.isConnected) majEtatTour(); }, 6000); return; }
       ab.disabled = true;
       try { await envoyer(`/api/abandon${location.search}`, 'POST', { confirmer: true }); ab.textContent = 'Retraite sonnée…'; }
       catch (err) { ab.disabled = false; ab.textContent = err.message; }
+      return;
+    }
+    const bp = e.target.closest('button[data-lanceur]');
+    if (bp) {
+      bp.disabled = true;
+      try { await envoyer(`/api/partie${location.search}`, 'POST', { lanceur: bp.dataset.lanceur }); location.reload(); }
+      catch (err) { bp.disabled = false; bp.textContent = err.message; }
       return;
     }
     const b = e.target.closest('button[data-auto]');
@@ -2525,16 +2610,21 @@ async function demarrer() {
 
   // ----------------------------------------------------------- arbitre
   if (arbitre) {
+    $('panneau').classList.add('tribune');
     $('redaction').hidden = true;
     $('boutons-rendre').hidden = true;
     $('question').hidden = true;
     $('compteur').textContent = `tour ${partie.tour}`;
-    $('etat-feuille').innerHTML = Object.entries(etat.sieges).map(([j, info]) => {
+    // refait sur place quand une feuille arrive (voir « surveiller », en fin de fichier)
+    var majFeuillesArbitre = () => { $('etat-feuille').innerHTML = Object.entries(etat.sieges).map(([j, info]) => {
       const f = etat.feuilles[j];
-      return `<h3 class="titre-joueur" style="color:${info.couleur}">${esc(info.nom)}</h3>` + (f
-        ? `<p class="etat-allie">Rendue le ${new Date(f.rendu_le).toLocaleString('fr-FR')}${f.rendu_par === 'ia' ? " par l'IA" : ''}</p><ol class="ordres-arbitre" data-siege="${esc(j)}" style="list-style:none;padding:0;display:grid;gap:8px;--moi:${info.couleur}">${f.ordres.map((o, i) => carteOrdre(o, i, { lecture: true })).join('')}</ol>${(f.avertissements || []).map((a) => `<p class="avert">${esc(a)}</p>`).join('')}`
+      // les vols de reconnaissance demandés dans la feuille (serveur.mjs les y inscrit ; leur route est sur la carte, page/vols-tribune.js)
+      const volsF = (f?.vols || []).map((v) => `<p class="etat-allie">🐉 Vol de reconnaissance : ${esc(v.dragon)}, route « ${esc(v.route)} », ${v.altitude === 'bas' ? 'bas' : 'haut'}${/refus/i.test(v.suite || '') ? ' — ' + esc(v.suite) : ''}</p>`).join('');
+      return `<h3 class="titre-joueur" style="color:${info.couleur}">${esc(info.nom)}</h3>` + volsF + (f
+        ? `<p class="etat-allie">${f.provisoire ? `Ordres déjà écrits par ${f.commandants > 1 ? f.commandants + ' commandants' : 'un commandant'} ; la feuille n’est pas encore rendue.` : `Rendue le ${new Date(f.rendu_le).toLocaleString('fr-FR')}${f.rendu_par === 'ia' ? " par l'IA" : ''}`}</p><ol class="ordres-arbitre" data-siege="${esc(j)}" style="list-style:none;padding:0;display:grid;gap:8px;--moi:${info.couleur}">${f.ordres.map((o, i) => carteOrdre(o, i, { lecture: true })).join('')}</ol>${(f.avertissements || []).map((a) => `<p class="avert">${esc(a)}</p>`).join('')}`
         : '<p class="etat-allie">Feuille pas encore rendue.</p>');
-    }).join('');
+    }).join(''); };
+    majFeuillesArbitre();
     $('etat-feuille').addEventListener('click', (e) => {
       const li = e.target.closest('.carte-ordre'), ol = e.target.closest('ol[data-siege]');
       if (li && ol) montrerOrdre(etat.feuilles[ol.dataset.siege].ordres[Number(li.dataset.i)]);
@@ -2564,7 +2654,50 @@ async function demarrer() {
     if (!l.length && destinataire === 'parole') destinataire = 'conseiller';
   }
   // Le destinataire courant se lit avant d'envoyer : couleur du champ, texte d'invite, libellé du bouton.
+  // LA TRIBUNE A DEUX VOIX : le commentateur (le match, pour le public) et l'analyste (les mécaniques du jeu, pour
+  // son auteur). DEUX INTERRUPTEURS : les deux voix, une seule, ou aucune. Le choix vaut pour la prochaine prise de
+  // parole ; le serveur le garde (/api/tribune-mode). Un serveur d'avant (sans « voix_tribune ») ne sait que basculer.
+  var modeTribune = 'commentateur', barreTribune = null, voixTribune = { commentateur: true, analyste: false, coach: false }, tribuneAncienne = false, versTribuneChoisi = false;
+  function majModeTribune(mode, voix) {
+    if (!arbitre) return;
+    tribuneAncienne = !voix;
+    voixTribune = voix ? { commentateur: !!voix.commentateur, analyste: !!voix.analyste, coach: !!voix.coach } : { commentateur: mode !== 'analyste', analyste: mode === 'analyste', coach: false };
+    modeTribune = voixTribune.analyste && !voixTribune.commentateur ? 'analyste' : 'commentateur';
+    if (!barreTribune) {
+      barreTribune = document.createElement('div');
+      barreTribune.id = 'mode-tribune'; barreTribune.setAttribute('role', 'group'); barreTribune.setAttribute('aria-label', 'La voix de la tribune');
+      barreTribune.innerHTML = '<button type="button" data-mode="commentateur" title="Il raconte le match : ce qui se joue, les pronostics, les paris">🎙 Commentateur</button><button type="button" data-mode="coach" title="Il décortique chaque ordre et chaque lettre des IA : ce que le chef savait, ce qu’on lui demande, ses outils, et quoi changer pour qu’il joue mieux">🎓 Coach</button><button type="button" data-mode="analyste" title="Il démonte les mécaniques du jeu : résolutions, barème, qui savait quoi, et ce qu’il faudrait changer">🔧 Analyste</button>';
+      barreTribune.addEventListener('click', async (e) => {
+        const b = e.target.closest('button[data-mode]'); if (!b) return;
+        const k = b.dataset.mode, actif = !voixTribune[k];
+        if (tribuneAncienne && !actif) { avis('Ce serveur ne sait encore que basculer d’une voix à l’autre : relancez-le pour pouvoir les rendre actives ou inactives toutes les deux.'); return; }
+        try {
+          const r = await envoyer(api('tribune-mode'), 'POST', { voix: k, actif, mode: k }); majModeTribune(r.mode || k, r.voix);
+          const c = voixTribune.commentateur, a = voixTribune.analyste;
+          if (voixTribune.coach || k === 'coach') { const noms = [c && 'le commentateur', voixTribune.coach && 'le coach', a && 'l’analyste'].filter(Boolean); avis(noms.length ? 'Voix actives dès la prochaine prise de parole : ' + noms.join(', puis ') + '.' + (k === 'coach' && voixTribune.coach ? ' Le coach décortique les ordres et les lettres des IA et propose quoi changer.' : '') : 'Aucune voix active : la tribune se tait d’un tour à l’autre. Vos messages partent toujours à qui vous choisissez dans la liste.'); }
+          else avis(c && a ? 'Les deux voix : dès la prochaine prise de parole, le commentateur raconte le match, puis l’analyste démonte les mécaniques.' : a ? 'Analyste seul : dès la prochaine prise de parole, la tribune démonte les mécaniques du jeu.' : c ? 'Commentateur seul : dès la prochaine prise de parole, la tribune raconte le match.' : 'Les deux voix sont inactives : la tribune se tait d’un tour à l’autre. Vos messages partent toujours à qui vous choisissez dans la liste.');
+        }
+        catch (err) { $('etat-fil').textContent = err.message || String(err); }
+      });
+      $('question').before(barreTribune);
+      const choixT = document.createElement('label');
+      choixT.id = 'vers-tribune';
+      choixT.innerHTML = 'Envoyer à <select id="choix-tribune" aria-label="À qui part votre message"><option value="commentateur">🎙 Commentateur</option><option value="coach">🎓 Coach</option><option value="analyste">🔧 Analyste</option><option value="deux">Commentateur et analyste</option><option value="tous">Les trois</option></select>';
+      $('question').prepend(choixT);
+      $('choix-tribune').addEventListener('change', () => { versTribuneChoisi = true; majDestinataire(); });
+    }
+    // tant que vous n'avez rien choisi dans la liste, elle suit les voix actives
+    if (!versTribuneChoisi && $('choix-tribune')) $('choix-tribune').value = 'commentateur';      // par défaut on parle au commentateur, quelles que soient les voix allumées
+    for (const b of barreTribune.querySelectorAll('button')) b.setAttribute('aria-pressed', String(!!voixTribune[b.dataset.mode]));
+    majDestinataire();
+  }
   function majDestinataire() {
+    if (arbitre) {
+      const vers = $('choix-tribune')?.value || (voixTribune.commentateur && voixTribune.analyste ? 'deux' : modeTribune), an = vers === 'analyste', co = vers === 'coach', deux = vers === 'deux' || vers === 'tous';
+      $('texte-question').placeholder = vers === 'tous' ? 'Aux trois voix : « pourquoi Otto dégarnit-il la porte du Roi ? »' : deux ? 'Aux deux voix : « pourquoi Otto dégarnit-il la porte du Roi ? »' : co ? 'Au coach : « que manquait-il à cette lettre pour être exécutée ? »' : an ? 'À l’analyste : « pourquoi le commandant de la porte n’a-t-il rien su ? »' : 'Au commentateur : « pourquoi Otto dégarnit-il la porte du Roi ? »';
+      $('question').querySelector('button[type=submit]').textContent = vers === 'tous' ? 'Demander aux trois' : deux ? 'Demander aux deux' : co ? 'Demander au coach' : an ? 'Demander à l’analyste' : 'Demander au commentateur';
+      return;
+    }
     const versParole = destinataire === 'parole', nomP = versParole ? (voix.interlocuteurs || []).find((q) => q.id === $('choix-interlocuteur').value)?.nom || 'ce personnage' : '';
     const versConseil = conseillerOffert && destinataire === 'conseiller';
     for (const r of choix.querySelectorAll('input')) r.checked = r.value === destinataire;
@@ -2795,7 +2928,7 @@ async function demarrer() {
   const horsBataille = cfg.genre_fond === 'theatre';
   const presentable = (m) => !!m && !(horsBataille && etat.bataille_en_cours) && (m.de === 'conseiller' || m.de === 'commentateur' || (m.de === 'mj' && (m.gestes?.length > 0 || m.depeche)));
   function texteAvecGestes(m) {
-    const gras = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    const gras = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(«"'’])\*([^*\s][^*]*?)\*(?=[\s.,;:!?»)"'’]|$)/g, '$1<i>$2</i>');      // gras, puis italique
     if (!m.gestes?.length) return gras(m.texte).replace(/\s*\[\d+\]/g, '');
     const connus = new Set(m.gestes.map((g) => g.n));
     return String(m.texte).split(/(?<=[.!?…»:;])\s+|\n+/).map((ph) => {
@@ -2839,11 +2972,67 @@ async function demarrer() {
     $('redaction').before(dd); dd.append($('redaction'));
     const hf = $('feuille').querySelector('h2'); if (hf?.firstChild) hf.firstChild.textContent = 'Ordres directs ';
   }
+  // L'image du tour (le commentateur en décrit une après chaque résolution, outils/image-tour.mjs) : une vignette dans
+  // le fil, et une grande bulle sur la carte quand ses commentaires ont fini de se dérouler. Un clic l'agrandit.
+  function htmlParisDuMessage(m) {
+    const p = m.paris; if (!arbitre || !p) return '';
+    const sg = (n) => (n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0');
+    const L = [];
+    for (const t of p.tranches || []) L.push(`<li class="${esc(t.etat)}"><b>${t.etat === 'gagne' ? '✓ Arrivé' : t.etat === 'perdu' ? '✕ Manqué' : 'Annulé'}</b> ${esc(t.enonce)}${t.etat === 'annule' || t.gain_commentateur == null ? '' : ` <small>lui ${sg(t.gain_commentateur)} · vous ${sg(t.gain_spectateur)}</small>`}</li>`);
+    for (const r of p.reponses || []) L.push(`<li class="releve"><b>Il relève votre pari</b> ${esc(r.enonce)} <small>${r.avis === 'oui' ? '✓ avec vous' : '✕ contre vous'}, mise ${esc(r.mise)}</small></li>`);
+    for (const n of p.poses || []) L.push(`<li class="pose"><b>Nouveau pari</b> ${esc(n.enonce)} <small>mise ${esc(n.mise ?? '?')}${n.chances ? ', ' + esc(n.chances) + ' %' : ''} · ${n.echeance_tour == null ? 'fin de la partie' : 'fin du tour ' + esc(n.echeance_tour)}</small></li>`);
+    return L.length ? `<ul class="paris-du-message" title="Les paris sont au menu de droite : c'est là que vous misez">${L.join('')}</ul>` : '';
+  }
+  function htmlImageTour(m) {
+    if (!m.image?.url) return '';
+    return `<button type="button" class="vignette-tour" data-image-tour="${esc(m.quand)}" title="Revoir l'image du tour ${esc(m.tour)}"><img src="${esc(m.image.url)}" alt="" loading="lazy"><span>${esc(m.image.legende || '')}</span></button>`;
+  }
+  let bulleImage = null;
+  function fermerImageTour() { bulleImage?.remove(); bulleImage = null; }
+  function montrerImageTour(m) {
+    if (!m?.image?.url) return;
+    fermerImageTour();
+    bulleImage = document.createElement('figure');
+    bulleImage.id = 'image-tour'; bulleImage.tabIndex = 0; bulleImage.setAttribute('role', 'button');
+    bulleImage.innerHTML = `<img src="${esc(m.image.url)}" alt=""><figcaption><strong>L'image du tour ${esc(m.tour)}</strong>${esc(m.image.legende || '')}<small>Cliquez pour agrandir · Échap pour fermer</small></figcaption><button type="button" class="fermer" aria-label="Fermer l'image">✕</button>`;
+    bulleImage.addEventListener('click', (e) => { if (e.target.closest('.fermer') || bulleImage.classList.contains('plein')) fermerImageTour(); else bulleImage.classList.add('plein'); });
+    bulleImage.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bulleImage.click(); } });
+    $('zone-carte').append(bulleImage);
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bulleImage) { e.stopPropagation(); fermerImageTour(); } }, true);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest?.('[data-image-tour]'); if (!b) return;
+    e.stopPropagation();
+    montrerImageTour(dernierFil.find((m) => m.quand === b.dataset.imageTour));
+  }, true);
+  // La frise des images (tribune) : toutes les images de la partie au menu de droite, la plus récente en haut.
+  let friseVue = '';
+  function dessinerFrise() {
+    if (!arbitre) return;
+    const images = dernierFil.filter((m) => m.image?.url).reverse(), cle = images.map((m) => m.quand).join('|');
+    let s = $('frise-images');
+    if (!s) { s = document.createElement('section'); s.id = 'frise-images'; $('panneau').append(s); }
+    s.hidden = !images.length;
+    if (cle === friseVue) return; friseVue = cle;
+    s.innerHTML = `<h2>La partie en images <span class="compteur">${images.length}</span></h2><ol>${images.map((m) => `<li><span class="jalon">Tour ${esc(m.tour)}</span><button type="button" data-image-tour="${esc(m.quand)}" title="Voir l'image du tour ${esc(m.tour)} en grand"><img src="${esc(m.image.url)}" alt="" loading="lazy"><span>${esc(m.image.legende || '')}</span></button></li>`).join('')}</ol>`;
+  }
+  // LES POUCES (tribune) : le spectateur lève ou baisse le pouce sur un commentaire — sur chaque
+  // bulle (passage) du déroulé, pas sur la prise de parole entière. Ils vont au serveur (/api/pouces), qui les redit au commentateur.
+  const pouceDe = (m, passage) => (passage == null ? m.pouces?.tout : m.pouces?.passages?.[passage]) || null;
+  const boutonsPouces = (m, passage) => ['haut', 'bas'].map((a) => `<button type="button" class="pouce ${a}" data-pouce="${a}" aria-pressed="${pouceDe(m, passage) === a}" title="${a === 'haut' ? 'Ça marche : il en fera davantage' : 'Ça tombe à plat : il fera autrement'}" aria-label="${a === 'haut' ? 'Pouce levé' : 'Pouce baissé'}">${a === 'haut' ? '👍' : '👎'}</button>`).join('');
+  async function donnerPouce(m, passage, avis, extrait = '') {
+    const nouveau = pouceDe(m, passage) === avis ? null : avis;
+    const r = await envoyer(api('pouces'), 'POST', { quand: m.quand, passage, avis: nouveau, extrait });
+    m.pouces = r.pouces;
+    for (const autre of dernierFil) if (autre !== m && autre.quand === m.quand && autre.de === 'commentateur') autre.pouces = r.pouces;
+    return nouveau;
+  }
   function dessinerFil() {
+    dessinerFrise();
     const liste = dernierFil, vivantes = propositionsVivantes();
     $('messages').innerHTML = liste.length ? liste.map((m) => {
       const conseil = m.fil === 'conseiller';
-      const qui = m.de === 'cavalier' ? (rapCav?.quiFil(m) || 'Un cavalier') : m.de === 'parole' ? `${m.nom}${m.a ? ' → ' + m.a : ''}, de vive voix` : m.parole ? `${etat.sieges[m.de]?.nom || m.de}${m.au_nom_de ? ' (' + m.au_nom_de + ')' : ''} → ${m.vers?.nom || '?'}, de vive voix` : m.de === 'mj' ? (m.compte_rendu ? `L'arbitre — compte rendu du tour ${m.tour}` : m.depeche ? `L'arbitre — tour ${m.tour}${m.zone ? ' — ' + m.zone : ''}` : "L'arbitre") : m.de === 'commentateur' ? `Le commentateur — ${m.moment === 'avant' ? 'avant' : 'après'} le tour ${m.tour}` : m.de === 'conseiller' ? 'Le chef des armées' : m.de === 'table' ? 'La table'
+      const qui = m.de === 'cavalier' ? (rapCav?.quiFil(m) || 'Un cavalier') : m.de === 'parole' ? `${m.nom}${m.a ? ' → ' + m.a : ''}, de vive voix` : m.parole ? `${etat.sieges[m.de]?.nom || m.de}${m.au_nom_de ? ' (' + m.au_nom_de + ')' : ''} → ${m.vers?.nom || '?'}, de vive voix` : m.de === 'mj' ? (m.compte_rendu ? `L'arbitre — compte rendu du tour ${m.tour}` : m.depeche ? `L'arbitre — tour ${m.tour}${m.zone ? ' — ' + m.zone : ''}` : "L'arbitre") + (m.pour_camp ? `, aux ${m.pour_camp}` : '') : m.de === 'public' ? 'Vous → ' + ({ coach: 'le coach', analyste: 'l’analyste', deux: 'le commentateur et l’analyste', tous: 'les trois voix', commentateur: 'le commentateur' }[m.vers] || 'la tribune') : m.de === 'commentateur' ? (m.moment === 'question' ? (m.mode === 'analyste' ? 'L’analyste' : m.mode === 'coach' ? 'Le coach' : 'Le commentateur') : `${m.mode === 'analyste' ? 'L’analyste' : m.mode === 'coach' ? 'Le coach' : 'Le commentateur'} — ${m.moment === 'avant' ? 'avant' : 'après'} le tour ${m.tour}`) : m.de === 'conseiller' ? 'Le chef des armées' : m.de === 'table' ? 'La table'
         : (etat.sieges[m.de]?.nom || m.de) + (conseil ? ' → le chef des armées' : " → l'arbitre");
       const classe = m.de === 'cavalier' ? 'du-cavalier' : m.de === 'parole' ? 'de-personnage' + (m.silence ? ' silence' : '') : m.parole ? 'de-moi vers-parole' : m.de === 'mj' ? (m.compte_rendu ? 'compte-rendu de-arbitre' : 'de-arbitre') : m.de === 'commentateur' ? 'du-commentateur' : m.de === 'conseiller' ? 'du-conseiller' : m.de === 'table' ? 'de-table' : 'de-moi ' + (conseil ? 'vers-conseiller' : 'vers-arbitre');
       const ajoutees = m.carte?.ajouter || [];
@@ -2852,9 +3041,9 @@ async function demarrer() {
         + (encore.length > 1 && !lectureSeule() ? '<span class="actions tout"><button type="button" class="oui" data-prop="tout-valider">✓ Tout valider</button><button type="button" class="non" data-prop="tout-supprimer">✕ Tout supprimer</button></span>' : '') + '</div>' : '';
       const retraits = m.carte?.retirer?.length ? `<span class="retraits">Retiré de la carte : ${esc(m.carte.retirer.join(', '))}</span>` : '';
       const designe = m.surbrillance?.length ? `<span class="designe" title="Cliquez pour rallumer sur la carte">${m.de === 'conseiller' ? '📍' : '👉'} ${m.surbrillance.filter((e) => e.nom).slice(0, 5).map((e) => `<b class="ton-${esc(e.ton)}">${esc(e.nom)}</b>`).join(' · ')}</span>` : '';
-      return `<li class="${classe}${presentable(m) || m.surbrillance?.length ? ' rallumable' : ''}" data-quand="${esc(m.quand)}"><span class="qui">${esc(qui)}</span>${htmlEtatPlan(m.de === 'conseiller' ? m.plan_etat : null, true)}${m.de === 'cavalier' && rapCav ? rapCav.htmlFil(m) : presentable(m) ? texteAvecGestes(m) : esc(m.texte).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}${designe}${retraits}${props}${htmlPlans(m)}${msgCmd?.resume(m) || ''}</li>`;
+      return `<li class="${classe}${presentable(m) || m.surbrillance?.length ? ' rallumable' : ''}" data-quand="${esc(m.quand)}"><span class="qui">${esc(qui)}</span>${htmlEtatPlan(m.de === 'conseiller' ? m.plan_etat : null, true)}${m.de === 'cavalier' && rapCav ? rapCav.htmlFil(m) : presentable(m) ? texteAvecGestes(m) : esc(m.texte).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}${designe}${retraits}${props}${htmlPlans(m)}${msgCmd?.resume(m) || ''}${htmlParisDuMessage(m)}${htmlImageTour(m)}</li>`;
     }).join('') : "<li class=\"vide\">Rien encore. L'arbitre y rend ses comptes rendus et répond aux questions ; le chef des armées y répond à vos consignes, inscrit ses ordres dans la feuille, et ce qu'il désigne s'allume sur la carte.</li>";
-    if (arbitre && !liste.length) $('messages').innerHTML = "<li class=\"vide\">La tribune : le commentateur y parle quand une partie se joue « tout en IA ». Il voit les deux camps ; on ne l'entend qu'ici.</li>";
+    if (arbitre && !liste.length) $('messages').innerHTML = "<li class=\"vide\">La tribune : les comptes rendus de l'arbitre aux deux camps, et le commentateur, qui parle quand une partie se joue « tout en IA » et répond quand on lui écrit. On ne voit tout cela qu'ici.</li>";
   }
 
   // ---------------------------------------------------------------- le plan de campagne
@@ -3192,11 +3381,11 @@ async function demarrer() {
     for (const [m, segs] of lots) for (const seg of segs) {
       const moi = !presentable(m), i = rang++;
       const el = document.createElement('div');
-      el.className = `parole${moi ? ' de-moi' : ''}${m.de === 'mj' ? ' de-arbitre' : m.de === 'commentateur' ? ' de-commentateur' : ''}${anime ? ' arrive' : ''}`;
+      el.className = `parole${moi ? ' de-moi' : ''}${m.de === 'mj' ? ' de-arbitre' : m.de === 'commentateur' ? ' de-commentateur' + (m.mode === 'analyste' ? ' de-analyste' : m.mode === 'coach' ? ' de-coach' : '') : ''}${anime ? ' arrive' : ''}`;
       if (anime) el.style.animationDelay = (i * 0.55).toFixed(2) + 's';
       el.dataset.gestes = seg.ns.join(',');
       const dit = seg.phrases.map((ph) => {
-        const h = esc(ph).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\s*\[\d+\]/g, '');
+        const h = esc(ph).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(«"'’])\*([^*\s][^*]*?)\*(?=[\s.,;:!?»)"'’]|$)/g, '$1<i>$2</i>').replace(/\s*\[\d+\]/g, '');
         return /^#+\s/.test(h) ? `<b class="titre">${h.replace(/^#+\s*/, '')}</b>` : /^\s*[-*]\s/.test(h) ? `<span class="puce">• ${h.replace(/^\s*[-*]\s*/, '')}</span>` : h;
       }).join(' ');
       el.innerHTML = `<span class="rang">${moi ? 'vous' : i + 1}</span><div class="dit">${dit}</div>`
@@ -3269,22 +3458,77 @@ async function demarrer() {
     const pied = Object.assign(document.createElement('div'), { className: 'pied commandes' });
     pied.innerHTML = `${dit}<span class="compte">${i + 1} / ${paroles.length}</span>
       <button type="button" data-d="avant" ${i ? '' : 'disabled'} title="Passage précédent (←)" aria-label="Passage précédent">←</button>
-      ${deroule.message.de === 'mj' ? '<button type="button" data-d="dire" title="Poser une question à l\'arbitre sur ce passage, à la voix ou au clavier" aria-label="Poser une question à l\'arbitre sur ce passage">🎙</button>' : lectureSeule() && !verrou ? '' : `<button type="button" class="oui" data-d="oui" title="D'accord (↑)" aria-label="D'accord">✓</button>
+      ${deroule.message.de === 'mj' ? '<button type="button" data-d="dire" title="Poser une question à l\'arbitre sur ce passage, à la voix ou au clavier" aria-label="Poser une question à l\'arbitre sur ce passage">🎙</button>' : arbitre && deroule.message.de === 'commentateur' ? boutonsPouces(deroule.message, i) + '<button type="button" data-d="repondre" title="Répondre au commentateur sur ce passage, à la voix ou au clavier" aria-label="Répondre au commentateur sur ce passage">🎙</button>' + (deroule.message.mode === 'analyste' || deroule.message.mode === 'coach' ? '<button type="button" data-d="copier" title="Copier cette bulle dans le presse-papiers" aria-label="Copier cette bulle">📋</button>' : '') : lectureSeule() && !verrou ? '' : `<button type="button" class="oui" data-d="oui" title="D'accord (↑)" aria-label="D'accord">✓</button>
       <button type="button" class="non" data-d="non" title="Non (↓)" aria-label="Non">✗</button>
       <button type="button" data-d="dire" title="Répondre à ce passage, à la voix ou au clavier" aria-label="Répondre à ce passage">🎙</button>`}
       <button type="button" class="suite" data-d="apres" title="${fin ? (n ? 'Terminer et envoyer mes réponses' : 'Terminer') : 'Passer à la suite (→)'}">${fin ? (n ? `Envoyer (${n})` : 'Fin') : '→'}</button>`;
     p.el.append(pied);
     p.el.querySelector('.aide-touches')?.remove();
-    p.el.insertAdjacentHTML('beforeend', `<div class="aide-touches">${deroule.message.de === 'commentateur' ? 'En direct de la tribune · ← → passer · Échap quitter' : deroule.message.de === 'mj' ? "L'arbitre présente le tour · ← → passer · Échap quitter" : '← → ou Entrée passer · ↑ d’accord · ↓ non · Espace micro · Échap quitter'}</div>`);
+    p.el.insertAdjacentHTML('beforeend', `<div class="aide-touches">${deroule.message.de === 'commentateur' ? (arbitre ? (deroule.message.mode === 'analyste' || deroule.message.mode === 'coach' ? (deroule.message.mode === 'coach' ? 'Le coach' : 'L’analyste') + ' · ← → passer · ↑ 👍 · ↓ 👎 · 🎙 répondre · 📋 copier · Échap quitter' : 'En direct de la tribune · ← → passer · ↑ 👍 · ↓ 👎 · 🎙 répondre · Échap quitter') : 'En direct de la tribune · ← → passer · Échap quitter') : deroule.message.de === 'mj' ? "L'arbitre présente le tour · ← → passer · Échap quitter" : '← → ou Entrée passer · ↑ d’accord · ↓ non · Espace micro · Échap quitter'}</div>`);
     if (seg.reponse) p.el.querySelector('.aide-touches').textContent = '↑ ✓ envoyer cette réponse au commandant · ↓ ✗ ne rien répondre · Espace 🎙 la réécrire · ← → passer';
     pied.addEventListener('click', (e) => {
+      const pouce = e.target.closest('button[data-pouce]');
+      if (pouce) return pouceAuPassage(i, pouce.dataset.pouce);
       const d = e.target.closest('button')?.dataset.d;
       if (d === 'avant') montrerPassage(i - 1);
       else if (d === 'apres') montrerPassage(i + 1);
       else if (d === 'oui' || d === 'non') { deroule.reactions.set(i, { ...(deroule.reactions.get(i) || {}), avis: d }); montrerPassage(i + 1 < paroles.length ? i + 1 : i); }
       else if (d === 'dire') direAuPassage(i);
+      else if (d === 'repondre') repondreAuCommentateur(i);
+      else if (d === 'copier') copierAnalyse(e.target.closest('button'));
     });
     placerParoles(); setTimeout(placerParoles, 480);
+  }
+  // LA BULLE EN COURS dans le presse-papiers (le passage affiché seul, sans les renvois [n]), pour la coller ailleurs.
+  async function copierAnalyse(bouton) {
+    if (!deroule) return;
+    const m = deroule.message, seg = paroles[deroule.i]?.seg, rang = seg && paroles.length > 1 ? ` (${deroule.i + 1}/${paroles.length})` : '';
+    const t = String(seg ? seg.phrases.join(' ') : m.texte || '').replace(/\s*\[\d+\]/g, '').replace(/[ \t]+\n/g, '\n').trim();
+    const entete = `${m.mode === 'coach' ? 'Coach' : 'Analyste'} — ${m.moment === 'question' ? 'réponse' : m.moment === 'avant' ? 'avant' : 'après'}${m.moment === 'question' ? '' : ' le'} tour ${m.tour}${rang}\n`;
+    let ok = false;
+    try { await navigator.clipboard.writeText(entete + t); ok = true; }
+    catch {      // presse-papiers refusé (page sans focus, navigateur ancien) : le vieux moyen
+      const z = Object.assign(document.createElement('textarea'), { value: entete + t });
+      z.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.append(z); z.select();
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      z.remove();
+    }
+    if (bouton) { bouton.textContent = ok ? '✓' : '✗'; setTimeout(() => { bouton.textContent = '📋'; }, 1400); }
+    avis(ok ? 'Bulle copiée.' : 'Copie refusée par le navigateur.', !ok);
+  }
+  // LA TRIBUNE répond au commentateur sur le passage courant : un champ dans la bulle, la dictée ouverte d'office,
+  // et la réponse part tout de suite (il y répond dans son fil), avec le passage cité pour qu'il sache de quoi on parle.
+  function repondreAuCommentateur(i) {
+    const p = paroles[i]; if (!p || !deroule || deroule.message.de !== 'commentateur') return;
+    const pied = p.el.querySelector('.pied');
+    // la réponse va à la voix qui a parlé dans cette bulle : le coach, l'analyste ou le commentateur
+    const voixBulle = deroule.message.mode === 'coach' ? 'coach' : deroule.message.mode === 'analyste' ? 'analyste' : 'commentateur', aQui = voixBulle === 'coach' ? 'au coach' : voixBulle === 'analyste' ? 'à l’analyste' : 'au commentateur';
+    pied.innerHTML = '<textarea rows="2" placeholder="Votre réponse ' + aQui + '… (Entrée pour l’envoyer)" aria-label="Votre réponse ' + aQui + '"></textarea><button type="button" class="envoyer">Envoyer</button><button type="button" data-d="retour">Annuler</button>';
+    const zone = pied.querySelector('textarea'), bouton = pied.querySelector('.envoyer');
+    const partir = async () => {
+      const t = zone.value.trim(); if (!t) return montrerPassage(i);
+      const extrait = p.seg.phrases.join(' ').replace(/\s*\[\d+\]/g, '');
+      bouton.disabled = true;
+      try {
+        await envoyer(api('chat'), 'POST', { texte: `Sur ton passage « ${extrait.length > 160 ? extrait.slice(0, 159) + '…' : extrait} » : ${t}`, a: voixBulle });
+        avis('Envoyé ' + aQui + ' : il répond dans son fil.');
+        if (deroule) montrerPassage(i);
+      } catch (err) { bouton.disabled = false; $('etat-fil').textContent = err.message || String(err); avis(err.message || String(err), true); }
+    };
+    bouton.addEventListener('click', (e) => { e.stopPropagation(); partir(); });
+    pied.querySelector('[data-d=retour]').addEventListener('click', (e) => { e.stopPropagation(); montrerPassage(i); });
+    zone.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); partir(); } else if (e.key === 'Escape') { e.preventDefault(); montrerPassage(i); } e.stopPropagation(); });
+    zone.focus(); placerParoles();
+    setTimeout(() => { p.el.querySelector('.voix-micro')?.click(); placerParoles(); }, 120);
+  }
+  // un pouce sur le passage courant du commentateur : il reste affiché, la lecture continue
+  async function pouceAuPassage(i, avis) {
+    if (!deroule || deroule.message.de !== 'commentateur') return;
+    const m = deroule.message, p = paroles[i]; if (!p) return;
+    try {
+      await donnerPouce(m, i, avis, p.seg.phrases.join(' '));
+      for (const x of p.el.querySelectorAll('button[data-pouce]')) x.setAttribute('aria-pressed', String(pouceDe(m, i) === x.dataset.pouce));
+    } catch (err) { $('etat-fil').textContent = err.message; }
   }
   function direAuPassage(i) {
     const p = paroles[i], pied = p.el.querySelector('.pied');
@@ -3322,6 +3566,7 @@ async function demarrer() {
       catch (err) { $('etat-fil').textContent = err.message; }
     }
     const suivant = envoyerReponses ? fileDeroules.shift() : (fileDeroules.length = 0, null);      // Échap vide la file
+    if (envoyerReponses && message.image) montrerImageTour(message);      // ses commentaires sont dits : l'image du tour
     if (suivant) return allumer(suivant, undefined);
     allumer(message, 'garder');
     if (!km && planChateau?.cadre && (postesDe.size > 0 || auChateau(pointsDe(message), 0.6))) glisserVers(planChateau.cadre[0] - 20, planChateau.cadre[1] - 20, planChateau.cadre[2] + 20, planChateau.cadre[3] + 20, true);      // des troupes sont postées au donjon : la présentation finie, on reste sur le château
@@ -3336,6 +3581,7 @@ async function demarrer() {
     const agir = (f) => { e.preventDefault(); e.stopPropagation(); if (champ) e.target.blur(); f(); };
     if (e.key === 'ArrowRight' || (e.key === 'Enter' && !champ)) agir(() => montrerPassage(i + 1));
     else if (e.key === 'ArrowLeft') agir(() => montrerPassage(i - 1));
+    else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && arbitre && deroule.message.de === 'commentateur') agir(() => pouceAuPassage(i, e.key === 'ArrowUp' ? 'haut' : 'bas'));
     else if (e.key === 'ArrowUp' && peutReagir) agir(() => { deroule.reactions.set(i, { ...(deroule.reactions.get(i) || {}), avis: 'oui' }); montrerPassage(i + 1 < paroles.length ? i + 1 : i); });
     else if (e.key === 'ArrowDown' && peutReagir) agir(() => { deroule.reactions.set(i, { ...(deroule.reactions.get(i) || {}), avis: 'non' }); montrerPassage(i + 1 < paroles.length ? i + 1 : i); });
     else if (e.key === 'Escape') agir(() => { $('etat-fil').textContent = "Déroulé quitté : rien n'a été envoyé."; finirDeroule(false); });
@@ -3635,10 +3881,106 @@ async function demarrer() {
     const d = dernierDuConseiller(); if (d && d !== messageAllume) allumer(d, false);
   });
 
+  // Les paris de la tribune (outils/paris.mjs) : le commentateur et le spectateur parient l'un contre l'autre pour des
+  // pièces. Chacun a sa bourse, mise ce qu'il veut, et la cote paie mieux le côté le moins probable.
+  let parisVus = '', tranchesOuverts = true;
+  const panneauParis = arbitre ? document.createElement('section') : null;
+  const PIECE = '<svg class="piece" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#d9a521" stroke="#8a6208" stroke-width="1.4"/><circle cx="10" cy="10" r="6.3" fill="none" stroke="#8a6208" stroke-width=".8" stroke-dasharray="1.2 1.1"/><path d="M6.2 13.2c1.2-.2 1.9-1 2.1-2.2l-1.9-.6 2.2-.9c.3-1.6 1.5-2.7 3.3-2.9l-.7 1.2 1.9-.3-1 1.3 1.5.6-1.6.6c0 1.9-1.4 3.4-3.4 3.6z" fill="#8a6208"/></svg>';
+  if (panneauParis) {
+    panneauParis.id = 'paris'; panneauParis.hidden = true;
+    ($('section-tour') || $('messages')).after(panneauParis);
+    const poster = async (corps) => {
+      try { parisVus = ''; dessinerParis(await envoyer(api('paris'), 'POST', corps), true); }
+      catch (err) { const z = panneauParis.querySelector('.erreur-pari'); if (z) z.textContent = err.message; else $('etat-fil').textContent = err.message; }
+    };
+    panneauParis.addEventListener('toggle', (e) => { if (e.target.matches('details')) tranchesOuverts = e.target.open; }, true);
+    panneauParis.addEventListener('change', (e) => {
+      const z = e.target.closest('textarea[data-pari-justif]'); if (z) return poster({ id: z.dataset.pariJustif, justification: z.value.trim() });
+      const m = e.target.closest('input[data-pari-mise]'); if (m && m.dataset.engagee === 'oui') return poster({ id: m.dataset.pariMise, mise: Number(m.value) });
+    });
+    panneauParis.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-pari]');
+      if (b) { const m = panneauParis.querySelector('input[data-pari-mise="' + b.dataset.pari + '"]'); return poster({ id: b.dataset.pari, avis: b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.avis, mise: Number(m?.value) || undefined }); }
+      const r = e.target.closest('button[data-pari-retirer]'); if (r) return poster({ id: r.dataset.pariRetirer, retirer: true });
+    });
+    panneauParis.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = e.target.closest('form.mon-pari'); if (!f) return;
+      poster({ nouveau: { enonce: f.elements.enonce.value.trim(), echeance_tour: f.elements.echeance.value.trim() === '' ? null : Number(f.elements.echeance.value), mise: Number(f.elements.mise.value), justification: f.elements.raison.value.trim() } });
+    });
+  }
+  function dessinerParis(P, force = false) {
+    if (!panneauParis || !P?.paris) return;
+    const cle = JSON.stringify(P); if (cle === parisVus) return;
+    // on ne redessine pas le panneau sous les doigts de quelqu'un qui écrit
+    const a = document.activeElement;
+    if (!force && parisVus && panneauParis.contains(a) && a.matches('textarea, input') && a.value !== a.defaultValue) return;
+    parisVus = cle;
+    panneauParis.hidden = false;
+    const s = P.scores, tour = Number(P.tour) || 0, libre = s.spectateur.libre;
+    const enCours = P.paris.filter((p) => p.etat === 'en cours'), finis = P.paris.filter((p) => p.etat !== 'en cours').reverse();
+    const sg = (n) => (n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0');
+    const fois = (r) => '×' + (Math.round(r * 100) / 100).toLocaleString('fr-FR');
+    const cote = (p) => (p.chances ? `<span class="cote" title="Qui gagne sur le côté le moins probable touche davantage">Il lui donne <b>${esc(p.chances)} %</b> · ✓ rapporte ${fois(p.rapporte_oui)} · ✕ rapporte ${fois(p.rapporte_non)}</span>` : '');
+    const espoir = (p) => (p.avis && p.mise ? `<small class="espoir">Vous jouez ${esc(p.mise)} ${PIECE} sur ${p.avis === 'oui' ? '✓' : '✕'} : ${sg(Math.max(1, Math.round(p.mise * (p.avis === 'oui' ? p.rapporte_oui : p.rapporte_non))))} si vous avez raison, ${sg(-p.mise)} sinon</small>` : '');
+    const champMise = (p) => `<label class="mise">Mise <input type="number" min="1" max="${Math.max(1, libre + (p.mise || 0))}" step="1" value="${esc(p.mise || P.mise_defaut || 5)}" data-pari-mise="${esc(p.id)}" data-engagee="${p.avis ? 'oui' : 'non'}" aria-label="Votre mise, en pièces">${PIECE}</label>`;
+    const justif = (p) => `<textarea class="justif" data-pari-justif="${esc(p.id)}" rows="1" maxlength="500" placeholder="Votre raison (au clavier ou au micro)">${esc(p.justification || '')}</textarea>`;
+    const ligne = (p) => {
+      const mien = p.auteur === 'spectateur';
+      if (p.etat !== 'en cours') {
+        return `<li class="fiche ${esc(p.etat)}"><span class="statut">${p.etat === 'gagne' ? '✓ Arrivé' : p.etat === 'perdu' ? '✕ Manqué' : 'Annulé'}</span><span class="gains">${p.etat === 'annule' ? 'mises rendues' : `<span class="${p.gain_spectateur > 0 ? 'bon' : p.gain_spectateur < 0 ? 'mauvais' : ''}">Vous ${p.avis ? sg(p.gain_spectateur) + ' ' + PIECE : ': pas de mise'}</span><span class="${p.gain_commentateur > 0 ? 'bon' : p.gain_commentateur < 0 ? 'mauvais' : ''}">Lui ${p.cote_commentateur ? sg(p.gain_commentateur) + ' ' + PIECE : ': pas de mise'}</span>`}</span>`
+          + `<span class="enonce">${mien ? '<em>Votre pari — </em>' : ''}${esc(p.enonce)}</span>${p.pourquoi ? `<span class="pourquoi">Il disait${mien ? (p.cote_commentateur === 'oui' ? ' ✓' : ' ✕') : ''} : ${esc(p.pourquoi)}</span>` : ''}${p.justification ? `<span class="pourquoi">Vous disiez${p.avis ? (p.avis === 'oui' ? ' ✓' : ' ✕') : ''} : ${esc(p.justification)}</span>` : ''}<small>${esc(p.raison || '')}</small></li>`;
+      }
+      if (mien) {
+        return `<li class="fiche en-cours mien"><span class="statut">Votre pari</span><span class="enonce">${esc(p.enonce)}</span>`
+          + (p.cote_commentateur ? `<span class="pourquoi">Il parie ${p.cote_commentateur === 'oui' ? '✓ avec vous' : '✕ contre vous'} et mise ${esc(p.mise_commentateur)} ${PIECE}${p.pourquoi ? ' : ' + esc(p.pourquoi) : ''}</span>${cote(p)}` : '<span class="pourquoi">Le commentateur relèvera votre pari, et donnera la cote, à sa prochaine prise de parole.</span>')
+          + `<small>posé au tour ${esc(p.pose_au_tour)} · échéance : ${p.echeance_tour == null ? 'à la fin de la partie' : 'fin du tour ' + esc(p.echeance_tour)}</small>${espoir(p)}<span class="avis">${champMise(p)}${p.cote_commentateur ? '' : `<button type="button" class="retirer" data-pari-retirer="${esc(p.id)}" title="Retirer ce pari">Retirer</button>`}</span>${justif(p)}</li>`;
+      }
+      return `<li class="fiche en-cours${p.avis ? ' avis-' + p.avis : ''}"><span class="statut">En cours</span><span class="enonce">${esc(p.enonce)}</span>${p.pourquoi ? `<span class="pourquoi">Parce que ${esc(p.pourquoi.replace(/^parce qu(e |')/i, '').replace(/^[A-ZÀ-Ý](?=[a-zà-ÿ' ])/, (c) => c.toLowerCase()))}</span>` : ''}<span class="pourquoi">Il mise ${esc(p.mise_commentateur)} ${PIECE}</span>${cote(p)}<small>posé au tour ${esc(p.pose_au_tour)} · échéance : ${p.echeance_tour == null ? 'à la fin de la partie' : 'fin du tour ' + esc(p.echeance_tour)}</small>${espoir(p)}`
+        + `<span class="avis" role="group" aria-label="Votre avis et votre mise">${champMise(p)}<button type="button" class="oui" data-pari="${esc(p.id)}" data-avis="oui" aria-pressed="${p.avis === 'oui'}" title="D'accord : cela arrivera">✓</button><button type="button" class="non" data-pari="${esc(p.id)}" data-avis="non" aria-pressed="${p.avis === 'non'}" title="Non : cela n'arrivera pas">✕</button></span>${justif(p)}</li>`;
+    };
+    const tete = s.commentateur.pieces === s.spectateur.pieces ? '' : s.commentateur.pieces > s.spectateur.pieces ? 'lui' : 'vous';
+    const bourse = (b, nom, mene) => `<div class="${mene ? 'tete' : ''}${b.pieces <= 0 ? ' ruine' : ''}"><b>${PIECE}${b.pieces}</b><span>${nom}${b.engage ? ` · ${b.engage} en jeu` : ''}${b.pieces <= 0 ? ' · ruiné' : ''}</span></div>`;
+    const miens = enCours.filter((p) => p.auteur === 'spectateur').length;
+    panneauParis.innerHTML = `<h2>Les paris <span class="compteur">bourse de départ : ${esc(s.depart)}</span></h2><div class="points">${bourse(s.commentateur, 'Le commentateur', tete === 'lui')}${bourse(s.spectateur, 'Vous', tete === 'vous')}</div><p class="compte">${s.tranches} pari${s.tranches > 1 ? 's' : ''} tranché${s.tranches > 1 ? 's' : ''}, ${enCours.length} en cours · il vous reste ${libre} pièce${libre > 1 ? 's' : ''} à miser</p>`
+      + (enCours.length ? `<ul>${enCours.map(ligne).join('')}</ul>` : '<p class="vide">Aucun pari en cours : le commentateur en pose à sa prochaine prise de parole. Rien ne vous empêche de poser le vôtre.</p>')
+      + (miens >= (P.max_spectateur || 3) ? `<p class="vide">Vous avez ${miens} paris à vous en cours : c'est le plafond.</p>` : libre < 1 ? '<p class="vide">Votre bourse est engagée tout entière : attendez qu\'un pari soit tranché.</p>'
+        : `<form class="mon-pari"><h3>Votre pari</h3><textarea name="enonce" rows="2" maxlength="240" required placeholder="Un fait précis : « Vhagar est abattu avant la fin du tour 12 », ou sur l'issue : « La défense gagne »"></textarea><div class="ligne"><label title="Laissez vide pour un pari sur l'issue : il sera tranché à la fin de la partie">Tranché fin du tour <input type="number" name="echeance" min="${tour}" placeholder="fin"> <small>(vide : à la fin de la partie)</small></label><label class="mise">Mise <input type="number" name="mise" min="1" max="${libre}" value="${Math.min(libre, P.mise_defaut || 5)}">${PIECE}</label></div><textarea name="raison" rows="1" maxlength="500" placeholder="Votre raison (facultatif)"></textarea><p class="erreur-pari" aria-live="polite"></p><button type="submit" class="principal">Parier</button></form>`)
+      + (finis.length ? `<details${tranchesOuverts ? ' open' : ''}><summary>${finis.length} pari${finis.length > 1 ? 's' : ''} tranché${finis.length > 1 ? 's' : ''}</summary><ul>${finis.map(ligne).join('')}</ul></details>` : '');
+  }
+  // Le score en direct (outils/score-direct.mjs) : au menu de droite de la tribune, au-dessus des paris.
+  let scoreVu = '';
+  async function majScore() {      // la tribune et la page d'un joueur (le serveur ne donne à un joueur que les signaux de son camp)
+    let S; try { S = await lire(api('score')); } catch { return; }
+    const cle = JSON.stringify(S); if (cle === scoreVu) return; scoreVu = cle;
+    let s = $('score');
+    if (!s) { s = document.createElement('section'); s.id = 'score'; $('section-tour').after(s); }
+    s.hidden = !!S.erreur; if (S.erreur) return;
+    const sg = (n) => (n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0');
+    const H = S.historique || [], dernier = H.at(-1), avant = H.at(-2);
+    const delta = dernier && avant ? dernier.total - avant.total : null;
+    const grade = S.total >= 45 ? 'triomphe' : S.total >= 35 ? 'victoire' : S.total >= 20 ? 'amere' : 'echec';
+    const issue = { triomphe: 'Triomphe des Noirs', victoire: 'Victoire des Noirs', amere: 'Victoire amère des Noirs', echec: 'La défense tient' }[grade];
+    const palier = S.total >= 35 ? 45 : S.total >= 20 ? 35 : 20;
+    const prochain = S.total >= 45 ? '' : `encore ${palier - S.total} point${palier - S.total > 1 ? 's' : ''} pour « ${S.total >= 35 ? 'triomphe' : S.total >= 20 ? 'victoire' : 'victoire amère'} »`;
+    const part = Math.max(0, Math.min(100, (S.total + 10) / 60 * 100));      // la jauge va de −10 à +50
+    s.className = grade;
+    s.innerHTML = `<h2>Le score <span class="compteur">en direct</span></h2>`
+      + `<div class="total"><b>${sg(S.total)}</b><span><strong>${issue}</strong>${delta == null ? '' : `<em class="${delta > 0 ? 'hausse' : delta < 0 ? 'baisse' : ''}">${sg(delta)} au tour ${esc(dernier.tour)}</em>`}</span></div>`
+      + `<div class="jauge" title="Seuils : 20 victoire amère, 35 victoire, 45 triomphe"><span style="width:${part}%"></span><i style="left:${30 / 60 * 100}%">20</i><i style="left:${45 / 60 * 100}%">35</i><i style="left:${55 / 60 * 100}%">45</i></div>`
+      + `<p class="note">Points de l'attaquant (les Noirs)${prochain ? ' · ' + prochain : ''}</p>`
+      + (S.lignes.length ? `<ul>${S.lignes.map((l) => `<li class="${l.points > 0 ? 'plus' : 'moins'}"><b>${sg(l.points)}</b><span>${esc(l.quoi)}</span></li>`).join('')}</ul>` : '<p class="vide">Rien n\'est encore marqué.</p>')
+      + (H.length > 1 ? `<p class="fil-tours">${H.slice(-10).map((t) => `<span title="Tour ${esc(t.tour)}">T${esc(t.tour)} <b>${sg(t.total)}</b></span>`).join('')}</p>` : '')
+      + ['noirs', 'verts'].filter((c) => S.signaux?.[c]?.length).map((c) => `<p class="signal-donne${S.signaux[c].includes(S.tour) ? ' ce-tour' : ''}" title="Le signal convenu : il fait partir, le tour même, les ordres du camp qui l'attendaient">📯 Signal des ${c === 'noirs' ? 'Noirs' : 'Verts'} donné ${S.signaux[c].includes(S.tour) ? '<b>ce tour</b> · ' : ''}tour${S.signaux[c].length > 1 ? 's' : ''} ${esc(S.signaux[c].join(', '))}</p>`).join('')
+      + `<p class="note" title="${esc(S.hors_compte || '')}">Compte provisoire : l'arbitre ajoute quelques faits à la fin.</p>`;
+  }
+  async function majParis() { if (panneauParis) { try { dessinerParis(await lire(api('paris'))); } catch { /* la tribune se passe des paris */ } } }
   async function majFil() {
+    majScore(); majParis();
     const f = await lire(api('chat'));
+    if (arbitre) majModeTribune(f.mode_tribune, f.voix_tribune);
     $('fil-camp').textContent = arbitre ? '· la tribune' : `· camp des ${f.camp}`;
-    $('question').hidden = arbitre;
+    $('question').hidden = false;
     conseillerOffert = !!f.conseiller;
     majVoix(f.parole);
     choix.hidden = !conseillerOffert;
@@ -3646,15 +3988,15 @@ async function demarrer() {
     if (!conseillerOffert) destinataire = 'mj';
     majDestinataire();
     if (conseillerOffert && (modeConseil !== f.mode || !Object.keys(modesOfferts).length)) { modesOfferts = f.modes || {}; modeConseil = f.mode; dessinerModes(); }
-    const quoi = { mj: "L'arbitre résout le tour", ia: "L'IA adverse joue", question: "L'arbitre répond à une question", conseil: 'Le chef des armées réfléchit', parole: 'On vous a entendu, la réponse vient' }[f.occupe_a] || "L'arbitre est occupé";
-    $('etat-fil').textContent = f.mj_occupe ? `${quoi}…` + (f.occupe_a === 'conseil' || f.occupe_a === 'parole' ? '' : destinataire === 'mj' ? ' votre question à l\'arbitre attendra son tour.' : ' votre chef des armées vous répond quand même.')
-      : f.lanceur_actif ? '' : 'Lancement automatique coupé (lanceur.json) : la demande est notée dans le fil, la réponse viendra quand on le lancera.';
+    const quoi = { mj: "L'arbitre résout le tour", ia: "L'IA adverse joue", question: "L'arbitre répond à une question", conseil: 'Le chef des armées réfléchit', parole: 'On vous a entendu, la réponse vient', commentaire: [voixTribune.commentateur, voixTribune.analyste, voixTribune.coach].filter(Boolean).length > 1 ? 'La tribune prépare sa parole' : voixTribune.coach ? 'Le coach relit les ordres et les lettres' : modeTribune === 'analyste' ? 'L’analyste lit le moteur' : 'Le commentateur réfléchit' }[f.occupe_a] || "L'arbitre est occupé";
+    $('etat-fil').textContent = f.mj_occupe ? `${quoi}…` + (arbitre || f.occupe_a === 'conseil' || f.occupe_a === 'parole' ? '' : destinataire === 'mj' ? ' votre question à l\'arbitre attendra son tour.' : ' votre chef des armées vous répond quand même.')
+      : f.lanceur_actif ? '' : arbitre ? 'Partie en pause : la tribune vous répond quand même.' : 'Lancement automatique coupé (lanceur.json) : la demande est notée dans le fil, la réponse viendra quand on le lancera.';
     if (f.messages.length === nbMessages) return;
     // Ce qui vient d'arriver et se joue sur la carte, dans l'ordre : les dépêches de l'arbitre (zone par zone), son
     // compte rendu s'il n'a pas envoyé de dépêches ce tour-là, et le dernier message du chef des armées.
     const dejaLa = new Set(dernierFil.map((m) => m.quand)), premiere = nbMessages < 0;
     const aDepeches = (t) => f.messages.some((m) => m.depeche && m.tour === t);
-    const seJoue = (m) => presentable(m) && !(m.compte_rendu && aDepeches(m.tour));
+    const seJoue = (m) => presentable(m) && !(m.compte_rendu && aDepeches(m.tour)) && !(arbitre && m.de === 'mj');
     let nouveaux = premiere || PHOTO ? [] : f.messages.filter((m) => !dejaLa.has(m.quand) && seJoue(m));
     const chefs = nouveaux.filter((m) => m.de === 'conseiller');
     nouveaux = nouveaux.filter((m) => m.de !== 'conseiller' || m === chefs.at(-1));
@@ -3725,7 +4067,7 @@ async function demarrer() {
     const texte = $('texte-question').value.trim();
     if (!texte) return;
     $('question').querySelector('button').disabled = true;
-    try { await envoyer(api('chat'), 'POST', { texte, zone: zoneCourante(), a: destinataire === 'parole' ? 'parole' : conseillerOffert ? destinataire : 'mj', vers: $('choix-interlocuteur').value, montre: montres.filter((r) => texte.includes(`« ${r.nom} »`)).map((r) => ({ genre: r.genre, id: r.id })) }); montres = []; $('texte-question').value = ''; if (destinataire !== 'parole') destinataire = 'conseiller'; await majFil(); }
+    try { await envoyer(api('chat'), 'POST', { texte, zone: zoneCourante(), a: arbitre && $('choix-tribune') ? $('choix-tribune').value : destinataire === 'parole' ? 'parole' : conseillerOffert ? destinataire : 'mj', vers: $('choix-interlocuteur').value, montre: montres.filter((r) => texte.includes(`« ${r.nom} »`)).map((r) => ({ genre: r.genre, id: r.id })) }); montres = []; $('texte-question').value = ''; if (destinataire !== 'parole') destinataire = 'conseiller'; await majFil(); }
     catch (err) { $('etat-fil').textContent = err.message; }
     $('question').querySelector('button').disabled = false;
   });
@@ -3813,7 +4155,15 @@ async function demarrer() {
 
   if (hypo) $('outils-carte').querySelector('.calques')?.append(hypo.caseCalque());
   // le film du tour (page/film.js) : ce qui a bougé depuis le tour d'avant, rejoué avec les vrais pions
-  const film = arbitre ? null : creerFilmPage({ carte, lire, api, esc, etat: () => etat, pions, marquesObs, siege, avis, tracer: (f, A, B) => reseau.tracer(f, A, B)?.points });
+  // En tribune, pas de photo par camp sur le serveur : au changement de tour (changerDeTour) la page garde les forces
+  // d'avant, places, effectifs et états ; après un rechargement il ne reste que les places (etat.avant), donc sans pertes.
+  let photoTribune = null;
+  const photoDeLaTribune = async () => {
+    const av = photoTribune?.tour === partie.tour - 1 ? photoTribune
+      : etat.avant?.tour === partie.tour - 1 ? { tour: etat.avant.tour, forces: Object.entries(etat.avant.forces || {}).map(([id, q]) => ({ id, x: q[0], y: q[1] })), observations: [] } : null;
+    return { tour: partie.tour, avant: av, engages: (etat.forces || []).filter((f) => f.engage && f.x != null && !f.a_bord_de).map((f) => ({ x: f.x, y: f.y, genre: f.engage, mien: true })) };
+  };
+  const film = creerFilmPage({ carte, lire, api, esc, etat: () => etat, pions, marquesObs, siege: siege || 'arbitre', avis, tracer: (f, A, B) => reseau.tracer(f, A, B)?.points, photo: arbitre ? photoDeLaTribune : null });
   if (film) $('outils-carte').querySelector('.calques')?.append(film.bouton());
 
   // ------------------------------------------------------------ légende
@@ -3965,20 +4315,24 @@ async function demarrer() {
       if (o) { montrerFiche(genreFiche, o); if (genreFiche === 'observation') marquesObs.get(id)?.el.classList.add('choisi'); } else fermerFiche();
     }
     const n = touches.size;
-    if (n || partis || zonesChangees.length) avis("L'arbitre a publié du nouveau"
+    // l'avis « L'arbitre a publié du nouveau » est retiré (demande du 9 décembre) : les pions qui ont changé clignotent, cela suffit
+    if (false) avis("L'arbitre a publié du nouveau"
       + (zonesChangees.length ? ` (${zonesChangees.map((z) => z.nom).join(', ')})` : '') + ' : '
       + ([n ? (n > 1 ? `${n} pions ont changé et clignotent` : 'un pion a changé et clignote') : '', partis ? (partis > 1 ? `${partis} pions ont quitté la carte` : 'un pion a quitté la carte') : ''].filter(Boolean).join(', ') || 'la carte est à jour') + '.');
   }
   // ---- Le tour change (l'arbitre a fini), ou la feuille de ce siège a été rendue ailleurs : on reste sur la page.
   // Le bandeau, la feuille (rouverte et vide, ou reprise du brouillon), les flèches « d'où vient le pion » et le film du
   // tour sont refaits ici ; la carte passe par appliquerEtat. Une autre phase, un autre mode, le jeu « tout en IA »
-  // qui commence ou finit, et le siège de l'arbitre rechargent la page, comme avant.
-  const tourSurPlace = (e) => !arbitre && e.partie.phase === partie.phase && e.partie.mode === partie.mode && !!e.tour_etat.auto === !!etat.tour_etat.auto;
+  // qui commence ou finit rechargent la page, comme avant. La tribune (le siège de l'arbitre) change de tour sur place
+  // elle aussi : ses feuilles, ses flèches d'ordres et son compteur sont refaits dans changerDeTour.
+  const tourSurPlace = (e) => e.partie.phase === partie.phase && e.partie.mode === partie.mode && !!e.tour_etat.auto === !!etat.tour_etat.auto;
   function changerDeTour(e, ch) {
     const tourAvant = partie.tour;
+    if (arbitre && e.partie.tour !== tourAvant) photoTribune = { tour: tourAvant, forces: structuredClone(etat.forces || []), observations: [] };      // pour le film du tour
     Object.assign(partie, e.partie);
     for (const k of ['avant', 'rendues', 'feuille', 'brouillon', 'intentions', 'en_reconnaissance', 'fin_auto', 'signal', 'bataille_en_cours', 'messages_scelles']) etat[k] = e[k];
     etat.tour_etat = e.tour_etat;
+    if (arbitre) etat.feuilles = e.feuilles || {};      // la tribune : les feuilles du tour qui s'ouvre (vides, le plus souvent)
     const neuf = partie.tour !== tourAvant;
     ecrireTour();
     // la feuille : rendue ailleurs (lecture seule), ou rouverte pour le tour qui s'ouvre
@@ -3997,6 +4351,7 @@ async function demarrer() {
     ordres = ordres.filter(gardeOrdre);      // les pions sont ceux du tour neuf
     synchro = JSON.stringify(ordres);
     majListes(); majRedaction(); majFeuille(); majAnnuler();
+    if (arbitre) { $('compteur').textContent = `tour ${partie.tour}`; majFeuillesArbitre(); majCarte(); majEtatTour(); }
     if (neuf) {
       avis(`Tour ${partie.tour}${partie.moment ? ' — ' + partie.moment : ''}.${lectureSeule() ? '' : ' À vous de donner vos ordres.'}`);
       // le film du tour se joue une fois de lui-même, comme à l'arrivée sur un tour neuf (page/film.js)
@@ -4013,6 +4368,17 @@ async function demarrer() {
     try {
       const e = await lire(api('etat'));
       if (structure(e) !== structureVue) return location.reload();
+      // LA TRIBUNE : une feuille vient d'être rendue, ou un commandant de bataille vient d'écrire ses ordres. On les
+      // pose sur la carte tout de suite, sans recharger la page (même tour, même phase, même mode).
+      if (arbitre && JSON.stringify(e.feuilles ?? null) !== JSON.stringify(etat.feuilles ?? null)
+        && e.partie.tour === partie.tour && e.partie.phase === partie.phase && e.partie.mode === partie.mode && !!e.tour_etat.auto === !!etat.tour_etat.auto) {
+        try {
+          const avantF = etat.feuilles || {};
+          const neufs = Object.entries(e.feuilles || {}).filter(([s, f]) => f?.ordres?.length && (f.ordres.length !== (avantF[s]?.ordres?.length || 0) || !!f.provisoire !== !!avantF[s]?.provisoire)).map(([s]) => etat.sieges[s]?.nom || s);
+          etat.feuilles = e.feuilles; etat.rendues = e.rendues; etat.tour_etat = e.tour_etat;
+          majFeuillesArbitre(); majCarte(); majEtatTour();
+        } catch (err) { console.error('feuilles de la tribune', err); return location.reload(); }
+      }
       if (signature(e) !== signature(etat)) {
         if (!tourSurPlace(e)) return location.reload();
         if ($('carte').classList.contains('trace')) return;      // un ordre se trace depuis un pion : au prochain passage
@@ -4055,5 +4421,9 @@ async function demarrer() {
   setInterval(surveiller, 3000);
 
   // pour le débogage et les essais depuis la console
+  // la tribune : les routes des vols de reconnaissance des deux camps (page/vols-tribune.js)
+  if (arbitre && !km) { try { creerVolsTribune({ carte, svg, esc, couleurDe, brancherBulle, nomSiege: (s) => etat.sieges[s]?.nom }); } catch (err) { console.error('vols de la tribune', err); } }
+  // la tribune : les lettres des deux camps, chacune en bulle sur son cavalier, dès que la feuille du souverain est rendue (page/plis-tribune.js)
+  if (arbitre && !km) { try { const plis = creerPlisTribune({ carte, svg, esc, etat: () => etat, forces, brancherBulle, couleurDe, image: (camp) => `/pions/${camp}/${PION_CAVALIER}.svg`, tracer: (A, B) => reseau.tracer({ categorie: 'cavalerie', vitesses: cfg.commandement?.messager?.cavalier }, A, B)?.points }); const gPlis = Object.assign(document.createElement('div'), { className: 'groupe' }); gPlis.append(plis.caseCalque()); $('outils-carte').append(gPlis); } catch (err) { console.error('lettres de la tribune', err); } }
   window.__table = { carte, reseau, rattacher, etat, surveiller, get ordres() { return ordres; }, get cours() { return cours; } };
 }

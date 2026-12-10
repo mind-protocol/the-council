@@ -2,173 +2,260 @@
   "tour": 4,
   "heures": 1,
   "moment": {
-    "jour": 1,
-    "heure": 17,
+    "jour": 2,
+    "heure": 2,
     "heures": 1
   },
   "cav": {
-    "voix": 3,
-    "ce_tour": 2,
-    "plus_tard": 1,
+    "voix": 5,
+    "ce_tour": 1,
+    "plus_tard": 3,
     "pas": 0,
-    "arrives": 0,
-    "recentres": 6
+    "arrives": 1,
+    "recentres": 4
   },
   "tickets": [
+    {
+      "minute": 0,
+      "type": "dragon",
+      "par": "moteur",
+      "secteurs": [
+        "porte-gadoue"
+      ],
+      "pions": [
+        "caraxes"
+      ],
+      "motifs": [
+        "Caraxès : Intimider sans brûler"
+      ],
+      "dragon": "caraxes",
+      "verbe": "intimider",
+      "cible": null,
+      "vise": "porte-gadoue",
+      "attend": false,
+      "point": [
+        3250,
+        610
+      ]
+    },
     {
       "minute": 0,
       "type": "declenchement",
       "par": "arbitre",
       "secteurs": [
-        "donjon-rouge"
+        "porte-gadoue"
       ],
       "pions": [
-        "dr-macons"
+        "dj-jures-2"
       ],
       "motifs": [
-        "Maçons et charpentiers (1) : Barricader une rue — « dès que Le boyau est muré »"
+        "Caraxès agit sur ce quartier dès la minute 0, et l'ordre de Garde jurée (2) parle des dragons (« Si un dragon vient sur elle, elle se met à couvert sous la pierre du mur. » ; « Si un dragon vient : tous à couvert sous la pierre, les batteries seules tirent, les seaux éteignent. ») : la clause joue-t-elle (repli, mise à couvert) ? Elle ne joue qu'APRÈS cette passe : les pertes de ce feu-ci sont subies d'abord"
+      ],
+      "asynchrone": true,
+      "clause": true,
+      "apres_passe": true,
+      "feu": false
+    },
+    {
+      "minute": 10,
+      "type": "porte",
+      "par": "moteur",
+      "secteurs": [
+        "port",
+        "porte-gadoue"
+      ],
+      "pions": [
+        "fl-cj-1",
+        "fl-cj-2"
+      ],
+      "motifs": [
+        "Coupe-jarrets (1) devant La porte de la Gadoue, fermée",
+        "Coupe-jarrets (2) devant La porte de la Gadoue, fermée"
+      ]
+    },
+    {
+      "minute": 14,
+      "type": "porte",
+      "par": "moteur",
+      "secteurs": [
+        "port",
+        "porte-gadoue"
+      ],
+      "pions": [
+        "fl-hda-1",
+        "fl-marins-1",
+        "fl-marins-2",
+        "fl-arbal",
+        "fl-jures-1",
+        "fl-jures-2"
+      ],
+      "motifs": [
+        "Hommes d'armes (1) devant La porte de la Gadoue, fermée",
+        "Marins armés (1) devant La porte de la Gadoue, fermée",
+        "Marins armés (2) devant La porte de la Gadoue, fermée",
+        "Arbalétriers devant La porte de la Gadoue, fermée",
+        "Garde jurée (1) devant La porte de la Gadoue, fermée",
+        "Garde jurée (2) devant La porte de la Gadoue, fermée"
+      ]
+    },
+    {
+      "minute": 14,
+      "type": "porte",
+      "par": "arbitre",
+      "secteurs": [
+        "port",
+        "porte-gadoue"
+      ],
+      "pions": [
+        "fl-hda-2",
+        "fl-hda-3"
+      ],
+      "motifs": [
+        "Hommes d'armes (2) devant La porte de la Gadoue, fermée",
+        "Hommes d'armes (3) devant La porte de la Gadoue, fermée"
       ],
       "asynchrone": true
-    }
-  ],
-  "faces": [
+    },
     {
-      "minute": 20,
-      "pion": "reserve-seaux",
-      "secteur": "porte-vieille",
-      "avec": [
-        "n2-coupe-jarrets-1",
-        "n2-coupe-jarrets-2"
+      "minute": 18,
+      "type": "porte",
+      "par": "moteur",
+      "secteurs": [
+        "port",
+        "porte-gadoue"
       ],
-      "raison": "s'arrête au contact, sans ordre d'attaquer"
+      "pions": [
+        "fl-sapeurs"
+      ],
+      "motifs": [
+        "Sapeurs (1) devant La porte de la Gadoue, fermée"
+      ]
+    },
+    {
+      "minute": 23,
+      "type": "porte",
+      "par": "moteur",
+      "secteurs": [
+        "port",
+        "porte-gadoue"
+      ],
+      "pions": [
+        "fl-train"
+      ],
+      "motifs": [
+        "Train de bagages (1) devant La porte de la Gadoue, fermée"
+      ]
     }
   ],
+  "faces": [],
   "evenements": [
     {
       "minute": 0,
       "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
-      "pion": "n2-train-1",
-      "secteur": "baraques-gue"
+      "pion": "fl-hda-2",
+      "secteur": "port"
     },
     {
       "minute": 0,
       "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
-      "pion": "n2-septons-1",
-      "secteur": "porte-vieille"
+      "pion": "fl-hda-3",
+      "secteur": "port"
     },
     {
       "minute": 0,
       "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
-      "pion": "dr-garde-b",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fl-chalands",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "dj-jures-2",
       "secteur": "donjon-rouge"
     },
     {
       "minute": 0,
-      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
-      "pion": "dr-garde-royale-1",
-      "secteur": "donjon-rouge"
-    },
-    {
-      "minute": 0,
-      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
-      "pion": "dr-garde-royale-2",
-      "secteur": "donjon-rouge"
-    },
-    {
-      "minute": 0,
-      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
-      "pion": "dr-macons",
-      "secteur": "donjon-rouge"
-    },
-    {
-      "minute": 0,
-      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
-      "pion": "reserve-scorpions",
-      "secteur": "marche-chevaux"
-    },
-    {
-      "minute": 0,
-      "quoi": "attend : 1 dragon(s) adverse(s) en vol",
-      "pion": "p-maelor",
-      "secteur": "donjon-rouge"
-    },
-    {
-      "minute": 0,
-      "quoi": "attend : 1 dragon(s) adverse(s) en vol",
+      "quoi": "attend : il fait jour",
       "pion": "p-jaehaera",
       "secteur": "donjon-rouge"
     },
     {
       "minute": 0,
-      "quoi": "attend : attend l'aube",
-      "pion": "n2-hommes-d-armes-1",
-      "secteur": "baraques-gue"
+      "quoi": "personne : Se mettre en sûreté, loin de tout ennemi",
+      "pion": "p-helaena",
+      "secteur": "donjon-rouge"
     },
     {
       "minute": 0,
-      "quoi": "attend : attend l'aube",
-      "pion": "n2-levees-2",
-      "secteur": "baraques-gue"
+      "quoi": "personne : Se mettre en sûreté, loin de tout ennemi",
+      "pion": "p-alicent",
+      "secteur": "donjon-rouge"
     },
     {
       "minute": 0,
-      "quoi": "attend : attend l'aube",
-      "pion": "n2-hommes-d-armes-2",
-      "secteur": "baraques-gue"
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-amirale",
+      "secteur": "port"
     },
     {
       "minute": 0,
-      "quoi": "attend : attend l'aube",
-      "pion": "n2-archers-2",
-      "secteur": "baraques-gue"
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-galeres",
+      "secteur": "port"
     },
     {
       "minute": 0,
-      "quoi": "attend : attend l'aube",
-      "pion": "n2-archers-1",
-      "secteur": "baraques-gue"
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-cogues",
+      "secteur": "port"
     },
     {
       "minute": 0,
-      "quoi": "attend : attend l'aube",
-      "pion": "n2-hommes-d-armes-3",
-      "secteur": "baraques-gue"
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "fl-scorpions",
+      "secteur": "port"
     },
     {
       "minute": 0,
-      "quoi": "attend : attend l'aube",
-      "pion": "n2-trebuchet-1",
-      "secteur": "baraques-gue"
+      "quoi": "navire : Placer une réserve, reste où il est",
+      "pion": "fl-chalands",
+      "secteur": "port"
     },
     {
       "minute": 0,
-      "quoi": "attend : attend l'aube",
-      "pion": "n2-levees-1",
-      "secteur": "baraques-gue"
-    },
-    {
-      "minute": 0,
-      "quoi": "attend : attend l'aube",
-      "pion": "n2-septons-3",
-      "secteur": "baraques-gue"
+      "quoi": "navire : Surveiller le fleuve, reste où il est",
+      "pion": "fl-barques",
+      "secteur": "nera-amont"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "n2-train-1",
-      "secteur": "baraques-gue"
+      "pion": "n-archers",
+      "secteur": "faubourg-royal"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "n2-coupe-jarrets-1",
-      "secteur": "porte-vieille"
+      "pion": "n-piques",
+      "secteur": "faubourg-royal"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "n2-coupe-jarrets-2",
-      "secteur": "porte-vieille"
+      "pion": "o-chevaliers-1",
+      "secteur": "faubourg-rose"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gad-arbaletriers",
+      "secteur": "porte-gadoue"
     },
     {
       "minute": 0,
@@ -179,176 +266,151 @@
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "fer-arbaletriers",
+      "pion": "fer-manteaux",
       "secteur": "porte-fer"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "fer-scorpions",
+      "pion": "fer-macons",
       "secteur": "porte-fer"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "gadoue-piques",
-      "secteur": "porte-gadoue"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "gadoue-guet",
-      "secteur": "porte-gadoue"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "gadoue-arbaletriers",
-      "secteur": "porte-gadoue"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "gadoue-macons",
-      "secteur": "porte-gadoue"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "dragons-guet",
+      "pion": "dra-archers",
       "secteur": "porte-dragons"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "dragons-scorpions",
+      "pion": "dra-macons",
       "secteur": "porte-dragons"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "dragons-macons",
-      "secteur": "porte-dragons"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "dr-garde-a",
+      "pion": "dj-garde",
       "secteur": "donjon-rouge"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "dr-juree",
+      "pion": "dj-jures-1",
       "secteur": "donjon-rouge"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "dr-arbaletriers",
+      "pion": "dj-garde-royale",
       "secteur": "donjon-rouge"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "dr-scorpions",
+      "pion": "dj-arbaletriers",
       "secteur": "donjon-rouge"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "dr-garde-b",
+      "pion": "dj-scorpions-1",
       "secteur": "donjon-rouge"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "dr-garde-royale-1",
+      "pion": "dj-scorpions-2",
       "secteur": "donjon-rouge"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "dr-garde-royale-2",
+      "pion": "dj-seaux",
       "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-macons",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-garde",
+      "secteur": "marche-chevaux"
     },
     {
       "minute": 8,
+      "quoi": "arrive",
+      "pion": "n-eclaireurs",
+      "secteur": "plaine-nord",
+      "de": "faubourg-royal"
+    },
+    {
+      "minute": 15,
       "quoi": "passe",
-      "pion": "fer-guet",
-      "secteur": "crochet",
-      "de": "rue-fer"
+      "pion": "res-hommes-1",
+      "secteur": "marche-chevaux",
+      "de": "porte-lion"
     },
     {
-      "minute": 8,
-      "quoi": "arrive",
-      "pion": "n2-eclaireurs-1",
-      "secteur": "faubourg-lion",
-      "de": "baraques-gue"
-    },
-    {
-      "minute": 8,
-      "quoi": "arrive",
-      "pion": "n2-eclaireurs-2",
-      "secteur": "faubourg-lion",
-      "de": "baraques-gue"
+      "minute": 19,
+      "quoi": "passe",
+      "pion": "gad-scorpions",
+      "secteur": "grande-place",
+      "de": "marche-chevaux"
     },
     {
       "minute": 20,
+      "quoi": "passe",
+      "pion": "dj-jures-2",
+      "secteur": "marche-poissons",
+      "de": "donjon-rouge"
+    },
+    {
+      "minute": 21,
       "quoi": "arrive",
-      "pion": "reserve-seaux",
-      "secteur": "porte-vieille",
-      "de": "grande-place",
-      "contact": true
+      "pion": "n-sapeurs",
+      "secteur": "plaine-nord",
+      "de": "faubourg-royal"
     },
     {
-      "minute": 20,
-      "quoi": "face à face",
-      "pion": "reserve-seaux",
-      "secteur": "porte-vieille"
-    },
-    {
-      "minute": 23,
+      "minute": 35,
       "quoi": "passe",
-      "pion": "fer-guet",
-      "secteur": "casernes",
-      "de": "crochet"
-    },
-    {
-      "minute": 30,
-      "quoi": "passe",
-      "pion": "reserve-hommes-d-armes",
-      "secteur": "visenya",
+      "pion": "res-hommes-1",
+      "secteur": "grande-place",
       "de": "marche-chevaux"
     },
     {
       "minute": 37,
       "quoi": "passe",
-      "pion": "fer-guet",
-      "secteur": "rue-acier",
-      "de": "casernes"
+      "pion": "dj-jures-2",
+      "secteur": "porte-gadoue",
+      "de": "marche-poissons"
     },
     {
-      "minute": 47,
-      "quoi": "arrive",
-      "pion": "reserve-hommes-d-armes",
-      "secteur": "porte-roi",
-      "de": "visenya"
-    },
-    {
-      "minute": 50,
-      "quoi": "arrive",
-      "pion": "fer-guet",
-      "secteur": "porte-roi",
-      "de": "rue-acier"
-    },
-    {
-      "minute": 50,
+      "minute": 37,
       "quoi": "passe",
-      "pion": "reserve-scorpions",
-      "secteur": "visenya",
-      "de": "marche-chevaux"
+      "pion": "gad-scorpions",
+      "secteur": "casernes",
+      "de": "grande-place"
+    },
+    {
+      "minute": 53,
+      "quoi": "passe",
+      "pion": "res-hommes-1",
+      "secteur": "casernes",
+      "de": "grande-place"
+    },
+    {
+      "minute": 56,
+      "quoi": "passe",
+      "pion": "gad-scorpions",
+      "secteur": "culpucier",
+      "de": "casernes"
     }
   ],
-  "part_validee": 0.9841269841269841
+  "part_validee": 0.9675213675213675
 }

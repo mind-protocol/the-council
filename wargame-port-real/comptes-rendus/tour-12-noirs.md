@@ -1,9 +1,9 @@
-# Tour 12 — aux Noirs (deuxième jour, de l'aube à la septième heure du jour)
+Deuxième jour, quatorzième heure. La nuit est tombée à la fin de l'heure.
 
-**À la porte du Roi**, sous vos yeux, vos troupes ont fait la chaîne des seaux depuis la Néra pendant toute la matinée. L'incendie du quartier de la porte a reculé : il ne reste que des foyers et de la fumée, et l'on peut de nouveau passer. Les habitants l'ont vu, et leur colère contre vous retombe un peu ; elle reste forte.
+Fumée-des-Mers a fait son vol haut sur l'ouest de la ville sans essuyer un trait, et s'est posée sur la rive sud de la Néra.
 
-**Vos troupes des baraques du gué** ont repris leurs rangs pendant ces six heures de calme : aucune n'est plus ébranlée. Les baraques, elles, finissent de brûler.
+Caraxès a tourné toute l'heure, haut, au-dessus de la porte des Dragons, sans flamme : aucun dragon ennemi n'a paru. Au crépuscule, il s'est posé derrière les levées de la Vieille Porte.
 
-**Syrax et Caraxès** se sont reposés près de vous.
+De la Gadoue, on voit vos lignes en ordre sur la place des Entrepôts, torches levées, et le grain qu'on distribue encore ; le quartier est calme.
 
-Tous vos ordres sont partis.
+Tous vos ordres sont partis. Le reste vous viendra par vos cavaliers.

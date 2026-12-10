@@ -1,0 +1,115 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 15,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — troisième heure de la nuit — une heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-09T00:46:22.435Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "res-hommes-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3358,
+          "y": 1130,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "au sud"
+          },
+          "texte": "Le marché aux poissons — 80 m au sud de : La place des Officiers"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3335,
+        "y": 1145,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 67,
+          "distance_texte": "70 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — 70 m au sud de : La place des Officiers"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Achevez les coupe-jarrets du boyau. Une fois l'entrée nettoyée, fouillez en force les ruelles entre le marché aux poissons, le carrefour des Fours-Bas et la place des Officiers : le capitaine des arbalétriers en signale qui coupent la route entre le coin des Fours et le Donjon. Puis tenez l'entrée du boyau jusqu'à l'aube, d'où vous couvrez à la fois la barricade et les Rues de la poterne. Les hommes d'armes (2) ne quittent pas la barricade du coin des Fours.",
+      "condition": "Si la Gadoue descend en force sur la barricade : les hommes d'armes (1) reviennent derrière elle, et l'on applique le repli prévu sur les Rues de la poterne. Si des coupe-jarrets entrent sous terre : tenez l'entrée et prévenez la garnison à la Poterne. Si un dragon frappe : à couvert, puis reprenez la ligne.",
+      "suite": null,
+      "arret": "Ne descendez ni vers la Gadoue ni vers le port. Ne courez pas au-delà de la place des Officiers et du carrefour des Fours-Bas : on nettoie nos arrières, on ne poursuit pas.",
+      "roles": "",
+      "message": {
+        "mission": "Achevez les coupe-jarrets du boyau. Une fois l'entrée nettoyée, fouillez en force les ruelles entre le marché aux poissons, le carrefour des Fours-Bas et la place des Officiers : le capitaine des arbalétriers en signale qui coupent la route entre le coin des Fours et le Donjon. Puis tenez l'entrée du boyau jusqu'à l'aube, d'où vous couvrez à la fois la barricade et les Rues de la poterne. Les hommes d'armes (2) ne quittent pas la barricade du coin des Fours.",
+        "limite": "Ne descendez ni vers la Gadoue ni vers le port. Ne courez pas au-delà de la place des Officiers et du carrefour des Fours-Bas : on nettoie nos arrières, on ne poursuit pas.",
+        "imprevu": "Si la Gadoue descend en force sur la barricade : les hommes d'armes (1) reviennent derrière elle, et l'on applique le repli prévu sur les Rues de la poterne. Si des coupe-jarrets entrent sous terre : tenez l'entrée et prévenez la garnison à la Poterne. Si un dragon frappe : à couvert, puis reprenez la ligne.",
+        "compte_rendu": "À la fin de l'heure : les coupe-jarrets tués ou enfuis, l'entrée du boyau (sa largeur, où elle mène), vos pertes, la Gadoue."
+      },
+      "bataille": {
+        "id": "otto-la-reserve-de-la-rue-de-fer",
+        "nom": "La réserve de la rue de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "res-hommes-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "res-hommes-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "res-train",
+            "nom": "Train de bagages"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "res-garde",
+            "nom": "Garde de maison (2)"
+          },
+          {
+            "id": "res-scorpions-mobiles",
+            "nom": "Batterie de scorpions mobile"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

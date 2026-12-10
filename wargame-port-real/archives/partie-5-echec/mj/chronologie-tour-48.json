@@ -1,0 +1,710 @@
+{
+  "tour": 48,
+  "heures": 2,
+  "moment": {
+    "jour": 5,
+    "heure": 21,
+    "heures": 2
+  },
+  "cav": {
+    "voix": 4,
+    "ce_tour": 4,
+    "plus_tard": 0,
+    "pas": 0,
+    "arrives": 0,
+    "recentres": 0
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "dragon",
+      "par": "moteur",
+      "secteurs": [
+        "donjon-rouge"
+      ],
+      "pions": [
+        "caraxes"
+      ],
+      "motifs": [
+        "Caraxès : intimider"
+      ],
+      "dragon": "caraxes",
+      "verbe": "intimider",
+      "cible": null,
+      "vise": "donjon-rouge",
+      "attend": false,
+      "point": [
+        3589,
+        1259
+      ]
+    },
+    {
+      "minute": 0,
+      "type": "personne",
+      "par": "arbitre",
+      "secteurs": [
+        "donjon-rouge",
+        "rive-sud"
+      ],
+      "pions": [
+        "p-tyland"
+      ],
+      "motifs": [
+        "ser Tyland Lannister : fuir"
+      ],
+      "asynchrone": true,
+      "verbe": "fuir",
+      "libre": false,
+      "famille": "personnes",
+      "bouge": true,
+      "ennemi_ici": true,
+      "vise": false,
+      "camp": "verts",
+      "chemin": "aucun chemin à pied vers le lieu de la fuite : il faut une barque"
+    },
+    {
+      "minute": 0,
+      "type": "approche-dragon",
+      "par": "arbitre",
+      "secteurs": [
+        "marche-poissons",
+        "crochet"
+      ],
+      "pions": [
+        "port-coupe",
+        "vhagar"
+      ],
+      "motifs": [
+        "Coupe-jarrets : poursuit sa marche — à 250 m de Vhagar, dragon ennemi posé : approche d'un dragon posé ennemi — règle « l'approche discrète d'un dragon posé » de prompts/mj.md"
+      ],
+      "verbe": "approche:vhagar",
+      "dragon": "vhagar",
+      "raison": "approche d'un dragon posé ennemi — règle « l'approche discrète d'un dragon posé » de prompts/mj.md",
+      "distance_m": 250,
+      "point": [
+        3331,
+        1214
+      ]
+    },
+    {
+      "minute": 0,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "donjon-rouge"
+      ],
+      "pions": [
+        "dr-garde-maison",
+        "dr-garde-royale",
+        "dr-garde-juree",
+        "dr-arbaletriers",
+        "dr-scorpions-b",
+        "dr-macons",
+        "dr-train"
+      ],
+      "motifs": [
+        "Caraxès agit sur ce quartier dès la minute 0, et l'ordre de Garde de maison, Garde Royale et escorte, Garde jurée, Arbalétriers (1), Batterie de scorpions (2), Maçons et charpentiers (1), Train de bagages parle des dragons (« Si Vhagar repasse en feu sur la brèche, tous se couchent derrière la barricade le temps du passage, puis on tire sur ce qui reste debout. ») : la clause joue-t-elle (repli, mise à couvert) ? Elle ne joue qu'APRÈS cette passe : les pertes de ce feu-ci sont subies d'abord"
+      ],
+      "asynchrone": true,
+      "clause": true,
+      "apres_passe": true,
+      "feu": true
+    },
+    {
+      "minute": 43,
+      "type": "porte",
+      "par": "arbitre",
+      "secteurs": [
+        "porte-gadoue",
+        "port"
+      ],
+      "pions": [
+        "ost-chev-1"
+      ],
+      "motifs": [
+        "Chevaliers de l'avant-garde (1) devant La porte de la Gadoue, fermée"
+      ],
+      "asynchrone": true
+    },
+    {
+      "minute": 44,
+      "type": "approche-dragon",
+      "par": "arbitre",
+      "secteurs": [
+        "marche-poissons",
+        "crochet"
+      ],
+      "pions": [
+        "port-arb",
+        "vhagar"
+      ],
+      "motifs": [
+        "Arbalétriers (2) : Se porter à — à 250 m de Vhagar, dragon ennemi posé : approche d'un dragon posé ennemi — règle « l'approche discrète d'un dragon posé » de prompts/mj.md"
+      ],
+      "verbe": "approche:vhagar",
+      "dragon": "vhagar",
+      "raison": "approche d'un dragon posé ennemi — règle « l'approche discrète d'un dragon posé » de prompts/mj.md",
+      "distance_m": 250,
+      "point": [
+        3619,
+        1245
+      ]
+    }
+  ],
+  "faces": [
+    {
+      "minute": 0,
+      "pion": "fer-hda-1",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "dr-garde-maison",
+        "dr-garde-royale",
+        "dr-garde-juree",
+        "dr-arbaletriers",
+        "dr-scorpions-b",
+        "dr-macons",
+        "dr-train"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "fer-hda-2",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "dr-garde-maison",
+        "dr-garde-royale",
+        "dr-garde-juree",
+        "dr-arbaletriers",
+        "dr-scorpions-b",
+        "dr-macons",
+        "dr-train"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "fer-jures",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "dr-garde-maison",
+        "dr-garde-royale",
+        "dr-garde-juree",
+        "dr-arbaletriers",
+        "dr-scorpions-b",
+        "dr-macons",
+        "dr-train"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "fer-sapeurs",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "dr-garde-maison",
+        "dr-garde-royale",
+        "dr-garde-juree",
+        "dr-arbaletriers",
+        "dr-scorpions-b",
+        "dr-macons",
+        "dr-train"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "couchant-chev-1",
+      "secteur": "plaine-couchant",
+      "avec": [
+        "ost-eclaireurs"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "fer-hommes-d-armes",
+      "secteur": "crochet",
+      "avec": [
+        "port-coupe"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "fer-arbaletriers",
+      "secteur": "crochet",
+      "avec": [
+        "port-coupe"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dr-garde-maison",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "fer-hda-1",
+        "fer-hda-2",
+        "fer-jures",
+        "fer-sapeurs",
+        "renfort-hda-1"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dr-garde-royale",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "fer-hda-1",
+        "fer-hda-2",
+        "fer-jures",
+        "fer-sapeurs",
+        "renfort-hda-1"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dr-garde-juree",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "fer-hda-1",
+        "fer-hda-2",
+        "fer-jures",
+        "fer-sapeurs",
+        "renfort-hda-1"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dr-arbaletriers",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "fer-hda-1",
+        "fer-hda-2",
+        "fer-jures",
+        "fer-sapeurs",
+        "renfort-hda-1"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dr-scorpions-b",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "fer-hda-1",
+        "fer-hda-2",
+        "fer-jures",
+        "fer-sapeurs",
+        "renfort-hda-1"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dr-macons",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "fer-hda-1",
+        "fer-hda-2",
+        "fer-jures",
+        "fer-sapeurs",
+        "renfort-hda-1"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dr-train",
+      "secteur": "donjon-rouge",
+      "avec": [
+        "fer-hda-1",
+        "fer-hda-2",
+        "fer-jures",
+        "fer-sapeurs",
+        "renfort-hda-1"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "res-hommes-d-armes",
+      "secteur": "rue-fer",
+      "avec": [
+        "fer-train-1",
+        "port-hda",
+        "port-marins-2",
+        "port-arb"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "ost-chev-2",
+      "secteur": "crochet",
+      "avec": [
+        "port-coupe"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    }
+  ],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "port-arb",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "dragon : couvrir — personne à rencontrer là : rien à calculer",
+      "pion": "fumee-des-mers",
+      "secteur": "quartier-mer"
+    },
+    {
+      "minute": 0,
+      "quoi": "dragon : se-poser",
+      "pion": "vhagar",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "refus : la troupe est en déroute, elle n'obéit pas",
+      "pion": "fer-arb",
+      "secteur": "quartier-mer"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "flotte-escadre",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "flotte-galeres",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "flotte-scorpions",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "refus : la troupe est en déroute, elle n'obéit pas",
+      "pion": "fer-macons",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "attend : le signal n'est pas donné",
+      "pion": "gad-piquiers",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "poursuit sa marche",
+      "pion": "port-coupe",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « La rue de Fer, au nord du Puits-de-Fer » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « La place du Puits-de-Fer » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « Salle des assommoirs » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « donjon-rouge:porte » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « Devant la barbacane » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « Les cours » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fer-hda-1",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fer-hda-2",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fer-jures",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fer-sapeurs",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-train-1",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "couchant-chev-1",
+      "secteur": "plaine-couchant"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "port-hda",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "port-marins-2",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fer-hommes-d-armes",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fer-arbaletriers",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "drg-manteaux",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "drg-arbaletriers",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "drg-scorpions",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "drg-macons",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dr-garde-maison",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dr-garde-royale",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dr-garde-juree",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dr-arbaletriers",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dr-scorpions-b",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dr-macons",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dr-train",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "res-hommes-d-armes",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-chasseurs",
+      "secteur": "rhaenys"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-scorpions-mobiles",
+      "secteur": "rhaenys"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "ost-chev-2",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 11,
+      "quoi": "passe",
+      "pion": "port-arb",
+      "secteur": "crochet",
+      "de": "rue-fer"
+    },
+    {
+      "minute": 16,
+      "quoi": "arrive",
+      "pion": "gad-arbaletriers",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue"
+    },
+    {
+      "minute": 18,
+      "quoi": "arrive",
+      "pion": "renfort-hda-2",
+      "secteur": "plaine-nord",
+      "de": "faubourg-royal"
+    },
+    {
+      "minute": 32,
+      "quoi": "passe",
+      "pion": "ost-chev-1",
+      "secteur": "porte-gadoue",
+      "de": "marche-poissons"
+    },
+    {
+      "minute": 120,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "fer-hda-1",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 120,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "fer-hda-2",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 120,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "fer-jures",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 120,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "fer-sapeurs",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 120,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "dr-garde-maison",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 120,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "dr-garde-royale",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 120,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "dr-garde-juree",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 120,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "dr-arbaletriers",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 120,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "dr-scorpions-b",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 120,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "dr-macons",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 120,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "dr-train",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 120,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "renfort-hda-1",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 120,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "foule-donjon-rouge",
+      "secteur": "donjon-rouge"
+    }
+  ],
+  "part_validee": 0.7217661691542289
+}

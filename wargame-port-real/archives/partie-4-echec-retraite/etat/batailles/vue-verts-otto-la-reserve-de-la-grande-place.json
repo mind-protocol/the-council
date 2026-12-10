@@ -1,0 +1,810 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Hommes d'armes, qui commande « La réserve de la grande place » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 13,
+  "bataille": {
+    "id": "otto-la-reserve-de-la-grande-place",
+    "nom": "La réserve de la grande place",
+    "chef": "le capitaine des Hommes d'armes",
+    "avec": "reserve-hommes-d-armes",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "reserve-hommes-d-armes",
+      "nom": "Hommes d'armes",
+      "type": "hommes-d-armes",
+      "joueur": "otto",
+      "effectif": 400,
+      "effectif_depart": 400,
+      "secteur": "rue-acier",
+      "lieu": "La rue d'Acier — Le carrefour des Trempes",
+      "posture": "en ligne à la lisière du feu, face à la porte du Roi",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 2224,
+      "y": 1260,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "reserve-scorpions",
+      "nom": "Batterie de scorpions mobile",
+      "type": "scorpions-mobiles",
+      "joueur": "otto",
+      "engins": 2,
+      "notes": "Tir 3 à 350 m, comme la batterie fixe. Tour 10 : servants à 7 après l'incendie. Bouge d'un secteur par tour ; ne tire pas le tour où elle roule.",
+      "x": 2159,
+      "y": 1330,
+      "secteur": "rue-acier",
+      "lieu": "La rue d'Acier — Le carrefour des Trempes",
+      "posture": "engins en place",
+      "a_bord_de": null,
+      "effectif": 8,
+      "effectif_depart": 8,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 9,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      }
+    },
+    {
+      "id": "reserve-seaux",
+      "nom": "Compagnie du guet et des seaux",
+      "type": "guet-et-seaux",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Baisse le feu de son secteur d'un niveau par tour ; un feu de niveau 3 ne cède que sur 8 ou plus (2d6).",
+      "effectif_depart": 200,
+      "x": 2200,
+      "y": 1380,
+      "secteur": "rue-acier",
+      "lieu": "en marche vers La porte du Roi — La fourche du Pain",
+      "posture": "arrêtés derrière la ligne des Trempes, le quartier de la porte est à l'ennemi",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 7
+    },
+    {
+      "id": "reserve-milice",
+      "nom": "Milice urbaine (2)",
+      "type": "milice-urbaine",
+      "joueur": "otto",
+      "effectif": 400,
+      "effectif_depart": 400,
+      "x": 1095,
+      "y": 1920,
+      "secteur": "porte-dieux",
+      "lieu": "La porte des Dieux — La porte des Dieux",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "sur_rempart": true,
+      "tour": "tours-la-porte-des-dieux"
+    },
+    {
+      "id": "gadoue-scorpions",
+      "nom": "Batterie de scorpions (2)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 3,
+      "secteur": "rue-acier",
+      "lieu": "La porte du Roi — 50 m au nord de : Le carrefour des Cruches",
+      "posture": "servants repliés derrière la barricade des Trempes, engins abandonnés hors d'usage",
+      "a_bord_de": null,
+      "effectif": 12,
+      "effectif_depart": 12,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "engins abandonnés",
+      "fleches": 9,
+      "x": 2141,
+      "y": 1278
+    },
+    {
+      "id": "fer-guet",
+      "nom": "Manteaux d'or (Guet) (2)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 241,
+      "effectif_depart": 300,
+      "secteur": "rue-acier",
+      "lieu": "La rue d'Acier — Le carrefour des Trempes",
+      "posture": "rallié, à couvert dans les maisons derrière la ligne des Trempes",
+      "a_bord_de": null,
+      "moral": 3,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 7,
+      "morts": 9,
+      "x": 2224,
+      "y": 1330,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      }
+    },
+    {
+      "id": "gadoue-macons",
+      "nom": "Maçons et charpentiers (2)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 146,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "secteur": "rue-acier",
+      "lieu": "La rue d'Acier — Le carrefour des Trempes",
+      "posture": "barricadent le carrefour des Trempes",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 12,
+      "morts": 4,
+      "x": 2024,
+      "y": 1260,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "gadoue-piques",
+      "nom": "Piquiers (1)",
+      "type": "piquiers",
+      "joueur": "otto",
+      "effectif": 400,
+      "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
+      "effectif_depart": 400,
+      "secteur": "rue-acier",
+      "lieu": "La rue d'Acier — Le carrefour des Trempes",
+      "posture": "en ligne derrière la barricade du carrefour des Trempes, face à la porte du Roi",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 2339,
+      "y": 1260,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "dragons-milice",
+      "nom": "Milice urbaine (1)",
+      "type": "milice-urbaine",
+      "joueur": "otto",
+      "effectif": 360,
+      "effectif_depart": 400,
+      "secteur": "rue-acier",
+      "lieu": "La rue d'Acier — La place des Charbons",
+      "posture": "au repos",
+      "a_bord_de": null,
+      "moral": 3,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 7,
+      "morts": 5,
+      "x": 2367,
+      "y": 1355
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté — Les baraques du gué — posée, épuisée, la reine en selle",
+      "source": "vu par : Batterie de scorpions (2)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1481,
+      "y": 375,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté — Les baraques du gué — posé près de Syrax",
+      "source": "vu par : Batterie de scorpions (2)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1520,
+      "y": 330,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-1",
+      "pion": "n2-hommes-d-armes-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes — peut-être 300 hommes — Les baraques du gué — à la voûte de la porte du Roi, chaîne des seaux vers les rues en feu",
+      "source": "vu par : Batterie de scorpions (2)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1900,
+      "y": 650,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-2",
+      "pion": "n2-hommes-d-armes-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes — peut-être 400 hommes — Les baraques du gué — chaîne des seaux devant la porte du Roi",
+      "source": "vu par : Batterie de scorpions (2)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1500,
+      "y": 420,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-archers-1",
+      "pion": "n2-archers-1",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers — peut-être 300 hommes — Les baraques du gué — au pied de la porte du Roi, couvrent les porteurs d'eau",
+      "source": "vu par : Batterie de scorpions (2)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1739,
+      "y": 492,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-levees-1",
+      "pion": "n2-levees-1",
+      "pion_type": "levees",
+      "genre": "troupe",
+      "titre": "Levées",
+      "estimation": "Levées — peut-être 500 hommes — Les baraques du gué — chaîne des seaux depuis la Néra jusqu'à la porte du Roi",
+      "source": "vu par : Batterie de scorpions (2)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1620,
+      "y": 420,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-coupe-jarrets-2",
+      "pion": "n2-coupe-jarrets-2",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets (2)",
+      "estimation": "Coupe-jarrets : perdu de vue",
+      "source": "au contact : Hommes d'armes",
+      "age": "10 heures",
+      "age_heures": 10,
+      "vu_au_tour": 8,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-train-1",
+      "pion": "n2-train-1",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages",
+      "estimation": "Train de bagages — peut-être 50 hommes — Les baraques du gué — en marche",
+      "source": "vu par : Batterie de scorpions (2)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1519,
+      "y": 492,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-archers-2",
+      "pion": "n2-archers-2",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers — peut-être 350 hommes — Les baraques du gué — chaîne des seaux devant la porte du Roi",
+      "source": "vu par : Batterie de scorpions (2)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1808,
+      "y": 484,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-trebuchet-1",
+      "pion": "n2-trebuchet-1",
+      "pion_type": "trebuchet",
+      "genre": "engin",
+      "titre": "Trébuchet",
+      "estimation": "Trébuchet — Les baraques du gué — en marche",
+      "source": "vu par : Batterie de scorpions (2)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1679,
+      "y": 402,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-levees-2",
+      "pion": "n2-levees-2",
+      "pion_type": "levees",
+      "genre": "troupe",
+      "titre": "Levées",
+      "estimation": "Levées — peut-être 550 hommes — Les baraques du gué — chaîne des seaux depuis la Néra jusqu'à la porte du Roi",
+      "source": "vu par : Batterie de scorpions (2)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1600,
+      "y": 470,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-3",
+      "pion": "n2-hommes-d-armes-3",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes — peut-être 400 hommes — Les baraques du gué — tiennent la voûte de la porte du Roi, couvrent les porteurs d'eau",
+      "source": "vu par : Batterie de scorpions (2)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1820,
+      "y": 590,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-septons-1",
+      "pion": "n2-septons-1",
+      "pion_type": "septons",
+      "genre": "troupe",
+      "titre": "Septons et prêcheurs (1)",
+      "estimation": "Septons et prêcheurs : perdu de vue",
+      "source": "au contact : Hommes d'armes",
+      "age": "10 heures",
+      "age_heures": 10,
+      "vu_au_tour": 8,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-escadre-1",
+      "pion": "n2-escadre-1",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 10 nefs — La baie de la Néra — en panne",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 13,
+      "certitude": "probable",
+      "x": 4972,
+      "y": 1152,
+      "secteur": "baie"
+    },
+    {
+      "id": "obs-n2-chevaliers-1",
+      "pion": "n2-chevaliers-1",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances",
+      "estimation": "Chevaliers et lances — peut-être 150 hommes — La plaine du couchant — coupe la route",
+      "source": "vu par : Milice urbaine (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 13,
+      "certitude": "probable",
+      "x": 650,
+      "y": 1700,
+      "secteur": "plaine-couchant"
+    },
+    {
+      "id": "obs-n2-eclaireurs-4",
+      "pion": "n2-eclaireurs-4",
+      "pion_type": "eclaireurs",
+      "genre": "troupe",
+      "titre": "Éclaireurs à cheval",
+      "estimation": "Éclaireurs à cheval — peut-être 50 hommes — Les abords de la Vieille Porte — en reconnaissance",
+      "source": "vu par : Compagnie du guet et des seaux",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1680,
+      "y": 2950,
+      "secteur": "abords-vieille-porte"
+    },
+    {
+      "id": "obs-n2-septons-3",
+      "pion": "n2-septons-3",
+      "pion_type": "septons",
+      "genre": "troupe",
+      "titre": "Septons et prêcheurs (3)",
+      "estimation": "Septons et prêcheurs — peut-être 50 hommes — Les baraques du gué — sous la voûte de la porte du Roi, prêchent vers le quartier en feu",
+      "source": "vu par : Batterie de scorpions (2)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1852,
+      "y": 663,
+      "secteur": "baraques-gue"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 12,
+      "parti_au_tour": 12,
+      "par": "cavalier",
+      "texte": "Rattacher Manteaux d'or (Guet) (2) à « La réserve de la grande place » ; but : Rattacher Manteaux d'or (Guet) (2) à « La réserve de la grande place »",
+      "ordre": {
+        "rang": 3,
+        "unite": {
+          "id": "reserve-hommes-d-armes",
+          "nom": "Hommes d'armes",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 2199,
+            "y": 1335,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "rue-acier",
+              "nom": "La rue d'Acier"
+            },
+            "repere": {
+              "nom": "Le carrefour des Trempes",
+              "id": "carrefour-trempes",
+              "distance_m": 75,
+              "distance_texte": "80 m",
+              "direction": "au nord"
+            },
+            "texte": "La rue d'Acier — 80 m au nord de : Le carrefour des Trempes"
+          }
+        },
+        "verbe": {
+          "id": "reorganiser",
+          "libelle": "Rattacher Manteaux d'or (Guet) (2) à « La réserve de la grande place »",
+          "libre": false,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "",
+        "but": "Rattacher Manteaux d'or (Guet) (2) à « La réserve de la grande place »",
+        "condition": "",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "bataille": {
+          "id": "otto-la-reserve-de-la-grande-place",
+          "nom": "La réserve de la grande place",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "reserve-hommes-d-armes",
+              "nom": "Hommes d'armes"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "reserve-scorpions",
+              "nom": "Batterie de scorpions mobile"
+            },
+            {
+              "id": "reserve-seaux",
+              "nom": "Compagnie du guet et des seaux"
+            },
+            {
+              "id": "reserve-milice",
+              "nom": "Milice urbaine (2)"
+            },
+            {
+              "id": "gadoue-scorpions",
+              "nom": "Batterie de scorpions (2)"
+            }
+          ]
+        },
+        "reorganisation": {
+          "action": "rattacher",
+          "troupe": {
+            "id": "fer-guet",
+            "nom": "Manteaux d'or (Guet) (2)"
+          },
+          "de": {
+            "id": "otto-la-garde-de-la-porte-de-fer",
+            "nom": "La garde de la porte de Fer"
+          }
+        },
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 13,
+      "parti_au_tour": 13,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Votre mission du tour 11 tient : barrer la route de la grande place et du château face à la porte du Roi, sur la ligne Enclume, Trempes, place des Charbons, derrière la barricade des maçons. Le Guet (2) et les Piquiers (1) sont à vous. Je vous rattache aussi la milice (1), qui se repose à la place des Charbons : gardez-la en seconde ligne, à couvert, sans l'engager tant qu'elle est ébranlée. Fait à régler pendant l'accalmie : le quartier de la Vieille Porte est à 3 contre nous. Les seaux y donnent du grain (« Distribuer du grain ») une fois, ce tour, sans réquisition. Le quartier de la porte du Roi est en colère contre les Noirs : n'y faites rien qui la retourne, et si le feu reprend vers nos rues, les seaux éteignent avant tout. Il faut durer : chaque heure gagnée rapproche les secours. — LIMITE : Ne pas sortir des murs, ne pas entrer dans les cendres de la porte du Roi pour poursuivre. Ne pas reculer au-delà de la grande place sans que la ligne soit tournée ou enfoncée. Aucune réquisition, aucune violence contre les habitants. Les seaux ne quittent pas la Vieille Porte. — DEVANT L'IMPRÉVU : Si l'ennemi passe les cendres en force : décrochez en ordre sur la grande place et barrez-la ; si elle tombe, repliez-vous sur le Donjon Rouge par la colline d'Aegon, où la Seconde porte vous sera ouverte. Si les dragons ennemis frappent la ligne : à couvert dans les maisons et derrière la barricade, seule la batterie mobile tire, on ne se disperse pas. Si la batterie (2), fixe, est menacée par le feu ou par l'ennemi : ses servants l'abandonnent après avoir démonté ce qu'ils peuvent, mieux vaut un engin perdu que douze hommes. Si une foule se lève à la Vieille Porte : on ne la charge pas, on recule aux Tonnelles et on redonne du grain. — COMPTE RENDU ATTENDU : À la fin de l'accalmie : où est la ligne, qui l'a rejointe, l'état de la barricade, la colère de la Vieille Porte après le grain, et ce que fait l'ennemi aux baraques du gué (dragons, trébuchet, bannières). Puis aussitôt si l'ennemi passe le feu.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "reserve-hommes-d-armes",
+          "nom": "Hommes d'armes",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 2291,
+            "y": 1350,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "rue-acier",
+              "nom": "La rue d'Acier"
+            },
+            "repere": {
+              "nom": "La place des Charbons",
+              "id": "place-charbons",
+              "distance_m": 76,
+              "distance_texte": "80 m",
+              "direction": "à l'ouest"
+            },
+            "texte": "La rue d'Acier — 80 m à l'ouest de : La place des Charbons"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 2196,
+          "y": 1260,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rue-acier",
+            "nom": "La rue d'Acier"
+          },
+          "repere": {
+            "nom": "Le carrefour des Trempes",
+            "id": "carrefour-trempes",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La rue d'Acier — Le carrefour des Trempes"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Votre mission du tour 11 tient : barrer la route de la grande place et du château face à la porte du Roi, sur la ligne Enclume, Trempes, place des Charbons, derrière la barricade des maçons. Le Guet (2) et les Piquiers (1) sont à vous. Je vous rattache aussi la milice (1), qui se repose à la place des Charbons : gardez-la en seconde ligne, à couvert, sans l'engager tant qu'elle est ébranlée. Fait à régler pendant l'accalmie : le quartier de la Vieille Porte est à 3 contre nous. Les seaux y donnent du grain (« Distribuer du grain ») une fois, ce tour, sans réquisition. Le quartier de la porte du Roi est en colère contre les Noirs : n'y faites rien qui la retourne, et si le feu reprend vers nos rues, les seaux éteignent avant tout. Il faut durer : chaque heure gagnée rapproche les secours.",
+        "condition": "Si l'ennemi passe les cendres en force : décrochez en ordre sur la grande place et barrez-la ; si elle tombe, repliez-vous sur le Donjon Rouge par la colline d'Aegon, où la Seconde porte vous sera ouverte. Si les dragons ennemis frappent la ligne : à couvert dans les maisons et derrière la barricade, seule la batterie mobile tire, on ne se disperse pas. Si la batterie (2), fixe, est menacée par le feu ou par l'ennemi : ses servants l'abandonnent après avoir démonté ce qu'ils peuvent, mieux vaut un engin perdu que douze hommes. Si une foule se lève à la Vieille Porte : on ne la charge pas, on recule aux Tonnelles et on redonne du grain.",
+        "suite": null,
+        "arret": "Ne pas sortir des murs, ne pas entrer dans les cendres de la porte du Roi pour poursuivre. Ne pas reculer au-delà de la grande place sans que la ligne soit tournée ou enfoncée. Aucune réquisition, aucune violence contre les habitants. Les seaux ne quittent pas la Vieille Porte.",
+        "roles": "",
+        "message": {
+          "mission": "Votre mission du tour 11 tient : barrer la route de la grande place et du château face à la porte du Roi, sur la ligne Enclume, Trempes, place des Charbons, derrière la barricade des maçons. Le Guet (2) et les Piquiers (1) sont à vous. Je vous rattache aussi la milice (1), qui se repose à la place des Charbons : gardez-la en seconde ligne, à couvert, sans l'engager tant qu'elle est ébranlée. Fait à régler pendant l'accalmie : le quartier de la Vieille Porte est à 3 contre nous. Les seaux y donnent du grain (« Distribuer du grain ») une fois, ce tour, sans réquisition. Le quartier de la porte du Roi est en colère contre les Noirs : n'y faites rien qui la retourne, et si le feu reprend vers nos rues, les seaux éteignent avant tout. Il faut durer : chaque heure gagnée rapproche les secours.",
+          "limite": "Ne pas sortir des murs, ne pas entrer dans les cendres de la porte du Roi pour poursuivre. Ne pas reculer au-delà de la grande place sans que la ligne soit tournée ou enfoncée. Aucune réquisition, aucune violence contre les habitants. Les seaux ne quittent pas la Vieille Porte.",
+          "imprevu": "Si l'ennemi passe les cendres en force : décrochez en ordre sur la grande place et barrez-la ; si elle tombe, repliez-vous sur le Donjon Rouge par la colline d'Aegon, où la Seconde porte vous sera ouverte. Si les dragons ennemis frappent la ligne : à couvert dans les maisons et derrière la barricade, seule la batterie mobile tire, on ne se disperse pas. Si la batterie (2), fixe, est menacée par le feu ou par l'ennemi : ses servants l'abandonnent après avoir démonté ce qu'ils peuvent, mieux vaut un engin perdu que douze hommes. Si une foule se lève à la Vieille Porte : on ne la charge pas, on recule aux Tonnelles et on redonne du grain.",
+          "compte_rendu": "À la fin de l'accalmie : où est la ligne, qui l'a rejointe, l'état de la barricade, la colère de la Vieille Porte après le grain, et ce que fait l'ennemi aux baraques du gué (dragons, trébuchet, bannières). Puis aussitôt si l'ennemi passe le feu."
+        },
+        "bataille": {
+          "id": "otto-la-reserve-de-la-grande-place",
+          "nom": "La réserve de la grande place",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "reserve-hommes-d-armes",
+              "nom": "Hommes d'armes"
+            },
+            {
+              "id": "reserve-scorpions",
+              "nom": "Batterie de scorpions mobile"
+            },
+            {
+              "id": "fer-guet",
+              "nom": "Manteaux d'or (Guet) (2)"
+            },
+            {
+              "id": "gadoue-macons",
+              "nom": "Maçons et charpentiers (2)"
+            },
+            {
+              "id": "gadoue-piques",
+              "nom": "Piquiers (1)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "reserve-seaux",
+              "nom": "Compagnie du guet et des seaux"
+            },
+            {
+              "id": "reserve-milice",
+              "nom": "Milice urbaine (2)"
+            },
+            {
+              "id": "gadoue-scorpions",
+              "nom": "Batterie de scorpions (2)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 13,
+      "parti_au_tour": 13,
+      "par": "cavalier",
+      "texte": "Rattacher Milice urbaine (1) à « La réserve de la grande place » ; but : Rattacher Milice urbaine (1) à « La réserve de la grande place »",
+      "ordre": {
+        "rang": 3,
+        "unite": {
+          "id": "reserve-hommes-d-armes",
+          "nom": "Hommes d'armes",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 2291,
+            "y": 1350,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "rue-acier",
+              "nom": "La rue d'Acier"
+            },
+            "repere": {
+              "nom": "La place des Charbons",
+              "id": "place-charbons",
+              "distance_m": 76,
+              "distance_texte": "80 m",
+              "direction": "à l'ouest"
+            },
+            "texte": "La rue d'Acier — 80 m à l'ouest de : La place des Charbons"
+          }
+        },
+        "verbe": {
+          "id": "reorganiser",
+          "libelle": "Rattacher Milice urbaine (1) à « La réserve de la grande place »",
+          "libre": false,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "",
+        "but": "Rattacher Milice urbaine (1) à « La réserve de la grande place »",
+        "condition": "",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "bataille": {
+          "id": "otto-la-reserve-de-la-grande-place",
+          "nom": "La réserve de la grande place",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "reserve-hommes-d-armes",
+              "nom": "Hommes d'armes"
+            },
+            {
+              "id": "reserve-scorpions",
+              "nom": "Batterie de scorpions mobile"
+            },
+            {
+              "id": "fer-guet",
+              "nom": "Manteaux d'or (Guet) (2)"
+            },
+            {
+              "id": "gadoue-macons",
+              "nom": "Maçons et charpentiers (2)"
+            },
+            {
+              "id": "gadoue-piques",
+              "nom": "Piquiers (1)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "reserve-seaux",
+              "nom": "Compagnie du guet et des seaux"
+            },
+            {
+              "id": "reserve-milice",
+              "nom": "Milice urbaine (2)"
+            },
+            {
+              "id": "gadoue-scorpions",
+              "nom": "Batterie de scorpions (2)"
+            }
+          ]
+        },
+        "reorganisation": {
+          "action": "rattacher",
+          "troupe": {
+            "id": "dragons-milice",
+            "nom": "Milice urbaine (1)"
+          },
+          "de": {
+            "id": "otto-la-garde-de-la-porte-des-dragons",
+            "nom": "La garde de la porte des Dragons"
+          }
+        },
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": [
+      {
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Votre mission du tour 11 tient : barrer la route de la grande place et du château face à la porte du Roi, sur la ligne Enclume, Trempes, place des Charbons, derrière la barricade des maçons. Le Guet (2) et les Piquiers (1) sont à vous. Je vous rattache aussi la milice (1), qui se repose à la place des Charbons : gardez-la en seconde ligne, à couvert, sans l'engager tant qu'elle est ébranlée. Fait à régler pendant l'accalmie : le quartier de la Vieille Porte est à 3 contre nous. Les seaux y donnent du grain (« Distribuer du grain ») une fois, ce tour, sans réquisition. Le quartier de la porte du Roi est en colère contre les Noirs : n'y faites rien qui la retourne, et si le feu reprend vers nos rues, les seaux éteignent avant tout. Il faut durer : chaque heure gagnée rapproche les secours. — LIMITE : Ne pas sortir des murs, ne pas entrer dans les cendres de la porte du Roi pour poursuivre. Ne pas reculer au-delà de la grande place sans que la ligne soit tournée ou enfoncée. Aucune réquisition, aucune violence contre les habitants. Les seaux ne quittent pas la Vieille Porte. — DEVANT L'IMPRÉVU : Si l'ennemi passe les cendres en force : décrochez en ordre sur la grande place et barrez-la ; si elle tombe, repliez-vous sur le Donjon Rouge par la colline d'Aegon, où la Seconde porte vous sera ouverte. Si les dragons ennemis frappent la ligne : à couvert dans les maisons et derrière la barricade, seule la batterie mobile tire, on ne se disperse pas. Si la batterie (2), fixe, est menacée par le feu ou par l'ennemi : ses servants l'abandonnent après avoir démonté ce qu'ils peuvent, mieux vaut un engin perdu que douze hommes. Si une foule se lève à la Vieille Porte : on ne la charge pas, on recule aux Tonnelles et on redonne du grain. — COMPTE RENDU ATTENDU : À la fin de l'accalmie : où est la ligne, qui l'a rejointe, l'état de la barricade, la colère de la Vieille Porte après le grain, et ce que fait l'ennemi aux baraques du gué (dragons, trébuchet, bannières). Puis aussitôt si l'ennemi passe le feu.",
+        "parti_au_tour": 13
+      },
+      {
+        "ordre": "Rattacher Milice urbaine (1) à « La réserve de la grande place » ; but : Rattacher Milice urbaine (1) à « La réserve de la grande place »",
+        "parti_au_tour": 13
+      }
+    ],
+    "dernier_rapport_parti_au_tour": 13
+  }
+}

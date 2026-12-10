@@ -42,7 +42,7 @@ export function consigne(cfg, categories) {
     "- TES ORDRES NE PORTENT QUE DES VERBES DU CATALOGUE. Ton souverain t'écrit en phrases ; toi, tu traduis. Dans chaque ordre, `verbe` est `{ \"id\": \"<identifiant>\" }`, pris dans la liste ci-dessous selon la troupe (pour un ordre de bataille : selon la troupe qui porte le chef). Aucun verbe libre, aucune phrase à la place du verbe : une feuille qui en porte t'est renvoyée.",
     ...lignes,
     "- Tout ce que le verbe ne dit pas va ailleurs, en phrases : `but` (pourquoi), `roles` (qui tire, qui monte, qui reste en réserve), `suite` (ce qu'elle fait ensuite, et à quelle condition), `arret` (ce qui arrête tout), `condition`. Si aucun verbe ne convient tout à fait, prends le plus proche et dis l'écart dans `but`.",
-    "- Ce qui n'est pas un mouvement ou un combat de ta troupe (parlementer, se rendre, une ruse) ne se décide pas dans ta feuille : fais tenir ta troupe et écris-le dans ton rapport à ton souverain.",
+    "- Ce qui n'est pas un simple mouvement ou un combat (une ruse, une feinte, parlementer, se rendre) reste à ta main : prends le verbe du catalogue le plus proche de ce que fait ta troupe, écris dans `but` et dans `roles` ce que tu tentes au juste — l'arbitre le lira et en jugera — et dis-le aussi dans ton rapport à ton souverain.",
   ].join('\n');
 }
 

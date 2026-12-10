@@ -202,6 +202,35 @@ essai('une sortie victorieuse du défenseur est comptée pour le score', () => {
   assert.equal(J.sortie_victorieuse, true); assert.equal(v.exploits.verts.sorties, 1);
 });
 
+// ------------------------------------------------------------------ la passe d intimidation : le rempart, ce qu on voit d en haut
+essai('la passe d\'intimidation jette pour la troupe du rempart, comme la commande de l\'arbitre, et le note', () => {
+  let baissees = 0, tiennent = 0;
+  for (let n = 0; n < 12; n++) {
+    const v = mondeDragon(); Object.assign(P(v, D0.id), { sur_rempart: true, x: undefined, y: undefined });      // sans place, la marque décide (une troupe placée : son tracé)
+    const j = regler(v, R(vol('intimider', { cible: null })), { ...opts, base: n * 60 }).journal.find((y) => y.type === 'dragon');
+    if (j.a_lieu === false) continue;
+    const b = (j.tetes_baissees || []).includes(D0.id), tient = (j.tiennent_le_rempart || []).includes(D0.id);
+    assert.ok(b !== tient, 'la troupe du rempart est jetée une fois');
+    assert.equal(P(v, D0.id).tete_baissee_au_tour === 1, b);
+    assert.match(j.vu, b ? /terr/ : /resté à ses créneaux et tire toujours/);
+    if (!b) assert.match(j.vu, /ne le doit pas au dragon/);
+    assert.equal(v.passes_de_dragon.liste.length, 1);
+    if (b) baissees++; else tiennent++;
+  }
+  assert.ok(baissees + tiennent > 0, 'aucune passe n\'a eu lieu');
+});
+essai('sans rempart ni troupe fragile, le dragonnier voit que personne n\'a bougé', () => {
+  const v = mondeDragon(); Object.assign(P(v, D0.id), { sur_rempart: false, posture: null, x: undefined, y: undefined });
+  const j = regler(v, R(vol('intimider', { cible: null })), opts).journal.find((y) => y.type === 'dragon');
+  if (j.a_lieu !== false && !j.tests && !j.tetes_baissees && !j.tiennent_le_rempart) { assert.match(j.vu, /personne n'a rompu ni quitté son poste/); assert.match(j.vu, /ne le doit pas au dragon/); }
+  else assert.equal(typeof (j.vu ?? ''), 'string');
+});
+essai('un dragon hors de combat laisse une ligne au lieu de se taire', () => {
+  const v = mondeDragon(); P(v, DR0.id).etat = 'abattu';
+  const j = regler(v, R(vol('intimider')), opts).journal.find((y) => y.type === 'dragon');
+  assert.ok(j, 'aucune ligne'); assert.match(j.effet, /hors de combat/);
+});
+
 let rates = 0;
 for (const [nom, f] of essais) { try { f(); console.log('ok   ' + nom); } catch (e) { rates++; console.log('RATÉ ' + nom + '\n     ' + String(e?.message || e).split('\n')[0]); } }
 console.log(`\n${essais.length - rates}/${essais.length} essais passent.`);

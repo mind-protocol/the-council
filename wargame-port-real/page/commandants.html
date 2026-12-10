@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La prise de Port-Réal — choisir ses commandants</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #1d2027; color: #e9e3d2; font: 15px/1.45 Georgia, 'Times New Roman', serif; }
+  header { padding: 14px 22px; border-bottom: 1px solid #3a404c; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: baseline; }
+  h1 { font-size: 20px; margin: 0; }
+  header p { margin: 0; color: #b9b29d; max-width: 70ch; }
+  header a { color: #d9b765; }
+  #etat { margin-left: auto; color: #b9b29d; }
+  #etat.erreur { color: #f0a08a; }
+  main { padding: 6px 22px 40px; }
+  .camp > h2 { font-size: 17px; margin: 22px 0 4px; display: flex; gap: 10px; align-items: baseline; }
+  .camp > h2 small { color: #b9b29d; font-weight: normal; font-size: 13px; }
+  .camp.noirs > h2 { color: #e2b8b0; }
+  .camp.verts > h2 { color: #b4d6b0; }
+  .sans-nom { color: #b9b29d; font-size: 13px; margin: 0 0 10px; }
+  .cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+  article { background: #262a33; border: 1px solid #3a404c; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  article.commande { border-color: #d9b765; }
+  article h3 { font-size: 16px; margin: 0; }
+  .titre { color: #b9b29d; font-size: 13px; margin: 2px 0 0; font-style: italic; }
+  .tete { display: flex; gap: 10px; align-items: flex-start; }
+  .ecu { flex: none; width: 48px; height: 56px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+  .portrait { margin: 0; font-size: 14px; }
+  .traits { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+  .traits li { font-size: 12px; line-height: 1.3; padding: 2px 9px; border-radius: 999px; border: 1px solid #6b5630; background: #3a2f22; color: #ecd9a6; white-space: nowrap; }
+  .camp.noirs .traits li { border-color: #6e4640; background: #3a2826; color: #edc9c2; }
+  .camp.verts .traits li { border-color: #476a44; background: #263626; color: #c6e2c2; }
+  .affecter { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: #b9b29d; margin-top: auto; }
+  select { font: inherit; font-size: 14px; color: #e9e3d2; background: #1d2027; border: 1px solid #454c59; border-radius: 4px; padding: 5px 6px; width: 100%; }
+  select:disabled { opacity: .5; }
+  details { font-size: 13px; color: #cfc8b4; }
+  summary { cursor: pointer; color: #d9b765; }
+  details p, details li { margin: 4px 0; }
+  details ul { margin: 4px 0; padding-left: 18px; }
+  .lecons { white-space: pre-wrap; background: #20232a; border-radius: 5px; padding: 6px 8px; }
+  .passe { color: #b9b29d; font-size: 12px; }
+  .passe b { color: #e9e3d2; font-weight: normal; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Choisir ses commandants</h1>
+  <p>Cinq personnages par camp. Chacun commande une bataille, se souvient de ses tours et de ses parties, et écrit ses leçons à la fin de chacune. Un changement vaut dès le tour suivant.</p>
+  <p><a id="retour" href="/">← Retour</a> · <a id="batailles" href="/page/batailles.html">Ranger les batailles</a></p>
+  <span id="etat" aria-live="polite"></span>
+</header>
+<main id="camps"></main>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const siege = (new URLSearchParams(location.search).get('joueur') || '').toLowerCase();
+const API = `/api/commandants?joueur=${encodeURIComponent(siege)}`;
+const NOM_CAMP = { noirs: 'Les Noirs', verts: 'Les Verts' };
+$('retour').href = '/' + location.search;
+$('batailles').href = '/page/batailles.html' + location.search;
+if (siege === 'arbitre') $('batailles').hidden = true;
+
+const dire = (t, erreur = false) => { $('etat').textContent = t; $('etat').classList.toggle('erreur', erreur); };
+
+// les traits de caractère, un cartouche chacun (« Fier, patient, las de la guerre. » → trois cartouches)
+function traits(texte) {
+  const l = String(texte || '').replace(/\.\s*$/, '').split(/\s*,\s*/).map((s) => s.trim()).filter(Boolean);
+  return l.length ? `<ul class="traits" aria-label="Traits de caractère">${l.map((s) => `<li>${esc(s.charAt(0).toUpperCase() + s.slice(1))}</li>`).join('')}</ul>` : '';
+}
+
+function carte(c, p) {
+  const options = ['<option value="">— aucune bataille —</option>', ...c.batailles.map((b) => {
+    const tenant = b.personnage && b.personnage !== p.id ? c.personnages.find((x) => x.id === b.personnage)?.nom : null;
+    return `<option value="${esc(b.id)}"${b.id === p.bataille ? ' selected' : ''}>${esc(b.nom)}${tenant ? ` (à ${esc(tenant)} : ils échangent)` : ''}</option>`;
+  })].join('');
+  const parties = p.parties.length
+    ? `<details><summary>${p.parties.length} partie${p.parties.length > 1 ? 's' : ''} menée${p.parties.length > 1 ? 's' : ''}</summary><ul>${[...p.parties].reverse().map((x) =>
+        `<li><span class="passe">${esc(x.date || '')} — <b>${esc(x.nom || '')}</b>, « ${esc(x.bataille || '')} » (${esc(x.camp || '')})${x.issue ? ' — ' + esc(x.issue) : ''}</span><br>${esc(x.resume || '')}</li>`).join('')}</ul></details>`
+    : '<p class="passe">Aucune partie menée pour l\'instant.</p>';
+  const lecons = p.lecons ? `<details><summary>Ses leçons</summary><p class="lecons">${esc(p.lecons)}</p></details>` : '';
+  return `<article class="${p.bataille ? 'commande' : ''}">
+    <div class="tete"><img class="ecu" src="/page/icones-commandants/${esc(p.id)}.svg" alt="" width="48" height="56" onerror="this.remove()">
+      <div><h3>${esc(p.nom)}</h3><p class="titre">${esc(p.titre)}</p></div></div>
+    <p class="portrait">${esc(p.portrait)}</p>
+    ${traits(p.caractere)}
+    <details><summary>Sa manière de commander</summary><p>${esc(p.maniere)}</p>${p.parole ? `<p><i>Sa façon de parler.</i> ${esc(p.parole)}</p>` : ''}</details>
+    ${parties}${lecons}
+    <label class="affecter">Il commande
+      <select data-camp="${esc(c.camp)}" data-personnage="${esc(p.id)}" data-avant="${esc(p.bataille || '')}"${c.modifiable ? '' : ' disabled'} aria-label="Bataille commandée par ${esc(p.nom)}">${options}</select>
+    </label>
+  </article>`;
+}
+
+function dessiner(d) {
+  $('camps').innerHTML = d.camps.map((c) => {
+    const sans = c.batailles.filter((b) => !b.personnage);
+    return `<section class="camp ${esc(c.camp)}">
+      <h2>${esc(NOM_CAMP[c.camp] || c.camp)} <small>${c.batailles.length} bataille${c.batailles.length > 1 ? 's' : ''}, ${c.personnages.filter((p) => p.bataille).length} commandant${c.personnages.filter((p) => p.bataille).length > 1 ? 's' : ''} nommé${c.personnages.filter((p) => p.bataille).length > 1 ? 's' : ''}</small></h2>
+      ${c.batailles.length ? '' : '<p class="sans-nom">Aucune bataille n\'est encore rangée dans ce camp : les commandants seront affectés quand elles le seront.</p>'}
+      ${sans.length ? `<p class="sans-nom">Sans commandant nommé (un capitaine sans mémoire les mène) : ${sans.map((b) => esc(b.nom)).join(', ')}.</p>` : ''}
+      <div class="cartes">${c.personnages.map((p) => carte(c, p)).join('')}</div>
+    </section>`;
+  }).join('') || '<p class="sans-nom">Rien à montrer.</p>';
+}
+
+async function charger() {
+  try {
+    const r = await fetch(API, { cache: 'no-store' }), d = await r.json();
+    if (!r.ok) throw new Error(d.erreur || r.status);
+    dessiner(d); dire('');
+  } catch (e) { dire('Lecture impossible : ' + e.message, true); }
+}
+
+$('camps').addEventListener('change', async (ev) => {
+  const s = ev.target.closest('select[data-personnage]');
+  if (!s) return;
+  const camp = s.dataset.camp, personnage = s.dataset.personnage, avant = s.dataset.avant;
+  // « aucune bataille » : la bataille qu'il tenait revient à un capitaine sans nom
+  const corps = s.value ? { camp, bataille: s.value, personnage } : { camp, bataille: avant, personnage: null };
+  if (!corps.bataille) return;
+  dire('Enregistrement…');
+  try {
+    const r = await fetch(API, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) }), d = await r.json();
+    if (!r.ok) throw new Error(d.erreur || r.status);
+    dessiner(d); dire('Enregistré.');
+  } catch (e) { dire('Refusé : ' + e.message, true); charger(); }
+});
+
+charger();
+</script>
+</body>
+</html>

@@ -4,12 +4,12 @@
   "echelle": "ville",
   "tour": 5,
   "phase": "assaut",
-  "moment": "Premier jour, la nuit — quatrième heure de la nuit — accalmie de six heures",
+  "moment": "Deuxième jour, troisième heure du jour — une heure",
   "joueur": "otto",
   "joueur_nom": "Ser Otto Hightower",
   "camp": "verts",
   "rendu_par": "ia",
-  "rendu_le": "2026-12-08T14:41:04.548Z",
+  "rendu_le": "2026-12-08T23:20:58.311Z",
   "avertissements": [],
   "signaux": [],
   "plis": [],
@@ -17,26 +17,27 @@
     {
       "rang": 1,
       "unite": {
-        "id": "reserve-hommes-d-armes",
-        "nom": "Hommes d'armes",
-        "type": "hommes-d-armes",
+        "id": "dj-garde",
+        "nom": "Garde de maison (1)",
+        "type": "garde-de-maison",
         "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 1498,
-          "y": 1812,
+          "x": 3379,
+          "y": 1230,
           "dans_les_murs": true,
           "secteur": {
-            "id": "marche-chevaux",
-            "nom": "Le marché aux chevaux"
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
           },
           "repere": {
-            "nom": "Le marché aux chevaux",
-            "distance_m": 58,
-            "distance_texte": "60 m",
-            "direction": "à l'est"
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 38,
+            "distance_texte": "40 m",
+            "direction": null
           },
-          "texte": "Le marché aux chevaux — 60 m à l'est de : Le marché aux chevaux"
+          "texte": "Le Donjon Rouge — La place des Officiers"
         }
       },
       "verbe": {
@@ -46,58 +47,78 @@
         "lourd": false
       },
       "lieu": {
-        "x": 1752,
-        "y": 2784,
+        "x": 3384,
+        "y": 640,
         "dans_les_murs": true,
         "secteur": {
-          "id": "porte-vieille",
-          "nom": "La Vieille Porte"
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
         },
         "repere": {
-          "nom": "La Vieille Porte",
-          "distance_m": 0,
-          "distance_texte": "0 m",
+          "nom": "La porte de la Gadoue",
+          "distance_m": 28,
+          "distance_texte": "30 m",
           "direction": null
         },
-        "texte": "La Vieille Porte — La Vieille Porte"
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
       },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "URGENT. Des coupe-jarrets (environ 80) tiennent la Vieille Porte ouverte de l'intérieur. Les hommes d'armes y marchent aussitôt, les chassent et referment la porte. Les seaux suivent pour la barricader et la garder fermée. La batterie mobile reste à la porte du Roi, sur le trébuchet. Vous n'aurez rien de plus important à faire cette nuit : une porte ouverte livre la ville.",
-      "condition": "Si l'armée ennemie est déjà entrée en force par la Vieille Porte : ne vous faites pas écraser. Barrez la rue au carrefour des Tavernes-Basses ou à la fourche des Tonnelles, puis tenez la route de la grande place. Si la porte est vide et refermée : laissez-y 100 hommes avec les seaux, et le reste revient à la fourche du Pain.",
+      "but": "Le coup de l'ennemi est à la Gadoue : ses sapeurs creusent la porte murée et trois heures de sape font brèche. La Garde jurée (2) RESTE sur le mur de la Gadoue, à l'est de la porte, même quand les hommes d'armes de la réserve arrivent : elle tient le parapet contre les échelles. Envoyez aussi les 100 arbalétriers de la Tour du sud-est sur le mur de la Gadoue, à l'ouest de la porte, pour tirer sur les sapeurs à chaque heure. Dès que la barricade derrière la Voûte est faite, les 100 maçons qui y travaillent vont dresser une barricade en travers de la rue derrière la Gadoue, au coin des Fours, pour le cas où la porte tomberait. Le reste tient ses postes : Courtine sud garnie, Maegor sous la Garde Royale, boyau muré et gardé.",
+      "condition": "Si le château lui-même est assailli ou qu'un ennemi sort du boyau : arbalétriers et Garde jurée (2) rentrent aussitôt à leurs postes. Si la Gadoue fait brèche : la Garde jurée (2) tient l'escalier du mur, les maçons finissent la barricade du coin des Fours et se retirent derrière elle, rien ne descend vers le port. Si un dragon frappe le mur : à couvert sous la pierre, les batteries tirent.",
       "suite": null,
-      "arret": "Ne pas sortir des murs pour poursuivre l'ennemi. Ne pas dégarnir le mur de la porte des Dieux ni la porte du Roi.",
+      "arret": "À aucun prix la Garde Royale ni la Garde jurée (1) ne quittent Maegor et la Seconde porte : le roi et les enfants y sont. Aucune troupe ne sort des murs de la ville. Les 50 gardes et 50 maçons du boyau ne bougent pas.",
       "roles": "",
       "message": {
-        "mission": "URGENT. Des coupe-jarrets (environ 80) tiennent la Vieille Porte ouverte de l'intérieur. Les hommes d'armes y marchent aussitôt, les chassent et referment la porte. Les seaux suivent pour la barricader et la garder fermée. La batterie mobile reste à la porte du Roi, sur le trébuchet. Vous n'aurez rien de plus important à faire cette nuit : une porte ouverte livre la ville.",
-        "limite": "Ne pas sortir des murs pour poursuivre l'ennemi. Ne pas dégarnir le mur de la porte des Dieux ni la porte du Roi.",
-        "imprevu": "Si l'armée ennemie est déjà entrée en force par la Vieille Porte : ne vous faites pas écraser. Barrez la rue au carrefour des Tavernes-Basses ou à la fourche des Tonnelles, puis tenez la route de la grande place. Si la porte est vide et refermée : laissez-y 100 hommes avec les seaux, et le reste revient à la fourche du Pain.",
-        "compte_rendu": "Dès que vous arrivez à la Vieille Porte : ce que vous y trouvez, et ce que l'on voit devant. Ensuite, dès que la porte est refermée ou perdue."
+        "mission": "Le coup de l'ennemi est à la Gadoue : ses sapeurs creusent la porte murée et trois heures de sape font brèche. La Garde jurée (2) RESTE sur le mur de la Gadoue, à l'est de la porte, même quand les hommes d'armes de la réserve arrivent : elle tient le parapet contre les échelles. Envoyez aussi les 100 arbalétriers de la Tour du sud-est sur le mur de la Gadoue, à l'ouest de la porte, pour tirer sur les sapeurs à chaque heure. Dès que la barricade derrière la Voûte est faite, les 100 maçons qui y travaillent vont dresser une barricade en travers de la rue derrière la Gadoue, au coin des Fours, pour le cas où la porte tomberait. Le reste tient ses postes : Courtine sud garnie, Maegor sous la Garde Royale, boyau muré et gardé.",
+        "limite": "À aucun prix la Garde Royale ni la Garde jurée (1) ne quittent Maegor et la Seconde porte : le roi et les enfants y sont. Aucune troupe ne sort des murs de la ville. Les 50 gardes et 50 maçons du boyau ne bougent pas.",
+        "imprevu": "Si le château lui-même est assailli ou qu'un ennemi sort du boyau : arbalétriers et Garde jurée (2) rentrent aussitôt à leurs postes. Si la Gadoue fait brèche : la Garde jurée (2) tient l'escalier du mur, les maçons finissent la barricade du coin des Fours et se retirent derrière elle, rien ne descend vers le port. Si un dragon frappe le mur : à couvert sous la pierre, les batteries tirent.",
+        "compte_rendu": "À la fin de l'heure : où en est la sape, pertes au mur de la Gadoue, si la barricade de la Voûte est faite et celle du coin des Fours commencée, ce que font Syrax et Caraxès."
       },
       "bataille": {
-        "id": "otto-la-reserve-de-la-grande-place",
-        "nom": "La réserve de la grande place",
-        "chef": "le capitaine des Hommes d'armes",
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
         "membres": [
           {
-            "id": "reserve-hommes-d-armes",
-            "nom": "Hommes d'armes"
+            "id": "dj-garde",
+            "nom": "Garde de maison (1)"
           },
           {
-            "id": "reserve-scorpions",
-            "nom": "Batterie de scorpions mobile"
+            "id": "dj-jures-1",
+            "nom": "Garde jurée (1)"
+          },
+          {
+            "id": "dj-garde-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "dj-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dj-scorpions-1",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dj-scorpions-2",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "dj-seaux",
+            "nom": "Compagnie du guet et des seaux"
+          },
+          {
+            "id": "dj-macons",
+            "nom": "Maçons et charpentiers (1)"
           }
         ],
         "detachees": [
           {
-            "id": "reserve-seaux",
-            "nom": "Compagnie du guet et des seaux"
-          },
-          {
-            "id": "reserve-milice",
-            "nom": "Milice urbaine (2)"
+            "id": "dj-jures-2",
+            "nom": "Garde jurée (2)"
           }
         ]
       },
@@ -108,27 +129,26 @@
     {
       "rang": 2,
       "unite": {
-        "id": "dragons-guet",
-        "nom": "Manteaux d'or (Guet) (3)",
-        "type": "manteaux-d-or",
+        "id": "gad-arbaletriers",
+        "nom": "Arbalétriers (3)",
+        "type": "arbaletriers",
         "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 3159,
-          "y": 2825,
+          "x": 3363,
+          "y": 625,
           "dans_les_murs": true,
           "secteur": {
-            "id": "porte-dragons",
-            "nom": "La porte des Dragons"
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
           },
           "repere": {
-            "nom": "Le carrefour du Dragon-Tombé",
-            "id": "dragon-tombe",
-            "distance_m": 118,
-            "distance_texte": "100 m",
-            "direction": "au sud-est"
+            "nom": "La porte de la Gadoue",
+            "distance_m": 25,
+            "distance_texte": "20 m",
+            "direction": null
           },
-          "texte": "La porte des Dragons — 100 m au sud-est de : Le carrefour du Dragon-Tombé"
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
         }
       },
       "verbe": {
@@ -138,58 +158,50 @@
         "lourd": false
       },
       "lieu": {
-        "x": 3144,
-        "y": 3012,
-        "dans_les_murs": false,
+        "x": 3384,
+        "y": 630,
+        "dans_les_murs": true,
         "secteur": {
-          "id": "porte-dragons",
-          "nom": "La porte des Dragons"
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
         },
         "repere": {
-          "nom": "La porte des Dragons",
-          "distance_m": 0,
-          "distance_texte": "0 m",
+          "nom": "La porte de la Gadoue",
+          "distance_m": 18,
+          "distance_texte": "20 m",
           "direction": null
         },
-        "texte": "La porte des Dragons — La porte des Dragons"
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
       },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "Tenir la porte des Dragons et son mur. Votre milice reste à la porte du Roi, sous la réserve. Attention : des coupe-jarrets ont ouvert la Vieille Porte, à l'ouest de chez vous. L'ennemi peut venir par l'intérieur, le long du mur du sud. Gardez-vous aussi de ce côté, et faites tourner la barricade du Dragon-Tombé face à l'ouest si nécessaire.",
-      "condition": "Si l'ennemi arrive par l'intérieur en force : tenez la barricade du Dragon-Tombé et la tour de la porte. Si un dragon passe, tout le monde à couvert et seuls les scorpions tirent.",
+      "but": "Vous avez demandé du monde : il vient. Les hommes d'armes (1) de la réserve, quatre cents sous un capitaine de renom, passent sous vos ordres ; ils sont au coin des Fours ou y arrivent. Montez-les sur le mur à l'est de la porte, contre les échelles, à côté de la Garde jurée (2), qui reste. Cent arbalétriers du château viennent sur le mur à l'ouest de la porte. Votre batterie (5) arrive. Votre tâche : tenir le mur et tuer les sapeurs, car chaque heure de sape qu'ils perdent recule la brèche. Tous les carreaux sur les sapeurs d'abord, puis sur ceux qui montent.",
+      "condition": "Si la porte fait brèche : les hommes d'armes contre-attaquent la tête dans la brèche, puis, s'ils ne la referment pas, se replient sur la barricade que les maçons du château dressent au coin des Fours ; les tireurs restent sur le mur et tirent dans le dos de qui passe. Si l'ennemi prend pied au parapet : la Garde jurée et les hommes d'armes le rejettent. Si les dragons frappent : à couvert sous la pierre, ne quittez pas le mur.",
       "suite": null,
-      "arret": "Ne pas ouvrir la porte, ne pas sortir. Ne pas marcher sur la Vieille Porte : la réserve s'en charge.",
+      "arret": "Aucune sortie : la porte est murée. Ne descendez pas dans les rues du port. Ne laissez pas les hommes d'armes en masse sur le parapet sous le tir des arbalétriers ennemis quand personne ne monte : qu'ils se tiennent à couvert derrière le parapet, prêts.",
       "roles": "",
       "message": {
-        "mission": "Tenir la porte des Dragons et son mur. Votre milice reste à la porte du Roi, sous la réserve. Attention : des coupe-jarrets ont ouvert la Vieille Porte, à l'ouest de chez vous. L'ennemi peut venir par l'intérieur, le long du mur du sud. Gardez-vous aussi de ce côté, et faites tourner la barricade du Dragon-Tombé face à l'ouest si nécessaire.",
-        "limite": "Ne pas ouvrir la porte, ne pas sortir. Ne pas marcher sur la Vieille Porte : la réserve s'en charge.",
-        "imprevu": "Si l'ennemi arrive par l'intérieur en force : tenez la barricade du Dragon-Tombé et la tour de la porte. Si un dragon passe, tout le monde à couvert et seuls les scorpions tirent.",
-        "compte_rendu": "À l'arrivée de cette lettre : ce que vous voyez vers la Vieille Porte. Ensuite, à chaque alerte."
+        "mission": "Vous avez demandé du monde : il vient. Les hommes d'armes (1) de la réserve, quatre cents sous un capitaine de renom, passent sous vos ordres ; ils sont au coin des Fours ou y arrivent. Montez-les sur le mur à l'est de la porte, contre les échelles, à côté de la Garde jurée (2), qui reste. Cent arbalétriers du château viennent sur le mur à l'ouest de la porte. Votre batterie (5) arrive. Votre tâche : tenir le mur et tuer les sapeurs, car chaque heure de sape qu'ils perdent recule la brèche. Tous les carreaux sur les sapeurs d'abord, puis sur ceux qui montent.",
+        "limite": "Aucune sortie : la porte est murée. Ne descendez pas dans les rues du port. Ne laissez pas les hommes d'armes en masse sur le parapet sous le tir des arbalétriers ennemis quand personne ne monte : qu'ils se tiennent à couvert derrière le parapet, prêts.",
+        "imprevu": "Si la porte fait brèche : les hommes d'armes contre-attaquent la tête dans la brèche, puis, s'ils ne la referment pas, se replient sur la barricade que les maçons du château dressent au coin des Fours ; les tireurs restent sur le mur et tirent dans le dos de qui passe. Si l'ennemi prend pied au parapet : la Garde jurée et les hommes d'armes le rejettent. Si les dragons frappent : à couvert sous la pierre, ne quittez pas le mur.",
+        "compte_rendu": "À la fin de chaque heure : combien de temps de sape il leur reste à votre avis, vos pertes, où sont les échelles, ce que font Syrax et Caraxès."
       },
       "bataille": {
-        "id": "otto-la-garde-de-la-porte-des-dragons",
-        "nom": "La garde de la porte des Dragons",
-        "chef": "le capitaine des Manteaux d'or (Guet)",
+        "id": "otto-la-garde-de-la-gadoue-muree",
+        "nom": "La garde de la Gadoue murée",
+        "chef": "le capitaine des Arbalétriers",
         "membres": [
           {
-            "id": "dragons-guet",
-            "nom": "Manteaux d'or (Guet) (3)"
-          },
-          {
-            "id": "dragons-scorpions",
-            "nom": "Batterie de scorpions (4)"
-          },
-          {
-            "id": "dragons-macons",
-            "nom": "Maçons et charpentiers (3)"
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (3)"
           }
         ],
         "detachees": [
           {
-            "id": "dragons-milice",
-            "nom": "Milice urbaine (1)"
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (5)"
           }
         ]
       },
@@ -200,300 +212,86 @@
     {
       "rang": 3,
       "unite": {
-        "id": "dr-garde-a",
-        "nom": "Garde de maison (1)",
-        "type": "garde-de-maison",
+        "id": "gad-arbaletriers",
+        "nom": "Arbalétriers (3)",
+        "type": "arbaletriers",
         "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 3735,
-          "y": 1286,
+          "x": 3363,
+          "y": 625,
           "dans_les_murs": true,
           "secteur": {
-            "id": "donjon-rouge",
-            "nom": "Le Donjon Rouge"
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
           },
           "repere": {
-            "nom": "Le sommet d'Aegon",
-            "distance_m": 81,
-            "distance_texte": "80 m",
-            "direction": "à l'ouest"
+            "nom": "La porte de la Gadoue",
+            "distance_m": 25,
+            "distance_texte": "20 m",
+            "direction": null
           },
-          "texte": "Le Donjon Rouge — 80 m à l'ouest de : Le sommet d'Aegon"
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
         }
       },
       "verbe": {
-        "id": "autre",
-        "libelle": "Message au commandant",
-        "libre": true,
+        "id": "reorganiser",
+        "libelle": "Rattacher Hommes d'armes (1) à « La garde de la Gadoue murée »",
+        "libre": false,
         "lourd": false
       },
       "lieu": null,
       "cible": null,
       "axe": null,
       "formation": null,
-      "quand": "immédiatement",
-      "but": "Tenir le Donjon Rouge, postes inchangés. Finir la barricade des Cours. Cette nuit, nouvel essai pour les enfants : les deux chevaliers de la Garde Royale les mènent par la porte de la Gadoue jusqu'à la barque de lord Larys, au quai d'amont. Des coupe-jarrets ont ouvert la Vieille Porte, ce qui veut dire qu'ils sont entrés par quelque part : redoublez la garde à la Poterne de l'ouest, à la Porte ferrée et dans les caves.",
-      "condition": "Si des rames ou des barques ennemies sont encore sur le fleuve : retour à Maegor sans combattre. Si l'on trouve un passage inconnu : on le garde, puis on le mure avant tout le reste. Si un dragon passe : tout le monde sous la pierre.",
+      "quand": "",
+      "but": "Rattacher Hommes d'armes (1) à « La garde de la Gadoue murée »",
+      "condition": "",
       "suite": null,
-      "arret": "Personne ne sort combattre hors du château. On ne lève ni la herse ni le pont-levis pour un héraut ou un rendu.",
+      "arret": "",
       "roles": "",
-      "message": {
-        "mission": "Tenir le Donjon Rouge, postes inchangés. Finir la barricade des Cours. Cette nuit, nouvel essai pour les enfants : les deux chevaliers de la Garde Royale les mènent par la porte de la Gadoue jusqu'à la barque de lord Larys, au quai d'amont. Des coupe-jarrets ont ouvert la Vieille Porte, ce qui veut dire qu'ils sont entrés par quelque part : redoublez la garde à la Poterne de l'ouest, à la Porte ferrée et dans les caves.",
-        "limite": "Personne ne sort combattre hors du château. On ne lève ni la herse ni le pont-levis pour un héraut ou un rendu.",
-        "imprevu": "Si des rames ou des barques ennemies sont encore sur le fleuve : retour à Maegor sans combattre. Si l'on trouve un passage inconnu : on le garde, puis on le mure avant tout le reste. Si un dragon passe : tout le monde sous la pierre.",
-        "compte_rendu": "Le départ de l'escorte, puis son retour. Tout passage découvert."
-      },
       "bataille": {
-        "id": "otto-la-garnison-du-donjon-rouge",
-        "nom": "La garnison du Donjon Rouge",
-        "chef": "le capitaine des Garde de maison",
+        "id": "otto-la-garde-de-la-gadoue-muree",
+        "nom": "La garde de la Gadoue murée",
+        "chef": "le capitaine des Arbalétriers",
         "membres": [
           {
-            "id": "dr-garde-a",
-            "nom": "Garde de maison (1)"
-          },
-          {
-            "id": "dr-garde-b",
-            "nom": "Garde de maison (2)"
-          },
-          {
-            "id": "dr-juree",
-            "nom": "Garde jurée"
-          },
-          {
-            "id": "dr-garde-royale-1",
-            "nom": "Garde Royale et escorte (1)"
-          },
-          {
-            "id": "dr-garde-royale-2",
-            "nom": "Garde Royale et escorte (2)"
-          },
-          {
-            "id": "dr-arbaletriers",
-            "nom": "Arbalétriers (1)"
-          },
-          {
-            "id": "dr-scorpions",
-            "nom": "Batterie de scorpions (1)"
-          },
-          {
-            "id": "dr-macons",
-            "nom": "Maçons et charpentiers (1)"
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (3)"
           }
         ],
         "detachees": [
           {
-            "id": "dr-chasseurs",
-            "nom": "Chasseurs de dragons"
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (5)"
           }
         ]
       },
-      "reorganisation": null,
+      "reorganisation": {
+        "action": "rattacher",
+        "troupe": {
+          "id": "res-hommes-1",
+          "nom": "Hommes d'armes (1)"
+        },
+        "de": {
+          "id": "otto-la-reserve-de-la-rue-de-fer",
+          "nom": "La réserve de la rue de Fer"
+        }
+      },
       "transmission": null,
       "porte_ordre": null
     },
     {
       "rang": 4,
       "unite": {
-        "id": "vhagar",
-        "nom": "Vhagar",
-        "type": "dragon",
-        "categorie": "dragon",
-        "commandant": "Aemond Targaryen",
-        "position": null
-      },
-      "verbe": {
-        "id": "autre",
-        "libelle": "Rappel de Vhagar",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 3264,
-        "y": 2040,
-        "dans_les_murs": true,
-        "secteur": {
-          "id": "rhaenys",
-          "nom": "La colline de Rhaenys"
-        },
-        "repere": {
-          "nom": "La Fosse aux Dragons",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
-        },
-        "texte": "La colline de Rhaenys — La Fosse aux Dragons"
-      },
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "à la fin de ce tour",
-      "but": "Jouer l'atout « Vhagar rappelé » : que Vhagar et le prince Aemond rejoignent Port-Réal et se posent à la Fosse aux Dragons, sous la garde des batteries, dès que le rappel peut aboutir.",
-      "condition": "Si le rappel ne peut pas aboutir ce tour-ci, il est redonné au tour suivant.",
-      "suite": null,
-      "arret": "",
-      "roles": "",
-      "bataille": null,
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 5,
-      "unite": {
-        "id": "p-maelor",
-        "nom": "le prince Maelor",
+        "id": "p-orwyle",
+        "nom": "le Grand Mestre Orwyle",
         "type": "personne",
         "categorie": "personne",
         "commandant": "",
         "position": {
-          "x": 3450,
-          "y": 1144,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "marche-poissons",
-            "nom": "Le marché aux poissons"
-          },
-          "repere": {
-            "nom": "Le Donjon Rouge",
-            "distance_m": 82,
-            "distance_texte": "80 m",
-            "direction": "au sud"
-          },
-          "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
-        }
-      },
-      "verbe": {
-        "id": "fuir",
-        "libelle": "fuir",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 4175,
-        "y": -1524,
-        "dans_les_murs": false,
-        "secteur": {
-          "id": "rive-sud",
-          "nom": "La rive sud de la Néra"
-        },
-        "repere": {
-          "nom": "Le Bois-du-Roi, lisière du levant",
-          "id": "bois-du-roi-levant",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
-        },
-        "texte": "La rive sud de la Néra — Le Bois-du-Roi, lisière du levant"
-      },
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "de nuit, dès qu'il est prêt et qu'aucun dragon ennemi n'est en vol",
-      "declencheur": {
-        "tous": [
-          {
-            "fait": "nuit"
-          },
-          {
-            "fait": "aucun-dragon-ennemi-en-vol"
-          }
-        ]
-      },
-      "but": "Mettre le prince hors de la ville avec sa sœur, sa nourrice et deux chevaliers de la Garde Royale. On passe par la poterne de la Gadoue, sur l'ordre scellé de la Main, puis par le quai d'amont. La barque de lord Larys traverse droit à la rive d'en face, sans remonter le fleuve. On gagne ensuite la lisière du Bois-du-Roi, au levant.",
-      "condition": "Si l'on entend encore des rames ou si l'on voit des barques ennemies près du quai : retour à Maegor sans combattre, et nouvel essai la nuit suivante.",
-      "suite": null,
-      "arret": "",
-      "roles": "",
-      "bataille": null,
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 6,
-      "unite": {
-        "id": "p-jaehaera",
-        "nom": "la princesse Jaehaera",
-        "type": "personne",
-        "categorie": "personne",
-        "commandant": "",
-        "position": {
-          "x": 3450,
-          "y": 1148,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "marche-poissons",
-            "nom": "Le marché aux poissons"
-          },
-          "repere": {
-            "nom": "Le Donjon Rouge",
-            "distance_m": 78,
-            "distance_texte": "80 m",
-            "direction": "au sud"
-          },
-          "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
-        }
-      },
-      "verbe": {
-        "id": "fuir",
-        "libelle": "fuir",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 4175,
-        "y": -1524,
-        "dans_les_murs": false,
-        "secteur": {
-          "id": "rive-sud",
-          "nom": "La rive sud de la Néra"
-        },
-        "repere": {
-          "nom": "Le Bois-du-Roi, lisière du levant",
-          "id": "bois-du-roi-levant",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
-        },
-        "texte": "La rive sud de la Néra — Le Bois-du-Roi, lisière du levant"
-      },
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "de nuit, dès qu'elle est prête et qu'aucun dragon ennemi n'est en vol",
-      "declencheur": {
-        "tous": [
-          {
-            "fait": "nuit"
-          },
-          {
-            "fait": "aucun-dragon-ennemi-en-vol"
-          }
-        ]
-      },
-      "but": "Mettre la princesse hors de la ville avec son frère, sous la même escorte et par le même chemin : la poterne de la Gadoue, la barque de Larys qui traverse droit, puis la lisière du Bois-du-Roi au levant.",
-      "condition": "Si l'on entend encore des rames ou si l'on voit des barques ennemies près du quai : retour à Maegor sans combattre, et nouvel essai la nuit suivante.",
-      "suite": null,
-      "arret": "",
-      "roles": "",
-      "bataille": null,
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 7,
-      "unite": {
-        "id": "p-larys",
-        "nom": "lord Larys Fort",
-        "type": "personne",
-        "categorie": "personne",
-        "commandant": "",
-        "position": {
-          "x": 3456,
-          "y": 1293,
+          "x": 3420,
+          "y": 1235,
           "dans_les_murs": true,
           "secteur": {
             "id": "donjon-rouge",
@@ -501,22 +299,22 @@
           },
           "repere": {
             "nom": "Le Donjon Rouge",
-            "distance_m": 73,
-            "distance_texte": "70 m",
-            "direction": "au nord"
+            "distance_m": 16,
+            "distance_texte": "20 m",
+            "direction": null
           },
-          "texte": "Le Donjon Rouge — 70 m au nord de : Le Donjon Rouge"
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
         }
       },
       "verbe": {
-        "id": "autre",
-        "libelle": "Chercher le passage des coupe-jarrets",
+        "id": "envoyer-corbeau",
+        "libelle": "Envoyer un corbeau",
         "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 3456,
-        "y": 1293,
+        "x": 3420,
+        "y": 1235,
         "dans_les_murs": true,
         "secteur": {
           "id": "donjon-rouge",
@@ -524,19 +322,18 @@
         },
         "repere": {
           "nom": "Le Donjon Rouge",
-          "distance_m": 73,
-          "distance_texte": "70 m",
-          "direction": "au nord"
+          "distance_m": 16,
+          "distance_texte": "20 m",
+          "direction": null
         },
-        "texte": "Le Donjon Rouge — Ses caves",
-        "chateau": "caves-main"
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
       },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "Des coupe-jarrets tiennent la Vieille Porte de l'intérieur : ils sont entrés par quelque part. Larys fait interroger ses chuchoteurs et fouiller les caves de la ville et du château pour trouver leur chemin, afin qu'on le garde ou qu'on le mure. Il veille aussi à ce que la barque et ses bateliers soient prêts pour les enfants.",
-      "condition": "Il ne s'expose pas en personne hors du château.",
+      "but": "Troisième corbeau au prince Aemond : la ville est assiégée, deux dragons ennemis sont posés au port et la porte de la Gadoue est sapée. Qu'il revienne avec Vhagar au plus vite et se pose au Donjon Rouge, sous nos batteries.",
+      "condition": "Si la roukerie est menacée, le Grand Mestre rentre à Maegor.",
       "suite": null,
       "arret": "",
       "roles": "",

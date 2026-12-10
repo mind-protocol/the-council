@@ -1,0 +1,647 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 12,
+  "phase": "assaut",
+  "moment": "Troisième jour, la nuit — cinquième heure de la nuit — une heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T17:49:58.529Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "gad-piquiers",
+        "nom": "Piquiers",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3396,
+          "y": 1356,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le coude de la Geôle",
+            "id": "coude-geole",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — Le coude de la Geôle"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3592,
+        "y": 1696,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-fer",
+          "nom": "La rue de Fer"
+        },
+        "repere": {
+          "nom": "La place du Puits-de-Fer",
+          "id": "puits-fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rue de Fer — La place du Puits-de-Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : environ 1 300 ennemis sont massés dans la rue de Fer et monteront à l'aube. Les Piquiers quittent le Coude de la Geôle dès réception et vont tenir la barricade de la place du Puits-de-Fer avec les Hommes d'armes (1) et les Arbalétriers (3). Le Puits-de-Fer ferme le chemin du château et du Crochet : c'est là qu'on brise l'assaut, si la barricade de l'embranchement plus bas cède. La Gadoue garde ses ordres : porte close, arbalétriers à la tour, scorpions au mur, maçons à la porte.",
+      "condition": "Si le Puits-de-Fer est déjà perdu à votre arrivée : reprenez le Coude de la Geôle et tenez-y, en couvrant l'Escalier du boyau. Si des coupe-jarrets paraissent dans les ruelles derrière vous : les piques font face, on ne poursuit pas dans les maisons. Si la Gadoue est attaquée de front : elle tient seule, vous ne revenez pas.",
+      "suite": null,
+      "arret": "Pas un pas à l'est du Puits-de-Fer : aucune contre-attaque dans la rue de Fer. La Gadoue n'ouvre à personne et ne sort pas.",
+      "roles": "",
+      "message": {
+        "mission": "Fait nouveau : environ 1 300 ennemis sont massés dans la rue de Fer et monteront à l'aube. Les Piquiers quittent le Coude de la Geôle dès réception et vont tenir la barricade de la place du Puits-de-Fer avec les Hommes d'armes (1) et les Arbalétriers (3). Le Puits-de-Fer ferme le chemin du château et du Crochet : c'est là qu'on brise l'assaut, si la barricade de l'embranchement plus bas cède. La Gadoue garde ses ordres : porte close, arbalétriers à la tour, scorpions au mur, maçons à la porte.",
+        "limite": "Pas un pas à l'est du Puits-de-Fer : aucune contre-attaque dans la rue de Fer. La Gadoue n'ouvre à personne et ne sort pas.",
+        "imprevu": "Si le Puits-de-Fer est déjà perdu à votre arrivée : reprenez le Coude de la Geôle et tenez-y, en couvrant l'Escalier du boyau. Si des coupe-jarrets paraissent dans les ruelles derrière vous : les piques font face, on ne poursuit pas dans les maisons. Si la Gadoue est attaquée de front : elle tient seule, vous ne revenez pas.",
+        "compte_rendu": "À votre arrivée au Puits-de-Fer : vos postes, l'état de la barricade, ce que vous voyez devant. Puis chaque heure : vos pertes, et ce que fait la colonne fraîche de l'ennemi."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-de-la-gadoue",
+        "nom": "La garde de la porte de la Gadoue",
+        "chef": "le capitaine des Piquiers",
+        "membres": [
+          {
+            "id": "gad-piquiers",
+            "nom": "Piquiers"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (2)"
+          },
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (3)"
+          },
+          {
+            "id": "gad-macons",
+            "nom": "Maçons et charpentiers (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "fer-hommes-d-armes",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3592,
+          "y": 1720,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "La place du Puits-de-Fer",
+            "id": "puits-fer",
+            "distance_m": 24,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — La place du Puits-de-Fer"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3592,
+        "y": 1696,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-fer",
+          "nom": "La rue de Fer"
+        },
+        "repere": {
+          "nom": "La place du Puits-de-Fer",
+          "id": "puits-fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rue de Fer — La place du Puits-de-Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Tenir la barricade du Puits-de-Fer à l'aube : elle ferme le chemin du château. Je vous envoie les Piquiers, quatre cents hommes frais, qui arrivent du Coude de la Geôle et prennent leur place à la barricade avec vous. Recueillez derrière la barricade la réserve des Hommes d'armes (2) si elle doit décrocher de l'embranchement. Vos arbalétriers tirent sur les troupes qui montent à l'assaut, pas sur celles qui attendent : leurs carreaux doivent durer la journée.",
+      "condition": "Si la barricade tombe avant l'arrivée des Piquiers : repli sur les Cuisines, où ils vous rejoindront. Si les coupe-jarrets passent par les ruelles vers le Crochet ou la poterne : faites-le dire au château aussitôt. Si un dragon ennemi se pose ou brûle près de vous : à couvert dans les maisons, puis reprenez la barricade.",
+      "suite": null,
+      "arret": "Aucune sortie à l'est du Puits-de-Fer. Repli seulement sur la barricade du carrefour des Cuisines, puis le Crochet, jamais au-delà.",
+      "roles": "",
+      "message": {
+        "mission": "Tenir la barricade du Puits-de-Fer à l'aube : elle ferme le chemin du château. Je vous envoie les Piquiers, quatre cents hommes frais, qui arrivent du Coude de la Geôle et prennent leur place à la barricade avec vous. Recueillez derrière la barricade la réserve des Hommes d'armes (2) si elle doit décrocher de l'embranchement. Vos arbalétriers tirent sur les troupes qui montent à l'assaut, pas sur celles qui attendent : leurs carreaux doivent durer la journée.",
+        "limite": "Aucune sortie à l'est du Puits-de-Fer. Repli seulement sur la barricade du carrefour des Cuisines, puis le Crochet, jamais au-delà.",
+        "imprevu": "Si la barricade tombe avant l'arrivée des Piquiers : repli sur les Cuisines, où ils vous rejoindront. Si les coupe-jarrets passent par les ruelles vers le Crochet ou la poterne : faites-le dire au château aussitôt. Si un dragon ennemi se pose ou brûle près de vous : à couvert dans les maisons, puis reprenez la barricade.",
+        "compte_rendu": "Dès l'aube, puis chaque heure : la barricade tient-elle, vos pertes, l'état de vos hommes, ce que vous voyez de la colonne fraîche, des marins et de Caraxès."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-de-fer",
+        "nom": "La garde de la porte de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "fer-hommes-d-armes",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "fer-arbaletriers",
+            "nom": "Arbalétriers (3)"
+          },
+          {
+            "id": "fer-macons",
+            "nom": "Maçons et charpentiers (3)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "fer-scorpions",
+            "nom": "Batterie de scorpions (4)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "res-hommes-d-armes",
+        "nom": "Hommes d'armes (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3625,
+          "y": 1996,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rue-fer",
+            "nom": "La rue de Fer"
+          },
+          "repere": {
+            "nom": "La place du Petit-Septuaire",
+            "id": "petit-septuaire",
+            "distance_m": 251,
+            "distance_texte": "250 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "La rue de Fer — 250 m au nord-ouest de : La place du Petit-Septuaire"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3625,
+        "y": 1996,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-fer",
+          "nom": "La rue de Fer"
+        },
+        "repere": {
+          "nom": "La place du Petit-Septuaire",
+          "id": "petit-septuaire",
+          "distance_m": 251,
+          "distance_texte": "250 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "La rue de Fer — 250 m au nord-ouest de : La place du Petit-Septuaire"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Tenez la barricade de l'embranchement à l'aube aussi longtemps qu'elle coûte plus à l'ennemi qu'à vous : elle couvre la Fosse aux Dragons, où trois de nos dragons sont à la chaîne. Les Piquiers montent au Puits-de-Fer derrière vous : c'est votre ligne de recueil. Les chasseurs restent cachés près de la Fosse aux Dragons pour frapper tout dragon ennemi qui s'y poserait. La batterie mobile quitte la porte des Dieux et vient, secteur après secteur, se mettre en batterie sur la colline de Rhaenys, à portée de la Fosse, pour garder le ciel au-dessus de nos dragons.",
+      "condition": "Si les coupe-jarrets vous tournent ou si la colonne fraîche vous déborde : repli en ordre sur le Puits-de-Fer, derrière les Piquiers. Si le Puits-de-Fer est coupé : repli devant la Fosse aux Dragons et tenez-en l'entrée. Si un dragon ennemi se pose près de la Fosse : les chasseurs frappent.",
+      "suite": null,
+      "arret": "Aucune sortie devant la barricade. Ne vous laissez pas couper : on ne meurt pas sur place, on recule en ordre.",
+      "roles": "",
+      "message": {
+        "mission": "Tenez la barricade de l'embranchement à l'aube aussi longtemps qu'elle coûte plus à l'ennemi qu'à vous : elle couvre la Fosse aux Dragons, où trois de nos dragons sont à la chaîne. Les Piquiers montent au Puits-de-Fer derrière vous : c'est votre ligne de recueil. Les chasseurs restent cachés près de la Fosse aux Dragons pour frapper tout dragon ennemi qui s'y poserait. La batterie mobile quitte la porte des Dieux et vient, secteur après secteur, se mettre en batterie sur la colline de Rhaenys, à portée de la Fosse, pour garder le ciel au-dessus de nos dragons.",
+        "limite": "Aucune sortie devant la barricade. Ne vous laissez pas couper : on ne meurt pas sur place, on recule en ordre.",
+        "imprevu": "Si les coupe-jarrets vous tournent ou si la colonne fraîche vous déborde : repli en ordre sur le Puits-de-Fer, derrière les Piquiers. Si le Puits-de-Fer est coupé : repli devant la Fosse aux Dragons et tenez-en l'entrée. Si un dragon ennemi se pose près de la Fosse : les chasseurs frappent.",
+        "compte_rendu": "Dès l'aube, puis chaque heure : la barricade tient-elle, vos pertes, ce que fait la colonne fraîche, où sont les coupe-jarrets."
+      },
+      "bataille": {
+        "id": "otto-la-reserve-de-la-rue-de-fer",
+        "nom": "La réserve de la rue de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "res-hommes-d-armes",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "res-chasseurs",
+            "nom": "Chasseurs de dragons"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "res-scorpions-mobiles",
+            "nom": "Batterie de scorpions mobile"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "dr-garde-maison",
+        "nom": "Garde de maison",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3736,
+          "y": 1331,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 93,
+            "distance_texte": "90 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le Donjon Rouge — 90 m au nord-ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3459,
+        "y": 1201,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 35,
+          "distance_texte": "40 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Le roi et la reine Helaena retentent le passage par le Passage dérobé de Maegor dès que la barque le permet, avec la reine douairière Alicent cette fois : la Garde Royale les mène et le referme derrière eux. Les Piquiers quittent le Coude de la Geôle pour le Puits-de-Fer : la Garde jurée tient à demeure l'Escalier du boyau, la Poterne de l'ouest et la Porte ferrée, et ne les quitte pour rien. Les arbalétriers de la Tour côté barbacane battent le Crochet et le Pied des échelles. Le prince Aemond fait une reconnaissance haute sur le fleuve et revient se poser dans La grande cour. Le trésor reste à Maegor : il ne part que sur un mot de ma main. Le reste ne change pas.",
+      "condition": "Si la barque échoue encore : les personnes royales rentrent à Maegor, et vous me le dites. Si nos troupes de la rue de Fer refluent au Crochet : Porte ferrée et Poterne restent closes, les carreaux les couvrent. Si des ennemis sortent d'une cave ou des Rues de la poterne : la Garde jurée les rejette et les maçons murent derrière.",
+      "suite": null,
+      "arret": "Aucune sortie. On n'ouvre ni la Voûte de la barbacane ni la Poterne de l'ouest sans un mot de ma main. Jamais de départ vers l'aval ni par le port.",
+      "roles": "",
+      "message": {
+        "mission": "Le roi et la reine Helaena retentent le passage par le Passage dérobé de Maegor dès que la barque le permet, avec la reine douairière Alicent cette fois : la Garde Royale les mène et le referme derrière eux. Les Piquiers quittent le Coude de la Geôle pour le Puits-de-Fer : la Garde jurée tient à demeure l'Escalier du boyau, la Poterne de l'ouest et la Porte ferrée, et ne les quitte pour rien. Les arbalétriers de la Tour côté barbacane battent le Crochet et le Pied des échelles. Le prince Aemond fait une reconnaissance haute sur le fleuve et revient se poser dans La grande cour. Le trésor reste à Maegor : il ne part que sur un mot de ma main. Le reste ne change pas.",
+        "limite": "Aucune sortie. On n'ouvre ni la Voûte de la barbacane ni la Poterne de l'ouest sans un mot de ma main. Jamais de départ vers l'aval ni par le port.",
+        "imprevu": "Si la barque échoue encore : les personnes royales rentrent à Maegor, et vous me le dites. Si nos troupes de la rue de Fer refluent au Crochet : Porte ferrée et Poterne restent closes, les carreaux les couvrent. Si des ennemis sortent d'une cave ou des Rues de la poterne : la Garde jurée les rejette et les maçons murent derrière.",
+        "compte_rendu": "À chaque tour, de vive voix : les personnes royales ont-elles passé ? Le murage est-il fini ? Ce qui paraît Devant la barbacane, au Crochet ou sur le fleuve."
+      },
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dr-garde-maison",
+            "nom": "Garde de maison"
+          },
+          {
+            "id": "dr-garde-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "dr-garde-juree",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "dr-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dr-scorpions-b",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "dr-train",
+            "nom": "Train de bagages"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "dr-scorpions-a",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dr-macons",
+            "nom": "Maçons et charpentiers (1)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "p-aegon",
+        "nom": "Aegon II Targaryen",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3456,
+          "y": 1147,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "au sud"
+          },
+          "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "fuir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2146,
+        "y": -1672,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "L'essart du Bac",
+          "id": "essart-bac",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — L'essart du Bac"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès que la barque peut repasser",
+      "but": "Le roi retente le passage du fleuve cette nuit, en litière, sous sa Garde Royale, par le passage dérobé de Maegor et les barques de lord Larys, vers l'amont puis l'essart du Bac où sont ses enfants. Sa personne passe avant tout.",
+      "condition": "Si l'amont est tenu ou si la barque échoue encore : retour à Maegor par le passage dérobé avant l'aube.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "p-helaena",
+        "nom": "Helaena Targaryen",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3456,
+          "y": 1147,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "au sud"
+          },
+          "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "fuir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2146,
+        "y": -1672,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "L'essart du Bac",
+          "id": "essart-bac",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — L'essart du Bac"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès que la barque peut repasser",
+      "but": "La reine Helaena passe avec le roi, dans la même barque, sous la même escorte, pour rejoindre ses enfants à l'essart du Bac.",
+      "condition": "Si le roi rentre à Maegor, elle rentre avec lui.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "p-alicent",
+        "nom": "Alicent Hightower",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3456,
+          "y": 1147,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "au sud"
+          },
+          "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "fuir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2146,
+        "y": -1672,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "L'essart du Bac",
+          "id": "essart-bac",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — L'essart du Bac"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "avec le roi",
+      "but": "La reine douairière part avec le roi et la reine Helaena, dans la même barque ou la suivante, pour être hors de prise avant l'assaut de l'aube.",
+      "condition": "Elle ne prend jamais la place du roi dans la barque. Si le roi rentre à Maegor, elle rentre avec lui.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "p-otto",
+        "nom": "ser Otto Hightower",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3450,
+          "y": 1230,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 19,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "rester",
+        "libelle": "rester",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3450,
+        "y": 1230,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 19,
+          "distance_texte": "20 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "La Main reste à la tour de la Main, au centre de ses cavaliers, pour commander la défense de l'aube.",
+      "condition": "Si l'ennemi entre au château : se mettre en sûreté à Maegor.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

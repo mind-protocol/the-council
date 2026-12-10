@@ -1,93 +1,373 @@
 {
-  "format": "wargame-port-real/ordres@1",
-  "partie": "prise-de-port-real",
-  "echelle": "ville",
-  "tour": 4,
-  "phase": "assaut",
-  "moment": "Premier jour, la nuit — troisième heure de la nuit — une heure",
-  "joueur": "rhaenyra",
-  "joueur_nom": "Rhaenyra Targaryen",
-  "camp": "noirs",
-  "rendu_par": "humain",
-  "rendu_le": "2026-12-08T14:37:13.999Z",
-  "avertissements": [],
-  "signaux": [],
-  "plis": [],
-  "ordres": [
-    {
-      "rang": 1,
-      "unite": {
-        "id": "n2-coupe-jarrets-1",
-        "nom": "Coupe-jarrets (1)",
-        "type": "coupe-jarrets",
-        "categorie": "colonne",
-        "commandant": "",
-        "position": {
-          "x": 1752,
-          "y": 2770,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "porte-vieille",
-            "nom": "La Vieille Porte"
-          },
-          "repere": {
-            "nom": "La Vieille Porte",
-            "distance_m": 14,
-            "distance_texte": "10 m",
-            "direction": null
-          },
-          "texte": "La Vieille Porte — La Vieille Porte"
-        }
-      },
-      "verbe": {
-        "id": "autre",
-        "libelle": "Message au commandant",
-        "libre": true,
-        "lourd": false
-      },
-      "lieu": null,
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "immédiatement",
-      "but": "Il n'y a pas de troupes vers vous. Pour l'instant, vous avez le champ libre pour faire monter la colère, et vous pouvez utiliser la discrétion des coupe-jarrets.",
-      "condition": "",
-      "suite": null,
-      "arret": "",
-      "roles": "",
-      "message": {
-        "mission": "Il n'y a pas de troupes vers vous. Pour l'instant, vous avez le champ libre pour faire monter la colère, et vous pouvez utiliser la discrétion des coupe-jarrets.",
-        "limite": "",
-        "imprevu": "",
-        "compte_rendu": ""
-      },
-      "bataille": {
-        "id": "rhaenyra-bataille-2",
-        "nom": "Bataille 2",
-        "chef": "le capitaine des Coupe-jarrets",
-        "membres": [
-          {
-            "id": "n2-coupe-jarrets-1",
-            "nom": "Coupe-jarrets (1)"
-          },
-          {
-            "id": "n2-coupe-jarrets-2",
-            "nom": "Coupe-jarrets (2)"
-          },
-          {
-            "id": "n2-septons-1",
-            "nom": "Septons et prêcheurs (1)"
-          },
-          {
-            "id": "n2-septons-2",
-            "nom": "Septons et prêcheurs (2)"
-          }
-        ],
-        "detachees": []
-      },
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
+ "format": "wargame-port-real/ordres@1",
+ "partie": "prise-de-port-real",
+ "echelle": "ville",
+ "tour": 4,
+ "phase": "assaut",
+ "moment": "Deuxième jour, deuxième heure du jour — une heure",
+ "joueur": "rhaenyra",
+ "joueur_nom": "Rhaenyra Targaryen",
+ "camp": "noirs",
+ "rendu_par": "ia",
+ "rendu_le": "2026-12-08T22:55:12.237Z",
+ "avertissements": [
+  "Route — Hommes d'armes (1), Hommes d'armes (2), Hommes d'armes (3) et 9 autre(s) : la route vers La porte de la Gadoue — La porte de la Gadoue bute sur La porte de la Gadoue, fermée, et il n'y a pas d'autre chemin à pied : la troupe s'arrêtera devant la porte tant qu'elle ne sera ni ouverte ni forcée."
+ ],
+ "signaux": [],
+ "plis": [],
+ "ordres": [
+  {
+   "rang": 1,
+   "unite": {
+    "id": "fl-hda-1",
+    "nom": "Hommes d'armes (1)",
+    "type": "hommes-d-armes",
+    "categorie": "colonne",
+    "commandant": "un capitaine de renom",
+    "position": {
+     "x": 3390,
+     "y": 585,
+     "dans_les_murs": false,
+     "secteur": {
+      "id": "porte-gadoue",
+      "nom": "La porte de la Gadoue"
+     },
+     "repere": {
+      "nom": "La porte de la Gadoue",
+      "distance_m": 28,
+      "distance_texte": "30 m",
+      "direction": null
+     },
+     "texte": "La porte de la Gadoue — La porte de la Gadoue"
     }
-  ]
+   },
+   "verbe": {
+    "id": "autre",
+    "libelle": "Message au commandant",
+    "libre": true,
+    "lourd": false
+   },
+   "lieu": {
+    "x": 3384,
+    "y": 612,
+    "dans_les_murs": false,
+    "secteur": {
+     "id": "porte-gadoue",
+     "nom": "La porte de la Gadoue"
+    },
+    "repere": {
+     "nom": "La porte de la Gadoue",
+     "distance_m": 0,
+     "distance_texte": "0 m",
+     "direction": null
+    },
+    "texte": "La porte de la Gadoue — La porte de la Gadoue"
+   },
+   "cible": null,
+   "axe": null,
+   "formation": null,
+   "quand": "immédiatement",
+   "but": "Continuez sur la Gadoue, mais avec deux outils à la fois : le bélier sous les mantelets ET, dès maintenant, les sapeurs au pied de la porte, couverts par les mantelets et par le tir des arbalétriers et des marins sur le parapet. Trois heures de sape ouvrent la brèche quoi qu'il reste de la maçonnerie : je la veux pour la fin du tour 6. Caraxès fait baisser la tête au rempart, sans flamme. Si un pan du mur du fleuve est vide, escaladez-le avec les hommes d'armes (2) ou (3) et prenez la Gadoue à revers. Une fois dans la ville : la garde jurée et les coupe-jarrets passent par le Culpucier jusqu'au boyau, puis Maegor, pour prendre vivants le roi et sa famille sans attendre d'être nombreux ; le reste tient la porte, le Culpucier et le marché aux poissons, en ordre.",
+   "condition": "Si les sapeurs sont chassés de la porte : renvoyez-les dès que le tir du parapet faiblit, toujours couverts. Si une sortie vient de la porte ou d'une poterne : hommes d'armes (2) et garde jurée la reçoivent, sans poursuivre sous le mur. Si un dragon ennemi paraît : à couvert le long des hangars, près des nefs à scorpions, sans rompre ; je reprends l'air. Si la berge, hors les murs, mène à un pan vide plus à l'ouest : dites-le-moi, l'escadre vous y portera par les chalands.",
+   "suite": null,
+   "arret": "À AUCUN PRIX : ni feu, ni pillage, ni violence aux personnes royales — la ville et la famille vivantes valent la couronne. Pas d'échelles contre un pan garni, ni à moins de 350 m des scorpions du Donjon Rouge : des échelles perdues ne reviennent pas. Le train et les sapeurs jamais sans escorte.",
+   "roles": "",
+   "message": {
+    "mission": "Continuez sur la Gadoue, mais avec deux outils à la fois : le bélier sous les mantelets ET, dès maintenant, les sapeurs au pied de la porte, couverts par les mantelets et par le tir des arbalétriers et des marins sur le parapet. Trois heures de sape ouvrent la brèche quoi qu'il reste de la maçonnerie : je la veux pour la fin du tour 6. Caraxès fait baisser la tête au rempart, sans flamme. Si un pan du mur du fleuve est vide, escaladez-le avec les hommes d'armes (2) ou (3) et prenez la Gadoue à revers. Une fois dans la ville : la garde jurée et les coupe-jarrets passent par le Culpucier jusqu'au boyau, puis Maegor, pour prendre vivants le roi et sa famille sans attendre d'être nombreux ; le reste tient la porte, le Culpucier et le marché aux poissons, en ordre.",
+    "limite": "À AUCUN PRIX : ni feu, ni pillage, ni violence aux personnes royales — la ville et la famille vivantes valent la couronne. Pas d'échelles contre un pan garni, ni à moins de 350 m des scorpions du Donjon Rouge : des échelles perdues ne reviennent pas. Le train et les sapeurs jamais sans escorte.",
+    "imprevu": "Si les sapeurs sont chassés de la porte : renvoyez-les dès que le tir du parapet faiblit, toujours couverts. Si une sortie vient de la porte ou d'une poterne : hommes d'armes (2) et garde jurée la reçoivent, sans poursuivre sous le mur. Si un dragon ennemi paraît : à couvert le long des hangars, près des nefs à scorpions, sans rompre ; je reprends l'air. Si la berge, hors les murs, mène à un pan vide plus à l'ouest : dites-le-moi, l'escadre vous y portera par les chalands.",
+    "compte_rendu": "Chaque heure : état de la porte et heures de sape faites, garnison du parapet, pans vides du mur du fleuve, pertes."
+   },
+   "bataille": {
+    "id": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+    "nom": "L'assaut du port et de la Gadoue",
+    "chef": "le capitaine des Hommes d'armes",
+    "membres": [
+     {
+      "id": "fl-hda-1",
+      "nom": "Hommes d'armes (1)"
+     },
+     {
+      "id": "fl-hda-2",
+      "nom": "Hommes d'armes (2)"
+     },
+     {
+      "id": "fl-hda-3",
+      "nom": "Hommes d'armes (3)"
+     },
+     {
+      "id": "fl-marins-1",
+      "nom": "Marins armés (1)"
+     },
+     {
+      "id": "fl-marins-2",
+      "nom": "Marins armés (2)"
+     },
+     {
+      "id": "fl-arbal",
+      "nom": "Arbalétriers"
+     },
+     {
+      "id": "fl-jures-1",
+      "nom": "Garde jurée (1)"
+     },
+     {
+      "id": "fl-jures-2",
+      "nom": "Garde jurée (2)"
+     },
+     {
+      "id": "fl-cj-1",
+      "nom": "Coupe-jarrets (1)"
+     },
+     {
+      "id": "fl-cj-2",
+      "nom": "Coupe-jarrets (2)"
+     },
+     {
+      "id": "fl-sapeurs",
+      "nom": "Sapeurs (1)"
+     },
+     {
+      "id": "fl-train",
+      "nom": "Train de bagages (1)"
+     }
+    ],
+    "detachees": []
+   },
+   "reorganisation": null,
+   "transmission": null,
+   "porte_ordre": null
+  },
+  {
+   "rang": 2,
+   "unite": {
+    "id": "fl-amirale",
+    "nom": "Nef amirale",
+    "type": "nef-amirale",
+    "categorie": "navires",
+    "commandant": "",
+    "position": {
+     "x": 3700,
+     "y": 250,
+     "dans_les_murs": false,
+     "secteur": {
+      "id": "port",
+      "nom": "Le port et ses hangars"
+     },
+     "repere": {
+      "nom": "Le mole au grain",
+      "distance_m": 151,
+      "distance_texte": "150 m",
+      "direction": "au nord-est"
+     },
+     "texte": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain"
+    }
+   },
+   "verbe": {
+    "id": "autre",
+    "libelle": "Message au commandant",
+    "libre": true,
+    "lourd": false
+   },
+   "lieu": {
+    "x": 3640,
+    "y": 300,
+    "dans_les_murs": false,
+    "secteur": {
+     "id": "port",
+     "nom": "Le port et ses hangars"
+    },
+    "repere": {
+     "nom": "Le mole au grain",
+     "distance_m": 181,
+     "distance_texte": "200 m",
+     "direction": "au nord"
+    },
+    "texte": "Le port et ses hangars — 200 m au nord de : Le mole au grain"
+   },
+   "cible": null,
+   "axe": null,
+   "formation": null,
+   "quand": "immédiatement",
+   "but": "Gardez la Néra et la baie fermées : rien ne sort de Port-Réal par l'eau. Les deux nefs à scorpions restent à moins de 350 m du quai d'amont, où je suis posée, pour me couvrir et couvrir l'assaut contre un dragon. Tenez les chalands prêts, à l'abri de tout tir, à porter sur la berge, le long du mur du fleuve, une troupe de l'assaut quand son capitaine vous la demandera. Les barques guettent l'amont et regardent le mur du fleuve depuis l'eau.",
+   "condition": "Si une nef ou une barque fuit : galères à l'éperon, prenez-la, les personnes vivantes. Si un dragon ennemi attaque : nefs à scorpions groupées sur lui, le reste s'écarte. Si l'assaut doit rembarquer : cogues et chalands au quai d'amont.",
+   "suite": null,
+   "arret": "Hors de portée des scorpions du Donjon Rouge et des tours. Ni feu sur les quais ni sur la ville.",
+   "roles": "",
+   "message": {
+    "mission": "Gardez la Néra et la baie fermées : rien ne sort de Port-Réal par l'eau. Les deux nefs à scorpions restent à moins de 350 m du quai d'amont, où je suis posée, pour me couvrir et couvrir l'assaut contre un dragon. Tenez les chalands prêts, à l'abri de tout tir, à porter sur la berge, le long du mur du fleuve, une troupe de l'assaut quand son capitaine vous la demandera. Les barques guettent l'amont et regardent le mur du fleuve depuis l'eau.",
+    "limite": "Hors de portée des scorpions du Donjon Rouge et des tours. Ni feu sur les quais ni sur la ville.",
+    "imprevu": "Si une nef ou une barque fuit : galères à l'éperon, prenez-la, les personnes vivantes. Si un dragon ennemi attaque : nefs à scorpions groupées sur lui, le reste s'écarte. Si l'assaut doit rembarquer : cogues et chalands au quai d'amont.",
+    "compte_rendu": "Chaque heure : toute embarcation ennemie vue, et ce que les barques voient du mur du fleuve (pans tenus ou vides)."
+   },
+   "bataille": {
+    "id": "rhaenyra-l-escadre",
+    "nom": "L'escadre",
+    "chef": "le capitaine des Nef amirale",
+    "membres": [
+     {
+      "id": "fl-amirale",
+      "nom": "Nef amirale"
+     },
+     {
+      "id": "fl-galeres",
+      "nom": "Galères de guerre"
+     },
+     {
+      "id": "fl-cogues",
+      "nom": "Cogues de transport"
+     },
+     {
+      "id": "fl-scorpions",
+      "nom": "Nefs à scorpions"
+     },
+     {
+      "id": "fl-chalands",
+      "nom": "Chalands de débarquement"
+     }
+    ],
+    "detachees": [
+     {
+      "id": "fl-barques",
+      "nom": "Barques de reconnaissance"
+     }
+    ]
+   },
+   "reorganisation": null,
+   "transmission": null,
+   "porte_ordre": null
+  },
+  {
+   "rang": 3,
+   "unite": {
+    "id": "septons-nord",
+    "nom": "Septons et prêcheurs (1)",
+    "type": "septons",
+    "categorie": "colonne",
+    "commandant": "",
+    "position": {
+     "x": 2800,
+     "y": 4000,
+     "dans_les_murs": false,
+     "secteur": {
+      "id": "plaine-nord",
+      "nom": "La plaine du nord"
+     },
+     "repere": {
+      "nom": "La ferme des Clos",
+      "id": "ferme-clos",
+      "distance_m": 474,
+      "distance_texte": "450 m",
+      "direction": "à l'est"
+     },
+     "texte": "La plaine du nord — 450 m à l'est de : La ferme des Clos"
+    }
+   },
+   "verbe": {
+    "id": "proclamer",
+    "libelle": "proclamer",
+    "libre": false,
+    "lourd": false
+   },
+   "lieu": {
+    "x": 3100,
+    "y": 3300,
+    "dans_les_murs": false,
+    "secteur": {
+     "id": "faubourg-royal",
+     "nom": "Le faubourg royal"
+    },
+    "repere": {
+     "nom": "La porte des Dragons",
+     "distance_m": 291,
+     "distance_texte": "300 m",
+     "direction": "au nord"
+    },
+    "texte": "Le faubourg royal — 300 m au nord de : La porte des Dragons"
+   },
+   "cible": null,
+   "axe": null,
+   "formation": null,
+   "quand": "immédiatement",
+   "but": "Prêcher dans le faubourg royal la cause de la reine légitime contre l'usurpateur : faire monter la colère contre les Verts, et rassurer les habitants sur notre ordre (ni feu ni pillage).",
+   "condition": "Rester derrière la colonne du nord, hors de portée du rempart ; se retirer vers le camp si une sortie ennemie paraît.",
+   "suite": null,
+   "arret": "",
+   "roles": "",
+   "bataille": null,
+   "reorganisation": null,
+   "transmission": null,
+   "porte_ordre": null
+  },
+  {
+   "rang": 4,
+   "unite": {
+    "id": "septons-couchant",
+    "nom": "Septons et prêcheurs (2)",
+    "type": "septons",
+    "categorie": "colonne",
+    "commandant": "",
+    "position": {
+     "x": 400,
+     "y": 2200,
+     "dans_les_murs": false,
+     "secteur": {
+      "id": "plaine-couchant",
+      "nom": "La plaine du couchant"
+     },
+     "repere": {
+      "nom": "La ferme des Rosiers",
+      "id": "ferme-rosiers",
+      "distance_m": 472,
+      "distance_texte": "450 m",
+      "direction": "à l'est"
+     },
+     "texte": "La plaine du couchant — 450 m à l'est de : La ferme des Rosiers"
+    }
+   },
+   "verbe": {
+    "id": "proclamer",
+    "libelle": "proclamer",
+    "libre": false,
+    "lourd": false
+   },
+   "lieu": {
+    "x": 650,
+    "y": 1950,
+    "dans_les_murs": false,
+    "secteur": {
+     "id": "faubourg-rose",
+     "nom": "Le faubourg de la Rose"
+    },
+    "repere": {
+     "nom": "La porte des Dieux",
+     "distance_m": 425,
+     "distance_texte": "450 m",
+     "direction": "à l'ouest"
+    },
+    "texte": "Le faubourg de la Rose — 450 m à l'ouest de : La porte des Dieux"
+   },
+   "cible": null,
+   "axe": null,
+   "formation": null,
+   "quand": "immédiatement",
+   "but": "Prêcher dans le faubourg de la Rose la cause de la reine légitime contre l'usurpateur : faire monter la colère contre les Verts et garder le faubourg calme envers nous.",
+   "condition": "Rester derrière les lances, hors de portée des scorpions de la porte des Dieux ; se retirer au camp si une sortie paraît.",
+   "suite": null,
+   "arret": "",
+   "roles": "",
+   "bataille": null,
+   "reorganisation": null,
+   "transmission": null,
+   "porte_ordre": null
+  }
+ ],
+ "vols": [
+  {
+   "dragon": "fumee-des-mers",
+   "route": "nord-ville",
+   "altitude": "haut",
+   "suite": "vol de reconnaissance tracé pour l'IA : etat/vols/tour-04-fumee-des-mers.json (Fumée-des-Mers, route « nord-ville », 10747 m, 5.9 min)"
+  }
+ ]
 }

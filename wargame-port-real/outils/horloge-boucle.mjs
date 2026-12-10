@@ -35,7 +35,7 @@ function momentA(moment, minutes) {
 
 export function tourParEvenements({ verite, carte, types, ordres = [], horizon = 60, moment = null, tour = 0, defautLibres = false }, { repondre = null, max = 60, suivi = true, catalogue = null, reprise = null, unArret = false } = {}) {
   // reprise { minute, etat } : le tour reprend à cette minute, avec la mémoire rendue par l'appel d'avant ; unArret : on rend la main au premier arrêt du temps
-  const etat = reprise?.etat || { vus: new Set() }, arrets = [], asynchrones = [], journal = [], deplaces = [], questions = [];
+  const etat = reprise?.etat || { vus: new Set() }, arrets = [], asynchrones = [], journal = [], deplaces = [], questions = [], faces = [];
   const S = { poses: 0, postures: 0, en_marche: 0, rangees: 0, postees: 0, suites: 0, attentes: [] };
   const idsDe = (o) => [o?.unite?.id, ...((o?.bataille?.membres) || []).map((m) => m.id)].filter(Boolean);
   ordres = [...ordres];
@@ -56,6 +56,9 @@ export function tourParEvenements({ verite, carte, types, ordres = [], horizon =
       }
     }
     for (const j of x.journal) journal.push({ ...j, minute: m0 + j.minute });
+    // les face-à-face : deux ennemis au contact, sans ordre d'attaquer. Rien à résoudre, mais ce n'est pas le calme
+    // (outils/accalmie.mjs s'en sert pour borner un tour long). Dits une fois par troupe et par quartier.
+    for (const f of r.faces || []) if (f.minute <= x.jusqu && !(etat.faces ||= new Set()).has(f.pion + '|' + f.secteur)) { etat.faces.add(f.pion + '|' + f.secteur); faces.push({ ...f, minute: m0 + Math.max(0, f.minute) }); }
     for (const d of x.deplaces) deplaces.push({ ...d, minute: m0 + d.minute });
     // les questions qui n'arrêtent pas le temps : dites une fois
     for (const t of r.tickets || []) if (t.par === 'arbitre' && t.asynchrone && t.minute <= x.jusqu && !etat.vus.has(cleTicket(t))) {
@@ -72,7 +75,7 @@ export function tourParEvenements({ verite, carte, types, ordres = [], horizon =
     m0 += x.jusqu;
     if (unArret) break;
   }
-  return { fini: m0 >= horizon, etapes, arrets, asynchrones, journal, deplaces, questions, suivi: S, verite, minute: Math.min(m0, horizon), etat, ordres };
+  return { fini: m0 >= horizon, etapes, arrets, asynchrones, journal, deplaces, questions, faces, suivi: S, verite, minute: Math.min(m0, horizon), etat, ordres };
 }
 
 /** Chaque tour archivé joué par la boucle, sans réponse aux questions, comparé à l'état réel d'après. */

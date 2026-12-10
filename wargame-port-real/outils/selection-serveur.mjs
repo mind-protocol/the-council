@@ -24,11 +24,17 @@ export const FICHIERS = {
   page: { fond: 'donnees/fond.json', bati: 'donnees/bati.json', secteurs: 'donnees/secteurs.json', reperes: 'donnees/reperes.json' },
 };
 export const relComposition = (camp) => `mise-en-place/v2/composition-${camp}.json`;
+// LES RÉGLAGES DE LA PARTIE, choisis à l'écran de sélection tant que rien n'est scellé (mise-en-place/v2/reglages-partie.json) :
+//   taille      petite / normale / grande : les DEUX camps ont 30 % de points en moins, autant, ou 30 % en plus ;
+//   difficulte  facile / normale / difficile : le camp D'EN FACE de celui qui la règle (« pour ») a 30 % en moins, autant, 30 % en plus.
+// Les deux se multiplient. Rangés avec la partie à l'archivage (outils/composition.mjs, RESTES_DE_PARTIE) : la suivante repart en « normale ».
+export const TAILLES = { petite: 0.7, normale: 1, grande: 1.3 }, DIFFICULTES = { facile: 0.7, normale: 1, difficile: 1.3 };
+export const REL_REGLAGES = 'mise-en-place/v2/reglages-partie.json';
 
 // lieutenants : () => { <siège lieutenant>: <siège chef> } — un lieutenant voit la composition de son camp, il ne la change pas.
 // coutAtouts : (camp, achats) => points que les atouts achetés retirent du budget de l'armée (négatif si des handicaps
 //   en rendent). C'est la session des atouts qui le fournit (outils/atouts.mjs) ; sans lui, les atouts ne coûtent rien ici.
-export function creerSelection({ racine, sieges, lieutenants = () => ({}), coutAtouts = () => 0 }) {
+export function creerSelection({ racine, sieges, lieutenants = () => ({}), coutAtouts = () => 0, estHumain = () => true, ouverte = () => true }) {
   const abs = (rel) => path.join(racine, ...rel.split('/'));
   const lire = (rel) => JSON.parse(fs.readFileSync(abs(rel), 'utf8'));
   const lireOuNul = (rel) => { try { return lire(rel); } catch { return null; } };
@@ -40,6 +46,11 @@ export function creerSelection({ racine, sieges, lieutenants = () => ({}), coutA
     req.on('error', ko);
   });
 
+  function reglages() {
+    const r = lireOuNul(REL_REGLAGES) || {};
+    return { taille: Object.hasOwn(TAILLES, r.taille) ? r.taille : 'normale', difficulte: Object.hasOwn(DIFFICULTES, r.difficulte) ? r.difficulte : 'normale', pour: r.pour || null, par: r.par || null, maj: r.maj || null };
+  }
+  const facteur = (camp, r = reglages()) => TAILLES[r.taille] * (r.pour && r.pour !== camp ? DIFFICULTES[r.difficulte] : 1);
   // Tout ce qui dépend du camp, relu à chaque requête : on règle les fichiers sans relancer le serveur.
   function contexte(camp) {
     const types = lire(FICHIERS.types), catalogue = lire(FICHIERS.catalogue), index = lire(FICHIERS.index), z = lire(FICHIERS.zones);
@@ -49,7 +60,8 @@ export function creerSelection({ racine, sieges, lieutenants = () => ({}), coutA
     const autre = Object.values(z.roles).find((c) => c !== camp);
     const sujets = { a_espionner: autre ? sujetsDuCatalogue(catalogueDuCamp(types, catalogue, index, autre)) : [], a_garder: sujetsDuCatalogue(liste) };
     const zones = { role, bande_m: z.bande_m, attaquant_m: z.attaquant_m ?? z.bande_m, emprise: z.emprise, zone: z.zones[role], eau: z.eau, enceinte: z.enceinte };
-    return { liste, entrees: new Map(liste.map((e) => [e.ref, e])), zones, budget: catalogue.budget[camp] - (Number(catalogue.budget.fortifications?.[camp]) || 0), atouts: catalogue.atouts?.[camp] || [], sujets };
+    const base = catalogue.budget[camp] - (Number(catalogue.budget.fortifications?.[camp]) || 0);
+    return { liste, entrees: new Map(liste.map((e) => [e.ref, e])), zones, budget: Math.round(base * facteur(camp)), budget_de_base: base, atouts: catalogue.atouts?.[camp] || [], sujets };
   }
 
   // Ce qu'un camp peut désigner en achetant un atout, AVANT que la partie soit installée (il n'y a pas encore de vérité).
@@ -193,7 +205,76 @@ export function creerSelection({ racine, sieges, lieutenants = () => ({}), coutA
     return [200, { ok: true, cout, budget: c.budget, maj }];
   }
 
+  // Ce que la page montre des réglages, et si ce siège peut encore les changer.
+  const autreCamp = (camp) => [...new Set(Object.values(sieges()).map((x) => x.camp))].find((c) => c && c !== camp) || null;
+  const scelleeDe = (camp) => { const f = lireOuNul(relComposition(camp)); return !!(f?.scellee || Object.keys(f?.scelles || {}).length); };
+  const humainDe = (camp) => { const chef = compositeur(camp); try { return chef ? !!estHumain(chef) : false; } catch { return false; } };
+  function reglagesPour(camp, siege) {
+    const r = reglages(), adv = autreCamp(camp), enFaceHumain = adv ? humainDe(adv) : false;
+    const raison = !ouverte() ? 'La partie est installée : ses réglages ne changent plus.'
+      : !compositeurs(camp).includes(siege) ? 'Seul celui qui compose l\'armée règle la partie.'
+      : scelleeDe(camp) ? 'Votre armée est scellée : les réglages ne changent plus.'
+      : adv && enFaceHumain && scelleeDe(adv) ? 'L\'autre camp a scellé son armée : les réglages ne changent plus.' : null;
+    return { ...r, tailles: TAILLES, difficultes: DIFFICULTES, modifiable: !raison, raison, en_face: adv, en_face_humain: enFaceHumain,
+      difficulte_reglable: !enFaceHumain, difficulte_des_autres: !!(r.pour && r.pour !== camp && r.difficulte !== 'normale') };
+  }
+  function reglerPartie(camp, siege, corps) {
+    const vu = reglagesPour(camp, siege);
+    if (!vu.modifiable) return [409, { erreur: vu.raison }];
+    const taille = corps?.taille ?? vu.taille, difficulte = corps?.difficulte ?? (vu.pour === camp ? vu.difficulte : 'normale');
+    if (!Object.hasOwn(TAILLES, taille) || !Object.hasOwn(DIFFICULTES, difficulte)) return [400, { erreur: 'Réglage inconnu.' }];
+    if (difficulte !== 'normale' && vu.en_face_humain) return [409, { erreur: 'La difficulté ne se règle que contre un camp tenu par l\'IA.' }];
+    if (vu.difficulte_des_autres && corps?.difficulte != null) return [409, { erreur: 'La difficulté a déjà été réglée par l\'autre camp.' }];
+    const camps = [camp, vu.en_face].filter(Boolean), avant = Object.fromEntries(camps.map((c) => [c, contexte(c).budget]));
+    const garde = vu.difficulte_des_autres ? { difficulte: vu.difficulte, pour: vu.pour } : { difficulte, pour: difficulte === 'normale' ? null : camp };
+    fs.mkdirSync(path.dirname(abs(REL_REGLAGES)), { recursive: true });
+    fs.writeFileSync(abs(REL_REGLAGES), JSON.stringify({ _: 'Réglages de la partie choisis à l\'écran de sélection (outils/selection-serveur.mjs) : taille pour les deux camps, difficulté pour le camp d\'en face de « pour ».', taille, ...garde, par: siege, maj: new Date().toISOString() }, null, 1) + '\n');
+    // un camp tenu par l'IA dont le budget vient de changer refait son armée (outils/composition.mjs lit ce témoin)
+    const refaits = [];
+    for (const c of camps) if (contexte(c).budget !== avant[c] && !humainDe(c)) { fs.writeFileSync(abs(`mise-en-place/v2/recomposer-${c}`), ''); refaits.push(c); }
+    return [200, { ok: true, reglages: reglagesPour(camp, siege), budget: contexte(camp).budget, refaits }];
+  }
+
+  // SANS SIÈGE (l'écran où l'on choisit son siège, le spectateur) : on voit les réglages et on change la taille, qui vaut pour
+  // les deux camps. La difficulté demande un camp d'en face : elle se règle en prenant un siège ; ici on ne peut que la lever.
+  function reglagesSansSiege() {
+    const camps = [...new Set(Object.values(sieges()).map((x) => x.camp))].filter(Boolean);
+    const raison = !ouverte() ? 'La partie est installée : ses réglages ne changent plus.'
+      : camps.some((c) => humainDe(c) && scelleeDe(c)) ? 'Une armée est scellée : les réglages ne changent plus.' : null;
+    return { ...reglages(), tailles: TAILLES, difficultes: DIFFICULTES, modifiable: !raison, raison, sans_siege: true };
+  }
+  function reglerSansSiege(corps) {
+    const vu = reglagesSansSiege();
+    if (!vu.modifiable) return [409, { erreur: vu.raison }];
+    const taille = corps?.taille ?? vu.taille;
+    if (!Object.hasOwn(TAILLES, taille)) return [400, { erreur: 'Réglage inconnu.' }];
+    if (corps?.difficulte != null && corps.difficulte !== 'normale') return [409, { erreur: 'La difficulté se règle en prenant un siège : elle vaut pour le camp d\'en face.' }];
+    const garde = corps?.difficulte === 'normale' ? { difficulte: 'normale', pour: null } : { difficulte: vu.difficulte, pour: vu.pour };
+    const camps = [...new Set(Object.values(sieges()).map((x) => x.camp))].filter(Boolean), avant = Object.fromEntries(camps.map((c) => [c, contexte(c).budget]));
+    fs.mkdirSync(path.dirname(abs(REL_REGLAGES)), { recursive: true });
+    fs.writeFileSync(abs(REL_REGLAGES), JSON.stringify({ _: 'Réglages de la partie choisis à l\'écran de sélection (outils/selection-serveur.mjs) : taille pour les deux camps, difficulté pour le camp d\'en face de « pour ».', taille, ...garde, par: null, maj: new Date().toISOString() }, null, 1) + '\n');
+    const refaits = [];
+    for (const c of camps) if (contexte(c).budget !== avant[c] && !humainDe(c)) { fs.writeFileSync(abs(`mise-en-place/v2/recomposer-${c}`), ''); refaits.push(c); }
+    return [200, { ok: true, reglages: reglagesSansSiege(), budgets: Object.fromEntries(camps.map((c) => [c, contexte(c).budget])), refaits }];
+  }
+
   async function traiter(req, res, url) {
+    if (url.pathname === '/api/selection/reglages') {
+      try {
+        const siege = (url.searchParams.get('joueur') || '').toLowerCase(), s = sieges()[siege];
+        if (!s && (siege === '' || siege === 'spectateur')) {
+          if (req.method === 'GET') repondre(res, 200, reglagesSansSiege());
+          else if (req.method === 'POST') repondre(res, ...reglerSansSiege(await corpsDe(req)));
+          else repondre(res, 405, { erreur: 'Méthode non permise.' });
+          return true;
+        }
+        if (!s) { repondre(res, 400, { erreur: 'Siège inconnu.' }); return true; }
+        if (req.method === 'GET') repondre(res, 200, reglagesPour(s.camp, siege));
+        else if (req.method === 'POST') repondre(res, ...reglerPartie(s.camp, siege, await corpsDe(req)));
+        else repondre(res, 405, { erreur: 'Méthode non permise.' });
+      } catch (e) { repondre(res, 500, { erreur: 'Réglages : ' + e.message }); }
+      return true;
+    }
     if (url.pathname !== '/api/selection') return false;
     try {
       const siege = (url.searchParams.get('joueur') || '').toLowerCase();
@@ -207,6 +288,7 @@ export function creerSelection({ racine, sieges, lieutenants = () => ({}), coutA
           siege: { id: siege, nom: s.nom, camp, couleur: s.couleur },
           allies: Object.fromEntries(Object.entries(lesSieges).filter(([, x]) => x.camp === camp).map(([id, x]) => [id, { nom: x.nom, couleur: x.couleur }])),
           camp, role: c.zones.role, budget: c.budget, familles: FAMILLES, catalogue: c.liste, atouts: c.atouts,
+          reglages: reglagesPour(camp, siege), budget_de_base: contexte(camp).budget_de_base,
           zones: { role: c.zones.role, bande_m: c.zones.bande_m, attaquant_m: c.zones.attaquant_m, emprise: c.zones.emprise, zone: c.zones.zone, eau: c.zones.eau },
           fichiers: FICHIERS.page, composition: comp,
           // à plusieurs souverains : ce que l'allié a déjà posé (à regarder, pas à toucher) et le partage du budget
@@ -230,5 +312,5 @@ export function creerSelection({ racine, sieges, lieutenants = () => ({}), coutA
   // contexte, compositionDe, enregistrer : pour outils/conseil-placement.mjs (le chef des armées achète et pose par les mêmes règles)
   // compositeur, rattacheur : pour outils/composition.mjs (la phase de composition : sceau, IA, installation)
   const rattacheur = (c) => creerRattacheur({ secteurs: lire(FICHIERS.secteurs).secteurs.map(normaliserSecteur), reperes: lire(FICHIERS.reperes).reperes, anneau: c.zones.enceinte, eau: c.zones.eau });
-  return { traiter, fichiers: FICHIERS, relComposition, contexte, contexteSiege, compositionDe, enregistrer, compositeur, compositeurs, aPlusieurs, partDe, rattacheur, ciblesAtouts, coutAtouts };
+  return { traiter, reglages, reglagesPour, reglerPartie, fichiers: FICHIERS, relComposition, contexte, contexteSiege, compositionDe, enregistrer, compositeur, compositeurs, aPlusieurs, partDe, rattacheur, ciblesAtouts, coutAtouts };
 }

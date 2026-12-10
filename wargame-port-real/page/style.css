@@ -65,6 +65,15 @@ button, select, input, textarea { font: inherit; color: inherit; }
 #carte svg.calque { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
 
 /* calque : secteurs */
+.secteurs path.fosse { fill: #8c7356; stroke: #4a3a2c; stroke-width: 9; stroke-dasharray: none; vector-effect: none; opacity: 1; }
+.secteurs path.fosse-arene { fill: #6b5236; stroke: #4f3d29; stroke-width: 1.5; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; opacity: 1; }
+.secteurs .fosse-porte { pointer-events: none; }
+.secteurs .fosse-porte .vantail { fill: #a8814f; stroke: #2e2216; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.secteurs .fosse-porte .battant { stroke: #2e2216; stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-dasharray: none; }
+.secteurs .fosse-porte .tour { fill: #5a4632; stroke: #2e2216; stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-dasharray: none; opacity: 1; }
+html[data-ciel="nuit"] .secteurs path.fosse { fill: #4a3d2e; stroke: #8a7a62; opacity: 1; }
+html[data-ciel="nuit"] .secteurs path.fosse-arene { fill: #3a2f23; stroke: #9a8a70; opacity: 1; }
+html[data-ciel="nuit"] .secteurs .fosse-porte .tour { fill: #4a3d2e; stroke: #9a8a70; opacity: 1; }
 .secteurs path, .secteurs circle { fill: transparent; stroke: #5b4a3a; stroke-width: 1.3; stroke-dasharray: 7 5; vector-effect: non-scaling-stroke; pointer-events: none; opacity: .6; }
 .secteurs .eau { stroke: #3f6f80; }
 .secteurs .en-zone { stroke: #8a1f2d; stroke-dasharray: none; stroke-width: 2.4; opacity: .95; fill: rgba(163, 24, 43, .04); }
@@ -345,9 +354,53 @@ h3.titre-joueur { font-family: Georgia, serif; margin: 12px 0 0; font-size: 15px
 #etat-tour p { margin: 8px 0 0; padding: 7px 10px; border-radius: 3px; background: var(--papier-fonce); font-size: 13px; }
 #etat-tour p.actif { background: var(--plein); color: #f4efe2; }
 #etat-tour p.erreur { background: color-mix(in srgb, #f6d9d9 var(--part-jour, 100%), var(--nuit-fond, #1c1917)); color: color-mix(in srgb, #7a1020 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); }
-.sieges-tour { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 12.5px; }
-.sieges-tour li { padding: 2px 8px; border-radius: 10px; border: 1px solid var(--filet); background: color-mix(in srgb, #fffdf6 var(--part-jour, 100%), var(--nuit-fond, #1c1917)); }
-.sieges-tour li.rendu { background: var(--plein); color: #f4efe2; border-color: var(--encre); }
+.sieges-tour { display: grid; grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); gap: 7px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 12.5px; }
+.sieges-tour li {
+  --c: #6b5a4a; position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 5px 9px 5px 6px; border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--c) 35%, var(--filet)); background: color-mix(in srgb, #fffdf6 var(--part-jour, 100%), var(--nuit-fond, #1c1917));
+  transition: background .4s, border-color .4s, box-shadow .4s, opacity .4s;
+}
+.sieges-tour .medaille {
+  position: relative; flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 70%, #fff), var(--c)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 1px 2px rgba(0,0,0,.25);
+}
+.sieges-tour .medaille svg { width: 15px; height: 15px; fill: #fff8e8; filter: drop-shadow(0 1px 0 rgba(0,0,0,.3)); }
+.sieges-tour .qui { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; flex: 1; }
+.sieges-tour .qui b { font-family: Georgia, serif; font-weight: 600; overflow-wrap: anywhere; }
+.sieges-tour .qui small { font-size: 10.5px; color: var(--encre-douce); display: flex; align-items: center; gap: 4px; }
+.sieges-tour .ia { font-size: 8.5px; font-weight: 700; letter-spacing: .06em; padding: 0 4px; border-radius: 6px; border: 1px solid currentColor; opacity: .8; }
+.sieges-tour li.moi { border-width: 1.5px; border-color: var(--c); }
+/* rendu : la médaille s'éteint doucement, une coche se trace */
+.sieges-tour li.rendu { background: color-mix(in srgb, var(--c) 9%, color-mix(in srgb, #fffdf6 var(--part-jour, 100%), var(--nuit-fond, #1c1917))); }
+.sieges-tour li.rendu .qui small { color: color-mix(in srgb, var(--vert) 75%, var(--encre)); }
+.sieges-tour .coche { flex: none; width: 15px; height: 15px; fill: none; stroke: var(--vert); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; }
+.sieges-tour li.neuf .coche { animation: siege-coche .5s ease-out both; }
+.sieges-tour li.neuf .medaille { animation: siege-rendu .6s ease-out; }
+/* joue : un halo à la couleur du siège bat autour de la médaille, trois points courent */
+.sieges-tour li.joue { border-color: var(--c); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent), 0 0 12px -2px color-mix(in srgb, var(--c) 55%, transparent); }
+.sieges-tour li.joue .medaille::before, .sieges-tour li.joue .medaille::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--c); opacity: 0;
+  animation: siege-halo 2.4s ease-out infinite; animation-delay: var(--t, 0ms);
+}
+.sieges-tour li.joue .medaille::after { animation-delay: calc(var(--t, 0ms) - 1.2s); }
+.sieges-tour li.joue .qui small { color: var(--c); font-weight: 600; }
+.sieges-tour .points { flex: none; display: inline-flex; gap: 3px; }
+.sieges-tour .points i { width: 4px; height: 4px; border-radius: 50%; background: var(--c); animation: siege-points 1.2s ease-in-out infinite; animation-delay: var(--t, 0ms); }
+.sieges-tour .points i:nth-child(2) { animation-delay: calc(var(--t, 0ms) + .2s); }
+.sieges-tour .points i:nth-child(3) { animation-delay: calc(var(--t, 0ms) + .4s); }
+/* attend : en retrait */
+.sieges-tour li.attend { opacity: .72; }
+.sieges-tour li.attend .medaille { filter: saturate(.55); }
+.sieges-tour .sablier { flex: none; color: var(--encre-douce); font-size: 13px; }
+@keyframes siege-halo { 0% { transform: scale(.9); opacity: .75; } 80%, 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes siege-points { 0%, 60%, 100% { transform: translateY(0); opacity: .35; } 30% { transform: translateY(-3px); opacity: 1; } }
+@keyframes siege-rendu { 0% { transform: scale(1); } 40% { transform: scale(1.25); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 35%, transparent); } 100% { transform: scale(1); } }
+@keyframes siege-coche { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .sieges-tour .medaille::before, .sieges-tour .medaille::after, .sieges-tour .points i, .sieges-tour .coche { animation: none; }
+  .sieges-tour li.joue .medaille::before { opacity: .5; }
+  .sieges-tour .points i { opacity: .8; }
+}
 #accueil fieldset { margin: 26px 0 0; border: 1px solid var(--filet); border-radius: 4px; text-align: left; padding: 10px 14px; }
 #accueil fieldset label { display: block; padding: 4px 0; cursor: pointer; }
 #accueil legend { font-family: Georgia, serif; padding: 0 6px; }
@@ -936,6 +989,10 @@ html.photo #zone-carte { grid-area: carte; }
 .pion .fanion .hampe { fill: none; stroke: #1b1512; stroke-width: 2; stroke-linecap: round; }
 .pion .fanion .toile { fill: var(--bat, #1f6fd0); stroke: #1b1512; stroke-width: 1.3; stroke-linejoin: round; }
 .pion .fanion:hover .toile { stroke: #fff; stroke-width: 1.8; }
+/* un commandant nommé : son écu à la place du fanion */
+.pion .fanion.nomme image { filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.6)); }
+.pion .fanion.nomme:hover image { filter: drop-shadow(0 0 2px #fff) brightness(1.1); }
+.jeton.commandant image { pointer-events: none; }
 #bulle i.note { font-style: italic; opacity: .7; }
 #bulle .bat { border-left: 4px solid var(--bat, #1f6fd0); padding-left: 6px; margin: 2px 0 3px; }
 /* dans le panneau : le titre de l'ordre de bataille, le bouton « Toute la bataille », les champs de plus */
@@ -1127,3 +1184,177 @@ html[data-ciel="nuit"] .calque .repere.bourg path { fill: #d19a6c; stroke: #1c19
 .pion .sur-rempart path { fill: #f1e6c8; stroke: none; }
 /* les tours nommées du mur de la ville (page/tours-rempart.js) */
 .repere.tour-rempart text { font-size: 10.5px; }
+
+/* l'image du tour, à la tribune : une vignette dans le fil, une grande bulle sur la carte */
+#messages .vignette-tour { display: block; width: 100%; margin-top: 8px; padding: 0; border: 1px solid var(--encre); border-radius: 6px; overflow: hidden; background: #1d1814; color: #efe6d2; cursor: zoom-in; text-align: left; font: inherit; }
+#messages .vignette-tour img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+#messages .vignette-tour span { display: block; padding: 6px 9px; font-size: 12.5px; font-style: italic; line-height: 1.35; }
+#image-tour { position: absolute; z-index: 40; left: 50%; bottom: 26px; transform: translateX(-50%); width: min(960px, calc(100% - 48px)); margin: 0; background: #1d1814; color: #efe6d2; border: 1px solid #3a2f25; border-radius: 14px; box-shadow: 0 14px 44px rgba(0, 0, 0, .45); overflow: hidden; cursor: zoom-in; animation: image-tour-arrive .45s ease-out; display: flex; flex-direction: column; max-height: calc(100% - 44px); }
+#image-tour img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; flex: 1 1 auto; min-height: 0; }
+#image-tour figcaption { flex: 0 0 auto; }
+#image-tour figcaption { padding: 11px 44px 12px 15px; font-size: 16px; line-height: 1.45; font-style: italic; text-wrap: pretty; }
+#image-tour figcaption strong { display: block; font-style: normal; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-bottom: 3px; }
+#image-tour figcaption small { display: block; margin-top: 6px; font-style: normal; font-size: 11.5px; opacity: .55; }
+#image-tour .fermer { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .55); color: #fff; font-size: 14px; cursor: pointer; }
+#image-tour.plein { position: fixed; inset: 0; left: 0; bottom: 0; transform: none; width: auto; border-radius: 0; border: 0; z-index: 200; display: flex; flex-direction: column; justify-content: center; background: rgba(12, 10, 8, .96); cursor: zoom-out; animation: none; }
+#image-tour.plein { max-height: none; }
+#image-tour.plein img { width: 100%; max-height: calc(100vh - 110px); aspect-ratio: auto; object-fit: contain; flex: 0 1 auto; }
+#image-tour.plein figcaption { max-width: 60rem; margin: 0 auto; font-size: 17px; text-align: center; padding: 16px 24px; }
+#image-tour.plein figcaption small { display: none; }
+@keyframes image-tour-arrive { from { opacity: 0; transform: translate(-50%, 18px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* les paris de la tribune */
+#paris { margin: 8px 10px 0; padding: 9px 11px; border: 1px solid var(--encre); border-radius: 8px; background: color-mix(in srgb, #f6efdc var(--part-jour, 100%), var(--nuit-fond, #1c1917)); font-size: 13px; }
+#paris h3 { margin: 0 0 6px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+#paris h3 small { font-size: 12.5px; letter-spacing: 0; text-transform: none; font-weight: 600; }
+#paris h3 small span { font-weight: 400; opacity: .65; }
+#paris ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+#paris li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; padding: 6px 8px; border-radius: 6px; background: rgba(0, 0, 0, .05); }
+#paris li .enonce { grid-column: 1; line-height: 1.35; }
+#paris li small { grid-column: 1; opacity: .7; font-size: 11.5px; line-height: 1.35; }
+#paris li .avis { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 4px; }
+#paris li .avis button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--encre); background: transparent; color: inherit; font-size: 15px; cursor: pointer; }
+#paris li .avis button.oui[aria-pressed="true"] { background: #2f6b45; border-color: #2f6b45; color: #fff; }
+#paris li .avis button.non[aria-pressed="true"] { background: #8a1c1c; border-color: #8a1c1c; color: #fff; }
+#paris li .issue { grid-column: 2; grid-row: 1; font-weight: 700; font-size: 12px; white-space: nowrap; }
+#paris li.gagne .issue { color: #2f6b45; } #paris li.perdu .issue { color: #8a1c1c; } #paris li.annule { opacity: .6; }
+#paris details { margin-top: 6px; } #paris details summary { cursor: pointer; opacity: .75; font-size: 12px; margin-bottom: 6px; }
+#paris .vide { margin: 0; opacity: .7; font-style: italic; }
+#paris li .pourquoi { grid-column: 1; font-style: italic; font-size: 12.5px; line-height: 1.4; opacity: .9; }
+#paris li .justif, #paris li .voix-champ { grid-column: 1 / -1; }
+#paris li .justif { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 5px 8px; border: 1px solid rgba(0, 0, 0, .25); border-radius: 5px; background: rgba(255, 255, 255, .55); font: inherit; font-size: 12.5px; resize: vertical; min-height: 28px; }
+
+/* les paris au menu de droite : une fiche par pari, teintée selon son statut, et les points en tête */
+#panneau #paris { margin: 0 0 10px; }
+#paris h2 { margin: 0 0 8px; }
+#paris .points { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#paris .points div { display: flex; flex-direction: column; align-items: center; padding: 6px 4px; border: 1px solid rgba(0, 0, 0, .25); border-radius: 8px; background: rgba(0, 0, 0, .04); }
+#paris .points div.tete { border-color: #a8780f; background: rgba(214, 160, 30, .2); }
+#paris .points b { font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+#paris .points span { font-size: 11.5px; opacity: .8; }
+#paris .compte { margin: 5px 0 8px; font-size: 11.5px; opacity: .7; text-align: center; }
+#paris li.fiche { --teinte: #a8780f; border-left: 5px solid var(--teinte); background: color-mix(in srgb, var(--teinte) 13%, transparent); padding: 7px 9px; }
+#paris li.fiche.en-cours { --teinte: #a8780f; }
+#paris li.fiche.gagne { --teinte: #2f6b45; }
+#paris li.fiche.perdu { --teinte: #8a1c1c; }
+#paris li.fiche.annule { --teinte: #777; }
+#paris li.fiche .statut { grid-column: 1; justify-self: start; padding: 1px 7px; border-radius: 9px; background: var(--teinte); color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+#paris li.fiche .point { grid-column: 2; grid-row: 1; font-size: 11.5px; font-weight: 700; opacity: .65; white-space: nowrap; }
+#paris li.fiche .point.bon { color: #2f6b45; opacity: 1; }
+#paris li.fiche .avis { grid-row: 1 / span 2; }
+#panneau #paris { border-width: 0 0 1px; border-radius: 0; background: none; }
+#paris details { padding: 0; border: 0; }
+
+/* la tribune : au menu de droite, seulement les commandes de la partie, les paris et la frise des images */
+#panneau.tribune > :not(#section-tour):not(#score):not(#paris):not(#frise-images) { display: none !important; }
+#frise-images ol { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 2px solid var(--encre); }
+#frise-images li { position: relative; padding: 0 0 14px 12px; }
+#frise-images li:last-child { padding-bottom: 2px; }
+#frise-images li::before { content: ''; position: absolute; left: -23px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--encre); border: 2px solid var(--papier, #f4ecd8); }
+#frise-images .jalon { display: block; margin-bottom: 4px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+#frise-images button { display: block; width: 100%; padding: 0; border: 1px solid var(--encre); border-radius: 7px; overflow: hidden; background: rgba(0, 0, 0, .04); color: inherit; font: inherit; text-align: left; cursor: zoom-in; }
+#frise-images button:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, .3); }
+#frise-images img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+#frise-images button span { display: block; padding: 6px 9px; font-size: 12.5px; font-style: italic; line-height: 1.4; }
+
+/* le score en direct, au menu de droite de la tribune */
+#panneau.tribune > #score { display: block; }
+#score { --teinte: #2f6b45; }
+#score.amere { --teinte: #a8780f; } #score.victoire { --teinte: #8a1c1c; } #score.triomphe { --teinte: #5c0f0f; }
+#score .total { display: flex; align-items: center; gap: 12px; }
+#score .total > b { font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--teinte); }
+#score .total span { display: flex; flex-direction: column; font-size: 13px; }
+#score .total em { font-style: normal; font-size: 12px; opacity: .75; }
+#score .total em.hausse { color: #8a1c1c; opacity: 1; } #score .total em.baisse { color: #2f6b45; opacity: 1; }
+#score .jauge { position: relative; height: 10px; margin: 10px 0 16px; border: 1px solid var(--encre); border-radius: 5px; background: rgba(0, 0, 0, .06); }
+#score .jauge span { display: block; height: 100%; border-radius: 4px; background: var(--teinte); transition: width .6s; }
+#score .jauge i { position: absolute; top: -3px; bottom: -3px; border-left: 1px solid var(--encre); font-style: normal; font-size: 10px; line-height: 1; padding: 15px 0 0 2px; opacity: .7; }
+#score .note { margin: 4px 0; font-size: 11.5px; opacity: .7; }
+#score ul { list-style: none; margin: 6px 0; padding: 0; font-size: 12.5px; }
+#score li { display: grid; grid-template-columns: 34px 1fr; gap: 6px; padding: 2px 0; line-height: 1.35; }
+#score li b { text-align: right; font-variant-numeric: tabular-nums; }
+#score li.plus b { color: #8a1c1c; } #score li.moins b { color: #2f6b45; }
+#score .fil-tours { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; font-size: 11.5px; }
+#score .fil-tours span { padding: 1px 6px; border-radius: 9px; background: rgba(0, 0, 0, .07); }
+#score .vide { margin: 4px 0; font-size: 12.5px; font-style: italic; opacity: .7; }
+
+/* les paris se jouent pour des pièces */
+#paris .piece { width: 1em; height: 1em; vertical-align: -.14em; }
+#paris .points b { display: flex; align-items: center; gap: 6px; }
+#paris .points b .piece { width: 22px; height: 22px; }
+#paris li.fiche .point { display: inline-flex; align-items: center; gap: 3px; }
+#paris li.fiche .point.lui { grid-row: 2; opacity: .8; }
+#paris h2 .compteur { font-size: 11px; font-weight: 400; }
+
+/* les paris : bourses, mises, cote, et le pari du spectateur */
+#paris .points div.ruine b { color: #8a1c1c; }
+#paris li.fiche { grid-template-columns: 1fr auto; }
+#paris li.fiche.mien { --teinte: #2a4d7a; }
+#paris li.fiche .cote { grid-column: 1 / -1; font-size: 12px; padding: 2px 0; }
+#paris li.fiche .cote b { font-variant-numeric: tabular-nums; }
+#paris li.fiche .espoir { grid-column: 1 / -1; opacity: .9; font-weight: 600; }
+#paris li.fiche .avis { grid-column: 2; grid-row: 1 / span 3; align-items: center; align-self: start; }
+#paris li.fiche .gains { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+#paris li.fiche .gains span { display: inline-flex; align-items: center; gap: 3px; opacity: .7; }
+#paris li.fiche .gains .bon { color: #2f6b45; opacity: 1; } #paris li.fiche .gains .mauvais { color: #8a1c1c; opacity: 1; }
+#paris li.fiche .enonce em { font-style: normal; font-weight: 700; }
+#paris label.mise { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; }
+#paris label.mise input, #paris form.mon-pari input[type=number] { width: 52px; padding: 3px 4px; border: 1px solid var(--encre); border-radius: 5px; background: rgba(255, 255, 255, .6); font: inherit; font-size: 13px; text-align: right; }
+#paris button.retirer { padding: 3px 8px; border: 1px solid var(--encre); border-radius: 5px; background: transparent; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
+#paris form.mon-pari { margin-top: 8px; padding: 8px 9px; border: 1px dashed var(--encre); border-radius: 7px; display: flex; flex-direction: column; gap: 6px; }
+#paris form.mon-pari h3 { margin: 0; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+#paris form.mon-pari textarea { width: 100%; box-sizing: border-box; padding: 5px 8px; border: 1px solid rgba(0, 0, 0, .25); border-radius: 5px; background: rgba(255, 255, 255, .55); font: inherit; font-size: 12.5px; resize: vertical; }
+#paris form.mon-pari .ligne { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; font-size: 12px; }
+#paris form.mon-pari .erreur-pari { margin: 0; color: #8a1c1c; font-size: 12px; min-height: 0; }
+#paris form.mon-pari .erreur-pari:empty { display: none; }
+#paris form.mon-pari button { align-self: flex-end; }
+#paris li .avis button.retirer { width: auto; height: auto; border-radius: 5px; font-size: 12px; padding: 3px 8px; }
+
+/* ---------------------------------------------------------------- les pouces de la tribune (page/table.js, donnerPouce) */
+button.pouce { border: 1px solid var(--bord, #cdbf9f); background: transparent; border-radius: 12px; padding: 1px 8px; font-size: 14px; line-height: 1.5; cursor: pointer; filter: grayscale(1); opacity: .6; }
+button.pouce:hover { opacity: 1; filter: none; }
+button.pouce[aria-pressed="true"] { filter: none; opacity: 1; }
+button.pouce.haut[aria-pressed="true"] { background: #dcefd9; border-color: #2f6b45; }
+button.pouce.bas[aria-pressed="true"] { background: #f6dcd8; border-color: #a3182b; }
+#messages li .pouces { display: flex; gap: 6px; justify-content: flex-end; margin-top: 6px; }
+
+/* dans la bulle du commentateur : ce qu'il vient de faire de ses paris */
+#messages .paris-du-message { list-style: none; margin: 8px 0 0; padding: 6px 8px; border: 1px solid #a8780f; border-left-width: 4px; border-radius: 6px; background: rgba(214, 160, 30, .14); font-size: 12.5px; line-height: 1.4; display: flex; flex-direction: column; gap: 3px; }
+#messages .paris-du-message b { font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; margin-right: 4px; }
+#messages .paris-du-message small { opacity: .75; }
+#messages .paris-du-message li.gagne b { color: #2f6b45; } #messages .paris-du-message li.perdu b { color: #8a1c1c; }
+
+/* la tribune : le signal convenu, quand il a été donné */
+#score .signal-donne { margin: 6px 0 2px; padding: 4px 8px; border-left: 3px solid #a8780f; background: rgba(214, 160, 30, .12); border-radius: 4px; font-size: 12px; }
+#score .signal-donne.ce-tour { background: rgba(214, 160, 30, .3); }
+
+/* la tribune : la pause de la partie */
+.pause-partie { margin: 6px 0; font-size: 12.5px; }
+.pause-partie.en-pause { padding: 6px 8px; border-left: 3px solid #8a1c1c; background: rgba(138, 28, 28, .1); border-radius: 4px; }
+
+/* la tribune a deux voix, chacune son interrupteur : commentateur, analyste, les deux ou aucune (page/table.js, majModeTribune) */
+#mode-tribune button[aria-pressed=false] { opacity: .6; }
+#mode-tribune button::after { content: ' · inactif'; font-size: 11px; }
+#mode-tribune button[aria-pressed=true]::after { content: ' · actif'; }
+#vers-tribune { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+#vers-tribune select { font: inherit; padding: 3px 6px; border: 1px solid var(--encre); border-radius: 4px; background: transparent; color: inherit; }
+#vers-tribune select option { color: #1c1917; background: #fff; }
+#mode-tribune { display: flex; gap: 0; margin: 8px 0 6px; border: 1px solid var(--encre); border-radius: 8px; overflow: hidden; }
+#mode-tribune button { flex: 1 1 0; padding: 6px 8px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+#mode-tribune button + button { border-left: 1px solid var(--encre); }
+#mode-tribune button[aria-pressed=true] { background: #b5651d; color: #fff; font-weight: 600; }
+#mode-tribune button[data-mode=analyste][aria-pressed=true] { background: #35607a; }
+#mode-tribune button[data-mode=coach][aria-pressed=true] { background: #4a7a3a; }
+.parole.de-commentateur.de-coach { border-color: #4a7a3a; }
+.parole.de-commentateur.de-coach .rang, .parole.de-commentateur.de-coach .commandes button.suite { background: #4a7a3a; border-color: #4a7a3a; }
+.parole.de-commentateur.de-analyste { border-color: #35607a; }
+.parole.de-commentateur.de-analyste .rang, .parole.de-commentateur.de-analyste .commandes button.suite { background: #35607a; border-color: #35607a; }
+
+/* la fin décidée par la table (tribune) : discret, rouge quand il est armé */
+.fin-table { margin: 6px 0; font-size: 12.5px; }
+.fin-table button[data-arme] { background: #8a1c1c; color: #fff; border-color: #8a1c1c; }
+
+/* LE VIEUX SEPTUAIRE (donnees/septuaire.json) : ses trois bâtiments un peu plus gris, pour qu'ils se détachent du parvis */
+.plan-chateau .lieu:is([data-lieu="nef-septuaire"], [data-lieu="logis-septuaire"]) > .sol { fill: #c9c5bb; stroke: #4a453c; }
+.plan-chateau .lieu[data-lieu="cloches-septuaire"] :is(.sol, .mur-tour) { fill: #a9a499; stroke: #4a453c; }
+.plan-chateau .lieu[data-lieu="mur-septuaire"] .pierre { stroke: #45423d; }

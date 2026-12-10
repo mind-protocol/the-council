@@ -1,0 +1,454 @@
+{
+  "format": "wargame-port-real/vol@1",
+  "_lisez_moi": "ARBITRE SEUL. Le vol de reconnaissance tracé par un souverain, calculé par outils/vol.mjs sur la vérité du début du tour. « vus » : ce que le dragon voit, à quelle minute du vol, avec quelle qualité (grossier | estime | precis) — la table n’en reçoit que ce qui est déjà survolé. « tirs » : les batteries qui l’ont à portée ; le moteur les joue au départ du vol (« resultat ») — NE REJOUE AUCUN TIR : lance « node outils/vol.mjs appliquer », qui écrit blessures et place du dragon dans la vérité. « interrompu_a_la_minute » : le vol s’est arrêté là, rien de ce qui suit n’entre dans la vue du camp.",
+  "tour": 1,
+  "camp": "noirs",
+  "dragon": "fumee-des-mers",
+  "dragon_nom": "Fumée-des-Mers",
+  "cavalier": "Addam Velaryon",
+  "ordre": {
+    "points": [
+      [
+        4200,
+        -1400
+      ],
+      [
+        3350,
+        900
+      ],
+      [
+        2700,
+        850
+      ],
+      [
+        2100,
+        850
+      ],
+      [
+        1750,
+        1250
+      ],
+      [
+        4200,
+        -1400
+      ]
+    ],
+    "altitudes": [
+      "haut",
+      "haut",
+      "haut",
+      "haut",
+      "haut"
+    ]
+  },
+  "depart": {
+    "x": 4200,
+    "y": -1400,
+    "secteur": "rive-sud"
+  },
+  "pose": {
+    "x": 4200,
+    "y": -1400,
+    "secteur": "rive-sud",
+    "nom": "La rive sud de la Néra"
+  },
+  "longueur_m": 7899,
+  "duree_min": 4.3,
+  "nuit": false,
+  "reglages": {
+    "vitesse_kmh": 110,
+    "vitesse_m_min": 1833,
+    "duree_max_min": 720,
+    "longueur_max_m": 1320000,
+    "vue_m": 1500,
+    "vue_precise_m": 500,
+    "portee_scorpions_m": 350,
+    "nuit": false,
+    "points_max": 12
+  },
+  "vole_bas": false,
+  "tirs": [],
+  "vus": [
+    {
+      "minute": 0,
+      "pion": "fl-amirale",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 5000,
+      "y": 200,
+      "observation": {
+        "id": "obs-fl-amirale",
+        "pion": "fl-amirale",
+        "pion_type": "nef-amirale",
+        "genre": "navires",
+        "titre": "Nef amirale",
+        "estimation": "Nef amirale — des nefs — L'embouchure de la Néra",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 5000,
+        "y": 200,
+        "secteur": "embouchure",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "fl-chalands",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 5000,
+      "y": -200,
+      "observation": {
+        "id": "obs-fl-chalands",
+        "pion": "fl-chalands",
+        "pion_type": "chalands",
+        "genre": "navires",
+        "titre": "Chalands de débarquement",
+        "estimation": "Chalands de débarquement — des nefs — L'embouchure de la Néra",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 5000,
+        "y": -200,
+        "secteur": "embouchure",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "fl-cogues",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 5000,
+      "y": 0,
+      "observation": {
+        "id": "obs-fl-cogues",
+        "pion": "fl-cogues",
+        "pion_type": "cogues",
+        "genre": "navires",
+        "titre": "Cogues de transport",
+        "estimation": "Cogues de transport — des nefs — L'embouchure de la Néra",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 5000,
+        "y": 0,
+        "secteur": "embouchure",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "fl-galeres",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 5000,
+      "y": 400,
+      "observation": {
+        "id": "obs-fl-galeres",
+        "pion": "fl-galeres",
+        "pion_type": "galeres",
+        "genre": "navires",
+        "titre": "Galères de guerre",
+        "estimation": "Galères de guerre — des nefs — L'embouchure de la Néra",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 5000,
+        "y": 400,
+        "secteur": "embouchure",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "fl-scorpions",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 5000,
+      "y": 600,
+      "observation": {
+        "id": "obs-fl-scorpions",
+        "pion": "fl-scorpions",
+        "pion_type": "nefs-a-scorpions",
+        "genre": "navires",
+        "titre": "Nefs à scorpions",
+        "estimation": "Nefs à scorpions — des nefs — L'embouchure de la Néra",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 5000,
+        "y": 600,
+        "secteur": "embouchure",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0.7,
+      "pion": "dj-scorpions-1",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3750,
+      "y": 1250,
+      "observation": {
+        "id": "obs-dj-scorpions-1",
+        "pion": "dj-scorpions-1",
+        "pion_type": "batterie-de-scorpions",
+        "genre": "engin",
+        "titre": "Batterie de scorpions",
+        "estimation": "Batterie de scorpions — Le Donjon Rouge",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3750,
+        "y": 1250,
+        "secteur": "donjon-rouge",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.7
+      }
+    },
+    {
+      "minute": 1.5,
+      "pion": "syrax",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 200,
+      "y": 1600,
+      "observation": {
+        "id": "obs-syrax",
+        "pion": "syrax",
+        "pion_type": "dragon",
+        "genre": "dragon",
+        "titre": "Syrax",
+        "estimation": "Dragon monté — La plaine du couchant",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 200,
+        "y": 1600,
+        "secteur": "plaine-couchant",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1.5
+      }
+    },
+    {
+      "minute": 1.6,
+      "pion": "dj-scorpions-2",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 1500,
+      "y": 1500,
+      "observation": {
+        "id": "obs-dj-scorpions-2",
+        "pion": "dj-scorpions-2",
+        "pion_type": "batterie-de-scorpions",
+        "genre": "engin",
+        "titre": "Batterie de scorpions",
+        "estimation": "Batterie de scorpions — Le marché aux chevaux",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 1500,
+        "y": 1500,
+        "secteur": "marche-chevaux",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1.6
+      }
+    },
+    {
+      "minute": 1.7,
+      "pion": "fer-scorpions",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 1250,
+      "y": 1500,
+      "observation": {
+        "id": "obs-fer-scorpions",
+        "pion": "fer-scorpions",
+        "pion_type": "batterie-de-scorpions",
+        "genre": "engin",
+        "titre": "Batterie de scorpions",
+        "estimation": "Batterie de scorpions — La porte du Lion",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 1250,
+        "y": 1500,
+        "secteur": "porte-lion",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1.7
+      }
+    },
+    {
+      "minute": 1.8,
+      "pion": "gad-scorpions",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 1500,
+      "y": 1750,
+      "observation": {
+        "id": "obs-gad-scorpions",
+        "pion": "gad-scorpions",
+        "pion_type": "batterie-de-scorpions",
+        "genre": "engin",
+        "titre": "Batterie de scorpions",
+        "estimation": "Batterie de scorpions — Le marché aux chevaux",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 1500,
+        "y": 1750,
+        "secteur": "marche-chevaux",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1.8
+      }
+    },
+    {
+      "minute": 1.8,
+      "pion": "res-scorpions-mobiles",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 1250,
+      "y": 1750,
+      "observation": {
+        "id": "obs-res-scorpions-mobiles",
+        "pion": "res-scorpions-mobiles",
+        "pion_type": "scorpions-mobiles",
+        "genre": "engin",
+        "titre": "Batterie de scorpions mobile",
+        "estimation": "Batterie de scorpions mobile — La porte du Lion",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 1250,
+        "y": 1750,
+        "secteur": "porte-lion",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1.8
+      }
+    },
+    {
+      "minute": 2,
+      "pion": "dra-scorpions",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 1250,
+      "y": 2000,
+      "observation": {
+        "id": "obs-dra-scorpions",
+        "pion": "dra-scorpions",
+        "pion_type": "batterie-de-scorpions",
+        "genre": "engin",
+        "titre": "Batterie de scorpions",
+        "estimation": "Batterie de scorpions — La porte des Dieux",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 1250,
+        "y": 2000,
+        "secteur": "porte-dieux",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 2
+      }
+    },
+    {
+      "minute": 2.3,
+      "pion": "o-chevaliers-1",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 400,
+      "y": 1800,
+      "observation": {
+        "id": "obs-o-chevaliers-1",
+        "pion": "o-chevaliers-1",
+        "pion_type": "chevaliers",
+        "genre": "troupe",
+        "titre": "Chevaliers et lances (2)",
+        "estimation": "Chevaliers et lances — peut-être 150 hommes (entre 100 et 200) — La plaine du couchant",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 400,
+        "y": 1800,
+        "secteur": "plaine-couchant",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 2.3
+      }
+    },
+    {
+      "minute": 2.3,
+      "pion": "o-chevaliers-2",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 400,
+      "y": 1600,
+      "observation": {
+        "id": "obs-o-chevaliers-2",
+        "pion": "o-chevaliers-2",
+        "pion_type": "chevaliers",
+        "genre": "troupe",
+        "titre": "Chevaliers et lances (3)",
+        "estimation": "Chevaliers et lances — peut-être 200 hommes (entre 150 et 250) — La plaine du couchant",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 400,
+        "y": 1600,
+        "secteur": "plaine-couchant",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 2.3
+      }
+    }
+  ],
+  "interrompu_a_la_minute": null,
+  "resultat": {
+    "joue_le": "2026-12-08T21:58:04.292Z",
+    "fin": "pose",
+    "minute": 4.3,
+    "ou": {
+      "x": 4200,
+      "y": -1400,
+      "secteur": "rive-sud",
+      "nom": "La rive sud de la Néra"
+    },
+    "blessures": 0,
+    "dragon": {
+      "blessures": 0,
+      "taille": 2,
+      "endurance": 4,
+      "endurance_max": 4,
+      "feu": 2,
+      "etat": null,
+      "etat_cavalier": null
+    },
+    "lignes": [],
+    "des": [],
+    "changements": [],
+    "applique_le": null
+  },
+  "siege": "rhaenyra",
+  "monte": false,
+  "route": "sud-ville",
+  "donne_le": "2026-12-08T21:58:02.605Z",
+  "lance_le": null
+}

@@ -1,11 +1,7 @@
-# Tour 11 — aux Verts (dixième heure de la nuit, jusqu'à l'aube du deuxième jour)
+Deuxième jour, de la onzième à la quatorzième heure. Trois heures sans combat.
 
-**Le jour se lève sur le deuxième jour.** On dit l'ost du roi à deux ou quatre jours de marche ; rien de sûr.
+De la courtine sud, on voit l'ennemi distribuer encore du grain aux habitants de la Gadoue.
 
-**Le Grand Mestre Orwyle** a lâché un corbeau vers l'ost du roi, avec la nouvelle de la porte du Roi.
+Au château, rien n'a bougé : les postes tiennent, la Garde Royale est à Maegor.
 
-**Vhagar** se repose dans la grande cour, le prince Aemond auprès de lui.
-
-**À l'ouest**, depuis les tours, on voit le quartier de la porte du Roi brûler encore au lever du jour, et plus loin, hors les murs, les baraques du gué.
-
-Vos lettres sont en route vers la réserve. Ce qui se passe à la porte du Roi vous viendra par vos cavaliers.
+Le soir approche : la nuit tombera à l'heure prochaine.

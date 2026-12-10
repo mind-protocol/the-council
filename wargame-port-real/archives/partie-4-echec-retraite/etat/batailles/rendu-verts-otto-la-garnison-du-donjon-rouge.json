@@ -1,0 +1,85 @@
+{
+  "tour": 14,
+  "dernier": "e06ca01495501c095c22201be2a81b31e957357a",
+  "a_message": false,
+  "rendus": {
+    "e06ca01495501c095c22201be2a81b31e957357a": {
+      "ordres": [
+        {
+          "unite": "dr-macons",
+          "verbe": {
+            "id": "barricader",
+            "libelle": "Barricader une rue",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3358,
+            "y": 1137,
+            "chateau": "boyau"
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre reçu, premier article : les maçons vont au Boyau même et le murent pour de bon (pierre et madriers, de bout en bout), pour fermer le passage par lequel l'ennemi pourrait déboucher sous le château. J'emploie barricader, le verbe le plus proche de murer.",
+          "condition": "Si l'ennemi paraît dans le boyau pendant le travail : les maçons se retirent derrière la garde jurée à la Porte ferrée et préviennent ser Otto à la voix ; ils ne se battent pas.",
+          "suite": {
+            "verbe": {
+              "id": "barricader"
+            },
+            "lieu": {
+              "x": 3587,
+              "y": 1194,
+              "chateau": "seconde-porte"
+            },
+            "quand": "dès que le boyau est muré",
+            "but": "Barricader la Seconde porte, puis murer tout débouché ouvert que lord Larys signalera dans les caves."
+          },
+          "arret": "Personne ne sort du château."
+        },
+        {
+          "unite": "dr-garde-a",
+          "verbe": {
+            "id": "tenir-rempart",
+            "libelle": "Tenir un rempart",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3734,
+            "y": 1241,
+            "chateau": "voute"
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre reçu : la Garde de maison (1) partage ses 200 hommes pour qu'aucun mur côté ville ne reste vide, la Voûte et la Herse restant tenues.",
+          "roles": "100 hommes restent à la Voûte de la barbacane et à la Herse (moitié au moins, comme exigé). 50 montent au Premier bout de mur (3674, 1178). 50 montent à la Tour du sud-est (3673, 1130). Tous restent sur la pierre.",
+          "condition": "Si un dragon ennemi passe au-dessus du château : tout le monde à couvert sous la pierre, on ne tire pas. Si la réserve de la ville reflue par la colline d'Aegon : on lui ouvre et on la recueille dans Les cours, sans laisser d'ennemi la suivre.",
+          "arret": "Personne ne sort du château. La Voûte ne descend jamais sous 100 hommes."
+        },
+        {
+          "unite": "dr-chasseurs",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3589,
+            "y": 1146,
+            "chateau": "grande-cour"
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre reçu : les chasseurs restent dans La grande cour, près de Vhagar, mais cachés (rompus, sous les arcades et les auvents, pas en rangs), là où un dragon ennemi se poserait pour saisir le roi ou le prince.",
+          "condition": "Ils ne tirent que sur un dragon ennemi posé à 150 m ou moins ; jamais sur un dragon en vol, jamais vers Vhagar. Sinon, ils restent invisibles.",
+          "arret": "Personne ne sort du château."
+        }
+      ],
+      "rapport": {
+        "texte": "Reçu, j'exécute. Le boyau n'est pas encore muré : les maçons étaient toujours près de la Seconde porte, je les envoie au Boyau même, puis à la Seconde porte. Postes : Garde de maison (1) à la Voûte de la barbacane, avec ordre d'envoyer 50 au Premier bout de mur et 50 à la Tour du sud-est ; Garde de maison (2) au Mur du nord, ses 40 aux caves avec lord Larys (rien encore de ce qu'il a trouvé) ; garde jurée à la Porte ferrée ; Garde Royale (2) à la Poterne de l'ouest et à l'Escalier du boyau ; Garde Royale (1) dans Maegor ; arbalétriers sur la Courtine sud ; scorpions sur la Tour côté barbacane, au ciel ; chasseurs cachés dans La grande cour. Aucune perte, hommes frais, arbalétriers un peu inquiets. Vu : Voleur-de-Moutons en vol au-dessus de l'escadre dans la baie, et dix nefs en panne près du quai royal : un débarquement reste possible.",
+        "intention": "Murer le boyau ce tour, puis la Seconde porte ; garnir le Premier bout et la Tour du sud-est sur la Garde de maison (1).",
+        "demande": "",
+        "ordres": [
+          "dr-macons Barricader une rue — J'exécute l'ordre reçu, premier article : les maçons vont au Boyau même et le murent pour de bon (pierre et madriers, de bout en bout), pour fermer le passage par lequel l'ennemi pourrait déboucher sous le château. J'emploie barricader, le verbe le plus proche de murer.",
+          "dr-garde-a Tenir un rempart — J'exécute l'ordre reçu : la Garde de maison (1) partage ses 200 hommes pour qu'aucun mur côté ville ne reste vide, la Voûte et la Herse restant tenues.",
+          "dr-chasseurs Tenir — J'exécute l'ordre reçu : les chasseurs restent dans La grande cour, près de Vhagar, mais cachés (rompus, sous les arcades et les auvents, pas en rangs), là où un dragon ennemi se poserait pour saisir le roi ou le prince."
+        ]
+      }
+    }
+  }
+}

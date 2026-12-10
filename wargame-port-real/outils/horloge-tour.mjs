@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { preparerTour } from './chronologie.mjs';
+import { pairesDeTir, horsTirsInstalles } from './tirs-installes.mjs';
 import { tourParEvenements } from './horloge-boucle.mjs';
 import { dossier } from './horloge-suit.mjs';
 
@@ -30,9 +31,40 @@ function poser(dest, texte) {      // d'un coup : un lecteur ne voit jamais un f
   fs.writeFileSync(tmp, texte);
   for (let i = 0; ; i++) { try { fs.renameSync(tmp, dest); return; } catch (e) { if (i >= 50) { fs.rmSync(tmp, { force: true }); throw e; } Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 40); } }
 }
+// LA TRACE AU JOURNAL DE L'ARBITRE (mj/calculs.jsonl) : chaque chose que l'horloge règle seule — tir, combat, porte, dragon,
+// bombarde — y est écrite, une ligne par chose, à côté des commandes de l'arbitre. Sans cela, la plus grosse perte d'un tour
+// pouvait n'être écrite nulle part où l'on relit la partie. La commande commence par « horloge : » : le moteur
+// (outils/resoudre.mjs), qui relit ce journal pour savoir ce que l'ARBITRE a lancé, ne prend pas ces lignes pour les siennes.
+function tracer(racine, tour, entrees, verite) {
+  if (!entrees.length) return 0;
+  const nom = (id) => verite?.pions?.find((p) => p.id === id)?.nom || id;
+  const h = (m) => `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, '0')}`;
+  const dit = (v) => (typeof v === 'string' ? nom(v) : Array.isArray(v) ? v.map(dit).join(', ') : v && typeof v === 'object' ? JSON.stringify(v) : String(v));
+  const lignes = entrees.map((j) => {
+    const qui = j.type === 'tir' ? `${nom(j.tireur)} sur ${nom(j.cible)}` : j.type === 'dragon' ? `${nom(j.dragon)}, ${j.action || '?'}${j.cible ? ' sur ' + nom(j.cible) : j.secteur ? ' sur ' + j.secteur : ''}` : j.type === 'porte' ? `${j.porte} (${j.moyen || '?'})` : j.secteur || j.cle || '';
+    const reste = Object.entries(j).filter(([k, v]) => !['minute', 'type', 'tireur', 'cible', 'dragon', 'action', 'porte', 'moyen', 'melee', 'des', 'mod', 'acteurs'].includes(k) && v !== null && v !== undefined && v !== '').map(([k, v]) => `${k} : ${dit(v)}`);
+    const texte = `HORLOGE — ${String(j.type || '?').toUpperCase()} à ${h(j.minute || 0)} — ${qui}`;
+    return { quand: new Date().toISOString(), tour, commande: `horloge : ${j.type || '?'} ${qui}`.trim(), source: 'horloge', ...(Array.isArray(j.melee) ? { melee: j.melee } : {}), acteurs: [...new Set([j.tireur, j.cible, j.pion, j.dragon, j.devant, ...(j.acteurs || [])].filter((x) => typeof x === 'string'))], minute: j.minute || 0, lignes: [texte, ...reste.map((x) => '  ' + x)], des: Array.isArray(j.des) ? [{ formule: `${j.des.length}d6`, des: j.des, naturel: j.des.reduce((x, y) => x + y, 0), modificateur: j.mod ?? null, total: j.total ?? null, motif: `horloge : ${j.type}` }] : [], changements: j.perte ? [`${nom(j.cible || j.pion)} : −${j.perte} hommes (${j.pertes_pct} %)`] : [], suite: [] };
+  });
+  fs.mkdirSync(path.join(racine, 'mj'), { recursive: true });
+  fs.appendFileSync(path.join(racine, 'mj', 'calculs.jsonl'), lignes.map((l) => JSON.stringify(l)).join('\n') + '\n');
+  return lignes.length;
+}
+/** Ôte du journal les lignes de l'horloge pour ce tour (le tour est annulé : il sera rejoué). */
+function detracer(racine, tour) {
+  const f = path.join(racine, 'mj', 'calculs.jsonl');
+  if (!fs.existsSync(f)) return;
+  const L = fs.readFileSync(f, 'utf8').split(/\r?\n/).filter(Boolean);
+  const gardees = L.filter((l) => { try { const o = JSON.parse(l); return !(o.source === 'horloge' && o.tour === tour); } catch { return true; } });
+  if (gardees.length !== L.length) poser(f, gardees.length ? gardees.join('\n') + '\n' : '');
+}
 const AU_CONTACT = (q) => !q.asynchrone || q.type === 'porte' || q.type === 'bombarde';      // les mêmes que outils/accalmie.mjs
-const enJson = (etat) => ({ ...etat, vus: [...(etat.vus || [])], suites: [...(etat.suites || [])] });
-const deJson = (e) => ({ ...e, vus: new Set(e?.vus || []), suites: new Set(e?.suites || []) });
+// LES ENSEMBLES DE LA MÉMOIRE (vus, suites, faces) s'enregistrent en listes. « faces » ne l'était pas : un Set s'écrit {} en JSON,
+// et toute reprise après un arrêt plantait (etat.faces.has is not a function) ; le serveur annulait alors le tour entier.
+// Une mémoire déjà abîmée ({} au lieu d'une liste) se relit en ensemble vide.
+const ENSEMBLES = ['vus', 'suites', 'faces'], liste = (x) => (x instanceof Set || Array.isArray(x) ? [...x] : []);
+export const enJson = (etat) => ({ ...etat, ...Object.fromEntries(ENSEMBLES.map((k) => [k, liste(etat?.[k])])) });
+export const deJson = (e) => ({ ...e, ...Object.fromEntries(ENSEMBLES.map((k) => [k, new Set(liste(e?.[k]))])) });
 
 export function avancerLeTour(racine, tour = null, { sansArret = false } = {}) {
   const fVerite = path.join(racine, 'etat', 'verite.json');
@@ -60,17 +92,19 @@ export function avancerLeTour(racine, tour = null, { sansArret = false } = {}) {
   // (phases.assaut.duree_tour_heures) non plus : seules les heures ajoutées par l'accalmie peuvent être retirées.
   const partie = lireJson(path.join(racine, 'partie.json')), parHeure = partie?.echelles?.ville?.phase === 'assaut' && M.horizon > 60;
   const A = catalogue?.phases?.assaut || {}, base = M.tour >= (A.duree_des_le_tour || 1) ? Number(A.duree_tour_heures) || 1 : 1;      // la durée ordinaire du tour : on ne coupe jamais plus court
-  let r;
+  let r; const regle = [];      // ce que l'horloge règle pendant cet appel : écrit au journal de l'arbitre à la fin
   for (;;) {
     const borne = parHeure ? Math.min(M.horizon, Math.max(60 * base, (Math.floor(M.minute / 60) + 1) * 60)) : M.horizon;
     r = tourParEvenements({ verite, carte, types, ordres: M.ordres, horizon: borne, moment: M.moment, tour: M.tour },
       { catalogue, reprise: { minute: M.minute, etat: deJson(M.etat) }, unArret: !sansArret });
     M.minute = r.minute; M.etat = enJson(r.etat); M.ordres = r.ordres; M.fini = r.fini; M.arrets += r.arrets.length;
-    M.questions.push(...r.questions); M.journal.push(...r.journal); M.deplaces.push(...r.deplaces);
+    M.questions.push(...r.questions); M.journal.push(...r.journal); M.deplaces.push(...r.deplaces); regle.push(...r.journal);
     for (const k of ['poses', 'postures', 'rangees', 'postees', 'suites']) M.suivi[k] = (M.suivi[k] || 0) + (r.suivi[k] || 0);
     M.suivi.attentes.push(...r.suivi.attentes); M.suivi.en_marche = r.suivi.en_marche;
     if (!r.fini || borne >= M.horizon) break;      // un arrêt du temps (l'arbitre répond, puis on reprend), ou le bout du tour
-    if (M.journal.length || M.questions.some(AU_CONTACT)) {      // l'heure a fini et l'on s'est battu : le tour s'arrête ici
+    // un échange de tirs installé (les mêmes se tiraient déjà dessus au tour d'avant, sans bouger) ne coupe pas : il se rejoue chaque heure
+    const pairesDAvant = pairesDeTir(lireJson(path.join(racine, 'mj', 'evenements', `tour-${deux(M.tour - 1)}.json`)));
+    if (horsTirsInstalles(M.journal, pairesDAvant, M.deplaces).length || M.questions.some(AU_CONTACT)) {      // l'heure a fini et l'on s'est battu : le tour s'arrête ici
       M.coupe = { heures: borne / 60, prevues: M.heures };
       M.horizon = borne; M.heures = borne / 60; if (M.moment) M.moment = { ...M.moment, heures: M.heures };
       break;
@@ -89,6 +123,7 @@ export function avancerLeTour(racine, tour = null, { sansArret = false } = {}) {
   if (M.sans_signaux) delete verite.signaux;
   poser(fVerite, JSON.stringify(verite, null, 2) + '\n');
   poser(fMemoire, JSON.stringify(M) + '\n');
+  try { tracer(racine, M.tour, regle, verite); } catch { /* le journal est une trace : il ne bloque jamais le tour */ }
   if (r.fini) poser(path.join(d, `dossier-tour-${deux(M.tour)}.md`), dossier({ tour: M.tour, heures: M.heures, resultat: { questions: M.questions, journal: M.journal, deplaces: M.deplaces, suivi: M.suivi }, verite, types }));
   const q = r.fini ? null : M.questions.filter((x) => !x.asynchrone).at(-1), nom = (id) => verite.pions?.find((p) => p.id === id)?.nom || id;
   return { fini: r.fini, minute: M.minute, horizon: M.horizon, comptes: M.comptes, ...(M.coupe ? { coupe: M.coupe } : {}),
@@ -99,6 +134,7 @@ export function annulerLeTour(racine, tour) {
   const d = path.join(racine, 'mj', 'evenements'), fAvant = path.join(d, `tour-${deux(tour)}-avant.json`);
   if (!fs.existsSync(fAvant)) return false;
   poser(path.join(racine, 'etat', 'verite.json'), fs.readFileSync(fAvant, 'utf8'));
+  try { detracer(racine, tour); } catch { /* trace seulement */ }
   fs.rmSync(path.join(d, `tour-${deux(tour)}.json`), { force: true }); fs.rmSync(fAvant, { force: true });
   return true;
 }

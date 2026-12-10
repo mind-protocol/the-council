@@ -1,0 +1,170 @@
+{
+  "_lisez_moi": "LE VIEUX SEPTUAIRE, sur la colline de Visenya (secteur « visenya »). Même format que le plan du Donjon (donnees/donjon.json) : `lieux`, `forme` en unités de dessin (y vers le bas), `monde` {origine, echelle} qui pose le dessin sur la carte (X = ox + s·x, Y = oy − s·y ; ici une unité = 0,65 m : l'enclos fait 120 m sur 94). Dessiné par page/chateau.js (poserChateau), servi tel quel (rien n'y est secret). `regles` : les réglages de outils/septuaire.mjs. Une troupe est « dans le septuaire » quand son point (x, y) est dans `enceinte_poly` (l'enclos, parvis compris). La porte est la seule entrée de l'enclos ; son état se note par node outils/septuaire.mjs porte <etat>.",
+  "id": "vieux-septuaire",
+  "nom": "Le vieux septuaire",
+  "secteur": "visenya",
+  "vue": [
+    0,
+    0,
+    200,
+    160
+  ],
+  "riche": true,
+  "monde": {
+    "origine": [
+      1711,
+      1276
+    ],
+    "echelle": 0.65
+  },
+  "enceinte_poly": [
+    [
+      8,
+      8
+    ],
+    [
+      192,
+      8
+    ],
+    [
+      192,
+      152
+    ],
+    [
+      8,
+      152
+    ]
+  ],
+  "regles": {
+    "garnison_min": 150,
+    "tenu_points": 3,
+    "chaire_quartiers": 3,
+    "chaire_par_jour": 1,
+    "sacrilege_colere": 2,
+    "apaise_heures": 3
+  },
+  "lieux": [
+    {
+      "id": "parvis-septuaire",
+      "nom": "Le parvis",
+      "genre": "cour",
+      "forme": {
+        "poly": [
+          [
+            12,
+            12
+          ],
+          [
+            188,
+            12
+          ],
+          [
+            188,
+            148
+          ],
+          [
+            12,
+            148
+          ]
+        ]
+      },
+      "sans_nom": true
+    },
+    {
+      "id": "mur-septuaire",
+      "nom": "Le mur d'enclos",
+      "genre": "mur",
+      "forme": {
+        "ligne": [
+          [
+            88,
+            150
+          ],
+          [
+            10,
+            150
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            190,
+            10
+          ],
+          [
+            190,
+            150
+          ],
+          [
+            112,
+            150
+          ]
+        ]
+      },
+      "sans_nom": true
+    },
+    {
+      "id": "porte-septuaire",
+      "nom": "La porte du septuaire",
+      "genre": "porte",
+      "forme": {
+        "rect": [
+          88,
+          146,
+          24,
+          8
+        ]
+      },
+      "etat": "fermee",
+      "nom_en": [
+        100,
+        166
+      ],
+      "note": "la seule entrée de l'enclos"
+    },
+    {
+      "id": "nef-septuaire",
+      "nom": "Le vieux septuaire",
+      "genre": "batiment",
+      "forme": {
+        "rect": [
+          58,
+          34,
+          84,
+          84
+        ]
+      },
+      "decor": "sept",
+      "note": "la chaire des Sept : une proclamation faite ici porte dans les quartiers voisins"
+    },
+    {
+      "id": "cloches-septuaire",
+      "nom": "La tour des cloches",
+      "genre": "tour",
+      "forme": {
+        "cercle": [
+          164,
+          32,
+          9
+        ]
+      },
+      "petite": true
+    },
+    {
+      "id": "logis-septuaire",
+      "nom": "Le logis des septons",
+      "genre": "batiment",
+      "forme": {
+        "rect": [
+          20,
+          34,
+          26,
+          62
+        ]
+      },
+      "decor": "toit",
+      "petite": true
+    }
+  ]
+}

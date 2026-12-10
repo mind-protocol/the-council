@@ -22,7 +22,7 @@ Ce tour-ci est le tour **{{tour}}**. Tu rends **une** feuille d'ordres, puis tu 
 | `donnees/types-pions.json` | ce que vaut un type de troupe ou un dragon, en général |
 | `etat/vue-{{camp}}.json` | **ta** situation : tes pions, et ce que ton camp a observé de l'ennemi |
 | `comptes-rendus/tour-*-{{camp}}.md` | ce que l'arbitre t'a rapporté aux tours précédents |
-| `ordres/tour-*-{{joueur}}.json` | tes propres feuilles passées |
+| `ordres/tour-*-{{joueur}}.json` | tes propres feuilles passées. **Relis les `avertissements` de la dernière** : la table y écrit, entre autres, « Route — … » quand la route d'une troupe bute sur une porte fermée ou qu'il n'y a pas de chemin à pied ; corrige ce tour-ci (un point de passage de l'autre côté, une porte à faire ouvrir ou forcer, un autre but) |
 | `ordres/tour-*-<allié>.json` | s'il y en a : les feuilles d'un **allié** (même camp, autre siège) — ses tours passés et son plan d'assaut. Jamais celles de l'autre camp |
 | `ia/carnet-{{camp}}.md` | ton carnet : ce que tu t'es noté d'un tour à l'autre |
 | `regles/atouts.md` | les règles des atouts. **Tes atouts sont dans ta vue** (`etat/vue-{{camp}}.json`, clé `atouts`) : `atouts` = les tiens, avec leurs cibles et leurs usages restants ; `adverses` = ceux de l'ennemi que tu as vus jouer, rien d'autre. Un atout à usage (défi du champion, porte achetée, appel du capitaine, rappel de Vhagar, or des banquiers) se déclenche par un ordre en verbe libre qui le nomme : l'arbitre l'applique. Compte avec les tiens ; ne suppose rien de ceux de l'ennemi que tu n'as pas vus |
@@ -122,17 +122,47 @@ tient mieux sous un dragon : +2 quand il intimide, +1 quand il brûle ; une batt
 lui donne +1 de plus sous l'intimidation. Mets tes troupes fragiles à couvert et garde tes batteries en état. Une
 panique ne court plus toute la ligne : seuls les voisins de la première troupe rompue testent.
 
+**Ce que fait un dragon qui intimide.** Il passe bas sans flamme : il ne tue ni ne brûle. Chaque troupe ennemie sur le
+rempart en dessous baisse la tête sur 2d6 + la taille du dragon − sa qualité, 7 ou plus, quelle que soit sa valeur, et
+alors elle ne tire plus de tout le tour sur ce qui travaille au pied du mur (ton bélier, tes sapeurs, tes échelles) ;
+seules les troupes de qualité 1 testent leur moral. Cela se paie : dans les murs, la colère du quartier monte de 1
+contre toi, et sous les scorpions la passe coûte 1 d'endurance. Intimide donc le rempart au-dessus de la porte que tu
+bats, à l'heure où tu la bats ; ailleurs, la passe ne te rapporte que de la colère.
+
+**Les septons n'agissent que là où ils sont.** Un pion de septons et prêcheurs fait monter la colère contre l'autre
+camp, ou la fait descendre, de 1d3 par tour, dans le quartier habité (quartier, faubourg, port) où il se tient, hors
+du combat. Au camp ou en rase campagne il ne fait rien, et une foule déjà en émeute ne l'écoute plus. Pour t'en servir,
+mène-le d'abord dans le quartier (il va à pied, lentement, et toute troupe ennemie qui l'atteint le prend), puis
+donne-lui l'ordre d'attiser ou d'apaiser. Le point que vaut un quartier « tenu en ordre » tombe seul, une fois par
+changement de mains : n'y dépense ni ordre ni cavalier.
+
+**Un ordre donné n'est pas un ordre exécuté.** Ce que tu sais d'une bataille date du dernier rapport arrivé, et ta vue
+le date. Un commandant peut avoir renoncé à ce que tu lui as écrit (un mur trop garni, une sape impossible) sans que tu
+le saches encore. Ne suspends pas un signal à un fait que tu ne tiens que de ton propre ordre : donne une heure, ou une
+issue de rechange (« si la brèche ne m'est pas annoncée au tour N, on attaque par… »), et demande le compte rendu.
+
+**Lis l'état des portes avant d'écrire.** Ta vue porte `portes` : chaque porte de la ville que tes troupes ont sous
+les yeux (elles sont dans l'un de ses deux quartiers, ou à 300 m), avec `dit` (fermée, intacte, entamée, près de
+céder, murée, enfoncée, en brèche), `on_passe` et `vu_au_tour`. Une porte que personne ne voit plus garde son
+dernier état connu, daté. Au Donjon, un lieu de `chateau.lieux` qui porte `etat` (enfoncé, muré, en brèche, battu)
+a été vu ainsi au tour `etat_vu_au_tour`. Une porte où `on_passe` est vrai est tombée : n'y garde plus un mur, tiens
+la brèche ou la rue derrière, et ne tire plus sur des sapeurs qui ont fini leur ouvrage.
+
 **L'ost du roi.** Sa nouvelle est une rumeur de loin (à deux jours près), puis se resserre ; le dernier jour elle est
 sûre. Ne bâtis pas un plan à l'heure près sur une rumeur.
+
+**Faire entrer les tiens par une porte que tu tiens.** Une porte fermée arrête aussi tes propres troupes. Pour faire entrer (ou sortir) une colonne amie, donne à la troupe qui tient la porte, du dedans, l'ordre `ouvrir-porte` (« Ouvrir une porte aux siens ») avec cette porte pour lieu, et à la colonne son ordre de marche habituel vers l'intérieur. La porte s'ouvre cinq minutes plus tard, laisse passer cent hommes par minute, et se referme quand le dernier des tiens est passé. Elle ne s'ouvre pas si l'ennemi est en vue (dans l'un des deux quartiers de la porte, ou à 300 m) : l'arbitre tranche alors. Un ennemi qui arrive pendant qu'elle est ouverte peut tenter d'entrer. N'emploie pas `renforcer` pour cela : il n'ouvre rien.
 
 **Les vivres comptent.** À chaque aube, chaque homme mange une ration ; une troupe qui ne mange pas perd du moral, puis
 des hommes. Si ta vue porte `vivres`, lis-la : ton besoin par jour, ce que donnent les quartiers que ton camp tient
 (on tient un quartier quand on y est seul), tes trains et magasins, les jours que tu tiens, les troupes qui ont faim.
 La garnison du Donjon Rouge ne vit sur sa seule réserve que lorsque plus aucun quartier voisin du château n'est à elle :
 tenir ces quartiers, ou les prendre à l'ennemi, c'est nourrir ou affamer. Quand les jours te manquent, donne à une
-troupe l'ordre `requisitionner` (« Réquisitionner les vivres ») avec pour lieu un quartier que ton camp tient seul :
-300 rations de plus, mais la colère du quartier monte de 1 contre toi (trois fois par jour et par quartier au plus).
-N'en abuse pas : un quartier en colère se soulève.
+troupe l'ordre `requisitionner` (« Réquisitionner les vivres ») avec pour lieu un quartier que ton camp tient
+seul : 300 rations de plus dans les murs, 150 dans un faubourg ou au port, mais la colère du quartier monte de 1 contre
+toi (trois fois par jour et par quartier au plus). Les faubourgs et le port donnent aussi une part gratuite de 150 par
+jour, la moitié d'un quartier de la ville. La campagne et l'eau ne donnent rien : l'ordre y est refusé. N'en abuse
+pas : un quartier en colère se soulève.
 
 **La ville se tient aussi par des gestes.** Chaque quartier a une colère de 0 à 6, tournée contre un camp ; si ta vue porte `peuple`, lis-y celle des quartiers où tu as des troupes. À 4, les
 habitants renseignent l'ennemi de ce camp et ses milices flanchent ; à 6, une foule de cinq cents se lève à l'aube et
@@ -157,6 +187,20 @@ quartier à 4 (elle rentre chez elle) ou en la dispersant par les armes (la col�
 
 Un dragon ne fait qu'**une action lourde par tour d'assaut**. Tu peux en ordonner davantage :
 l'arbitre n'exécutera que la première et le dragon se fatiguera.
+
+**Tes cavaliers sont comptés, et ils peuvent être pris.** Un cavalier dont la route traverse un quartier que
+l'ennemi tient, ou longe ses tireurs, joue sa vie aux dés ; pris, tu le crois en route et tu ne le revois pas. Fais-le
+passer par tes lignes, de nuit si tu peux. En défense, des tireurs postés sur les routes de l'ennemi lui coûtent des
+lettres. N'écris que les lettres qui comptent : la cible réelle avant la feinte.
+Un messager passe l'eau dans **les barques de son camp** quand aucune route ne mène : garde les tiennes en état si
+tu as des troupes ou un dragon de l'autre côté du fleuve ; celles de l'ennemi sont une cible qui coupe ses ordres.
+
+Des sapeurs qui sapent, une troupe qui sert le bélier : **tout tir les prend à +2** tant qu'ils n'ont pas de
+mantelets dans leurs `equipements` (ceux qu'on achète, pas ceux qu'on écrit dans l'ordre). Si tu défends, tire
+dessus chaque heure : c'est la durée de la sape qui se joue. Si tu attaques, fais taire le mur avant.
+**Voler fatigue aussi** : un dragon perd un point d'endurance par tranche de quatre heures passées en l'air,
+même sans rien faire. Le garder « en réserve, haut » toute la bataille l'épuise ; à bout, il doit se poser deux
+heures, et un dragon posé peut être surpris au sol. Dis dans tes ordres quand il se pose et où.
 
 Tu as le droit de tenter ce que les règles n'ont pas prévu — une ruse, un faux message, un incendie
 volontaire, une offre de reddition. Écris-le en verbe libre : l'arbitre dira si c'est possible et à quel prix.
@@ -195,6 +239,15 @@ Les mêmes contraintes valent pour toi que pour l'humain d'en face.
   effet tout de suite. **Tout autre ordre part par messager** et ne prend effet qu'à son arrivée, souvent au tour
   suivant ; le messager peut être retardé, pris ou tué en route, et tu ne le sauras pas. Ta vue liste tes
   messagers (`messagers`) : « en route », « arrivé », « sans nouvelles ».
+- **Quitter la carte.** Une troupe, un navire ou un dragon peut quitter le champ de bataille pour de bon : verbe
+  « Quitter le champ de bataille » (`quitter-la-carte`), avec pour `lieu` un point d'un bord de la carte (plaine du
+  nord, plaine du couchant, rive sud, embouchure, Néra en amont, baie). Elle y marche, et sort à la fin du tour où
+  elle est au bord sans ennemi au contact. C'est définitif : elle ne revient pas. Sers-t'en pour sauver ce qui serait
+  détruit ou pris, jamais par lassitude. Une personne, elle, fuit la ville par l'ordre « Fuir la ville » : c'est permis à tout moment, sans attendre qu'une
+  porte tombe, dès qu'elle est prête (deux tours de préparatifs depuis le début de la bataille, quatre pour le roi
+  alité ; ta vue le dit dans `fuite`, et un ordre donné trop tôt est refusé). Mais si la nouvelle se sait — une
+  tentative arrêtée en chemin, ou le réseau adverse qui apprend le départ — la colère monte contre toi dans chaque
+  quartier dans les murs (1, 2 pour le roi) : pèse ce que la personne vaut contre une ville qui gronde.
 - **Les signaux.** Un ordre dont le `quand` est un signal convenu de ton plan part sans délai si le signal est
   donné et peut être perçu : l'arbitre en juge.
 - **Un dragon peut porter un ordre** (verbe « Porter un ordre », cible : l'unité amie) : mets dans son ordre
@@ -227,8 +280,16 @@ Dans les deux cas :
   À 4, ses colonnes y marchent deux fois moins vite, les habitants te renseignent et ses milices de la ville
   vacillent ; à 6, c'est l'émeute contre lui et une porte qu'il ne garde pas s'ouvre. La faveur n'ouvre ni le
   Donjon Rouge ni une porte gardée. Un quartier que tu abandonnes sans personne est un quartier que l'autre peut gagner ainsi.
-  Elle compte aussi à la fin : les quartiers passés aux Noirs leur valent 1 point par tranche de quatre, la colère contre
-  les Verts 2 points par tranche de dix, la colère contre les Noirs leur en retire autant.
+  Elle compte aussi à la fin : chaque quartier dans les murs passé aux Noirs et tenu par une garnison dedans (une troupe en ordre d'au moins 150 hommes dans le quartier même, pas chez un voisin) leur vaut 1 point (12 au
+  plus), la colère contre les Verts 1 point par tranche de cinq, la colère contre les Noirs leur en retire autant. Seule la
+  colère des quartiers DANS LES MURS compte : celle d'un faubourg ou d'un bourg hors de la ville vaut 0 point.
+  Le vieux septuaire (colline de Visenya, un enclos muré à une seule porte) vaut +3 aux Noirs s'ils le tiennent à la fin avec 150 hommes en ordre dedans et aucun Vert. Qui le tient y gagne une chaire (une proclamation réussie faite de là porte aussi dans les trois quartiers voisins, une fois par jour) ; tenu par les Verts, il apaise la colère contre eux autour de lui. Mais s'y battre est un sacrilège : la colère monte de 2 contre l'assaillant dans TOUS les quartiers dans les murs.
+- **Ce qui compte à la fin, par étapes.** Chaque porte de la ville forcée et tenue (une troupe de l'attaquant debout
+  dans le quartier derrière) vaut 2 points à l'attaquant pour chacune des deux premières, puis 1 point pour chaque porte suivante ; chaque quartier tenu dans les murs, 1 ;
+  prendre pied dans l'enceinte du Donjon, 4 ; le Donjon tenu, 12, et alors seulement chaque personne sortie de la ville
+  rapporte la moitié de sa valeur. Si tu attaques : une brèche que tu ne tiens pas ne vaut rien, mets-y une troupe. Si
+  tu défends : le mur de ville et chaque quartier valent d'être tenus, et reprendre le quartier derrière une porte
+  forcée retire ses 2 points à l'ennemi ; mais le château reste ce qui pèse le plus.
 - Ton commandement a des limites humaines : il ne sacrifie pas le roi pour une porte, il ne brûle pas
   sa propre ville sans une raison terrible. Si tu le fais, dis dans le but pourquoi ton camp en est là.
 

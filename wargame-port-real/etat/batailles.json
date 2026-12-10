@@ -2,52 +2,78 @@
   "_lisez_moi": "Les batailles de chaque camp : un chef, la troupe avec laquelle il se tient (chef.pion), les troupes rangées sous lui (membres, la troupe du chef comprise). Tenu par outils/batailles.mjs.",
   "noirs": [
     {
-      "id": "rhaenyra-bataille-1",
-      "nom": "Bataille 1",
+      "id": "rhaenyra-l-escadre",
+      "nom": "L'escadre",
+      "siege": "rhaenyra",
+      "chef": {
+        "nom": "le capitaine des Nef amirale",
+        "pion": "fl-amirale"
+      },
+      "membres": [
+        "fl-amirale",
+        "fl-galeres",
+        "fl-cogues",
+        "fl-scorpions",
+        "fl-chalands",
+        "fl-barques"
+      ]
+    },
+    {
+      "id": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+      "nom": "L'assaut du port et de la Gadoue",
       "siege": "rhaenyra",
       "chef": {
         "nom": "le capitaine des Hommes d'armes",
-        "pion": "n2-hommes-d-armes-1"
+        "pion": "fl-hda-1"
       },
       "membres": [
-        "n2-hommes-d-armes-1",
-        "n2-levees-2",
-        "n2-hommes-d-armes-2",
-        "n2-archers-2",
-        "n2-archers-1",
-        "n2-hommes-d-armes-3",
-        "n2-trebuchet-1",
-        "n2-train-1",
-        "n2-levees-1",
-        "n2-septons-3"
+        "fl-hda-1",
+        "fl-hda-2",
+        "fl-hda-3",
+        "fl-marins-1",
+        "fl-marins-2",
+        "fl-arbal",
+        "fl-jures-1",
+        "fl-jures-2",
+        "fl-cj-1",
+        "fl-cj-2",
+        "fl-sapeurs",
+        "fl-train"
       ]
     },
     {
-      "id": "rhaenyra-bataille-2",
-      "nom": "Bataille 2",
+      "id": "rhaenyra-la-colonne-du-nord",
+      "nom": "La colonne du nord",
       "siege": "rhaenyra",
       "chef": {
-        "nom": "le capitaine des Coupe-jarrets",
-        "pion": "n2-coupe-jarrets-1"
+        "nom": "le capitaine des Hommes d'armes",
+        "pion": "n-hda"
       },
       "membres": [
-        "n2-coupe-jarrets-1",
-        "n2-coupe-jarrets-2",
-        "n2-septons-1",
-        "n2-septons-2"
+        "n-hda",
+        "n-piques",
+        "n-archers",
+        "n-levees",
+        "n-sapeurs",
+        "n-train",
+        "n-chevaliers",
+        "n-eclaireurs"
       ]
     },
     {
-      "id": "rhaenyra-bataille-3",
-      "nom": "Bataille 3",
+      "id": "rhaenyra-la-garde-des-routes-du-couchant",
+      "nom": "La garde des routes du couchant",
       "siege": "rhaenyra",
       "chef": {
-        "nom": "le capitaine des Éclaireurs à cheval",
-        "pion": "n2-eclaireurs-1"
+        "nom": "le capitaine des Chevaliers et lances",
+        "pion": "o-chevaliers-1"
       },
       "membres": [
-        "n2-eclaireurs-1",
-        "n2-eclaireurs-2"
+        "o-chevaliers-1",
+        "o-chevaliers-2",
+        "o-mercenaires",
+        "o-eclaireurs-1",
+        "o-eclaireurs-2"
       ]
     }
   ],
@@ -58,31 +84,18 @@
       "siege": "otto",
       "chef": {
         "nom": "le capitaine des Garde de maison",
-        "pion": "dr-garde-a"
+        "pion": "dj-garde"
       },
       "membres": [
-        "dr-garde-a",
-        "dr-garde-b",
-        "dr-juree",
-        "dr-garde-royale-1",
-        "dr-garde-royale-2",
-        "dr-arbaletriers",
-        "dr-scorpions",
-        "dr-macons",
-        "dr-chasseurs"
-      ]
-    },
-    {
-      "id": "otto-la-garde-de-la-porte-de-la-gadoue",
-      "nom": "La garde de la porte de la Gadoue",
-      "siege": "otto",
-      "chef": {
-        "nom": "le capitaine des Arbalétriers (2)",
-        "pion": "gadoue-arbaletriers"
-      },
-      "membres": [
-        "gadoue-guet",
-        "gadoue-arbaletriers"
+        "dj-garde",
+        "dj-jures-1",
+        "dj-jures-2",
+        "dj-garde-royale",
+        "dj-arbaletriers",
+        "dj-scorpions-1",
+        "dj-scorpions-2",
+        "dj-seaux",
+        "dj-macons"
       ]
     },
     {
@@ -96,7 +109,9 @@
       "membres": [
         "fer-piques",
         "fer-arbaletriers",
-        "fer-scorpions"
+        "fer-manteaux",
+        "fer-scorpions",
+        "fer-macons"
       ]
     },
     {
@@ -104,33 +119,43 @@
       "nom": "La garde de la porte des Dragons",
       "siege": "otto",
       "chef": {
-        "nom": "le capitaine des Manteaux d'or (Guet)",
-        "pion": "dragons-guet"
+        "nom": "le capitaine des Piquiers",
+        "pion": "dra-piques"
       },
       "membres": [
-        "dragons-guet",
-        "dragons-milice",
-        "dragons-scorpions",
-        "dragons-macons"
+        "dra-piques",
+        "dra-archers",
+        "dra-scorpions",
+        "dra-macons"
       ]
     },
     {
-      "id": "otto-la-reserve-de-la-grande-place",
-      "nom": "La réserve de la grande place",
+      "id": "otto-la-garde-de-la-gadoue-muree",
+      "nom": "La garde de la Gadoue murée",
+      "siege": "otto",
+      "chef": {
+        "nom": "le capitaine des Arbalétriers",
+        "pion": "gad-arbaletriers"
+      },
+      "membres": [
+        "gad-arbaletriers",
+        "gad-scorpions"
+      ]
+    },
+    {
+      "id": "otto-la-reserve-de-la-rue-de-fer",
+      "nom": "La réserve de la rue de Fer",
       "siege": "otto",
       "chef": {
         "nom": "le capitaine des Hommes d'armes",
-        "pion": "reserve-hommes-d-armes"
+        "pion": "res-hommes-1"
       },
       "membres": [
-        "reserve-hommes-d-armes",
-        "reserve-scorpions",
-        "reserve-seaux",
-        "reserve-milice",
-        "gadoue-scorpions",
-        "fer-guet",
-        "gadoue-macons",
-        "gadoue-piques"
+        "res-hommes-1",
+        "res-hommes-2",
+        "res-garde",
+        "res-scorpions-mobiles",
+        "res-train"
       ]
     }
   ]

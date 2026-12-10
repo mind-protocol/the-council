@@ -1,17 +1,277 @@
 {
-  "format": "wargame-port-real/ordres@1",
-  "partie": "prise-de-port-real",
-  "echelle": "ville",
-  "tour": 11,
-  "phase": "assaut",
-  "moment": "Premier jour, la nuit — dixième heure de la nuit — une heure",
-  "joueur": "rhaenyra",
-  "joueur_nom": "Rhaenyra Targaryen",
-  "camp": "noirs",
-  "rendu_par": "humain",
-  "rendu_le": "2026-12-08T15:10:38.225Z",
-  "avertissements": [],
-  "signaux": [],
-  "plis": [],
-  "ordres": []
+ "format": "wargame-port-real/ordres@1",
+ "partie": "prise-de-port-real",
+ "echelle": "ville",
+ "tour": 11,
+ "phase": "assaut",
+ "moment": "Deuxième jour, onzième heure du jour — accalmie de trois heures",
+ "joueur": "rhaenyra",
+ "joueur_nom": "Rhaenyra Targaryen",
+ "camp": "noirs",
+ "rendu_par": "ia",
+ "rendu_le": "2026-12-09T00:24:46.465Z",
+ "avertissements": [],
+ "signaux": [],
+ "plis": [],
+ "ordres": [
+  {
+   "rang": 1,
+   "unite": {
+    "id": "fl-hda-1",
+    "nom": "Hommes d'armes (1)",
+    "type": "hommes-d-armes",
+    "categorie": "colonne",
+    "commandant": "un capitaine de renom",
+    "position": {
+     "x": 3360,
+     "y": 670,
+     "dans_les_murs": true,
+     "secteur": {
+      "id": "porte-gadoue",
+      "nom": "La porte de la Gadoue"
+     },
+     "repere": {
+      "nom": "La place des Entrepôts",
+      "id": "place-entrepots",
+      "distance_m": 26,
+      "distance_texte": "30 m",
+      "direction": null
+     },
+     "texte": "La porte de la Gadoue — La place des Entrepôts"
+    }
+   },
+   "verbe": {
+    "id": "autre",
+    "libelle": "Message au commandant",
+    "libre": true,
+    "lourd": false
+   },
+   "lieu": {
+    "x": 3339,
+    "y": 684,
+    "dans_les_murs": true,
+    "secteur": {
+     "id": "porte-gadoue",
+     "nom": "La porte de la Gadoue"
+    },
+    "repere": {
+     "nom": "La place des Entrepôts",
+     "id": "place-entrepots",
+     "distance_m": 0,
+     "distance_texte": "0 m",
+     "direction": null
+    },
+    "texte": "La porte de la Gadoue — La place des Entrepôts"
+   },
+   "cible": null,
+   "axe": null,
+   "formation": null,
+   "quand": "immédiatement",
+   "but": "La Gadoue est à nous et sa colère est tombée à 4 : continuez le grain, 300 rations à chaque heure de ce tour, jusqu'à ce qu'elle tombe à 2, puis tenez le quartier en ordre et sans combat. Retirez le train, les sapeurs et toute troupe qui ne sert pas à tenir la place hors du tir des scorpions du marché aux poissons (plus de 350 m de 3282,1013 et de 3500,1000), près de la porte et du quai : le train y est aujourd'hui sous leur tir. Les hommes d'armes (3) se refont au train. La consigne des coupe-jarrets ne change pas : au crépuscule, pas avant, le boyau (3358,1137) par cinquantaines, puis Maegor, pour prendre vivants le roi et les siens ; de nuit, ils passent sans être vus. À cette heure-là, le reste de la bataille se montre en ordre à la place des Entrepôts, sans attaquer, pour tenir sur vous les yeux du marché aux poissons.",
+   "condition": "Si le boyau ou son escalier sont gardés, ou si l'ennemi du marché aux poissons barre le chemin des coupe-jarrets : ne forcez pas, gardez-les pour la nuit et dites-le-moi. Si l'ennemi revient du marché aux poissons : recevez-le en ordre à la place et du haut du mur, sans le poursuivre. Si une foule se lève : reculez en ordre vers la brèche sans frapper, et que le grain continue. Si un dragon ennemi paraît : à couvert le long des murs, sans rompre. Si une litière ou une personne royale sort : c'est la cible première, à prendre vivante.",
+   "suite": null,
+   "arret": "À AUCUN PRIX : ni feu, ni pillage, ni coup porté aux habitants ni aux personnes royales, car la ville et la famille vivantes font la couronne. De jour, pas plus loin que la place des Entrepôts. Pas de réquisition dans la Gadoue. Le train et les sapeurs ne restent jamais sans escorte.",
+   "roles": "",
+   "message": {
+    "mission": "La Gadoue est à nous et sa colère est tombée à 4 : continuez le grain, 300 rations à chaque heure de ce tour, jusqu'à ce qu'elle tombe à 2, puis tenez le quartier en ordre et sans combat. Retirez le train, les sapeurs et toute troupe qui ne sert pas à tenir la place hors du tir des scorpions du marché aux poissons (plus de 350 m de 3282,1013 et de 3500,1000), près de la porte et du quai : le train y est aujourd'hui sous leur tir. Les hommes d'armes (3) se refont au train. La consigne des coupe-jarrets ne change pas : au crépuscule, pas avant, le boyau (3358,1137) par cinquantaines, puis Maegor, pour prendre vivants le roi et les siens ; de nuit, ils passent sans être vus. À cette heure-là, le reste de la bataille se montre en ordre à la place des Entrepôts, sans attaquer, pour tenir sur vous les yeux du marché aux poissons.",
+    "limite": "À AUCUN PRIX : ni feu, ni pillage, ni coup porté aux habitants ni aux personnes royales, car la ville et la famille vivantes font la couronne. De jour, pas plus loin que la place des Entrepôts. Pas de réquisition dans la Gadoue. Le train et les sapeurs ne restent jamais sans escorte.",
+    "imprevu": "Si le boyau ou son escalier sont gardés, ou si l'ennemi du marché aux poissons barre le chemin des coupe-jarrets : ne forcez pas, gardez-les pour la nuit et dites-le-moi. Si l'ennemi revient du marché aux poissons : recevez-le en ordre à la place et du haut du mur, sans le poursuivre. Si une foule se lève : reculez en ordre vers la brèche sans frapper, et que le grain continue. Si un dragon ennemi paraît : à couvert le long des murs, sans rompre. Si une litière ou une personne royale sort : c'est la cible première, à prendre vivante.",
+    "compte_rendu": "À la fin de ce tour : la colère de la Gadoue, les rations qui restent au train, l'ennemi au marché aux poissons (combien, où), si le chemin du boyau vous semble libre, vos pertes et vos carreaux."
+   },
+   "bataille": {
+    "id": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+    "nom": "L'assaut du port et de la Gadoue",
+    "chef": "le capitaine des Hommes d'armes",
+    "membres": [
+     {
+      "id": "fl-hda-1",
+      "nom": "Hommes d'armes (1)"
+     },
+     {
+      "id": "fl-hda-2",
+      "nom": "Hommes d'armes (2)"
+     },
+     {
+      "id": "fl-marins-1",
+      "nom": "Marins armés (1)"
+     },
+     {
+      "id": "fl-marins-2",
+      "nom": "Marins armés (2)"
+     },
+     {
+      "id": "fl-arbal",
+      "nom": "Arbalétriers"
+     },
+     {
+      "id": "fl-jures-1",
+      "nom": "Garde jurée (1)"
+     },
+     {
+      "id": "fl-cj-1",
+      "nom": "Coupe-jarrets (1)"
+     },
+     {
+      "id": "fl-cj-2",
+      "nom": "Coupe-jarrets (2)"
+     },
+     {
+      "id": "fl-sapeurs",
+      "nom": "Sapeurs (1)"
+     },
+     {
+      "id": "fl-train",
+      "nom": "Train de bagages (1)"
+     }
+    ],
+    "detachees": [
+     {
+      "id": "fl-hda-3",
+      "nom": "Hommes d'armes (3)"
+     },
+     {
+      "id": "fl-jures-2",
+      "nom": "Garde jurée (2)"
+     }
+    ]
+   },
+   "reorganisation": null,
+   "transmission": null,
+   "porte_ordre": null
+  },
+  {
+   "rang": 2,
+   "unite": {
+    "id": "reseau-mysaria",
+    "nom": "Les gens de Mysaria",
+    "type": "reseau",
+    "categorie": "agents",
+    "commandant": "Mysaria, le Ver blanc",
+    "position": {
+     "x": 2900,
+     "y": 1000,
+     "dans_les_murs": true,
+     "secteur": {
+      "id": "culpucier",
+      "nom": "Le Culpucier"
+     },
+     "repere": {
+      "nom": "La fourche des Meuniers",
+      "id": "fourche-meuniers",
+      "distance_m": 256,
+      "distance_texte": "250 m",
+      "direction": "au sud-ouest"
+     },
+     "texte": "Le Culpucier — 250 m au sud-ouest de : La fourche des Meuniers"
+    }
+   },
+   "verbe": {
+    "id": "reconnaitre",
+    "libelle": "reconnaitre",
+    "libre": false,
+    "lourd": false
+   },
+   "lieu": {
+    "x": 3346,
+    "y": 1140,
+    "dans_les_murs": true,
+    "secteur": {
+     "id": "marche-poissons",
+     "nom": "Le marché aux poissons"
+    },
+    "repere": {
+     "nom": "La place des Officiers",
+     "id": "place-officiers",
+     "distance_m": 71,
+     "distance_texte": "70 m",
+     "direction": "au sud"
+    },
+    "texte": "Le marché aux poissons — 70 m au sud de : La place des Officiers"
+   },
+   "cible": null,
+   "axe": null,
+   "formation": null,
+   "quand": "immédiatement",
+   "but": "Restez cachés. Avant le crépuscule, dites-moi si le boyau et l'Escalier du boyau sont gardés, et si le chemin de la place des Entrepôts au boyau, par le marché aux poissons, est barré. Surveillez toutes les sorties du Donjon Rouge, la Poterne de l'ouest d'abord : toute litière, tout convoi, toute personne royale qui sort, faites-le-moi savoir sur l'heure.",
+   "condition": "Si vous êtes découverts, dispersez-vous : vos yeux valent plus que vos coups. Pas de coup de l'intérieur sans ordre de ma main.",
+   "suite": null,
+   "arret": "",
+   "roles": "",
+   "bataille": null,
+   "reorganisation": null,
+   "transmission": null,
+   "porte_ordre": null
+  },
+  {
+   "rang": 3,
+   "unite": {
+    "id": "septons-nord",
+    "nom": "Septons et prêcheurs (1)",
+    "type": "septons",
+    "categorie": "colonne",
+    "commandant": "",
+    "position": {
+     "x": 1790,
+     "y": 2680,
+     "dans_les_murs": true,
+     "secteur": {
+      "id": "porte-vieille",
+      "nom": "La Vieille Porte"
+     },
+     "repere": {
+      "nom": "Le carrefour des Tavernes-Basses",
+      "id": "tavernes-basses",
+      "distance_m": 56,
+      "distance_texte": "60 m",
+      "direction": "au nord-ouest"
+     },
+     "texte": "La Vieille Porte — 60 m au nord-ouest de : Le carrefour des Tavernes-Basses"
+    }
+   },
+   "verbe": {
+    "id": "autre",
+    "libelle": "Prêcher pour apaiser le quartier",
+    "libre": false,
+    "lourd": false
+   },
+   "lieu": {
+    "x": 1790,
+    "y": 2680,
+    "dans_les_murs": true,
+    "secteur": {
+     "id": "porte-vieille",
+     "nom": "La Vieille Porte"
+    },
+    "repere": {
+     "nom": "Le carrefour des Tavernes-Basses",
+     "id": "tavernes-basses",
+     "distance_m": 56,
+     "distance_texte": "60 m",
+     "direction": "au nord-ouest"
+    },
+    "texte": "La Vieille Porte — 60 m au nord-ouest de : Le carrefour des Tavernes-Basses"
+   },
+   "cible": null,
+   "axe": null,
+   "formation": null,
+   "quand": "immédiatement",
+   "but": "Apaiser les habitants du quartier de la Vieille Porte : faire tomber la colère contre nous, puis la tourner contre les Verts, en prêchant la cause de la reine légitime, hors de tout combat.",
+   "condition": "Rester dans le quartier de la Vieille Porte ; si l'ennemi y paraît, se mettre à l'abri derrière nos piquiers à la porte.",
+   "suite": null,
+   "arret": "",
+   "roles": "",
+   "bataille": null,
+   "reorganisation": null,
+   "transmission": null,
+   "porte_ordre": null
+  }
+ ],
+ "vols": [
+  {
+   "dragon": "fumee-des-mers",
+   "route": "ouest-ville",
+   "altitude": "haut",
+   "suite": "vol de reconnaissance tracé pour l'IA : etat/vols/tour-11-fumee-des-mers.json (Fumée-des-Mers, route « ouest-ville », 9736 m, 5.3 min)"
+  }
+ ]
 }

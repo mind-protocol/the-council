@@ -16,15 +16,17 @@
 // La durée est la plus longue des heures permises qui tient dans TOUTES ces bornes :
 //   1. le tour d'avant a été calme : ni arrêt du temps, ni tir, ni combat, ni troupe devant une porte (mj/evenements/tour-NN.json) ;
 //      un guet qui attend une cible ou une personne qui se déplace ne comptent pas ;
-//   2. la copie ne rencontre rien avant la fin : ni question, ni rencontre, ni tir, ni combat ;
+//   2. la copie ne rencontre rien avant la fin : ni question, ni rencontre, ni tir, ni combat, ni face-à-face avec l'ennemi ;
 //   3. le tour ne saute ni l'aube ni la tombée de la nuit : il s'arrête dessus au plus tard ;
 //   4. le frein de l'arbitre.
 // Un tour long reste sûr : outils/horloge-tour.mjs le coupe à l'heure ronde dès que quelqu'un se bat (« coupe au contact »).
 // La sortie est UNE ligne de JSON : { heures, raison, bornes, ecrit }.
+import { ASSAUT as ASSAUT_ACCALMIE, TIR as TIR_ACCALMIE } from './horloge-rencontres.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { preparerTour } from './chronologie.mjs';
+import { pairesDeTir, horsTirsInstalles } from './tirs-installes.mjs';
 import { tourParEvenements } from './horloge-boucle.mjs';
 import { HEURES_DE_JOUR, HEURES_PAR_JOUR } from './auto.mjs';
 
@@ -56,7 +58,9 @@ export function momentNu(texte) {
 function tourDAvant(racine, tour) {
   const M = lireJson(path.join(racine, 'mj', 'evenements', `tour-${deux(tour - 1)}.json`));
   if (!M) return null;
-  return { arrets: (M.questions || []).filter(COMPTE).length, regles: (M.journal || []).length, coupe: !!M.coupe };
+  // un échange de tirs installé (les mêmes se tiraient déjà dessus au tour d'encore avant, sans bouger) ne trouble pas le calme
+  const neufs = horsTirsInstalles(M.journal, pairesDeTir(lireJson(path.join(racine, 'mj', 'evenements', `tour-${deux(tour - 2)}.json`))), M.deplaces);
+  return { arrets: (M.questions || []).filter(COMPTE).length, regles: neufs.length, tirs_installes: (M.journal || []).length - neufs.length, coupe: !!M.coupe, paires: pairesDeTir(M) };
 }
 
 /** La durée du tour qui vient. Ne modifie rien. `force` : calcule même si le réglage « auto » est éteint (pour les essais). */
@@ -80,7 +84,7 @@ export function calculer(racine, { force = false } = {}) {
   // 1. le tour d'avant
   const avant = tourDAvant(racine, tour);
   if (avant) {
-    bornes.tour_d_avant = avant;
+    const { paires: _p, ...pourMemoire } = avant; bornes.tour_d_avant = pourMemoire;
     if (avant.arrets || avant.regles || avant.coupe) return rendre(1, `le tour ${tour - 1} n'était pas calme (${avant.arrets} arrêt(s) du temps, ${avant.regles} tir(s) ou combat(s))`);
   }
 
@@ -91,22 +95,37 @@ export function calculer(racine, { force = false } = {}) {
   const carte = lireJson(path.join(ICI, 'donnees', 'secteurs.json')), types = lireJson(path.join(ICI, 'donnees', 'types-pions.json'));
   const catalogue = lireJson(path.join(racine, 'echelles', 'ville.json')) || lireJson(path.join(ICI, 'echelles', 'ville.json'));
   let premier = null;
+  // LE FACE-À-FACE INSTALLÉ : deux troupes ennemies qui étaient déjà dans ce quartier à la fin du tour d'avant, et dont aucune
+  // n'a d'ordre d'assaut ni de tir en cours. Elles se regardaient déjà : rien de neuf à décider, l'accalmie ne s'arrête pas
+  // pour elles. Si l'une bouge ou attaque, la coupe au contact d'outils/horloge-tour.mjs rend la main aux joueurs.
+  const ouEtait = Object.fromEntries((P.verite?.pions || []).map((p) => [p.id, p.secteur]));
+  const offensifs = new Set();
+  for (const x of P.ordres || []) { const o = x?.o || x; if (!(ASSAUT_ACCALMIE.has(o?.verbe?.id) || TIR_ACCALMIE.has(o?.verbe?.id))) continue; for (const id of [o.unite?.id, ...((o.bataille?.membres) || []).map((m) => m.id)].filter(Boolean)) offensifs.add(id); }
+  const installe = (f) => [f.pion, ...(f.avec || [])].every((id) => ouEtait[id] === f.secteur && !offensifs.has(id));
+  let installes = 0, tirsInstalles = 0;
+  const pairesDAvant = avant?.paires || new Set();
   try {
     // heure par heure, comme outils/horloge-tour.mjs jouera le tour : une marche à plusieurs maillons s'y déroule comme en jeu
-    const v = structuredClone(P.verite), r = { questions: [], journal: [] };
+    const v = structuredClone(P.verite), r = { questions: [], journal: [], faces: [] };
     let minute = 0, etat = { vus: new Set() }, ordres = P.ordres;
     for (let b = 60; b <= 60 * max; b += 60) {
       const x = tourParEvenements({ verite: v, carte, types, ordres, horizon: b, moment: { ...P.moment, heures: max }, tour: P.tour }, { catalogue, reprise: { minute, etat }, unArret: true });
-      r.questions.push(...x.questions); r.journal.push(...x.journal);
-      if (!x.fini || x.journal.length || x.questions.some(COMPTE)) break;
+      const neuves = (x.faces || []).filter((f) => !installe(f)); installes += (x.faces || []).length - neuves.length;
+      const faits = horsTirsInstalles(x.journal, pairesDAvant, x.deplaces); tirsInstalles += x.journal.length - faits.length;
+      r.questions.push(...x.questions); r.journal.push(...faits); r.faces.push(...neuves);
+      if (!x.fini || faits.length || x.questions.some(COMPTE) || neuves.length) break;
       minute = x.minute; etat = x.etat; ordres = x.ordres;
     }
     const vus = [
       ...r.questions.filter(COMPTE).map((q) => ({ minute: q.minute, quoi: q.asynchrone ? `question (${q.type})` : `arrêt du temps (${q.type})` })),
       ...r.journal.map((j) => ({ minute: j.minute, quoi: j.type || 'rencontre' })),
+      // deux ennemis face à face, sans ordre d'attaquer : personne ne se bat, mais les joueurs ont à en décider
+      ...r.faces.map((f) => ({ minute: f.minute, quoi: 'face à face avec l\'ennemi' })),
     ].sort((a, b) => a.minute - b.minute);
     premier = vus[0] || null;
   } catch (e) { return rendre(1, `la copie n'a pas pu être déroulée (${e.message})`); }
+  if (tirsInstalles) bornes.tirs_installes = tirsInstalles;      // l'échange de tirs qui dure : rejoué chaque heure, sans couper
+  if (installes) bornes.faces_installees = installes;      // comptés pour mémoire : ils n'ont pas coupé l'accalmie
   bornes.premier_evenement = premier ? { minute: Math.round(premier.minute), quoi: premier.quoi } : null;
   const libres = premier ? Math.floor(Math.max(0, premier.minute) / 60) : max;
 

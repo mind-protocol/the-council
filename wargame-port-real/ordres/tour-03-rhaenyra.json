@@ -1,137 +1,274 @@
 {
-  "format": "wargame-port-real/ordres@1",
-  "partie": "prise-de-port-real",
-  "echelle": "ville",
-  "tour": 3,
-  "phase": "assaut",
-  "moment": "Premier jour, la nuit — deuxième heure de la nuit — une heure",
-  "joueur": "rhaenyra",
-  "joueur_nom": "Rhaenyra Targaryen",
-  "camp": "noirs",
-  "rendu_par": "humain",
-  "rendu_le": "2026-12-08T14:32:30.377Z",
-  "avertissements": [],
-  "signaux": [],
-  "plis": [],
-  "ordres": [
-    {
-      "rang": 1,
-      "unite": {
-        "id": "syrax",
-        "nom": "Syrax",
-        "type": "dragon",
-        "categorie": "dragon",
-        "commandant": "Rhaenyra Targaryen",
-        "position": {
-          "x": -554,
-          "y": 664,
-          "dans_les_murs": false,
-          "secteur": {
-            "id": "plaine-couchant",
-            "nom": "La plaine du couchant"
-          },
-          "repere": {
-            "nom": "La saulaie du Gué",
-            "id": "saulaie-gue",
-            "distance_m": 465,
-            "distance_texte": "450 m",
-            "direction": "au nord-est"
-          },
-          "texte": "La plaine du couchant — 450 m au nord-est de : La saulaie du Gué"
-        }
-      },
-      "verbe": {
-        "id": "autre",
-        "libelle": "se-porter",
-        "libre": true,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 1500,
-        "y": 300,
-        "dans_les_murs": false,
-        "secteur": {
-          "id": "nera-amont",
-          "nom": "La Néra en amont"
-        },
-        "repere": {
-          "nom": "La porte du Roi",
-          "distance_m": 540,
-          "distance_texte": "550 m",
-          "direction": "au sud-ouest"
-        },
-        "texte": "La Néra en amont — 550 m au sud-ouest de : La porte du Roi"
-      },
-      "cible": null,
-      "axe": {
-        "mode": "ligne-droite",
-        "distance_m": 2086,
-        "duree_h": 0.02,
-        "distance_texte": "2,1 km",
-        "duree_texte": "1 min",
-        "vitesse_texte": "110 km/h en ligne droite",
-        "depart": {
-          "x": -554,
-          "y": 664,
-          "dans_les_murs": false,
-          "secteur": {
-            "id": "plaine-couchant",
-            "nom": "La plaine du couchant"
-          },
-          "repere": {
-            "nom": "La saulaie du Gué",
-            "id": "saulaie-gue",
-            "distance_m": 465,
-            "distance_texte": "450 m",
-            "direction": "au nord-est"
-          },
-          "texte": "La plaine du couchant — 450 m au nord-est de : La saulaie du Gué"
-        },
-        "arrivee": {
-          "x": 1500,
-          "y": 300,
-          "dans_les_murs": false,
-          "secteur": {
-            "id": "nera-amont",
-            "nom": "La Néra en amont"
-          },
-          "repere": {
-            "nom": "La porte du Roi",
-            "distance_m": 540,
-            "distance_texte": "550 m",
-            "direction": "au sud-ouest"
-          },
-          "texte": "La Néra en amont — 550 m au sud-ouest de : La porte du Roi"
-        },
-        "rues": [],
-        "portes": [],
-        "avertissements": [],
-        "points": [
-          [-554, 664], [1500, 300]
-        ]
-      },
-      "formation": null,
-      "quand": "immédiatement",
-      "but": "Se tenir près de la bataille 1, hors de portée des scorpions de la porte du Roi et de la batterie mobile de la porte du Lion, et commander la bataille 1 à la voix",
-      "condition": "Si un dragon ennemi paraît, ne pas l'engager seule : prendre l'air et se replier vers Caraxès",
-      "suite": null,
-      "arret": "",
-      "roles": "",
-      "bataille": null,
-      "reorganisation": null,
-      "transmission": {
-        "mode": "voix",
-        "porteur": "",
-        "depart": null,
-        "distance_m": null,
-        "duree_h": null,
-        "distance_texte": "",
-        "duree_texte": "",
-        "dans_le_tour": null,
-        "texte": "le chef en personne : effet immédiat",
-        "points": []
-      },
-      "porte_ordre": null
+ "format": "wargame-port-real/ordres@1",
+ "partie": "prise-de-port-real",
+ "echelle": "ville",
+ "tour": 3,
+ "phase": "assaut",
+ "moment": "Deuxième jour, l'aube — première heure du jour — une heure",
+ "joueur": "rhaenyra",
+ "joueur_nom": "Rhaenyra Targaryen",
+ "camp": "noirs",
+ "rendu_par": "ia",
+ "rendu_le": "2026-12-08T22:34:39.472Z",
+ "avertissements": [
+  "Route — Hommes d'armes (1), Hommes d'armes (2), Hommes d'armes (3) et 9 autre(s) : la route vers La porte de la Gadoue — La porte de la Gadoue bute sur La porte de la Gadoue, fermée, et il n'y a pas d'autre chemin à pied : la troupe s'arrêtera devant la porte tant qu'elle ne sera ni ouverte ni forcée."
+ ],
+ "signaux": [],
+ "plis": [],
+ "ordres": [
+  {
+   "rang": 1,
+   "unite": {
+    "id": "fl-hda-1",
+    "nom": "Hommes d'armes (1)",
+    "type": "hommes-d-armes",
+    "categorie": "colonne",
+    "commandant": "un capitaine de renom",
+    "position": {
+     "x": 3558,
+     "y": 304,
+     "dans_les_murs": false,
+     "secteur": {
+      "id": "port",
+      "nom": "Le port et ses hangars"
+     },
+     "repere": {
+      "nom": "Le quai d'amont",
+      "distance_m": 130,
+      "distance_texte": "150 m",
+      "direction": "au sud-est"
+     },
+     "texte": "Le port et ses hangars — 150 m au sud-est de : Le quai d'amont"
     }
-  ]
+   },
+   "verbe": {
+    "id": "autre",
+    "libelle": "Message au commandant",
+    "libre": true,
+    "lourd": false
+   },
+   "lieu": {
+    "x": 3384,
+    "y": 612,
+    "dans_les_murs": false,
+    "secteur": {
+     "id": "porte-gadoue",
+     "nom": "La porte de la Gadoue"
+    },
+    "repere": {
+     "nom": "La porte de la Gadoue",
+     "distance_m": 0,
+     "distance_texte": "0 m",
+     "direction": null
+    },
+    "texte": "La porte de la Gadoue — La porte de la Gadoue"
+   },
+   "cible": null,
+   "axe": null,
+   "formation": null,
+   "quand": "immédiatement",
+   "but": "La Gadoue est murée : ne vous y usez pas seuls. Cette heure, battez-la au bélier sous les mantelets, arbalétriers et marins tirant sur le parapet ; Caraxès viendra y faire baisser la tête aux arbalétriers, sans flamme. En même temps, cherchez sur le mur du fleuve, entre la Gadoue et la porte du Roi, un pan que personne ne tient, et escaladez-le avec les échelles des hommes d'armes (2) et (3) : un mur vide se franchit sans combat. Dès qu'un pied est dans la ville, la garde jurée et les coupe-jarrets passent derrière, traversent le Culpucier jusqu'au boyau (3358, 1137) et vont droit à Maegor prendre vivants le roi et sa famille, par cinquantaines, sans attendre. Le reste tient le pan pris, dégage la Gadoue par l'intérieur et occupe en ordre le Culpucier et le marché aux poissons. Je me pose au port, derrière vous.",
+   "condition": "Si le bélier est repoussé : sapeurs à la porte sous les mantelets, tir continu sur le parapet. Si tout le mur du fleuve est garni : tenez le quai hors de portée, sapez, et dites-moi où il est le plus mince. Si le boyau est gardé ou découvert : ne le forcez pas, tenez le Culpucier et prévenez-moi. Si un dragon ennemi paraît : à couvert le long des hangars, sans rompre, près des nefs à scorpions. Une litière ou une personne royale qui sort : c'est la cible première.",
+   "suite": null,
+   "arret": "À AUCUN PRIX : ni feu, ni pillage, ni violence aux personnes royales : la ville et la famille vivantes valent la couronne. Pas d'échelles contre un pan garni d'arbalétriers ou à moins de 350 m des scorpions du Donjon Rouge : des échelles perdues ne reviennent pas. Le train et les sapeurs jamais sans escorte. Le boyau seulement une fois un pied dans la ville.",
+   "roles": "",
+   "message": {
+    "mission": "La Gadoue est murée : ne vous y usez pas seuls. Cette heure, battez-la au bélier sous les mantelets, arbalétriers et marins tirant sur le parapet ; Caraxès viendra y faire baisser la tête aux arbalétriers, sans flamme. En même temps, cherchez sur le mur du fleuve, entre la Gadoue et la porte du Roi, un pan que personne ne tient, et escaladez-le avec les échelles des hommes d'armes (2) et (3) : un mur vide se franchit sans combat. Dès qu'un pied est dans la ville, la garde jurée et les coupe-jarrets passent derrière, traversent le Culpucier jusqu'au boyau (3358, 1137) et vont droit à Maegor prendre vivants le roi et sa famille, par cinquantaines, sans attendre. Le reste tient le pan pris, dégage la Gadoue par l'intérieur et occupe en ordre le Culpucier et le marché aux poissons. Je me pose au port, derrière vous.",
+    "limite": "À AUCUN PRIX : ni feu, ni pillage, ni violence aux personnes royales : la ville et la famille vivantes valent la couronne. Pas d'échelles contre un pan garni d'arbalétriers ou à moins de 350 m des scorpions du Donjon Rouge : des échelles perdues ne reviennent pas. Le train et les sapeurs jamais sans escorte. Le boyau seulement une fois un pied dans la ville.",
+    "imprevu": "Si le bélier est repoussé : sapeurs à la porte sous les mantelets, tir continu sur le parapet. Si tout le mur du fleuve est garni : tenez le quai hors de portée, sapez, et dites-moi où il est le plus mince. Si le boyau est gardé ou découvert : ne le forcez pas, tenez le Culpucier et prévenez-moi. Si un dragon ennemi paraît : à couvert le long des hangars, sans rompre, près des nefs à scorpions. Une litière ou une personne royale qui sort : c'est la cible première.",
+    "compte_rendu": "À la fin de cette heure : état de la porte, pans du mur tenus ou vides, où sont les échelles, pertes, et si quelqu'un est dans la ville ou au boyau."
+   },
+   "bataille": {
+    "id": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+    "nom": "L'assaut du port et de la Gadoue",
+    "chef": "le capitaine des Hommes d'armes",
+    "membres": [
+     {
+      "id": "fl-hda-1",
+      "nom": "Hommes d'armes (1)"
+     },
+     {
+      "id": "fl-hda-2",
+      "nom": "Hommes d'armes (2)"
+     },
+     {
+      "id": "fl-hda-3",
+      "nom": "Hommes d'armes (3)"
+     },
+     {
+      "id": "fl-marins-1",
+      "nom": "Marins armés (1)"
+     },
+     {
+      "id": "fl-marins-2",
+      "nom": "Marins armés (2)"
+     },
+     {
+      "id": "fl-arbal",
+      "nom": "Arbalétriers"
+     },
+     {
+      "id": "fl-jures-1",
+      "nom": "Garde jurée (1)"
+     },
+     {
+      "id": "fl-jures-2",
+      "nom": "Garde jurée (2)"
+     },
+     {
+      "id": "fl-cj-1",
+      "nom": "Coupe-jarrets (1)"
+     },
+     {
+      "id": "fl-cj-2",
+      "nom": "Coupe-jarrets (2)"
+     },
+     {
+      "id": "fl-sapeurs",
+      "nom": "Sapeurs (1)"
+     },
+     {
+      "id": "fl-train",
+      "nom": "Train de bagages (1)"
+     }
+    ],
+    "detachees": []
+   },
+   "reorganisation": null,
+   "transmission": null,
+   "porte_ordre": null
+  },
+  {
+   "rang": 2,
+   "unite": {
+    "id": "caraxes",
+    "nom": "Caraxès",
+    "type": "dragon",
+    "categorie": "dragon",
+    "commandant": "Daemon Targaryen",
+    "position": {
+     "x": 3100,
+     "y": 4900,
+     "dans_les_murs": false,
+     "secteur": {
+      "id": "plaine-nord",
+      "nom": "La plaine du nord"
+     },
+     "repere": {
+      "nom": "La Haye-le-Roi",
+      "id": "haye-le-roi",
+      "distance_m": 234,
+      "distance_texte": "250 m",
+      "direction": "au sud-ouest"
+     },
+     "texte": "La plaine du nord — 250 m au sud-ouest de : La Haye-le-Roi"
+    }
+   },
+   "verbe": {
+    "id": "intimider",
+    "libelle": "Intimider sans brûler",
+    "libre": false,
+    "lourd": false
+   },
+   "lieu": {
+    "x": 3250,
+    "y": 610,
+    "dans_les_murs": true,
+    "secteur": {
+     "id": "porte-gadoue",
+     "nom": "La porte de la Gadoue"
+    },
+    "repere": {
+     "nom": "La place des Entrepôts",
+     "id": "place-entrepots",
+     "distance_m": 116,
+     "distance_texte": "100 m",
+     "direction": "au sud-ouest"
+    },
+    "texte": "La porte de la Gadoue — 100 m au sud-ouest de : La place des Entrepôts"
+   },
+   "cible": null,
+   "axe": null,
+   "formation": null,
+   "quand": "dès réception",
+   "but": "Passes basses SANS FLAMME sur le rempart de la Gadoue et ses arbalétriers, pour que le bélier, les sapeurs et les échelles travaillent sans être tirés. Aucun feu sur la porte, le Culpucier ni le quai : je veux le quartier intact.",
+   "condition": "Rester à plus de 350 m des scorpions du Donjon Rouge. Si une batterie tire juste ou si un dragon ennemi paraît, monter haut et rejoindre la reine au port ; ne jamais engager Vhagar seul. L'action faite, se poser au port près de la reine (3700, 250).",
+   "suite": null,
+   "arret": "",
+   "roles": "",
+   "bataille": null,
+   "reorganisation": null,
+   "transmission": null,
+   "porte_ordre": null
+  },
+  {
+   "rang": 3,
+   "unite": {
+    "id": "syrax",
+    "nom": "Syrax",
+    "type": "dragon",
+    "categorie": "dragon",
+    "commandant": "Rhaenyra Targaryen",
+    "position": {
+     "x": 500,
+     "y": 1900,
+     "dans_les_murs": false,
+     "secteur": {
+      "id": "plaine-couchant",
+      "nom": "La plaine du couchant"
+     },
+     "repere": {
+      "nom": "La porte des Dieux",
+      "distance_m": 574,
+      "distance_texte": "550 m",
+      "direction": "à l'ouest"
+     },
+     "texte": "La plaine du couchant — 550 m à l'ouest de : La porte des Dieux"
+    }
+   },
+   "verbe": {
+    "id": "se-poser",
+    "libelle": "Se poser",
+    "libre": false,
+    "lourd": false
+   },
+   "lieu": {
+    "x": 3640,
+    "y": 300,
+    "dans_les_murs": false,
+    "secteur": {
+     "id": "port",
+     "nom": "Le port et ses hangars"
+    },
+    "repere": {
+     "nom": "Le mole au grain",
+     "distance_m": 181,
+     "distance_texte": "200 m",
+     "direction": "au nord"
+    },
+    "texte": "Le port et ses hangars — 200 m au nord de : Le mole au grain"
+   },
+   "cible": null,
+   "axe": null,
+   "formation": null,
+   "quand": "immédiatement",
+   "but": "La reine se pose au quai d'amont, au milieu de l'assaut du port et sous les nefs à scorpions, pour commander l'assaut et l'escadre à la voix et raccourcir les cavaliers.",
+   "condition": "Voler haut, hors de portée de toute batterie. Reprendre l'air si un dragon ennemi paraît ou si une troupe ennemie approche à moins de 800 m ; ne pas combattre.",
+   "suite": null,
+   "arret": "",
+   "roles": "",
+   "bataille": null,
+   "reorganisation": null,
+   "transmission": null,
+   "porte_ordre": null
+  }
+ ],
+ "vols": [
+  {
+   "dragon": "fumee-des-mers",
+   "route": "sud-ville",
+   "altitude": "haut",
+   "suite": "vol de reconnaissance tracé pour l'IA : etat/vols/tour-03-fumee-des-mers.json (Fumée-des-Mers, route « sud-ville », 7899 m, 4.3 min)"
+  }
+ ]
 }

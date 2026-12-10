@@ -1,7 +1,9 @@
-# Tour 12 — aux Verts (deuxième jour, de l'aube à la septième heure du jour)
+Deuxième jour, quatorzième heure. La nuit est tombée à la fin de l'heure.
 
-**À l'ouest**, depuis les tours du Donjon Rouge, on a vu la fumée de la porte du Roi s'éclaircir au fil de la matinée : l'incendie y a reculé, il ne reste que des foyers. Hors les murs, les baraques du gué brûlent toujours.
+Un dragon rouge, maigre, a tourné toute l'heure très haut au-dessus de la porte des Dragons, sans descendre ni cracher le feu. Au crépuscule, on l'a vu descendre vers l'ouest, du côté de la Vieille Porte.
 
-**Vhagar** se repose dans la grande cour, le prince Aemond auprès de lui.
+De la courtine sud, on voit l'ennemi rangé sur la place des Entrepôts, à la Gadoue, torches et bannières hautes, sans avancer. Les scorpions du coin des Fours lui ont envoyé une volée ; on n'a pas vu qu'elle ait porté.
 
-Votre lettre est partie à la voix vers le commandant de la garnison. Vos cavaliers ont porté à la réserve de la grande place le rattachement des Piquiers (1) et du Guet (2).
+Le Donjon Rouge n'a pas bougé. Les enfants royaux sont encore à Maegor : la nuit n'est tombée qu'au terme de l'heure.
+
+Le reste vous viendra par vos cavaliers.

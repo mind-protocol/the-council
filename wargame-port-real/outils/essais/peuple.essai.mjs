@@ -57,7 +57,7 @@ essai('distribuer du grain : refusé sans rations, refusé si l\'ennemi est dans
   assert.match(distribuerGrain(v, 'noirs', 'q1', { tour: 1, secteur, voisins, R: RV }).erreur, /n'a pas les rations/);
   assert.equal(v.vivres.magasins.noirs, 299); assert.equal(v.secteurs.q1.colere, 3); assert.equal(v.secteurs.q1.faveur_au_tour, undefined);
   v.vivres.magasins.noirs = 900; v.pions.push(troupe('e', 'verts', 'q1'));
-  assert.match(distribuerGrain(v, 'noirs', 'q1', { tour: 1, secteur, voisins, R: RV }).erreur, /ne tient pas ce quartier seul/);
+  assert.match(distribuerGrain(v, 'noirs', 'q1', { tour: 1, secteur, voisins, R: RV }).erreur, /ne domine pas ce quartier/);
   assert.ok(distribuerGrain(v, 'noirs', 'rade', { tour: 1, secteur, voisins, R: RV }).erreur);
   assert.equal(v.vivres.magasins.noirs, 900);
 });
@@ -85,10 +85,12 @@ essai('proclamer : 8 ou plus elle porte, 5 à 7 rien, 4 ou moins elle profite à
   assert.deepEqual([r.issue, v.secteurs.q1.colere, v.secteurs.q1.contre], ['bévue', 3, 'verts']);
 });
 
-essai('proclamer : une par jour, par quartier et par camp ; le hasard est semé (même tour, même quartier : même jet)', () => {
+essai('proclamer : plus de limite par jour (10 décembre), un geste par heure ; le hasard est semé (même tour, même quartier : même jet)', () => {
   const v = monde([troupe('g', 'verts', 'q1')], { q1: { colere: 2, contre: 'verts' } });
   assert.ok(proclamer(v, 'verts', 'q1', { tour: 1, jour: 2, secteur }).ok);
-  assert.match(proclamer(v, 'verts', 'q1', { tour: 2, jour: 2, secteur }).erreur, /déjà fait sa proclamation/);
+  assert.ok(proclamer(v, 'verts', 'q1', { tour: 2, jour: 2, secteur }).ok, 'le même jour, une autre heure : admise');
+  assert.match(proclamer(v, 'verts', 'q1', { tour: 2, jour: 2, secteur }).erreur, /déjà compté cette heure/);
+  assert.match(proclamer(v, 'verts', 'q1', { tour: 3, jour: 2, secteur, RP: { ...RP, proclamations_par_jour: 1 } }).erreur, /déjà fait sa proclamation/, 'la limite se rallume par le réglage');
   assert.ok(proclamer(v, 'verts', 'q1', { tour: 9, jour: 3, secteur }).ok, 'le lendemain, elle peut être refaite');
   const a = proclamer(monde([troupe('g', 'verts', 'q1')]), 'verts', 'q1', { tour: 5, jour: 2, secteur }), b = proclamer(monde([troupe('g', 'verts', 'q1')]), 'verts', 'q1', { tour: 5, jour: 2, secteur });
   assert.deepEqual(a.des, b.des);

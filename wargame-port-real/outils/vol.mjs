@@ -49,8 +49,9 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { HEURES_DE_JOUR, PORTEE_SCORPIONS, tirScorpions } from './auto.mjs';
+import { HEURES_DE_JOUR, PORTEE_SCORPIONS, tirScorpions, campEngin, enginMuet } from './auto.mjs';
 import * as moteur from './moteur.mjs';
+import { postureVue } from './posture-vue.mjs';
 import { courbe, longueur, pointA, altitudes as altitudesDe, POINTS_MAX, PAS_M } from '../page/vol-route.js';
 
 export const FORMAT_VOL = 'wargame-port-real/vol@1';
@@ -208,7 +209,7 @@ function parler(ctx, G) {
     return {
       id: 'obs-' + p.id, pion: p.id, pion_type: nomme ? p.type : null, genre,
       titre: ami || q === 'precis' || genre === 'dragon' ? p.nom : nomme ? nomType(p) : GENRE_VAGUE[genre] || 'Une troupe',
-      estimation: [nomme ? nomType(p) : (GENRE_VAGUE[genre] || 'Une troupe').toLowerCase(), combien(camp, p, q), s?.nom, q === 'grossier' ? null : p.posture].filter(Boolean).join(' — '),
+      estimation: [nomme ? nomType(p) : (GENRE_VAGUE[genre] || 'Une troupe').toLowerCase(), combien(camp, p, q), s?.nom, q === 'grossier' ? null : ami ? p.posture : postureVue(p, familleDe[p.type])].filter(Boolean).join(' — '),      // d'un ennemi : seulement ce qui se voit
       source: `vu du ciel par ${dragon.nom}, ${q === 'grossier' ? 'de haut' : q === 'precis' ? 'de près' : 'en volant bas'}`,
       certitude: q === 'precis' ? 'confirmé' : 'probable',
       x: p.x, y: p.y, secteur: p.secteur,
@@ -326,7 +327,7 @@ export function calculerVol(ctx, ordre, { positionA = null } = {}) {
   // les batteries qui l'ont à portée : même filtre que le moteur (outils/auto.mjs, scorpionsAvant)
   const tirs = [];
   for (const b of ctx.verite.pions) {
-    if (!b.engins || !b.camp || b.camp === camp || ['détruite', 'rendu'].includes(b.etat) || G.horsJeu(b) || b.a_bord_de) continue;
+    if (!b.engins || !b.camp || campEngin(b) === camp || enginMuet(b) || (G.horsJeu(b) && !b.servie_par) || b.a_bord_de) continue;
     let entree = null, pres = { d: Infinity, minute: 0 };
     for (const e of C) {
       if (alts[e.seg] !== 'bas') continue;

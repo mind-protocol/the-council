@@ -198,6 +198,16 @@
    "dehors": "faubourg-rosby",
    "points": 10,
    "etat": "fermee"
+  },
+  {
+   "nom": "La porte de la Fosse",
+   "x": 3274,
+   "y": 2185,
+   "dedans": "fosse-dragons",
+   "dehors": "rhaenys",
+   "points": 10,
+   "etat": "fermee",
+   "ajoute_par": "p112"
   }
  ],
  "secteurs": [
@@ -6370,6 +6380,138 @@
    "surface_brute_ha": 31.9
   },
   {
+   "id": "fosse-dragons",
+   "nom": "La Fosse aux Dragons",
+   "dedans": true,
+   "centre": [
+    3270,
+    2110
+   ],
+   "altitude_m": 48.6,
+   "batiments": 1,
+   "contour": [
+    [
+     3345,
+     2110
+    ],
+    [
+     3342,
+     2129
+    ],
+    [
+     3335,
+     2148
+    ],
+    [
+     3323,
+     2163
+    ],
+    [
+     3308,
+     2175
+    ],
+    [
+     3289,
+     2182
+    ],
+    [
+     3270,
+     2185
+    ],
+    [
+     3251,
+     2182
+    ],
+    [
+     3233,
+     2175
+    ],
+    [
+     3217,
+     2163
+    ],
+    [
+     3205,
+     2148
+    ],
+    [
+     3198,
+     2129
+    ],
+    [
+     3195,
+     2110
+    ],
+    [
+     3198,
+     2091
+    ],
+    [
+     3205,
+     2073
+    ],
+    [
+     3217,
+     2057
+    ],
+    [
+     3233,
+     2045
+    ],
+    [
+     3251,
+     2038
+    ],
+    [
+     3270,
+     2035
+    ],
+    [
+     3289,
+     2038
+    ],
+    [
+     3308,
+     2045
+    ],
+    [
+     3323,
+     2057
+    ],
+    [
+     3335,
+     2073
+    ],
+    [
+     3342,
+     2091
+    ],
+    [
+     3345,
+     2110
+    ]
+   ],
+   "surface_ha": 1.8,
+   "densite_bati_par_ha": 0,
+   "nature": "fosse",
+   "part_bois": 0,
+   "part_riche": 0,
+   "feu_mod": 0,
+   "richesse": 0,
+   "notables": {},
+   "reperes": [
+    "La Fosse aux Dragons"
+   ],
+   "etat": {
+    "feu": 0,
+    "colere": 0,
+    "contre": null,
+    "tenu_par": "verts"
+   },
+   "note": "Le grand dôme où l'on enchaîne les dragons. Un seul accès : la porte de la Fosse, à forcer comme une porte de la ville (bélier, haches, sape). Un dragon vert enchaîné ici est pris dès qu'une troupe noire est debout dans la Fosse.",
+   "ajoute_par": "p112 (Fosse aux Dragons, 10 décembre)"
+  },
+  {
    "id": "rhaenys",
    "nom": "La colline de Rhaenys",
    "dedans": true,
@@ -6726,7 +6868,6 @@
     "puits": 9
    },
    "reperes": [
-    "La Fosse aux Dragons",
     "Le sommet de Rhaenys"
    ],
    "etat": {
@@ -8907,6 +9048,15 @@
    "distance_m": 3200,
    "denivele_m": -5,
    "ajoute_par": "outils/terrain.mjs"
+  },
+  {
+   "de": "rhaenys",
+   "vers": "fosse-dragons",
+   "par": "porte",
+   "porte": "La porte de la Fosse",
+   "distance_m": 191,
+   "denivele_m": 0,
+   "ajoute_par": "p112"
   }
  ]
 }

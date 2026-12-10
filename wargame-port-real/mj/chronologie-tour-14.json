@@ -1,0 +1,460 @@
+{
+  "tour": 14,
+  "heures": 1,
+  "moment": {
+    "jour": 2,
+    "heure": 16,
+    "heures": 1
+  },
+  "cav": {
+    "voix": 3,
+    "ce_tour": 2,
+    "plus_tard": 3,
+    "pas": 0,
+    "arrives": 1,
+    "recentres": 6,
+    "consignes": 3
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "dragon",
+      "par": "moteur",
+      "secteurs": [
+        "porte-dragons"
+      ],
+      "pions": [
+        "caraxes"
+      ],
+      "motifs": [
+        "Caraxès : couvrir"
+      ],
+      "dragon": "caraxes",
+      "verbe": "couvrir",
+      "cible": null,
+      "vise": "porte-dragons",
+      "attend": false,
+      "point": [
+        3084,
+        2916
+      ]
+    },
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "gad-arbaletriers",
+        "fl-cj-1"
+      ],
+      "motifs": [
+        "Arbalétriers (3) : Tirer sur une troupe"
+      ],
+      "tireur": "gad-arbaletriers",
+      "cible": "fl-cj-1"
+    },
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "gad-scorpions",
+        "fl-cj-1"
+      ],
+      "motifs": [
+        "Batterie de scorpions (5) : Tirer sur une colonne"
+      ],
+      "tireur": "gad-scorpions",
+      "cible": "fl-cj-1"
+    },
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "fl-cj-1",
+        "gad-arbaletriers"
+      ],
+      "motifs": [
+        "Coupe-jarrets (1) riposte sur Arbalétriers (3)"
+      ],
+      "tireur": "fl-cj-1",
+      "cible": "gad-arbaletriers",
+      "riposte": true
+    },
+    {
+      "minute": 18,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "res-hommes-1",
+        "fl-cj-1",
+        "fl-cj-2"
+      ],
+      "motifs": [
+        "Hommes d'armes (1) : Contre-attaquer — ordre d'assaut (contre-attaquer), ennemi en état"
+      ],
+      "attaquants": [
+        "res-hommes-1"
+      ],
+      "defenseurs": [
+        "fl-cj-1",
+        "fl-cj-2"
+      ],
+      "verbe": "contre-attaquer"
+    },
+    {
+      "minute": 18,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "fl-cj-2",
+        "res-hommes-1"
+      ],
+      "motifs": [
+        "Coupe-jarrets (2) riposte sur Hommes d'armes (1)"
+      ],
+      "tireur": "fl-cj-2",
+      "cible": "res-hommes-1",
+      "riposte": true
+    }
+  ],
+  "faces": [
+    {
+      "minute": 0,
+      "pion": "fl-cj-1",
+      "secteur": "marche-poissons",
+      "avec": [
+        "dj-arbaletriers",
+        "gad-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-1",
+        "res-hommes-2"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "fl-cj-2",
+      "secteur": "marche-poissons",
+      "avec": [
+        "dj-arbaletriers",
+        "gad-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-1",
+        "res-hommes-2"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dra-piques",
+      "secteur": "porte-dragons",
+      "avec": [
+        "n-hda",
+        "n-piques"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dra-archers",
+      "secteur": "porte-dragons",
+      "avec": [
+        "n-hda",
+        "n-piques"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "n-hda",
+      "secteur": "porte-dragons",
+      "avec": [
+        "dra-piques",
+        "dra-archers"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "n-piques",
+      "secteur": "porte-dragons",
+      "avec": [
+        "dra-piques",
+        "dra-archers"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 18,
+      "pion": "res-hommes-2",
+      "secteur": "marche-poissons",
+      "avec": [
+        "fl-cj-1",
+        "fl-cj-2"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    }
+  ],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "gad-scorpions",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "personne : Rester où l'on est, loin de tout ennemi",
+      "pion": "p-jaehaera",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "personne : Rester où l'on est, loin de tout ennemi",
+      "pion": "p-maelor",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-amirale",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-galeres",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-cogues",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-chalands",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Surveiller le fleuve, reste où il est",
+      "pion": "fl-barques",
+      "secteur": "nera-amont"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-vieille:escalade » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:porte » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:rue » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fl-cj-1",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fl-cj-2",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-hda-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-hda-2",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-marins-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-marins-2",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-arbal",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-jures-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-sapeurs",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n-archers",
+      "secteur": "faubourg-royal"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "o-mercenaires",
+      "secteur": "plaine-couchant"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-piques",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dra-piques",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dra-archers",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dra-macons",
+      "secteur": "rhaenys"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-jures-2",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-jures-1",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-scorpions-2",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-macons",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "n-hda",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "n-piques",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-arbaletriers",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "roi-manteaux",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "lion-milice",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 7,
+      "quoi": "arrive",
+      "pion": "fl-train",
+      "secteur": "porte-gadoue",
+      "de": "port"
+    },
+    {
+      "minute": 14,
+      "quoi": "arrive",
+      "pion": "fl-jures-2",
+      "secteur": "porte-gadoue",
+      "de": "port"
+    },
+    {
+      "minute": 18,
+      "quoi": "face à face",
+      "pion": "res-hommes-2",
+      "secteur": "marche-poissons"
+    }
+  ],
+  "part_validee": 1
+}

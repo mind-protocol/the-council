@@ -27,6 +27,18 @@
 //   CONSIGNE                             → le mode d'emploi, pour les commandants IA
 
 const plat = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// LES SIGNAUX NOMMÉS. Un camp peut convenir de plusieurs signaux (« trois feux au port », « le cor au nord ») et en tenir
+// plusieurs armés à la fois. Deux noms désignent le même signal quand tous les mots qui comptent du plus court sont dans
+// le plus long : « feux-port » et « trois feux au port » se valent. Un ordre qui NOMME son signal ne part que sur lui, ou
+// sur un signal GÉNÉRAL (donné sans nom), qui fait tout partir. Un ordre « au signal » sans nom part sur n'importe lequel.
+const MOTS_VIDES = new Set(['signal', 'convenu', 'les', 'des', 'aux', 'sur', 'par', 'une', 'pour', 'dans', 'vers', 'the']);
+const motsDuSignal = (s) => [...new Set(plat(s).split(' ').filter((m) => m.length >= 3 && !MOTS_VIDES.has(m)).map((m) => m.replace(/[sx]$/, '')))];
+export function memeSignal(a, b) {
+  const A = motsDuSignal(a), Bm = motsDuSignal(b);
+  if (!A.length || !Bm.length) return plat(a) === plat(b);
+  const [court, long] = A.length <= Bm.length ? [A, Bm] : [Bm, A];
+  return court.every((m) => long.includes(m));
+}
 // Un jour : 14 heures de jour (1 à 14, l'aube est l'heure 1), puis 10 heures de nuit (15 à 24). Voir outils/auto.mjs.
 export const MOMENTS = { aube: [1, 1], matin: [1, 6], midi: [7, 8], 'apres-midi': [9, 12], crepuscule: [13, 14], nuit: [15, 24], minuit: [20, 21] };
 const NOM_MOMENT = { aube: "l'aube", matin: 'la matinée', midi: 'midi', 'apres-midi': "l'après-midi", crepuscule: 'le crépuscule', nuit: 'la nuit', minuit: 'minuit' };
@@ -99,8 +111,8 @@ export function evaluer(decl, ctx = {}) {
     } else if (l.fait === 'moment') {
       if (h == null) manque.push('heure inconnue'); else { const [a, b] = MOMENTS[l.moment]; v = h >= a && h <= b; dit = v ? `c'est ${NOM_MOMENT[l.moment]}` : `ce n'est pas ${NOM_MOMENT[l.moment]}`; }
     } else if (l.fait === 'signal') {
-      const s = (signaux[camp] || []).find((x) => x && x.tour >= (depuis ?? 0) && x.tour <= tour && (!l.nom || !x.nom || plat(x.nom).includes(plat(l.nom)) || plat(l.nom).includes(plat(x.nom))));
-      v = !!s; dit = s ? `le signal est donné (tour ${s.tour})` : "le signal n'est pas donné";
+      const s = (signaux[camp] || []).find((x) => x && x.tour >= (depuis ?? 0) && x.tour <= tour && (!l.nom || !x.nom || memeSignal(l.nom, x.nom)));
+      v = !!s; dit = s ? `le signal${s.nom ? ` « ${s.nom} »` : ''} est donné (tour ${s.tour})` : `le signal${l.nom ? ` « ${l.nom} »` : ''} n'est pas donné`;
     } else if (l.fait === 'porte-ouverte') {
       const p = porteDe(verite, l.porte);
       if (!p) manque.push(`porte inconnue : ${l.porte}`); else { v = !(p.points > 0) || (p.etat !== 'fermee' && !p.muree); dit = `${p.nom || p.cle} ${v ? 'est ouverte' : 'tient encore'}`; }
@@ -130,7 +142,7 @@ export function dire(decl) {
 
 export const CONSIGNE = [
   "- UN ORDRE QUI ATTEND QUELQUE CHOSE le dit de façon vérifiable. Si l'ordre ne doit pas partir tout de suite, laisse `quand` en phrase pour ton souverain, ET ajoute `declencheur` : `{ \"tous\": [ … ] }`, la liste de ce qui doit être vrai en même temps. Le moteur surveille alors lui-même, tour après tour, et fait partir l'ordre dès que tout est vrai — sans que personne ait à le redire.",
-  "  Les faits permis : `{\"fait\":\"jour\"}`, `{\"fait\":\"nuit\"}`, `{\"fait\":\"moment\",\"moment\":\"aube|matin|midi|apres-midi|crepuscule|nuit|minuit\"}`, `{\"fait\":\"signal\"}` (le signal convenu, donné par ton souverain), `{\"fait\":\"porte-ouverte\",\"porte\":\"<identifiant du quartier de la porte>\"}`, `{\"fait\":\"aucun-dragon-ennemi-en-vol\"}`, `{\"fait\":\"ennemi-dans\",\"secteur\":\"<quartier>\"}`, `{\"fait\":\"aucun-ennemi-dans\",\"secteur\":\"<quartier>\"}`, `{\"fait\":\"ami-dans\",\"secteur\":\"<quartier>\"}`.",
+  "  Les faits permis : `{\"fait\":\"jour\"}`, `{\"fait\":\"nuit\"}`, `{\"fait\":\"moment\",\"moment\":\"aube|matin|midi|apres-midi|crepuscule|nuit|minuit\"}`, `{\"fait\":\"signal\"}` (le signal convenu, donné par ton souverain ; si sa lettre NOMME le signal qui vaut pour toi, écris-le : `{\"fait\":\"signal\",\"nom\":\"feux-port\"}` — ton ordre ne partira alors que sur ce signal-là, pas sur celui d'une autre bataille), `{\"fait\":\"porte-ouverte\",\"porte\":\"<identifiant du quartier de la porte>\"}`, `{\"fait\":\"aucun-dragon-ennemi-en-vol\"}`, `{\"fait\":\"ennemi-dans\",\"secteur\":\"<quartier>\"}`, `{\"fait\":\"aucun-ennemi-dans\",\"secteur\":\"<quartier>\"}`, `{\"fait\":\"ami-dans\",\"secteur\":\"<quartier>\"}`.",
   "  Exemple : attaquer la porte au signal, de jour seulement → `\"quand\": \"au signal convenu, de jour\", \"declencheur\": { \"tous\": [ { \"fait\": \"signal\" }, { \"fait\": \"jour\" } ] }`. Si ce que tu attends ne tient dans aucun de ces faits, écris seulement la phrase dans `quand` : l'arbitre en jugera, et ce sera plus lent.",
   "  `condition` reste ce qu'elle était : la LIMITE de l'ordre (ce qui le fait rompre ou s'arrêter), pas ce qui le déclenche.",
   "  UN SEUL ordre à toute ta bataille par tour. S'il doit attendre, c'est cet ordre-là qui porte le `declencheur` : n'écris pas un ordre pour maintenant et un second qui attend, la table n'en garderait qu'un (le dernier).",

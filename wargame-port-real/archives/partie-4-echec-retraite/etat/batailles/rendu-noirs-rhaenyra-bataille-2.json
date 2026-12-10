@@ -1,0 +1,68 @@
+{
+  "tour": 14,
+  "dernier": "bba7d7340935a85a935d3e65d2e4061f016e72a9",
+  "a_message": false,
+  "rendus": {
+    "bba7d7340935a85a935d3e65d2e4061f016e72a9": {
+      "ordres": [
+        {
+          "bataille": "rhaenyra-bataille-2",
+          "verbe": {
+            "id": "se-porter",
+            "libelle": "Se porter à",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3305,
+            "y": 1229,
+            "chateau": "rues-poterne"
+          },
+          "quand": "à la tombée de la nuit",
+          "declencheur": {
+            "tous": [
+              {
+                "fait": "nuit"
+              }
+            ]
+          },
+          "but": "J'exécute l'ordre reçu au tour 13. De nuit et sans être vus, les deux troupes de coupe-jarrets gagnent les rues de la poterne par les ruelles. Elles franchissent le passage oublié du château cinquante par cinquante et vont droit à Maegor. Là, elles saisissent vivants le roi Aegon et sa famille avant que l'alarme soit donnée.",
+          "roles": "Coupe-jarrets (1) marche en tête et passe le premier. Coupe-jarrets (2) le suit à cent pas et tient la sortie du passage pour le retour. Ce qui est passé frappe aussitôt, sans attendre d'être au complet. Septons (1) et (2) ne bougent pas : ils restent aux quartiers du nord et continuent de prêcher contre les Verts.",
+          "suite": {
+            "verbe": "saisir-personne",
+            "lieu": {
+              "x": 3456,
+              "y": 1147,
+              "chateau": "maegor"
+            },
+            "si": "Si le passage est franchi sans alarme : saisir le roi, ou à défaut la reine Alicent, Helaena et les enfants. Puis les ramener par le passage vers la porte du Roi."
+          },
+          "arret": "Si une troupe verte nombreuse nous voit avant le passage, se cacher dans les ruelles et ne rien tenter. Si l'alarme sonne au château avant notre arrivée, ne pas entrer, tenir cachés les rues de la poterne et envoyer un rapport. Ne tuer aucun membre de la famille royale. Ni feu, ni pillage, ni violence contre les habitants."
+        },
+        {
+          "unite": "n2-septons-1",
+          "verbe": {
+            "id": "proclamer",
+            "libelle": "Faire une proclamation",
+            "libre": false
+          },
+          "lieu": {
+            "x": 2278,
+            "y": 2740
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre du tour 13 : les septons restent aux quartiers du nord et y prêchent contre les Verts, pendant que les coupe-jarrets partent vers le château.",
+          "condition": "Si une troupe verte forte vient sur eux, les septons se retirent vers le mur nord sans résister."
+        }
+      ],
+      "rapport": {
+        "texte": "Reçu votre ordre du tour 13 : je l'exécute. Toute la bataille est encore aux quartiers du nord, sans aucune perte et en ordre. Les hommes sont frais. Les septons prêchent depuis quatre tours. Aucun Vert n'est en vue ici. Les hommes d'armes et le guet vus à la Vieille Porte il y a dix heures ont été perdus de vue.",
+        "intention": "À la nuit tombée, mes deux troupes de coupe-jarrets, cent soixante hommes, partent par les ruelles vers les rues de la poterne. Elles passent par le passage oublié et vont à Maegor saisir le roi et sa famille vivants. Si l'alarme sonne avant notre arrivée, nous restons cachés à la poterne et je vous fais un rapport. Les septons restent aux quartiers du nord et continuent de prêcher.",
+        "demande": "",
+        "ordres": [
+          "toute la bataille Se porter à — J'exécute l'ordre reçu au tour 13. De nuit et sans être vus, les deux troupes de coupe-jarrets gagnent les rues de la poterne par les ruelles. Elles franchissent le passage oublié du château cinquante par cinquante et vont droit à Maegor. Là, elles saisissent vivants le roi Aegon et sa famille avant que l'alarme soit donnée.",
+          "n2-septons-1 Faire une proclamation — J'exécute l'ordre du tour 13 : les septons restent aux quartiers du nord et y prêchent contre les Verts, pendant que les coupe-jarrets partent vers le château."
+        ]
+      }
+    }
+  }
+}

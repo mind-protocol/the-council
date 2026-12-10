@@ -1,0 +1,475 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 17,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — cinquième heure de la nuit — une heure",
+  "joueur": "capitaines_verts",
+  "joueur_nom": "Les capitaines des Verts",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-09T00:51:10.410Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "gad-arbaletriers",
+        "nom": "Arbalétriers (3)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3330,
+          "y": 1019,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le coin des Fours",
+            "id": "coin-fours",
+            "distance_m": 75,
+            "distance_texte": "70 m",
+            "direction": "au nord"
+          },
+          "texte": "Le marché aux poissons — 70 m au nord de : Le coin des Fours"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3305,
+        "y": 965,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le coin des Fours",
+          "id": "coin-fours",
+          "distance_m": 16,
+          "distance_texte": "20 m",
+          "direction": null
+        },
+        "texte": "Le marché aux poissons — Le coin des Fours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto : tenir la barricade du coin des Fours, qui ferme la route du Donjon depuis la Gadoue. L'ennemi n'est plus en vue ; on ne quitte pas la place sans ordre.",
+      "condition": "",
+      "suite": null,
+      "arret": "Ne descendre ni vers la porte ni vers le port. Les tireurs ne se replient jamais seuls.",
+      "roles": "Arbalétriers (3) : contre la barricade, une moitié face à la Gadoue, l'autre face au sud et à l'ouest (Fours-Bas, place des Officiers). Tirer à cent cinquante pas sur tout ennemi qui se montre. Batterie (5) : derrière la barricade, garder le ciel ; un dragon passe avant tout le reste.",
+      "bataille": {
+        "id": "otto-la-garde-de-la-gadoue-muree",
+        "nom": "La garde de la Gadoue murée",
+        "chef": "le capitaine des Arbalétriers",
+        "membres": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (3)"
+          },
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (5)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "fer-scorpions",
+        "nom": "Batterie de scorpions (3)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 1099,
+          "y": 1350,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-lion",
+            "nom": "La porte du Lion"
+          },
+          "repere": {
+            "nom": "La porte du Lion",
+            "distance_m": 56,
+            "distance_texte": "60 m",
+            "direction": "au sud"
+          },
+          "texte": "La porte du Lion — 60 m au sud de : La porte du Lion"
+        }
+      },
+      "verbe": {
+        "id": "deplacer-engins",
+        "libelle": "Déplacer les engins",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4445,
+        "y": 1985,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 9,
+          "distance_texte": "10 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de mon père la Main reçu ce tour. La batterie quitte la porte du Lion et ramène ses quatre engins à la porte de Fer, par les rues de l'intérieur. Elle se poste sur la tour de la porte de Fer, d'où elle tient le ciel au-dessus de la porte contre Caraxès.",
+      "condition": "Arrivée, elle se met en batterie sur la tour de la porte et guette le ciel : elle tire sur Caraxès dès qu'il approche à portée de la porte. S'il n'y a pas de dragon en vue et que l'ennemi débarque, elle tire sur les hommes à terre avant qu'ils se forment. Si Caraxès brûle la tour, les servants s'abritent sous la pierre, puis reprennent les engins.",
+      "suite": null,
+      "arret": "On n'abandonne pas les engins. On ne sort pas de la ville. On ne passe pas par les quais.",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 26
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "fer-arbaletriers",
+        "nom": "Arbalétriers (2)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1100,
+          "y": 1420,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-lion",
+            "nom": "La porte du Lion"
+          },
+          "repere": {
+            "nom": "La porte du Lion",
+            "distance_m": 21,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La porte du Lion — La porte du Lion"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4420,
+        "y": 2062,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 73,
+          "distance_texte": "70 m",
+          "direction": "au nord"
+        },
+        "texte": "La porte de Fer — 70 m au nord de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de mon père la Main reçu ce tour. Les Arbalétriers quittent la porte du Lion et reviennent par l'intérieur de la ville à la porte de Fer. Ils montent sur le mur qui la flanque au sud, à couvert, pour tirer sur ce qui débarquera ou viendra battre la porte, et viser d'abord les hommes cuirassés.",
+      "condition": "Si des chalands débarquent ou si une troupe vient sur la porte, ils tirent sur les hommes avant qu'ils se forment, puis rechargent. Si Caraxès brûle, ils s'abritent sous le parapet, puis reprennent le mur. Si l'on nous tourne par le rempart du levant, ils se replient en ordre par la rue de Fer vers Devant la barbacane, jamais vers l'ouest.",
+      "suite": null,
+      "arret": "On ne descend pas sur les quais. Aucune sortie.",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 26
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "fer-piques",
+        "nom": "Piquiers (1)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4440,
+          "y": 1992,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4440,
+        "y": 1992,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de mon père la Main reçu ce tour. Le coup tombe sur nous : les Piquiers tiennent la porte de Fer et sa herse sur le mur même, à couvert de Caraxès. Chaque heure que la porte tient est une heure de plus pour le roi.",
+      "condition": "Si l'ennemi débarque et assaille la porte, ils tiennent le mur et la herse, piques basses, et les maçons réparent derrière eux. Si la porte cède, ils tiennent la barricade des Courtines face à la porte. Si l'on nous tourne par le rempart du levant, ils se replient en ordre par la rue de Fer vers Devant la barbacane, jamais vers l'ouest. Si Caraxès brûle, ils s'abritent sous la pierre, puis reprennent la ligne.",
+      "suite": null,
+      "arret": "La porte de Fer ne s'ouvre à personne. Aucune sortie ni descente vers les quais.",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 26
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "dra-archers",
+        "nom": "Archers",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3110,
+          "y": 3000,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 36,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3110,
+        "y": 3000,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 36,
+          "distance_texte": "40 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de Ser Otto du tour 14 : les archers gardent le mur et la porte fermée tant que la ville ne nous presse pas. Chaque heure tenue retient ce qui pourrait encore attendre dehors.",
+      "condition": "Ils tirent sur ce qui vient de la ville contre la barricade du Dragon-Tombé, à cent quatre-vingts pas ou moins, ou sur des échelles, un bélier ou des sapeurs au-dehors. Ils ne tirent pas au-delà. Dès que les piquiers quittent la barricade, dès que quelque chose se dresse contre la porte, ou au signal, ils descendent et se replient devant les piquiers par la colline de Rhaenys sur la Fosse aux Dragons (3264,2040), en gardant quatre volées pour couvrir la retraite. Jamais vers l'ouest.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "dj-garde-royale",
+        "nom": "Garde Royale et escorte",
+        "type": "garde-royale",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3456,
+          "y": 1147,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "au sud"
+          },
+          "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto du tour 14 : la Garde Royale garde le roi et les enfants à Maegor. Rien ne bouge autour du château, mais les deux dragons sont hors de vue : c'est l'heure de rester sous la pierre.",
+      "condition": "Le Pont-levis de Maegor ne s'ouvre qu'à ser Otto, à la Garde Royale ou à lord Larys. Si un dragon passe bas, tous sous la pierre. Si Maegor est menacé, la famille sort par le passage dérobé de Maegor, avec la Garde Royale.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "res-hommes-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3358,
+          "y": 1130,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "au sud"
+          },
+          "texte": "Le marché aux poissons — 80 m au sud de : La place des Officiers"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "Placer une réserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3816,
+        "y": 1284,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le sommet d'Aegon"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à l'aube",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "moment",
+            "moment": "aube"
+          }
+        ]
+      },
+      "but": "J'exécute l'ordre d'Otto du t17 : à l'aube, les hommes d'armes du capitaine de renom quittent la bouche du boyau pour le sommet d'Aegon, près de Devant la barbacane, sous les scorpions du château. Ils y sont la dernière réserve de tout le levant : la barbacane, la rue de Fer, la porte de Fer.",
+      "condition": "Si l'ennemi reparaît en force à la Gadoue avant le départ, rester derrière la barricade du coin des Fours (3261,1055). Une fois au sommet d'Aegon : ne pas s'engager au-delà du marché de Fer sans voir l'ennemi au contact de nos troupes ; ne jamais descendre aux quais ni au port. Si la porte de Fer tombe ou si l'ennemi monte du quartier de la mer vers la barbacane, le contre-attaquer dans la rue avec les Manteaux d'or, puis se replier sous la Voûte de la barbacane s'il est plus nombreux. Sous un dragon, à couvert sous la pierre.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

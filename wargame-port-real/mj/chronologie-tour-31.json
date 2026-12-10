@@ -1,0 +1,529 @@
+{
+  "tour": 31,
+  "heures": 1,
+  "moment": {
+    "jour": 3,
+    "heure": 15,
+    "heures": 1
+  },
+  "cav": {
+    "voix": 0,
+    "ce_tour": 0,
+    "plus_tard": 1,
+    "pas": 0,
+    "arrives": 0,
+    "recentres": 3,
+    "remises": 0,
+    "ralliements": [
+      {
+        "pion": "vieille-milice",
+        "nom": "Milice urbaine (3)",
+        "de": "en déroute",
+        "des": [
+          2,
+          3
+        ],
+        "seuil": -2,
+        "appui": null,
+        "reussi": false,
+        "vers": null
+      }
+    ],
+    "consignes": 5
+  },
+  "tickets": [
+    {
+      "minute": 4,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "fl-cj-2",
+        "dj-arbaletriers",
+        "res-hommes-2",
+        "fl-hda-2",
+        "fl-hda-1"
+      ],
+      "motifs": [
+        "Coupe-jarrets (2) : Avancer par une artère — ordre d'assaut (contre-attaquer), ennemi en état",
+        "Hommes d'armes (2) : Avancer par une artère — ordre d'assaut (contre-attaquer), ennemi en état",
+        "Hommes d'armes (1) : Avancer par une artère — ordre d'assaut (contre-attaquer), ennemi en état"
+      ],
+      "attaquants": [
+        "fl-cj-2",
+        "fl-hda-2",
+        "fl-hda-1"
+      ],
+      "defenseurs": [
+        "dj-arbaletriers",
+        "res-hommes-2"
+      ],
+      "verbe": "contre-attaquer"
+    },
+    {
+      "minute": 4,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "dj-arbaletriers",
+        "fl-cj-2"
+      ],
+      "motifs": [
+        "Arbalétriers (1) riposte sur Coupe-jarrets (2)"
+      ],
+      "tireur": "dj-arbaletriers",
+      "cible": "fl-cj-2",
+      "riposte": true
+    },
+    {
+      "minute": 4,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "porte-gadoue",
+        "marche-poissons"
+      ],
+      "pions": [
+        "fl-arbal",
+        "dj-arbaletriers"
+      ],
+      "motifs": [
+        "Arbalétriers : Avancer par une artère — l'ennemi attaque, elle tire"
+      ],
+      "tireur": "fl-arbal",
+      "cible": "dj-arbaletriers"
+    },
+    {
+      "minute": 6,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "fl-cj-1",
+        "dj-arbaletriers",
+        "res-hommes-2",
+        "fl-marins-1",
+        "fl-hda-3",
+        "fl-marins-2"
+      ],
+      "motifs": [
+        "Coupe-jarrets (1) : Avancer par une artère — ordre d'assaut (contre-attaquer), ennemi en état",
+        "Marins armés (1) : Avancer par une artère — ordre d'assaut (contre-attaquer), ennemi en état",
+        "Hommes d'armes (3) : Avancer par une artère — ordre d'assaut (contre-attaquer), ennemi en état",
+        "Marins armés (2) : Avancer par une artère — ordre d'assaut (contre-attaquer), ennemi en état"
+      ],
+      "attaquants": [
+        "fl-cj-1",
+        "fl-marins-1",
+        "fl-hda-3",
+        "fl-marins-2"
+      ],
+      "defenseurs": [
+        "dj-arbaletriers",
+        "res-hommes-2"
+      ],
+      "verbe": "contre-attaquer"
+    },
+    {
+      "minute": 8,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "fl-jures-1",
+        "dj-arbaletriers",
+        "res-hommes-2",
+        "fl-jures-2",
+        "fl-sapeurs"
+      ],
+      "motifs": [
+        "Garde jurée (1) : Avancer par une artère — ordre d'assaut (contre-attaquer), ennemi en état",
+        "Garde jurée (2) : Avancer par une artère — ordre d'assaut (contre-attaquer), ennemi en état",
+        "Sapeurs (1) : Avancer par une artère — ordre d'assaut (contre-attaquer), ennemi en état"
+      ],
+      "attaquants": [
+        "fl-jures-1",
+        "fl-jures-2",
+        "fl-sapeurs"
+      ],
+      "defenseurs": [
+        "dj-arbaletriers",
+        "res-hommes-2"
+      ],
+      "verbe": "contre-attaquer"
+    }
+  ],
+  "faces": [
+    {
+      "minute": 0,
+      "pion": "dra-archers",
+      "secteur": "porte-dragons",
+      "avec": [
+        "n-hda",
+        "n-piques"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dra-piques",
+      "secteur": "porte-dragons",
+      "avec": [
+        "n-hda",
+        "n-piques"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    }
+  ],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-amirale",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-galeres",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-cogues",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-chalands",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Surveiller le fleuve, reste où il est",
+      "pion": "fl-barques",
+      "secteur": "nera-amont"
+    },
+    {
+      "minute": 0,
+      "quoi": "avance de sa bataille vers un quartier tenu par l'ennemi : rangée comme un assaut, elle est en tête et attaque à l'arrivée",
+      "pion": "fl-hda-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "avance de sa bataille vers un quartier tenu par l'ennemi : rangée comme un assaut, elle est en tête et attaque à l'arrivée",
+      "pion": "fl-hda-2",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "avance de sa bataille vers un quartier tenu par l'ennemi : rangée comme un assaut, elle est en tête et attaque à l'arrivée",
+      "pion": "fl-hda-3",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "avance de sa bataille vers un quartier tenu par l'ennemi : rangée comme un assaut, elle est en tête et attaque à l'arrivée",
+      "pion": "fl-marins-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "avance de sa bataille vers un quartier tenu par l'ennemi : rangée comme un assaut, elle est en tête et attaque à l'arrivée",
+      "pion": "fl-marins-2",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "assaut de sa bataille : en couverture, elle tire au lieu de monter",
+      "pion": "fl-arbal",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "avance de sa bataille vers un quartier tenu par l'ennemi : rangée comme un assaut, elle est en tête et attaque à l'arrivée",
+      "pion": "fl-jures-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "avance de sa bataille vers un quartier tenu par l'ennemi : rangée comme un assaut, elle est en tête et attaque à l'arrivée",
+      "pion": "fl-jures-2",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "avance de sa bataille vers un quartier tenu par l'ennemi : rangée comme un assaut, elle est en seconde vague et attaque à l'arrivée",
+      "pion": "fl-cj-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "avance de sa bataille vers un quartier tenu par l'ennemi : rangée comme un assaut, elle est en seconde vague et attaque à l'arrivée",
+      "pion": "fl-cj-2",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "avance de sa bataille vers un quartier tenu par l'ennemi : rangée comme un assaut, elle est en tête et attaque à l'arrivée",
+      "pion": "fl-sapeurs",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "assaut de sa bataille : en réserve, elle reste où elle est",
+      "pion": "fl-train",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-vieille:escalade » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:porte » : un ordre d'assaut de ce tour le relance",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:rue » : un ordre d'assaut de ce tour le relance",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « carrefour des Fours-Bas » : l'assaillant n'est plus là",
+      "pion": null,
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n-eclaireurs",
+      "secteur": "faubourg-rosby"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gad-arbaletriers",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gad-scorpions",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-piques",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dra-archers",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-jures-2",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-scorpions-2",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-hommes-2",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dra-piques",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-train",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "dj-garde",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-garde",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : personne à portée ni en vue (la troupe ennemie la plus proche est à 474 m ; portée 120 m, vue 150 m)",
+      "pion": "res-garde",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-garde",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : personne à portée ni en vue (la troupe ennemie la plus proche est à 568 m ; portée 100 m, vue 150 m)",
+      "pion": "roi-manteaux",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "roi-manteaux",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "lion-milice",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : personne à portée ni en vue (la troupe ennemie la plus proche est à 430 m ; portée 40 m, vue 150 m)",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 4,
+      "quoi": "arrive",
+      "pion": "fl-cj-2",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 5,
+      "quoi": "arrive",
+      "pion": "fl-hda-2",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 5,
+      "quoi": "arrive",
+      "pion": "fl-hda-1",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 6,
+      "quoi": "arrive",
+      "pion": "fl-cj-1",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 7,
+      "quoi": "arrive",
+      "pion": "fl-marins-1",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 7,
+      "quoi": "arrive",
+      "pion": "fl-hda-3",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 7,
+      "quoi": "arrive",
+      "pion": "fl-marins-2",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 8,
+      "quoi": "arrive",
+      "pion": "fl-jures-1",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 8,
+      "quoi": "arrive",
+      "pion": "fl-jures-2",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 9,
+      "quoi": "arrive",
+      "pion": "fl-sapeurs",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 11,
+      "quoi": "arrive",
+      "pion": "o-chevaliers-1",
+      "secteur": "plaine-couchant",
+      "de": "faubourg-rose"
+    }
+  ],
+  "part_validee": 1
+}

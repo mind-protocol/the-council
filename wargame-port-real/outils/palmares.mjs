@@ -71,7 +71,27 @@ async function peindre(k, m) {
   console.log(`  image du moment ${m.rang} peinte`);
 }
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// LES IMAGES DE LA TRIBUNE. Si le commentateur a été actif, chacune de ses prises de parole d'après-tour a pu laisser une
+// image peinte et sa légende (chat/commentaire.jsonl, champ « image » ; les fichiers sont dans tribune/). On les recopie
+// dans palmares/ pour que la page s'ouvre telle quelle, et on les montre toutes, dans l'ordre des tours.
+function imagesDeLaTribune() {
+  let lignes = [];
+  try { lignes = fs.readFileSync(path.join(PARTIE, 'chat', 'commentaire.jsonl'), 'utf8').split(String.fromCharCode(10)).filter((l) => l.trim()).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; }
+  const vues = new Set(), liste = [];
+  for (const l of lignes) {
+    const url = l.de === 'commentateur' && l.image && typeof l.image.url === 'string' ? l.image.url : null;
+    if (!url || vues.has(url)) continue;
+    vues.add(url);
+    const source = path.normalize(path.join(PARTIE, url)), nom = 'tribune-' + path.basename(url);
+    if (!source.startsWith(path.join(PARTIE, 'tribune')) || !fs.existsSync(source)) continue;
+    try { if (!fs.existsSync(path.join(SORTIE, nom))) fs.copyFileSync(source, path.join(SORTIE, nom)); } catch { continue; }
+    liste.push({ tour: l.tour, fichier: nom, legende: String(l.image.legende || '').trim() });
+  }
+  return liste.sort((a, b) => (Number(a.tour) || 0) - (Number(b.tour) || 0));
+}
+
 function page(P) {
+  const tribune = imagesDeLaTribune();
   const moments = [...P.moments].sort((a, b) => b.rang - a.rang);
   const img = (m) => (fs.existsSync(path.join(SORTIE, `moment-${m.rang}.png`)) ? `<img src="moment-${m.rang}.png" alt="">` : '<div class="sans-image"></div>');
   const signe = (n) => (n > 0 ? '+' + n : String(n));
@@ -82,7 +102,7 @@ function page(P) {
   /* pour le PDF : les fonds sombres et les images s'impriment, sans marge blanche ; un moment ne se coupe pas entre deux pages */
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @page { size: A4; margin: 0; }
-  @media print { .moment, .paire, blockquote { break-inside: avoid; } }
+  @media print { .moment, .paire, blockquote, .tribune figure { break-inside: avoid; } }
   :root { --fond: #14110f; --encre: #efe6d6; --pale: #a89c88; --or: #c9a24a; --rouge: #a3182b; --vert: #2f6b45; }
   * { box-sizing: border-box; margin: 0; }
   body { background: var(--fond); color: var(--encre); font: 18px/1.55 Georgia, 'Times New Roman', serif; }
@@ -112,7 +132,11 @@ function page(P) {
   .paire h4 { font-weight: 400; font-size: .75rem; letter-spacing: .35em; text-transform: uppercase; color: var(--pale); margin-bottom: .6rem; }
   .paire strong { display: block; font-weight: 400; font-size: 1.5rem; color: var(--or); margin-bottom: .4rem; }
   blockquote { margin: 14vh auto 0; max-width: 52rem; text-align: center; font-size: clamp(1.5rem, 3.6vw, 2.7rem); line-height: 1.3; font-style: italic; text-wrap: balance; }
-  @media (max-width: 800px) { .moment, .moment:nth-child(even), .paire { grid-template-columns: 1fr; gap: 1.5rem; } .moment:nth-child(even) .vue { order: 0; } }
+  .tribune { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 2rem; }
+  .tribune figure { margin: 0; } .tribune img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #3a2f25; background: #1d1814; }
+  .tribune figcaption { margin-top: .7rem; font-size: .95rem; line-height: 1.45; color: var(--encre); }
+  .tribune figcaption b { display: block; font-weight: 400; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--or); margin-bottom: .25rem; }
+  @media (max-width: 800px) { .tribune, .moment, .moment:nth-child(even), .paire { grid-template-columns: 1fr; gap: 1.5rem; } .moment:nth-child(even) .vue { order: 0; } }
 </style></head><body>
 <header>
   <p class="fin">Fin de la partie</p>
@@ -134,6 +158,8 @@ function page(P) {
     <div><h4>Le héros de la partie</h4><strong>${esc(P.heros?.nom)}</strong><p>${esc(P.heros?.raison)}</p></div>
     <div><h4>La décision la plus chère</h4><strong>${esc(P.decision_la_plus_chere?.auteur)}</strong><p>${esc(P.decision_la_plus_chere?.quoi)}</p></div>
   </div>
+  ${tribune.length ? `<h2>La partie vue de la tribune</h2>
+  <div class="tribune">${tribune.map((i) => `<figure><img src="${esc(i.fichier)}" alt="" loading="lazy"><figcaption><b>Tour ${esc(i.tour)}</b>${esc(i.legende)}</figcaption></figure>`).join('')}</div>` : ''}
   <blockquote>${esc(P.conclusion)}</blockquote>
 </main></body></html>
 `;

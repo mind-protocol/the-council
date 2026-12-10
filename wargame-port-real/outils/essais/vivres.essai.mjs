@@ -64,6 +64,17 @@ essai('un quartier embrasé ne donne rien, un quartier brûlé donne la moitié'
   const v = monde(); initialiser(v, RR); v.secteurs.q1.feu = 3; v.secteurs.q2.a_brule = true;
   assert.equal(partGratuite(v, 'q1', RR, secteur), 0); assert.equal(partGratuite(v, 'q2', RR, secteur), 150);
 });
+essai('un faubourg ou le port donnent la moitié, la campagne rien', () => {
+  const c2 = { ...carte, fb: { dedans: false, nature: 'faubourg' }, quai: { dedans: false, nature: 'port' } }, s2 = (id) => c2[id];
+  const v = monde(); v.secteurs.fb = { tenu_par: 'noirs', colere: 0 }; v.secteurs.quai = { tenu_par: 'noirs', colere: 0 }; initialiser(v, RR);
+  assert.equal(partGratuite(v, 'fb', RR, s2), 150); assert.equal(partGratuite(v, 'quai', RR, s2), 150); assert.equal(partGratuite(v, 'champ', RR, s2), 0);
+  assert.equal(bilan(v, 'noirs', RR, s2).part_gratuite_du_jour, 900);
+  const r = requisitionner(v, 'noirs', 'fb', { jour: 2, secteur: s2, R: RR });
+  assert.equal(r.ok, true); assert.equal(r.rations, 150); assert.equal(v.vivres.magasins.noirs, 150); assert.equal(v.secteurs.fb.colere, 1);
+  assert.equal(partGratuite(v, 'fb', RR, s2), 50);
+  assert.ok(requisitionner(v, 'noirs', 'champ', { jour: 2, secteur: s2, R: RR }).erreur, 'rien à prendre dans un champ');
+  assert.ok(requisitionner(v, 'noirs', 'fb', { jour: 2, secteur: s2, R: { ...RR, faubourg_requisition: 0 } }).erreur, 'réglage à 0 : refusée');
+});
 essai('la vue d un camp ne dit rien de l autre', () => {
   const v = monde(); initialiser(v, RR);
   const n = pourLaVue(v, 'noirs', RR, secteur), b = bilan(v, 'verts', RR, secteur);

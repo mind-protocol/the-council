@@ -1,0 +1,90 @@
+{
+  "tour": 53,
+  "dernier": "1bc10509fbd5a3ba50f4ba0f25ec7f8b6fa34eee",
+  "a_message": true,
+  "rendus": {
+    "50d1fd35faf26a42fc97f76cfe230abb51eafa15": {
+      "ordres": [
+        {
+          "unite": "res-hommes-2",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3290,
+            "y": 1240
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre d'Otto du t25 : l'aube venue, les hommes d'armes (2), refaits et de nouveau en ordre, reprennent la ligne des Rues de la poterne à côté des (1), sous la Courtine sud. Dernier pas devant le château.",
+          "condition": "Ne pas quitter les Rues de la poterne, rien vers le marché aux poissons. Si l'ennemi assaille, tenir avec les (1) sous la Courtine sud ; s'ils sont près de rompre, rompre vers le pied de la Courtine sud, jamais vers la ville. Sous un dragon, à couvert sous la pierre."
+        }
+      ],
+      "rapport": {
+        "texte": "L'aube. La nuit s'est achevée sans nouvel assaut. Les hommes d'armes (2), 206, sont de nouveau en ordre ; les (1), 384, tiennent la ligne des Rues de la poterne. Aucune perte depuis minuit. L'ennemi ne s'est pas remontré ; un de ses corps de marins n'est plus vu au marché aux poissons depuis douze heures ; Fumée-des-Mers est sur la Néra en amont.",
+        "intention": "Les deux troupes tiennent ensemble les Rues de la poterne. J'attends vos ordres pour ce jour.",
+        "demande": "Votre dernière lettre date du milieu de la nuit : que voulez-vous de la réserve ce jour, maintenant que l'ennemi s'est retiré de la poterne ?",
+        "ordres": [
+          "res-hommes-2 Tenir — J'exécute l'ordre d'Otto du t25 : l'aube venue, les hommes d'armes (2), refaits et de nouveau en ordre, reprennent la ligne des Rues de la poterne à côté des (1), sous la Courtine sud. Dernier pas devant le château."
+        ]
+      }
+    },
+    "1bc10509fbd5a3ba50f4ba0f25ec7f8b6fa34eee": {
+      "ordres": [
+        {
+          "unite": "res-garde",
+          "verbe": {
+            "id": "distribuer-grain",
+            "libelle": "Distribuer du grain",
+            "libre": false
+          },
+          "lieu": {
+            "x": 2200,
+            "y": 1380
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre d'Otto du t53 : la garde de maison, depuis la porte du Roi, porte du grain du train aux habitants de la rue d'Acier, au nom du roi. L'avant-garde du roi est à un jour : il faut la ville avec nous jusque-là.",
+          "condition": "On ne distribue que là où l'ennemi n'est pas. Si l'ennemi assaille la porte du Roi, le grain attend : retour sur le rempart de la porte du Roi (1817,679). Les Manteaux d'or gardent la porte. Si les vivres manquent, la rue d'Acier passe d'abord.",
+          "parvient_min": 15
+        },
+        {
+          "unite": "res-train",
+          "verbe": {
+            "id": "distribuer-grain",
+            "libelle": "Distribuer du grain",
+            "libre": false
+          },
+          "lieu": {
+            "x": 2808,
+            "y": 1440
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre d'Otto du t53, à ma façon : je ne peux détacher une compagnie des hommes d'armes sans emmener toute la troupe et dégarnir la poterne. C'est donc le train lui-même, qui porte le grain, qui va le distribuer aux casernes du Guet, au nom du roi, loin du front, puis rentre aux Cours.",
+          "suite": {
+            "verbe": {
+              "id": "se-porter"
+            },
+            "lieu": {
+              "x": 3589,
+              "y": 1259,
+              "chateau": "cours"
+            },
+            "but": "Le grain donné, rentrer aux Cours du château."
+          },
+          "condition": "Les casernes sont derrière nos lignes : n'approcher ni du marché aux poissons, ni du fleuve, ni d'une porte menacée. Si l'ennemi paraît sur la route ou aux casernes, rentrer aux Cours par le plus court sous les murs.",
+          "parvient_min": 15
+        }
+      ],
+      "rapport": {
+        "texte": "Reçu l'ordre du t53, j'exécute. La nuit s'est achevée sans nouvel assaut ; l'ennemi ne s'est pas remontré au marché aux poissons ni aux Rues de la poterne. Aucune perte depuis minuit. Les hommes d'armes (1), 384, et (2), 206, de nouveau en ordre, tiennent ensemble les Rues de la poterne, face au marché aux poissons.",
+        "intention": "La garde de maison porte le grain à la rue d'Acier. Pour les casernes du Guet, je ne détache pas de compagnie des hommes d'armes, qui ne se coupent pas : c'est le train qui y porte lui-même le grain, puis rentre aux Cours. Les Rues de la poterne restent entières.",
+        "demande": "",
+        "ordres": [
+          "res-garde Distribuer du grain — J'exécute l'ordre d'Otto du t53 : la garde de maison, depuis la porte du Roi, porte du grain du train aux habitants de la rue d'Acier, au nom du roi. L'avant-garde du roi est à un jour : il faut la ville avec nous jusque-là.",
+          "res-train Distribuer du grain — J'exécute l'ordre d'Otto du t53, à ma façon : je ne peux détacher une compagnie des hommes d'armes sans emmener toute la troupe et dégarnir la poterne. C'est donc le train lui-même, qui porte le grain, qui va le distribuer aux casernes du Guet, au nom du roi, loin du front, puis rentre aux Cours."
+        ]
+      }
+    }
+  }
+}

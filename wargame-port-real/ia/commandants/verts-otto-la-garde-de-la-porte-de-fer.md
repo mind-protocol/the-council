@@ -1,19 +1,16 @@
-# Carnet — capitaine des Piquiers, garde de la porte de Fer
+# Carnet — ser Gwayne, garde de la porte de Fer (verts)
 
-## Mon plan
-- L'ordre d'Otto du t3 tient toujours : tenir la porte de Fer et son mur, porte fermée, aucune sortie.
-- t13, ordres directs : piques se-porter à 4405,1990 (derrière la porte, côté ville ; la vue les montrait encore à 4473, hors les murs) ; arbalètes tenir-rempart à 4415,2062 ; scorpions guetter-ciel sur la tour de la porte de Fer (4425,1992).
-- Le Guet est maintenant DÉTACHÉ (il ne figure plus dans mes forces). Je ne lui donne plus d'ordres.
-- J'abandonne ce plan sur ordre d'Otto. Si le Fer est attaqué : tenir et rendre compte.
+## Mon plan (t53, jour 5, aube ; tour de 2 h ; la nuit tombe au t60), selon l'ordre d'Otto du t17
+- Grain : servi au rempart du levant au t51-t52 (posture « distribue du grain » deux tours). L'ordre d'Otto du t51 est accompli. Les maçons reviennent aux Courtines (4250,1989).
+- Les Piquiers tiennent la porte. La batterie (11 traits) est au ciel. Les arbalétriers (12 traits) couvrent le mur sud. Les Manteaux d'or sont Devant la barbacane.
+- La porte ne s'ouvre à personne. Le mur ne se dégarnit pas.
+- LEÇON : `tirer-vue` est refusé aux arbalétriers (colonne). Ma vue ne donne pas les colères des quartiers. Laisser une troupe faire son geste au moins un tour entier.
 
 ## Ce que je crois de l'ennemi
-- Porte du Roi enfoncée (t9, douteux, vu il y a 6 h). L'effort noir vient de là.
-- Escadre de 10 nefs en panne dans la baie, gardée par Voleur-de-Moutons (t12, probable) : un débarquement au quai ou près du Fer reste possible.
-- Rien devant le Fer à terre (confiance moyenne).
+- Aube du jour 5 : éclaireurs (~300 m) et chevaliers (415 m) revus devant la porte de Fer, immobiles. Fumée-des-Mers sur la Néra en amont. Caraxès, Syrax et la flotte ne sont pas en vue. Selon Otto, l'ennemi a été repoussé sous le Donjon Rouge cette nuit.
 
 ## Ce que j'attends
-- Au t14 : vérifier que les piques sont dans les murs (x < 4440). Sinon, recommencer.
-- Les mouvements de l'escadre.
+- Un ordre d'Otto. L'avant-garde du roi (« à deux jours » au t42, donc vers le jour 5 ou 6).
 
-## Ce que je n'ai pas fait
-- Pas d'ordre de bataille ce tour : celui du t12 n'avait pas fait rentrer les piques, d'où les ordres directs. Aucune demande à Otto.
+## Pas fait
+- Aucune demande.

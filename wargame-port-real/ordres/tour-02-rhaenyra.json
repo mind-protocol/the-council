@@ -8,8 +8,8 @@
   "joueur": "rhaenyra",
   "joueur_nom": "Rhaenyra Targaryen",
   "camp": "noirs",
-  "rendu_par": "humain",
-  "rendu_le": "2026-12-08T14:21:45.500Z",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T22:03:40.336Z",
   "avertissements": [],
   "signaux": [],
   "plis": [],
@@ -17,82 +17,61 @@
     {
       "rang": 1,
       "unite": {
-        "id": "n2-eclaireurs-1",
-        "nom": "Éclaireurs à cheval (1)",
-        "type": "eclaireurs",
-        "categorie": "eclaireurs",
-        "commandant": "",
+        "id": "fumee-des-mers",
+        "nom": "Fumée-des-Mers",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Addam Velaryon",
         "position": {
-          "x": -706,
-          "y": 2660,
+          "x": 4200,
+          "y": -1400,
           "dans_les_murs": false,
           "secteur": {
-            "id": "plaine-couchant",
-            "nom": "La plaine du couchant"
+            "id": "rive-sud",
+            "nom": "La rive sud de la Néra"
           },
           "repere": {
-            "nom": "Le Pas-de-la-Rose",
-            "id": "pas-de-la-rose",
-            "distance_m": 519,
-            "distance_texte": "500 m",
-            "direction": "au nord-est"
+            "nom": "Le Bois-du-Roi, lisière du levant",
+            "id": "bois-du-roi-levant",
+            "distance_m": 126,
+            "distance_texte": "150 m",
+            "direction": "au nord"
           },
-          "texte": "La plaine du couchant — 500 m au nord-est de : Le Pas-de-la-Rose"
+          "texte": "La rive sud de la Néra — 150 m au nord de : Le Bois-du-Roi, lisière du levant"
         }
       },
       "verbe": {
-        "id": "autre",
-        "libelle": "Message au commandant",
-        "libre": true,
+        "id": "intimider",
+        "libelle": "intimider",
+        "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 1908,
-        "y": 654,
+        "x": 3384,
+        "y": 640,
         "dans_les_murs": true,
         "secteur": {
-          "id": "porte-roi",
-          "nom": "La porte du Roi"
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
         },
         "repere": {
-          "nom": "La porte du Roi",
-          "distance_m": 0,
-          "distance_texte": "0 m",
+          "nom": "La porte de la Gadoue",
+          "distance_m": 28,
+          "distance_texte": "30 m",
           "direction": null
         },
-        "texte": "La porte du Roi — La porte du Roi"
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
       },
       "cible": null,
       "axe": null,
       "formation": null,
-      "quand": "immédiatement",
-      "but": "Cette lettre remplace la précédente. Faites la ronde des portes hors les murs, de jour comme de nuit et sans vous arrêter : porte du Roi, porte du Lion, Vieille Porte, porte des Dragons, porte de Fer, puis le chemin inverse. Votre but : intercepter le roi, sa famille ou toute personne de rang qui fuirait la ville, et nous la ramener vivante au camp de la reine.",
-      "condition": "Si un groupe bien escorté sort, suivez-le de loin et prévenez aussitôt la reine. Si de la cavalerie sort en nombre, évitez-la et prévenez la bataille 1. Si un dragon descend sur vous, dispersez-vous à couvert. Sans nouvelles de moi, cette mission vaut jusqu'à l'aube du jour 3.",
+      "quand": "quand l'assaut du port arrive au pied de la porte de la Gadoue avec son bélier",
+      "but": "Faire baisser la tête aux défenseurs du rempart de la Gadoue par des passes basses SANS FLAMME, pour que le bélier et les sapeurs travaillent à la porte sans être tirés. Ni feu sur la porte, ni sur le Culpucier, ni sur le quai : je veux le quartier intact.",
+      "condition": "Si une batterie de scorpions tire juste ou si un dragon ennemi paraît, monter haut hors de portée et se reposer sur la rive sud ; ne jamais engager Vhagar seul. Si l'assaut n'a pas débarqué avant la nuit noire, rester posé sur la rive sud.",
       "suite": null,
-      "arret": "Ne passez jamais à moins de 350 m d'un mur : il y a des scorpions à la porte des Dragons. N'attaquez pas une troupe en armes. Ne faites aucun mal aux personnes royales, et ne pillez pas les faubourgs.",
+      "arret": "",
       "roles": "",
-      "message": {
-        "mission": "Cette lettre remplace la précédente. Faites la ronde des portes hors les murs, de jour comme de nuit et sans vous arrêter : porte du Roi, porte du Lion, Vieille Porte, porte des Dragons, porte de Fer, puis le chemin inverse. Votre but : intercepter le roi, sa famille ou toute personne de rang qui fuirait la ville, et nous la ramener vivante au camp de la reine.",
-        "limite": "Ne passez jamais à moins de 350 m d'un mur : il y a des scorpions à la porte des Dragons. N'attaquez pas une troupe en armes. Ne faites aucun mal aux personnes royales, et ne pillez pas les faubourgs.",
-        "imprevu": "Si un groupe bien escorté sort, suivez-le de loin et prévenez aussitôt la reine. Si de la cavalerie sort en nombre, évitez-la et prévenez la bataille 1. Si un dragon descend sur vous, dispersez-vous à couvert. Sans nouvelles de moi, cette mission vaut jusqu'à l'aube du jour 3.",
-        "compte_rendu": "Un mot à chaque passage devant la porte du Roi. Aussitôt, si vous voyez une personne de rang ou une sortie."
-      },
-      "bataille": {
-        "id": "rhaenyra-bataille-3",
-        "nom": "Bataille 3",
-        "chef": "le capitaine des Éclaireurs à cheval",
-        "membres": [
-          {
-            "id": "n2-eclaireurs-1",
-            "nom": "Éclaireurs à cheval (1)"
-          },
-          {
-            "id": "n2-eclaireurs-2",
-            "nom": "Éclaireurs à cheval (2)"
-          }
-        ],
-        "detachees": []
-      },
+      "bataille": null,
       "reorganisation": null,
       "transmission": null,
       "porte_ordre": null
@@ -100,114 +79,124 @@
     {
       "rang": 2,
       "unite": {
-        "id": "n2-hommes-d-armes-1",
-        "nom": "Hommes d'armes (1)",
-        "type": "hommes-d-armes",
-        "categorie": "colonne",
-        "commandant": "",
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Rhaenyra Targaryen",
         "position": {
-          "x": -484,
-          "y": 1883,
+          "x": 500,
+          "y": 1900,
           "dans_les_murs": false,
           "secteur": {
             "id": "plaine-couchant",
             "nom": "La plaine du couchant"
           },
           "repere": {
-            "nom": "La futaie de la Crête",
-            "id": "futaie-crete",
-            "distance_m": 184,
-            "distance_texte": "200 m",
-            "direction": "au nord"
+            "nom": "La porte des Dieux",
+            "distance_m": 574,
+            "distance_texte": "550 m",
+            "direction": "à l'ouest"
           },
-          "texte": "La plaine du couchant — 200 m au nord de : La futaie de la Crête"
+          "texte": "La plaine du couchant — 550 m à l'ouest de : La porte des Dieux"
         }
       },
       "verbe": {
-        "id": "autre",
-        "libelle": "Message au commandant",
-        "libre": true,
+        "id": "se-poser",
+        "libelle": "se-poser",
+        "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 1908,
-        "y": 654,
-        "dans_les_murs": true,
+        "x": 500,
+        "y": 1900,
+        "dans_les_murs": false,
         "secteur": {
-          "id": "porte-roi",
-          "nom": "La porte du Roi"
+          "id": "plaine-couchant",
+          "nom": "La plaine du couchant"
         },
         "repere": {
-          "nom": "La porte du Roi",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
+          "nom": "La porte des Dieux",
+          "distance_m": 574,
+          "distance_texte": "550 m",
+          "direction": "à l'ouest"
         },
-        "texte": "La porte du Roi — La porte du Roi"
+        "texte": "La plaine du couchant — 550 m à l'ouest de : La porte des Dieux"
       },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "Cette lettre remplace toutes les précédentes. Ouvrez la porte du Roi au bélier et au trébuchet. Elle est plus faible qu'elle n'en a l'air : nous le savons, pas l'ennemi. Gardez vos hommes d'armes (3) en réserve. Dès que la porte est ouverte, poussez sans attendre vers les rues de la poterne, au pied du Donjon Rouge. Une poterne oubliée s'y trouve, que l'ennemi ne connaît pas et ne garde pas : entrez par là et prenez le Donjon. Le roi et sa famille doivent être pris vivants. Vos septons suivent en retrait et tournent contre les Verts la colère de chaque quartier que vous traversez.",
-      "condition": "Si vous êtes en route vers la Vieille Porte, revenez sur la porte du Roi. Si la porte tient encore au soir, montez le trébuchet hors de portée d'arc et attaquez à l'aube du jour 2. Si vous trouvez la poterne gardée, tenez les rues autour d'elle et prévenez-moi, sans forcer.",
+      "but": "La reine reste posée au camp du couchant, gardée par les chevaliers et les mercenaires, prête à reprendre l'air si un dragon ennemi paraît.",
+      "condition": "Reprendre l'air si un dragon ennemi paraît ou si une troupe ennemie approche à moins de 800 m.",
       "suite": null,
-      "arret": "Pas de feu, pas de pillage, aucune violence contre les habitants. La poterne ne laisse passer que 50 hommes par heure, à pied et sans engin : n'y entassez pas la bataille dans la rue. Ne laissez personne voir d'où vous sortez avant d'être en nombre derrière. Si vous perdez le quart de vos hommes, cessez l'assaut.",
+      "arret": "",
       "roles": "",
-      "message": {
-        "mission": "Cette lettre remplace toutes les précédentes. Ouvrez la porte du Roi au bélier et au trébuchet. Elle est plus faible qu'elle n'en a l'air : nous le savons, pas l'ennemi. Gardez vos hommes d'armes (3) en réserve. Dès que la porte est ouverte, poussez sans attendre vers les rues de la poterne, au pied du Donjon Rouge. Une poterne oubliée s'y trouve, que l'ennemi ne connaît pas et ne garde pas : entrez par là et prenez le Donjon. Le roi et sa famille doivent être pris vivants. Vos septons suivent en retrait et tournent contre les Verts la colère de chaque quartier que vous traversez.",
-        "limite": "Pas de feu, pas de pillage, aucune violence contre les habitants. La poterne ne laisse passer que 50 hommes par heure, à pied et sans engin : n'y entassez pas la bataille dans la rue. Ne laissez personne voir d'où vous sortez avant d'être en nombre derrière. Si vous perdez le quart de vos hommes, cessez l'assaut.",
-        "imprevu": "Si vous êtes en route vers la Vieille Porte, revenez sur la porte du Roi. Si la porte tient encore au soir, montez le trébuchet hors de portée d'arc et attaquez à l'aube du jour 2. Si vous trouvez la poterne gardée, tenez les rues autour d'elle et prévenez-moi, sans forcer.",
-        "compte_rendu": "Un rapport dès que la porte cède, un autre dès que vous êtes aux rues de la poterne, et un à l'aube du jour 2 quoi qu'il arrive."
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "reseau-mysaria",
+        "nom": "Les gens de Mysaria",
+        "type": "reseau",
+        "categorie": "agents",
+        "commandant": "Mysaria, le Ver blanc",
+        "position": {
+          "x": 2900,
+          "y": 1000,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "culpucier",
+            "nom": "Le Culpucier"
+          },
+          "repere": {
+            "nom": "La fourche des Meuniers",
+            "id": "fourche-meuniers",
+            "distance_m": 256,
+            "distance_texte": "250 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Culpucier — 250 m au sud-ouest de : La fourche des Meuniers"
+        }
       },
-      "bataille": {
-        "id": "rhaenyra-bataille-1",
-        "nom": "Bataille 1",
-        "chef": "le capitaine des Hommes d'armes",
-        "membres": [
-          {
-            "id": "n2-hommes-d-armes-1",
-            "nom": "Hommes d'armes (1)"
-          },
-          {
-            "id": "n2-levees-2",
-            "nom": "Levées (2)"
-          },
-          {
-            "id": "n2-hommes-d-armes-2",
-            "nom": "Hommes d'armes (2)"
-          },
-          {
-            "id": "n2-archers-2",
-            "nom": "Archers (2)"
-          },
-          {
-            "id": "n2-archers-1",
-            "nom": "Archers (1)"
-          },
-          {
-            "id": "n2-hommes-d-armes-3",
-            "nom": "Hommes d'armes (3)"
-          },
-          {
-            "id": "n2-trebuchet-1",
-            "nom": "Trébuchet"
-          },
-          {
-            "id": "n2-train-1",
-            "nom": "Train de bagages"
-          },
-          {
-            "id": "n2-levees-1",
-            "nom": "Levées (1)"
-          },
-          {
-            "id": "n2-septons-3",
-            "nom": "Septons et prêcheurs (3)"
-          }
-        ],
-        "detachees": []
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "reconnaitre",
+        "libre": false,
+        "lourd": false
       },
+      "lieu": {
+        "x": 3358,
+        "y": 1137,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 75,
+          "distance_texte": "70 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Le boyau",
+        "chateau": "boyau"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès réception",
+      "but": "Vérifier sans être vus que le boyau est libre et ignoré du château, compter la garde de la porte de la Gadoue côté ville, et préparer des guides pour mener cinquante hommes de la Gadoue au boyau par le Culpucier.",
+      "condition": "Ne jamais se découvrir ; si le passage est gardé, me le faire savoir et chercher une autre entrée.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
       "reorganisation": null,
       "transmission": null,
       "porte_ordre": null

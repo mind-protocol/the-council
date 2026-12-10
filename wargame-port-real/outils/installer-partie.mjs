@@ -119,7 +119,9 @@ if (compositions) {
 }
 // qui tient quel siège, et le mode : on garde ce que la partie précédente avait réglé
 const avant = fs.existsSync(path.join(RACINE, 'partie.json')) ? lire('partie.json') : null;
-const tenu = (siege, defaut) => avant?.sieges?.[siege]?.tenu_par || defaut;
+// partie choisie « en spectateur » (serveur.mjs, prendreLaTribune) : tous les souverains sont à l'IA, y compris un siège absent pendant la composition
+// (Daemon), qui sinon reviendrait « humain », sans une troupe, et bloquerait le tour.
+const tenu = (siege, defaut) => (avant?.composition?.choix?.spectateur ? 'ia' : avant?.sieges?.[siege]?.tenu_par || defaut);
 // Daemon tenu par l'IA dans un camp qui commande par cavaliers : il n'a plus de siège. Un lieutenant y ferait double
 // emploi avec les commandants de bataille. Ses troupes et Caraxès passent à la reine ; les commandants sont joués par
 // le siège « capitaines_noirs », que la table pose d'elle-même dès que le camp est rangé en batailles (outils/souverain-ia.mjs).
@@ -153,7 +155,9 @@ ecrire('partie.json', {
       ? { capitaines: { nom: 'Les capitaines des Noirs', role: "Les commandants de bataille des deux souverains, joués par l'IA : chacun ne sait que ce que sa bataille voit", camp: 'noirs', couleur: '#6b5a4a', tenu_par: 'ia', etat_major: 'rhaenyra' } } : {}),
     [SIEGE_VERT]: { nom: 'Ser Otto Hightower', role: 'La Main du roi : le Guet, le Donjon Rouge, toute la défense', camp: 'verts', couleur: '#2f6b45', tenu_par: tenu(SIEGE_VERT, 'ia'), chef: { x: 3450, y: 1230, lieu: 'la tour de la Main, au Donjon Rouge' } },
   },
-  ...(compositions ? { composition: { ouverte: false, veille, installee_le: new Date().toISOString() } } : {}),
+  ...(compositions ? { composition: { ouverte: false, veille, installee_le: new Date().toISOString(), ...(avant?.composition?.choix?.spectateur ? { spectateur: true } : {}) } } : {}),
+  // la partie choisie « en spectateur » à l'écran de sélection reste tout en IA une fois installée (serveur.mjs, prendreLaTribune)
+  ...(compositions && avant?.composition?.choix?.spectateur ? { auto: { jusqu: 9999, depuis: avant.auto?.depuis || new Date().toISOString() } } : {}),
 }, tout);
 
 // ------------------------------------------------------- la ville : vérité
@@ -229,6 +233,15 @@ const entete = (camp) => `Ce que le camp des ${camp} voit et sait. Écrit au dé
 ecrire('etat/vue-noirs.json', { _lisez_moi: entete('Noirs'), camp: 'noirs', tour: 1, situation: noirs.situation, ...(soutiens.noirs.length ? { soutiens: soutiens.noirs } : {}), forces: pionsNoirs.map(force1), observations: obsDesNoirs });
 ecrire('etat/vue-verts.json', { _lisez_moi: entete('Verts'), camp: 'verts', tour: 1, situation: verts.situation, ...(soutiens.verts.length ? { soutiens: soutiens.verts } : {}), forces: pionsVerts.map(force1), observations: obsDesVerts });
 
+// LE CHÂTEAU À NEUF. Le plan du château (donnees/donjon.json) porte aussi l'état de ses lieux — porte enfoncée, murée,
+// sapée, en brèche — que l'arbitre et outils/chateau.mjs y écrivent pendant la partie. Une partie neuve part d'un château
+// intact : on efface ces champs avant que les atouts ne posent les leurs.
+if (force) try {
+  const relPlan = lire('echelles/ville.json').fichiers?.chateau || 'donnees/donjon.json', plan = lire(relPlan);
+  let n = 0;
+  for (const l of plan.lieux || []) for (const k of ['etat', 'points_battus', 'sapee', 'breche']) if (l[k] !== undefined) { delete l[k]; n++; }
+  if (n) { fs.writeFileSync(path.join(RACINE, relPlan), JSON.stringify(plan, null, 2) + '\n'); console.log(`  château remis à neuf : ${n} marque(s) de la partie précédente effacée(s)`); }
+} catch (e) { console.log(`  château non remis à neuf : ${String(e.message || e).split('\n')[0]}`); }
 // Les tirages secrets du livret (loyautés, Vhagar, trésor, vent) : rangés dans la vérité, jamais affichés.
 if (fs.existsSync(path.join(RACINE, 'outils', 'tirages.mjs')))
   execFileSync(process.execPath, [path.join(RACINE, 'outils', 'tirages.mjs')], { stdio: 'inherit' });

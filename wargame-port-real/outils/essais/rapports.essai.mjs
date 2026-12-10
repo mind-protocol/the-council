@@ -67,11 +67,13 @@ assert.equal(deuxLignes('a\n\nb\nc').split('\n').length, 2, 'deux lignes au plus
 assert.equal(tourDeRemise({ sens: 'rapport', part: 5, arrive: 5 }), 6, 'un rapport ne parle pas avant que le commandant ait écrit');
 assert.equal(tourDeRemise({ sens: 'ordre', part: 5, arrive: 5, retour: 6 }), 6);
 
-// --- tour A : premières vues. Chaque bataille livre son état sans cavalier (premier rapport), personne ne parle encore.
+// --- tour A : premières vues. Chaque bataille livre son état d'ouverture ET son cavalier part ; personne ne parle encore.
 const A = tour;
 vues();
 assert.deepEqual(vueNoirs().cavaliers.rapports, [], 'aucune bulle au premier calcul');
 assert.equal(vueNoirs().cavaliers.attendus.des_batailles.length, 3);
+assert.equal(courses().filter((c) => c.sens === 'rapport' && c.part === A).length, 3, 'dès l\'ouverture, un cavalier part de chaque bataille');
+assert.equal(lire(t('etat/batailles/vue-noirs-vieille.json')).rapport.part, true, 'dès l\'ouverture, le commandant sait que son cavalier attend son texte');
 
 // --- tour A+1 : la reine envoie deux cavaliers ; les commandants, eux, n'ont rien écrit (leur cavalier part à la fin du tour)
 tourSuivant();
@@ -123,7 +125,7 @@ const cav = vueNoirs().cavaliers, bulles = cav.rapports;
 const bulle = (f) => bulles.find(f);
 
 // 1. un rapport complet, en deux voix, daté
-const complet = bulle((x) => x.genre === 'rapport' && x.bataille === 'vieille');
+const complet = bulle((x) => x.genre === 'rapport' && x.bataille === 'vieille' && x.commandant);      // le cavalier de l'ouverture est arrivé avant, sans texte : personne n'avait écrit
 assert.ok(complet, 'le rapport de la porte Vieille est remis');
 assert.equal(complet.commandant.texte, COMPLET.texte);
 assert.equal(complet.commandant.intention, COMPLET.intention);

@@ -1,0 +1,531 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 45,
+  "phase": "assaut",
+  "moment": "Cinquième jour, la nuit — première heure de la nuit — accalmie de deux heures",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T20:12:06.144Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [
+    {
+      "texte": "Rhaenyra, reine, à ser Otto Hightower. La Herse est tombée et mes hommes entrent cette nuit. Rendez le Donjon Rouge à mon premier capitaine qui se présente : la garnison et vous-même aurez la vie sauve, vos armes laissées, et passage libre par la porte des Dieux. Le trésor reste sur place, inventorié devant vos gens. Je n'accorde ni trêve ni délai : je n'arrête rien tant qu'une porte du château n'est pas ouverte à mes hommes."
+    }
+  ],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "fer-hda-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3841,
+          "y": 1242,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 49,
+            "distance_texte": "50 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Donjon Rouge — 50 m au sud-est de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3589,
+        "y": 1259,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 161,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "La Herse est tombée : voici le signal que je vous avais promis, il est donné. Entrez cette nuit, avant que la garnison ne barre la brèche, car dans le noir le tir du parapet porte mal. Les hommes d'armes (2) et la garde jurée passent la Herse et prennent Les cours, puis la Seconde porte, puis la Grande cour. Les hommes d'armes (1) gardent Devant la barbacane et l'entrée de la Voûte jusqu'à ce que la première troupe du renfort les relève ; ensuite ils suivent dans Les cours avec le bélier et les mantelets pour la Seconde porte et le Pont-levis de Maegor. Les sapeurs suivent à l'abri. Le but est de prendre ser Otto, qu'on dit à la Tour de la Main, et le trésor, vivants et entiers.",
+      "condition": "Si la garnison parlemente ou ouvre une porte : recevez-la, désarmez-la, et envoyez-moi un cavalier aussitôt. Si les chevaliers reviennent sur Devant la barbacane avant la relève : les hommes d'armes (1) tiennent l'entrée de la Voûte, et ceux qui sont entrés tiennent Les cours sans revenir. Si Vhagar se lève : tout le monde à couvert sous les murs et dans la Salle des assommoirs, puis on reprend. Si quelqu'un, une litière ou des coffres sortent par la Poterne de l'ouest ou par un passage : poursuivez avec cinquante hommes et prévenez-moi.",
+      "suite": null,
+      "arret": "Pas de feu, pas de pillage. Tout homme qui pose les armes est désarmé et gardé vivant. La garde jurée garde le trésor dès qu'on le trouve. Ne sortez pas du château vers le marché aux poissons ni vers le Crochet. Devant la barbacane n'est jamais laissée vide derrière vous.",
+      "roles": "",
+      "message": {
+        "mission": "La Herse est tombée : voici le signal que je vous avais promis, il est donné. Entrez cette nuit, avant que la garnison ne barre la brèche, car dans le noir le tir du parapet porte mal. Les hommes d'armes (2) et la garde jurée passent la Herse et prennent Les cours, puis la Seconde porte, puis la Grande cour. Les hommes d'armes (1) gardent Devant la barbacane et l'entrée de la Voûte jusqu'à ce que la première troupe du renfort les relève ; ensuite ils suivent dans Les cours avec le bélier et les mantelets pour la Seconde porte et le Pont-levis de Maegor. Les sapeurs suivent à l'abri. Le but est de prendre ser Otto, qu'on dit à la Tour de la Main, et le trésor, vivants et entiers.",
+        "limite": "Pas de feu, pas de pillage. Tout homme qui pose les armes est désarmé et gardé vivant. La garde jurée garde le trésor dès qu'on le trouve. Ne sortez pas du château vers le marché aux poissons ni vers le Crochet. Devant la barbacane n'est jamais laissée vide derrière vous.",
+        "imprevu": "Si la garnison parlemente ou ouvre une porte : recevez-la, désarmez-la, et envoyez-moi un cavalier aussitôt. Si les chevaliers reviennent sur Devant la barbacane avant la relève : les hommes d'armes (1) tiennent l'entrée de la Voûte, et ceux qui sont entrés tiennent Les cours sans revenir. Si Vhagar se lève : tout le monde à couvert sous les murs et dans la Salle des assommoirs, puis on reprend. Si quelqu'un, une litière ou des coffres sortent par la Poterne de l'ouest ou par un passage : poursuivez avec cinquante hommes et prévenez-moi.",
+        "compte_rendu": "Un cavalier à la porte de Fer à la fin du tour : jusqu'où vous êtes entrés, qui tient Les cours et la Seconde porte, ce que vous avez devant vous, où sont les chevaliers, et tout ce que vous savez d'Otto et du trésor."
+      },
+      "bataille": {
+        "id": "rhaenyra-la-colonne-de-fer",
+        "nom": "La colonne de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "fer-hda-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "fer-hda-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "fer-jures",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "fer-sapeurs",
+            "nom": "Sapeurs"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "fer-merc",
+            "nom": "Mercenaires"
+          },
+          {
+            "id": "fer-arb",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "fer-train-1",
+            "nom": "Train de bagages (1)"
+          },
+          {
+            "id": "fer-train-2",
+            "nom": "Train de bagages (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "renfort-hda-1",
+        "nom": "Hommes d'armes du renfort (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 4235,
+          "y": 2027,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "Le carrefour des Dix-Tavernes",
+            "id": "carrefour-dix-tavernes",
+            "distance_m": 60,
+            "distance_texte": "60 m",
+            "direction": "au nord"
+          },
+          "texte": "La porte de Fer — 60 m au nord de : Le carrefour des Dix-Tavernes"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3841,
+        "y": 1242,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 49,
+          "distance_texte": "50 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le Donjon Rouge — 50 m au sud-est de : Le sommet d'Aegon"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "La première troupe (400, fraîche) part cette heure de la porte de Fer et monte par le quartier de la mer jusqu'à Devant la barbacane. Elle y relève les hommes d'armes (1) de la colonne de Fer à l'entrée de la Voûte et tient Devant la barbacane et le Pied des échelles, piques devant, face aux chevaliers verts. C'est elle qui garde le dos de la colonne pendant que celle-ci entre au château par la Herse tombée. La deuxième et la troisième troupe gardent les routes des deux portes du nord, comme dans ma dernière lettre.",
+      "condition": "Si les chevaliers chargent en route : halte, piques devant, puis reprendre la marche. Si les chevaliers sont partis : tenez Devant la barbacane et le Pied des échelles, liés à la colonne. Si Vhagar se lève : à couvert dans les maisons du quartier de la mer, puis reprendre. Si l'ost paraît au nord : la deuxième et la troisième décrochent en ordre sur Rosby.",
+      "suite": null,
+      "arret": "Pas d'entrée au château ni au marché aux poissons. Pas de poursuite au-delà du Pied des échelles. Pas de feu, pas de pillage. Les chevaliers qui se rendent sont désarmés et gardés vivants, chevaux pris. Deuxième et troisième troupe : pas de bataille en plaine contre plus fort.",
+      "roles": "",
+      "message": {
+        "mission": "La première troupe (400, fraîche) part cette heure de la porte de Fer et monte par le quartier de la mer jusqu'à Devant la barbacane. Elle y relève les hommes d'armes (1) de la colonne de Fer à l'entrée de la Voûte et tient Devant la barbacane et le Pied des échelles, piques devant, face aux chevaliers verts. C'est elle qui garde le dos de la colonne pendant que celle-ci entre au château par la Herse tombée. La deuxième et la troisième troupe gardent les routes des deux portes du nord, comme dans ma dernière lettre.",
+        "limite": "Pas d'entrée au château ni au marché aux poissons. Pas de poursuite au-delà du Pied des échelles. Pas de feu, pas de pillage. Les chevaliers qui se rendent sont désarmés et gardés vivants, chevaux pris. Deuxième et troisième troupe : pas de bataille en plaine contre plus fort.",
+        "imprevu": "Si les chevaliers chargent en route : halte, piques devant, puis reprendre la marche. Si les chevaliers sont partis : tenez Devant la barbacane et le Pied des échelles, liés à la colonne. Si Vhagar se lève : à couvert dans les maisons du quartier de la mer, puis reprendre. Si l'ost paraît au nord : la deuxième et la troisième décrochent en ordre sur Rosby.",
+        "compte_rendu": "Un cavalier à la porte de Fer quand la première troupe tient Devant la barbacane : ce qu'elle a devant elle, et où sont les chevaliers verts."
+      },
+      "bataille": {
+        "id": "rhaenyra-le-renfort-du-nord",
+        "nom": "Le renfort du nord",
+        "chef": "le capitaine des Hommes d'armes du renfort",
+        "membres": [
+          {
+            "id": "renfort-hda-1",
+            "nom": "Hommes d'armes du renfort (1)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "renfort-hda-2",
+            "nom": "Hommes d'armes du renfort (2)"
+          },
+          {
+            "id": "renfort-hda-3",
+            "nom": "Hommes d'armes du renfort (3)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "fumee-des-mers",
+        "nom": "Fumée-des-Mers",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Addam Velaryon",
+        "position": {
+          "x": 4322,
+          "y": 2200,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La fourche des Courtines",
+            "id": "fourche-courtines",
+            "distance_m": 220,
+            "distance_texte": "200 m",
+            "direction": "au nord"
+          },
+          "texte": "La porte de Fer — 200 m au nord de : La fourche des Courtines"
+        }
+      },
+      "verbe": {
+        "id": "couvrir",
+        "libelle": "couvrir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3841,
+        "y": 1242,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 49,
+          "distance_texte": "50 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le Donjon Rouge — Devant la barbacane",
+        "chateau": "devant-barbacane"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Couvrir de haut l'entrée de la colonne de Fer par la Herse et la marche du renfort par le quartier de la mer : guetter Vhagar au marché aux poissons et les chevaliers verts au Pied des échelles. Aucune flamme dans la ville ni au château.",
+      "condition": "Si Vhagar se lève, ne pas l'engager seul : revenir au-dessus de la porte de Fer près de Syrax et de Caraxès. Se poser derrière le rempart de la porte de Fer à la fin du tour.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 4300,
+          "y": 2150,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La fourche des Courtines",
+            "id": "fourche-courtines",
+            "distance_m": 175,
+            "distance_texte": "150 m",
+            "direction": "au nord"
+          },
+          "texte": "La porte de Fer — 150 m au nord de : La fourche des Courtines"
+        }
+      },
+      "verbe": {
+        "id": "se-poser",
+        "libelle": "se-poser",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4300,
+        "y": 2150,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La fourche des Courtines",
+          "id": "fourche-courtines",
+          "distance_m": 175,
+          "distance_texte": "150 m",
+          "direction": "au nord"
+        },
+        "texte": "La porte de Fer — 150 m au nord de : La fourche des Courtines"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Caraxès est las : rester posé derrière le rempart de la porte de Fer, près de Syrax, et reprendre souffle cette nuit pour être prêt contre Vhagar au jour.",
+      "condition": "Ne se lever que si Vhagar vient sur la porte de Fer.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Rhaenyra Targaryen",
+        "position": {
+          "x": 4277,
+          "y": 2193,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La fourche des Courtines",
+            "id": "fourche-courtines",
+            "distance_m": 223,
+            "distance_texte": "200 m",
+            "direction": "au nord"
+          },
+          "texte": "La porte de Fer — 200 m au nord de : La fourche des Courtines"
+        }
+      },
+      "verbe": {
+        "id": "se-poser",
+        "libelle": "se-poser",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4277,
+        "y": 2193,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La fourche des Courtines",
+          "id": "fourche-courtines",
+          "distance_m": 223,
+          "distance_texte": "200 m",
+          "direction": "au nord"
+        },
+        "texte": "La porte de Fer — 200 m au nord de : La fourche des Courtines"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "La reine reste posée derrière le rempart de la porte de Fer, à portée de voix du renfort et de ses cavaliers, hors de portée des scorpions du château.",
+      "condition": "Si Vhagar vient sur la porte de Fer, se lever avec Caraxès.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "reseau-mysaria",
+        "nom": "Les gens de Mysaria",
+        "type": "reseau",
+        "categorie": "agents",
+        "commandant": "Mysaria, le Ver blanc",
+        "position": {
+          "x": 3320,
+          "y": 1330,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le coude de la Geôle",
+            "id": "coude-geole",
+            "distance_m": 80,
+            "distance_texte": "80 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Crochet — 80 m à l'ouest de : Le coude de la Geôle"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "reconnaitre",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3379,
+        "y": 1230,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 38,
+          "distance_texte": "40 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Poterne de l'ouest",
+        "chateau": "poterne"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Guetter toute la nuit la Poterne de l'ouest et les Rues de la poterne : voir si ser Otto, des coffres ou une escorte quittent le château par l'ouest pendant que mes hommes entrent par la Herse, et me le faire savoir à l'instant.",
+      "condition": "Rester caché ; ne jamais combattre.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "septons-1",
+        "nom": "Septons et prêcheurs",
+        "type": "septons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4440,
+          "y": 1992,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "proclamer",
+        "libelle": "proclamer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4100,
+        "y": 1500,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "quartier-mer",
+          "nom": "Le quartier de la mer"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 357,
+          "distance_texte": "350 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le quartier de la mer — 350 m au nord-est de : Le sommet d'Aegon"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Gagner le quartier de la mer, que nous tenons seuls et où la colère est à 2 contre nous : prêcher que la reine paie ce qu'elle prend, n'a jamais brûlé la ville, et que la guerre finit cette nuit au château.",
+      "condition": "Si des troupes vertes entrent dans le quartier, revenir à la porte de Fer.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "tour": 53,
+  "dernier": "f79e7f0acbd45d8c09d7df7569b1864c927db8e7",
+  "a_message": false,
+  "rendus": {
+    "f79e7f0acbd45d8c09d7df7569b1864c927db8e7": {
+      "ordres": [
+        {
+          "bataille": "rhaenyra-l-escadre",
+          "verbe": {
+            "id": "bloquer-rade",
+            "libelle": "Bloquer la rade",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3700,
+            "y": 250
+          },
+          "quand": "immédiatement",
+          "but": "Je tiens la mission de vive voix de la reine, reçue au tour 4 et jamais levée : la Néra et la baie restent fermées pendant les deux heures de ce tour, rien ne sort de Port-Réal par l'eau.",
+          "roles": "Les galères tiennent le port en travers, éperons en avant. L'amirale, les cogues et les chalands se tiennent derrière elles, hors de tout tir ; les chalands restent prêts pour un capitaine de l'assaut qui les demanderait. Les scorpions et les barques gardent leurs ordres propres.",
+          "suite": {
+            "texte": "À chacune des deux heures : si une nef ou une barque fuit, les galères la prennent à l'éperon et prennent vivantes les personnes à bord. Si l'assaut doit rembarquer, les cogues et les chalands vont au quai d'amont. Sinon, on tient."
+          },
+          "arret": "Aucun feu sur les quais ni sur la ville. Toute la flotte reste à plus de 350 m du Donjon Rouge et de ses deux batteries de scorpions, l'une de quatre engins vers 3523,1067, l'autre de trois vers 3524,1112. Si un dragon ennemi attaque, les scorpions se groupent sur lui et le reste s'écarte vers l'aval.",
+          "condition": "Les mêmes places aux deux heures du tour, sauf pour prendre un fuyard ou rembarquer les nôtres."
+        },
+        {
+          "unite": "fl-scorpions",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3600,
+            "y": 300
+          },
+          "quand": "immédiatement",
+          "but": "Je tiens l'ordre de la reine : les deux nefs à scorpions restent groupées à moins de 200 m du quai d'amont pour la couvrir, elle et l'assaut, contre un dragon.",
+          "condition": "Elles tirent sur tout dragon ennemi qui passe à 350 m. Elles ne tirent pas sur la ville. Même poste aux deux heures du tour."
+        },
+        {
+          "unite": "fl-barques",
+          "verbe": {
+            "id": "surveiller-route",
+            "libelle": "Surveiller le fleuve",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3320,
+            "y": 280
+          },
+          "quand": "immédiatement",
+          "but": "Je tiens l'ordre de la reine. Les barques restent devant la grève de la Gadoue : elles regardent le mur du fleuve, de la Gadoue au Donjon, pour dire quels pans sont tenus ou vides, et guettent toute embarcation mise à l'eau sous le mur.",
+          "condition": "Elles restent à plus de 350 m du Donjon Rouge et de ses batteries. Si on leur tire dessus, elles reculent vers les cales du chantier (2950,200) et y reprennent le guet. Même poste aux deux heures du tour."
+        }
+      ],
+      "rapport": {
+        "texte": "Ma reine, le jour se lève. Rien sur l'eau : aucune nef, aucune barque, aucune fuite de toute la nuit. La flotte est entière et fraîche. Ce que les barques voient à l'aube : le Donjon se garnit côté fleuve. La batterie de trois scorpions, perdue depuis deux jours, a reparu sur le rempart du Donjon (vers 3524,1112), à côté de celle de quatre engins (vers 3523,1067). Le Donjon a donc deux batteries, sept scorpions, tournés vers le fleuve. Les arbalétriers du marché aux poissons, environ 140, ont quitté le rempart et sont en garde derrière lui. Environ 200 hommes du guet et des seaux tiennent toujours le rempart du Donjon. Environ 200 hommes d'armes marchent au Crochet (vers 3306,1274), au pied du Donjon. Le rempart de la Gadoue reste vide. Aucun ennemi n'est à moins de 700 m de mes nefs.",
+        "intention": "Je tiens le blocus, à plus de 350 m des deux batteries du Donjon. Mes deux nefs à scorpions restent devant le quai d'amont. Les barques continuent de regarder le mur.",
+        "demande": "",
+        "ordres": [
+          "toute la bataille Bloquer la rade — Je tiens la mission de vive voix de la reine, reçue au tour 4 et jamais levée : la Néra et la baie restent fermées pendant les deux heures de ce tour, rien ne sort de Port-Réal par l'eau.",
+          "fl-scorpions Tenir — Je tiens l'ordre de la reine : les deux nefs à scorpions restent groupées à moins de 200 m du quai d'amont pour la couvrir, elle et l'assaut, contre un dragon.",
+          "fl-barques Surveiller le fleuve — Je tiens l'ordre de la reine. Les barques restent devant la grève de la Gadoue : elles regardent le mur du fleuve, de la Gadoue au Donjon, pour dire quels pans sont tenus ou vides, et guettent toute embarcation mise à l'eau sous le mur."
+        ]
+      }
+    }
+  }
+}

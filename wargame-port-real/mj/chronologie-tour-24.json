@@ -1,0 +1,585 @@
+{
+  "tour": 24,
+  "heures": 1,
+  "moment": {
+    "jour": 3,
+    "heure": 2,
+    "heures": 1
+  },
+  "cav": {
+    "voix": 0,
+    "ce_tour": 1,
+    "plus_tard": 0,
+    "pas": 0,
+    "arrives": 0,
+    "recentres": 3,
+    "consignes": 6
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "porte-dragons"
+      ],
+      "pions": [
+        "dra-archers",
+        "n-hda"
+      ],
+      "motifs": [
+        "Archers : Tirer sur une troupe"
+      ],
+      "tireur": "dra-archers",
+      "cible": "n-hda"
+    },
+    {
+      "minute": 25,
+      "type": "dragon",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "caraxes"
+      ],
+      "motifs": [
+        "Caraxès : intimider"
+      ],
+      "dragon": "caraxes",
+      "verbe": "intimider",
+      "cible": null,
+      "vise": "marche-poissons",
+      "attend": false,
+      "point": [
+        3523,
+        1067
+      ]
+    },
+    {
+      "minute": 25,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "dj-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-2"
+      ],
+      "motifs": [
+        "Caraxès agit sur ce quartier dès la minute 25, et l'ordre de Arbalétriers (1), Batterie de scorpions (5), Hommes d'armes (2) parle des dragons (« Si un dragon brûle la barricade, à couvert dans les maisons, puis la reprendre. » ; « Au passage d'un dragon, à couvert sous la pierre. »…) : la clause joue-t-elle (repli, mise à couvert) ? Elle ne joue qu'APRÈS cette passe : les pertes de ce feu-ci sont subies d'abord"
+      ],
+      "asynchrone": true,
+      "clause": true,
+      "apres_passe": true,
+      "feu": true
+    }
+  ],
+  "faces": [
+    {
+      "minute": 0,
+      "pion": "dra-piques",
+      "secteur": "porte-dragons",
+      "avec": [
+        "n-hda",
+        "n-piques"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 4,
+      "pion": "fl-jures-1",
+      "secteur": "marche-poissons",
+      "avec": [
+        "dj-arbaletriers",
+        "gad-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 5,
+      "pion": "fl-arbal",
+      "secteur": "marche-poissons",
+      "avec": [
+        "dj-arbaletriers",
+        "gad-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 6,
+      "pion": "fl-cj-1",
+      "secteur": "marche-poissons",
+      "avec": [
+        "dj-arbaletriers",
+        "gad-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 7,
+      "pion": "fl-hda-2",
+      "secteur": "marche-poissons",
+      "avec": [
+        "dj-arbaletriers",
+        "gad-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 8,
+      "pion": "fl-hda-1",
+      "secteur": "marche-poissons",
+      "avec": [
+        "dj-arbaletriers",
+        "gad-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 8,
+      "pion": "fl-marins-1",
+      "secteur": "marche-poissons",
+      "avec": [
+        "dj-arbaletriers",
+        "gad-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 8,
+      "pion": "fl-jures-2",
+      "secteur": "marche-poissons",
+      "avec": [
+        "dj-arbaletriers",
+        "gad-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 9,
+      "pion": "fl-marins-2",
+      "secteur": "marche-poissons",
+      "avec": [
+        "dj-arbaletriers",
+        "gad-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 12,
+      "pion": "fl-sapeurs",
+      "secteur": "marche-poissons",
+      "avec": [
+        "dj-arbaletriers",
+        "gad-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 13,
+      "pion": "fl-cj-2",
+      "secteur": "marche-poissons",
+      "avec": [
+        "dj-arbaletriers",
+        "gad-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 20,
+      "pion": "fl-hda-3",
+      "secteur": "marche-poissons",
+      "avec": [
+        "dj-arbaletriers",
+        "gad-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 32,
+      "pion": "fl-train",
+      "secteur": "marche-poissons",
+      "avec": [
+        "dj-arbaletriers",
+        "gad-arbaletriers",
+        "gad-scorpions",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    }
+  ],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "gad-scorpions",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-amirale",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-galeres",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-cogues",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-chalands",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Surveiller le fleuve, reste où il est",
+      "pion": "fl-barques",
+      "secteur": "nera-amont"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-vieille:escalade » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:porte » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:rue » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n-archers",
+      "secteur": "faubourg-royal"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "o-eclaireurs-1",
+      "secteur": "baraques-gue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gad-arbaletriers",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gad-scorpions",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-piques",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-garde-royale",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-hommes-2",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dra-piques",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n-levees",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-garde",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-garde",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "roi-manteaux",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "lion-milice",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 2,
+      "quoi": "passe",
+      "pion": "fl-cj-2",
+      "secteur": "porte-gadoue",
+      "de": "port"
+    },
+    {
+      "minute": 4,
+      "quoi": "passe",
+      "pion": "fl-hda-3",
+      "secteur": "porte-gadoue",
+      "de": "port"
+    },
+    {
+      "minute": 4,
+      "quoi": "arrive",
+      "pion": "fl-jures-1",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 4,
+      "quoi": "face à face",
+      "pion": "fl-jures-1",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 5,
+      "quoi": "passe",
+      "pion": "fl-train",
+      "secteur": "porte-gadoue",
+      "de": "port"
+    },
+    {
+      "minute": 5,
+      "quoi": "arrive",
+      "pion": "fl-arbal",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 5,
+      "quoi": "face à face",
+      "pion": "fl-arbal",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 6,
+      "quoi": "arrive",
+      "pion": "fl-cj-1",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 6,
+      "quoi": "face à face",
+      "pion": "fl-cj-1",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 7,
+      "quoi": "arrive",
+      "pion": "fl-hda-2",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 7,
+      "quoi": "face à face",
+      "pion": "fl-hda-2",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 8,
+      "quoi": "arrive",
+      "pion": "fl-hda-1",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 8,
+      "quoi": "face à face",
+      "pion": "fl-hda-1",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 8,
+      "quoi": "arrive",
+      "pion": "fl-marins-1",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 8,
+      "quoi": "face à face",
+      "pion": "fl-marins-1",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 8,
+      "quoi": "arrive",
+      "pion": "fl-jures-2",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 8,
+      "quoi": "face à face",
+      "pion": "fl-jures-2",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 9,
+      "quoi": "arrive",
+      "pion": "fl-marins-2",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 9,
+      "quoi": "face à face",
+      "pion": "fl-marins-2",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 12,
+      "quoi": "arrive",
+      "pion": "fl-sapeurs",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 12,
+      "quoi": "face à face",
+      "pion": "fl-sapeurs",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 13,
+      "quoi": "arrive",
+      "pion": "fl-cj-2",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 13,
+      "quoi": "face à face",
+      "pion": "fl-cj-2",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 20,
+      "quoi": "arrive",
+      "pion": "fl-hda-3",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 20,
+      "quoi": "face à face",
+      "pion": "fl-hda-3",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 32,
+      "quoi": "arrive",
+      "pion": "fl-train",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 32,
+      "quoi": "face à face",
+      "pion": "fl-train",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 36,
+      "quoi": "arrive",
+      "pion": "n-train",
+      "secteur": "faubourg-royal",
+      "de": "abords-vieille-porte"
+    }
+  ],
+  "part_validee": 0.9775641025641025
+}

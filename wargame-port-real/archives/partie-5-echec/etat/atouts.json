@@ -1,0 +1,309 @@
+{
+  "_lisez_moi": "ARBITRE SEUL. Le registre des atouts de la partie : qui possède quoi, sur quelle cible, servi ou non. Écrit par outils/atouts.mjs, tenu ensuite par l'arbitre (node outils/atouts.mjs servir | eteindre | reveler). `secret` ne sort jamais de ce fichier. Ce qu'un camp en voit : outils/atouts-vue.mjs. etat : actif | servi. `secret.dejoue` : l'atout a échoué à la mise en place et son camp l'ignore.",
+  "roles": {
+    "attaquant": "noirs",
+    "defenseur": "verts"
+  },
+  "premier_tour": 1,
+  "comptes": {
+    "noirs": {
+      "role": "attaquant",
+      "budget": 297,
+      "plafond": 30,
+      "atouts": 29,
+      "handicaps": 0,
+      "points_rendus": 0,
+      "reste_pour_l_armee": 268
+    },
+    "verts": {
+      "role": "defenseur",
+      "budget": 297,
+      "plafond": 30,
+      "atouts": 28,
+      "handicaps": 0,
+      "points_rendus": 0,
+      "reste_pour_l_armee": 269
+    }
+  },
+  "atouts": [
+    {
+      "id": "verts-larys-a-l-oeuvre",
+      "atout": "larys-a-l-oeuvre",
+      "nom": "Larys à l'œuvre",
+      "famille": "preparatifs",
+      "camp": "verts",
+      "role": "defenseur",
+      "prix": 10,
+      "quantite": 1,
+      "etat": "actif",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {
+        "agent": [
+          "reseau-mysaria"
+        ]
+      },
+      "cibles": [],
+      "connu": "jamais",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "Tant que lord Larys est libre et dans la ville, le défenseur reçoit à chaque tour un renseignement vrai : le poste et l'effectif exacts d'un pion adverse tiré au sort parmi ceux qui sont dans les murs ou à moins de 625 m (outils/atouts-info.mjs). Avant le premier tour, il sait où se tient un agent du réseau adverse (déjà dans sa vue). L'atout s'éteint si Larys est pris, tué ou sorti de la ville.",
+      "marque": {
+        "icone": "larys-a-l-oeuvre",
+        "cible": "camp",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {
+        "graine": "8414babc0521660d",
+        "tires": {
+          "1": "fer-sapeurs",
+          "2": "fer-merc",
+          "3": "fer-jures",
+          "4": "fer-hda-1",
+          "5": "port-marins-2",
+          "6": "port-marins-1",
+          "7": "couchant-chev-2",
+          "8": "septons-1",
+          "9": "port-hda",
+          "10": "fer-hda-2",
+          "11": "fer-train-2",
+          "12": "port-coupe",
+          "13": "port-arb",
+          "14": "couchant-chev-1",
+          "15": "caraxes",
+          "16": "couchant-eclaireurs",
+          "17": "flotte-escadre",
+          "18": "fer-train-1",
+          "19": "fer-arb",
+          "20": "fer-merc",
+          "21": "couchant-chev-1",
+          "22": "couchant-chev-2",
+          "23": "renfort-hda-3",
+          "24": "renfort-hda-2",
+          "25": "renfort-hda-1",
+          "26": "fer-train-1",
+          "27": "fer-train-1",
+          "28": "fer-hda-1",
+          "29": "syrax",
+          "30": "port-marins-2",
+          "31": "couchant-chev-2",
+          "32": "couchant-chev-2",
+          "33": "fer-arb",
+          "34": "fer-jures",
+          "35": "port-marins-1",
+          "36": "septons-1",
+          "37": "fumee-des-mers",
+          "38": "port-marins-1",
+          "39": "port-arb",
+          "40": "caraxes",
+          "41": "port-arb",
+          "42": "port-marins-2",
+          "43": "renfort-hda-3",
+          "44": "renfort-hda-2",
+          "45": "renfort-hda-3",
+          "46": "port-marins-2",
+          "47": "fer-train-2",
+          "48": "couchant-chev-2",
+          "49": "port-hda"
+        },
+        "livres": [
+          "fer-sapeurs",
+          "fer-merc",
+          "fer-jures",
+          "fer-hda-1",
+          "port-marins-2",
+          "port-marins-1",
+          "couchant-chev-2",
+          "septons-1",
+          "port-hda",
+          "fer-hda-2",
+          "fer-train-2",
+          "port-coupe",
+          "port-arb",
+          "couchant-chev-1",
+          "caraxes",
+          "couchant-eclaireurs",
+          "flotte-escadre",
+          "fer-train-1",
+          "fer-arb",
+          "renfort-hda-3",
+          "renfort-hda-2",
+          "renfort-hda-1",
+          "syrax",
+          "fumee-des-mers"
+        ]
+      }
+    },
+    {
+      "id": "verts-vhagar-rappele",
+      "atout": "vhagar-rappele",
+      "nom": "Vhagar rappelé",
+      "famille": "ciel",
+      "camp": "verts",
+      "role": "defenseur",
+      "prix": 18,
+      "quantite": 1,
+      "etat": "servi",
+      "usages_restants": 0,
+      "duree": {
+        "usages": 1
+      },
+      "choix": {},
+      "cibles": [],
+      "connu": "jeu",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.",
+      "marque": {
+        "icone": "vhagar-rappele",
+        "cible": "camp",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {
+        "tour": 10,
+        "des": {
+          "tour": {
+            "formule": "2d6",
+            "des": [
+              6,
+              1
+            ],
+            "plus": 3,
+            "total": 10
+          }
+        }
+      },
+      "servi_au_tour": 10
+    },
+    {
+      "id": "noirs-porte-felee",
+      "atout": "porte-felee",
+      "nom": "Porte fêlée",
+      "famille": "intelligences",
+      "camp": "noirs",
+      "role": "attaquant",
+      "prix": 10,
+      "quantite": 1,
+      "etat": "servi",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {
+        "porte": "La porte de Fer"
+      },
+      "cibles": [
+        {
+          "genre": "porte",
+          "id": "La porte de Fer",
+          "nom": "La porte de Fer",
+          "x": 4440,
+          "y": 1992,
+          "servi": false,
+          "revele": true
+        }
+      ],
+      "connu": "jeu",
+      "revele": true,
+      "revele_au_tour": 2,
+      "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+      "marque": {
+        "icone": "porte-felee",
+        "cible": "porte",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {},
+      "servi_au_tour": 2
+    },
+    {
+      "id": "noirs-poterne-oubliee",
+      "atout": "poterne-oubliee",
+      "nom": "Poterne oubliée",
+      "famille": "intelligences",
+      "camp": "noirs",
+      "role": "attaquant",
+      "prix": 12,
+      "quantite": 1,
+      "etat": "servi",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {
+        "passage": "rues-poterne"
+      },
+      "cibles": [
+        {
+          "genre": "lieu",
+          "sorte": "chateau",
+          "id": "rues-poterne",
+          "nom": "Rues de la poterne",
+          "x": 3305,
+          "y": 1229,
+          "servi": false,
+          "revele": true
+        }
+      ],
+      "connu": "jeu",
+      "revele": true,
+      "revele_au_tour": 3,
+      "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+      "marque": {
+        "icone": "poterne-oubliee",
+        "cible": "lieu",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {
+        "tire_au_sort": [
+          "passage"
+        ]
+      },
+      "servi_au_tour": 6
+    },
+    {
+      "id": "noirs-corbeaux-interceptes",
+      "atout": "corbeaux-interceptes",
+      "nom": "Corbeaux interceptés",
+      "famille": "renseignement",
+      "camp": "noirs",
+      "role": "attaquant",
+      "prix": 7,
+      "quantite": 1,
+      "etat": "servi",
+      "usages_restants": null,
+      "duree": {
+        "tours": [
+          1,
+          3
+        ]
+      },
+      "choix": {},
+      "cibles": [],
+      "connu": "jamais",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "Aux tours 1, 2 et 3, un ordre de l'adversaire, tiré au sort parmi ceux de sa feuille (le dossier du tour le désigne), part avec un tour de retard : l'unité suit son plan ou son ordre précédent en attendant. L'adversaire n'en sait rien : dans sa vue, l'ordre est « en route ». Un ordre donné à la voix, à une troupe que le chef a sous la main, n'est jamais retardé : on en tire un autre.",
+      "marque": {
+        "icone": "corbeaux-interceptes",
+        "cible": "camp",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {
+        "graine": "f603a1fb41aa67d0"
+      },
+      "servi_au_tour": 3
+    }
+  ]
+}

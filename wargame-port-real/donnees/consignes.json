@@ -1,0 +1,24 @@
+{
+  "_lisez_moi": "LES CONSIGNES PERMANENTES (livret, chapitre 13, « Les consignes permanentes » ; outils/consignes.mjs). Ce que fait une troupe à qui personne n'a rien ordonné : ni ordre de ce tour, ni ordre d'un tour passé qu'elle poursuit, ni marche en cours. Elle ne change jamais de quartier, et tout ordre remplace la consigne. « actif »: false éteint tout ; « actif »: false sur une ligne éteint cette ligne. Les lignes « deja »: true ne sont pas jouées ici : le moteur le fait déjà, elles sont là pour que la table soit complète.",
+  "actif": true,
+  "non_combattants": ["train", "macons", "guet-et-seaux", "pyromanciens", "sapeurs"],
+  "ecart_m": 45,
+  "ebranle_heures": 2,
+  "ralliement_m": 200,
+  "consignes": [
+    { "id": "rempart-porte", "actif": true, "libelle": "tient le rempart de la porte",
+      "qui": "troupe à pied (ni montée, ni train, ni ouvriers), des deux camps",
+      "ou": "dans les murs, dans le quartier d'une porte, sans ennemi dans ce quartier",
+      "fait": "monte sur le mur au plus près de la porte : elle est « sur le rempart », vue du dehors, et comptée contre l'escalade" },
+    { "id": "tir-a-vue", "actif": true, "libelle": "tire à vue du haut du rempart",
+      "qui": "troupe qui a une arme de tir",
+      "ou": "sur un rempart",
+      "fait": "tire sur l'ennemi qui vient à portée (son quartier ou un quartier voisin), une fois par heure, tant qu'elle a des flèches" },
+    { "id": "se-remet", "deja": true, "libelle": "ébranlée : reste où elle est et se remet",
+      "qui": "troupe ébranlée", "ou": "partout, sauf au créneau où elle tire encore (à −1)", "fait": "ne prend aucun poste : elle ne remonte pas d'elle-même au rempart, il faut un ordre" },
+    { "id": "batterie-dragon", "deja": true, "libelle": "tire sur un dragon à portée",
+      "qui": "batterie de scorpions", "ou": "partout", "fait": "tire sur un dragon ennemi qui agit à 350 m" },
+    { "id": "tenir-quartier", "deja": true, "libelle": "tient son quartier",
+      "qui": "toute troupe", "ou": "partout ailleurs", "fait": "reste où elle est et se défend si l'ennemi y entre" }
+  ]
+}

@@ -1,0 +1,1568 @@
+{
+ "_lisez_moi": [
+  "Les 55 délégués de la Convention de Philadelphie. Engendré par outils/fabriquer-delegues.mjs : ne pas modifier à la main, corriger le script et le relancer.",
+  "Fiches écrites de mémoire : positions chiffrées approximatives, à vérifier sur les notes de Madison.",
+  "`absent` : pas à Philadelphie pendant les six semaines du prototype (le New Hampshire arrive fin juillet)."
+ ],
+ "etats": [
+  {
+   "id": "nh",
+   "nom": "New Hampshire",
+   "bloc": "petits",
+   "instructions": ""
+  },
+  {
+   "id": "ma",
+   "nom": "Massachusetts",
+   "bloc": "grands",
+   "instructions": ""
+  },
+  {
+   "id": "ct",
+   "nom": "Connecticut",
+   "bloc": "petits",
+   "instructions": ""
+  },
+  {
+   "id": "ny",
+   "nom": "New York",
+   "bloc": "petits",
+   "instructions": "L'assemblée de New York n'a autorisé qu'une révision des Articles de la Confédération."
+  },
+  {
+   "id": "nj",
+   "nom": "New Jersey",
+   "bloc": "petits",
+   "instructions": ""
+  },
+  {
+   "id": "pa",
+   "nom": "Pennsylvanie",
+   "bloc": "grands",
+   "instructions": ""
+  },
+  {
+   "id": "de",
+   "nom": "Delaware",
+   "bloc": "petits",
+   "instructions": "L'assemblée du Delaware interdit à ses délégués de consentir à ce que l'État perde sa voix égale."
+  },
+  {
+   "id": "md",
+   "nom": "Maryland",
+   "bloc": "petits",
+   "instructions": ""
+  },
+  {
+   "id": "va",
+   "nom": "Virginie",
+   "bloc": "virginie",
+   "instructions": ""
+  },
+  {
+   "id": "nc",
+   "nom": "Caroline du Nord",
+   "bloc": "sud",
+   "instructions": ""
+  },
+  {
+   "id": "sc",
+   "nom": "Caroline du Sud",
+   "bloc": "sud",
+   "instructions": ""
+  },
+  {
+   "id": "ga",
+   "nom": "Géorgie",
+   "bloc": "sud",
+   "instructions": ""
+  }
+ ],
+ "delegues": [
+  {
+   "id": "langdon",
+   "nom": "John Langdon",
+   "etat": "nh",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": null,
+   "absent": true,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.44,
+    "senat": 0.14,
+    "senateurs": 0.19,
+    "executif": 0.54,
+    "esclaves": 0.25
+   },
+   "ferme": {
+    "chambres": 0.4,
+    "basse": 0.54,
+    "senat": 0.61,
+    "senateurs": 0.47,
+    "executif": 0.27,
+    "esclaves": 0.4
+   }
+  },
+  {
+   "id": "gilman",
+   "nom": "Nicholas Gilman",
+   "etat": "nh",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": null,
+   "absent": true,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.49,
+    "senat": 0.16,
+    "senateurs": 0.18,
+    "executif": 0.57,
+    "esclaves": 0.24
+   },
+   "ferme": {
+    "chambres": 0.44,
+    "basse": 0.52,
+    "senat": 0.63,
+    "senateurs": 0.48,
+    "executif": 0.31,
+    "esclaves": 0.45
+   }
+  },
+  {
+   "id": "gerry",
+   "nom": "Elbridge Gerry",
+   "etat": "ma",
+   "prestige": 0.6,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Négociant de Marblehead, signataire de la Déclaration d'indépendance. Se méfie du peuple autant que du pouvoir, ombrageux, pointilleux, capable de changer d'avis en séance. Ne veut pas que les esclaves du Sud pèsent dans la représentation.",
+   "ideal": {
+    "chambres": 1,
+    "basse": 1,
+    "senat": 0.5,
+    "senateurs": 0,
+    "executif": 0.6,
+    "esclaves": 0.1
+   },
+   "ferme": {
+    "chambres": 0.5,
+    "basse": 0.8,
+    "senat": 0.4,
+    "senateurs": 0.4,
+    "executif": 0.4,
+    "esclaves": 0.5
+   }
+  },
+  {
+   "id": "gorham",
+   "nom": "Nathaniel Gorham",
+   "etat": "ma",
+   "prestige": 0.5,
+   "tenor": false,
+   "joueur": false,
+   "suit": "king",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 1,
+    "senat": 0.83,
+    "senateurs": 0.42,
+    "executif": 0.68,
+    "esclaves": 0.25
+   },
+   "ferme": {
+    "chambres": 0.46,
+    "basse": 0.78,
+    "senat": 0.51,
+    "senateurs": 0.38,
+    "executif": 0.44,
+    "esclaves": 0.52
+   }
+  },
+  {
+   "id": "king",
+   "nom": "Rufus King",
+   "etat": "ma",
+   "prestige": 0.6,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Jeune avocat, l'un des meilleurs orateurs de la salle. Nationaliste convaincu, tient à la représentation selon la population dans les deux chambres. Hostile à compter les esclaves.",
+   "ideal": {
+    "chambres": 1,
+    "basse": 1,
+    "senat": 0.95,
+    "senateurs": 0.4,
+    "executif": 0.7,
+    "esclaves": 0.25
+   },
+   "ferme": {
+    "chambres": 0.5,
+    "basse": 0.8,
+    "senat": 0.7,
+    "senateurs": 0.4,
+    "executif": 0.4,
+    "esclaves": 0.5
+   }
+  },
+  {
+   "id": "strong",
+   "nom": "Caleb Strong",
+   "etat": "ma",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": "gerry",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.95,
+    "senat": 0.45,
+    "senateurs": 0.37,
+    "executif": 0.76,
+    "esclaves": 0.15
+   },
+   "ferme": {
+    "chambres": 0.51,
+    "basse": 0.79,
+    "senat": 0.3,
+    "senateurs": 0.37,
+    "executif": 0.38,
+    "esclaves": 0.49
+   }
+  },
+  {
+   "id": "sherman",
+   "nom": "Roger Sherman",
+   "etat": "ct",
+   "prestige": 0.75,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Ancien cordonnier devenu juge, soixante-six ans. Parle peu, gauchement, et gagne souvent. Têtu sur un point : les États doivent garder une voix égale quelque part. Propose depuis le début la population en bas, l'égalité en haut.",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.7,
+    "senat": 0,
+    "senateurs": 0,
+    "executif": 0.3,
+    "esclaves": 0.4
+   },
+   "ferme": {
+    "chambres": 0.4,
+    "basse": 0.4,
+    "senat": 0.9,
+    "senateurs": 0.7,
+    "executif": 0.4,
+    "esclaves": 0.3
+   }
+  },
+  {
+   "id": "ellsworth",
+   "nom": "Oliver Ellsworth",
+   "etat": "ct",
+   "prestige": 0.6,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Juge du Connecticut, logicien sec. Défend avec Sherman un gouvernement « en partie national, en partie fédéral ».",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.7,
+    "senat": 0,
+    "senateurs": 0,
+    "executif": 0.3,
+    "esclaves": 0.4
+   },
+   "ferme": {
+    "chambres": 0.4,
+    "basse": 0.4,
+    "senat": 0.9,
+    "senateurs": 0.7,
+    "executif": 0.4,
+    "esclaves": 0.3
+   }
+  },
+  {
+   "id": "johnson",
+   "nom": "William Samuel Johnson",
+   "etat": "ct",
+   "prestige": 0.5,
+   "tenor": false,
+   "joueur": false,
+   "suit": "sherman",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.7,
+    "senat": 0,
+    "senateurs": 0.06,
+    "executif": 0.33,
+    "esclaves": 0.38
+   },
+   "ferme": {
+    "chambres": 0.41,
+    "basse": 0.45,
+    "senat": 0.7,
+    "senateurs": 0.73,
+    "executif": 0.42,
+    "esclaves": 0.31
+   }
+  },
+  {
+   "id": "hamilton",
+   "nom": "Alexander Hamilton",
+   "etat": "ny",
+   "prestige": 0.6,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Trente ans, brillant, impatient. Admire la constitution anglaise et voudrait un exécutif fort, à vie s'il le pouvait. Seul de son avis dans sa délégation, que ses deux collègues mettent en minorité à chaque vote.",
+   "ideal": {
+    "chambres": 1,
+    "basse": 1,
+    "senat": 1,
+    "senateurs": 0.7,
+    "executif": 1,
+    "esclaves": 0.3
+   },
+   "ferme": {
+    "chambres": 0.5,
+    "basse": 0.8,
+    "senat": 0.6,
+    "senateurs": 0.3,
+    "executif": 0.9,
+    "esclaves": 0.3
+   }
+  },
+  {
+   "id": "yates",
+   "nom": "Robert Yates",
+   "etat": "ny",
+   "prestige": 0.4,
+   "tenor": false,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.46,
+    "basse": 0.19,
+    "senat": 0,
+    "senateurs": 0.01,
+    "executif": 0.38,
+    "esclaves": 0.23
+   },
+   "ferme": {
+    "chambres": 0.54,
+    "basse": 0.8,
+    "senat": 0.87,
+    "senateurs": 0.67,
+    "executif": 0.47,
+    "esclaves": 0.32
+   }
+  },
+  {
+   "id": "lansing",
+   "nom": "John Lansing",
+   "etat": "ny",
+   "prestige": 0.4,
+   "tenor": false,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.44,
+    "basse": 0.1,
+    "senat": 0.08,
+    "senateurs": 0,
+    "executif": 0.33,
+    "esclaves": 0.3
+   },
+   "ferme": {
+    "chambres": 0.52,
+    "basse": 0.83,
+    "senat": 0.94,
+    "senateurs": 0.69,
+    "executif": 0.49,
+    "esclaves": 0.28
+   }
+  },
+  {
+   "id": "paterson",
+   "nom": "William Paterson",
+   "etat": "nj",
+   "prestige": 0.65,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Petit homme tenace, avocat des petits États. Soutient que la Convention n'a aucun mandat pour créer un gouvernement national et que le New Jersey ne s'y fera jamais engloutir.",
+   "ideal": {
+    "chambres": 0.25,
+    "basse": 0.15,
+    "senat": 0,
+    "senateurs": 0,
+    "executif": 0.1,
+    "esclaves": 0.2
+   },
+   "ferme": {
+    "chambres": 0.5,
+    "basse": 0.8,
+    "senat": 1,
+    "senateurs": 0.8,
+    "executif": 0.6,
+    "esclaves": 0.4
+   }
+  },
+  {
+   "id": "brearley",
+   "nom": "David Brearley",
+   "etat": "nj",
+   "prestige": 0.4,
+   "tenor": false,
+   "joueur": false,
+   "suit": "paterson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.29,
+    "basse": 0.17,
+    "senat": 0,
+    "senateurs": 0.02,
+    "executif": 0.02,
+    "esclaves": 0.26
+   },
+   "ferme": {
+    "chambres": 0.46,
+    "basse": 0.79,
+    "senat": 1,
+    "senateurs": 0.82,
+    "executif": 0.59,
+    "esclaves": 0.37
+   }
+  },
+  {
+   "id": "livingston",
+   "nom": "William Livingston",
+   "etat": "nj",
+   "prestige": 0.45,
+   "tenor": false,
+   "joueur": false,
+   "suit": "paterson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.32,
+    "basse": 0.3,
+    "senat": 0.03,
+    "senateurs": 0.02,
+    "executif": 0.14,
+    "esclaves": 0.26
+   },
+   "ferme": {
+    "chambres": 0.55,
+    "basse": 0.5,
+    "senat": 1,
+    "senateurs": 0.79,
+    "executif": 0.59,
+    "esclaves": 0.44
+   }
+  },
+  {
+   "id": "dayton",
+   "nom": "Jonathan Dayton",
+   "etat": "nj",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": "paterson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.27,
+    "basse": 0.22,
+    "senat": 0.01,
+    "senateurs": 0,
+    "executif": 0.18,
+    "esclaves": 0.16
+   },
+   "ferme": {
+    "chambres": 0.54,
+    "basse": 0.8,
+    "senat": 0.99,
+    "senateurs": 0.8,
+    "executif": 0.59,
+    "esclaves": 0.45
+   }
+  },
+  {
+   "id": "houston",
+   "nom": "William Churchill Houston",
+   "etat": "nj",
+   "prestige": 0.2,
+   "tenor": false,
+   "joueur": false,
+   "suit": "paterson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.25,
+    "basse": 0.18,
+    "senat": 0,
+    "senateurs": 0.07,
+    "executif": 0.11,
+    "esclaves": 0.2
+   },
+   "ferme": {
+    "chambres": 0.52,
+    "basse": 0.77,
+    "senat": 1,
+    "senateurs": 0.82,
+    "executif": 0.61,
+    "esclaves": 0.36
+   }
+  },
+  {
+   "id": "franklin",
+   "nom": "Benjamin Franklin",
+   "etat": "pa",
+   "prestige": 0.9,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Quatre-vingt-un ans, porté à la séance en chaise. Plaisante, raconte des histoires, fait lire ses discours par un collègue. Préfère une seule chambre et un exécutif à plusieurs têtes, mais cherche avant tout l'accommodement.",
+   "ideal": {
+    "chambres": 0.2,
+    "basse": 1,
+    "senat": 0.7,
+    "senateurs": 0.8,
+    "executif": 0.3,
+    "esclaves": 0.25
+   },
+   "ferme": {
+    "chambres": 0.3,
+    "basse": 0.6,
+    "senat": 0.3,
+    "senateurs": 0.4,
+    "executif": 0.3,
+    "esclaves": 0.5
+   }
+  },
+  {
+   "id": "wilson",
+   "nom": "James Wilson",
+   "etat": "pa",
+   "prestige": 0.8,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Juriste écossais, le plus savant de la salle avec Madison et le plus démocrate : tout pouvoir doit venir directement du peuple, y compris le Sénat et l'exécutif. Intraitable sur la représentation selon la population.",
+   "ideal": {
+    "chambres": 1,
+    "basse": 1,
+    "senat": 1,
+    "senateurs": 1,
+    "executif": 1,
+    "esclaves": 0.25
+   },
+   "ferme": {
+    "chambres": 0.6,
+    "basse": 0.9,
+    "senat": 0.9,
+    "senateurs": 0.6,
+    "executif": 0.7,
+    "esclaves": 0.5
+   }
+  },
+  {
+   "id": "gmorris",
+   "nom": "Gouverneur Morris",
+   "etat": "pa",
+   "prestige": 0.7,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Grand, une jambe de bois, de la verve. Aristocrate de tempérament, nationaliste, et l'adversaire le plus violent de l'esclavage dans la salle.",
+   "ideal": {
+    "chambres": 1,
+    "basse": 1,
+    "senat": 1,
+    "senateurs": 0.8,
+    "executif": 0.9,
+    "esclaves": 0
+   },
+   "ferme": {
+    "chambres": 0.6,
+    "basse": 0.9,
+    "senat": 0.6,
+    "senateurs": 0.4,
+    "executif": 0.5,
+    "esclaves": 0.8
+   }
+  },
+  {
+   "id": "rmorris",
+   "nom": "Robert Morris",
+   "etat": "pa",
+   "prestige": 0.5,
+   "tenor": false,
+   "joueur": false,
+   "suit": "wilson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.98,
+    "senat": 0.97,
+    "senateurs": 0.88,
+    "executif": 0.94,
+    "esclaves": 0.28
+   },
+   "ferme": {
+    "chambres": 0.58,
+    "basse": 0.89,
+    "senat": 0.72,
+    "senateurs": 0.37,
+    "executif": 0.48,
+    "esclaves": 0.49
+   }
+  },
+  {
+   "id": "clymer",
+   "nom": "George Clymer",
+   "etat": "pa",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": "wilson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.94,
+    "basse": 1,
+    "senat": 0.95,
+    "senateurs": 0.8,
+    "executif": 0.96,
+    "esclaves": 0.26
+   },
+   "ferme": {
+    "chambres": 0.55,
+    "basse": 0.93,
+    "senat": 0.74,
+    "senateurs": 0.38,
+    "executif": 0.5,
+    "esclaves": 0.5
+   }
+  },
+  {
+   "id": "fitzsimons",
+   "nom": "Thomas Fitzsimons",
+   "etat": "pa",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": "wilson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.99,
+    "basse": 0.93,
+    "senat": 0.99,
+    "senateurs": 0.86,
+    "executif": 0.94,
+    "esclaves": 0.31
+   },
+   "ferme": {
+    "chambres": 0.61,
+    "basse": 0.88,
+    "senat": 0.68,
+    "senateurs": 0.38,
+    "executif": 0.54,
+    "esclaves": 0.47
+   }
+  },
+  {
+   "id": "ingersoll",
+   "nom": "Jared Ingersoll",
+   "etat": "pa",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": "wilson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.98,
+    "senat": 0.92,
+    "senateurs": 0.78,
+    "executif": 0.91,
+    "esclaves": 0.22
+   },
+   "ferme": {
+    "chambres": 0.55,
+    "basse": 0.91,
+    "senat": 0.74,
+    "senateurs": 0.39,
+    "executif": 0.51,
+    "esclaves": 0.48
+   }
+  },
+  {
+   "id": "mifflin",
+   "nom": "Thomas Mifflin",
+   "etat": "pa",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": "wilson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.97,
+    "senat": 0.94,
+    "senateurs": 0.78,
+    "executif": 0.95,
+    "esclaves": 0.29
+   },
+   "ferme": {
+    "chambres": 0.63,
+    "basse": 0.89,
+    "senat": 0.73,
+    "senateurs": 0.41,
+    "executif": 0.48,
+    "esclaves": 0.54
+   }
+  },
+  {
+   "id": "dickinson",
+   "nom": "John Dickinson",
+   "etat": "de",
+   "prestige": 0.7,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Vieil homme prudent et respecté, auteur des premiers Articles de la Confédération. Accepte la population pour une chambre à condition que l'autre appartienne aux États à voix égale ; là-dessus il ne cédera pas.",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.7,
+    "senat": 0,
+    "senateurs": 0,
+    "executif": 0.5,
+    "esclaves": 0.3
+   },
+   "ferme": {
+    "chambres": 0.3,
+    "basse": 0.4,
+    "senat": 1,
+    "senateurs": 0.8,
+    "executif": 0.3,
+    "esclaves": 0.3
+   }
+  },
+  {
+   "id": "read",
+   "nom": "George Read",
+   "etat": "de",
+   "prestige": 0.5,
+   "tenor": false,
+   "joueur": false,
+   "suit": "dickinson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.73,
+    "basse": 0.6,
+    "senat": 0.06,
+    "senateurs": 0.05,
+    "executif": 0.8,
+    "esclaves": 0.26
+   },
+   "ferme": {
+    "chambres": 0.29,
+    "basse": 0.5,
+    "senat": 1,
+    "senateurs": 0.85,
+    "executif": 0.25,
+    "esclaves": 0.33
+   }
+  },
+  {
+   "id": "bedford",
+   "nom": "Gunning Bedford",
+   "etat": "de",
+   "prestige": 0.4,
+   "tenor": false,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.79,
+    "basse": 0.24,
+    "senat": 0.04,
+    "senateurs": 0,
+    "executif": 0.48,
+    "esclaves": 0.3
+   },
+   "ferme": {
+    "chambres": 0.34,
+    "basse": 0.9,
+    "senat": 1,
+    "senateurs": 0.75,
+    "executif": 0.34,
+    "esclaves": 0.33
+   }
+  },
+  {
+   "id": "bassett",
+   "nom": "Richard Bassett",
+   "etat": "de",
+   "prestige": 0.2,
+   "tenor": false,
+   "joueur": false,
+   "suit": "dickinson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.81,
+    "basse": 0.18,
+    "senat": 0,
+    "senateurs": 0,
+    "executif": 0.54,
+    "esclaves": 0.25
+   },
+   "ferme": {
+    "chambres": 0.25,
+    "basse": 0.76,
+    "senat": 1,
+    "senateurs": 0.76,
+    "executif": 0.27,
+    "esclaves": 0.3
+   }
+  },
+  {
+   "id": "broom",
+   "nom": "Jacob Broom",
+   "etat": "de",
+   "prestige": 0.2,
+   "tenor": false,
+   "joueur": false,
+   "suit": "dickinson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.84,
+    "basse": 0.28,
+    "senat": 0,
+    "senateurs": 0,
+    "executif": 0.54,
+    "esclaves": 0.23
+   },
+   "ferme": {
+    "chambres": 0.34,
+    "basse": 0.75,
+    "senat": 0.98,
+    "senateurs": 0.83,
+    "executif": 0.32,
+    "esclaves": 0.26
+   }
+  },
+  {
+   "id": "lmartin",
+   "nom": "Luther Martin",
+   "etat": "md",
+   "prestige": 0.5,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Procureur général du Maryland, prolixe, débraillé, souvent pris de boisson. Peut parler trois heures contre le plan de la Virginie. Défenseur acharné de la souveraineté des États.",
+   "ideal": {
+    "chambres": 0.3,
+    "basse": 0.05,
+    "senat": 0,
+    "senateurs": 0,
+    "executif": 0.2,
+    "esclaves": 0.2
+   },
+   "ferme": {
+    "chambres": 0.3,
+    "basse": 0.9,
+    "senat": 1,
+    "senateurs": 0.8,
+    "executif": 0.3,
+    "esclaves": 0.4
+   }
+  },
+  {
+   "id": "jenifer",
+   "nom": "Daniel of St. Thomas Jenifer",
+   "etat": "md",
+   "prestige": 0.4,
+   "tenor": false,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.72,
+    "basse": 0.8,
+    "senat": 0.5,
+    "senateurs": 0.16,
+    "executif": 0.52,
+    "esclaves": 0.62
+   },
+   "ferme": {
+    "chambres": 0.27,
+    "basse": 0.4,
+    "senat": 0.3,
+    "senateurs": 0.58,
+    "executif": 0.26,
+    "esclaves": 0.45
+   }
+  },
+  {
+   "id": "mchenry",
+   "nom": "James McHenry",
+   "etat": "md",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.77,
+    "basse": 0.5,
+    "senat": 0.3,
+    "senateurs": 0.07,
+    "executif": 0.53,
+    "esclaves": 0.56
+   },
+   "ferme": {
+    "chambres": 0.26,
+    "basse": 0.3,
+    "senat": 0.4,
+    "senateurs": 0.55,
+    "executif": 0.3,
+    "esclaves": 0.45
+   }
+  },
+  {
+   "id": "carroll",
+   "nom": "Daniel Carroll",
+   "etat": "md",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": null,
+   "absent": true,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.76,
+    "basse": 0.34,
+    "senat": 0.19,
+    "senateurs": 0.07,
+    "executif": 0.48,
+    "esclaves": 0.54
+   },
+   "ferme": {
+    "chambres": 0.3,
+    "basse": 0.57,
+    "senat": 0.85,
+    "senateurs": 0.64,
+    "executif": 0.32,
+    "esclaves": 0.4
+   }
+  },
+  {
+   "id": "mercer",
+   "nom": "John Francis Mercer",
+   "etat": "md",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": null,
+   "absent": true,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.67,
+    "basse": 0.32,
+    "senat": 0.09,
+    "senateurs": 0.11,
+    "executif": 0.43,
+    "esclaves": 0.54
+   },
+   "ferme": {
+    "chambres": 0.28,
+    "basse": 0.58,
+    "senat": 0.78,
+    "senateurs": 0.57,
+    "executif": 0.26,
+    "esclaves": 0.42
+   }
+  },
+  {
+   "id": "madison",
+   "nom": "James Madison",
+   "etat": "va",
+   "prestige": 0.8,
+   "tenor": true,
+   "joueur": true,
+   "suit": null,
+   "absent": false,
+   "portrait": "Vous. Trente-six ans, petit, la voix faible, arrivé le premier à Philadelphie avec un plan en poche. Vous prenez des notes sur tout ce qui se dit.",
+   "ideal": {
+    "chambres": 1,
+    "basse": 1,
+    "senat": 1,
+    "senateurs": 0.6,
+    "executif": 0.7,
+    "esclaves": 0.75
+   },
+   "ferme": {
+    "chambres": 0.6,
+    "basse": 0.9,
+    "senat": 0.8,
+    "senateurs": 0.4,
+    "executif": 0.4,
+    "esclaves": 0.5
+   }
+  },
+  {
+   "id": "washington",
+   "nom": "George Washington",
+   "etat": "va",
+   "prestige": 0.95,
+   "tenor": true,
+   "joueur": false,
+   "suit": "madison",
+   "absent": false,
+   "portrait": "Le général préside la Convention. Il ne prend pas la parole dans les débats, mais il vote avec sa délégation, et chacun regarde son visage.",
+   "ideal": {
+    "chambres": 1,
+    "basse": 1,
+    "senat": 1,
+    "senateurs": 0.6,
+    "executif": 0.7,
+    "esclaves": 0.75
+   },
+   "ferme": {
+    "chambres": 0.6,
+    "basse": 0.7,
+    "senat": 0.6,
+    "senateurs": 0.4,
+    "executif": 0.4,
+    "esclaves": 0.5
+   }
+  },
+  {
+   "id": "randolph",
+   "nom": "Edmund Randolph",
+   "etat": "va",
+   "prestige": 0.7,
+   "tenor": true,
+   "joueur": false,
+   "suit": "madison",
+   "absent": false,
+   "portrait": "Gouverneur de Virginie, trente-trois ans, belle prestance. C'est lui qui a présenté le plan, mais il hésite facilement. Un seul homme à la tête de l'exécutif lui paraît « le germe de la monarchie ».",
+   "ideal": {
+    "chambres": 1,
+    "basse": 1,
+    "senat": 0.8,
+    "senateurs": 0.6,
+    "executif": 0,
+    "esclaves": 0.75
+   },
+   "ferme": {
+    "chambres": 0.6,
+    "basse": 0.9,
+    "senat": 0.5,
+    "senateurs": 0.4,
+    "executif": 0.8,
+    "esclaves": 0.5
+   }
+  },
+  {
+   "id": "mason",
+   "nom": "George Mason",
+   "etat": "va",
+   "prestige": 0.7,
+   "tenor": true,
+   "joueur": false,
+   "suit": "madison",
+   "absent": false,
+   "portrait": "Planteur, auteur de la Déclaration des droits de Virginie. Républicain soupçonneux : veut un gouvernement plus fort mais redoute tout ce qui ressemble à une couronne ou à une aristocratie.",
+   "ideal": {
+    "chambres": 1,
+    "basse": 1,
+    "senat": 0.7,
+    "senateurs": 0.5,
+    "executif": 0.2,
+    "esclaves": 0.5
+   },
+   "ferme": {
+    "chambres": 0.6,
+    "basse": 0.9,
+    "senat": 0.4,
+    "senateurs": 0.4,
+    "executif": 0.6,
+    "esclaves": 0.5
+   }
+  },
+  {
+   "id": "wythe",
+   "nom": "George Wythe",
+   "etat": "va",
+   "prestige": 0.5,
+   "tenor": false,
+   "joueur": false,
+   "suit": "madison",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 1,
+    "senat": 1,
+    "senateurs": 0.65,
+    "executif": 0.72,
+    "esclaves": 0.74
+   },
+   "ferme": {
+    "chambres": 0.56,
+    "basse": 0.91,
+    "senat": 0.8,
+    "senateurs": 0.36,
+    "executif": 0.35,
+    "esclaves": 0.54
+   }
+  },
+  {
+   "id": "blair",
+   "nom": "John Blair",
+   "etat": "va",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": "madison",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.97,
+    "senat": 0.94,
+    "senateurs": 0.55,
+    "executif": 0.66,
+    "esclaves": 0.8
+   },
+   "ferme": {
+    "chambres": 0.57,
+    "basse": 0.91,
+    "senat": 0.83,
+    "senateurs": 0.42,
+    "executif": 0.38,
+    "esclaves": 0.55
+   }
+  },
+  {
+   "id": "mcclurg",
+   "nom": "James McClurg",
+   "etat": "va",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": "madison",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 1,
+    "senat": 1,
+    "senateurs": 0.59,
+    "executif": 1,
+    "esclaves": 0.77
+   },
+   "ferme": {
+    "chambres": 0.58,
+    "basse": 0.93,
+    "senat": 0.85,
+    "senateurs": 0.41,
+    "executif": 0.43,
+    "esclaves": 0.46
+   }
+  },
+  {
+   "id": "williamson",
+   "nom": "Hugh Williamson",
+   "etat": "nc",
+   "prestige": 0.55,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Médecin et savant, pragmatique. Vote avec les grands États parce que la Caroline du Nord compte grandir, mais ne mourra pas pour le Sénat.",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.95,
+    "senat": 0.6,
+    "senateurs": 0.3,
+    "executif": 0.6,
+    "esclaves": 0.8
+   },
+   "ferme": {
+    "chambres": 0.4,
+    "basse": 0.7,
+    "senat": 0.3,
+    "senateurs": 0.4,
+    "executif": 0.3,
+    "esclaves": 0.7
+   }
+  },
+  {
+   "id": "davie",
+   "nom": "William Richardson Davie",
+   "etat": "nc",
+   "prestige": 0.4,
+   "tenor": false,
+   "joueur": false,
+   "suit": "williamson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 1,
+    "senat": 0.45,
+    "senateurs": 0.33,
+    "executif": 0.54,
+    "esclaves": 0.83
+   },
+   "ferme": {
+    "chambres": 0.41,
+    "basse": 0.72,
+    "senat": 0.3,
+    "senateurs": 0.4,
+    "executif": 0.26,
+    "esclaves": 0.74
+   }
+  },
+  {
+   "id": "amartin",
+   "nom": "Alexander Martin",
+   "etat": "nc",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": "williamson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.98,
+    "senat": 0.63,
+    "senateurs": 0.24,
+    "executif": 0.52,
+    "esclaves": 0.81
+   },
+   "ferme": {
+    "chambres": 0.42,
+    "basse": 0.74,
+    "senat": 0.38,
+    "senateurs": 0.38,
+    "executif": 0.28,
+    "esclaves": 0.7
+   }
+  },
+  {
+   "id": "spaight",
+   "nom": "Richard Dobbs Spaight",
+   "etat": "nc",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": "williamson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.99,
+    "senat": 0.8,
+    "senateurs": 0.3,
+    "executif": 0.55,
+    "esclaves": 0.85
+   },
+   "ferme": {
+    "chambres": 0.44,
+    "basse": 0.67,
+    "senat": 0.4,
+    "senateurs": 0.43,
+    "executif": 0.3,
+    "esclaves": 0.68
+   }
+  },
+  {
+   "id": "blount",
+   "nom": "William Blount",
+   "etat": "nc",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": "williamson",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.94,
+    "senat": 0.74,
+    "senateurs": 0.24,
+    "executif": 0.58,
+    "esclaves": 0.73
+   },
+   "ferme": {
+    "chambres": 0.36,
+    "basse": 0.68,
+    "senat": 0.36,
+    "senateurs": 0.44,
+    "executif": 0.28,
+    "esclaves": 0.68
+   }
+  },
+  {
+   "id": "rutledge",
+   "nom": "John Rutledge",
+   "etat": "sc",
+   "prestige": 0.7,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Ancien gouverneur, surnommé le dictateur à Charleston. Veut que la richesse compte autant que les hommes dans la représentation. Sur les esclaves il ne discute pas : sans eux dans le calcul, la Caroline du Sud s'en va.",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.95,
+    "senat": 0.8,
+    "senateurs": 0.2,
+    "executif": 0.9,
+    "esclaves": 1
+   },
+   "ferme": {
+    "chambres": 0.4,
+    "basse": 0.7,
+    "senat": 0.5,
+    "senateurs": 0.5,
+    "executif": 0.5,
+    "esclaves": 1
+   }
+  },
+  {
+   "id": "cpinckney",
+   "nom": "Charles Pinckney",
+   "etat": "sc",
+   "prestige": 0.5,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Vingt-neuf ans, vaniteux, arrivé avec son propre plan de constitution que personne n'a discuté. Nationaliste, et planteur avant tout.",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.95,
+    "senat": 0.8,
+    "senateurs": 0.2,
+    "executif": 1,
+    "esclaves": 1
+   },
+   "ferme": {
+    "chambres": 0.4,
+    "basse": 0.7,
+    "senat": 0.5,
+    "senateurs": 0.5,
+    "executif": 0.5,
+    "esclaves": 1
+   }
+  },
+  {
+   "id": "ccpinckney",
+   "nom": "Charles Cotesworth Pinckney",
+   "etat": "sc",
+   "prestige": 0.6,
+   "tenor": false,
+   "joueur": false,
+   "suit": "rutledge",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.94,
+    "basse": 0.97,
+    "senat": 0.8,
+    "senateurs": 0.25,
+    "executif": 0.93,
+    "esclaves": 1
+   },
+   "ferme": {
+    "chambres": 0.38,
+    "basse": 0.73,
+    "senat": 0.48,
+    "senateurs": 0.49,
+    "executif": 0.53,
+    "esclaves": 1
+   }
+  },
+  {
+   "id": "butler",
+   "nom": "Pierce Butler",
+   "etat": "sc",
+   "prestige": 0.5,
+   "tenor": false,
+   "joueur": false,
+   "suit": "rutledge",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.95,
+    "senat": 0.74,
+    "senateurs": 0.14,
+    "executif": 0.92,
+    "esclaves": 0.95
+   },
+   "ferme": {
+    "chambres": 0.44,
+    "basse": 0.74,
+    "senat": 0.49,
+    "senateurs": 0.48,
+    "executif": 0.48,
+    "esclaves": 1
+   }
+  },
+  {
+   "id": "baldwin",
+   "nom": "Abraham Baldwin",
+   "etat": "ga",
+   "prestige": 0.5,
+   "tenor": true,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "Né et élevé au Connecticut, ancien de Yale, installé en Géorgie. Vote avec le Sud, mais reste proche de Sherman et ne veut pas voir les petits États quitter la salle.",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.9,
+    "senat": 0.25,
+    "senateurs": 0.3,
+    "executif": 0.7,
+    "esclaves": 1
+   },
+   "ferme": {
+    "chambres": 0.4,
+    "basse": 0.7,
+    "senat": 0.4,
+    "senateurs": 0.4,
+    "executif": 0.3,
+    "esclaves": 0.9
+   }
+  },
+  {
+   "id": "few",
+   "nom": "William Few",
+   "etat": "ga",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": "baldwin",
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.93,
+    "basse": 0.94,
+    "senat": 0.5,
+    "senateurs": 0.34,
+    "executif": 0.63,
+    "esclaves": 1
+   },
+   "ferme": {
+    "chambres": 0.43,
+    "basse": 0.71,
+    "senat": 0.3,
+    "senateurs": 0.43,
+    "executif": 0.34,
+    "esclaves": 0.85
+   }
+  },
+  {
+   "id": "houstoun",
+   "nom": "William Houstoun",
+   "etat": "ga",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 0.95,
+    "basse": 0.87,
+    "senat": 0.85,
+    "senateurs": 0.32,
+    "executif": 0.63,
+    "esclaves": 1
+   },
+   "ferme": {
+    "chambres": 0.38,
+    "basse": 0.7,
+    "senat": 0.39,
+    "senateurs": 0.44,
+    "executif": 0.31,
+    "esclaves": 0.88
+   }
+  },
+  {
+   "id": "pierce",
+   "nom": "William Pierce",
+   "etat": "ga",
+   "prestige": 0.3,
+   "tenor": false,
+   "joueur": false,
+   "suit": null,
+   "absent": false,
+   "portrait": "",
+   "ideal": {
+    "chambres": 1,
+    "basse": 0.87,
+    "senat": 0.8,
+    "senateurs": 0.23,
+    "executif": 0.72,
+    "esclaves": 1
+   },
+   "ferme": {
+    "chambres": 0.43,
+    "basse": 0.7,
+    "senat": 0.43,
+    "senateurs": 0.41,
+    "executif": 0.28,
+    "esclaves": 0.95
+   }
+  }
+ ]
+}

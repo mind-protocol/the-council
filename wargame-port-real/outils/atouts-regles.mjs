@@ -27,7 +27,7 @@ Un handicap est un atout à prix négatif : il rend des points à l'armée.
 2. **${c.regles_communes.plafond_points} points d'atouts au plus** par camp, quel que soit le budget (\`plafond_points\` du catalogue). Repère : 400 hommes d'armes valent 14 points.
 3. **Deux handicaps au plus** par camp. Les points rendus vont à l'armée ; ils ne comptent pas dans le plafond des atouts et ne le relèvent pas.
 4. **Le secret.** Un atout ne se révèle à l'adversaire que lorsqu'il joue. Chaque fiche dit quand : dès le départ, en jouant, ou jamais. L'arbitre le marque par \`node outils/atouts.mjs reveler <id>\` ; la table ne montre alors à l'adversaire que le nom, la cible et la règle, jamais les tirages.
-5. **L'ordre d'application.** Le défenseur d'abord, l'attaquant ensuite : une porte murée (16 points) puis fêlée tombe à 8.
+5. **L'ordre d'application.** Le défenseur d'abord, l'attaquant ensuite : une porte murée (16 points) puis fêlée tombe à 11 — la fêlure n'entame que le bois (5 au lieu de 10), pas les 6 points du mur.
 6. **Les cibles qu'on ne connaît pas se tirent au sort.** Un atout qui vise un pion adverse que l'acheteur ne peut pas désigner (une bande du guet, un otage de maison) reçoit sa cible d'un tirage secret à la mise en place.
 7. **Une tranche de colère vaut 2 points.**
 8. **Les durées en tours** se comptent depuis le premier tour joué de la partie (\`premier_tour\` du registre).

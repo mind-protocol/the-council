@@ -1,0 +1,438 @@
+{
+  "tour": 32,
+  "heures": 1,
+  "moment": {
+    "jour": 3,
+    "heure": 16,
+    "heures": 1
+  },
+  "cav": {
+    "voix": 1,
+    "ce_tour": 1,
+    "plus_tard": 0,
+    "pas": 0,
+    "arrives": 0,
+    "recentres": 1,
+    "remises": 0,
+    "ralliements": [
+      {
+        "pion": "vieille-milice",
+        "nom": "Milice urbaine (3)",
+        "de": "en déroute",
+        "des": [
+          1,
+          5
+        ],
+        "seuil": -2,
+        "appui": null,
+        "reussi": false,
+        "vers": null
+      }
+    ],
+    "consignes": 4
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "donjon-rouge"
+      ],
+      "pions": [
+        "dj-garde"
+      ],
+      "motifs": [
+        "Garde de maison (1) : Ouvrir une porte aux siens — « quand nos hommes d'armes du coin des Fours se présentent à l »"
+      ],
+      "asynchrone": true
+    },
+    {
+      "minute": 0,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "fl-marins-2",
+        "res-hommes-2"
+      ],
+      "motifs": [
+        "combat en cours à « carrefour des Fours-Bas » : se poursuit (dernier effet B)"
+      ],
+      "attaquants": [
+        "fl-marins-2"
+      ],
+      "defenseurs": [
+        "res-hommes-2"
+      ],
+      "cle": "carrefour des Fours-Bas",
+      "reprise": true
+    },
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "donjon-rouge",
+        "marche-poissons"
+      ],
+      "pions": [
+        "dj-scorpions-2",
+        "fl-hda-2"
+      ],
+      "motifs": [
+        "Batterie de scorpions (2) : Tirer sur une colonne"
+      ],
+      "tireur": "dj-scorpions-2",
+      "cible": "fl-hda-2"
+    },
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "dj-arbaletriers",
+        "fl-marins-2"
+      ],
+      "motifs": [
+        "Arbalétriers (1) : Couvrir par le tir — l'ennemi attaque, elle tire"
+      ],
+      "tireur": "dj-arbaletriers",
+      "cible": "fl-marins-2"
+    },
+    {
+      "minute": 15,
+      "type": "decrochage",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "res-hommes-2",
+        "fl-hda-1"
+      ],
+      "motifs": [
+        "Hommes d'armes (2) décroche au contact de Hommes d'armes (1) (Se replier)"
+      ],
+      "pion": "res-hommes-2",
+      "devant": "fl-hda-1"
+    },
+    {
+      "minute": 24,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "res-hommes-1",
+        "fl-hda-1",
+        "fl-hda-2",
+        "fl-marins-1",
+        "fl-marins-2",
+        "fl-jures-2",
+        "fl-cj-1",
+        "fl-cj-2"
+      ],
+      "motifs": [
+        "Hommes d'armes (1) : Contre-attaquer — ordre d'assaut (contre-attaquer), ennemi en état"
+      ],
+      "attaquants": [
+        "res-hommes-1"
+      ],
+      "defenseurs": [
+        "fl-hda-1",
+        "fl-hda-2",
+        "fl-marins-1",
+        "fl-marins-2",
+        "fl-jures-2",
+        "fl-cj-1",
+        "fl-cj-2"
+      ],
+      "verbe": "contre-attaquer"
+    },
+    {
+      "minute": 24,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "fl-marins-1",
+        "res-hommes-1"
+      ],
+      "motifs": [
+        "Marins armés (1) riposte sur Hommes d'armes (1)"
+      ],
+      "tireur": "fl-marins-1",
+      "cible": "res-hommes-1",
+      "riposte": true
+    },
+    {
+      "minute": 24,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "fl-marins-2",
+        "res-hommes-1"
+      ],
+      "motifs": [
+        "Marins armés (2) riposte sur Hommes d'armes (1)"
+      ],
+      "tireur": "fl-marins-2",
+      "cible": "res-hommes-1",
+      "riposte": true
+    },
+    {
+      "minute": 24,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "fl-cj-1",
+        "res-hommes-1"
+      ],
+      "motifs": [
+        "Coupe-jarrets (1) riposte sur Hommes d'armes (1)"
+      ],
+      "tireur": "fl-cj-1",
+      "cible": "res-hommes-1",
+      "riposte": true
+    },
+    {
+      "minute": 24,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "fl-cj-2",
+        "res-hommes-1"
+      ],
+      "motifs": [
+        "Coupe-jarrets (2) riposte sur Hommes d'armes (1)"
+      ],
+      "tireur": "fl-cj-2",
+      "cible": "res-hommes-1",
+      "riposte": true
+    }
+  ],
+  "faces": [
+    {
+      "minute": 0,
+      "pion": "n-hda",
+      "secteur": "porte-dragons",
+      "avec": [
+        "dra-piques",
+        "dra-archers"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dra-piques",
+      "secteur": "porte-dragons",
+      "avec": [
+        "n-hda",
+        "n-piques"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dra-archers",
+      "secteur": "porte-dragons",
+      "avec": [
+        "n-hda",
+        "n-piques"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    }
+  ],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-amirale",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-galeres",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-cogues",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-chalands",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Surveiller le fleuve, reste où il est",
+      "pion": "fl-barques",
+      "secteur": "nera-amont"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-vieille:escalade » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:porte » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:rue » : l'assaillant n'est plus là",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-arbal",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "n-hda",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "o-eclaireurs-2",
+      "secteur": "plaine-couchant"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gad-arbaletriers",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gad-scorpions",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-piques",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dra-piques",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir sans cible désignée : elle prend la troupe ennemie la plus proche à portée (Hommes d'armes (2), 218 m)",
+      "pion": "dj-scorpions-2",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dra-archers",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : personne à portée ni en vue (la troupe ennemie la plus proche est à 474 m ; portée 120 m, vue 150 m)",
+      "pion": "res-garde",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-garde",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : personne à portée ni en vue (la troupe ennemie la plus proche est à 568 m ; portée 100 m, vue 150 m)",
+      "pion": "roi-manteaux",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "roi-manteaux",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "lion-milice",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 24,
+      "quoi": "arrive",
+      "pion": "res-hommes-1",
+      "secteur": "marche-poissons",
+      "de": "crochet",
+      "contact": true
+    },
+    {
+      "minute": 28,
+      "quoi": "arrive",
+      "pion": "res-hommes-2",
+      "secteur": "crochet",
+      "de": "marche-poissons"
+    }
+  ],
+  "part_validee": 0.9871794871794872
+}

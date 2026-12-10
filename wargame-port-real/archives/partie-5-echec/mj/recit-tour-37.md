@@ -1,0 +1,8 @@
+# Tour 37 — cinquième jour, troisième heure
+
+- **Barbacane.** Fumée-des-Mers arrive et tient haut au-dessus de la barbacane, sans flamme. Caraxès décolle de la porte de Fer pour passer bas, sans feu, sur la Garde de maison. La batterie (2) de la Tour côté barbacane tire la première (dé 8) : Caraxès rompt sans blessure, l'intimidation n'a pas lieu, et il rentre se poser à la porte de Fer. Vhagar ne bouge pas : aucun dragon ne descend sur la grande cour.
+- La Garde de maison quitte la Voûte d'elle-même et se range à la Herse ; 20 hommes vont au Premier bout de mur et 20 au Second bout de parapet. Le train vert passe dans Les cours, derrière la barricade des maçons. Les sapeurs restent sous leurs mantelets dans l'entrée de la Voûte : la Salle des assommoirs tient encore, ils n'avancent pas vers la Herse. Les mercenaires sont toujours ébranlés et n'attaquent pas. Les arbalétriers noirs rechargent. Personne ne perd d'homme.
+- **Rue de Fer.** Seconde réquisition par une demi-compagnie des marins (1) : 300 rations (600 au total), payées. Colère 5 → 4 contre les Verts. Les septons passent à la porte de Fer, mais leur proclamation est refusée : ils y ont déjà prêché aujourd'hui.
+- **Crochet.** Rien ne sort par la Poterne ; les coupe-jarrets et le réseau restent cachés. La lettre d'Otto aux Piquiers est remise ; ils la liront à leur prochain tour.
+- **Couchant.** Les lances noires tiennent aux Rosiers et les éclaireurs fouillent le Vieux-Gué. L'avant-garde de l'ost attend devant la porte du Lion : son ordre d'entrer par la Gadoue arrivera au tour 38.
+- **Nord.** Renfort (2) en reconnaissance vers la ferme des Clos ; renfort (3) reposé devant la Vieille Porte.

@@ -6,7 +6,7 @@
 //   - la réserve du DONJON : une somme fixe, qui ne se refait pas. Seules les troupes du camp qui tient l'enceinte,
 //     et qui sont dedans, y puisent — et elles ne puisent nulle part ailleurs.
 //   - les QUARTIERS dans les murs : chaque quartier tenu donne à qui le tient une part gratuite par jour, qui revient
-//     à l'aube. Au-delà on RÉQUISITIONNE : chaque réquisition donne des rations tout de suite, monte la colère de 1
+//     à l'aube. Les FAUBOURGS et le PORT, hors les murs, en donnent la moitié (part gratuite et réquisition). Au-delà on RÉQUISITIONNE : chaque réquisition donne des rations tout de suite, monte la colère de 1
 //     contre le camp, et entame la part gratuite des jours suivants. Un quartier embrasé ne donne plus rien.
 //   - le TRAIN de bagages : des rations sur le pion. Pris, rendu, en déroute ou détruit : perdues.
 //   - les MAGASINS du camp : ce qu'il a réquisitionné et pas encore mangé (et ce que l'arbitre y verse : fermes, convoi).
@@ -26,6 +26,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { monterContre } from './colere.mjs';
 
 const ICI = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const lireOuNul = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
@@ -38,6 +39,8 @@ export const REGLAGES = {
   train_rations: 6000,            // ce que porte un train qui n'a pas encore de « rations »
   quartier_gratuit: 300,          // par quartier tenu et par jour, sans colère
   requisition_rations: 300,       // ce que donne une réquisition
+  faubourg_gratuit: 150,          // la part gratuite d'un faubourg ou du port, hors les murs (0 : rien)
+  faubourg_requisition: 150,      // ce qu'y donne une réquisition (0 : refusée)
   requisitions_max_par_jour: 3,   // par quartier et par jour
   entame_par_requisition: 100,    // ce qu'une réquisition retire à la part gratuite des jours suivants
   retour_par_jour: 100,           // ce que le quartier retrouve de sa part gratuite à chaque aube
@@ -84,6 +87,19 @@ export function tenant(verite, id) {
   const t = verite.vivres?.tenus?.[id] ?? verite.secteurs?.[id]?.tenu_par;
   return CAMPS.includes(t) ? t : null;
 }
+/**
+ * QUI DOMINE un secteur, pour les gestes envers le peuple et la colère des combats de rue : le camp qui le tient seul, ou
+ * celui qui y a au moins `ratio` fois les hommes de l'autre (4 par défaut). Un reste d'ennemi — 74 arbalétriers dans un
+ * quartier où l'on est 800 — n'empêche ni de nourrir les habitants ni de se dire maître de la rue. Rend le camp, ou null.
+ */
+export const DOMINE_RATIO = 4;
+export function domine(verite, id, ratio = DOMINE_RATIO) {
+  const t = tenant(verite, id);
+  const n = { noirs: 0, verts: 0 };
+  for (const p of verite.pions || []) if (p.secteur === id && mange(p)) n[p.camp] += p.effectif || 0;
+  if (n.noirs > 0 && n.verts > 0) return n.noirs >= ratio * n.verts ? 'noirs' : n.verts >= ratio * n.noirs ? 'verts' : null;
+  return t;
+}
 /** Retient qui tient chaque secteur à cet instant (appelé à chaque aube et à chaque réquisition). */
 export function noterTenants(verite) {
   const T = (verite.vivres.tenus ??= {});
@@ -92,12 +108,16 @@ export function noterTenants(verite) {
 /** L'enceinte est-elle COUPÉE pour ce camp ? Oui si aucun secteur voisin n'est tenu par lui : plus rien n'y entre. */
 export const enceinteCoupee = (verite, camp, R, voisins) => !(voisins(R.enceinte) || []).some((id) => tenant(verite, id) === camp);
 
+/** Les greniers d'un lieu : 'ville' (quartier dans les murs), 'faubourg' (faubourg ou port, hors les murs), sinon null. */
+export const grenier = (c, id, R) => (!c || c.nature === 'eau' || id === R.enceinte ? null : c.dedans ? 'ville' : (c.nature === 'faubourg' || c.nature === 'port') ? 'faubourg' : null);
+
 /** La part gratuite d'un quartier aujourd'hui, pour qui le tient. `secteur(id)` rend sa fiche de carte. */
 export function partGratuite(verite, id, R, secteur) {
-  const c = secteur(id), s = verite.secteurs?.[id];
-  if (!c || !c.dedans || c.nature === 'eau' || id === R.enceinte || !s) return 0;
+  const c = secteur(id), s = verite.secteurs?.[id], g = grenier(c, id, R);
+  if (!g || !s) return 0;
   if ((s.feu || 0) >= 3) return 0;                                   // embrasé : greniers détruits
-  const base = s.a_brule ? R.quartier_gratuit / 2 : R.quartier_gratuit;
+  const plein = g === 'ville' ? R.quartier_gratuit : R.faubourg_gratuit || 0;
+  const base = s.a_brule ? plein / 2 : plein;
   return Math.max(0, Math.round(base - (verite.vivres?.quartiers?.[id]?.entame || 0)));
 }
 
@@ -188,19 +208,25 @@ export function compteAube(verite, { jour, secteur, voisins = () => [], R = REGL
 }
 
 /** Une réquisition dans un quartier tenu. Rend { ok, rations, colere } ou { erreur }. Modifie la vérité. */
-export function requisitionner(verite, camp, id, { jour = null, secteur, R = REGLAGES }) {
+export function requisitionner(verite, camp, id, { jour = null, tour = null, secteur, R = REGLAGES }) {
   initialiser(verite, R); noterTenants(verite);
-  const c = secteur(id), s = verite.secteurs?.[id];
-  if (!c || !s || !c.dedans || c.nature === 'eau' || id === R.enceinte) return { erreur: 'on ne réquisitionne que dans un quartier habité, dans les murs' };
+  const c = secteur(id), s = verite.secteurs?.[id], g = grenier(c, id, R);
+  const rations = g === 'ville' ? R.requisition_rations : g === 'faubourg' ? R.faubourg_requisition || 0 : 0;
+  if (!s || !rations) return { erreur: 'on ne réquisitionne que là où l\'on habite : un quartier dans les murs, un faubourg ou le port' };
   if ((s.feu || 0) >= 3) return { erreur: 'ce quartier est embrasé : il ne reste rien à prendre' };
   if (tenant(verite, id) !== camp) return { erreur: 'ce camp ne tient pas ce quartier seul : l\'ennemi y est, ou il est à l\'autre' };
   const q = (verite.vivres.quartiers[id] ??= { entame: 0, requisitions_au_jour: 0, jour });
   if (jour != null && q.jour !== jour) { q.requisitions_au_jour = 0; q.jour = jour; }
   if (q.requisitions_au_jour >= R.requisitions_max_par_jour) return { erreur: `ce quartier a déjà été réquisitionné ${R.requisitions_max_par_jour} fois aujourd'hui` };
+  // une seule par quartier et par heure : sans cela, plusieurs troupes dans le même quartier le retournent en un tour
+  if (tour != null && q.tour === tour) return { erreur: 'ce quartier a déjà été réquisitionné cette heure-ci : une seule réquisition par quartier et par heure' };
+  if (tour != null) q.tour = tour;
   q.requisitions_au_jour += 1; q.entame = (q.entame || 0) + R.entame_par_requisition;
-  verite.vivres.magasins[camp] = (verite.vivres.magasins[camp] || 0) + R.requisition_rations;
-  const avant = s.colere || 0; s.colere = Math.min(6, avant + 1); s.contre = camp;
-  return { ok: true, rations: R.requisition_rations, colere: s.colere, colere_avant: avant, magasins: verite.vivres.magasins[camp] };
+  verite.vivres.magasins[camp] = (verite.vivres.magasins[camp] || 0) + rations;
+  // la colère est un compte signé (outils/colere.mjs) : si le quartier en voulait à l'autre camp, la réquisition lui
+  // retire 1 et il ne se retourne qu'en passant par zéro ; sinon elle ajoute 1 contre le camp qui prend
+  const k = monterContre(s, 1, camp);
+  return { ok: true, rations, colere: k.colere, contre: k.contre, colere_avant: k.avant, contre_avant: k.avant_contre, magasins: verite.vivres.magasins[camp] };
 }
 
 /** Ce qu'un camp sait de ses propres vivres : pour sa vue. Rien de l'autre camp. */
@@ -240,7 +266,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (!CAMPS.includes(camp)) { console.error('--camp noirs|verts'); process.exit(1); }
     let dit;
     if (a[0] === 'verser') { const n = Number(val('--rations')); if (!(n > 0)) { console.error('--rations N'); process.exit(1); } initialiser(verite, R); verite.vivres.magasins[camp] = (verite.vivres.magasins[camp] || 0) + n; dit = `${n} rations versées aux magasins des ${camp} (total ${verite.vivres.magasins[camp]})`; }
-    else { const r = requisitionner(verite, camp, val('--secteur'), { jour: verite.horloge?.jour ?? null, secteur, R }); if (r.erreur) { console.error(r.erreur); process.exit(1); } dit = `réquisition : +${r.rations} rations aux magasins des ${camp} (total ${r.magasins}) ; colère du quartier ${r.colere_avant} → ${r.colere} contre eux`; }
+    else { const r = requisitionner(verite, camp, val('--secteur'), { jour: verite.horloge?.jour ?? null, secteur, R }); if (r.erreur) { console.error(r.erreur); process.exit(1); } dit = `réquisition : +${r.rations} rations aux magasins des ${camp} (total ${r.magasins}) ; colère du quartier ${r.colere_avant}${r.contre_avant ? ` contre les ${r.contre_avant}` : ''} → ${r.colere}${r.contre ? ` contre les ${r.contre}` : ''}`; }
     const tmp = `${fV}.${process.pid}.tmp`; fs.writeFileSync(tmp, JSON.stringify(verite, null, 2) + '\n'); fs.renameSync(tmp, fV);
     console.log(dit);
   } else console.log('usage : node outils/vivres.mjs etat [--camp X] | comptes | requisitionner --camp X --secteur Y | verser --camp X --rations N');

@@ -1,0 +1,171 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 43,
+  "phase": "assaut",
+  "moment": "Quatrième jour, cinquième heure du jour — accalmie de deux heures",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-10T12:44:17.598Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "dra-piques",
+        "nom": "Piquiers (2)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3095,
+          "y": 2925,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "Le carrefour du Dragon-Tombé",
+            "id": "dragon-tombe",
+            "distance_m": 14,
+            "distance_texte": "10 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — Le carrefour du Dragon-Tombé"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3264,
+        "y": 2040,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rhaenys",
+          "nom": "La colline de Rhaenys"
+        },
+        "repere": {
+          "nom": "La Fosse aux Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La colline de Rhaenys — La Fosse aux Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "L'avant-garde du roi est à deux jours, et la ville gronde contre nous : le peuple doit tenir avec nous jusque-là. Ce matin, sans quitter vos postes, faites distribuer du grain aux habitants du quartier de la porte des Dragons, par une compagnie de vos piquiers derrière la barricade du Dragon-Tombé, et à ceux de la colline de Rhaenys, par vos maçons de la Fosse aux Dragons. Le grain se prend sur les vivres du roi. Pour le reste, votre mission ne change pas : tenir la porte et la barricade tant qu'on ne vous presse pas, repli sur la Fosse sinon.",
+      "condition": "Si l'ennemi bouge contre vous pendant la distribution : le grain attend, chacun à son poste, et vos consignes de repli tiennent. Le signal convenu (feux et trompes du Donjon Rouge) vaut toujours.",
+      "suite": null,
+      "arret": "La barricade du Dragon-Tombé et le mur de la porte ne se dégarnissent pas pour le grain. Aucune distribution dans les rues que l'ennemi tient ou qu'il voit de près. Aucune sortie.",
+      "roles": "",
+      "message": {
+        "mission": "L'avant-garde du roi est à deux jours, et la ville gronde contre nous : le peuple doit tenir avec nous jusque-là. Ce matin, sans quitter vos postes, faites distribuer du grain aux habitants du quartier de la porte des Dragons, par une compagnie de vos piquiers derrière la barricade du Dragon-Tombé, et à ceux de la colline de Rhaenys, par vos maçons de la Fosse aux Dragons. Le grain se prend sur les vivres du roi. Pour le reste, votre mission ne change pas : tenir la porte et la barricade tant qu'on ne vous presse pas, repli sur la Fosse sinon.",
+        "limite": "La barricade du Dragon-Tombé et le mur de la porte ne se dégarnissent pas pour le grain. Aucune distribution dans les rues que l'ennemi tient ou qu'il voit de près. Aucune sortie.",
+        "imprevu": "Si l'ennemi bouge contre vous pendant la distribution : le grain attend, chacun à son poste, et vos consignes de repli tiennent. Le signal convenu (feux et trompes du Donjon Rouge) vaut toujours.",
+        "compte_rendu": "À la fin de ces deux heures : où le grain a été donné, où sont leurs hommes d'armes et leurs piquiers, vos pertes."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-des-dragons",
+        "nom": "La garde de la porte des Dragons",
+        "chef": "le capitaine des Piquiers",
+        "membres": [
+          {
+            "id": "dra-piques",
+            "nom": "Piquiers (2)"
+          },
+          {
+            "id": "dra-archers",
+            "nom": "Archers"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "dra-scorpions",
+            "nom": "Batterie de scorpions (4)"
+          },
+          {
+            "id": "dra-macons",
+            "nom": "Maçons et charpentiers (3)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "lion-milice",
+        "nom": "Milice urbaine (1)",
+        "type": "milice-urbaine",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1134,
+          "y": 1380,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-lion",
+            "nom": "La porte du Lion"
+          },
+          "repere": {
+            "nom": "La porte du Lion",
+            "distance_m": 54,
+            "distance_texte": "50 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La porte du Lion — 50 m au sud-est de : La porte du Lion"
+        }
+      },
+      "verbe": {
+        "id": "distribuer-grain",
+        "libelle": "Distribuer du grain",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1134,
+        "y": 1380,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-lion",
+          "nom": "La porte du Lion"
+        },
+        "repere": {
+          "nom": "La porte du Lion",
+          "distance_m": 54,
+          "distance_texte": "50 m",
+          "direction": "au sud-est"
+        },
+        "texte": "La porte du Lion — 50 m au sud-est de : La porte du Lion"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Distribuer du grain aux habitants du quartier de la porte du Lion, que nous tenons seuls, pour qu'ils restent avec le roi jusqu'à l'arrivée de son ost. La milice reste dans son quartier et garde le rempart de la porte.",
+      "condition": "Si l'ennemi assaille la porte du Lion, la distribution cesse et la milice tient le rempart.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

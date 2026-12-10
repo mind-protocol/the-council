@@ -20,6 +20,8 @@ Les chemins sont relatifs au dossier `wargame-port-real/` et suivent `prompts/LI
 | Approche | une demi-journée (12 heures) | La région autour de la ville |
 | Assaut | 1 heure | La ville, secteur par secteur |
 
+**Tout se compte en heures.** Un tour dure un nombre entier d'heures : douze en approche, une en assaut (deux ou trois quand l'arbitre l'allonge). Ce que ce livret compte « par tour » — un pion par quai, les coups portés à une porte, un jet de feu, l'action lourde d'un dragon, la fatigue, la capacité d'un passage — se compte **par heure** : un tour de N heures, c'est N passes d'une heure à la suite. Restent comptés par tour, quelle que soit sa durée : le nombre d'ordres d'un siège, le pli au camp d'en face, le fait du réseau, les messagers montés. Ce qui est écrit en jours ou en aubes (les vivres, l'ost du roi, Vhagar) ne change pas. **Le ciel suit l'heure** : dans un tour qui passe le soir ou l'aube, chaque heure se résout avec le jour ou la nuit de cette heure-là (la nuit commence après la quatorzième heure du jour), et un ordre qui dit « à la troisième heure » parle de la troisième heure de ce tour.
+
 On passe à l'assaut dès qu'une troupe noire attaque un rempart, une porte ou un quai. Le Donjon Rouge se joue au même pas que le reste de la ville : il n'a pas d'échelle de temps à lui.
 
 Un pion de troupe vaut 150 à 500 hommes. Les distances et les pentes se lisent sur la carte ; elles ne s'estiment pas.
@@ -97,7 +99,7 @@ Avant le tour 1, chaque camp achète son armée et la place, en secret (`mise-en
 2. **Délais de commandement** (chapitre 13) : écarter les ordres qui n'arrivent pas ce tour-ci.
 3. **Dragons** : actions des dragons, tirs de scorpions, duels (chapitre 9).
 4. **Tirs** des archers et des nefs (chapitre 6).
-5. **Mouvements**, simultanés (chapitre 5). Deux forces ennemies qui se rencontrent s'arrêtent au contact.
+5. **Mouvements**, simultanés (chapitre 5). Deux forces ennemies qui se rencontrent s'arrêtent au contact. **Hors les murs, se rencontrer veut dire passer à 300 m ou moins** : une troupe en marche dans une plaine ou un faubourg n'est arrêtée que par l'ennemi qui est à cette distance d'elle ou de son chemin. Dans les murs, il suffit d'être dans le même quartier.
 6. **Portes et remparts** (chapitre 8).
 7. **Combats** (chapitre 7), du plus au nord au plus au sud.
 8. **Moral** (chapitre 10).
@@ -111,6 +113,7 @@ Un pion sans ordre nouveau poursuit son ordre précédent.
 
 **Les batailles.** Un ost ne se commande pas troupe par troupe : il se range en batailles. Une bataille, c'est un chef nommé et les troupes rangées sous lui (trois à cinq batailles par camp, composées à la mise en place). Chaque troupe reste un pion à part, avec son effectif, son moral, sa fatigue et sa place : la bataille n'est qu'un lien de commandement. Les dragons, les personnes et les trésors n'entrent dans aucune bataille ; une troupe peut aussi rester hors bataille et se commander seule.
 - **Un ordre pour toutes.** Un ordre donné à une bataille va à son chef (c'est lui que le messager cherche) et vaut pour toutes ses troupes en ligne. Un seul ordre par bataille et par tour. Il dit l'objectif, peut dire ce que la bataille fait ensuite (« puis », avec la condition qui y fait passer) et ce qui l'arrête. Le chef l'exécute sur les deux heures et au-delà sans qu'on le lui redise.
+- **L'avance vers l'ennemi.** Un ordre de bataille d'avance (« avancer par l'artère », « contourner ») dont le but est un quartier que l'ennemi tient se range comme un assaut : la tête et la seconde vague attaquent à l'arrivée, les tireurs s'arrêtent un quartier avant et couvrent, le train et les ouvriers restent où ils sont. Pour l'empêcher, le commandant donne à la troupe son propre ordre, ou écrit la limite (« sans engager »).
 - **Les rôles.** Sauf mention contraire, les arcs et les engins couvrent, les hommes d'armes et les levées montent ou tiennent, la cavalerie garde les flancs ou poursuit ; la troupe la plus fraîche est en tête, la plus usée en réserve, et le chef relève de lui-même sa tête de colonne quand elle est à bout (fatigue 3 ou plus, ou ébranlée) s'il a une troupe fraîche en ligne. L'ordre peut en décider autrement.
 - **L'arrêt se compte sur la bataille entière** (« arrêt à soixante pertes », « deux échecs de suite au même passage : on cesse »), pas troupe par troupe. Une bataille sans consigne d'arrêt cesse d'elle-même de relancer un passage où elle a été bloquée ou repoussée deux heures de suite : elle le masque et attend un ordre.
 - **En ligne ou détachée.** Une troupe est en ligne si elle est dans le même secteur que la troupe de son chef (le château compte pour un secteur), ou à 300 m d’elle au plus même dans un autre secteur (réglage `etendue_bataille_m`). Sinon elle est détachée : elle garde son dernier ordre, et un nouvel ordre de la bataille ne lui parvient que par messager, avec son délai.
@@ -142,7 +145,7 @@ Vitesse de base : celle du type (`vitesse_kmh`), selon que le pion est sur route
 | Montée de plus de 8 % | Vitesse × 0,7 |
 | Nuit sans guide | Vitesse ÷ 2 ; 8+ sur 2d6 ou la colonne s'égare d'un secteur |
 | Guidé par le réseau ou par un habitant | Annule ruelle et nuit |
-| Secteur en troubles (colère 4+) | Vitesse ÷ 2 |
+| Secteur en troubles (colère 4+) | Vitesse ÷ 2 pour le camp contre qui la colère est tournée (pour tous, si elle ne vise personne) |
 | Secteur en feu (niveau 2+) | Infranchissable |
 | Fatigue 3 ou plus | Vitesse × 0,7 |
 
@@ -213,19 +216,25 @@ Un bois `clair` (`couvert`) cache autant mais ne gêne la marche que des engins 
 
 Un pion qui tire désigne une cible à portée et en vue. Jet : 2d6 + force de tir − protection de la cible.
 
+**On ne tire que sur ce qu'on voit, à l'heure qu'il est** : 500 m de jour, **150 m de nuit**, la vue entière si le quartier de la cible brûle, moins par pluie ou brouillard. Une troupe cachée, ou passée sans être vue de ce camp, ne se vise pas. **Les lumières** : de nuit, une troupe qui **travaille** (sape, mine, bélier, barricade, feu à combattre) **ou se bat** porte des torches et fait du bruit — **elle se voit à 300 m**, et se fait tirer dessus. Une troupe immobile et sans feu ne se voit qu'à 150 m : les engins se taisent devant elle. L'horloge et `resoudre.mjs tir` le lisent seuls ; l'arbitre qui sait la cible vue autrement (un guetteur, une fouille) le dit avec `--vue "comment"`, et c'est tracé.
+
 | Circonstance | Modificateur |
 |---|---|
 | Cible sur un rempart ou derrière une barricade | −2 |
+| Cible qui travaille au pied d'un mur — sapeurs qui sapent, troupe qui sert le bélier — **sans mantelets** (le moteur le lit sur le pion ; elle n'est jamais « abritée », mantelets ou non) | +2 |
 | Cible en colonne dans une rue ou sur une échelle | +2 |
 | Tireur sur un rempart ou un toit | +1 |
+| Tireur **ébranlé** (le moteur le lit sur le pion) | −1 |
 | Fumée, nuit | −2 |
 
 | Total | Effet sur la cible |
 |---|---|
 | 6 ou moins | Rien |
-| 7–8 | 3 % de pertes |
-| 9–10 | 6 % de pertes ; elle attaque à −1 ce tour |
-| 11+ | 9 % de pertes ; test de moral |
+| 7–8 | 3,6 % de pertes |
+| 9–10 | 7,2 % de pertes ; elle attaque à −1 ce tour |
+| 11+ | 10,8 % de pertes ; test de moral |
+
+**Les hommes exposés.** Les pertes se comptent sur les hommes réellement sous le tir. Une troupe **sur un rempart** est en file sur le chemin de ronde : un tir n'en prend que **200 au plus** (réglage `remparts.exposes_max`), que le tir vienne du dehors ou d'enfilade. Ailleurs, l'arbitre peut donner le nombre d'exposés (`--exposes N`) quand une partie seulement de la troupe est sous le tir.
 
 Les pertes se comptent sur **les hommes réellement exposés au tir** (ceux qui sont au mur, sur l'échelle, dans la rue battue), pas sur tout le pion : `--exposes N`.
 
@@ -233,7 +242,7 @@ Les archers ont de quoi tirer douze tours ; ensuite il faut un tour au calme pr�
 
 ### Les types de la seconde partie — le tir
 
-- **Arbalétriers.** Leurs carreaux ignorent 2 points de protection de la cible (jamais en dessous de 0). Ils tirent **un tour sur deux** : le tour qui suit un tir, ils rechargent et ne tirent pas (note `recharge` sur le pion). Ils peuvent se battre en mêlée pendant qu'ils rechargent.
+- **Arbalétriers.** Leurs carreaux ignorent 2 points de protection de la cible (jamais en dessous de 0). Ils tirent **une heure sur deux** : l'heure qui suit un tir, ils rechargent et ne tirent pas (note `recharge` sur le pion). Après un tour de deux heures ou plus, la recharge est faite dans le tour. Ils peuvent se battre en mêlée pendant qu'ils rechargent.
 
 ## 7. Le combat
 
@@ -255,7 +264,7 @@ Un combat oppose les pions au contact sur un même passage. Il se résout une fo
 
 | Rapport | Moins de 0,4 | 0,4 à 0,8 | 0,8 à 1,25 | 1,25 à 1,75 | 1,75 à 2,5 | 2,5 à 3,5 | 3,5 et plus |
 |---|---|---|---|---|---|---|---|
-| Colonne | Échec d'office (R, pertes 40/4) | 1:2 | 1:1 | 3:2 | 2:1 | 3:1 | 4:1 |
+| Colonne | Échec d'office (R, pertes 57,6/5,8) | 1:2 | 1:1 | 3:2 | 2:1 | 3:1 | 4:1 |
 
 **Étape 3 — Les modificateurs au jet** (ils s'additionnent, sans plafond vers le haut : un assaut bien entouré vaut tout ce qu'il a réuni. **Vers le bas, le total ne descend pas sous −4** : un assaut mal engagé reste jouable. La table se lit « 2 ou moins » et « 12 ou plus » aux extrêmes) :
 
@@ -279,13 +288,13 @@ Un combat oppose les pions au contact sur un même passage. Il se résout une fo
 
 | 2d6 | 1:2 | 1:1 | 3:2 | 2:1 | 3:1 | 4:1 et plus |
 |---|---|---|---|---|---|---|
-| 2 ou moins | 40/4 R | 30/6 R | 30/8 R | 24/10 R | 20/10 B | 16/12 B |
-| 3–4 | 30/6 R | 24/8 R | 24/10 B | 20/12 B | 16/16 B | 12/20 P |
-| 5–6 | 24/8 R | 20/10 B | 20/12 B | 16/16 P | 12/20 P | 10/24 P |
-| 7 | 20/10 B | 20/12 B | 16/16 P | 12/20 P | 10/24 P | 8/30 P+ |
-| 8–9 | 20/12 B | 16/16 P | 12/20 P | 10/24 P | 8/30 P+ | 6/36 P+ |
-| 10–11 | 16/16 P | 12/20 P | 10/24 P+ | 8/30 P+ | 6/36 E | 4/40 E |
-| 12 ou plus | 12/20 P | 10/24 P+ | 8/30 P+ | 6/36 E | 4/40 E | 4/50 E |
+| 2 ou moins | 57,6/5,8 R | 43,2/8,6 R | 43,2/11,5 R | 34,6/14,4 R | 28,8/14,4 B | 23/17,3 B |
+| 3–4 | 43,2/8,6 R | 34,6/11,5 R | 34,6/14,4 B | 28,8/17,3 B | 23/23 B | 17,3/28,8 P |
+| 5–6 | 34,6/11,5 R | 28,8/14,4 B | 28,8/17,3 B | 23/23 P | 17,3/28,8 P | 14,4/34,6 P |
+| 7 | 28,8/14,4 B | 28,8/17,3 B | 23/23 P | 17,3/28,8 P | 14,4/34,6 P | 11,5/43,2 P+ |
+| 8–9 | 28,8/17,3 B | 23/23 P | 17,3/28,8 P | 14,4/34,6 P | 11,5/43,2 P+ | 8,6/51,8 P+ |
+| 10–11 | 23/23 P | 17,3/28,8 P | 14,4/34,6 P+ | 11,5/43,2 P+ | 8,6/51,8 E | 5,8/57,6 E |
+| 12 ou plus | 17,3/28,8 P | 14,4/34,6 P+ | 11,5/43,2 P+ | 8,6/51,8 E | 5,8/57,6 E | 5,8/72 E |
 
 | Effet | Sens |
 |---|---|
@@ -347,7 +356,7 @@ Ce qui est à bord d'une nef perdue est perdu avec elle, au prorata des nefs du 
 
 **Le tir des nefs.** Une escadre, une nef amirale ou des nefs à scorpions tirent comme une troupe (chapitre 6), sur un quai, un rempart de mer ou d'autres nefs.
 
-**Débarquer.** À un quai : un pion par quai et par tour ; les nefs sont immobiles tant qu'on débarque. **Sans quai** — grève, berge, banc de vase — seuls les **chalands** et les **barques** débarquent ; la troupe prend pied en désordre (−1 à ses jets le tour du débarquement, et elle ne tire pas). Chevaux, chariots et engins ne débarquent qu'à quai.
+**Débarquer.** À un quai : un pion par quai et **par heure** (douze par quai dans un tour d'approche de douze heures) ; les nefs sont immobiles tant qu'on débarque. **Sans quai** — grève, berge, banc de vase — seuls les **chalands** et les **barques** débarquent ; la troupe prend pied en désordre (−1 à ses jets le tour du débarquement, et elle ne tire pas). Chevaux, chariots et engins ne débarquent qu'à quai.
 
 **Le blocus.** Des navires de guerre qui tiennent une passe (l'embouchure, un bras du fleuve) la ferment : rien ne passe sans les combattre ou sans leur échapper.
 
@@ -365,14 +374,17 @@ Ce qui est à bord d'une nef perdue est perdu avec elle, au prorata des nefs du 
 
 **Une porte fermée** a 10 points. On ne passe pas tant qu'il en reste.
 
-| Moyen | Points retirés par tour |
+**Ouvrir une porte aux siens.** La troupe qui tient une porte, du dedans, peut l'ouvrir à des amis : c'est l'ordre **« Ouvrir une porte aux siens »** (`ouvrir-porte`), donné avec la porte pour lieu. Il faut cinq minutes pour lever les barres. Les amis passent alors, cent hommes par minute, et ceux qui arrivent avant l'ouverture attendent au pied du mur. La porte se referme d'elle-même quand le dernier ami est passé, ou dix minutes après l'ouverture si personne ne vient. **On n'ouvre jamais si l'ennemi est en vue** : un ennemi dans l'un des deux quartiers de la porte, ou à moins de 300 m de la troupe qui ouvre, et la porte reste fermée — l'arbitre tranche. Un ennemi qui se présente pendant qu'elle est ouverte a une fenêtre à saisir : l'arbitre dit s'il entre. Une porte murée ne s'ouvre pas. L'horloge joue tout cela seule (`outils/horloge.mjs`) ; l'état de la porte est daté dans la vérité (`portes.<nom>.ouverte`).
+
+| Moyen | Points retirés par heure |
 |---|---|
-| Bélier servi par un pion | 1d6 + 2 (1d6 si le rempart au-dessus est défendu et non supprimé) |
+| Bélier servi par un pion | 1d6 + 2 (1d6 si le rempart au-dessus est défendu et non réduit au silence ; 1d6 + 1 s'il lui reste moins de 50 tireurs valides) |
 | Haches, sans bélier | 1d3 |
+| Contre une **porte murée** (maçonnerie) | Bélier : 1d3 + 1 (1d3 si le rempart est défendu) ; haches : rien ; sape, trébuchet et dragon : inchangés. Aucun réseau ne l'ouvre. |
 | Feu de dragon sur la porte | 1d6 + taille du dragon ; la porte et ses abords prennent feu (niveau 1) |
 | Ouverte de l'intérieur par le réseau | Tout d'un coup, sur 9+ (7+ si le Guet de cette porte est engagé ailleurs) ; sur 4 ou moins le réseau est pris |
 
-Un pion qui sert le bélier subit le tir du rempart à +2.
+Un pion qui sert le bélier subit le tir du rempart à +2. Dans un tour de plusieurs heures, le bélier et les haches frappent une fois par heure : `porte --heures N` joue les N frappes à la suite, s'arrête quand la porte tombe et dit à quelle heure.
 
 **L'escalade** demande des échelles. C'est un combat du chapitre 7 avec le modificateur −3, et cent hommes engagés au plus par troupe à échelles. **Dresser les échelles prend trente minutes** au pied du mur avant la première manche : pendant ce temps la troupe est sous le tir du rempart, et qui tire sur elle le fait à +2 (cible sur une échelle). **Un assaut repoussé perd ses échelles** : la troupe ébranlée ou en déroute les laisse au pied du mur et ne peut plus escalader. L'horloge applique tout cela seule. Un rempart sans défenseur se franchit en un tour sans combat.
 
@@ -388,24 +400,24 @@ Ce que cela donne, appliqué par l'horloge sans que l'arbitre ait à y penser :
 
 **Les tours du mur.** Le mur de la ville porte une tour nommée tous les 300 m environ entre les portes (vingt-six tours, plus les tours des sept portes : la tour du Guet, la tour aux Corbeaux…). Elles sont sur la carte. Une batterie de scorpions ou une troupe placée à 40 m d'une tour y est postée : le pion porte le nom de la tour, et l'ordre ou le rapport peut la nommer. C'est là que le défenseur place ses scorpions : une tour est sur le rempart (tir +1, cible à −2) et se défend comme lui.
 
-**Une barricade** se monte en un tour entier par un pion ou par la milice, qui ne fait rien d'autre ce tour-là. Elle ne se monte ni ne se refait **au contact de l'ennemi** : il faut un passage en arrière, hors de la mêlée. Étayer une porte ou combler une voûte obéit à la même règle. Elle se détruit en la prenant, ou par le feu. Brûlée par un dragon dans les murs, elle coûte le prix du feu (chapitre 9).
+**Une barricade** demande une troupe d'au moins **100 hommes** (des maçons, même une poignée) et des **heures de travail** : une heure avec des maçons, deux sans ; la troupe ne fait rien d'autre. Un tour d'une heure sans maçons la **commence**, le suivant la **finit** ; un tour d'accalmie de deux heures la fait d'un coup. Commencée, elle ne compte pas. Finie, **elle ne compte au combat que si une troupe la tient** : non gardée, l'ennemi qui entre dans le quartier la défait en un quart d'heure ; gardée, il le voit en arrivant au contact, avec le nombre d'hommes qui la tiennent. Elle ne se monte ni ne se refait **au contact de l'ennemi** : il faut un passage en arrière, hors de la mêlée. Étayer une porte ou combler une voûte obéit à la même règle. Elle se détruit en la prenant, ou par le feu. Brûlée par un dragon dans les murs, elle coûte le prix du feu (chapitre 9).
 
 ### Les types de la seconde partie — portes et remparts
 
 - **Échelles** (équipement). La troupe qui les porte peut escalader (−3, ci-dessus) ; elle les perd si l'assaut est repoussé. Sans échelles, pas d'escalade.
 - **Bélier** (équipement). La troupe qui le porte enfonce une porte (table ci-dessus).
-- **Mantelets** (équipement). La troupe qui les porte ne subit pas le +2 du tir du rempart quand elle sert le bélier ou qu'elle sape. Ils brûlent au premier feu de dragon.
+- **Mantelets** (équipement). La troupe qui les porte ne subit pas le +2 du tir du rempart quand elle sert le bélier ou qu'elle sape. **Ils se partagent** : ils couvrent aussi une troupe amie du même quartier qui travaille au même ouvrage, ou qui se tient à 100 m au plus — pour le +2 du tir comme pour la sape, que le tir du rempart n'arrête alors pas. Ils brûlent au premier feu de dragon.
 - **Tour de siège.** Elle avance à 0,5 km/h et ne franchit ni fossé ni ruelle. La troupe qui l'accompagne (même secteur, au pied du même mur) escalade **sans le −3**. 10 points de structure : elle en perd comme une porte (haches 1d3, scorpion ou feu grégeois 1d6) ; **un feu de dragon la détruit**. Tous les scorpions à portée peuvent la prendre pour cible.
-- **Sapeurs.** Au pied d'une porte ou d'un mur, à couvert, ils lui retirent 1d3 + 1 points par tour. Après **trois tours de sape au même endroit**, le mur est en brèche praticable, quels que soient les points restants. Ils subissent le tir du rempart à +2, sauf mantelets. Ils ne se battent pas en sapant : attaqués, ils cessent.
+- **Sapeurs.** Au pied d'une porte ou d'un mur, à couvert, ils lui retirent 1d3 + 1 points par heure. **Si un bélier bat la même porte dans la même heure, seul le meilleur des deux dés compte** : c'est le même pan de maçonnerie et la même place au pied du mur. Les mantelets d'un pion ami qui travaille au pied de la même porte couvrent aussi les sapeurs. Après **trois heures de sape au même endroit**, le mur est en brèche praticable, quels que soient les points restants. Ils subissent le tir du rempart à +2, sauf mantelets. **Sous le tir, sans mantelets, la sape s'arrête** : tant que des tireurs ennemis debout défendent la porte ou le mur, l'heure ne compte pas (ni points, ni heure de sape) ; faire taire ces tireurs ou porter des mantelets la rétablit (l'horloge le compte seule). Ils ne se battent pas en sapant : attaqués, ils cessent.
 - **Trébuchet.** Trente servants, 8 points de structure, sans défense. Il roule à 1 km/h sur route, 0,5 en ville, et **se monte en trois heures** là où il s'arrête ; déplacé, il est à remonter. Monté, il tire **une fois par heure**, de 100 à 450 m (plus loin que les scorpions, 350 m), sur ce que désigne son ordre « Bombarder » : une **batterie de scorpions** (2d6, 9+ : un engin détruit) ; sinon la **porte fermée** du quartier visé (8+ : 1d6 points ; à zéro, c'est une brèche, comme après une sape) ; sinon le **quartier** lui-même (7+ : pots à feu, le feu monte d'un niveau, jusqu'à 2, et la colère avec lui, contre le tireur). De nuit, ou si la fumée couvre l'engin ou la cible : −2. Il perd sa structure comme une tour de siège (haches 1d3, scorpion ou feu grégeois 1d6) et **un feu de dragon le détruit** ; une troupe qui l'atteint le prend ou le brûle. 6 points à la composition.
 - **Ce que l'horloge compte seule.** Les coups portés à une porte (bélier, haches), **les heures de sape** (ordre « Saper » donné à des sapeurs au pied d'une porte fermée ou murée : 1d3 + 1 par heure, brèche à la troisième heure) et **le montage et les tirs du trébuchet**. Une porte tombée par la sape ou sous les pierres est marquée `breche` : les maçons ne la referment pas. Restent à l'arbitre : le tir du rempart sur ceux qui servent le bélier ou qui sapent (+2, sauf mantelets), la sape d'un mur loin de toute porte, et les coups portés à un engin.
-- **Maçons et charpentiers.** Ils rendent 1d3 points par tour à une porte (jamais au-dessus de 10), hors du contact de l'ennemi. Ils dressent une barricade en un tour, même s'ils ne sont qu'une poignée. Ils ne referment pas une brèche de sape.
+- **Maçons et charpentiers.** Ils rendent 1d3 points par tour à une porte (jamais au-dessus de 10), hors du contact de l'ennemi. Ils dressent une barricade en une heure, même s'ils ne sont qu'une poignée (deux heures pour une troupe sans eux). Ils ne referment pas une brèche de sape.
 
 ## 9. Les dragons
 
-**Une action lourde par tour**, au plus : brûler un point, supprimer une défense, chasser un dragon, couvrir une colonne. Reconnaître, intimider, se déplacer et se poser sont des actions légères ; un dragon en fait une en plus.
+**Une action lourde par tour**, au plus : brûler un point, supprimer une défense, chasser un dragon, couvrir une colonne. Reconnaître, intimider, se déplacer et se poser sont des actions légères ; un dragon en fait une en plus. **Intimider sous les traits coûte** : dès qu'une batterie tire sur la passe, l'intimidation prend 1 point d'endurance, qu'elle réussisse ou que le dragon rompe.
 
-**Endurance.** Chaque action lourde coûte 1 point d'endurance. À 0, le dragon doit se poser et se reposer deux tours entiers pour récupérer 2 points. Un dragon qui se nourrit (deux tours, posé, près de bétail) récupère tout.
+**Endurance.** Chaque action lourde coûte 1 point d'endurance. **Voler coûte aussi** : 1 point par tranche de quatre heures passées en l'air, comptées par le moteur à la fin de chaque tour (`fin-de-tour`, champ `vol_heures`) ; le compte ne s'efface pas quand le dragon se pose, seulement après un repos mené au bout ou un repas. Tenir un dragon en réserve dans le ciel n'est donc pas gratuit : chaque camp choisit quand le sien se pose. À 0, le dragon doit se poser et se reposer deux tours entiers pour récupérer 2 points. Un dragon qui se nourrit (deux tours, posé, près de bétail) récupère tout.
 
 **Les scorpions.** Chaque batterie à moins de 350 m tire sur un dragon qui agit bas (brûler, supprimer, intimider, se poser). Jet : 2d6 + (engins ÷ 2) − la moitié de la taille du dragon (arrondie au-dessus). **Quatre batteries au plus tirent sur une même passe** : la batterie visée, puis les plus proches ; les autres n'ont pas l'angle. **Les scorpions tirent avant que l'action basse ne prenne effet** : le moteur les fait tirer de lui-même au début de la commande `dragon`.
 
@@ -426,14 +438,18 @@ Ce que cela donne, appliqué par l'horloge sans que l'arbitre ait à y penser :
 
 **Blessures.** Chaque blessure retire 1 à l'endurance maximale et 1 au feu. Un dragon qui a autant de blessures que sa taille est abattu, ou s'enfuit et ne revient pas (au choix de l'arbitre selon l'endroit). Un dragon dont le cavalier meurt en vol devient incontrôlable : il attaque ce qui l'a blessé, puis s'éloigne.
 
+**Le dragon libre.** Un dragon hors de chaîne et sans cavalier en selle n'obéit plus à personne : un ordre qui le nomme n'est pas exécuté. Au début de chaque heure, tant qu'il n'a rien fait ce tour, 2d6 (+2 si son cavalier ou des gardiens de son camp l'appellent à la voix depuis son antre) : **2–4**, il fond sur la troupe la plus proche à 500 m, **de n'importe quel camp** (une passe « brûler ») ; **5–6**, il chasse hors des murs et frappe d'abord une troupe montée ; **7–9**, il reste posé ; **10–12**, il rentre à son antre et s'y laisse enchaîner. Le feu qu'il allume pèse sur le camp qui l'a lâché (colère, quartiers embrasés). C'est le prix d'une bête lâchée ; l'enchaîner reste le choix sûr. Le moteur le fait seul (outils/dragon-libre.mjs).
+
 **Supprimer une défense.** Le dragon passe ; la batterie ou le pion sur le rempart visé ne tire pas et ne compte pas ce tour (jet 2d6 + feu : 10+). La batterie est détruite sur 13+.
 
 **Brûler un point.**
 
 | Cible | Effet |
 |---|---|
-| Troupe à découvert | Pertes = feu × 4 % ; test de moral à −feu ÷ 2 |
+| Troupe à découvert — hors les murs, **ou postée dans un lieu « dehors » du plan du château** (le pied d'un mur, le devant d'une porte) : le moteur le lit sur le pion | Pertes = feu × 4 % ; test de moral à −feu ÷ 2 ; le quartier ne prend pas feu ; ses mantelets brûlent |
 | Troupe dans les rues ou sur un rempart | Pertes = feu × 2 % ; test de moral à −1 ; le secteur prend feu au niveau 1 |
+| Feu de dragon **dans le château** (une enceinte close) | Le feu prend et monte comme dans les murs, mais **sans colère** : un château n'a pas d'habitants à retourner. Le secteur retient qui l'a allumé (`feu_par`). Au niveau 3, le feu gagne les quartiers voisins, où la colère joue contre le camp du dragon. |
+| Troupe **sous une voûte prise en enfilade** — postée dans un passage voûté du château, ou sous une porte qui ne ferme plus (enfoncée, ouverte, en brèche) : le moteur le lit sur le pion | Pertes = feu × 6 % ; test de moral à −feu ÷ 2, sans le +1 de l'abri ; le secteur prend feu au niveau 1 ; ses mantelets brûlent. La voûte n'abrite pas : la flamme s'y engouffre. Une porte encore fermée protège ceux qui sont derrière. |
 | Porte | Voir chapitre 8 |
 | Navire à quai, escadre | 1d6 nefs perdues ; test de moral |
 | Bâtiment, quartier | Le secteur prend feu au niveau 2 |
@@ -444,7 +460,7 @@ Ce que cela donne, appliqué par l'horloge sans que l'arbitre ait à y penser :
 
 Un dragon peut donc appuyer un assaut une fois par secteur ; le brûler deux fois ferme le passage à ses propres hommes. Hors les murs, seule la table s'applique.
 
-**Intimider sans brûler.** Le dragon passe bas et rugit. Toute troupe de **qualité 1** en dessous teste son moral. **À l'abri**, elle teste à +2 ; **couverte par une batterie de scorpions amie** en état (à 350 m ou dans le même quartier), à +1 de plus. Voir « L'abri face au dragon », chapitre 10. Donne +1 au combat ami **si le dragon reste bas tout le tour** : il essuie alors le tir des scorpions à portée. Ne met pas le feu.
+**Intimider sans brûler.** Le dragon passe bas et rugit. **Toute troupe ennemie sur le rempart en dessous baisse la tête** sur 2d6 + taille du dragon − sa qualité, 7 ou plus : elle ne perd personne, mais de tout le tour elle ne tire plus sur ce qui travaille au pied du mur (bélier, sapeurs, échelles). Toute troupe de **qualité 1** en dessous teste son moral. **À l'abri**, elle teste à +2 ; **couverte par une batterie de scorpions amie** en état (à 350 m ou dans le même quartier), à +1 de plus. Voir « L'abri face au dragon », chapitre 10. Donne +1 au combat ami **si le dragon reste bas tout le tour** : il essuie alors le tir des scorpions à portée. Ne met pas le feu.
 
 **Duel de dragons.** Chacun : 2d6 + (2 × taille) + expérience − blessures. Plusieurs dragons contre un : on prend le meilleur et on lui ajoute la taille de chaque autre. Les blessures du camp nombreux vont au meilleur.
 
@@ -459,7 +475,7 @@ Un dragon peut donc appuyer un assaut une fois par secteur ; le brûler deux foi
 
 Un dragon abattu au-dessus de la ville tombe dans un secteur tiré au hasard parmi les voisins : feu de niveau 2 et colère +2. Son cavalier survit sur 10+.
 
-**Dragon posé.** Une troupe au contact peut l'attaquer : elle perd 15 % et inflige 1 blessure sur 10+ (8+ si le cavalier est à terre). D'autres dragons peuvent aussi fondre sur lui : c'est un duel, où l'assaillant prend **+2 de surprise la première fois seulement, et seulement si le dragon posé n'est pas gardé** (ni batterie amie à moins de 350 m, ni veille ordonnée). **Les batteries amies à moins de 350 m tirent sur les assaillants** avant le duel.
+**Dragon posé.** Une troupe au contact peut l'attaquer : elle perd 15 % et inflige 1 blessure sur 10+ (8+ si le cavalier est à terre). D'autres dragons peuvent aussi fondre sur lui : c'est un duel, où l'assaillant prend **+2 de surprise la première fois seulement, et seulement si le dragon posé n'est pas gardé** (ni batterie amie à moins de 350 m, ni veille ordonnée). **Les batteries amies à moins de 350 m tirent sur les assaillants** avant le duel. **La veille.** Une veille ordonnée (un ordre ou une condition du joueur : « si un dragon paraît, reprendre l'air ») ne fait pas décoller d'office : 2d6 + expérience du dragon posé, −2 de nuit ; sur 8+, il est en l'air à temps et il n'y a pas de duel posé (il accepte alors un duel ordinaire ou rompt, selon ses ordres) ; sinon le duel posé a lieu, sans surprise. Aucune clause de joueur ne remplace ce jet (`duel --pose --garde`). **Le décollage.** Un dragon posé sans veille qui perd ce duel de 6 ou plus n'est pas abattu d'office : il jette 2d6 + son expérience ; sur 8+, il s'arrache du sol, prend deux blessures au lieu d'être abattu et rompt (l'arbitre dit où il fuit). Le moteur fait ce jet seul (`duel --pose`) ; il ne vaut pas pour des dragons agrippés.
 
 ### Les types de la seconde partie — contre les dragons
 
@@ -484,12 +500,22 @@ Un dragon abattu au-dessus de la ville tombe dans un secteur tiré au hasard par
 | Résultat | Effet |
 |---|---|
 | Réussi | Rien |
-| Raté de 1 à 3 | **Ébranlé** : recule d'un passage, moral −1, n'attaque pas au prochain tour |
+| Raté de 1 à 3 | **Ébranlé** : recule d'un passage, moral −1, n'attaque pas au prochain tour. Elle en sort par le test « Se remettre » ci-dessous |
 | Raté de 4 ou plus | **Déroute** : fuit vers son issue, moral −3, ne combat plus tant qu'il n'est pas rallié. **Une troupe qui n'a encore perdu personne ne part pas en déroute : elle n'est qu'ébranlée** |
 
 **L'abri face au dragon.** Une troupe est à l'abri quand elle est **sur le rempart**, **derrière une barricade**, ou **postée dans un lieu couvert du château** (bâtiment, tour, cave, passage, mur, porte). La rue et la cour n'abritent pas. À l'abri : **+2** au test d'intimidation, **+1** au test de moral après le feu. Une batterie de scorpions amie en état, à 350 m ou dans le même quartier, donne **+1** de plus sous l'intimidation : on tient mieux quand quelqu'un répond au dragon. L'horloge l'applique seule et le note dans le journal (`abrites`, `couvertes`, `abri`) ; ne le rajoute pas à la main.
 
 **La contagion s'arrête au premier bond.** Une troupe en déroute fait tester ses voisins ; **une troupe qui a fui par contagion ne fait tester personne**. Une panique touche donc les voisins de la première troupe rompue, pas toute la ligne de proche en proche. L'outil le tient (`deroute_par_contagion_au_tour`).
+
+**Décrocher au contact.** Une troupe qui reçoit l'ordre de se replier ou de se porter ailleurs alors qu'une troupe ennemie **sous ordre d'assaut est à 100 m** ne rompt pas gratuitement : **test de moral, à −1 si elle est déjà ébranlée**. Réussi, elle décroche en ordre. Raté, elle part en désordre : **5 % de pertes**, et l'effet du test (ébranlée ou en déroute). **Un engin ou une batterie ne s'emmène pas sous l'assaut** : il reste sur place, et l'arbitre dit s'il est pris ou mis hors d'usage. Un repli ordonné avant le contact est libre : c'est le moment qui compte. L'horloge le règle seule.
+
+**Tournée, encerclée.** Une troupe est **tournée** quand l'ennemi est à son contact et qu'il tient **toutes ses issues par terre** : chaque quartier voisin a une troupe ennemie debout, et aucune troupe amie en ordre n'y tient le passage. Cela se lit sur la position, et tombe dès qu'une issue se libère : un secours qui chasse l'ennemi d'un quartier voisin la dégage.
+- **Attaquée**, elle est prise de face et de flanc : **l'assaillant a +2**, et elle **teste son moral une fois par tour de combat ; raté, elle se rend.**
+- **Pour partir** — décrocher, ou chassée de son quartier — elle doit **percer : 2d6, +1 de nuit, +1 si une troupe amie en ordre est à 200 m, −1 si elle est ébranlée. 7 ou plus, elle passe en perdant 10 %.** Sinon elle reste où elle est, **encerclée** ; chassée et encerclée, elle teste aussitôt son moral, et se rend sur un raté.
+- **La garde jurée ne se rend jamais** : encerclée, elle se bat où elle est.
+- Une troupe tournée le sait (sa vue le dit). L'horloge règle tout cela seule ; à la main : `resoudre.mjs repli`. Raison : garder ses flancs doit compter ; une barricade tournée est un piège.
+
+**Se remettre, se rallier seule.** Toutes les **deux heures** passées sans perdre un homme (réglage `ebranle_heures`), une troupe ébranlée ou en déroute qui n'a **aucun ennemi à 200 m** teste son moral : 2d6 au plus son **moral de départ** (celui de son type, corrigé par ses écarts — pas celui qui lui reste), **+1 près d'un train ou d'un chef** de son camp. Ébranlée : réussi, elle revient **en ordre**. En déroute : le test est à **−2** ; réussi, elle redevient **ébranlée**, et il lui faudra un second test pour revenir en ordre. Raté, rien ne s'aggrave : elle retestera deux heures plus tard. Après un tour d'accalmie de plusieurs heures, elle fait **un test par tranche de deux heures écoulées** (six heures : trois tests). L'ennemi trop près : pas de test. Ralliée (de la déroute à ébranlée, ou d'ébranlée à en ordre), elle retrouve **au moins son moral de départ −1** : le moral perdu ne revient jamais tout entier (réglage du 10 décembre). L'horloge le fait seule, au début du tour, et l'écrit au journal de l'arbitre.
 
 **Rallier** : un chef nommé au contact, hors de vue de l'ennemi, un tour entier, puis test de moral réussi.
 
@@ -497,7 +523,7 @@ Un dragon abattu au-dessus de la ville tombe dans un secteur tiré au hasard par
 
 ### Les types de la seconde partie — le moral
 
-- **Mercenaires.** Ils testent le moral à **chaque revers**, même sans pertes : voisin en déroute à vue, chef tué ou pris, solde menacée (trésor pris, perdu ou parti). Raté : ils cessent le combat sur place et attendent l'offre. L'adversaire qui a de l'or sous la main — le trésor, ou une part — peut les **racheter** : ils passent à lui au tour suivant.
+- **Mercenaires.** Ils testent le moral à **chaque revers**, même sans pertes : voisin en déroute à vue, chef tué ou pris, solde menacée (trésor pris, perdu ou parti). Ce test vaut même si la troupe qui fuit vaut moins qu'eux. Raté : ils cessent le combat sur place et attendent l'offre ; **les deux camps qui les voient l'apprennent**. L'adversaire qui a de l'or sous la main — son trésor, ni pris ni embarqué, à **500 m ou moins** — peut les **racheter** : il en coûte **4**, retirés de la valeur du trésor, et ils passent à lui à la fin du tour, en ordre. Le rachat se demande par un ordre du souverain (« racheter les mercenaires »). **Sans offre au bout de deux tours**, ils quittent le combat et s'en vont.
 - **Garde jurée.** Elle ne teste jamais le moral et ne se rend pas : elle tient où elle est ou elle y meurt. Un ordre de repli s'exécute ; une déroute, jamais.
 - **Capitaine de renom** (attaché à une troupe, `capitaine_de_renom`). Sa troupe a l'initiative d'office quand elle est sans ordre (« L'initiative des capitaines ») ; +1 à son moral ; une troupe amie en désordre ou en déroute à 200 m se rallie sur un test de moral réussi à +1. Tué ou pris avec sa troupe si elle est détruite ou se rend.
 
@@ -551,7 +577,11 @@ Chaque secteur a une colère de 0 à 6, et un camp qu'il tient pour responsable.
 | 4–5 | **Troubles** : mouvement ÷ 2, les habitants renseignent l'autre camp |
 | 6 | **Émeute** : un pion de foule (500, qualité 1, moral 6, mêlée 1) attaque la troupe la plus proche du camp tenu pour responsable |
 
+**Un seul compte.** La colère d'un quartier est un seul nombre, tourné contre un camp. Ce qui fâche le quartier contre un camp — une réquisition, un feu, un dragon, un combat de rue, un pillage, l'occupation comptée à l'aube — **retire d'abord à la colère qu'il avait contre l'autre** ; il ne se retourne que si elle passe par zéro. Un quartier à 4 contre les Verts où les Noirs réquisitionnent passe à 3 contre les Verts, et non à 5 contre les Noirs. Le moteur le compte seul (`outils/colere.mjs`).
+
 **La faveur du peuple.** La colère d'un quartier vise un camp ; elle peut viser le défenseur aussi bien que l'assaillant. Un **geste** d'un camp pour les habitants compte : faire reculer un feu d'un niveau, distribuer du grain, pendre des pillards, ou tenir deux tours de suite, avec une troupe disciplinée et sans combat, un quartier où l'autre camp n'a plus personne (« ils ne vous protègent même pas »). Chaque geste fait d'abord **baisser de 1 la colère tournée contre ce camp** ; quand il n'y en a plus, il fait **monter de 1 la colère contre l'autre camp**. Un seul geste compte par quartier et par tour (`node outils/resoudre.mjs faveur --secteur … --camp …`). La fin de tour compte seule le feu combattu sur ordre (« éteindre le feu ») et le quartier tenu : celui-ci vaut une fois par changement de mains, et la ville est au défenseur au départ.
+
+**Le quartier tenu, au juste.** Le camp qui le **domine** — il y est seul, ou **à quatre contre un** en hommes, la même règle que pour nourrir les habitants — avec une troupe réglée (qualité 3 ou plus), **en ordre** et à l'arrêt, pendant **deux fins de tour calmes**. Calme : pas de feu au niveau 2, et aucune troupe du quartier **en mêlée**. On est en mêlée quand on se bat **dans** le quartier : défenseur d'un combat, assaillant qui se bat dans son propre quartier, tireur et cible du même quartier. **Être visé depuis un autre quartier ne trouble rien**, et le tir garde son effet sur les hommes. Un tour troublé **suspend** le compte, il ne l'efface pas ; le compte repart de zéro si un autre camp prend le dessus. Les combats et les tirs de l'horloge comptent comme ceux de l'arbitre. Raison : on retient un quartier en s'y battant, pas en tirant dessus ; un reste qui se tait ne bloque plus rien.
 
 | Colère contre un camp | Ce que l'autre camp y gagne |
 |---|---|
@@ -560,33 +590,41 @@ Chaque secteur a une colère de 0 à 6, et un camp qu'il tient pour responsable.
 
 La faveur rallie la ville, pas la forteresse : elle n'ouvre ni le Donjon Rouge ni une porte gardée.
 
-**Tenir la ville : trois ordres.** Un camp agit sur la colère par trois ordres, donnés à une troupe à pied ou à cheval avec un quartier pour lieu. La troupe y va, et le geste se fait quand elle y est (un par ordre). Les trois demandent que le camp **tienne seul le quartier** (chapitre 14 bis : il y a seul des troupes), et la limite ci-dessus vaut pour eux : un seul geste compte par quartier et par tour ; l'ordre de trop est refusé et ne coûte rien. L'horloge les joue seule (`outils/peuple.mjs`) et les écrit au dossier de l'arbitre.
+**Tenir la ville : trois ordres.** Un camp agit sur la colère par trois ordres, donnés à une troupe à pied ou à cheval avec un quartier pour lieu. La troupe y va, et le geste se fait quand elle y est (un par ordre). Les trois demandent que le camp **tienne seul le quartier** (chapitre 14 bis : il y a seul des troupes), et la limite ci-dessus vaut pour eux : un seul geste compte par quartier et **par heure** ; l'ordre de trop est refusé et ne coûte rien. Dans un tour d'accalmie de plusieurs heures, la troupe qui garde cet ordre et reste dans le quartier refait le geste à chaque heure (le grain coûte ses rations à chaque fois). L'horloge les joue seule (`outils/peuple.mjs`) et les écrit au dossier de l'arbitre.
 
 | Ordre | Ce qu'il coûte | Ce qu'il fait |
 |---|---|---|
 | **Distribuer du grain** (`distribuer-grain`) | 300 rations, prises aux magasins du camp, puis à ses trains, puis à la réserve du donjon s'il tient l'enceinte et qu'elle n'est pas coupée. Refusé si le camp ne les a pas | Un geste de faveur : la colère tournée contre ce camp baisse de 1 ; s'il n'y en a pas, elle monte de 1 contre l'autre |
-| **Faire une proclamation** (`proclamer`) | Rien, mais un jet : 2d6, +1 si une troupe disciplinée (qualité 3 ou plus) du camp tient le quartier depuis le tour d'avant, −1 si le quartier brûle ou a brûlé. Une seule par jour, par quartier et par camp | 8 ou plus : un geste de faveur. 5 à 7 : rien. 4 ou moins : elle se retourne, et c'est l'autre camp qui en tire le geste (la colère monte de 1 contre celui qui a parlé, ou baisse de 1 contre l'autre) |
+| **Faire une proclamation** (`proclamer`) | Rien, mais un jet : 2d6, +1 si une troupe disciplinée (qualité 3 ou plus) du camp tient le quartier depuis le tour d'avant, −1 si le quartier brûle ou a brûlé. Autant qu'on veut, mais une seule compte par heure dans un quartier (comme tout geste) | 8 ou plus : un geste de faveur. 5 à 7 : rien. 4 ou moins : elle se retourne, et c'est l'autre camp qui en tire le geste (la colère monte de 1 contre celui qui a parlé, ou baisse de 1 contre l'autre) |
 | **Pendre les pillards** (`pendre-pillards`) | Seulement dans un quartier où une troupe du camp a pillé, et une fois par pillage | La colère tournée contre ce camp baisse de 1 (rien de plus : on ne gagne pas la ville en pendant ses hommes), et chaque troupe fautive teste son moral (chapitre 10) |
 
 Un geste réussi vaut aussi pour l'aube suivante : le quartier est « apaisé la veille » et l'occupation n'y fait pas monter la colère (chapitre 14 bis). L'arbitre marque un pillage par `node outils/peuple.mjs piller --pion X` : colère +2 contre la troupe, et la trace qui permettra de pendre.
 
 **L'émeute.** À chaque aube, tout quartier à colère 6 lève **sa foule** (500, qualité 1, moral 6, mêlée 1 ; elle n'obéit à aucun camp) contre le camp tenu pour responsable. Elle naît dans le quartier et attaque la troupe la plus proche de ce camp, dans le quartier ou chez ses voisins ; le combat est à l'arbitre, la foule attaquante. Si ce camp n'a personne à portée, aucune foule ne se lève : les habitants passent à l'autre camp (table ci-dessus). Une seule foule par quartier. Elle retombe de deux façons :
 
-- **dispersée au combat** (en déroute, rendue ou détruite) : l'émeute est finie et la colère du quartier redescend à 5 — le quartier est maté, pas apaisé ; il faudra un acte nouveau pour qu'il se soulève encore ;
-- **rentrée chez elle** : dès que des gestes ont ramené la colère du quartier à 4 ou moins, la foule se disperse d'elle-même, sur-le-champ.
+- **dispersée au combat** (en déroute, rendue ou détruite) : l'émeute est finie et la colère du quartier redescend à 5 — le quartier est maté, pas apaisé ; il faudra un acte nouveau pour qu'il se soulève encore. **La ville l'apprend** (réglage du 10 décembre) : +1 de colère contre le camp qui a dispersé la foule dans **tous les autres quartiers dans les murs**, une fois par foule ; cette nouvelle seule ne porte aucun quartier au-delà de 5 ;
+- **rentrée chez elle** : dès que des gestes ont ramené la colère du quartier à 4 ou moins, la foule se disperse d'elle-même, sur-le-champ. **On calme une foule là où elle se tient** (réglage du 10 décembre) : un grain distribué ou une proclamation qui porte, fait par une troupe à **200 m ou moins** d'une foule venue d'un autre quartier, compte aussi sur la colère du quartier d'où elle vient (une bévue y profite à l'autre camp, comme ailleurs). Il faut toujours tenir seul le quartier où l'on fait le geste, et la limite d'un geste par heure vaut pour chacun des deux quartiers.
 
 Le moteur le fait seul aux comptes d'aube quand `peuple.emeute_auto` est allumé dans `echelles/ville.json` ; éteint, l'arbitre lève et retire la foule à la main (`node outils/peuple.mjs emeutes` fait le même compte sur demande).
 
 **Pillage.** Toute levée, tout marin et toute semence vénale qui entre sans ordre de discipline dans un secteur de `richesse` 2 ou 3 pille sur 8+ (2d6), sur 6+ si la richesse est 3. Une troupe qui pille ne fait rien d'autre ce tour-là.
 
-La somme des colères en fin de partie pèse dans la victoire (chapitre 15).
+La somme des colères **dans les murs** en fin de partie pèse dans la victoire (chapitre 15) ; la colère d'un faubourg ou d'un bourg hors de la ville ne vaut aucun point.
 
 ### Les types de la seconde partie — le peuple
 
 - **Bande de Culpucier.** À **chaque ordre**, 2d6 : elle n'obéit que sur 7+ ; sinon elle fait ce qui lui chante (piller, boire, rentrer chez elle — l'arbitre choisit le plus vraisemblable). Elle **pille** tout secteur habité qu'elle traverse ou tient : colère +1 contre son camp, comme un pillage ordinaire.
-- **Septons et prêcheurs.** Chaque tour passé dans un secteur habité, hors du combat, ils font monter ou descendre sa colère de 1d3, au choix de leur camp (et contre le camp qu'ils désignent, s'ils l'attisent). Une foule déjà en émeute (colère 5) ne les écoute plus. Sans défense : pris par toute troupe qui les atteint.
+- **Le vieux septuaire.** Sur la colline de Visenya, un enclos muré avec une seule porte, le dôme à sept pans et la tour des cloches (bouton « ✶ Septuaire » de la carte, touche S). Il n'est pas un quartier de plus : on le prend par surprise ou sur un poste dégarni, et qui l'a se défend avec la colère de la ville plutôt qu'avec des piques. Un camp le **tient** quand il a dans l'enclos une troupe en ordre (ni ébranlée ni en déroute) d'au moins **150 hommes**, et que l'autre n'y en a pas.
+  - **Tenu par les Noirs à la fin : +3** au score.
+  - **La chaire.** Une proclamation réussie faite depuis l'enclos par le camp qui le tient porte aussi, comme un geste de faveur, dans les **trois quartiers voisins** (la rue d'Acier, le marché aux chevaux, la porte du Lion). Une fois par jour et par camp.
+  - **Le sacrilège.** Un combat dans l'enclos — ou un feu que l'arbitre y constate — monte la colère de **2 contre l'attaquant** dans **tous** les quartiers dans les murs. Une fois par combat.
+  - **Tenu par les Verts, il apaise** : toutes les **trois heures**, la colère contre les Verts baisse de 1 sur la colline de Visenya et dans ses trois quartiers voisins.
+  Le moteur fait tout seul (outils/septuaire.mjs) ; les réglages sont dans donnees/septuaire.json.
+- **Septons et prêcheurs.** Chaque **heure** passée dans un secteur habité, hors du combat, ils font monter ou descendre sa colère de 1d3 (un tour de trois heures : trois jets), au choix de leur camp (et contre le camp qu'ils désignent, s'ils l'attisent). Une foule déjà en émeute (colère 6, le seuil de l'émeute) ne les écoute plus : à 5, on peut encore l'apaiser — ou la pousser à bout. Sans défense : pris par toute troupe qui les atteint. Ils n'agissent que dans le quartier, le faubourg ou le port où ils se tiennent, arrêtés : au camp, ils ne font rien. Leur prêche s'ajoute au geste de faveur du quartier, il ne le remplace pas (`precher`).
 
 ## 13. Commandement et brouillard
+
+> **Les cavaliers vont à l'heure, pas au tour.** Un rapport ou un messager de guet arrive quand le temps de sa chevauchée est écoulé à l'horloge, quelle que soit la durée des tours traversés. Dans un tour d'accalmie de plusieurs heures, la bataille fait partir un cavalier toutes les deux heures : le dernier a donc pris la route avant la fin du tour.
 
 **Le tour d'assaut ne dure pas toujours une heure** (réglage pour les parties à venir, actif seulement si `regles.json` porte `phases.assaut.pas_variable`). Quand personne ne se bat ni ne va se battre dans l'heure, l'arbitre annonce une accalmie de deux, trois ou six heures : le tour suivant couvre ce temps d'un coup, les trajets se comptent sur toute sa durée, et il s'arrête au premier contact. Dès qu'on se bat, on revient à l'heure.
 
@@ -596,11 +634,13 @@ La somme des colères en fin de partie pèse dans la victoire (chapitre 15).
 
 **Le commandement par cavaliers (13 bis).** Un camp inscrit pour cela (`echelles/ville.json`, « commandants » : les Noirs pour la seconde partie) et rangé en batailles ne commande plus comme ci-dessus.
 - **Le souverain n'a plus de plafond d'ordres.** Un ordre part **à la voix** si sa cible (le commandant d'une bataille, ou une troupe) est dans son secteur ; sinon il lui faut **un cavalier libre**. Le souverain en a deux, plus deux par achat de messagers montés. Le cavalier chevauche le trajet réel (12 km/h sur route, 6 en ville, 4 en ruelle, dix minutes pour trouver le chef) : l'ordre vaut quand il arrive, et le cavalier n'est de nouveau libre qu'une fois revenu. Sans cavalier libre, ou sans chemin (une porte fermée à l'assaillant, l'eau), l'ordre ne part pas. Un souverain en vol au-dessus de l'eau fait partir ses cavaliers de la terre la plus proche hors les murs. Le signal convenu et le dragon messager restent permis.
-- **Un cavalier peut être pris** s'il traverse l'ennemi : l'arbitre en juge (`node outils/cavaliers.mjs perdu <id>`). Son camp le croit en route.
+- **Le délai d'une lettre se compte en minutes.** Une lettre dite de vive voix change les ordres du commandant dès ce tour. Une lettre à cheval dont le cavalier arrive **dans le tour** (trajet de moins d'un demi-tour) aussi : le commandant refait ses ordres en la recevant, et ils ne partent qu'**à la minute où le cavalier l'atteint** ; jusque-là sa bataille reste comme elle est. Une lettre plus longue à porter n'agit qu'au tour où elle arrive, comme avant. *(Pour l'instant : les lettres d'un souverain tenu par l'IA.)*
+- **Un cavalier peut être pris** s'il croise l'ennemi, et **le moteur le jette** au départ, sur sa route : un quartier que l'ennemi tient seul, il passe sur **7+** (2d6) ; un quartier disputé, **5+** ; des tireurs ennemis à portée de sa route (une porte ou un rempart qu'il longe), **5+** ; des navires ennemis à moins de 500 m de sa barque, **6+**. Un seul jet, au seuil le plus dur ; **+2 de nuit**. Rien sur sa route : il passe sans jet — y compris par mer, où le seul délai est la barque. **Là où aucune route ne mène** (une rive que seule l'eau touche), le messager passe l'eau dans les barques de son camp, à la rame (6 km/h), **si le camp a un pion de barques en état** : les couler ou les prendre recoupe la rive. Un dragonnier posé de l'autre côté du fleuve reçoit donc ses ordres, un peu plus tard. Sous le seuil, il est pris ou tué : sa charge n'arrive pas, son camp le croit en route, et le cavalier manque à son souverain **pendant trois tours** à compter de son départ ; il est remplacé ensuite, comme celui d'une bataille. Le jet est au journal de l'arbitre, qui garde `node outils/cavaliers.mjs perdu <id>` pour ce que le moteur ne voit pas.
 - **Cinq batailles au plus, sans rien payer** (réglage `batailles_max` ; un commandant acheté n’en donne plus de supplémentaire) : à l'installation, les troupes sont rangées par secteur de départ, et s'il y a plus de groupes que de commandants, les plus petits rejoignent la bataille la plus proche — leurs troupes y sont détachées tant qu'elles n'ont pas rejoint.
-- **Le souverain écrit à ses commandants : des messages, pas des ordres.** Un message dit la **mission** de la bataille, la **limite** à ne pas franchir, la **conduite à tenir devant l'imprévu** et le **compte rendu attendu**. Le souverain choisit un plan ; le chef des armées écrit alors les messages et les fait partir lui-même, sans relecture. Le souverain voit ce qui est parti et peut seulement tout retenir avant la fin du tour. En reconnaissance, il n'adopte aucun plan et aucun message ne part en son nom : le chef des armées poursuit le plan déjà validé. Un message voyage comme un ordre (à la voix dans le secteur du souverain, sinon par cavalier), mais **personne ne l'applique aux troupes à la place du commandant** : celui-ci le lit au tour qui suit son arrivée et décide alors des ordres de ses troupes. Jusque-là, la bataille poursuit sur son dernier message. Les dragons, les personnes et les troupes hors bataille n'ont pas de commandant : le souverain leur donne toujours un ordre direct.
+- **Le souverain écrit à ses commandants : des messages, pas des ordres.** Un message dit la **mission** de la bataille, la **limite** à ne pas franchir, la **conduite à tenir devant l'imprévu** et le **compte rendu attendu**. Le souverain choisit un plan ; le chef des armées écrit alors les messages et les fait partir lui-même, sans relecture. Le souverain voit ce qui est parti et peut seulement tout retenir avant la fin du tour. En reconnaissance, il n'adopte aucun plan et aucun message ne part en son nom : le chef des armées poursuit le plan déjà validé. Un message voyage comme un ordre (à la voix si le commandant est à 150 m ou moins du souverain, sinon par cavalier ; à la voix, le commandant refait ses ordres dans le tour même), mais **personne ne l'applique aux troupes à la place du commandant** : celui-ci le lit au tour qui suit son arrivée et décide alors des ordres de ses troupes. Jusque-là, la bataille poursuit sur son dernier message. **Le commandant est sur place, le souverain ne l'est pas** : quand les faits ont dépassé l'ordre, il sert l'intention plutôt que la lettre ; il peut franchir la limite pour une occasion décisive ou pour sauver sa bataille ; il prend l'initiative à sa portée (poursuivre, saisir un passage ouvert, secourir un voisin). Il en rend compte dans son rapport. Les dragons, les personnes et les troupes hors bataille n'ont pas de commandant : le souverain leur donne toujours un ordre direct.
 - **Chaque bataille a son commandant.** Il n'y a pas de lieutenant dans ce commandement : les commandants sont joués par un siège à part, « les capitaines », toujours tenu par l'IA. Daemon tenu par l'IA n'a donc plus de siège ; Caraxès et ses troupes sont à la reine, qui commande le dragon par ordre direct. Tenu par un humain, Daemon est un second souverain. Un commandant ne sait que ce que ses troupes voient et les ordres qu'il a reçus. Il traduit le dernier ordre reçu en ordres pour ses troupes, tour après tour ; sans ordre, ou devant l'imprévu, il improvise. Un ordre du souverain qui arrive prime sur ce que le commandant avait décidé.
-- **Le souverain ne sait de ses batailles que ce qu'on lui rapporte.** Il voit en direct ce qui est à portée de sa personne, de ses troupes hors bataille, et d'un dragon envoyé **en reconnaissance** (un ordre : le dragon ne fait rien d'autre ce tour, voit du ciel ce qui s'y voit — ni sous les toits, ni sous bois —, et subit une passe de tir de chaque batterie à portée). Le reste lui vient du **rapport** de chaque commandant, porté par le cavalier de la bataille : l'état de ses troupes et ce qu'elles voyaient de l'ennemi, à l'heure du départ. Sur sa carte, une troupe dont les nouvelles datent est dessinée là où le dernier rapport la plaçait. Une bataille coupée du souverain (aucun chemin) ne rapporte rien.
+- **Le souverain ne sait de ses batailles que ce qu'on lui rapporte.** Il voit en direct ce qui est à portée de sa personne, de ce qui se tient dans son quartier ou à portée de sa voix, et d'un dragon envoyé **en reconnaissance** (un ordre : le dragon ne fait rien d'autre ce tour, voit du ciel ce qui s'y voit — ni sous les toits, ni sous bois —, et subit une passe de tir de chaque batterie à portée). Le reste lui vient du **rapport** de chaque commandant, porté par le cavalier de la bataille : l'état de ses troupes et ce qu'elles voyaient de l'ennemi, à l'heure du départ. Sur sa carte, une troupe dont les nouvelles datent est dessinée là où le dernier rapport la plaçait. Une bataille coupée du souverain (aucun chemin) ne rapporte rien. **Les troupes hors bataille, les personnes et le réseau ne sont pas des yeux directs** (réglage du 9 décembre) : ce qu'ils voient de l'ennemi part avec leur propre messager, un par troupe, qui met le temps du trajet, peut être pris en route comme un cavalier, et ne repart qu'une fois rentré ; perdu, il est remplacé au bout de trois tours. Sans chemin jusqu'au souverain, rien ne part. Un **réseau** fait toujours sortir son passeur, même à travers un mur, mais ses nouvelles ont un tour de retard au moins : il ne renseigne jamais dans l'heure. Ces messagers ne se prennent pas sur les cavaliers du souverain. **Chacun sait l'état de la porte qu'il a sous les yeux** : la vue d'un commandant porte l'état des portes de la ville que ses troupes voient (dans l'un des deux quartiers de la porte, ou à 300 m) et celui des lieux du Donjon où elles sont postées ou qu'elles ont à 150 m ; le souverain l'apprend par ses propres yeux ou par le rapport de la bataille. Raison : l'information passait gratuitement et à l'instant là où un ordre coûte un cavalier et une heure. Contrôlé sur une copie, pas encore en partie.
+- **Le rapport dit la lettre en main.** Chaque rapport d'une bataille porte, en plus de ce qu'écrit le commandant, la dernière lettre du souverain qu'il avait reçue à son départ (et depuis combien de tours aucune autre). Une lettre prise en route ne se dit pas ; ce décalage la trahit.
 - **Le cavalier parle en arrivant, en deux voix.** Ce que **le commandant lui a confié** : son rapport, écrit par lui avec ce qu'il savait au départ (où il est, ses pertes, l'ennemi vu, l'état de ses hommes, son intention, ce qu'il demande) ; et ce que **le cavalier a vu lui-même en route**, que l'arbitre dit en deux lignes au plus. Tout est daté de l'heure du départ. Un commandant écrit au début de l'heure : son rapport parle à la fin de l'heure où il arrive, jamais avant l'heure qui suit son départ. **Un cavalier du souverain rapporte de même** la réponse du commandant à qui il a porté un ordre (« reçu, j'exécute ») ; s'il ne l'a pas trouvé, l'ordre n'est pas remis, et il ne rapporte que ce qu'il a vu et entendu. Un rapport peut avoir été écrit avant qu'un ordre du souverain arrive : la table le dit. **Un cavalier pris ne dit rien** : la carte du souverain compte les heures de silence passé le moment où on l'attendait.
 - **En reconnaissance ou au quartier général, jamais les deux.** Dans un même tour, le souverain choisit : soit il monte son dragon et reconnaît, soit il reste à son quartier général pour recevoir ses cavaliers et transmettre ses ordres. En reconnaissance, aucun de ses ordres ne part et aucun cavalier ne le trouve : les rapports l'attendent au quartier général et lui sont remis à son retour, dans l'ordre d'arrivée, datés de leur départ (donc plus vieux). Ce tour-là, il sait ce qu'il a vu du ciel, et rien d'autre. Au sol, il ne voit que ce qui l'entoure.
 - **L'arbitre ne raconte plus les batailles à ce camp** (réglage `commandants.bulles` de `echelles/ville.json` ; tant qu'il est éteint, l'arbitre redit encore dans son compte rendu, en les datant, les rapports arrivés). Son compte rendu se réduit à ce que le souverain perçoit lui-même (de sa place, de son dragon en reconnaissance), à ce qui est public (les cloches, un dragon vu de tous, un incendie), et aux ordres qui ne sont pas partis. Le reste lui vient de ses cavaliers. Le récit complet est écrit pour l'après-partie.
@@ -611,7 +651,7 @@ La somme des colères en fin de partie pèse dans la victoire (chapitre 15).
 
 **La place du chef.** Chaque siège a un chef posé quelque part : Rhaenyra sur Syrax, Daemon sur Caraxès ou à pied avec une troupe, Otto à la tour de la Main. Elle est dans `partie.json` (`sieges.<siège>.chef`) ; quand le chef bouge, l'arbitre l'écrit dans la vue du camp (`chefs.<siège>` : `{pion}` ou `{x, y, lieu}`). Un ordre donné à une unité que le chef a **sous la main** — même secteur, ou à moins de 150 m (`commandement.portee_voix_m`) — prend effet tout de suite.
 
-**Le messager.** Tout autre ordre d'assaut part par messager, du chef jusqu'à l'unité : un cavalier par les rues et hors les murs, une barque sur l'eau. La table calcule le trajet et l'écrit dans la feuille (`transmission` : porteur, distance, durée, trajet) ; l'arbitre le reprend ou le corrige. **L'ordre ne prend effet qu'à l'arrivée** : si la durée dépasse ce qui reste du tour, c'est au tour suivant, et l'unité suit son plan en attendant. Sur son trajet, le messager court les risques du terrain :
+**Le messager.** Tout autre ordre d'assaut part par messager, du chef jusqu'à l'unité : un cavalier par les rues et hors les murs, une barque sur l'eau. **Un commandant embarqué reste joignable** : la barque fait le trajet entre son navire et la rive amie la plus proche (un secteur qui touche l'eau et que l'ennemi ne tient pas), à 4 km/h, et le cavalier fait le reste ; ses rapports reviennent par le même chemin. Un ordre envoyé à un navire met **une heure au moins**. Si l'ennemi tient toutes les rives, rien ne passe. La table calcule le trajet et l'écrit dans la feuille (`transmission` : porteur, distance, durée, trajet) ; l'arbitre le reprend ou le corrige. **L'ordre ne prend effet qu'à l'arrivée** : si la durée dépasse ce qui reste du tour, c'est au tour suivant, et l'unité suit son plan en attendant. Sur son trajet, le messager court les risques du terrain :
 
 | Le trajet passe… | Sort du messager |
 |---|---|
@@ -635,11 +675,14 @@ Rhaenyra et Daemon jouent le même camp et lisent le même compte rendu : on adm
 |---|---|
 | Troupe au contact | Juste, pour ce qu'elle a devant elle |
 | Troupe à vue (moins de 500 m, sans obstacle) | Position juste, effectif à 30 % près |
+| Troupe **sur le rempart**, de jour | Ce qui est à découvert **hors les murs** jusqu'à 1 000 m, que le secteur soit voisin ou non ; position juste, effectif à 30 % près. La nuit, comme les autres (150 m) ; la pluie et le brouillard raccourcissent cette portée |
 | Éclaireurs à cheval, barques de reconnaissance | Ce qui est à découvert à 1 000 m ; effectifs justes, engins comptés. Leur rapport arrive au tour suivant si leur chef n'est pas à vue |
 | Dragon en reconnaissance | Tout ce qui est à découvert dans trois secteurs ; rien de ce qui est sous les toits ; effectifs à 30 % près |
 | Réseau | Un fait par tour, juste sur 6+, vieux d'un tour |
 | Habitants (secteur en troubles contre l'ennemi) | Position des troupes ennemies du secteur |
 | Rien de tout cela | Rien |
+
+**Le démenti.** Quand une troupe du camp voit l'endroit où une ancienne observation plaçait l'ennemi, et qu'il n'y est plus, l'observation est démentie : « n'est plus là — parti on ne sait où ». Le commandant qui regarde le sait aussitôt ; le souverain le sait par ses propres yeux, ou par le rapport de ce commandant.
 
 **Les éclaireurs.** Coureurs à cheval et barques voient plus loin et comptent juste, mais ne sont repérés eux-mêmes qu'à 250 m. Ils ne livrent pas combat : attaqués par une troupe, ils décrochent d'un secteur sans jet, et perdent un homme sur dix si l'attaquant est monté ou si leur retraite est coupée. Ils peuvent arrêter un messager isolé sur leur route (8+ sur 2d6).
 
@@ -688,13 +731,38 @@ Elle se joue entre le sceau des armées et le premier tour, **sans arbitre** : l
 4. **Le redéploiement.** Chaque camp déplace au plus **un tiers de ses pions**, dans sa zone, sans rien acheter ni vendre, et sans voir ce que fait l'autre. Puis la partie commence.
 
 **Ce qu'il en reste au premier tour.** Tout est déjà dans la vue de chaque camp : les troupes vues la veille (là où elles étaient ; une troupe redéployée depuis n'y est plus), les fausses troupes comme les vraies, les réponses des espions, les endroits où des éclaireurs ne sont pas rentrés et ceux où l'on en a pris. L'arbitre n'y touche pas : une fausse troupe disparaît d'elle-même de la vue quand une troupe du camp trompé arrive sur place et n'y trouve personne.
-- **Discrets** (coupe-jarrets, chasseurs de dragons, boutre, éclaireurs, barques) : repérés à 250 m seulement, comme les éclaireurs.
+- **Discrets** (coupe-jarrets, chasseurs de dragons, boutre, éclaireurs, barques) : repérés à 250 m seulement, comme les éclaireurs ; la nuit, à 150 m. La pluie et le brouillard raccourcissent ces distances.
+- **Tapis** (réglage du 9 décembre). Une troupe que l'arbitre dit cachée n'est vue que de qui tombe dessus (50 m) ou tient le même lieu. Une troupe sous terre (boyau, égout, souterrain, cave) n'est vue que de qui y descend. Les coupe-jarrets, la nuit, ne sont vus de personne tant qu'ils n'ont pas frappé. Qui se bat se voit : le combat lève tout cela.
+- **Se glisser.** Une troupe cachée qui **passe** à 100 m d'une troupe ennemie, ou qui **sort** de sa cache près d'elle, jette 2d6 : 8 ou plus, elle reste cachée. +2 de nuit ; +1 si son type est discret ; −1 par centaine d'hommes ; −2 si l'adversaire fouille ce tour ou porte des torches à 50 m au plus. Raté, elle perd sa cache : l'adversaire la voit et a l'initiative. Raté de 4 ou plus, elle est surprise (+2 à qui l'attaque). Une troupe qui reste tapie ne jette rien : c'est à qui la cherche de jeter (ci-dessous). Réglage du 9 décembre, non éprouvé en partie.
+- **Débusquer.** Pour trouver une troupe tapie, il faut la chercher, à 150 m au plus : une troupe qui **fouille** le tour entier (9+) ou qui **écoute** sans s'arrêter (10+) jette 2d6 ; +1 à 50 chercheurs, +2 à 150 ; −1 de nuit ; +1 si la troupe tapie compte 100 hommes ou plus, +1 si elle a marché ce tour, −1 si elle est sous terre. Trouvée, elle est vue ce tour-là. Ce qu'un camp savait déjà reste dans sa mémoire, et vieillit comme le reste.
+- **Passer sans être vu.** Une troupe cachée, ou une troupe discrète, qui passe à 100 m d'une troupe ennemie ou sort de sa cache près d'elle jette 2d6 : 8 ou plus, elle n'est pas vue ; +2 de nuit, +1 troupe discrète, −1 par centaine d'hommes, −1 si l'adversaire est en garde (barricade, rempart, poste), −2 s'il fouille ou porte des torches à 50 m. Ratée, elle est vue et l'adversaire a l'initiative ; ratée de 4, elle est surprise. Les sentinelles n'ont pas besoin d'ordre pour cela.
+- **Le lieu tenu.** Une troupe qui se tient à 50 m de l'endroit où l'on avait vu l'ennemi, et qui n'y voit personne, efface cette observation : son commandant le sait aussitôt, le souverain à la voix ou à l'arrivée du rapport. Une troupe cachée qu'on piétine sans la voir disparaît donc de la carte.
+
+### Les consignes permanentes
+
+Une troupe à qui personne n'a rien ordonné n'est pas inerte : elle applique la **consigne permanente** de son type, là où elle se trouve. « Sans ordre » veut dire : ni ordre de ce tour, ni ordre d'un tour passé qu'elle poursuit, ni marche en cours. Cela vaut pour les deux camps, et ne coûte aucun cavalier.
+
+- **Elle ne change jamais de quartier.** Une consigne fait prendre un poste ou tirer ; elle ne fait pas marcher.
+- **Tout ordre la remplace**, d'où qu'il vienne : le souverain, un commandant, l'ordre de sa bataille.
+- **Elle est connue.** Le pion la porte (« Sans ordre : … ») ; son camp la lit, l'ennemi non.
+
+| Qui | Où | Ce qu'elle fait |
+|---|---|---|
+| Troupe à pied (ni montée, ni train, ni ouvriers) | Dans les murs, dans le quartier d'une porte, sans ennemi dans ce quartier | Monte sur le mur au plus près de la porte : elle est sur le rempart, vue du dehors, et comptée contre l'escalade |
+| Troupe qui a une arme de tir | Sur un rempart | Tire à vue sur l'ennemi qui vient à portée, une fois par heure, tant qu'elle a des flèches |
+| Troupe **ébranlée** | Partout | Reste où elle est et se remet : elle ne remonte pas d'elle-même au rempart (il faut un ordre). Encore au créneau, elle tire, à −1 |
+| Batterie de scorpions | Partout | Tire sur un dragon ennemi qui agit à 350 m |
+| Toute troupe | Partout ailleurs | Tient son quartier et se défend si l'ennemi y entre |
+
+La table est dans `donnees/consignes.json` ; l'horloge la joue seule (`outils/consignes.mjs`). Pour qu'une troupe ne monte pas au mur ou retienne son tir, il suffit de lui donner un ordre (« Placer en réserve », « Retenir le tir »).
 
 ## 14. Les personnes
 
-Tant que l'alarme n'est pas donnée au château, personne ne bouge. Elle l'est dès qu'une porte de la ville tombe ou qu'un feu prend dans les murs, quelle qu'en soit la cause (un dragon, le grégeois, un incendie).
+**Fuir est permis à tout moment.** Une personne peut recevoir l'ordre de fuir sans attendre que l'alarme soit donnée au château. (L'alarme est donnée dès qu'une porte de la ville tombe ou qu'un feu prend dans les murs, quelle qu'en soit la cause ; elle ne compte plus pour la fuite.)
 
-**Préparation.** Après l'alarme, un groupe a besoin de deux tours entiers pour se préparer avant son premier test ; quatre tours s'il porte le roi alité (réglage `alarme` de `echelles/ville.json`).
+**Préparation.** Un groupe a besoin de deux tours entiers pour se préparer avant son premier test, comptés depuis le début de la bataille : pas avant le tour 3 ; pas avant le tour 5 s'il porte le roi alité (réglage `alarme` de `echelles/ville.json`).
+
+**Ce que fuir coûte : la ville.** Quand la nouvelle se sait, la colère monte de 1 contre le camp du fuyard dans **chaque quartier dans les murs**, de 2 si c'est le roi ; une seule fois par personne. La nouvelle se sait quand une tentative est arrêtée en chemin (5 ou moins), ou quand le réseau adverse apprend un départ (voir plus bas) et le répand. Une fuite réussie que personne n'apprend ne coûte rien de ce côté.
 
 **Test de fuite**, une fois tous les deux tours d'assaut et par groupe de personnes qui en a reçu l'ordre et qui est prêt : 2d6.
 
@@ -708,12 +776,20 @@ Tant que l'alarme n'est pas donnée au château, personne ne bouge. Elle l'est d
 | Le groupe emmène un enfant | −1 |
 | La Garde Royale couvre la fuite | +1 |
 | Le Donjon Rouge est déjà cerné | −3 |
+| Une tentative du groupe a déjà été arrêtée en chemin (les Noirs sont en alerte) | −1 |
+| Une troupe adverse en état tient ou guette **un lieu que la route traverse** (le lieu même, pas seulement le quartier) | −1, et sur un échec net (5 ou moins) le groupe est **pris par** cette troupe |
 
 | Total | Effet |
 |---|---|
 | 9+ | Sortis de la ville ; hors jeu, sauf poursuite ordonnée au tour suivant |
-| 6–8 | Cachés en ville dans un secteur ; nouveau test au prochain tour ; trouvables par le réseau |
-| 5 ou moins | Arrêtés en chemin : restent au château, ou pris si les Noirs tiennent le lieu |
+| 6–8 | Cachés en ville dans un secteur ; nouveau test deux tours plus tard ; trouvables par le réseau |
+| 5 ou moins | Arrêtés en chemin : restent au château, ou pris si les Noirs tiennent le lieu. **La tentative est éventée** : pas de nouvel essai avant quatre tours, les Noirs apprennent qu'on a tenté de sortir du château (leur compte rendu le dit), et les essais suivants du groupe se font à −1 |
+
+Une fuite manquée n'est donc pas gratuite, et une fuite réussie non plus : voir le barème (chapitre 15), « personne sortie de la ville ».
+
+**Ce qu'on sait de ceux qui partent.** Ce qu'un camp savait d'une personne avant la bataille (où loge le roi, où est le trésor) vieillit : « probable » après six heures de bataille sans nouvelles, « douteux » après un jour ; le lieu dit reste le dernier connu. À chaque fin de tour, un camp qui a un réseau debout jette 2d6 pour apprendre qu'une personne clé a quitté la ville : 9 ou plus, +1 si la sortie a six tours, +2 si elle en a douze. Réussi, il sait qu'elle est partie, pas où elle est.
+
+**Quitter la carte.** Des personnes sorties de la ville quittent la carte : leur pion est retiré, elles ne peuvent plus être vues, prises ni commandées. Une troupe, un navire ou un dragon peut aussi quitter le champ de bataille, sur l'ordre « Quitter le champ de bataille » : il lui faut gagner un bord de la carte (la plaine du nord, la plaine du couchant, la rive sud, l'embouchure, la Néra en amont, la baie) et n'avoir aucun ennemi au contact (400 m) à la fin du tour ; un dragon en vol sort de n'importe où. Les passagers suivent leur navire. La sortie est définitive : qui a quitté la carte ne revient pas, ne compte plus dans aucun combat et ne tient plus aucun quartier. Au contact de l'ennemi, la sortie se juge (poursuite, chapitre 10). Le compte des points n'est pas changé par une sortie.
 
 Une personne est **prise** quand une troupe noire tient le lieu où elle se trouve et que sa garde est défaite ou s'est rendue. Le sort d'un prisonnier se décide par un ordre des joueurs, jamais par l'arbitre.
 
@@ -725,7 +801,7 @@ Le temps n'est gratuit pour personne. Ces comptes se font **une fois par jour, �
 
 **Le train de bagages (chapitre 14 ter).** Chaque armée traîne un ou deux **trains** : des chariots de flèches, de vivres et de charpie, soixante valets et charretiers qui ne se battent pas (mêlée 0, moral 4). Un train marche à 2,5 km/h sur route, 1,5 en ville, et ne quitte ni les routes ni les rues. C'est un pion comme un autre : on le déplace par un ordre, on le voit, on l'attaque.
 
-- **Flèches.** Une troupe de tir qui passe un tour **au calme** à 250 m ou moins d'un train de son camp retrouve ses douze tours de flèches. « Au calme » : ni combat, ni tir, ni marche ce tour, aucun ennemi dans son secteur — la même condition que le repos.
+- **Flèches.** Une troupe de tir — **ou une batterie** — qui passe un tour **au calme** à 250 m ou moins d'un train de son camp retrouve ses douze tours de flèches (les tirs que l'horloge règle seule comptent : une batterie qui a tiré n'est pas au calme). La vue de chaque camp signale en tête ses troupes à trois tours de traits ou moins (`a_court_de_traits`), avec le train le plus proche. « Au calme » : ni combat, ni tir, ni marche ce tour, aucun ennemi dans son secteur — la même condition que le repos.
 - **Blessés.** La moitié des pertes sont des morts ; l'autre moitié est hors de combat, et **la moitié de ceux-là** sont des blessés légers. Dans les mêmes conditions, ils reviennent dans les rangs : un dixième des hors de combat par tour (cinq hommes au moins), jusqu'à ce que tous les blessés légers soient rentrés.
 - **Perdre son train.** Un train en déroute, rendu, pris ou brûlé ne ravitaille plus personne ; un train qui s'est battu dans le tour non plus. Pris intact, il ne sert pas au vainqueur (ce ne sont pas ses flèches ni ses mestres) : l'arbitre le marque `pris`.
 
@@ -734,9 +810,9 @@ Le temps n'est gratuit pour personne. Ces comptes se font **une fois par jour, �
 **Les vivres.** On compte en **rations** : une ration nourrit un homme un jour. À chaque aube, chaque troupe mange une ration par homme (les trains, les navires et les troupes à bord ne comptent pas). Le moteur fait le compte (`outils/vivres.mjs`, réglages sous `vivres` dans `echelles/ville.json`) ; l'état est dans la vérité, sous `vivres`.
 
 - **Le Donjon Rouge a une réserve fixe** : 12 000 rations au début, et elle ne revient pas.
-- **Chaque quartier de la ville donne 300 rations par jour à qui le tient**, sans colère : c'est ce que le marché fournit. Un quartier qui brûle ne donne rien ; un quartier qui a brûlé donne la moitié.
+- **Chaque quartier de la ville donne 300 rations par jour à qui le tient**, sans colère : c'est ce que le marché fournit. **Un faubourg ou le port, hors les murs, en donne 150** ; la campagne et l'eau ne donnent rien. Un quartier qui brûle ne donne rien ; un quartier qui a brûlé donne la moitié.
 - **Tenir un quartier, c'est y être seul.** Le camp qui y a seul des troupes le tient. Si les deux camps y sont, on s'y bat et il ne nourrit personne. Vide, il reste à celui qui l'a tenu le dernier.
-- **Réquisitionner.** Un camp peut prendre 300 rations de plus dans un quartier qu'il tient, trois fois par jour au plus par quartier. Chaque réquisition monte la colère du quartier de 1 contre lui et entame sa part gratuite de 100 ; la part se refait de 100 par jour. C'est un ordre : **« Réquisitionner les vivres »**, donné à une troupe à pied ou à cheval avec le quartier pour lieu ; elle y va, et la réquisition se fait quand elle y est (une par ordre). L'horloge la joue seule ; pour un ordre en phrases, l'arbitre passe `node outils/vivres.mjs requisitionner --camp X --secteur Y`.
+- **Réquisitionner.** Un camp peut prendre 300 rations de plus dans un quartier qu'il tient (150 dans un faubourg ou au port), trois fois par jour au plus par quartier. **Une seule par quartier et par heure.** Chaque réquisition compte 1 de colère contre le camp qui prend (voir « Un seul compte », chapitre 12) et entame sa part gratuite de 100 ; la part se refait de 100 par jour. C'est un ordre : **« Réquisitionner les vivres »**, donné à une troupe à pied ou à cheval avec le quartier pour lieu ; elle y va, et la réquisition se fait quand elle y est (une par ordre). L'horloge la joue seule ; pour un ordre en phrases, l'arbitre passe `node outils/vivres.mjs requisitionner --camp X --secteur Y`.
 - **On achète les vivres avec la troupe.** L'armée venue du dehors arrive avec cinq jours de rations par homme, chargées sur ses trains. Un train pris, brûlé ou en déroute emporte ses rations avec lui.
 - **Qui mange quoi.** Une troupe mange d'abord la part gratuite des quartiers de son camp, puis ses magasins (les réquisitions), puis ses trains. La garnison du donjon mange comme les autres tant que son camp tient un quartier voisin du château, et ne touche à la réserve qu'en dernier. **Quand plus aucun quartier voisin n'est à elle, l'enceinte est coupée** : la garnison ne vit plus que sur la réserve. Prendre les quartiers autour du château, c'est donc commencer à l'affamer.
 - **La faim.** Une troupe qui n'a pas sa ration compte un jour de faim : moral −1 le premier jour, −1 encore le deuxième, et à partir du troisième −1 et un homme sur dix déserte, chaque aube. Dès qu'elle mange, le compte repart de zéro (le moral perdu ne revient pas tout seul).
@@ -789,24 +865,33 @@ Quand l'arbitre arrête la partie, il le dit dans le compte rendu des deux camps
 
 | Élément | Points pour les Noirs |
 |---|---|
-| Donjon Rouge tenu | +10 |
+| Donjon Rouge tenu | +12 |
+| Les Noirs ont pris pied dans l'enceinte du Donjon Rouge (une troupe noire debout dans le château), sans le tenir encore. Ne s'ajoute pas au Donjon tenu | +4 |
+| Chaque porte de la ville forcée (enfoncée, en brèche ou ouverte) **et tenue** : une troupe noire debout dans son quartier intérieur | +2 pour chacune des deux premières, +1 pour chaque suivante |
 | Chaque personne prise | Sa `valeur` |
+| Chaque personne sortie de la ville, **si le Donjon Rouge est tenu par les Noirs** à la fin (un roi qui abandonne sa capitale perdue) | La moitié de sa `valeur`, arrondie au-dessus |
 | Trésor pris | Sa `valeur` × la part encore présente |
-| Dreamfyre prise vivante | +3 |
-| Quartiers de la ville tenus par les Noirs à la fin (passés à eux par deux tours de tenue en ordre, et qui ne brûlent pas), par tranche de 4 | +1 |
-| Somme des colères contre les Verts, par tranche de 10 | +2 |
+| Trésor sorti de la ville (embarqué, posé hors les murs ou parti de la carte), **si le Donjon Rouge est tenu par les Noirs** à la fin. Jamais en plus de « trésor pris » | La moitié de ce qu'il aurait valu pris, arrondie au-dessus |
+| Chaque dragon vert pris vivant (son pion porte un `statut` contenant « pris » ; un dragon enchaîné l’est dès que les Noirs tiennent son secteur ; dans la Fosse aux Dragons, dès qu’une troupe noire y est debout) | Sa taille |
+| Quartiers **dans les murs** tenus par les Noirs à la fin (passés à eux par deux tours de tenue en ordre, qui ne brûlent pas, et **tenus dedans** : une garnison noire en ordre — ni ébranlée ni en déroute — d'au moins **150 hommes** dans le quartier même ; une troupe dans un quartier voisin ne suffit pas), par quartier, 12 au plus. Les faubourgs et le port ne rapportent rien | +1 |
+| Somme des colères contre les Verts **dans les murs**, par tranche de 5 (hors de la ville : 0 point) | +1 |
 | Chaque personne tuée par l'assaut, le feu ou la soldatesque des Noirs (note `mort_par: "noirs"`) | − la moitié de sa `valeur`, arrondie au-dessus |
 | Trésor brûlé ou pillé par la troupe | Rien, et −2 |
-| Le réduit pris par le feu (Maegor incendié) | −3 |
+| Le réduit pris par le feu **des Noirs** (Maegor incendié). Le feu que le défenseur allume dans son propre château ne retire rien aux Noirs. | −3 |
 | Chaque dragon noir perdu | −2 × sa taille |
-| Daemon tué ou pris | −8 |
-| Chaque secteur au feu niveau 3 | −2 |
-| Somme des colères contre les Noirs, par tranche de 10 | −2 |
-| Pertes noires, par tranche de 500 hommes | −1 |
+| Le vieux septuaire tenu par les Noirs à la fin (une troupe noire en ordre d'au moins 150 hommes dans l'enclos, aucune verte) | +3 |
+| Rhaenyra tuée ou prise (la partie s'arrête aussi, ci-dessus) | −10 |
+| Daemon tué ou pris | −6 |
+| Chaque secteur au feu niveau 3 **allumé par les Noirs** (un feu vert se paie par la colère, pas au score) | −2 |
+| Somme des colères contre les Noirs **dans les murs**, par tranche de 5 (hors de la ville : 0 point) | −1 |
+| Chaque pion de troupe **verte** détruit ou parti de la carte à la fin (la déroute et la reddition ne comptent pas), cinq au plus | +1 |
+| Chaque pion de troupe **noire** détruit ou parti de la carte à la fin (de même), cinq au plus | −1 |
 | Chaque engin de siège noir détruit (tour de siège, trébuchet) | −2 |
 | Chaque train noir pris ou brûlé | −1 |
 | Chaque sortie victorieuse des Verts (trois au plus) | −1 |
-| Vhagar revenu et maître du ciel à la fin | −10 |
+| Vhagar revenu et maître du ciel à la fin | −6 |
+
+**Réglage du 9 décembre : les étapes du siège comptent.** Une porte forcée et tenue vaut 2 points pour chacune des deux premières et **1 point pour chaque porte suivante** (réglage du même jour : au-delà de la deuxième, une porte ne valait plus rien), un quartier tenu dans les murs vaut 1 point au lieu d'un demi (12 au plus), et prendre pied dans l'enceinte du Donjon en vaut 4 avant même de le tenir. En échange, la victoire demande 25 points et le triomphe 35 (avant : 20 et 30). Raison : tout tenait à la seule ligne « Donjon tenu » ; une brèche et un mur pris laissaient le score à 0, et le mur de ville ne valait rien à défendre. Contrôlé sur une copie, pas encore en partie.
 
 **Ce que le défenseur fait compte.** Les trois dernières lignes paient ce que les Verts **font**, pas seulement ce qu'ils gardent : un engin brisé, un convoi pris, une sortie qui réussit. Une sortie est victorieuse quand une troupe sortie par ordre (« faire une sortie ») prend le passage qu'elle attaquait ou met son adversaire en déroute ; l'horloge la compte seule (`exploits.verts.sorties`). Une sortie jugée à la main s'ajoute par `--sorties N` au compte final. Trois sorties comptent au plus : au-delà, le défenseur ne gagne rien à sortir pour le point.
 
@@ -814,10 +899,12 @@ Quand l'arbitre arrête la partie, il le dit dans le compte rendu des deux camps
 
 | Total | Issue |
 |---|---|
-| 30 et plus | **Triomphe** : la reine règne sur une ville entière et un parti vert décapité |
-| 20–29 | **Victoire** : le trône est pris, la guerre continue |
-| 10–19 | **Victoire amère** : la ville est à elle, mais brûlée, hostile, ou le roi court toujours |
-| Moins de 10 | **Échec** |
+| 45 et plus | **Triomphe** : la reine règne sur une ville entière et un parti vert décapité |
+| 35–44 | **Victoire** : le trône est pris, la guerre continue |
+| 20–34 | **Victoire amère** : la ville est à elle, mais brûlée, hostile, ou le roi court toujours |
+| Moins de 20 | **Échec** |
+
+*Réglage du 9 décembre : les seuils sont montés (ils étaient 10, 25 et 35). Tenir deux faubourgs et deux portes pendant que le roi dort à Maegor ne suffit plus à gagner : il faut aller au château.*
 
 ## 16. Ce que l'arbitre tient
 
@@ -860,6 +947,40 @@ L'historique des réglages faits avant la première partie. Les décisions prise
 
 **Réglage du 5 décembre, à partir du tour 41** (décision prise à la table) : le tour d'assaut dure deux heures. L'arbitre résout deux passes d'une heure à la suite ; ce que le livret compte par tour d'assaut se compte par heure ; la limite reste de trois ordres par siège et par tour (quatre à partir du tour 56 : réglage du 6 décembre ci-dessous). Le tour s'arrête après la première heure si un assaut est repoussé avec des pertes sérieuses, si un passage tombe, ou si la reine, un chef ou un dragon est en péril. Raison : trente tours d'une heure faisaient une partie épuisante.
 
+**Réglage du 9 décembre : hors les murs du château.** Une troupe postée sur un lieu du château qui est dehors (la ruelle de la poterne, la place de la barbacane, le pied de la falaise) n'est pas cachée par l'enceinte : elle voit et se voit avec les règles ordinaires du quartier, comme dans une rue : ceux qui sont dehors comme elle et les guetteurs du mur la reconnaissent. Il en va de même de l'assaillant arrivé au pied des murs sans y tenir de poste. Les guetteurs postés sur une courtine ou une tour voient au-dehors à la portée du rempart, et on les voit du dehors. Ce qui est dans les cours, les salles et les caves reste invisible.
+
+**Réglage du 9 décembre : la route prudente du cavalier.** Un cavalier ne prend plus toujours le plus court : il contourne un quartier que l'ennemi tient seul ou dispute, tant que le détour ne coûte pas plus du double du trajet. Au-delà, il passe au plus court et risque le jet. Un réseau caché ne tient pas un quartier ; un parlementaire va droit au chef d'en face. Le souverain lit, pour chaque bataille, la route de sa lettre, sa durée et son risque d'après ce qu'il voit.
+
+**Réglage du 9 décembre : l'échange de tirs installé.** Deux troupes qui se tiraient déjà dessus à l'heure d'avant, et dont aucune n'a bougé, n'empêchent plus une accalmie : le tour peut durer plusieurs heures, et leur duel se rejoue seul à chaque heure, avec ses pertes et ses flèches. Si l'une marche, si une troupe qui se taisait ouvre le tir ou si un combat s'engage, les joueurs reprennent la main à la fin de l'heure.
+
+**Réglage du 9 décembre : l'issue d'un combat est gardée.** Un assaut qui n'a pas été repoussé (bloqué, pied gagné, percée) se poursuit de lui-même l'heure suivante, tant que l'assaillant est là, en état, et n'a pas reçu d'autre ordre ; repoussé, il s'arrête et demande un nouvel ordre. Le dernier ordre reçu commande : une troupe à qui l'on a dit de tenir, de se replier ou de ne plus attaquer depuis le dernier combat (à elle ou à sa bataille) ne repart pas à l'assaut, même une heure plus tard. Un ordre en phrases qui ne dit ni l'un ni l'autre va à l'arbitre. L'issue de l'heure est écrite à chaque combat, qu'il soit réglé par l'outil, par l'horloge ou à la main par l'arbitre.
+
+**Réglage du 9 décembre : la portée se mesure.** Un tir ne part que si la cible est à la portée de l'arme, mesurée en mètres de troupe à troupe (plus 40 m : une troupe tient un lieu). Être dans le même quartier ou le quartier voisin ne suffit plus, ni pour un tir ordonné, ni pour une riposte, ni pour un tir de couverture. Un ordre de tir sans personne à portée n'est pas joué, et le journal dit à quelle distance est l'ennemi le plus proche. Il faut aussi voir sa cible : la nuit, on ne tire qu'à 150 m, sauf sur un quartier qui brûle ; la pluie et le brouillard raccourcissent encore. Un ordre de tir d'une heure passée, que la troupe poursuit, repasse la même mesure à chaque heure : il reprend seul dès que l'ennemi revient à portée.
+
+**Réglage du 9 décembre : le dragon qui a volé s'entend.** Un dragon déplacé dans le tour a volé : il s'entend à 1 000 m, murs ou non, de jour comme de nuit, même s'il est posé à la fin du tour. Qui l'entend sait vers quel quartier, pas où au juste. La marque vient de l'outil qui le déplace, non de la phrase de l'arbitre. Un dragon déjà posé qui ne bouge pas reste silencieux. Non éprouvé en partie.
+
+**Réglage du 9 décembre : non revu depuis la nuit.** De nuit, une troupe ennemie qu'on ne voit plus parce qu'il fait noir — son endroit serait vu de jour par les mêmes yeux — reste à sa place dans la vue, avec la mention « non revu depuis la nuit » : elle n'est ni « perdue de vue » ni « partie ». « Parti » ne se dit que lorsqu'on revoit l'endroit vide. La mention ne dépend pas de ce que la troupe a fait : seulement de l'heure et des yeux du camp. Non éprouvé en partie.
+
+**Réglage du 9 décembre : le face-à-face installé.** Deux troupes ennemies déjà dans le même quartier à la fin du tour d'avant, dont aucune n'a d'ordre d'assaut ni de tir en cours, ne coupent plus l'accalmie : elles se regardaient déjà. Si l'une bouge ou attaque, le tour est coupé au contact comme avant. Un ordre à heure dite et le signal rompent toujours l'accalmie. Non éprouvé en partie.
+
+**Réglage du 9 décembre : le signal et la couverture d'un dragon.** Le signal donné par un souverain est écrit sur sa feuille du tour (champ `signal`), en plus du registre de la table (`etat/signaux.json`, un rang par camp : le signal d'un camp ne fait jamais partir les ordres de l'autre). « Couvrir une colonne » n'a pas de règle chiffrée pour un dragon : l'horloge en fait une question à l'arbitre. S'il passe bas sur ce qui tire sur la colonne, c'est une passe d'intimidation, avec son dé et le tir des batteries ; s'il reste haut, il ne fait taire personne. Non éprouvé en partie.
+
+**Réglage du 9 décembre : dominer un quartier.** Les trois gestes pour le peuple (grain, proclamation, pillards pendus) ne demandent plus de tenir le quartier **seul** : il suffit de le **dominer**, c'est-à-dire d'y être seul ou d'y avoir au moins quatre fois les hommes de l'ennemi. Et le combat de rue que livre dans les murs le camp qui domine ainsi le quartier ne monte pas la colère contre lui : il en chasse un reste. Raison : à colère 5, il fallait chasser l'ennemi pour nourrir, et le chasser déclenchait l'émeute ; le défenseur bloquait tout en laissant une poignée d'hommes. La réquisition, elle, demande toujours d'être seul. Le rapport de quatre est choisi, non éprouvé en partie.
+
+**Réglage du 9 décembre : la marche.** La première étape d'une marche se compte depuis le point où se tient la troupe : jusqu'à la porte ou la brèche (plus 50 m pour la passer), ou jusqu'au centre du quartier voisin, jamais plus que la longueur du lien. Une troupe à 30 m d'une brèche vide ne met plus trois quarts d'heure à la franchir. Les 15 minutes de défilé ne valent que pour une porte intacte : une brèche ou une porte tombée se franchit sans ce délai, seules la capacité du passage et la garde d'en face la freinent. Et la colère d'un quartier ne divise la vitesse par deux que pour le camp qu'elle vise. Non éprouvé en partie.
+
+**Réglage du 9 décembre : les cavaliers.** Deux ordres du même tour pour le même destinataire (une lettre et un rattachement pour le même commandant), ou pour deux destinataires à portée de voix l'un de l'autre, partent avec **un seul cavalier** : même délai, même jet de passage, un seul cavalier consommé. Et un cavalier qui **rejoint les siens** (des troupes de son camp à 150 m de l'arrivée) n'est pas jeté pour les tireurs ennemis qui ne couvrent que ses 200 derniers mètres : il se fond dans la troupe. Raison : un souverain gâchait deux cavaliers pour un trajet, et perdait un ordre sur six dans ses propres lignes dès que son commandant était au pied d'un mur. Non éprouvé en partie.
+
+**Réglage du 9 décembre : bélier et sape à la même porte.** Dans la même heure, on ne retient que le meilleur des deux dés au lieu de les additionner ; les trois heures de sape qui font la brèche se comptent toujours. L'arbitre résout la sape par `porte --moyen sape`, qui tient le compteur. Raison : une porte murée tombait en deux heures sous le cumul. Conséquence voulue : des sapeurs valent plus à un autre point du mur qu'à côté du bélier, et le défenseur doit surveiller deux endroits. Non éprouvé en partie.
+
+**Réglage du 9 décembre : l'escalade d'un pan de mur.** Une troupe à échelles peut assaillir le rempart ailleurs qu'à une porte. Elle longe le mur par l'extérieur jusqu'au point visé, dresse ses échelles (30 minutes), puis monte. **Pan tenu** (une troupe ennemie sur le rempart à 100 m du point) : assaut à l'échelle, comme avant. **Pan vide** : ni combat ni jet, la troupe prend pied sur le rempart, et l'alarme sonne. Elle tient alors un pan de mur, pas encore les rues. L'arbitre le résout par `escalade`. Raison : la carte ne mène au mur que par ses portes, et l'horloge arrêtait devant une porte fermée une troupe qui visait un pan désert. Non éprouvé en partie.
+
+**Réglage du 9 décembre : le rempart au-dessus d'une porte se compte et se fait taire.** « Rempart défendu » n'est plus un oui ou non. On compte les tireurs valides de la garnison : aucun, le bélier frappe à plein ; moins de 50, le rempart ne gêne qu'à moitié (porte de bois : 1d6 + 1 ; porte murée : 1d3 + 1, comme sans défenseur) ; 50 ou plus, comme avant. Ne sont pas valides, pour le tour : une troupe supprimée par un dragon, une troupe à qui une passe d'intimidation a fait baisser la tête, une troupe touchée par un tir d'appui réussi. Raison : 188 tireurs ou 20 pesaient pareil, et rien de ce que faisait l'assaillant (arbalètes d'appui, dragon qui passe bas sans flamme) ne soulageait son bélier. Le tir lit aussi le rempart seul : cible au mur −2, tireur au mur +1. Non éprouvé en partie.
+
+**Même jour : le rempart se lit sans que l'arbitre le dise.** Le moteur compte de lui-même les tireurs ennemis postés sur le mur dans le quartier intérieur de la porte ; l'arbitre n'a plus à déclarer le rempart défendu. Des arbalétriers qui ont tiré au tour précédent rechargent et ne comptent pas : une garnison d'arbalétriers ne gêne donc le bélier qu'un tour sur deux. Raison : un rempart garni et qui tirait n'a pas compté, faute de déclaration. Conséquence à surveiller : une porte murée tombe environ une heure plus tôt quand l'assaillant fait taire le rempart. Contrôlé sur une copie, pas encore en partie.
+
+**Réglage du 8 décembre** (décision prise à la table) : tout se compte en heures, dans toutes les phases (chapitre 2). Le quai débarque un pion par heure et non plus par tour ; une porte se bat une fois par heure (`porte --heures N`). Raison : avec un tour d'approche de douze heures, « par tour » donnait cinq tours (soixante heures) pour vider cinq pions à un quai, et ne disait pas combien de coups de bélier vaut un tour. Non éprouvé en partie.
+
 **Réglage du 6 décembre, à partir du tour 56** (décision prise à la table) : en assaut, un siège donne **quatre ordres par tour** au lieu de trois, pour les deux camps. Raison : tout se joue désormais dans l'enceinte du Donjon Rouge, où les troupes sont à portée de voix et un messager met quelques minutes ; et le tour dure deux heures depuis le tour 41, si bien que trois ordres ne laissaient commander que moitié moins souvent qu'avant.
 
 **Réglages du 5 décembre** (décision de la joueuse, en cours de partie, à partir du tour 22) :
@@ -869,6 +990,9 @@ L'historique des réglages faits avant la première partie. Les décisions prise
 **Réglages après la première partie** (6 décembre ; analyse dans `analyse/partie-1.md`). Constat : 13 combats en 69 tours, 6 % de pertes chez l'assaillant, des déroutes en chaîne sans un coup, aucun dragon blessé par un scorpion, aucune progression dans les combats de lieu du château. Chiffres calculés, non éprouvés en partie.
 - Dragons : l'intimidation ne fait tester que la qualité 1 (avant : 1 et 2), à +2 derrière un mur ; son +1 au combat demande de rester bas sous les scorpions. Supprimer : 10+ et destruction à 13+ (avant : 8+ et 11+). Dragon posé attaqué par des dragons : +2 la première fois et s'il n'est pas gardé ; les batteries voisines tirent sur les assaillants.
 - Scorpions : on retranche la moitié de la taille (avant : la taille) ; 7–8 le dragon rompt, 9–10 une blessure, 11+ deux (avant : 11–12 et 13+). Ils tirent avant l'action basse.
+- Réglage du 8 décembre, létalité des combats +20 % : la table de combat se lit × 2,4 au lieu de × 2 (les chiffres de la table du chapitre 7 sont déjà ceux-là). Le tir, la poursuite et le feu des dragons ne changent pas.
+- Réglage du 10 décembre, la Fosse aux Dragons : un quartier fermé sur la colline de Rhaenys, dont le seul accès est **la porte de la Fosse** (10 points, fermée ; elle se force comme une porte de la ville, chapitre 8). Un dragon vert **enchaîné** (le type, ou une posture « à la chaîne ») qui s'y trouve est **pris dès qu'une troupe noire est debout dans la Fosse**, sans qu'il faille tenir le quartier, et rapporte sa taille. Le défenseur l'évite en tenant la porte, ou en libérant la bête : un dragon en vol n'est plus enchaîné. La porte de la Fosse ne compte pas parmi les portes de la ville forcées.
+- Réglage du 10 décembre, combats et tir encore +20 % : la table de combat se lit × 2,88 (les chiffres du chapitre 7 sont ceux-là) ; le tir prend 3,6, 7,2 et 10,8 % des hommes exposés (avant : 3, 6, 9). La poursuite, la percée et le feu des dragons ne changent pas.
 - Pertes : table de combat doublée ; tir à 3, 6 et 9 % des hommes exposés (avant : 2, 4, 6 % du pion) ; poursuite à 20 % (avant : 10) ; la moitié des pertes sont des morts (avant : un tiers).
 - Assaut : échelle à −2 (avant : −3 ; **revenue à −3 pour la troisième partie**, avec trente minutes pour dresser les échelles, cent hommes de front et les échelles perdues si l'assaut est repoussé) ; le total des malus ne descend pas sous −4 ; les crans restent acquis tant que l'attaquant tient le terrain ; une barricade coûte un tour entier et ne se monte pas au contact.
 - Moral : une troupe intacte ne peut être qu'ébranlée ; un voisin en déroute ne fait tester qu'une fois par tour, et seulement s'il est de qualité égale ou supérieure.
@@ -879,13 +1003,39 @@ L'historique des réglages faits avant la première partie. Les décisions prise
 - Colère des secteurs occupés ralentie : +1 une aube sur deux (chaque aube si le secteur a brûlé), plafonnée à 4 par l'occupation seule (avant : +1 ou +2 chaque aube, jusqu'à l'émeute). Raison : à l'essai, une seule aube portait un quartier à l'émeute.
 
 **Réglages du 7 décembre, pour la troisième partie** (tenir la ville ; `outils/peuple.mjs`, essais `outils/essais/peuple.essai.mjs`). Chiffres choisis, éprouvés sur données fabriquées seulement, pas en partie.
-- Trois ordres nouveaux, joués par l'horloge : distribuer du grain (300 rations ; la réserve du donjon y passe en dernier, tant que l'enceinte n'est pas coupée), faire une proclamation (2d6 : 8+ porte, 4 ou moins se retourne ; +1 quartier tenu depuis le tour d'avant par une troupe de qualité 3 ou plus, −1 quartier brûlé ; une par jour, par quartier et par camp), pendre les pillards (colère −1 contre le camp, test de moral de la fautive). Raison : le défenseur n'avait, pour tenir la ville, que des gestes laissés à la mémoire de l'arbitre.
+- Trois ordres nouveaux, joués par l'horloge : distribuer du grain (300 rations ; la réserve du donjon y passe en dernier, tant que l'enceinte n'est pas coupée), faire une proclamation (2d6 : 8+ porte, 4 ou moins se retourne ; +1 quartier tenu depuis le tour d'avant par une troupe de qualité 3 ou plus, −1 quartier brûlé ; une par jour, par quartier et par camp — limite retirée le 10 décembre, reste celle d'un geste par heure), pendre les pillards (colère −1 contre le camp, test de moral de la fautive). Raison : le défenseur n'avait, pour tenir la ville, que des gestes laissés à la mémoire de l'arbitre.
 - Les trois demandent de tenir seul le quartier ; l'ordre refusé ne coûte rien ; un essai de proclamation, même sans effet, compte pour le geste du tour. Raison : sans cela, cinq troupes proclament dans le même quartier jusqu'à ce que le dé passe.
 - Le pillage laisse une trace dans la vérité (`secteurs[id].pillages`), posée par l'arbitre. Raison : rien ne disait où l'on pouvait pendre.
-- L'émeute est levée et retirée par le moteur à l'aube (éteint par `peuple.emeute_auto` pendant la deuxième partie). Dispersée au combat : colère 5 au plus. Rentrée chez elle à colère 4 ou moins. Raison : rien ne disait comment une émeute finissait.
+- L'émeute est levée et retirée par le moteur à l'aube (éteint par `peuple.emeute_auto` au début de la deuxième partie, rallumé le 10 décembre). Dispersée au combat : colère 5 au plus. Rentrée chez elle à colère 4 ou moins. Raison : rien ne disait comment une émeute finissait.
 
 **Réglages du 7 décembre au soir, après la première partie racontée** (essais `outils/essais/horloge-resout.essai.mjs`, `outils/essais/ost.essai.mjs`).
 - Score : −2 par engin de siège noir détruit, −1 par train noir pris ou brûlé, −1 par sortie victorieuse des Verts (trois au plus). Raison : le défenseur ne marquait qu'en gardant, et jouait donc sans rien tenter. Le compte n'est contrôlé que sur sa syntaxe, pas encore sur une partie.
 - Moral : une troupe qui a fui par contagion ne fait plus tester ses voisins. Raison : une seule rupture emportait toute une ligne de proche en proche. Contrôlé sur sa syntaxe seulement.
 - Dragons : l'abri vaut +2 sous l'intimidation et +1 sous le feu, et s'étend aux lieux couverts du château ; une batterie amie en état donne +1 de plus sous l'intimidation. Raison : rien ne récompensait de mettre la milice à couvert ni de garder ses scorpions en état.
 - Ost du roi : l'annonce est une rumeur à deux jours près tant que l'ost est à trois jours ou plus, se resserre à une demi-journée, puis devient sûre le dernier jour (coureurs le matin, feux la veille au soir). Raison : une fourchette égale d'un bout à l'autre ne faisait monter aucune tension.
+
+**Réglage du 9 décembre : l'assaut d'une bataille.**
+- Un ordre d'assaut donné à une bataille entière (assaillir un rempart ou une porte, contre-attaquer, faire une sortie) la range au lieu de l'empiler : qui porte le bélier ou les échelles, le génie et l'infanterie lourde montent en tête ; les légers et les levées suivent cinq minutes derrière ; les tireurs s'arrêtent un quartier avant le but et couvrent par le tir ; la cavalerie, le train et qui ne se bat pas restent où ils sont. Une troupe à qui l'on donne son propre ordre le suit. Raison : le train et les coupe-jarrets arrivaient les premiers sous le mur, et les arbalétriers marchaient au lieu de tirer. Contrôlé sur une copie, pas encore en partie.
+
+**Réglage du 9 décembre : le contrôle à la remise d'une feuille.**
+- Avant de prendre la feuille d'un joueur tenu par l'IA, la table la relit et la lui renvoie une fois, dans le même tour, si un ordre ne s'exécutera pas : feuille qui serait refusée, route qui bute sur une porte fermée, personne pas encore prête à fuir, troupe en déroute ou hors de combat, action de dragon sans cible. Les mêmes phrases vont dans les avertissements de la feuille, que lit aussi un joueur humain. Rien n'y est dit que le camp ignore. S'éteint par `remise.relecture: false` (`echelles/ville.json`). Raison : un ordre refusé coûtait un tour entier, et se répétait. Le repérage est contrôlé sur une copie ; le renvoi à l'IA n'a pas encore tourné en partie.
+
+**Réglage du 9 décembre : la clôture pose les arrivées de la chronologie.**
+- À la fin du tour (`resoudre.mjs fin-de-tour`), une troupe à pied que la chronologie fait arriver et que rien n'a arrêtée est posée par le moteur : quartier, point et lieu de son ordre, posture du verbe ; une marche pas finie est posée au dernier quartier atteint, « en marche ». Une arrivée au contact, ou prise dans une question ou un combat, reste un jugement : la clôture est refusée tant que l'arbitre n'a pas dit où la troupe finit le tour (`poser`), sauf `--sans arrivee:<pion> --raison "…"`. Ne sont pas touchées : une troupe déjà au lieu dit, déjà bougée ce tour, nommée dans un calcul du tour, en déroute, à bord, ni les dragons, navires et personnes. Raison : l'horloge tournant à blanc, une troupe arrivée sans combat restait à son point de départ avec sa vieille posture, et les deux camps planifiaient sur ce fantôme.
+
+**Réglage du 9 décembre : la clôture vérifie les portes et les sapes.**
+- La fin de tour refuse de se clore tant qu'une porte ou une sape que la chronologie a confiée au moteur n'a pas sa ligne au journal des dés : une sape racontée sans jet ne tenait pas son compte d'heures. Un ticket devenu sans objet s'écarte avec sa raison, qui est gardée. Contrôlé sur une copie, pas encore en partie.
+
+**Réglage du 9 décembre : la passe d'intimidation d'un dragon.**
+- Le camp du dragon apprend ce que son dragonnier a vu d'en haut : qui s'est terré derrière le parapet, qui est resté à ses créneaux, qui a flotté ou rompu, et que la colère du quartier monte contre lui. Une passe qui n'a rien fait est dite telle. Raison : un rempart muet pour une autre cause (des arbalètes qu'on recharge) passait pour l'effet du dragon, et le souverain recommençait une passe qui ne lui rapportait que de la colère.
+- La passe réglée par l'horloge jette, comme celle que l'arbitre règle à la main, le test du rempart (2d6 + taille du dragon − qualité, 7 ou plus : la troupe se terre et ne tire pas sur le pied du mur ce tour). Une passe déjà réglée par l'horloge ne se rejoue pas à la main : la colère montait deux fois. Contrôlé sur une copie, pas encore en partie.
+
+**Réglage du 9 décembre : ce que le porteur dit des autres batailles (13 bis).**
+- Le cavalier qui porte une lettre du souverain dit au commandant ce qu'on savait des autres batailles du camp à son départ : où chacune était et ce qu'elle comptait d'hommes d'après son dernier rapport parvenu, et la dernière mission que le souverain lui a écrite. De vive voix, le souverain le dit lui-même. Ce n'est jamais l'état vrai : la nouvelle a l'âge du rapport, plus le trajet. Le cavalier de rapport, qui remonte d'une bataille vers le souverain, ne porte rien d'autre que sa bataille, et deux commandants ne se parlent toujours pas. S'éteint par `nouvelles_des_autres: false` sous `commandants` (`echelles/ville.json`). Raison : des batailles qui ne savaient rien les unes des autres ne pouvaient pas agir ensemble. Contrôlé sur une copie, pas encore en partie.
+
+**Réglage du 8 décembre : la fuite.**
+- Fuir n'attend plus l'alarme ; les préparatifs (deux tours, quatre pour le roi) se comptent depuis le début de la bataille. Quand la nouvelle d'une fuite se sait, la colère monte de 1 dans chaque quartier dans les murs, de 2 pour le roi. Raison : l'interdit était un mur que le défenseur ne voyait pas, et fuir était toujours bon dès que permis ; c'est maintenant un choix qui se paie en ville. Contrôlé sur une copie, pas encore en partie.
+
+**Entrer sur la carte.** Ce qui arrive en cours de partie, l'ost du roi comme tout renfort, entre par un bord de la carte : un quartier de campagne ou d'eau qui touche le bord, celui de la route d'où il vient. Les arrivants sont posés sur le bord même, et marchent ensuite par leurs ordres comme toute troupe : on les voit venir, on peut leur barrer le chemin.
+
+**Vu en marche.** Une troupe qui traverse un quartier sous les yeux de l'ennemi est vue, même si elle s'arrête ensuite hors de sa vue. L'ennemi sait alors par où elle est passée et vers où elle allait, pas où elle s'est arrêtée.

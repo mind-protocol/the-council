@@ -13,6 +13,8 @@ import { pour as declencheurDuMoteur, evaluer as evaluerDuMoteur } from './decle
 //   3. Un combat demande une VOLONTÉ D'ATTAQUER : un verbe d'assaut du catalogue (ASSAUT). Tenir, renforcer, se porter,
 //      patrouiller… face à l'ennemi, c'est un face à face — le livret dit « elles s'arrêtent au contact », pas « elles se battent ».
 //   4. Une troupe ébranlée n'attaque pas (chapitre 10) : face à face.
+//   4 bis. EN MARCHE, HORS LES MURS, le face à face se mesure en mètres (outils/horloge.mjs, RAYON_FACE) : seul l'ennemi à
+//      300 m ou moins de la troupe ou de son chemin l'arrête. Dans les murs et à l'arrivée, c'est le secteur qui compte.
 //   5. Trêve en cours : attaquer, c'est la rompre — une décision, donc à juger. Tout le reste est un face à face.
 //   6. La foule ne se résout jamais seule : l'attaquer, ou marcher sur elle, est à juger.
 //   7. Assaillir un rempart sans échelles, viser une cible qui n'est pas là : à juger.
@@ -235,13 +237,31 @@ export function secteurDuCombat(cle, c, verite, types) {
 }
 // Reprend seul si l'assaillant n'a pas été repoussé (dernier effet B ou P), qu'il est toujours là, en état, sans ordre
 // contraire. La vérité de la première partie ne garde pas le dernier effet : sans lui, pas de reprise sans ordre.
-export function repriseDuCombat({ c, tour, attaquantsSurPlace, ordreDe }) {
+// L'ORDRE REÇU DEPUIS LE DERNIER COMBAT. Un ordre d'un tour passé que la troupe poursuit (le sien ou celui de sa bataille)
+// commande encore : s'il date du dernier combat ou d'après et n'est pas un ordre d'assaut, elle ne repart pas d'elle-même.
+// En phrases : on y cherche l'arrêt (« tenez », repli, « plus d'attaque ») ou l'assaut ; ni l'un ni l'autre, c'est à l'arbitre.
+const DIT_ARRET = /\b(tenir|tenez|tient|tiennent|repli\w*|retir\w*|recul\w*|cess\w*|romp\w*|halte|arret\w*|defensi\w*|sans attaquer|plus d[' ]?(attaque|assaut)|pas d[' ]?(attaque|assaut)|ne (plus |pas |jamais )?(attaqu|assaill)\w*|n[' ]?(attaqu|assaill)\w* (plus|pas)|aucun(e)? (attaque|assaut))\b/;
+const DIT_ASSAUT = /\b(assaut|assaill\w*|attaqu\w*|emport\w*|prendre|prenez|forc\w*|perc\w*|poursuiv\w*|continu\w*|enfonc\w*)\b/;
+export function lectureDArret(o) {
+  if (!o) return 'rien';
+  if (!o.libre) return ASSAUT.has(o.verbe) ? 'assaut' : 'arret';
+  const t = plat(o.libelle || '');
+  return DIT_ARRET.test(t) ? 'arret' : DIT_ASSAUT.test(t) ? 'assaut' : 'doute';
+}
+export function repriseDuCombat({ c, tour, attaquantsSurPlace, ordreDe, ordreSuivi = null }) {
   if (!attaquantsSurPlace.length) return { verdict: 'rien', raison: 'l\'assaillant n\'est plus là' };
   const ordonnes = attaquantsSurPlace.filter((p) => ordreDe(p.id));
   if (ordonnes.some((p) => ASSAUT.has(ordreDe(p.id).verbe))) return { verdict: 'deja', raison: 'un ordre d\'assaut de ce tour le relance' };
   if (c.tour !== undefined && tour !== undefined && c.tour < tour - 1) return { verdict: 'rien', raison: 'le combat s\'est tu depuis plus d\'une heure' };
-  if (!['B', 'P'].includes(c.dernier_effet)) return { verdict: 'rien', raison: c.dernier_effet ? `dernier effet ${c.dernier_effet} : l'assaillant ne relance pas de lui-même` : 'dernier effet inconnu : pas de reprise sans ordre' };
-  const libres = attaquantsSurPlace.filter((p) => !ordreDe(p.id) && p.etat !== 'ébranlé');
+  // une percée (P+) se poursuit comme un pied gagné : l'assaillant qui perce ne s'arrête pas
+  if (!['B', 'P', 'P+'].includes(c.dernier_effet)) return { verdict: 'rien', raison: c.dernier_effet === 'R' ? "s'arrête : l'assaillant a été repoussé, pas de reprise sans un nouvel ordre d'assaut" : c.dernier_effet ? `s'arrête : dernier effet ${c.dernier_effet}` : "s'arrête : issue de l'heure passée inconnue (l'arbitre la donne par : node outils/resoudre.mjs combat-issue --passage … --effet B|P|R)" };
+  // l'ordre d'un tour passé, reçu depuis le dernier combat (ou sans date connue) : il commande encore
+  const depuis = (p) => { const o = ordreSuivi ? ordreSuivi(p.id) : null; return o && o.ancien && (o.du_tour == null || c.tour === undefined || o.du_tour >= c.tour) ? o : null; };
+  const lu = (p) => lectureDArret(depuis(p));
+  const arretes = attaquantsSurPlace.filter((p) => !ordreDe(p.id) && lu(p) === 'arret'), douteux = attaquantsSurPlace.filter((p) => !ordreDe(p.id) && lu(p) === 'doute' && p.etat !== 'ébranlé');
+  const libres = attaquantsSurPlace.filter((p) => !ordreDe(p.id) && p.etat !== 'ébranlé' && !['arret', 'doute'].includes(lu(p)));
+  if (!libres.length && douteux.length) return { verdict: 'a-juger', pions: douteux.map((p) => p.id), raison: `l'assaut reprend-il ? ${douteux.map((p) => p.nom).join(', ')} suit un ordre en phrases reçu depuis le dernier combat (« ${String(depuis(douteux[0]).libelle || '').slice(0, 140)} ») qui ne dit ni d'attaquer ni de s'arrêter. Si oui : node outils/resoudre.mjs combat … ; sinon rien à faire` };
+  if (!libres.length && arretes.length) return { verdict: 'rien', raison: `s'arrête : ${arretes.map((p) => p.nom).join(', ')} a reçu depuis le dernier combat un ordre qui n'est pas d'attaquer (« ${String(depuis(arretes[0]).libelle || '').slice(0, 80)} », tour ${depuis(arretes[0]).du_tour ?? '?'})` };
   if (!libres.length) return { verdict: 'rien', raison: 'l\'assaillant a reçu d\'autres ordres ou est ébranlé' };
-  return { verdict: 'combat', raison: `combat engagé, dernier effet ${c.dernier_effet} : il se poursuit`, attaquants: libres.map((p) => p.id) };
+  return { verdict: 'combat', raison: `se poursuit (dernier effet ${c.dernier_effet})`, attaquants: libres.map((p) => p.id) };
 }

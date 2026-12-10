@@ -17,10 +17,16 @@ import { traiterTranscription, prechaufferVoix } from './voix/voix.mjs';
 import { traiterDire } from './voix/dire.mjs';
 import { prendreApresTour } from './outils/instantane.mjs';
 import { creerComposition } from './outils/composition.mjs';
+import { peindreTour } from './outils/image-tour.mjs';
+import * as paris from './outils/paris.mjs';
+import * as pouces from './outils/pouces.mjs';
+import * as scoreDirect from './outils/score-direct.mjs';
+import { avertir as avertirRoutes } from './outils/routes-feuille.mjs';
+import { impossibles as impossiblesRemise } from './outils/remise-feuille.mjs';
 import { creerSelection } from './outils/selection-serveur.mjs';
 import { vuePour as vueDesAtouts } from './outils/atouts-vue.mjs';
 import { limiteAvecAtouts } from './outils/atouts-info.mjs';
-import { reglages as reglagesCav, actif as cavActif, souverainDe } from './outils/cavaliers.mjs';
+import { reglages as reglagesCav, actif as cavActif, souverainDe, courrierDuTour, nouvellesDesAutres } from './outils/cavaliers.mjs';
 import { creerMessages, texteDuMessage } from './outils/messages-commandants.mjs';
 import * as verbesCmd from './outils/verbes-commandant.mjs';
 import * as declencheurs from './outils/declencheurs.mjs';
@@ -28,10 +34,12 @@ import { synchroniser as synchroTheatre } from './outils/synchro-theatre.mjs';
 import { creerRapportsServeur } from './outils/rapports-serveur.mjs';
 import { creerConseilPlacement } from './outils/conseil-placement.mjs';
 import { creerBataillesServeur } from './outils/batailles-serveur.mjs';
+import { creerCommandantsNommes } from './outils/commandants-nommes.mjs';
 import { creerVolServeur } from './outils/vol-serveur.mjs';
 import { calculerZones, pionsDeLaVue, pionsDeLaVerite } from './outils/zones.mjs';
 import { lieutenantsEffectifs, souverainsDe } from './outils/sieges.mjs';
 import { creerSouverainIA } from './outils/souverain-ia.mjs';
+import * as aidesIA from './outils/aides-ia.mjs';
 import { issuePour } from './outils/issue.mjs';
 import { toursDuRempart } from './outils/remparts.mjs';
 import { publique as meteoPublique } from './outils/meteo.mjs';
@@ -57,7 +65,13 @@ const fichierPlanChateau = () => process.env.PLAN_CHATEAU || lireOuNul('echelles
 const lirePlanChateau = () => lireOuNul(...fichierPlanChateau().split('/'));
 function ecrireJson(rel, objet) {
   fs.mkdirSync(path.dirname(abs(rel)), { recursive: true });
-  fs.writeFileSync(abs(rel), jsonLisible(objet));
+  // Windows : un fichier lu au même instant par un autre programme (un outil, un antivirus) refuse l'écriture une fraction
+  // de seconde (EBUSY, EPERM, UNKNOWN). Le serveur en est tombé le 9 décembre sur etat/tour.json : on réessaie avant de céder.
+  const texte = jsonLisible(objet);
+  for (let essai = 0; ; essai++) {
+    try { fs.writeFileSync(abs(rel), texte); return; }
+    catch (e) { if (essai >= 8 || !['EBUSY', 'EPERM', 'EACCES', 'UNKNOWN'].includes(e.code)) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 40 * (essai + 1)); }
+  }
 }
 // JSON indenté, mais les couples [x, y] des tracés restent sur une ligne.
 function jsonLisible(objet) {
@@ -103,7 +117,8 @@ function coutAtouts(camp, achats) {
   if (handicaps > (RC.handicaps_max ?? 2)) throw new Error(`${handicaps} handicaps, ${RC.handicaps_max ?? 2} au plus`);
   return depense - rendus;
 }
-const selection = creerSelection({ racine: RACINE, sieges: () => lirePartie().sieges, lieutenants: () => lieutenantsEffectifs(lirePartie(), lireOuNul('echelles', 'ville.json')), coutAtouts });
+const selection = creerSelection({ racine: RACINE, sieges: () => lirePartie().sieges, lieutenants: () => lieutenantsEffectifs(lirePartie(), lireOuNul('echelles', 'ville.json')), coutAtouts,
+  estHumain: (siege) => estHumain(lirePartie(), siege), ouverte: () => !!lirePartie().composition?.ouverte });      // pour les réglages de la partie (taille, difficulté)
 const rapportsCav = creerRapportsServeur({ abs, lireOuNul });      // ce que les cavaliers disent en arrivant (outils/rapports.mjs)
 // Les messages aux commandants de bataille, l'hypothèse sur l'ennemi, la fin de tour automatique (outils/messages-commandants.mjs).
 const messagesCmd = creerMessages({
@@ -185,7 +200,12 @@ function vitessesDe(c, type, categorie, phase) {
   return c.cfg.vitesses_kmh?.[categorie] || c.cfg.vitesses_kmh?.colonne;
 }
 const PERSONNES = { 'p-aegon': 'aegon-ii', 'p-jaehaera': 'enfants-royaux', 'p-maelor': 'enfants-royaux', 'p-tresor': 'tresor' };
+// La foule n’est d’aucun camp : un pion gris à elle (pions/peuple/foule.svg), que ce soit la vérité (camp « peuple »,
+// outils/peuple.mjs) ou ce qu’un camp en a vu (une observation dont l’id ou le titre la nomme).
+const DESSIN_FOULE = 'peuple/foule.svg';
+const estFoule = (camp, o) => camp === 'peuple' || o.camp === 'peuple' || /^foule-/.test(String(o.id || '')) || /^foule-/.test(String(o.pion_ref || '')) || /^foule/i.test(String(o.nom || o.titre || ''));
 function dessinDe(c, camp, o) {
+  if (estFoule(camp, o) && existe('pions', 'peuple', 'foule.svg')) return DESSIN_FOULE;
   const essais = [o.pion, `dragon:${o.id}`, o.pion_ref && `dragon:${o.pion_ref}`,
     `personne:${PERSONNES[o.pion_ref || o.id] || String(o.pion_ref || o.id).replace(/^p-/, '')}`,
     o.type === 'dragon-enchaine' && 'dragon:dragon-enchaine', `${camp}:${o.type}`];
@@ -293,7 +313,7 @@ function observation(c, o, campVu) {
     id: o.id, genre: o.genre || 'troupe', titre: o.titre, estimation: o.estimation || '', source: o.source || '',
     age: o.age || '', age_heures: o.age_heures ?? 0, vu_au_tour: o.vu_au_tour ?? null, certitude: o.certitude || 'douteux',
     x: o.x ?? null, y: o.y ?? null, lieu: lieuDe(c, o), engage: o.engage || null,
-    dessin: dessinDe(c, campVu, { pion: typeof o.pion === 'string' && o.pion.includes(':') ? o.pion : null, pion_ref: o.pion, id: o.id, type: o.pion_type }),
+    dessin: dessinDe(c, campVu, { pion: typeof o.pion === 'string' && o.pion.includes(':') ? o.pion : null, pion_ref: o.pion, id: o.id, type: o.pion_type, titre: o.titre }),
   };
 }
 
@@ -527,6 +547,23 @@ function etatPour(siege, ech) {
   if (arbitre) {
     etat.feuilles = {};
     for (const s of Object.keys(partie.sieges)) etat.feuilles[s] = lireOuNul(relFeuille(ech, P.tour, s));
+    // LES COMMANDANTS DE BATAILLE écrivent chacun leur part (etat/batailles/rendu-<camp>-<bataille>.json) avant que la
+    // feuille de leur siège soit rendue, quand TOUS ont fini : la tribune montre chaque part dès qu'elle est écrite,
+    // mise en forme comme une feuille (composerFeuille, qui n'écrit rien). `provisoire` : pas encore rendue.
+    for (const [s, d] of Object.entries(partie.sieges)) {
+      if (etat.feuilles[s] || !d.etat_major) continue;
+      try {
+        const parts = ((lireOuNul('etat', 'batailles.json') || {})[d.camp] || []).map((b) => lireOuNul(relRendu(d.camp, b.id)))
+          .filter((r) => r?.tour === P.tour).map((r) => r.rendus?.[r.dernier]?.ordres || []).filter((l) => l.length);
+        if (!parts.length) continue;
+        let [code, f] = composerFeuille(s, ech, { ordres: parts.flat(), tour: P.tour });
+        if (code !== 200) {      // une part refusée ne cache pas les autres
+          const bons = parts.flatMap((l) => { const [c2, f2] = composerFeuille(s, ech, { ordres: l, tour: P.tour }); return c2 === 200 ? f2.ordres : []; });
+          f = bons.length ? { ordres: bons } : null;
+        }
+        if (f?.ordres?.length) etat.feuilles[s] = { ...f, provisoire: true, commandants: parts.length };
+      } catch { /* la feuille rendue le dira */ }
+    }
   }
   return etat;
 }
@@ -656,7 +693,7 @@ function composerFeuille(siege, ech, corps) {
       ...(() => { const sl = nettoyerLieu(c, o.lieu, camp)?.secteur?.id, d = declencheurs.normaliser(o.declencheur); if (!d) return {}; const tous = d.tous.map((l) => ({ ...l, ...(l.porte === '@lieu' ? { porte: sl } : {}), ...(l.secteur === '@lieu' ? { secteur: sl } : {}) })).filter((l) => (!('porte' in l) || l.porte) && (!('secteur' in l) || l.secteur)); return tous.length ? { declencheur: { tous } } : {}; })(),      // ce que l'ordre attend, vérifiable par le moteur (outils/declencheurs.mjs)
       but,
       condition: texte(o.condition, LONG),
-      suite, arret: texte(o.arret, 400), roles: texte(o.roles, 400),
+      suite, arret: texte(o.arret, LONG), roles: texte(o.roles, LONG),
       // un message au commandant (et non un ordre aux troupes) : ses quatre parties, telles que le souverain les a scellées
       ...messagesCmd.champMessage(o, !!bat && !reorg),
       bataille: bat ? { id: bat.id, nom: bat.nom, chef: bat.chef.nom, membres: bat.membres.filter((m) => !m.detachee).map((m) => ({ id: m.id, nom: m.nom })), detachees: bat.membres.filter((m) => m.detachee).map((m) => ({ id: m.id, nom: m.nom })) } : null,
@@ -672,6 +709,9 @@ function composerFeuille(siege, ech, corps) {
     rendu_le: new Date().toISOString(),
     avertissements: Array.isArray(corps.avertissements) ? corps.avertissements.slice(0, 10).map((a) => texte(a, 300)) : [],
     signaux: Array.isArray(corps.signaux) ? corps.signaux.slice(0, 12).map((a) => texte(a, 160)).filter(Boolean) : [],
+    // LE SIGNAL DONNÉ CE TOUR, écrit sur la feuille : il n'était noté que dans etat/signaux.json, et la feuille n'en gardait rien.
+    // L'IA le donne par `"signal": true` ; l'humain par son bouton, déjà noté quand il rend sa feuille.
+    ...(ech === 'ville' ? (() => { const s = estHumain(partie, siege) ? (signalPour(ech, camp)?.donne ? signalPour(ech, camp).nom || true : null) : (nomsDeSignal(corps).length ? (nomsDeSignal(corps).filter(Boolean).join(' ; ') || true) : null); return s ? { signal: s } : {}; })() : {}),
     ...(ech === 'ville' ? { plis: plisDeLaFeuille(partie, siege, tour, corps) } : {}),
     ordres,
   }];
@@ -752,9 +792,50 @@ function ecrireLePli(siege, corps) {
   return etatDuPli(siege);
 }
 
+// LE CONTRÔLE À LA REMISE (IA). Avant de prendre la feuille d'une IA, la table la compose à blanc et relève ce qui fera
+// qu'un ordre ne s'exécute pas : une feuille que la table refuserait (tout le tour perdu), une route qui bute sur une porte
+// fermée (outils/routes-feuille.mjs), un ordre sans effet (outils/remise-feuille.mjs). S'il y en a, la feuille est renvoyée
+// UNE fois à son auteur, dans le même tour. Rien n'est écrit. S'éteint par « remise »: { "relecture": false } dans l'échelle.
+function avantRemise(siege, ech, corps, forces = null) {
+  try {
+    if (ech !== 'ville' || contexte(ech).cfg.remise?.relecture === false) return [];
+    const partie = lirePartie(), tour = partie.echelles[ech].tour, camp = partie.sieges[siege]?.camp;
+    const [code, f] = composerFeuille(siege, ech, { ...corps, tour });
+    if (code === 400) return [`La table REFUSERA cette feuille telle quelle, et tous ses ordres seront perdus : ${f.erreur}`];
+    if (code !== 200) return [];
+    const c = contexte(ech).cfg, verite = lireOuNul(path.join('etat', sous(ech), 'verite.json')), carte = lireOuNul(c.fichiers.secteurs), types = lireOuNul(c.fichiers.types);
+    if (!verite || !carte || !types) return [];
+    return [...avertirRoutes(RACINE, f, { verite, carte, types }), ...impossiblesRemise(f, { forces: forces || lireVue(ech, camp)?.forces || [], verite, types, tour, batailles: lireOuNul('etat', sous(ech), 'batailles.json')?.[camp] || null })];
+  } catch (e) { console.error(`  contrôle à la remise de ${siege} : ${String(e.message).slice(0, 160)}`); return []; }
+}
+const texteRemise = (phrases) => `\n\n---\nLA TABLE A LU TA FEUILLE AVANT DE LA PRENDRE. feuille.json est dans ton dossier, telle que tu viens de l'écrire. ${phrases.length} point(s) feront qu'un ordre ne s'exécutera pas comme tu le crois :\n${phrases.map((p) => '- ' + p).join('\n')}\nRécris feuille.json EN ENTIER : les mêmes ordres, sauf ceux-là, que tu corriges, remplaces, ou gardes en connaissance de cause. Ne refais pas ton plan et ne touche pas au reste. C'est la seule relecture : la feuille part ensuite telle quelle.\n`;
+async function relireAvantRemise({ siege, ech }, bac, jouer) {
+  try {
+    const fichier = path.join(bac, 'feuille.json'), avant = fs.readFileSync(fichier, 'utf8');
+    const phrases = avantRemise(siege, ech, souverainIA.feuille(siege, ech, JSON.parse(avant)));
+    if (!phrases.length) return;
+    console.log(`  IA : la feuille de ${siege} porte ${phrases.length} ordre(s) sans effet ou refusé(s) — renvoyée une fois`);
+    try { await jouer(texteRemise(phrases)); JSON.parse(fs.readFileSync(fichier, 'utf8')); }
+    catch (e) { fs.writeFileSync(fichier, avant); console.log(`  IA : relecture de la feuille de ${siege} manquée (${String(e.message).slice(0, 120)}) — la première feuille est gardée`); }
+  } catch { /* pas de feuille lisible : recueillirIA le dira */ }
+}
 function enregistrerFeuille(siege, ech, corps) {
   const [code, feuille] = composerFeuille(siege, ech, corps);
   if (code !== 200) return [code, feuille];
+  // LES ROUTES : la route que l'horloge ferait prendre à chaque troupe ; une porte fermée ou une impasse est dite au
+  // joueur dans les avertissements de sa feuille (outils/routes-feuille.mjs). Rien n'est refusé.
+  if (ech === 'ville') {
+    try {
+      const c = contexte(ech).cfg, verite = lireOuNul(path.join('etat', sous(ech), 'verite.json'));
+      const carte = lireOuNul(c.fichiers.secteurs), types = lireOuNul(c.fichiers.types);
+      if (verite && carte && types) {
+        const routes = avertirRoutes(RACINE, feuille, { verite, carte, types });
+        if (routes.length) { feuille.avertissements = [...(feuille.avertissements || []), ...routes].slice(0, 14); console.log(`  feuille de ${siege} : ${routes.length} avertissement(s) de route`); }
+        const sansEffet = impossiblesRemise(feuille, { forces: lireVue(ech, lirePartie().sieges[siege]?.camp)?.forces || [], verite, types, tour: feuille.tour, batailles: lireOuNul('etat', sous(ech), 'batailles.json')?.[lirePartie().sieges[siege]?.camp] || null });
+        if (sansEffet.length) { feuille.avertissements = [...(feuille.avertissements || []), ...sansEffet].slice(0, 14); console.log(`  feuille de ${siege} : ${sansEffet.length} ordre(s) sans effet, dit(s) dans ses avertissements`); }
+      }
+    } catch (e) { console.error(`  routes de la feuille de ${siege} : ${String(e.message).slice(0, 160)}`); }
+  }
   const rel = relFeuille(ech, feuille.tour, siege);
   fs.mkdirSync(path.dirname(abs(rel)), { recursive: true });
   try {
@@ -863,12 +944,12 @@ function etatDuTour(partie, ech) {
     tour: partie.echelles[ech].tour, etape, rendues: r, fin,
     attend: fin ? [] : etape === 'ordres' ? humains.filter((s) => !r[s]) : ias.filter((s) => !r[s]),
     en_cours: avecDurees(enCours) || (iasEnCours.size ? { quoi: 'ia', siege: [...iasEnCours.keys()][0] } : null), ia_en_cours: [...iasEnCours.keys()],
-    en_file: file.length, erreurs: erreurs.slice(-3), lanceur_actif: !!lanceur.actif, ...(lectureTot.enCours ? { lecture_en_cours: true } : {}),
+    en_file: file.length, erreurs: erreurs.slice(-3), lanceur_actif: !!lanceur.actif, ...(lanceur.actif && Number.isFinite(lanceur.pause_apres_tour) ? { pause_apres_tour: lanceur.pause_apres_tour } : {}), ...(lectureTot.enCours ? { lecture_en_cours: true } : {}),
     // un tour résolu par zones : lesquelles sont publiées, lesquelles tournent encore (pourLeSiege en donne à chaque camp sa version)
     ...(zonesDuTour?.ech === ech && zonesDuTour.tour === partie.echelles[ech].tour ? { zones: zonesDuTour.zones } : {}),
     auto: autoActif(partie) ? { jusqu: partie.auto.jusqu, continu: partie.auto.jusqu >= 9999 } : null,
     ...(enCours?.quoi === 'mj' && progressionMJ(partie, ech) ? { progression: progressionMJ(partie, ech) } : {}),
-    ...(enCours?.quoi === 'fin' || file.some((t) => t.quoi === 'fin') ? { abandon_en_cours: true } : {}),
+    ...(enCours?.quoi === 'fin' || file.some((t) => t.quoi === 'fin') ? { abandon_en_cours: true, ...(enCours?.table || file.some((t) => t.quoi === 'fin' && t.table) ? { arret_table: true } : {}) } : {}),
     ...(fin ? { palmares: palmaresAJour() ? '/palmares/index.html' : null, palmares_en_cours: palmaresEnCours, prochaine: { possible: !refusProchaine(partie, ech), attend: refusProchaine(partie, ech) } } : {}),
   };
 }
@@ -1001,6 +1082,38 @@ function demanderAbandon(siege, ech, corps) {
   planifier({ quoi: 'fin', siege, camp, ech, tour });
   return [200, { ok: true }];
 }
+// LA FIN DÉCIDÉE PAR LA TABLE (POST /api/fin-partie, tribune seule). Celui qui regarde arrête la partie : personne
+// n'abandonne, l'arbitre ne résout pas le tour ouvert, il fait le compte final sur le dernier tour résolu (chapitre 15)
+// et déclare la fin. Possible même en pause. Viennent ensuite, comme pour toute fin, les leçons et le palmarès.
+function demanderFinTable(ech, corps) {
+  const partie = lirePartie(), tour = partie.echelles[ech]?.tour;
+  if (ech !== 'ville' || tour == null) return [400, { erreur: 'Demande refusée.' }];
+  if (corps?.confirmer !== true) return [400, { erreur: 'Fin de partie non confirmée.' }];
+  if (finDePartie(partie, ech)) return [409, { erreur: 'La partie est déjà terminée.' }];
+  if (enCours?.quoi === 'mj' || file.some((t) => t.quoi === 'mj')) return [409, { erreur: "L'arbitre résout le tour : attendez qu'il ait fini pour arrêter la partie." }];
+  if (enCours?.quoi === 'fin' || file.some((t) => t.quoi === 'fin')) return [200, { ok: true, deja: true }];
+  planifier({ quoi: 'fin', table: true, siege: 'arbitre', ech, tour });
+  return [200, { ok: true }];
+}
+async function finirParLaTable({ ech, tour }) {
+  const NL = String.fromCharCode(10), dernier = Math.max(1, tour - 1), avant = deux(dernier);
+  console.log(`  fin décidée par la table au tour ${tour} — l'arbitre fait la fin de partie`);
+  try {
+    await appelerMJ([
+      `LA TABLE ARRÊTE LA PARTIE — celui qui regarde depuis la tribune met fin à la partie, au tour ${deux(tour)}, avant sa résolution (échelle ${ech}). Personne n'abandonne.`,
+      `Ne résous PAS le tour ${deux(tour)} : aucun de ses ordres n'est joué. Ne lance ni preparer.mjs, ni executer.mjs, ni fin-de-tour, ni vues.mjs. N'avance ni l'heure ni le tour.`,
+      'Arrête la partie maintenant, comme le dit le chapitre 15 du livret :',
+      "1. Fais le compte : node outils/resoudre.mjs score (avec ses drapeaux s'il y a lieu).",
+      `2. À la FIN du compte rendu du dernier tour résolu de CHAQUE camp (comptes-rendus/tour-${avant}-<camp>.md), ajoute une section « Fin de la partie » : la partie est arrêtée par la table, comment elle a tourné en quelques lignes, le compte ligne à ligne, l'issue. Écris chaque section du point de vue du camp qui la lit : les points et l'issue sont ceux de l'attaquant (les Noirs) ; pour les Verts, dis-la comme le fait la ligne « pour les Verts (défenseur) » de score.`,
+      `3. Écris dans partie.json, à echelles.${ech}.fin : { "tour": ${dernier}, "vainqueur": "noirs" | "verts" | "aucun" selon l'issue que donne la table du chapitre 15 pour ce total, "issue": "<cette issue>", "points": <le total>, "raison": "arrêt décidé par la table" }.`,
+      "Réponds en quelques lignes : le total, l'issue, et ce que tu as écrit.",
+    ].join(NL));
+  } catch (e) { console.error(`  fin décidée par la table : l'arbitre n'a pas répondu (${e.message})`); }
+  // l'arbitre n'a pas écrit la fin : la table la pose elle-même, pour que plus rien ne se lance
+  const p2 = lirePartie();
+  if (!finDePartie(p2, ech)) { p2.echelles[ech].fin = { tour: dernier, vainqueur: 'aucun', issue: 'Arrêt', raison: 'arrêt décidé par la table' }; ecrireJson('partie.json', p2); console.log("  fin décidée par la table : fin posée par la table (l'arbitre ne l'avait pas écrite)"); }
+  finDeLaPartie(ech);
+}
 async function finirParAbandon({ siege, camp, ech, tour }) {
   const partie = lirePartie(), nom = partie.sieges[siege]?.nom || siege, autre = camp === 'noirs' ? 'verts' : 'noirs', NL = String.fromCharCode(10), avant = deux(Math.max(1, tour - 1));
   console.log(`  retraite générale : ${nom} (${camp}) abandonne au tour ${tour} — l'arbitre fait la fin de partie`);
@@ -1080,6 +1193,7 @@ function poserLaProchaine(siege, ech, corps) {
 function apresArbitre(t) {
   // une copie de l'état après chaque tour résolu : de quoi revenir en arrière ou reporter l'état ailleurs
   try { prendreApresTour(t.ech, t.tour); } catch (err) { console.error(`  instantané manqué : ${err.message}`); }
+  if (t.ech === 'ville') { try { scoreDirect.noter(RACINE, lirePartie(), t.tour); } catch { /* la tribune se passe du score */ } }
   commenter('apres', t.ech, t.tour); ouvrirConseils(t.ech, t.tour);
   finDeLaPartie(t.ech);      // sans effet tant que l'arbitre n'a pas déclaré la fin
 }
@@ -1108,13 +1222,56 @@ function debrieferLesIA(ech) {
           (e) => { console.error(`  débrief (${cle}) : ${e.message.slice(0, 200)}`); noterLancement(t, { fin: new Date().toISOString(), ok: false, message: e.message.slice(0, 300) }); })
         .finally(() => debriefsEnCours.delete(cle));
     }
+    // les commandants nommés écrivent le récit de leur partie et leurs leçons, chacun dans sa session (outils/commandants-nommes.mjs)
+    for (const { perso, fiche: fc } of cmdNommes.aDebriefer(partie)) {
+      const cle = 'cmd-' + perso.id;
+      if (debriefsEnCours.has(cle)) continue;
+      const t = { quoi: 'debrief', siege: cle, ech, tour: Number(fin.tour) || tour };
+      if (dejaLance(t, 12)) continue;
+      debriefsEnCours.add(cle);
+      noterLancement(t, { debut: new Date().toISOString(), fin: null });
+      debrieferCommandant(perso, fc, ech, Number(fin.tour) || tour, fin)
+        .then(() => noterLancement(t, { fin: new Date().toISOString(), ok: true }),
+          (e) => { console.error(`  débrief (${cle}) : ${e.message.slice(0, 200)}`); noterLancement(t, { fin: new Date().toISOString(), ok: false, message: e.message.slice(0, 300) }); })
+        .finally(() => debriefsEnCours.delete(cle));
+    }
   } catch (e) { console.error(`  débrief de fin de partie non lancé : ${e.message}`); }
+}
+// Le débrief d'un commandant nommé : dans SA session, reprise une dernière fois. Il rend le récit de sa partie et ses
+// leçons refondues ; les deux entrent dans le portrait qu'il recevra au début de sa prochaine partie.
+async function debrieferCommandant(perso, fc, ech, tour, fin) {
+  const lanceur = lireJson('lanceur.json'), partie = lirePartie();
+  const bac = path.join(ATELIER, `cmd-${perso.id}`);
+  fs.mkdirSync(bac, { recursive: true });
+  const conf0 = lanceur.commandants || lanceur.ia;
+  const conf = { ...conf0, minutes: Math.min(conf0.minutes || 15, 10),
+    arguments: (conf0.arguments || []).includes('{session}') ? conf0.arguments : (() => { const a = [...(conf0.arguments || [])], i = a.indexOf('-p'); a.splice(i + 1, 0, '{reprise}', '{session}'); return a; })() };
+  console.log(`  débrief : ${perso.nom} écrit le récit de sa partie et ses leçons`);
+  const issue = fin.issue || fin.vainqueur ? issuePour(fin, fc.camp) : null;
+  const sortie = await lancer(conf, cmdNommes.consigneDebrief(perso, fc, { issue, tour, fin }), bac, { projet: PROJET, bac: bac.replaceAll('\\', '/'), session: fc.session.id, reprise: '--resume' });
+  cmdNommes.clore(perso, { partie, sortie, issue, tour });
+  console.log(`  débrief : leçons de ${perso.nom} gardées (memoire/commandants/${perso.id}.md)`);
 }
 async function debriefer(siege, ech, tour, fin, chef = false) {
   const partie = lirePartie(), lanceur = lireJson('lanceur.json');
   const { bac, camp } = remplirBac(siege, ech, tour, `debrief-${chef ? 'chef-' : ''}${siege}`);
   const relL = chef ? relLeconsChef(siege) : relLecons(siege);
   if (chef) { try { fs.mkdirSync(path.dirname(path.join(bac, relConseil(camp))), { recursive: true }); fs.cpSync(abs(relConseil(camp, siege)), path.join(bac, relConseil(camp))); } catch { /* pas de fil : il fera avec les comptes rendus */ } }
+  // LA PARTIE EST FINIE : le fil de la tribune (le commentateur et l'analyste, qui voyaient les deux camps et le moteur)
+  // est ouvert aux joueurs pour leurs leçons. Pendant la partie il leur était fermé ; maintenant il n'y a plus rien à cacher.
+  let tribune = '';
+  try {
+    const fil = fs.readFileSync(abs('chat', 'commentaire.jsonl'), 'utf8').split(/\r?\n/).filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((m) => m && typeof m.texte === 'string' && m.texte.trim());
+    if (fil.length) {
+      const qui = (m) => (m.de === 'public' ? 'Question du public' : m.de === 'table' ? 'La table' : m.mode === 'analyste' ? 'L\'analyste' : m.mode === 'coach' ? 'Le coach' : 'Le commentateur');
+      const quand = (m) => (m.moment === 'avant' ? ', avant la résolution' : m.moment === 'apres' ? ', après la résolution' : m.moment === 'question' ? ', en réponse' : '');
+      const texte = ['# Le fil de la tribune', '', 'Écrit pendant la partie par le commentateur (le récit, pour le public) et l\'analyste (les mécaniques du jeu : ce que le moteur a fait, qui savait quoi, ce que les points récompensent). Tous deux voyaient les DEUX camps. Tu ne l\'avais pas pendant la partie.', '',
+        ...fil.map((m) => `## Tour ${m.tour ?? '?'} — ${qui(m)}${quand(m)}\n\n${m.texte.trim()}\n`)].join('\n');
+      fs.mkdirSync(path.join(bac, 'tribune'), { recursive: true });
+      fs.writeFileSync(path.join(bac, 'tribune', 'fil-de-la-tribune.md'), texte);
+      tribune = `\n\n---\nLE FIL DE LA TRIBUNE T'EST OUVERT : \`tribune/fil-de-la-tribune.md\` (${fil.length} prises de parole, ${Math.round(texte.length / 1000)} milliers de signes). Pendant la partie, un commentateur et un analyste regardaient les DEUX camps et le moteur ; tu ne pouvais pas les lire. Lis ce fil, au moins les passages de l'analyste et les tours qui ont décidé de la partie : il te dit ce que l'adversaire faisait vraiment quand tu le devinais, ce que tu croyais à tort, les ordres que le moteur n'a pas exécutés comme tu le pensais et pourquoi, et ce que le barème récompensait. Compare-le à ton carnet : là où tu t'es trompé sur l'ennemi ou sur une règle, écris-le dans tes erreurs, et tires-en une consigne pour la prochaine fois. Ne recopie pas le fil : n'en garde que ce qui changera ta façon de jouer. Ce que tu y apprends sur les armées de CETTE partie ne vaudra plus à la suivante ; ce que tu y apprends sur les règles et sur l'adversaire, si.\n`;
+    }
+  } catch { /* pas de fil de tribune : le débrief se fait sans lui */ }
   const humains = Object.keys(partie.sieges).filter((x) => estHumain(partie, x));
   const chefAllie = humains.find((x) => partie.sieges[x].camp === camp);
   const noms = (l) => l.map((x) => partie.sieges[x].nom).join(', ');
@@ -1132,8 +1289,9 @@ async function debriefer(siege, ech, tour, fin, chef = false) {
     .replaceAll('{{consigne_suite}}', chef ? 'Comment mieux le conseiller : ce qu\'il faut lui dire plus tôt, plus court, ou contre son avis.' : chefAllie ? 'Comment mieux le servir, ce qu\'il ne faut plus attendre de lui, ce qu\'il faut prendre sur toi.' : 'Ce qu\'il attend de toi et que tu ne feras plus ; ce qu\'il ne t\'a jamais vu faire ; où le prendre à contre-pied.')
     + `\n\n---\nLa fin déclarée par l'arbitre : ${JSON.stringify(fin)}\n`
     + `(« issue » et « points » y sont comptés pour l'attaquant, les Noirs. Pour ton camp, les ${camp}, l'issue se lit : ${issuePour(fin, camp)}.)\n`
-    + (anciennes ? `\nTes leçons des parties d'avant (ne les répète pas : dis ce qui se confirme et ce qui change) :\n${anciennes}\n` : '');
-  console.log(`  débrief : ${siege} écrit ses leçons de la partie`);
+    + (anciennes ? `\nTes leçons des parties d'avant (ne les répète pas : dis ce qui se confirme et ce qui change) :\n${anciennes}\n` : '')
+    + tribune;
+  console.log(`  débrief : ${siege} écrit ses leçons de la partie${tribune ? ' (fil de la tribune ouvert)' : ''}`);
   const sortie = String(await lancer({ ...lanceur.ia, minutes: Math.min(lanceur.ia.minutes || 15, 12) }, prompt, bac, { projet: PROJET, bac: bac.replaceAll('\\', '/') }) || '').trim();
   if (sortie.length < 300) throw new Error('note de débrief vide ou trop courte');
   fs.mkdirSync(abs('memoire'), { recursive: true });
@@ -1180,6 +1338,14 @@ function suivreLeTour(ech) {
   if (composition.suivre()) return;      // avant le tour 1 : tant que les armées ne sont pas toutes scellées, rien d'autre ne se joue
   souverainIA.accorder(ech);      // commandement par cavaliers : le siège des capitaines suit « commandants.camps » (outils/souverain-ia.mjs)
   const partie = lirePartie();
+  // « Reprendre pour 1 tour » : le tour ouvert est résolu (l'échelle active a avancé) → la partie se remet en pause.
+  // Ce qui tourne déjà va à son terme ; rien de nouveau ne part.
+  { const l = lireOuNul('lanceur.json') || {};
+    if (l.actif && Number.isFinite(l.pause_apres_tour) && ech === partie.echelle && (partie.echelles[ech]?.tour ?? 0) > l.pause_apres_tour) {
+      const { pause_apres_tour: _p, ...sans } = l;
+      ecrireJson('lanceur.json', { ...sans, actif: false });
+      console.log(`  Tribune : le tour ${l.pause_apres_tour} est résolu, partie remise en pause`);
+    } }
   const e = etatDuTour(partie, ech);
   ecrireJson(relTour(ech), { ...e, ecrit_le: new Date().toISOString() });
   if (!e.lanceur_actif || ech !== partie.echelle) return;   // seule l'échelle active de la partie se joue
@@ -1312,7 +1478,7 @@ async function avancerLaFile() {
     const surDepart = (champs) => noterLancement(t, champs);
     if (t.quoi === 'ia') await jouerIA(t, surDepart);
     if (t.quoi === 'mj') await resoudreMJ(t, surDepart);
-    if (t.quoi === 'fin') await finirParAbandon(t);
+    if (t.quoi === 'fin') await (t.table ? finirParLaTable(t) : finirParAbandon(t));
     if (t.quoi === 'question') await repondreMJ(t);
     if (t.quoi === 'conseil') await repondreConseil(t);
     if (t.quoi === 'parole') await repondreParole(t);
@@ -1378,6 +1544,13 @@ function dossierEnMain(bac, { camp, points = null, tous = false } = {}) {
 
 // Lance une commande de lanceur.json, le prompt sur l'entrée standard. Rend la sortie standard.
 function lancer(conf, prompt, cwd, marques, surDepart, env = null) {
+  try {      // pour le coach : la dernière demande faite à chaque IA, un fichier par dossier de travail
+    const nomD = path.basename(String(cwd || ''));
+    if (nomD && nomD !== 'tribune' && path.resolve(String(cwd)).startsWith(path.resolve(ATELIER))) {
+      fs.mkdirSync(path.join(ATELIER, 'demandes'), { recursive: true });
+      fs.writeFileSync(path.join(ATELIER, 'demandes', nomD + '.md'), '<!-- demande envoyée le ' + new Date().toISOString() + ' · dossier de travail : ' + nomD + ' -->\n\n' + String(prompt));
+    }
+  } catch { /* le coach s'en passera */ }
   return new Promise((ok, ko) => {
     const args = [];
     for (const a of conf.arguments || []) {
@@ -1405,6 +1578,97 @@ function lancer(conf, prompt, cwd, marques, surDepart, env = null) {
     });
     p.stdin.end(prompt);
   });
+}
+
+// LE PROMPT SYSTÈME D'UNE IA. Tout passait par l'entrée standard : 27 000 caractères de consignes pour un commandant et
+// 69 000 pour un souverain, en MESSAGE, redonnés à chaque tour — et empilés tour après tour dans une session reprise. Les
+// consignes FIXES (les règles, la forme de la feuille, le rôle, les leçons) vont dans un fichier passé par
+// --append-system-prompt-file ; le message ne porte plus que ce qui change. « --system-prompt-snapshot off » : le fichier est
+// relu à chaque appel, pour qu'une consigne corrigée en cours de partie vaille dès le tour suivant, session reprise ou non.
+// Le texte doit rester LE MÊME d'un tour à l'autre (pas de numéro de tour dedans) : c'est ce qui garde le cache.
+const TOUR_DIT_AU_MESSAGE = 'NN — le numéro du tour en cours, donné en tête du message de chaque tour';
+function confAvecSysteme(conf, avecSession) {
+  const a = [...(conf?.arguments || [])], i = a.indexOf('-p');
+  if (i < 0) return null;      // un autre lanceur que « claude -p » : tout reste dans le message
+  const plus = [];
+  if (avecSession && !a.includes('{session}')) plus.push('{reprise}', '{session}');
+  if (!a.includes('{systeme}')) plus.push('--append-system-prompt-file', '{systeme}', '--system-prompt-snapshot', 'off');
+  a.splice(i + 1, 0, ...plus);
+  return { ...conf, arguments: a };
+}
+function ecrireSysteme(nom, texte) {
+  const d = path.join(ATELIER, 'systeme');
+  fs.mkdirSync(d, { recursive: true });
+  const fichier = path.join(d, nom + '.md');
+  fs.writeFileSync(fichier, texte);
+  try { fs.mkdirSync(path.join(ATELIER, 'demandes'), { recursive: true }); fs.writeFileSync(path.join(ATELIER, 'demandes', nom + '.systeme.md'), texte); } catch { /* le coach s'en passera */ }
+  return fichier.replaceAll('\\', '/');
+}
+// CE QUE L'HORLOGE AVAIT NOTÉ DES TROUPES D'UN JOUEUR au tour d'avant (mj/chronologie-tour-NN.json) : « attend », « deux
+// ordres ce tour », « assaut de sa bataille : en réserve », un refus, un combat. Seulement ses propres troupes, et seulement
+// ce qui explique qu'un ordre n'ait pas été exécuté ; « arrive », « tient », « passe » ne disent rien de tel.
+function notesDeLHorloge(tour, ids) {
+  const notes = {};
+  try {
+    const j = lireOuNul('mj', 'chronologie-tour-' + deux(tour) + '.json'); if (!j) return notes;
+    const dire = (id, s) => { if (ids.has(id) && s) (notes[id] ||= []).push(String(s).replace(/\s+/g, ' ').slice(0, 160)); };
+    for (const e of j.evenements || []) if (!/^(arrive|tient|passe|poursuit sa marche|navire)/.test(String(e.quoi || ''))) dire(e.pion, e.quoi);
+    for (const k of j.tickets || []) for (const id of k.pions || []) dire(id, k.type === 'combat' ? 'prise dans un combat vers la minute ' + k.minute + ' (réglé à part : sa place après le combat dépend de son issue)' : k.type === 'porte' ? 'arrêtée devant une porte fermée vers la minute ' + k.minute : null);
+  } catch { /* sans chronologie : pas de notes */ }
+  return notes;
+}
+// La dernière feuille d'un siège, réduite aux ordres qui touchent ces troupes (ou cette bataille).
+function ordresDAvant(ech, tour, siege, ids, bataille = null) {
+  try {
+    const rel = relFeuille(ech, Number(tour) - 1, siege); if (!existe(rel)) return null;
+    const fe = lireJson(rel);
+    return { tour: Number(tour) - 1, ordres: (fe.ordres || []).filter((o) => (bataille && o?.bataille?.id === bataille) || ids.has(o?.unite?.id ?? o?.unite)) };
+  } catch { return null; }
+}
+
+// LA SESSION D'UN SOUVERAIN IA : UNE par siège, reprise de tour en tour ET DE PARTIE EN PARTIE (memoire/souverains/<siege>.json,
+// comme les commandants nommés). Il se souvient de ce qu'il a lu, pensé et ordonné — et de ses parties d'avant. La même session
+// joue la composition de son armée, ses éclaireurs, son redéploiement, puis ses tours : tout se fait dans le même dossier de
+// travail (bac-<siege>), car une session Claude tient au dossier où elle est née.
+const idDeLaPartie = (p) => String(p?.id || p?.nom || 'partie');
+const relSessionSouverain = (siege) => path.join('memoire', 'souverains', siege + '.json');
+function sessionSouverain(siege) {
+  // (repli : la session ouverte le 9 décembre sous l'ancien rangement, etat/sessions-souverains.json)
+  const s = lireOuNul('memoire', 'souverains', siege + '.json') || (lireOuNul('etat', 'sessions-souverains.json') || {})[siege];
+  if (!s?.id) return { id: crypto.randomUUID(), reprise: '--session-id', neuve: true, nouvellePartie: false };
+  return { id: s.id, reprise: '--resume', neuve: false, nouvellePartie: s.partie !== idDeLaPartie(lirePartie()) };
+}
+function noterSessionSouverain(siege, ses, quoi) {
+  const avant = lireOuNul('memoire', 'souverains', siege + '.json') || {}, pid = idDeLaPartie(lirePartie());
+  const parties = Array.isArray(avant.parties) ? avant.parties : [];
+  if (!parties.includes(pid)) parties.push(pid);
+  ecrireJson(relSessionSouverain(siege), { _: "La session Claude de ce souverain IA, gardée d'une partie à l'autre (serveur.mjs). Effacer ce fichier : il repart d'une session neuve, sans mémoire.",
+    siege, id: ses.id, cree_le: avant.id === ses.id ? avant.cree_le : new Date().toISOString(), partie: pid, parties, dernier_appel: quoi, dernier_appel_le: new Date().toISOString() });
+}
+function oublierSessionSouverain(siege) { try { fs.rmSync(abs(relSessionSouverain(siege)), { force: true }); } catch { /* rien à oublier */ } }
+const MOT_NOUVELLE_PARTIE = "UNE NOUVELLE PARTIE COMMENCE. Ce que ta mémoire garde des parties d'avant est ton expérience : sers-t'en pour mieux jouer, mais la carte, les armées et l'ennemi de CETTE partie ne sont que dans ton dossier de travail. ";
+// LES PHASES D'AVANT LE PREMIER TOUR (outils/composition.mjs, outils/reconnaissance.mjs) : composer l'armée, envoyer ses éclaireurs,
+// redéployer. Elles reçoivent ce lanceur-ci : quand le dossier de travail est celui d'un souverain (bac-<siege>), l'appel se
+// fait DANS SA SESSION. La consigne de la phase reste dans le message : elle ne vaut qu'une fois.
+function lancerPhaseSouverain(conf, prompt, cwd, marques, surDepart, env) {
+  let siege = null, c = null;
+  try {
+    siege = /^bac-(\w+)$/.exec(path.basename(String(cwd || '')))?.[1] || null;
+    const partie = siege ? lirePartie() : null;
+    if (!siege || !partie?.sieges?.[siege] || contexte('ville').cfg.lieutenants?.[siege]) siege = null;
+    if (siege) { const a = [...(conf?.arguments || [])], i = a.indexOf('-p'); if (i >= 0 && !a.includes('{session}')) { a.splice(i + 1, 0, '{reprise}', '{session}'); c = { ...conf, arguments: a }; } }
+  } catch { siege = null; }
+  if (!siege || !c) return lancer(conf, prompt, cwd, marques, surDepart, env);
+  let ses = sessionSouverain(siege);
+  const nomS = lirePartie().sieges[siege].nom || siege;
+  const tete = () => (ses.neuve ? '' : 'Tu es toujours ' + nomS + '. ' + (ses.nouvellePartie ? MOT_NOUVELLE_PARTIE : '') + "Voici une phase d'avant le premier tour ; ta consigne pour elle suit, et ton dossier de travail a été refait pour elle." + String.fromCharCode(10, 10));
+  const appel = (depart) => lancer(c, tete() + prompt, cwd, { ...marques, session: ses.id, reprise: ses.reprise }, depart, env);
+  return appel(surDepart).catch((e) => {
+    if (ses.neuve) throw e;
+    console.log('  IA : la session de ' + siege + ' ne se reprend pas (' + String(e.message).slice(0, 100) + ') — session neuve');
+    oublierSessionSouverain(siege); ses = sessionSouverain(siege);
+    return appel();
+  }).then((r) => { noterSessionSouverain(siege, ses, 'phase d’avant le premier tour'); return r; });
 }
 
 // L'IA joue dans un bac fermé, hors du projet : elle n'y trouve que des copies de ce qu'elle a le droit de lire.
@@ -1445,6 +1709,12 @@ function remplirBac(siege, ech, tour, nomBac = `bac-${siege}`) {
     if (Number(m[1]) < Number(tour) || plan) copier(path.join(dOrdres, f));
   }
   fs.mkdirSync(path.join(bac, 'ia'), { recursive: true });
+  // les deux aides (outils/aides-ia.mjs) : la table des portées et « ce qui a changé depuis ta dernière feuille », tirées de la vue du bac
+  if (nomBac.startsWith('bac-')) {
+    const derniere = (() => { try { return lireJson(relFeuille(ech, Number(tour) - 1, siege)); } catch { return null; } })();
+    const idsVue = new Set(((lireVue(ech, camp) || {}).forces || []).map((x) => x.id));
+    aidesIA.ecrireAides(bac, relVue(ech, camp), { types: lireOuNul('donnees', 'types-pions.json'), memoire: path.join(ATELIER, 'vues-d-avant'), cle: nomBac, feuille: derniere, notes: notesDeLHorloge(Number(tour) - 1, idsVue) });
+  }
   return { bac, camp };
 }
 
@@ -1537,12 +1807,71 @@ function reagirAuxMessages(ech, siege) {
     if (ech !== 'ville' || !camp || cfg.commandants?.reaction_immediate !== true) return;
     const sc = messagesCmd.scelles(ech, siege), f = voixDuTour(ech, camp);
     const neuf = Object.fromEntries((sc?.messages || []).filter((m) => m.acheminement?.moyen === 'voix').map((m) => [m.bataille.id, { mission: m.mission, limite: m.limite || '', imprevu: m.imprevu || '', compte_rendu: m.compte_rendu || '' }]));
+    // de vive voix, le souverain dit aussi ce qu'il sait des autres batailles (outils/cavaliers.mjs, nouvellesDesAutres)
+    try {
+      const ver = lireOuNul(path.join('etat', sous(ech), 'verite.json')), ctxN = { partie, echelle: cfg, carte: lireOuNul(cfg.fichiers.secteurs), batailles: lireOuNul('etat', 'batailles.json') };
+      const duTour = (sc?.messages || []).map((m) => ({ bataille: m.bataille.id, message: { mission: m.mission } }));
+      for (const id of Object.keys(neuf)) { const nv = ver ? nouvellesDesAutres(ver, ctxN, camp, id, partie.echelles[ech].tour, duTour) : []; if (nv.length) neuf[id].nouvelles = nv; }
+    } catch { /* sans nouvelles : la lettre seule */ }
     if (JSON.stringify(f.par[siege] || {}) === JSON.stringify(neuf)) return;
     f.par[siege] = neuf;
     ecrireJson(relVoix(camp), f);
     console.log(`  commandants : ${Object.keys(neuf).length} lettre(s) de vive voix de ${siege} — les commandants concernés refont leur feuille`);
     refaireLieutenants(ech, siege);
   } catch (e) { console.error(`  commandants : réaction aux lettres manquée (${e.message})`); }
+}
+// LE SOUVERAIN TENU PAR L'IA rend ses lettres dans sa feuille (outils/souverain-ia.mjs), pas par /api/messages : sans
+// ceci la réaction immédiate ne jouait jamais dans une partie tout en IA. Quand sa feuille arrive, les lettres dont le
+// commandant est à portée de voix (150 m) sont dites aussitôt, et ce commandant refait sa feuille dans le tour.
+function reagirAuxLettresIA(ech, siege, ordres) {
+  try {
+    const partie = lirePartie(), c = contexte(ech), camp = partie.sieges[siege]?.camp;
+    if (ech !== 'ville' || !camp || c.cfg.commandants?.reaction_immediate !== true) return;
+    const vue = lireVue(ech, camp) || { forces: [] }, bs = bataillesPour(c, camp, vue.forces || [], siege), f = voixDuTour(ech, camp);
+    const neuf = {};
+    for (const o of ordres || []) {
+      const b = o?.message?.mission && o.bataille ? bs.find((x) => x.id === (o.bataille?.id ?? o.bataille)) : null;
+      if (!b?.chef?.pion || messagesCmd.acheminement(c, ech, camp, siege, vue, b)?.moyen !== 'voix') continue;
+      neuf[b.id] = { mission: o.message.mission, limite: o.message.limite || '', imprevu: o.message.imprevu || '', compte_rendu: o.message.compte_rendu || '' };
+    }
+    // LES LETTRES À CHEVAL QUI ARRIVENT DANS LE TOUR : le courrier vrai (outils/cavaliers.mjs), compté sur une copie de la
+    // vérité — cavaliers libres, portes fermées, trajet réel. Le commandant refait sa feuille avec la lettre, et ses ordres
+    // ne partent qu'à la minute où le cavalier l'atteint (jouerCommandants : `parvient_min`).
+    let aCheval = 0;
+    try {
+      const tourC = partie.echelles[ech].tour, P = partie.echelles[ech], dureeMin = 60 * (P.phase === 'approche' ? 12 : Number(P.duree_tour_heures) || 1);
+      const copie = structuredClone(lireOuNul(path.join('etat', sous(ech), 'verite.json')));
+      for (const x of Object.values(copie.cavaliers || {})) if (x?.courrier) delete x.courrier;
+      const feuilleDe = (s) => lireOuNul(relFeuille(ech, tourC, s)), rendue = feuilleDe(siege)?.ordres || [];
+      const cr = courrierDuTour(copie, { partie, echelle: c.cfg, carte: lireOuNul(c.cfg.fichiers.secteurs), batailles: lireOuNul('etat', 'batailles.json'), feuille: feuilleDe, dureeMin, racine: RACINE }, tourC)[camp];
+      const sorts = cr?.siege === siege || !cr?.siege ? cr?.ordres : cr?.par_siege?.[siege]?.ordres;
+      for (const x of sorts || []) {
+        const o = rendue[x.rang - 1];
+        if (x.moyen !== 'cavalier' || !x.bataille || !o?.message?.mission || neuf[x.bataille]) continue;
+        if (x.passage && !x.passage.passe) continue;      // le cavalier est pris en route (outils/cavaliers.mjs, passageDuCavalier) : la lettre n'arrive pas
+        if (x.arrive !== tourC || !(Number(x.minutes) >= 0) || x.minutes >= dureeMin) continue;      // il arrive à un tour d'après : rien ne change (0 minute : un cavalier tout proche, il arrive dans le tour comme les autres)
+        neuf[x.bataille] = { mission: o.message.mission, limite: o.message.limite || '', imprevu: o.message.imprevu || '', compte_rendu: o.message.compte_rendu || '', minutes: Math.max(1, Math.round(x.minutes)) };      // au moins 1 : c'est un cavalier, pas la voix
+        aCheval++;
+      }
+      // ce que le porteur (ou le souverain, de vive voix) dit des autres batailles : compté par le courrier, sur la copie
+      const sC = copie.cavaliers?.[camp];
+      for (const id of Object.keys(neuf)) { const nv = [...(sC?.courses || []), ...(sC?.recus || [])].filter((k) => k.bataille === id && (k.part ?? k.parti) === tourC && k.nouvelles?.length).at(-1)?.nouvelles; if (nv) neuf[id].nouvelles = nv; }
+    } catch (e) { console.error(`  commandants : lettres à cheval de ${siege} non comptées (${String(e.message).slice(0, 140)})`); }
+    if (JSON.stringify(f.par[siege] || {}) === JSON.stringify(neuf)) return;
+    f.par[siege] = neuf;
+    ecrireJson(relVoix(camp), f);
+    console.log(`  commandants : ${Object.keys(neuf).length - aCheval} lettre(s) de vive voix et ${aCheval} à cheval remise(s) dans le tour, de ${siege} (souverain IA) — les commandants concernés refont leur feuille`);
+    // les capitaines du camp tiennent un siège d'état-major : sa feuille du tour est reprise, et jouerCommandants ne relance
+    // que ceux dont le courrier a changé (les autres gardent ce qu'ils ont rendu)
+    const tour = partie.echelles[ech].tour;
+    for (const [s, sg] of Object.entries(partie.sieges)) {
+      if (!sg.etat_major || sg.camp !== camp || estHumain(partie, s)) continue;
+      if (iasEnCours.has(s)) { aRefaire.add(s); continue; }
+      if (existe(relFeuille(ech, tour, s))) fs.rmSync(abs(relFeuille(ech, tour, s)), { force: true });
+      oublierLancement({ quoi: 'ia', siege: s, ech, tour });
+    }
+    refaireLieutenants(ech, siege);
+  } catch (e) { console.error(`  commandants : réaction aux lettres du souverain IA manquée (${e.message})`); }
 }
 // Ce que les commandants à portée de voix ont en tête, pour la table de leur souverain.
 function intentionsPour(c, ech, camp, siege) {
@@ -1587,55 +1916,192 @@ function donnerSignal(siege, ech, corps) {
 }
 // Un souverain tenu par l'IA n'a pas de bouton : il donne le signal en écrivant `"signal": true` sur sa feuille.
 // Une feuille refaite sans cette ligne reprend le signal qu'il avait donné ce tour.
+// Les signaux qu'une feuille donne : `"signal": true` (général, sans nom), `"signal": "feux-port"`, ou `"signaux": ["feux-port", "cor-nord"]`.
+// Rend la liste des noms ; null y tient lieu du signal général.
+function nomsDeSignal(corps) {
+  const l = [];
+  for (const x of Array.isArray(corps?.signaux) ? corps.signaux : []) { const n = typeof x === 'string' ? texte(x, 80) : ''; if (n) l.push(n); }
+  if (typeof corps?.signal === 'string' && texte(corps.signal, 80)) l.push(texte(corps.signal, 80));
+  else if (corps?.signal === true || (corps?.signal && typeof corps.signal !== 'string')) l.push(null);
+  return [...new Set(l)].slice(0, 6);
+}
 function signalDeLIA(siege, ech, tour, voulu) {
   try {
     const camp = lirePartie().sieges[siege]?.camp;
     if (!camp || ech !== 'ville') return;
+    const noms = Array.isArray(voulu) ? voulu : voulu ? [typeof voulu === 'string' ? texte(voulu, 80) || null : null] : [];
     const tout = lireOuNul(REL_SIGNAUX) || {}, avant = Array.isArray(tout[camp]) ? tout[camp] : [];
     const liste = avant.filter((x) => !(x?.tour === tour && x?.par === siege));
-    if (!voulu && liste.length === avant.length) return;
-    if (voulu && !liste.some((x) => x?.tour === tour)) liste.push({ tour, par: siege, nom: typeof voulu === 'string' ? texte(voulu, 80) || null : null, quand: new Date().toISOString() });
-    tout[camp] = liste.slice(-40); ecrireJson(REL_SIGNAUX, tout);
-    console.log(`  IA : ${siege} ${voulu ? 'donne' : 'reprend'} le signal au tour ${tour}`);
+    if (!noms.length && liste.length === avant.length) return;
+    for (const nom of noms) if (!liste.some((x) => x?.tour === tour && (x?.nom || null) === nom)) liste.push({ tour, par: siege, nom, quand: new Date().toISOString() });
+    tout[camp] = liste.slice(-60); ecrireJson(REL_SIGNAUX, tout);
+    console.log(`  IA : ${siege} ${noms.length ? 'donne' : 'reprend'} ${noms.length > 1 ? noms.length + ' signaux' : 'le signal'} au tour ${tour}`);
   } catch (e) { console.error(`  IA : signal de ${siege} non noté : ${e.message}`); }
 }
 const CONSIGNE_SIGNAL_IA = [
-  '', 'LE SIGNAL CONVENU.',
-  "- Tu peux convenir d'un signal avec tes commandants : écris dans ta lettre qu'ils attendent « le signal » pour telle action. Leur ordre reste alors gardé par le moteur, tour après tour, et part de lui-même le tour où tu donnes le signal, sans cavalier : un signal se voit de loin.",
-  '- Pour DONNER le signal ce tour, ajoute `"signal": true` à la racine de ta feuille.json, à côté de `lettres` et `ordres`. Il vaut pour ce tour seulement, pour tout ton camp, et l’ennemi le voit aussi. Sans cette ligne, aucun signal n’est donné.',
-  "- Ne donne le signal que si tu as bien écrit auparavant à tes commandants de l'attendre ; sinon il ne déclenche rien.",
+  '', 'LES SIGNAUX CONVENUS.',
+  "- Tu peux convenir d'un signal avec tes commandants : écris dans ta lettre qu'ils attendent tel signal pour telle action. Leur ordre reste alors gardé par le moteur, tour après tour, et part de lui-même le tour où tu donnes ce signal, sans cavalier : un signal se voit de loin.",
+  "- DONNE UN NOM À CHAQUE SIGNAL, un par bataille ou par action : « trois feux au port » pour l'une, « le cor au nord » pour l'autre. Écris ce nom dans la lettre, en toutes lettres. Tu peux ainsi tenir plusieurs coups armés à la fois et les lâcher séparément.",
+  '- Pour DONNER un signal ce tour, ajoute à la racine de ta feuille.json, à côté de `lettres` et `ordres` : `"signaux": ["trois feux au port"]` (un ou plusieurs noms, les mêmes mots que dans ta lettre). Seuls les ordres qui attendent ce signal-là partent. `"signal": true` reste permis : c’est le signal GÉNÉRAL, qui fait partir TOUS les ordres en attente d’un signal. Un signal vaut pour ce tour seulement, et l’ennemi le voit aussi. Sans cette ligne, aucun signal n’est donné.',
+  "- Ne donne un signal que si tu as bien écrit auparavant à tes commandants de l'attendre ; sinon il ne déclenche rien. Un signal convenu par une lettre qui n'est pas arrivée ne sera pas compris : regarde l'état de ta lettre (cavalier rentré ou non) avant de compter dessus.",
 ].join(String.fromCharCode(10));
-function consigneCommandant(v, siege) {
-  const recus = (v.ordres_recus || []).map((o) => messagesCmd.ligneRecue(o, v.tour));
+// Les tours où le signal d'un camp a été donné. Un signal se voit de loin : tout le camp le sait.
+function toursDuSignal(camp) { return [...new Set(((lireOuNul(REL_SIGNAUX) || {})[camp] || []).map((x) => x?.tour).filter(Number.isFinite))].sort((a, b) => a - b); }
+// LES PLIS, EN TÊTE DE LA DEMANDE. Un pli n'était que dans la vue (plis.recus) et dans etat/changements.md : un souverain
+// qui ne les ouvrait pas ne le lisait jamais, et celui qui l'avait écrit prenait ce silence pour un refus. On le met donc
+// dans le message lui-même, avec l'heure où il a été remis : reçu ce tour, ou resté sans réponse (huit tours). L'expéditeur,
+// lui, lit le sort apparent des siens (en route, remis, sans nouvelles, pas parti). Un pli est fait pour être lu.
+// LE SCORE, DIT À CHAQUE SOUVERAIN À CHAQUE TOUR. Le même compte que la tribune (outils/score-direct.mjs) : les points de
+// l'attaquant, les seuils, et ce qui les fait. Sans lui, un camp ne sait pas s'il gagne en économisant ses hommes ou s'il
+// doit risquer : « 10 sur 20 à deux jours de la fin » change la journée. Vide hors de la ville ou si le moteur ne rend rien.
+function scoreDitAuSouverain(camp) {
+  const NL = String.fromCharCode(10);      // NL n'existe qu'à l'intérieur de jouerSouverainIA
+  let S; try { S = scoreDirect.etat(RACINE, lirePartie()); } catch { return ''; }
+  if (!S || S.erreur || !Number.isFinite(S.total)) return '';
+  const sg = (n) => (n > 0 ? '+' + n : String(n)), noirs = camp === 'noirs';
+  const prochain = (S.seuils || []).slice().sort((a, b) => a.a - b.a).find((x) => S.total < x.a);
+  const h = (S.historique || []).slice(-4).map((x) => 'tour ' + x.tour + ' : ' + sg(x.total)).join(' ; ');
+  return 'LE SCORE DE LA PARTIE À CET INSTANT (à lire avant de décider) : ' + sg(S.total) + ' point(s) pour les Noirs, l’attaquant → ' + S.issue + '.' + NL
+    + 'Seuils : 20 victoire amère, 35 victoire, 45 triomphe ; en dessous de 20, la défense a gagné. '
+    + (noirs
+      ? (prochain ? 'Il te manque ' + (prochain.a - S.total) + ' point(s) pour « ' + prochain.nom + ' ». ' : 'Tu es au plus haut palier : garde ce que tu tiens. ')
+        + 'Si le temps te manque pour les prendre en ménageant tes hommes, économiser n’est plus une stratégie.'
+      : (S.total < 20 ? 'Tu gagnes tant que l’ennemi reste sous 20 : il lui manque ' + (20 - S.total) + ' point(s). ' : 'L’ennemi a passé le seuil de 20 : tu perds si rien ne change. ')
+        + 'Chaque porte et chaque quartier que tu lui laisses sans combat lui donne des points ; chacun que tu lui reprends les lui retire.') + NL
+    + (S.lignes?.length ? S.lignes.map((l) => '  ' + sg(l.points).padStart(4) + '  ' + l.quoi).join(NL) + NL : '  (rien n’est encore marqué)' + NL)
+    + (h ? 'Aux tours précédents : ' + h + '.' + NL : '')
+    + 'Ce compte est provisoire : il ignore ce qui ne se compte qu’à la fin (' + 'Daemon tué ou pris, Vhagar maître du ciel, trésor brûlé, réduit incendié' + '). Rhaenyra tuée ou prise coûte 10 points aux Noirs et arrête la partie : une reine posée à portée de l’ennemi met tout le compte en jeu.' + NL + NL;
+}
+function plisDitsAuSouverain(siege, camp, tour) {
+  try {
+    const plis = lireVue('ville', camp)?.plis; if (!plis) return '';
+    const NL = String.fromCharCode(10), L = [];
+    const miens = (plis.envoyes || []).filter((p) => !p.siege || p.siege === siege);
+    const partis = miens.filter((p) => !/n'est pas parti/.test(p.etat || ''));
+    for (const p of plis.recus || []) {
+      const recu = p.recu_au_tour ?? 0, age = tour - recu, repondu = partis.some((e) => (e.parti_au_tour ?? -1) >= recu);
+      if (age < 0 || age > 8 || (repondu && age > 0)) continue;
+      L.push('PLI DE ' + String(p.de || "du chef d'en face").toUpperCase() + ', remis ' + (p.remis_a?.dit ? 'le ' + p.remis_a.dit + ' ' : '') + '(tour ' + recu + ') — son messager : ' + (p.messager || '?') + ' :',
+        '  « ' + String(p.texte || '').replace(/\s+/g, ' ').trim() + ' »',
+        age > 0 ? "  TU N'Y AS PAS RÉPONDU depuis " + age + ' tour' + (age > 1 ? 's' : '') + ". Celui qui l'a écrit peut lire ton silence comme un refus et agir. Réponds par \"pli\": \"…\" sur ta feuille, ou écris dans ton carnet que tu te tais exprès."
+          : "  Tu viens de le recevoir : dis ce que tu en fais (répondre par \"pli\": \"…\" sur ta feuille, te taire exprès, retenir le messager). Un pli ne change rien par lui-même.");
+    }
+    for (const p of miens.filter((x) => tour - (x.parti_au_tour ?? 0) <= 8).slice(-3)) {
+      const reponse = (plis.recus || []).some((r) => (r.parti_au_tour ?? -1) >= (p.arrivee_prevue ?? p.parti_au_tour ?? 0));
+      L.push('TON PLI du tour ' + p.parti_au_tour + ' à ' + (p.vers || "au chef d'en face") + ' : ' + (p.etat || '?') + (p.arrivee_prevue ? ' (arrivée prévue au tour ' + p.arrivee_prevue + ')' : '') + '. '
+        + (reponse ? "Il t'a écrit depuis (ci-dessus)." : /remis/.test(p.etat || '') ? "Pas de réponse à ce jour : « remis » veut dire que le cavalier l'a porté et qu'il est rentré, PAS que ton adversaire l'a lu ni qu'il refuse. Compte le temps d'une réponse (un tour pour l'écrire, puis la chevauchée) avant d'en conclure quoi que ce soit." : ''));
+    }
+    return L.length ? '---' + NL + "LES PLIS ÉCHANGÉS AVEC LE CAMP D'EN FACE (à lire avant tout le reste)" + NL + L.join(NL) + NL : '';
+  } catch (e) { console.error('  IA : plis non dits à ' + siege + ' : ' + e.message); return ''; }
+}
+// Les signaux donnés, avec leur nom : « tour 12 « trois feux au port » ; tour 14 (signal général) ».
+function signauxDonnesDits(camp) {
+  return ((lireOuNul(REL_SIGNAUX) || {})[camp] || []).filter((x) => Number.isFinite(x?.tour)).sort((a, b) => a.tour - b.tour).slice(-10)
+    .map((x) => 'tour ' + x.tour + (x.nom ? ' « ' + x.nom + ' »' : ' (signal général, sans nom)')).join(' ; ');
+}
+function signalDitAuSouverain(camp) {
+  const t = toursDuSignal(camp);
+  return String.fromCharCode(10) + (t.length
+    ? "- Tes signaux déjà donnés dans cette partie : " + signauxDonnesDits(camp) + ". Chacun a bien été vu : le tour même, il a fait partir les ordres de ton camp qui l'attendaient (ceux qui attendaient CE signal-là, ou tous pour un signal général), et tes commandants savent lequel a été donné. Ne redonne pas le même pour la même action : un signal redonné chaque tour ne veut plus rien dire. Redonne-le seulement pour une action NOUVELLE, que tu as demandé d'attendre APRÈS ton dernier signal."
+    : "- Tu n'as encore donné aucun signal dans cette partie.");
+}
+function signalDitAuCommandant(camp) {
+  const t = toursDuSignal(camp);
+  return "- LES SIGNAUX de ton souverain se voient de loin : tu sais toujours lesquels ont été donnés. " + (t.length
+    ? "Ont été donnés : " + signauxDonnesDits(camp) + ". Si un ordre reçu te dit d'attendre un signal, regarde si c'est CELUI-LÀ (ou un signal général) qui a été donné le tour où cet ordre t'est parvenu ou après : alors le moment EST VENU, agis en « immédiatement », n'écris plus « au signal » pour cette action. Un signal qui porte un autre nom que le tien vaut pour une autre bataille : il ne te concerne pas. "
+    : "Aucun n'a encore été donné. ")
+    + "Un ordre que tu écris « au signal » n'attend qu'un signal À VENIR (ce tour compris) : tes troupes ne bougent pas tant qu'il n'est pas donné de nouveau. Si la lettre nomme ton signal, mets ce nom dans le `declencheur` (`{\"fait\":\"signal\",\"nom\":\"…\"}`).";
+}
+// LA DURÉE DU TOUR, EN HEURES, dite à ceux qui écrivent des ordres (souverains et commandants tenus par l'IA) : un tour
+// d'approche vaut douze heures, et le livret compte tout par heure. Vide pour un tour d'une heure.
+// L'HORLOGE DITE. Un chef ne sait pas l'heure à la minute, mais il sait si la nuit est longue ou courte. Sans cela les deux
+// souverains ont attendu l'aube cinq tours « à une heure de là » : rien ne disait que la nuit compte dix heures.
+function ligneHorloge(tour, heuresDuTour) {
+  try {
+    const h = lireOuNul('etat', 'verite.json')?.horloge;      // l'heure est publique : on ne lit que l'horloge
+    if (!h?.heure) return '';
+    const JOUR = 14, NUIT = 10, d = Math.max(1, heuresDuTour || 1), nuit = h.heure > JOUR;
+    const reste = nuit ? 25 - h.heure : JOUR + 1 - h.heure;      // heures avant l'aube (de nuit) ou avant la nuit (de jour)
+    const tours = Math.ceil(reste / d), auTour = Number.isFinite(tour) ? tour + tours : null;
+    const ou = nuit ? (h.heure - JOUR) + 'e heure de la nuit, qui en compte ' + NUIT : h.heure + 'e heure du jour, qui en compte ' + JOUR;
+    const quoi = nuit ? "L'AUBE vient" : 'LA NUIT tombe';
+    return "L'HEURE QU'IL EST : jour " + h.jour + ', ' + ou + '. ' + quoi + ' dans ' + reste + ' heure' + (reste > 1 ? 's' : '')
+      + (auTour ? ', soit au début du tour ' + auTour + (d > 1 ? '' : ' si les tours restent d\'une heure') : '') + '. '
+      + (nuit ? 'Puis ' + JOUR + ' heures de jour.' : 'Puis ' + NUIT + ' heures de nuit.')
+      + " Un ordre « à l'aube » ou « à la nuit » ne part qu'à ce moment-là : compte les tours qui t'en séparent avant de tout y remettre.";
+  } catch { return ''; }
+}
+function consigneDuree() {
+  try {
+    const partie = lirePartie(), ech = partie.echelle_active || 'ville', P = partie.echelles?.[ech] || {};
+    if (ech !== 'ville') return '';
+    const A = lireOuNul('echelles', 'ville.json')?.phases?.assaut || {};
+    const h = P.phase === 'approche' ? 12 : P.phase === 'assaut' ? Number(P.duree_tour_heures) || ((P.tour || 1) >= (A.duree_des_le_tour || 1) ? Number(A.duree_tour_heures) || 1 : 1) : 0;
+    const NL = String.fromCharCode(10), horlogeDite = ligneHorloge(Number(P.tour) || null, h);
+    if (!(h > 1)) return horlogeDite ? NL + '---' + NL + horlogeDite + NL : '';
+    const debut = Number(lireOuNul('etat', 'verite.json')?.horloge?.heure) || null, JOUR = 14;
+    let ciel = '';
+    if (debut) {
+      const heures = Array.from({ length: h }, (_, i) => ((debut - 1 + i) % 24) + 1), nuit = heures.map((x) => x > JOUR);
+      const n = nuit.filter(Boolean).length;
+      ciel = n === 0 ? ' Tout le tour se joue de jour.' : n === h ? ' Tout le tour se joue de nuit.'
+        : ` ${nuit[0] ? "L'aube vient" : 'La nuit tombe'} après l'heure ${nuit.findIndex((x) => x !== nuit[0])} de ce tour : ${n} heure(s) de nuit sur ${h} (de nuit on voit et on tire moins loin, et une surprise est possible).`;
+    }
+    return NL + '---' + NL + `LE TEMPS SE COMPTE EN HEURES. Ce tour dure ${h} heures.${ciel}` + NL + (horlogeDite ? horlogeDite + NL : '')
+      + `- Ce que le livret compte « par tour » se compte par heure : un pion par quai, une frappe de bélier sur une porte, une action lourde de dragon, la fatigue. En ${h} heures, cela se joue ${h} fois.` + NL
+      + '- Quand tu écris « à la deuxième heure », « dès la quatrième heure », c\'est une heure de CE tour, comptée depuis son début. Ne raisonne pas comme si le tour ne durait qu\'une heure : dis ce qui doit être fait d\'ici la fin de ces heures, et dans quel ordre.' + NL;
+  } catch { return ''; }
+}
+
+function consigneCommandant(v, siege, perso = null) {
+  const recus = (v.ordres_recus || []).map((o, i, a) => messagesCmd.ligneRecue(o, v.tour, i === a.length - 1));      // les nouvelles des autres batailles : celles du dernier porteur seulement
+  // L'ÂGE DE LA LETTRE ET LE TEMPS QU'IL FAIT : un commandant suivait une lettre de la veille (« avant que la brume se
+  // lève ») sans savoir que la brume était levée. On lui dit de quand date sa lettre et ce qu'est le ciel à présent.
+  let present = '';
+  try {
+    const dernier = (v.ordres_recus || []).at(-1);
+    const ecritAu = dernier ? Number(dernier.par === 'voix' ? dernier.recu_au_tour : dernier.parti_au_tour ?? dernier.recu_au_tour) : NaN;
+    const age = Number.isFinite(ecritAu) && Number.isFinite(Number(v.tour)) ? Number(v.tour) - ecritAu : null;
+    const temps = meteoPublique(lireOuNul('etat', 'verite.json'))?.texte || '';
+    const lignes = [];
+    if (temps) lignes.push(`- LE TEMPS QU'IL FAIT À PRÉSENT, au début de ce tour : ${temps}`);
+    if (age != null && age >= 1) lignes.push(`- TA DERNIÈRE LETTRE A ÉTÉ ÉCRITE IL Y A ${age} TOUR${age > 1 ? 'S' : ''} (au tour ${ecritAu} ; nous sommes au tour ${v.tour}). Ce qu'elle dit de l'heure, du temps et de l'ennemi était vrai quand ton souverain l'a écrite, pas forcément maintenant. Avant d'écrire, relis-la phrase par phrase contre ce que tu as sous les yeux : une condition qu'elle suppose (« avant que la brume se lève », « de nuit », « tant que la porte est faible ») tient-elle encore ? Si elle ne tient plus, ne la recopie pas dans tes ordres : sers ce que la lettre VOULAIT avec les conditions d'aujourd'hui, et dis dans ton rapport ce qui a changé.`);
+    present = lignes.join('\n');
+  } catch { present = ''; }
   return [
     '', '---',
-    `TON RÔLE A CHANGÉ : TU ES ${String(v.bataille.chef).toUpperCase()}, QUI COMMANDE « ${v.bataille.nom} » POUR ${String(v.souverain?.nom || 'ton souverain').toUpperCase()}.`,
-    "Tu n'es pas le chef du camp et tu ne vois pas la carte entière. Ta vue (`etat/vue-" + v.camp + ".json`) ne contient QUE ta bataille : tes troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, et les ordres que ton souverain t'a fait parvenir. Tu ne sais rien des autres batailles, ni de ce que ton souverain voit ailleurs : n'invente rien là-dessus.",
+    `TON RÔLE A CHANGÉ : TU ES ${String(perso?.nom || v.bataille.chef).toUpperCase()}, QUI COMMANDE « ${v.bataille.nom} » POUR ${String(v.souverain?.nom || 'ton souverain').toUpperCase()}.`,
+    "Tu n'es pas le chef du camp et tu ne vois pas la carte entière. Ta vue (`etat/vue-" + v.camp + ".json`) ne contient QUE ta bataille : tes troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, et les ordres que ton souverain t'a fait parvenir. Des autres batailles et de ce que ton souverain voit ailleurs, tu ne sais que ce que le porteur de sa dernière lettre t'en a dit (plus bas, s'il t'en a dit quelque chose) : c'est daté de son départ, n'invente rien de plus.",
     `Tes troupes : ${v.forces.map((f) => `${f.nom} [${f.id}]`).join(' ; ')}. Tu ne donnes d'ordres qu'à elles.`,
     recus.length ? 'Les derniers ordres reçus de ton souverain (le plus récent en dernier) :' : "Tu n'as reçu aucun ordre de ton souverain pour l'instant.", ...recus,
-    "- Le dernier ordre reçu reste ta mission tant qu'il n'est pas accompli ou devenu absurde : traduis-le en ordres pour tes troupes (qui tire, qui monte, qui reste en réserve), tour après tour, sans l'adoucir et sans attendre qu'on te le redise.",
+    ...(present ? [present] : []),
+    "- Le dernier ordre reçu reste ta mission tant qu'il n'est pas accompli : traduis-le en ordres pour tes troupes (qui tire, qui monte, qui reste en réserve), tour après tour, sans attendre qu'on te le redise. MAIS TU ES SUR PLACE ET TON SOUVERAIN NE L'EST PAS : si ce que tu as sous les yeux a dépassé l'ordre (l'ennemi visé n'est plus là, la porte est déjà tombée, l'ordre te mène à ta perte pour rien, une meilleure prise s'offre), sers ce que ton souverain VOULAIT plutôt que ce qu'il a écrit, et dis-le dans ton rapport : ce que tu as vu, ce que tu as fait à la place, pourquoi.",
     messagesCmd.CONSIGNE_COMMANDANT,
-    "- Sans ordre, ou l'ordre accompli, ou face à ce que ton souverain ne pouvait pas prévoir (une porte qui cède, un ennemi qui débouche, tes troupes à bout) : IMPROVISE comme un capitaine d'expérience. Tiens ce que tu as, saisis ce qui s'offre devant toi, replie-toi si tu vas être détruit. Ne pars pas ouvrir une autre bataille à l'autre bout de la ville.",
+    signalDitAuCommandant(v.camp),
+    "- Sans ordre, ou l'ordre accompli, ou face à ce que ton souverain ne pouvait pas prévoir (une porte qui cède, un ennemi qui débouche, tes troupes à bout) : IMPROVISE comme un capitaine d'expérience. Tiens ce que tu as, saisis ce qui s'offre devant toi, replie-toi si tu vas être détruit. L'initiative est à toi : poursuis un ennemi qui cède, prends une porte, un pont ou un passage laissé ouvert à ta portée, porte secours à un voisin ami que tu vois en difficulté, change de position si la tienne ne sert plus à rien. Une seule borne : reste dans ton coin de la bataille, ne pars pas en ouvrir une autre à l'autre bout de la ville.",
     "- Un ordre de ton souverain peut être en route sans que tu le saches. S'il arrive pendant le tour, l'arbitre l'applique et il prime sur ce que tu as écrit : c'est normal.",
     v.bataille.ordre_de_bataille === false
       ? "- Donne des ordres directs à tes pions (champ `unite`)."
-      : `- Pour agir ensemble, donne UN ordre de bataille : \`{ "bataille": "${v.bataille.id}", "verbe": …, "lieu": …, "but": …, "roles": "…", "suite": {…}, "arret": "…" }\`. Un ordre direct à l'une de tes troupes (champ \`unite\`) reste permis pour une exception.`,
+      : `- Pour agir ensemble, donne UN ordre de bataille : \`{ "bataille": "${v.bataille.id}", "verbe": …, "lieu": …, "but": …, "roles": "…", "suite": {…}, "arret": "…" }\`. Un ordre direct à l'une de tes troupes (champ \`unite\`) reste permis pour une exception. ATTENTION : hors d'une enceinte close (le château), l'ordre de bataille porte TOUTES tes troupes au \`lieu\` de l'ordre, quoi que disent tes \`roles\` — bagages, réserve et machines comprises, au pied du mur si c'est là que tu assailles. Les \`roles\` disent à l'arbitre qui fait quoi une fois sur place ; ils ne laissent personne en arrière. Pour garder une réserve, tenir le train loin des coups ou poster une troupe ailleurs, donne à CETTE troupe un ordre direct (champ \`unite\`, avec son propre \`lieu\`) en plus de l'ordre de bataille : l'ordre direct l'emporte pour elle.`,
     "- Dans le but de chaque ordre, dis en quelques mots si tu exécutes l'ordre reçu ou si tu improvises, et pourquoi.",
     "- Ton carnet (`ia/carnet-" + v.camp + ".md`) est à toi seul : notes-y ce que tu veux te rappeler au tour suivant.",
   ].join('\n');
 }
 async function jouerCommandants({ siege, ech, tour }, vues, surDepart) {
   const lanceur = lireJson('lanceur.json'), partie = lirePartie(), camp = partie.sieges[siege].camp, cfg = contexte(ech).cfg;
-  const gabarit = fs.readFileSync(abs('prompts', 'ia-adverse.md'), 'utf8')
-    .replaceAll('{{camp}}', camp).replaceAll('{{joueur}}', siege).replaceAll('{{tour}}', String(tour))
+  const gabaritAu = (tourDit) => fs.readFileSync(abs('prompts', 'ia-adverse.md'), 'utf8')
+    .replaceAll('{{camp}}', camp).replaceAll('{{joueur}}', siege).replaceAll('{{tour}}', tourDit)
     .replaceAll('{{rendre}}', "écris-la dans le fichier `feuille.json`, à la racine de ton dossier de travail : un objet JSON `{ \"ordres\": [ … ] }`")
     + `\n\n---\nTon dossier de travail ne contient que ce que tu as le droit de lire. Échelle : ${ech}.\n`;
+  const gabarit = gabaritAu(String(tour));
   console.log(`  IA : ${siege} joue le tour ${tour} par commandants : ${vues.map((v) => v.bataille.id).join(', ')}`);
   let premier = true;
   const reac = cfg.commandants?.reaction_immediate === true;
   const rendus = await Promise.allSettled(vues.map(async (v) => {
     const voix = reac ? messagesDeVoix(ech, camp, v.bataille.id) : [];
-    if (voix.length) v = { ...v, ordres_recus: [...(v.ordres_recus || []), ...voix.map((m) => ({ recu_au_tour: tour, parti_au_tour: tour, par: 'voix', texte: texteDuMessage(m, ' — '), ordre: { message: m } }))] };
+    // une lettre à cheval remise dans le tour porte `minutes` : les ordres du commandant ne partent qu'à cette minute
+    const parvient = voix.length && voix.every((m) => m.minutes > 0) ? Math.max(...voix.map((m) => m.minutes)) : 0;
+    if (voix.length) v = { ...v, ordres_recus: [...(v.ordres_recus || []), ...voix.map(({ minutes, ...m }) => ({ recu_au_tour: tour, parti_au_tour: tour, par: minutes > 0 ? 'cavalier' : 'voix', ...(minutes > 0 ? { arrive_min: minutes } : {}), texte: texteDuMessage(m, ' — '), ordre: { message: m } }))] };
     const cle = crypto.createHash('sha1').update(JSON.stringify([tour, v.ordres_recus || []])).digest('hex'), dejaRendu = reac ? lireOuNul(relRendu(camp, v.bataille.id)) : null;
     const noter = (ordres, rapport) => { if (reac) ecrireJson(relRendu(camp, v.bataille.id), { tour, dernier: cle, a_message: voix.length > 0, rendus: { ...(dejaRendu?.tour === tour ? dejaRendu.rendus : {}), [cle]: { ordres, rapport: rapport || null } } }); };
     if (dejaRendu?.tour === tour && dejaRendu.rendus?.[cle]) {      // son courrier n'a pas changé : sa feuille tient, on ne le dérange pas
@@ -1644,7 +2110,7 @@ async function jouerCommandants({ siege, ech, tour }, vues, surDepart) {
       noter(r.ordres, r.rapport);
       return r.ordres;
     }
-    const id = v.bataille.id, bac = path.join(ATELIER, `bac-${siege}-${id}`), carnet = path.join('ia', 'commandants', `${camp}-${id}.md`);
+    const id = v.bataille.id, perso = cmdNommes.pour(camp, id), bac = path.join(ATELIER, perso ? `cmd-${perso.id}` : `bac-${siege}-${id}`), carnet = path.join('ia', 'commandants', `${camp}-${id}.md`);      // un commandant nommé garde le MÊME dossier : sa session s'y reprend
     fs.rmSync(bac, { recursive: true, force: true });
     const copier = (rel, vers = rel) => { if (existe(rel)) { fs.mkdirSync(path.dirname(path.join(bac, vers)), { recursive: true }); fs.cpSync(abs(rel), path.join(bac, vers), { recursive: true }); } };
     copier('regles.json'); copier(path.join('echelles', `${ech}.json`));
@@ -1652,30 +2118,70 @@ async function jouerCommandants({ siege, ech, tour }, vues, surDepart) {
     copier('donnees/relief-ville.json'); copier('regles/livret.md');
     fs.mkdirSync(path.join(bac, 'etat'), { recursive: true }); fs.mkdirSync(path.join(bac, 'ia'), { recursive: true });
     fs.writeFileSync(path.join(bac, 'etat', `vue-${camp}.json`), JSON.stringify(v, null, 1));
+    { const idsCmd = new Set((v.forces || []).map((x) => x.id));
+      aidesIA.ecrireAides(bac, path.join('etat', `vue-${camp}.json`), { types: lireOuNul('donnees', 'types-pions.json'), memoire: path.join(ATELIER, 'vues-d-avant'), cle: path.basename(bac), feuille: ordresDAvant(ech, tour, siege, idsCmd, id), notes: notesDeLHorloge(Number(tour) - 1, idsCmd) }); }
     copier(carnet, path.join('ia', `carnet-${camp}.md`));
     const depart = premier ? surDepart : undefined; premier = false;
     // les commandants ne rendent que des verbes du catalogue (outils/verbes-commandant.mjs) : c'est ce qui laisse le moteur exécuter sans arbitre
     const ctx = contexte(ech), typeDe = new Map(v.forces.map((f) => [f.id, f.type])), cheminBac = { projet: PROJET, bac: bac.replaceAll('\\', '/') };
     const catDe = (o) => categorieDe(ctx, typeDe.get(o?.unite?.id ?? o?.unite) ?? typeDe.get(v.bataille.avec) ?? v.forces[0]?.type);
     const strict = cfg.commandants?.verbes_libres !== true;
-    const consigneC = gabarit + consigneCommandant(v, siege) + (strict ? '\n' + verbesCmd.consigne(cfg, v.forces.map((f) => categorieDe(ctx, f.type))) : '') + rapportsCav.consigne() + String.fromCharCode(10) + declencheurs.CONSIGNE + consigneLecons(siege)
-      + (voix.length ? "\n- UN MESSAGE DE TON SOUVERAIN VIENT DE T'ÊTRE DIT DE VIVE VOIX, CE TOUR MÊME (le dernier de la liste ci-dessus). Tes ordres de ce tour en tiennent compte dès maintenant. Dans ton rapport, `intention` dit en une ou deux phrases ce que tu fais de ce message ; si tu ne peux pas l'exécuter tel quel, dis pourquoi et ce que tu fais à la place." : '');
+    // UN COMMANDANT NOMMÉ est une session reprise : toutes les consignes au début de la partie (et tous les huit tours, au
+    // cas où sa mémoire aurait été resserrée), un rappel sinon. Ses leçons sont les siennes, dans son portrait.
+    let ses = perso ? cmdNommes.session(perso, partie, id) : null;
+    if (ses && tour % 8 === 0) ses.complet = true;
+    const confCmd = lanceur.commandants || lanceur.ia;
+    const confSes = !perso || (confCmd.arguments || []).includes('{session}') ? confCmd
+      : { ...confCmd, arguments: (() => { const a = [...(confCmd.arguments || [])], i = a.indexOf('-p'); a.splice(i + 1, 0, '{reprise}', '{session}'); return a; })() };
+    // UN COMMANDANT NOMMÉ : ses consignes fixes (les règles, son portrait et ses leçons, la forme du rapport, les ordres à
+    // déclencheur) sont son PROMPT SYSTÈME ; le message du tour ne porte que son rôle du moment, ses lettres, le temps et ses verbes.
+    const confSys = perso ? confAvecSysteme(confSes, false) : null;
+    const sysC = confSys ? ecrireSysteme(path.basename(bac), gabaritAu(TOUR_DIT_AU_MESSAGE) + cmdNommes.portrait(perso, v.bataille) + aidesIA.CONSIGNE + rapportsCav.consigne() + String.fromCharCode(10) + declencheurs.CONSIGNE) : null;
+    const rappelC = 'Ton dossier de travail a été refait pour ce tour : lis d’abord etat/changements.md et etat/portees.md, puis ta vue. Rends ta feuille dans feuille.json, à la racine du dossier : un objet JSON { "ordres": [ … ] }, avec ton rapport.' + String.fromCharCode(10);
+    const enTete = () => !perso ? gabarit : !sysC ? (ses.complet ? gabarit + cmdNommes.portrait(perso, v.bataille) : 'TOUR ' + tour + '. Tu es toujours ' + perso.nom + ', à la tête de « ' + v.bataille.nom + ' ». Les règles du jeu et la forme de la feuille données au début de cette partie tiennent toujours. ' + rappelC)
+      : 'TOUR ' + deux(tour) + '. Tu es ' + (ses.complet ? '' : 'toujours ') + perso.nom + ', à la tête de « ' + v.bataille.nom + ' ». ' + (ses.complet ? 'NOUVELLE PARTIE ou nouvelle bataille : ce que ta mémoire garde des précédentes ne vaut que comme expérience. ' : '') + 'Tes consignes (les règles, ton portrait, la forme de la feuille et du rapport) sont dans ton prompt système et tiennent. ' + rappelC;
+    const lancerCmd = async (suite, depart) => {
+      const marquer = () => (perso ? { ...cheminBac, session: ses.id, reprise: ses.reprise, ...(sysC ? { systeme: sysC } : {}) } : cheminBac);
+      try { await lancer(confSys || confSes, enTete() + consigneC + suite, bac, marquer(), depart); }
+      catch (e) {
+        if (!perso || ses.neuve) throw e;      // une session reprise qui ne répond plus : on en ouvre une neuve, avec tout
+        console.log(`  IA : la session de ${perso.nom} ne se reprend pas (${String(e.message).slice(0, 100)}) — session neuve`);
+        cmdNommes.oublierSession(perso); ses = { ...cmdNommes.session(perso, partie, id), complet: true };
+        await lancer(confSys || confSes, enTete() + consigneC + suite, bac, marquer());
+      }
+      if (perso) { cmdNommes.noter(perso, { session: ses, partie, camp, bataille: id, bataille_nom: v.bataille.nom, tour }); ses = { id: ses.id, reprise: '--resume', neuve: false, complet: false }; }
+    };
+    const consigneC = consigneCommandant(v, siege, perso) + (sysC ? '' : aidesIA.CONSIGNE) + consigneDuree() + (strict ? '\n' + verbesCmd.consigne(cfg, v.forces.map((f) => categorieDe(ctx, f.type))) : '') + (sysC ? '' : rapportsCav.consigne() + String.fromCharCode(10) + declencheurs.CONSIGNE) + (perso ? '' : consigneLecons(siege))
+      + (parvient ? `\n- UN CAVALIER DE TON SOUVERAIN T'ATTEINT À LA MINUTE ${parvient} DE CE TOUR, avec le message qui est le dernier de la liste ci-dessus. Les ordres que tu écris maintenant sont ceux que tu donnes EN LE RECEVANT : ils ne partent qu'à cette minute. Jusque-là ta bataille reste comme elle est et ne sait rien de ce message ; ne compte donc que sur le temps qui reste au tour après la minute ${parvient}. Dans ton rapport, \`intention\` dit en une ou deux phrases ce que tu fais de ce message ; si tu ne peux pas l'exécuter tel quel, dis pourquoi et ce que tu fais à la place.`
+        : voix.length ? "\n- UN MESSAGE DE TON SOUVERAIN VIENT DE T'ÊTRE DIT DE VIVE VOIX, CE TOUR MÊME (le dernier de la liste ci-dessus). Tes ordres de ce tour en tiennent compte dès maintenant. Dans ton rapport, `intention` dit en une ou deux phrases ce que tu fais de ce message ; si tu ne peux pas l'exécuter tel quel, dis pourquoi et ce que tu fais à la place." : '');
     const ptsC = [...(v.forces || []), ...(v.observations || [])].map((o) => [o.x, o.y]);
     for (const r of v.ordres_recus || []) { const l = r?.ordre?.lieu || r?.ordre?.message?.lieu || r?.lieu; if (l?.x != null) ptsC.push([l.x, l.y]); }
-    await lancer(lanceur.commandants || lanceur.ia, consigneC + dossierEnMain(bac, { camp, points: ptsC }), bac, cheminBac, depart);      // les commandants de bataille ont leur propre réglage (lanceur.json → « commandants »), sinon celui des IA
+    await lancerCmd(dossierEnMain(bac, { camp, points: ptsC }), depart);      // les commandants de bataille ont leur propre réglage (lanceur.json → « commandants »), sinon celui des IA
     let corps = JSON.parse(fs.readFileSync(path.join(bac, 'feuille.json'), 'utf8'));
     if (strict) {
       const lus = () => verbesCmd.verifier(Array.isArray(corps) ? corps : corps.ordres || [], cfg, catDe);
       let r = lus();
       if (r.hors.length) {      // une seule seconde demande : au-delà, la feuille part telle quelle et l'arbitre interprète
         console.log(`  IA : le commandant de ${id} a rendu ${r.hors.length} verbe(s) hors catalogue — feuille renvoyée une fois`);
-        try { await lancer(lanceur.commandants || lanceur.ia, consigneC + verbesCmd.correction(r.hors, cfg), bac, cheminBac); corps = JSON.parse(fs.readFileSync(path.join(bac, 'feuille.json'), 'utf8')); r = lus(); } catch (e) { console.log(`  IA : seconde demande au commandant de ${id} échouée (${String(e.message).slice(0, 120)})`); }
+        try { await lancerCmd(verbesCmd.correction(r.hors, cfg)); corps = JSON.parse(fs.readFileSync(path.join(bac, 'feuille.json'), 'utf8')); r = lus(); } catch (e) { console.log(`  IA : seconde demande au commandant de ${id} échouée (${String(e.message).slice(0, 120)})`); }
         if (r.hors.length) console.log(`  IA : il reste ${r.hors.length} verbe(s) hors catalogue chez le commandant de ${id} : l'arbitre les interprétera`);
       }
       if (Array.isArray(corps)) corps = r.ordres; else corps.ordres = r.ordres;
     }
     const miens = new Set(v.forces.map((f) => f.id));
+    // LE CONTRÔLE À LA REMISE : ce que la table sait déjà qui ne s'exécutera pas, dit au commandant dans le tour (avantRemise)
+    { const garde = (o) => ((o?.bataille?.id ?? o?.bataille) === id && v.bataille.ordre_de_bataille !== false) || miens.has(o?.unite?.id ?? o?.unite) || miens.has(o?.reorganisation?.troupe?.id ?? o?.reorganisation?.troupe);
+      const lus = () => (Array.isArray(corps) ? corps : corps.ordres || []).filter(garde), sansEffet = avantRemise(siege, ech, { ordres: lus() }, v.forces);
+      if (sansEffet.length) {
+        console.log(`  IA : la feuille du commandant de ${id} porte ${sansEffet.length} ordre(s) sans effet ou refusé(s) — renvoyée une fois`);
+        const avant = corps;
+        try {
+          await lancerCmd(texteRemise(sansEffet)); corps = JSON.parse(fs.readFileSync(path.join(bac, 'feuille.json'), 'utf8'));
+          if (strict) { const r2 = verbesCmd.verifier(Array.isArray(corps) ? corps : corps.ordres || [], cfg, catDe); if (Array.isArray(corps)) corps = r2.ordres; else corps.ordres = r2.ordres; }
+        } catch (e) { corps = avant; console.log(`  IA : relecture du commandant de ${id} manquée (${String(e.message).slice(0, 120)}) — sa première feuille est gardée`); }
+      } }
     const ordres = (Array.isArray(corps) ? corps : corps.ordres || []).filter((o) => ((o?.bataille?.id ?? o?.bataille) === id && v.bataille.ordre_de_bataille !== false) || miens.has(o?.unite?.id ?? o?.unite) || miens.has(o?.reorganisation?.troupe?.id ?? o?.reorganisation?.troupe));
+    if (parvient) for (const o of ordres) o.parvient_min = parvient;
     const c = path.join(bac, 'ia', `carnet-${camp}.md`);
     if (fs.existsSync(c)) { fs.mkdirSync(abs('ia', 'commandants'), { recursive: true }); fs.copyFileSync(c, abs(carnet)); }
     // ce qu'il confie à son cavalier (outils/rapports.mjs) : son rapport, ET les ordres qu'il vient de donner — son souverain ne les apprend que par là
@@ -1698,6 +2204,18 @@ async function jouerCommandants({ siege, ech, tour }, vues, surDepart) {
   fs.writeFileSync(path.join(commun, 'feuille.json'), JSON.stringify({ ordres }, null, 1));
   const [code, rep] = enregistrerFeuille(siege, ech, { ordres, tour });
   if (code !== 200) throw new Error(`feuille des commandants refusée : ${rep.erreur}`);
+  // LA MINUTE OÙ L'ORDRE PARVIENT : reportée sur la feuille enregistrée (la table la recompose et n'en garde pas ce champ) ;
+  // l'horloge la lit comme le départ de l'ordre (outils/chronologie.mjs, outils/horloge.mjs).
+  try {
+    const cleDe = (o) => (batDe(o) != null ? 'b:' + batDe(o) : 'u:' + (o?.unite?.id ?? o?.unite));
+    const min = new Map(ordres.filter((o) => o.parvient_min > 0).map((o) => [cleDe(o), o.parvient_min]));
+    if (min.size) {
+      const rel = relFeuille(ech, tour, siege), f = lireOuNul(rel);
+      let n = 0;
+      for (const o of f?.ordres || []) { const m = min.get(cleDe(o)); if (m) { o.parvient_min = m; n++; } }
+      if (n) { ecrireJson(rel, f); console.log(`  commandants : ${n} ordre(s) de ${siege} ne partent qu'à l'arrivée du cavalier (${[...new Set(min.values())].join(', ')} min)`); }
+    }
+  } catch (e) { console.error(`  commandants : minute d'arrivée non reportée (${String(e.message).slice(0, 140)})`); }
 }
 // Un souverain tenu par l'IA, dans un camp qui commande par cavaliers (outils/souverain-ia.mjs) : même bac, même prompt,
 // mais il rend des lettres à ses commandants et des ordres directs pour ce qui est hors bataille, pas des ordres par troupe.
@@ -1721,21 +2239,71 @@ function consigneVerbesDirects(siege, ech) {
   } catch (e) { console.error(`  IA : verbes des ordres directs de ${siege} non dits : ${e.message}`); return ''; }
 }
 async function jouerSouverainIA({ siege, ech, tour }, surDepart) {
-  const lanceur = lireJson('lanceur.json');
+  const lanceur = lireJson('lanceur.json'), NL = String.fromCharCode(10);
   const { bac, camp } = remplirBac(siege, ech, tour);
-  const prompt = fs.readFileSync(abs('prompts', 'ia-adverse.md'), 'utf8')
-    .replaceAll('{{camp}}', camp).replaceAll('{{joueur}}', siege).replaceAll('{{tour}}', String(tour)).replaceAll('{{rendre}}', souverainIA.RENDRE)
-    + `\n\n---\nTon dossier de travail ne contient que ce que tu as le droit de lire, aux chemins du tableau ci-dessus. Échelle : ${ech}.\n`;
-  console.log(`  IA : ${siege} joue le tour ${tour} en souverain, par lettres, dans ${bac}`);
-  await lancer(lanceur.ia, prompt + souverainIA.consigne(siege, ech) + consigneVerbesDirects(siege, ech) + CONSIGNE_SIGNAL_IA + String.fromCharCode(10) + declencheurs.CONSIGNE + (ech === 'ville' ? volServeur.consigneIA(siege) : '') + consigneLecons(siege) + dossierEnMain(bac, { camp, tous: true }), bac, { projet: PROJET, bac: bac.replaceAll('\\', '/') }, surDepart);
+  const nomS = lirePartie().sieges?.[siege]?.nom || siege;
+  // LE FIXE (prompt système) : les règles, la forme de la feuille, le commandement par cavaliers, les signaux, les leçons.
+  const cs = souverainIA.consigne(siege, ech), coupe = cs.indexOf('TA SITUATION DE COMMANDEMENT');
+  const regleCav = coupe > 0 ? cs.slice(0, coupe) : '', situation = coupe > 0 ? cs.slice(coupe) : cs;
+  const fixe = fs.readFileSync(abs('prompts', 'ia-adverse.md'), 'utf8')
+    .replaceAll('{{camp}}', camp).replaceAll('{{joueur}}', siege).replaceAll('{{tour}}', TOUR_DIT_AU_MESSAGE).replaceAll('{{rendre}}', souverainIA.RENDRE)
+    + NL + NL + '---' + NL + 'Ton dossier de travail ne contient que ce que tu as le droit de lire, aux chemins du tableau ci-dessus. Échelle : ' + ech + '.' + NL
+    + aidesIA.CONSIGNE + regleCav + CONSIGNE_SIGNAL_IA + NL + declencheurs.CONSIGNE + consigneLecons(siege)
+    + [ '', '---', 'TU JOUES EN SESSION CONTINUE.',
+      "Tu es la même personne d'un tour à l'autre : ce que tu as lu, pensé et ordonné aux tours d'avant est dans ta mémoire, plus haut dans cette conversation. Sers-t'en : tiens ton plan, relève ce que tes ordres ont donné, ne redécouvre pas la partie.",
+      "À chaque tour un message te donne le numéro du tour, sa durée et ta situation de commandement. Ton dossier de travail est REFAIT à chaque tour : ta vue, les aides, tes feuilles et tes comptes rendus y sont à jour ; ce que tu as lu d'un fichier à un tour d'avant est périmé, relis-le.",
+      "Ta mémoire peut être resserrée en cours de partie : ton carnet (redonné dans chaque message) reste ce qui ne se perd jamais. Tiens-le.", '' ].join(NL);
+  // LE VARIABLE (message) : le tour, sa durée, la situation de commandement, les verbes de ses troupes, ses signaux, ses vols, son carnet.
+  const variable = () => NL + (ech === 'ville' ? scoreDitAuSouverain(camp) : '') + plisDitsAuSouverain(siege, camp, tour) + consigneDuree() + NL + '---' + NL + situation + consigneVerbesDirects(siege, ech) + signalDitAuSouverain(camp) + NL + (ech === 'ville' ? volServeur.consigneIA(siege) : '') + dossierEnMain(bac, { camp, tous: true });
+  const conf = confAvecSysteme(lanceur.ia, true);
+  if (!conf) {      // lanceur sans « -p » : comme avant, tout dans le message, sans session
+    console.log('  IA : ' + siege + ' joue le tour ' + tour + ' en souverain, par lettres, dans ' + bac);
+    const jouerTout = (suite = '', depart) => lancer(lanceur.ia, fixe.replaceAll(TOUR_DIT_AU_MESSAGE, String(tour)) + variable() + suite, bac, { projet: PROJET, bac: bac.replaceAll('\\', '/') }, depart);
+    await jouerTout('', surDepart);
+    await relireAvantRemise({ siege, ech }, bac, jouerTout);
+    recueillirIA({ siege, ech, tour });
+    return;
+  }
+  const systeme = ecrireSysteme('bac-' + siege, fixe);
+  let ses = sessionSouverain(siege);
+  console.log('  IA : ' + siege + ' joue le tour ' + tour + ' en souverain, par lettres, dans ' + bac + ' (session ' + (ses.neuve ? 'neuve' : 'reprise') + ', consignes en prompt système : ' + fixe.length + ' caractères)');
+  const enTete = () => 'TOUR ' + deux(tour) + '. ' + (ses.neuve
+    ? 'Tu es ' + nomS + '. Tes consignes sont dans ton prompt système. Ton dossier de travail est prêt : lis d’abord etat/changements.md et etat/portees.md, puis ta vue. Rends UNE feuille pour ce tour, puis arrête-toi.'
+    : 'Tu es toujours ' + nomS + '. ' + (ses.nouvellePartie ? MOT_NOUVELLE_PARTIE : '') + 'Tes consignes (prompt système) tiennent. Ton dossier de travail a été refait pour ce tour : lis d’abord etat/changements.md (ce qui a changé depuis ta dernière feuille) et etat/portees.md, puis ce qu’il te faut de ta vue. Reprends ton plan là où tu l’as laissé. Rends UNE feuille pour ce tour, comme avant, puis arrête-toi.') + NL;
+  const jouer = async (suite = '', depart) => {
+    const marques = () => ({ projet: PROJET, bac: bac.replaceAll('\\', '/'), session: ses.id, reprise: ses.reprise, systeme });
+    try { await lancer(conf, enTete() + variable() + suite, bac, marques(), depart); }
+    catch (e) {
+      if (ses.neuve) throw e;      // une session reprise qui ne répond plus : on en ouvre une neuve, avec son dossier et son carnet
+      console.log('  IA : la session de ' + siege + ' ne se reprend pas (' + String(e.message).slice(0, 100) + ') — session neuve');
+      oublierSessionSouverain(siege); ses = sessionSouverain(siege);
+      await lancer(conf, enTete() + variable() + suite, bac, marques());
+    }
+    noterSessionSouverain(siege, ses, 'tour ' + tour);
+    ses = { id: ses.id, reprise: '--resume', neuve: false, nouvellePartie: false };
+  };
+  await jouer('', surDepart);
+  await relireAvantRemise({ siege, ech }, bac, jouer);      // le contrôle à la remise : une relecture, dans le tour (même session)
   recueillirIA({ siege, ech, tour });
 }
+const vuesDuPremierTour = {};      // tour → le calcul des vues lancé pour des capitaines sans vue (un seul pour les deux camps)
 async function jouerIA({ siege, ech, tour }, surDepart) {
   const commandants = vuesDesCommandants(siege, ech);
   if (commandants) return jouerCommandants({ siege, ech, tour }, commandants, surDepart);
   // commandement par cavaliers (outils/souverain-ia.mjs). Des capitaines sans vue de bataille (le tour où leur camp bascule) ne
   // rendent rien : les batailles gardent leurs ordres. Un souverain tenu par l'IA écrit des lettres.
   if (souverainIA.capitainesSansVue(siege, ech, commandants)) {
+    // AU PREMIER TOUR les vues de bataille n'existent pas encore : outils/vues.mjs ne les écrivait qu'après une
+    // résolution. Les capitaines rendaient donc une feuille vide et aucune troupe ne bougeait de tout le tour, lettres
+    // en main. On calcule les vues une fois (les deux camps partagent le même calcul), puis ils jouent comme aux autres tours.
+    try {
+      if (!enCours || enCours.quoi !== 'mj') {
+        vuesDuPremierTour[tour] ||= lancerOutil('outils/vues.mjs', []);
+        await vuesDuPremierTour[tour];
+        const neuves = vuesDesCommandants(siege, ech);
+        if (neuves) { console.log(`  IA : ${siege} n'avait pas de vue de bataille au tour ${tour} : vues calculées, les commandants jouent`); return jouerCommandants({ siege, ech, tour }, neuves, surDepart); }
+      }
+    } catch (e) { console.error(`  IA : vues de bataille du tour ${tour} non calculées pour ${siege} (${String(e.message).slice(0, 160)})`); }
     const [code, rep] = enregistrerFeuille(siege, ech, { ordres: [], tour });
     if (code !== 200) throw new Error(`feuille vide des capitaines refusée : ${rep.erreur}`);
     console.log(`  IA : ${siege} n'a pas encore de vue de bataille au tour ${tour} : feuille vide, les batailles gardent leurs ordres`);
@@ -1747,9 +2315,11 @@ async function jouerIA({ siege, ech, tour }, surDepart) {
   const prompt = fs.readFileSync(abs('prompts', 'ia-adverse.md'), 'utf8')
     .replaceAll('{{camp}}', camp).replaceAll('{{joueur}}', siege).replaceAll('{{tour}}', String(tour))
     .replaceAll('{{rendre}}', "écris-la dans le fichier `feuille.json`, à la racine de ton dossier de travail : un objet JSON `{ \"ordres\": [ … ] }`, chaque ordre avec `unite` (identifiant du pion), `verbe` (`{\"id\": …, \"libelle\": …}` ou un texte libre), `lieu` (`{\"x\": …, \"y\": …}`), `cible` facultative (`{\"genre\": \"observation\" | \"force\", \"id\": …, \"nom\": …}`), `quand`, `but`, `condition`. La table la vérifie et l'enregistre à ta place.")
-    + `\n\n---\nTon dossier de travail ne contient que ce que tu as le droit de lire, aux chemins du tableau ci-dessus. Échelle : ${ech}.\n`;
+    + `\n\n---\nTon dossier de travail ne contient que ce que tu as le droit de lire, aux chemins du tableau ci-dessus. Échelle : ${ech}.\n` + aidesIA.CONSIGNE;
   console.log(`  IA : ${siege} joue le tour ${tour} dans ${bac}`);
-  await lancer(lanceur.ia, prompt + consigneLimite(siege, ech) + consigneBatailles(siege, ech) + consigneLieutenant(siege, ech, tour) + String.fromCharCode(10) + declencheurs.CONSIGNE + (ech === 'ville' ? volServeur.consigneIA(siege) : '') + consigneLecons(siege) + dossierEnMain(bac, { camp, tous: true }), bac, { projet: PROJET, bac: bac.replaceAll('\\', '/') }, surDepart);
+  const jouer = (suite = '', depart) => lancer(lanceur.ia, prompt + consigneDuree() + consigneLimite(siege, ech) + consigneBatailles(siege, ech) + consigneLieutenant(siege, ech, tour) + String.fromCharCode(10) + declencheurs.CONSIGNE + (ech === 'ville' ? volServeur.consigneIA(siege) : '') + consigneLecons(siege) + dossierEnMain(bac, { camp, tous: true }) + suite, bac, { projet: PROJET, bac: bac.replaceAll('\\', '/') }, depart);
+  await jouer('', surDepart);
+  await relireAvantRemise({ siege, ech }, bac, jouer);      // le contrôle à la remise : une relecture, dans le tour
   recueillirIA({ siege, ech, tour });
 }
 // Lit la feuille que l'IA a laissée dans son bac et l'enregistre. `depuis` (une date) : n'accepter qu'une feuille
@@ -1766,8 +2336,18 @@ function recueillirIA({ siege, ech, tour }, depuis) {
   const [code, rep] = enregistrerFeuille(siege, ech, { ...corps, plis: pliDemande ? [{ texte: pliDemande }] : [], tour });
   if (code !== 200) throw new Error(`feuille de l'IA refusée : ${rep.erreur}`);
   if (pliDemande && rep.feuille?.plis?.length) console.log(`  IA : ${siege} envoie un pli au camp d'en face`);
-  if (souverainIA.pourSiege(siege, ech)) signalDeLIA(siege, ech, tour, corps?.signal);
-  if (ech === 'ville') for (const ligne of volServeur.tracerPourIA(siege, volsDemandes)) console.log(`  IA : ${ligne}`);
+  if (souverainIA.pourSiege(siege, ech)) { signalDeLIA(siege, ech, tour, nomsDeSignal(corps)); reagirAuxLettresIA(ech, siege, corps?.ordres); }
+  if (ech === 'ville') {
+    const lignesVols = volServeur.tracerPourIA(siege, volsDemandes);
+    for (const ligne of lignesVols) console.log(`  IA : ${ligne}`);
+    // les vols demandés sont INSCRITS dans la feuille enregistrée (« vols ») : la tribune et les relectures les y trouvent,
+    // avec ce que la table en a fait (« suite » : tracé, ou refusé et pourquoi). Une demande, une ligne, dans l'ordre.
+    if (volsDemandes.length) try {
+      const fF = abs(relFeuille(ech, tour, siege)), jF = JSON.parse(fs.readFileSync(fF, 'utf8'));
+      jF.vols = volsDemandes.slice(0, 6).map((d, i) => ({ dragon: String(d?.dragon ?? ''), route: String(d?.route ?? ''), altitude: d?.altitude === 'bas' ? 'bas' : 'haut', suite: lignesVols[i] || null }));
+      fs.writeFileSync(fF, JSON.stringify(jF, null, 1) + '\n');
+    } catch (e) { console.log(`  IA : vols non inscrits dans la feuille de ${siege} : ${e.message}`); }
+  }
   const carnet = path.join(bac, 'ia', `carnet-${camp}.md`);
   if (fs.existsSync(carnet)) { fs.mkdirSync(abs('ia'), { recursive: true }); fs.copyFileSync(carnet, abs('ia', `carnet-${camp}.md`)); }
 }
@@ -1926,6 +2506,18 @@ async function tourParLesEvenements({ ech, tour }, surDepart) {
       ].join(NL), surDepart);
     }
   } catch (e) {
+    // UN PLANTAGE APRÈS UN ARRÊT N'ANNULE PLUS RIEN. L'horloge a déjà écrit dans la vérité ce qu'elle a joué, et l'arbitre y a
+    // ajouté ses décisions aux arrêts : remettre la vérité du début du tour effaçait tout cela (tours 28, 31 et 32 du 9 décembre).
+    // On garde la vérité ; l'arbitre joue à la main ce qui reste du tour. On n'annule qu'au tout début, quand rien n'est joué.
+    const M = lireOuNul('mj', 'evenements', `tour-${deux(tour)}.json`), cause = String(e.message || e).split(NL).find((l) => /Error/.test(l)) || String(e.message || e).split(NL)[0];
+    if (M && !M.fini && (Number(M.minute) > 0 || Number(M.arrets) > 0)) {
+      const m = Math.round(Number(M.minute) || 0);
+      console.error(`  tour ${tour} par événements : ${cause} — l'horloge avait joué ${m} minutes sur ${M.horizon} : la vérité est GARDÉE, l'arbitre finit le tour à la main`);
+      return ['', '---', `CE TOUR A COMMENCÉ PAR ÉVÉNEMENTS, PUIS L'HORLOGE S'EST ARRÊTÉE SUR UNE ERREUR, à la minute ${m} sur ${M.horizon}.`,
+        `- Tout ce qui précède cette minute est joué et ÉCRIT dans la vérité : marches, tirs, combats, et tes décisions aux arrêts. Ne le refais pas. Ne lance PAS outils/executer.mjs : il rejouerait le tour depuis le début.`,
+        `- Joue à la main ce qui reste du tour, de la minute ${m} à la fin, d'après les ordres (ordres/tour-${deux(tour)}-*.json), avec tes outils habituels (resoudre.mjs, poser…). Puis les comptes rendus et la fin du tour, comme d'habitude.`,
+        `- Écris dans ta réponse une ligne « HORLOGE ARRÊTÉE À LA MINUTE ${m} », avec ce que tu as joué à la main.`, ''].join(NL);
+    }
     console.error(`  tour ${tour} par événements : ${e.message} — la vérité d'avant est remise, le tour se résout à l'ancienne`);
     try { await lancerOutil('outils/horloge-tour.mjs', ['--annuler', '--tour', String(tour)]); } catch (e2) { console.error(`  tour ${tour} par événements : annulation impossible (${e2.message})`); }
     return null;
@@ -1950,11 +2542,26 @@ async function resoudreMJSuivi({ ech, tour }, surDepart) {
   const sortie = await appelerMJ(prompt, surDepart);
   fs.mkdirSync(abs('mj'), { recursive: true });
   fs.appendFileSync(abs('mj', 'reponses.md'), `\n## Tour ${deux(tour)} (${ech}) — ${new Date().toISOString()}\n\n${sortie}\n`);
+  await rappelDuJournal({ ech, tour }, surDepart);
   if (!parEvenements) await tourEnDouble('--comparer', { ech, tour });
   await accalmieDuTourSuivant({ ech, tour });
 }
 // La durée du tour qui s'ouvre (outils/accalmie.mjs) : calculée, non plus décidée par l'arbitre. Sans effet tant que
 // echelles/ville.json ne dit pas phases.assaut.pas_variable.auto. Un échec ne bloque jamais le tour : il dure alors ce que partie.json dit.
+// LE JOURNAL DE L'ARBITRE FAIT JURISPRUDENCE (prompts/mj.md). Depuis que l'horloge joue l'essentiel du tour, l'arbitre
+// concluait sans y écrire (rien du tour 35 au tour 39, le 9 décembre). Un tour conclu sans entrée « ## Tour N » : on le lui
+// redemande une fois, aussitôt, dans sa session. Un échec ne bloque jamais le tour.
+async function rappelDuJournal({ ech, tour }, surDepart) {
+  try {
+    let texte = ''; try { texte = fs.readFileSync(abs('mj', 'journal.md'), 'utf8'); } catch { /* pas encore de journal */ }
+    if (new RegExp(`^##+\\s*Tour\\s+0*${Number(tour)}\\b`, 'mi').test(texte)) return;
+    console.log(`  MJ : pas d'entrée au journal pour le tour ${tour} : rappel`);
+    const sortie = await appelerMJ([`RAPPEL DU JOURNAL — tour ${deux(tour)} (${ech}).`,
+      `mj/journal.md n'a pas d'entrée « ## Tour ${deux(tour)} ». Ajoute-la maintenant : tes décisions de ce tour et leurs raisons, en quelques lignes (ce que tu as jugé aux arrêts, ce que tu as corrigé, ce que tu as tranché sans règle écrite). Si tu n'as rien eu à juger, écris-le : « rien à juger, l'horloge a tout réglé ».`,
+      "N'avance ni l'heure ni le tour ; ne relance aucun outil de résolution. Réponds en une ligne."].join(String.fromCharCode(10)), surDepart);
+    fs.appendFileSync(abs('mj', 'reponses.md'), `\n## Tour ${deux(tour)} (${ech}), rappel du journal — ${new Date().toISOString()}\n\n${sortie}\n`);
+  } catch (e) { console.error(`  rappel du journal : ${e.message}`); }
+}
 async function accalmieDuTourSuivant({ ech, tour }) {
   if (ech !== 'ville') return;
   try {
@@ -2347,19 +2954,67 @@ async function repondreParole({ camp, siege, tour, ech, texte: dit, vers, repond
 // Deux prises de parole par tour, hors de la file : « avant » (les feuilles sont rendues : analyse et pronostic)
 // et « après » (l'arbitre a résolu : ce qui s'est passé, et ce que valaient ses pronostics).
 const relCommentaire = path.join('chat', 'commentaire.jsonl');
-const aCommenter = (partie, tour) => { const l = lireOuNul('lanceur.json') || {}; return !!l.actif && !!l.commentateur && (!!l.commentateur.toujours || (!!partie.auto && tour <= (partie.auto.jusqu ?? 0))); };
+// LA TRIBUNE A DEUX VOIX, au choix du spectateur (bascule de la page, POST /api/tribune-mode) : le COMMENTATEUR, qui
+// raconte le match à son public, et l'ANALYSTE (prompts/analyste.md), qui parle à l'auteur du jeu : les mécaniques à
+// l'œuvre, lues dans le moteur, et ce qu'il faudrait changer. Même fil, mêmes bulles ; chacun sa session.
+const relModeTribune = path.join('conseil', 'mode-tribune.json');
+const voixTribune = () => { const m = lireOuNul(relModeTribune) || {}; return typeof m.commentateur === 'boolean' || typeof m.analyste === 'boolean' ? { commentateur: !!m.commentateur, analyste: !!m.analyste, coach: !!m.coach } : { commentateur: m.mode !== 'analyste', analyste: m.mode === 'analyste', coach: false }; };
+// LA TROISIÈME VOIX, LE COACH (prompts/coach.md) : il parle à l'auteur du jeu comme l'analyste, mais des JOUEURS IA :
+// chaque lettre et chaque ordre décortiqués, ce que le chef savait, ce qu'on lui demande, ses outils, et quoi changer.
+const nomVoix = (v) => (v === 'analyste' ? "L'analyste" : v === 'coach' ? 'Le coach' : 'Le commentateur');
+// DEUX INTERRUPTEURS, pas une bascule : les deux voix, une seule, ou aucune (la tribune se tait alors d'un tour à l'autre).
+const voixActives = () => { const v = voixTribune(); return ['commentateur', 'coach', 'analyste'].filter((k) => v[k]); };
+const modeTribune = () => { const v = voixTribune(); return v.analyste && !v.commentateur ? 'analyste' : 'commentateur'; };      // pour une page d'avant les deux interrupteurs
+const aCommenter = (partie, tour) => { const l = lireOuNul('lanceur.json') || {}; return !!l.actif && !!l.commentateur && (!!l.commentateur.toujours || (!!partie.auto && tour <= (partie.auto.jusqu ?? 0)) || Object.values(partie.sieges || {}).every((s) => s.tenu_par === 'ia')); };      // une partie sans aucun joueur humain est une partie de tribune, même si « tout en IA » a été arrêté
 let filCommentaire = Promise.resolve();
 function commenter(moment, ech, tour) {
   if (!aCommenter(lirePartie(), tour)) return;
+  if (!voixActives().length) return;      // les deux voix sont éteintes : la tribune se tait
   const t = { quoi: 'commentaire-' + moment, ech, tour };
   if (dejaLance(t, 8)) return;
   noterLancement(t, { debut: new Date().toISOString(), fin: null });
   filCommentaire = filCommentaire.then(async () => {
-    try { await direCommentaire(moment, ech, tour); noterLancement(t, { fin: new Date().toISOString(), ok: true }); }
-    catch (e) { console.error(`  commentateur (${moment}, tour ${tour}) : ${e.message.slice(0, 200)}`); noterLancement(t, { fin: new Date().toISOString(), ok: false, message: e.message.slice(0, 300) }); }
+    let rate = null;      // les voix se relisent au moment de parler : un interrupteur changé entre-temps compte
+    for (const voix of voixActives()) {
+      try { await direCommentaire(moment, ech, tour, '', voix); }
+      catch (e) { rate = e; console.error(`  ${voix} (${moment}, tour ${tour}) : ${e.message.slice(0, 200)}`); }
+    }
+    noterLancement(t, rate ? { fin: new Date().toISOString(), ok: false, message: rate.message.slice(0, 300) } : { fin: new Date().toISOString(), ok: true });
   });
 }
-async function direCommentaire(moment, ech, tour) {
+// LE COMMENTAIRE D'APRÈS-TOUR MANQUÉ. Une pause de la tribune au moment où l'arbitre finit, ou une relance du serveur
+// pendant que le commentateur parle, et le tour reste sans commentaire d'après — donc sans image. À la reprise et au
+// démarrage, on regarde le dernier tour résolu : s'il n'a pas eu sa prise de parole d'après, elle part maintenant.
+function rattraperCommentaire() {
+  try {
+    const partie = lirePartie(), ech = partie.echelle || 'ville', tour = Number(partie.echelles?.[ech]?.tour) - 1;
+    if (!(tour >= 1) || !aCommenter(partie, tour) || !voixActives().length) return;
+    if (!fs.readdirSync(abs('comptes-rendus')).some((f) => f.startsWith('tour-' + deux(tour) + '-'))) return;      // pas encore résolu
+    if (lireLignes(relCommentaire).some((l) => l.de === 'commentateur' && l.moment === 'apres' && Number(l.tour) === tour)) return;
+    const c = { quoi: 'commentaire-apres', ech, tour }, e = (lireOuNul(REL_LANCEMENTS) || {})[cleLancement(c)];
+    if (e && e.serveur === BOOT) return;      // il parle en ce moment, ou il a déjà essayé depuis ce démarrage : pas de relance en boucle
+    if (e) oublierLancement(c);
+    console.log('  tribune : le tour ' + tour + " n'a pas eu son commentaire d'après, il part maintenant");
+    commenter('apres', ech, tour);
+  } catch (err) { console.error('  tribune : rattrapage du commentaire manqué (' + String(err.message).slice(0, 140) + ')'); }
+}
+let commentateurOccupe = 0;
+// Un spectateur de la tribune parle au commentateur : la question entre dans le fil, la réponse la suit.
+// Hors de « tout en IA » aussi : la tribune voit déjà tout, il n'y a rien à lui cacher.
+function questionAuCommentateur(ech, tour, question, vers = null) {      // vers : 'commentateur', 'analyste', 'deux' (le choix de la page) ; sinon les voix actives
+  ajouterLigne(relCommentaire, { tour, de: 'public', texte: question, ...(vers ? { vers } : {}) });      // vers : à qui la question est adressée, pour que le fil le dise
+  commentateurOccupe++;
+  filCommentaire = filCommentaire.then(async () => {
+    try {
+      const actives = vers === 'tous' ? ['commentateur', 'coach', 'analyste'] : vers === 'deux' ? ['commentateur', 'analyste'] : vers === 'commentateur' || vers === 'analyste' || vers === 'coach' ? [vers] : voixActives();
+      for (const voix of actives.length ? actives : ['commentateur']) {
+        try { await direCommentaire('question', ech, tour, question, voix); }
+        catch (e) { console.error(`  ${voix} (question, tour ${tour}) : ${e.message.slice(0, 200)}`); ajouterLigne(relCommentaire, { tour, de: 'table', texte: nomVoix(voix) + " n'a pas répondu : " + e.message.slice(0, 200) }); }
+      }
+    } finally { commentateurOccupe--; }
+  });
+}
+async function direCommentaire(moment, ech, tour, question = '', voix = modeTribune()) {
   const lanceur = lireJson('lanceur.json'), c = contexte(ech), cfg = c.cfg;
   const bac = path.join(ATELIER, 'tribune');
   fs.mkdirSync(bac, { recursive: true });
@@ -2369,20 +3024,94 @@ async function direCommentaire(moment, ech, tour) {
   for (const k of ['secteurs', 'reperes', 'types']) if (cfg.fichiers[k]) copier(cfg.fichiers[k]);
   copier('donnees/fiches-terrain.json'); copier('donnees/savoir-capitaine.md');
   copier(path.join('etat', sous(ech), 'verite.json')); copier(relVue(ech, 'noirs')); copier(relVue(ech, 'verts'));
+  copier(path.join('etat', sous(ech), 'batailles.json')); copier(path.join('etat', sous(ech), 'batailles'));
   for (const d of [path.join('ordres', sous(ech)), 'comptes-rendus']) if (existe(d)) for (const f of fs.readdirSync(abs(d))) if (/^tour-\d+-\w+\.(json|md)$/.test(f)) copier(path.join(d, f));
-  copier(relCommentaire);
-  const relSession = path.join('conseil', 'session-commentateur.json');
-  const consignes = fs.readFileSync(abs('prompts', 'commentateur.md'), 'utf8');
+  copier(relCommentaire); copier(paris.REL);
+  for (const k of ['noirs', 'verts']) copier(path.join('ia', `carnet-${k}.md`));
+  const analyste = voix === 'analyste', coach = voix === 'coach', technique = analyste || coach;
+  if (technique) {      // le livret, le moteur, les consignes de chaque IA, le travail de l'arbitre, et qui reçoit quoi
+    copier('regles'); copier('prompts'); copier('serveur.mjs'); copier('ia');
+    if (existe('outils')) for (const f of fs.readdirSync(abs('outils'))) if (/\.mjs$/.test(f)) copier(path.join('outils', f));
+    if (existe('mj')) for (const f of fs.readdirSync(abs('mj'))) { try { if (fs.statSync(abs('mj', f)).isFile()) copier(path.join('mj', f)); } catch { /* fichier parti entre-temps */ } }
+  }
+  if (coach) {
+    try {      // la demande exacte envoyée à chaque IA à son dernier lancement (notée par lancer)
+      const dD = path.join(ATELIER, 'demandes');
+      if (fs.existsSync(dD)) fs.cpSync(dD, path.join(bac, 'demandes'), { recursive: true });
+    } catch (err) { console.error('  coach : demandes (' + String(err.message).slice(0, 120) + ')'); }
+    try {      // les outils de chaque rôle : la commande et ses arguments, rien d'autre du lanceur
+      const outilsRoles = {};
+      for (const [k, v] of Object.entries(lanceur)) if (v && typeof v === 'object' && v.commande) outilsRoles[k] = { commande: v.commande, arguments: v.arguments || [], minutes: v.minutes ?? null };
+      fs.writeFileSync(path.join(bac, 'lanceur-outils.json'), JSON.stringify(outilsRoles, null, 2));
+    } catch (err) { console.error('  coach : outils (' + String(err.message).slice(0, 120) + ')'); }
+    try {      // ce que chaque IA trouve dans son dossier de travail : les noms et les tailles, pas le contenu
+      const lignes = ['# Les dossiers de travail des IA', '', 'Ce que chaque IA trouvait dans son dossier à son dernier lancement : chemin et taille (octets). Le contenu de ces fichiers est, pour l’essentiel, celui que tu as ici sous le même nom ; la demande qui l’accompagnait est dans demandes/<dossier>.md.', ''];
+      const lister = (dir, pre, sortie) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { if (sortie.length >= 400) return; const p = path.join(dir, e.name); if (e.isDirectory()) lister(p, pre + e.name + '/', sortie); else sortie.push('- ' + pre + e.name + ' (' + fs.statSync(p).size + ')'); } };
+      for (const d of fs.readdirSync(ATELIER, { withFileTypes: true })) {
+        if (!d.isDirectory() || d.name === 'tribune' || d.name === 'demandes') continue;
+        const sortie = []; lister(path.join(ATELIER, d.name), '', sortie);
+        lignes.push('## ' + d.name, '', ...sortie, '');
+      }
+      fs.writeFileSync(path.join(bac, 'dossiers-des-ia.md'), lignes.join('\n'));
+    } catch (err) { console.error('  coach : dossiers (' + String(err.message).slice(0, 120) + ')'); }
+  }
+  let scoreDit = '';
+  if (ech === 'ville') { try { scoreDit = scoreDirect.consigne(scoreDirect.etat(RACINE, lirePartie())); } catch { scoreDit = ''; } }
+  const bilan = moment === 'apres' && finDePartie(lirePartie(), ech) ? "\n\nLA PARTIE EST FINIE. Cette prise de parole est ton BILAN, pas un commentaire de tour : l'issue et le score final ligne par ligne, le tournant de la partie, le meilleur coup et la pire erreur de chaque camp, l'homme de la partie, ce que chaque général aurait dû faire autrement, et le compte final de tes paris contre ceux de ton public. Tranche TOUS les paris en cours, les tiens et ceux de ton public, y compris ceux qui n'avaient pour échéance que la fin de la partie ; n'en pose pas de nouveau. Six à neuf passages.\n" : '';
+  const relSession = path.join('conseil', coach ? 'session-coach.json' : analyste ? 'session-analyste.json' : 'session-commentateur.json');
+  const consignes = fs.readFileSync(abs('prompts', coach ? 'coach.md' : analyste ? 'analyste.md' : 'commentateur.md'), 'utf8');
   const empreinte = crypto.createHash('sha1').update(consignes).digest('hex').slice(0, 12);
-  const ancienne = lireOuNul(relSession), connue = ancienne && ancienne.consignes === empreinte ? ancienne : null;
+  // LA SESSION NE SE JETTE PLUS QUAND LA CONSIGNE CHANGE. Une consigne retouchée (elles le sont à chaque séance) ouvrait une
+  // session neuve : la voix perdait la mémoire de la partie en cours. La consigne est maintenant son PROMPT SYSTÈME, relu à
+  // chaque appel : la voix garde sa mémoire et suit la consigne nouvelle dès la prise de parole suivante.
+  const ancienne = lireOuNul(relSession), connue = ancienne?.id ? ancienne : null;
+  // LE MODÈLE DE CHAQUE VOIX : lanceur.json, commentateur.modeles { commentateur, analyste, coach }. Sans entrée pour une voix,
+  // elle garde les arguments communs (le modèle par défaut de la commande).
+  const lanceurCommun = confAvecSysteme(lanceur.commentateur, false) || lanceur.commentateur;
+  const modeleVoix = lanceur.commentateur.modeles?.[coach ? 'coach' : analyste ? 'analyste' : 'commentateur'];
+  const lanceurVoix = modeleVoix ? { ...lanceurCommun, arguments: [...(lanceurCommun.arguments || []).filter((x, i, t) => x !== '--model' && t[i - 1] !== '--model'), '--model', String(modeleVoix)] } : lanceurCommun;
+  const sysVoix = ecrireSysteme('tribune-' + (coach ? 'coach' : analyste ? 'analyste' : 'commentateur'), consignes.replaceAll('{{tour}}', TOUR_DIT_AU_MESSAGE));
   const session = connue || { id: crypto.randomUUID(), cree_le: new Date().toISOString(), consignes: empreinte };
   const P = lirePartie().echelles[ech];
-  const suite = moment === 'avant'
+  const suite = moment === 'question'
+    ? `
+
+---
+UN SPECTATEUR DE LA TRIBUNE TE PARLE (tour ${tour}, phase ${P.phase}). Il voit les deux camps comme toi : tu ne lui caches rien. Réponds-lui directement, de ta voix de commentateur, en un à quatre passages ; montre sur la carte ce dont tu parles par des gestes quand cela aide. Les batailles et ce que leurs commandants savent sont dans etat/batailles.json et etat/batailles/. Même format que d'habitude : le seul objet JSON { texte, gestes }, avec le champ paris décrit plus bas. S'il te parle de paris, ne te contente pas d'en parler : POSE-les dans le champ paris (nouveaux), ou relève les siens (reponses) — un pari seulement dit dans ton texte n'existe pas.
+
+Ce qu'il te dit : « ${question} »
+`
+    : moment === 'avant'
     ? `\n\n---\nAVANT LA RÉSOLUTION DU TOUR ${tour}. Les feuilles d'ordres des deux camps viennent d'être rendues (ordres/tour-${deux(tour)}-*.json) ; l'arbitre n'a encore rien résolu. Présente la situation à ton public, analyse ce que chaque général tente, juge ses choix, et donne tes pronostics pour ce tour.\n`
-    : `\n\n---\nAPRÈS LA RÉSOLUTION DU TOUR ${tour}. L'arbitre a tranché : la vérité du terrain est à jour (etat/verite.json), les comptes rendus des deux camps sont dans comptes-rendus/tour-${deux(tour)}-*.md. Raconte à ton public ce qui s'est passé, dis ce que valaient tes pronostics d'avant, juge les deux généraux, et annonce ce qu'il faut surveiller au tour suivant (phase : ${P.phase}).\n`;
+    : `\n\n---\nAPRÈS LA RÉSOLUTION DU TOUR ${tour}. L'arbitre a tranché : la vérité du terrain est à jour (etat/verite.json), les comptes rendus des deux camps sont dans comptes-rendus/tour-${deux(tour)}-*.md. Raconte à ton public ce qui s'est passé, dis ce que valaient tes pronostics d'avant, juge les deux généraux, et annonce ce qu'il faut surveiller au tour suivant (phase : ${P.phase}). L'IMAGE DU TOUR : ajoute à ton objet le champ \`image\`: { "scene": …, "legende": … }. \`scene\` : EN ANGLAIS, 40 à 90 mots, UN instant précis de ce tour tel qu'un photographe de plateau l'aurait saisi — qui (décris les gens par leur allure, leur âge, leur armure, leurs couleurs : le peintre ne connaît aucun nom), où (le lieu tel qu'on le voit), ce qui se passe, l'heure et la lumière, le temps qu'il fait ; rien d'écrit dans l'image. \`legende\` : en français, une ou deux phrases pour ton public, qui disent ce que l'on voit et pourquoi c'est l'instant du tour.\n`;
   const debut = Date.now();
-  const sortie = await lancer(lanceur.commentateur, (connue ? 'Rappel : tu es le commentateur de la tribune ; tu réponds par le seul objet JSON { texte, gestes }, trois à six passages terminés chacun par un renvoi [n].' : consignes.replaceAll('{{tour}}', String(tour))) + suite, bac,
-    { projet: PROJET, bac: bac.replaceAll('\\', '/'), session: session.id, reprise: connue ? '--resume' : '--session-id' });
+  const suiteAnalyste = moment === 'question'
+    ? `\n\n---\nL'AUTEUR DU JEU TE PARLE (tour ${tour}, phase ${P.phase}). Réponds-lui directement, en analyste : va lire dans le moteur, les prompts et le travail de l'arbitre ce qu'il faut pour répondre juste, cite le fichier et la fonction, et propose un changement s'il y a lieu (un seul). Un à quatre passages, même format : le seul objet JSON { texte, gestes }.\n\nCe qu'il te dit : « ${question} »\n`
+    : moment === 'avant'
+    ? `\n\n---\nAVANT LA RÉSOLUTION DU TOUR ${tour}. Les feuilles d'ordres des deux camps viennent d'être rendues (ordres/tour-${deux(tour)}-*.json) ; l'arbitre n'a encore rien résolu. Analyse ce que ces ordres révèlent du jeu : ce que chaque général et chaque commandant savait en les écrivant et d'où il le tenait, ce que le barème et les règles le poussent à faire, les choix que le jeu lui laisse ou lui retire. Dis quelles résolutions de ce tour mériteront d'être regardées de près.\n`
+    : `\n\n---\nAPRÈS LA RÉSOLUTION DU TOUR ${tour}. L'arbitre a tranché : la vérité est à jour (etat/verite.json), son travail est dans mj/ (calculs.jsonl, chronologie-tour-${deux(tour)}.md), les comptes rendus dans comptes-rendus/tour-${deux(tour)}-*.md. Démonte les résolutions qui comptent, pièce par pièce, dans le moteur ; dis ce qui est réaliste et ce qui ne l'est pas, ce que chaque camp a su du résultat, ce que le score a bougé et ce que cela incite à faire. Termine par ta suggestion, une seule (phase suivante : ${P.phase}).\n`;
+  const suiteCoach = moment === 'question'
+    ? `\n\n---\nL'AUTEUR DU JEU TE PARLE (tour ${tour}, phase ${P.phase}). Réponds-lui directement, en coach : va lire les ordres, les lettres, les demandes faites aux IA (demandes/), leurs consignes (prompts/) et leurs dossiers pour répondre juste, cite l'écrit, le fichier et la phrase, et propose un changement s'il y a lieu (un seul). Un à quatre passages, même format : le seul objet JSON { texte, gestes }.\n\nCe qu'il te dit : « ${question} »\n`
+    : moment === 'avant'
+    ? `\n\n---\nAVANT LA RÉSOLUTION DU TOUR ${tour}. Les feuilles d'ordres des deux camps viennent d'être rendues (ordres/tour-${deux(tour)}-*.json), avec les lettres aux commandants ; l'arbitre n'a encore rien résolu. Décortique CHAQUE ordre et CHAQUE lettre de ce tour, des deux camps : l'intention, ce qui le rend exécutable ou non, ce que son auteur savait en l'écrivant et ce qu'il n'a pas regardé, ce qu'on lui avait demandé (demandes/), les outils qu'il avait et n'a pas employés. Retiens les écrits les plus instructifs et dis ce qu'il faut changer pour que ces chefs écrivent mieux. Termine par ta proposition, une seule.\n`
+    : `\n\n---\nAPRÈS LA RÉSOLUTION DU TOUR ${tour}. L'arbitre a tranché : la vérité est à jour (etat/verite.json), les comptes rendus sont dans comptes-rendus/tour-${deux(tour)}-*.md, ce que les commandants ont fait et rendu dans etat/batailles/. Reprends chaque ordre et chaque lettre du tour à la lumière du résultat : ce qui a été compris, exécuté, déformé ou ignoré, ce que valait la décision avec l'information du moment, ce que chaque chef a appris du résultat et ce qu'il en fera. Dis ce que l'adversaire a offert et qui n'a pas été saisi. Termine par ta proposition, une seule (phase suivante : ${P.phase}).\n`;
+  const demandeCoach = !coach ? '' : (connue ? "Rappel : tu es le coach de la tribune ; tu parles à l'auteur du jeu, des joueurs IA (les deux souverains et leurs commandants) : tu décortiques chaque ordre et chaque lettre du tour, tu dis ce que le chef savait, ce qui lui manquait, ce qu'on lui a demandé et les outils qu'il avait, avec UNE SEULE proposition concrète par réponse au plus (la plus utile, en dernier), pour plus de niveau stratégique et de réalisme ; tu réponds par le seul objet JSON { texte, gestes }, trois à six passages terminés chacun par un renvoi [n]." : consignes.replaceAll('{{tour}}', String(tour))) + suiteCoach + (bilan ? "\n\nLA PARTIE EST FINIE. Cette prise de parole est ton BILAN DE COACH : pour chaque souverain et pour les commandants de chaque camp, ce qu'ils ont bien fait, leur défaut récurrent d'un tour à l'autre (dans leurs ordres et leurs lettres), ce qui leur a manqué (information, outil, consigne), et la liste ordonnée des changements que tu ferais à ce qu'ils reçoivent avant la prochaine partie." : '');
+  if (technique) {      // ni pari, ni image, ni pouces : une analyse, plus longue à préparer (il lit le moteur)
+    const sortieA = await lancer({ ...lanceurVoix, minutes: (coach && lanceur.commentateur.minutes_coach) || lanceur.commentateur.minutes_analyste || Math.max(15, lanceur.commentateur.minutes || 8) },
+      coach ? demandeCoach : ((connue ? "Rappel : tu es l'analyste de la tribune ; tu parles à l'auteur du jeu, des mécaniques à l'œuvre (résolutions lues dans le moteur, incitations du barème, qui savait quoi et pourquoi), avec UNE SEULE suggestion concrète par réponse au plus (la plus importante, en dernier), pour un jeu réaliste et intéressant tactiquement ; tu réponds par le seul objet JSON { texte, gestes }, trois à six passages terminés chacun par un renvoi [n]." : consignes.replaceAll('{{tour}}', String(tour))) + suiteAnalyste + scoreDit + (bilan ? "\n\nLA PARTIE EST FINIE. Cette prise de parole est ton BILAN D'ANALYSTE : les trois mécaniques qui ont le plus pesé sur l'issue, ce que le barème a récompensé et puni, ce qui a manqué de réalisme, et la liste ordonnée des changements que tu ferais avant la prochaine partie." : '')), bac,
+      { projet: PROJET, bac: bac.replaceAll('\\', '/'), session: session.id, reprise: connue ? '--resume' : '--session-id', systeme: sysVoix });
+    if (!connue) ecrireJson(relSession, session);
+    const iA = sortieA.indexOf('{'), jA = sortieA.lastIndexOf('}');
+    let dA = null;
+    if (iA >= 0 && jA > iA) { try { dA = JSON.parse(sortieA.slice(iA, jA + 1)); } catch { dA = null; } }
+    if (!dA || typeof dA.texte !== 'string') dA = { texte: sortieA, gestes: [] };
+    const veriteA = lireOuNul(path.join('etat', sous(ech), 'verite.json'));
+    const rejetsA = [], gestesA = validerGestes(c, { forces: veriteA?.pions || ['noirs', 'verts'].flatMap((k) => lireVue(ech, k)?.forces || []), observations: [] }, dA.gestes, rejetsA, 16);
+    ajouterLigne(relCommentaire, { tour, de: 'commentateur', mode: voix, moment, texte: texte(dA.texte, 9000), gestes: gestesA, rejets: rejetsA, duree_s: Math.round((Date.now() - debut) / 1000) });
+    return;
+  }
+  const sortie = await lancer(lanceurVoix, (connue ? 'Rappel : tu es le commentateur de la tribune ; tu réponds par le seul objet JSON { texte, gestes }, quatre à sept passages terminés chacun par un renvoi [n] ; pioche dans ton répertoire (chiffres, prévision, autre stratégie, parties passées, drôlerie) ce qui convient à ce tour, et varie.' : consignes.replaceAll('{{tour}}', String(tour))) + suite + scoreDit + bilan + (ech !== 'ville' ? '' : paris.consigne(paris.lire(RACINE, lirePartie()), moment, tour)) + pouces.consigne(pouces.lire(RACINE, lirePartie())), bac,
+    { projet: PROJET, bac: bac.replaceAll('\\', '/'), session: session.id, reprise: connue ? '--resume' : '--session-id', systeme: sysVoix });
   if (!connue) ecrireJson(relSession, session);
   const i = sortie.indexOf('{'), j = sortie.lastIndexOf('}');
   let d = null;
@@ -2393,7 +3122,17 @@ async function direCommentaire(moment, ech, tour) {
   const pions = verite?.pions || ['noirs', 'verts'].flatMap((k) => lireVue(ech, k)?.forces || []);
   const rejets = [];
   const gestes = validerGestes(c, { forces: pions, observations: [] }, d.gestes, rejets, 16);
-  ajouterLigne(relCommentaire, { tour, de: 'commentateur', moment, texte: texte(d.texte, 6000), gestes, rejets, duree_s: Math.round((Date.now() - debut) / 1000) });
+  // l'image du tour : une scène décrite par le commentateur après la résolution, peinte par Ideogram (outils/image-tour.mjs).
+  // Un échec ne retient pas le commentaire : il part sans image, et le journal dit pourquoi.
+  // ses paris : ceux qu'il tranche, ceux qu'il pose (outils/paris.mjs, etat/paris.json)
+  const sesParis = ech !== 'ville' ? null : paris.appliquer(RACINE, lirePartie(), d.paris, moment, tour);
+  let image = null;
+  const scene = moment === 'apres' && d.image && typeof d.image.scene === 'string' ? d.image.scene : '';
+  if (scene && lanceur.commentateur.image !== false) {
+    try { image = { url: '/' + await peindreTour({ racine: RACINE, tour, scene }), legende: texte(d.image.legende, 600) }; }
+    catch (e) { console.error(`  commentateur : image du tour ${tour} non peinte — ${String(e.message).slice(0, 200)}`); }
+  }
+  ajouterLigne(relCommentaire, { tour, de: 'commentateur', moment, texte: texte(d.texte, 6000), gestes, rejets, ...(image ? { image } : {}), ...(sesParis ? { paris: sesParis } : {}), duree_s: Math.round((Date.now() - debut) / 1000) });
 }
 
 // ------------------------------------------------------- le conseiller de guerre
@@ -2770,7 +3509,7 @@ async function repondreConseil({ camp, siege, tour, ech, texte: question, genre 
   const consignes = fs.readFileSync(abs('prompts', 'conseiller.md'), 'utf8');
   const empreinte = crypto.createHash('sha1').update(consignes).digest('hex').slice(0, 12);
   const ancienne = lireOuNul(relSession);
-  const connue = ancienne && ancienne.consignes === empreinte ? ancienne : null;
+  const connue = ancienne?.id ? ancienne : null;      // la session se garde quand la consigne change : elle est en prompt système (voir la tribune)
   const session = connue || { id: crypto.randomUUID(), cree_le: new Date().toISOString(), consignes: empreinte };
   const base = consignes
     .replaceAll('{{camp}}', camp).replaceAll('{{joueur}}', siege).replaceAll('{{joueur_nom}}', partie.sieges[siege].nom)
@@ -2856,8 +3595,10 @@ Ne traite pas les autres zones : une phrase au plus si l'une d'elles change ce q
   if (ech === 'ville') suite += consignePlisAuChef(siege, mode, genre);
   const debut = Date.now();
   // la première fois, tout le prompt ; ensuite la session le connaît déjà : on ne renvoie que la suite
-  const sortie = await lancer(lanceur.conseiller, (connue ? `Rappel : tu es le chef des armées des ${camp}, tu réponds par l'objet JSON (texte, gestes, surbrillance, carte ; hypothese, plans, messages quand il y a lieu) ; tout lieu, toute troupe, toute distance que tu cites a son geste. FORMAT DES GESTES, à respecter à la lettre : { "n": 1, "type": "rond" | "croix" | "etiquette", "sur": <référence>, "texte": "…" } ; { "n": 2, "type": "fleche" | "mesure", "de": <référence>, "vers": <référence> } ; { "n": 3, "type": "zone", "secteurs": ["<id de secteur>"] }. Une <référence> est { "unite": "<id>" }, { "observation": "<id>" }, { "secteur": "<id>" } ou { "repere": "<nom>" }. Chaque renvoi [n] du texte a son geste de même n.` : base + consigneLeconsChef(siege)) + suite, bac,
-    { projet: PROJET, bac: bac.replaceAll('\\', '/'), session: session.id, reprise: connue ? '--resume' : '--session-id' });
+  const lanceurChef = confAvecSysteme(lanceur.conseiller, false) || lanceur.conseiller;
+  const sysChef = ecrireSysteme('conseil-' + cleConseil(camp, siege), base + consigneLeconsChef(siege));
+  const sortie = await lancer(lanceurChef, (connue ? `Rappel : tu es le chef des armées des ${camp}, tu réponds par l'objet JSON (texte, gestes, surbrillance, carte ; hypothese, plans, messages quand il y a lieu) ; tout lieu, toute troupe, toute distance que tu cites a son geste. FORMAT DES GESTES, à respecter à la lettre : { "n": 1, "type": "rond" | "croix" | "etiquette", "sur": <référence>, "texte": "…" } ; { "n": 2, "type": "fleche" | "mesure", "de": <référence>, "vers": <référence> } ; { "n": 3, "type": "zone", "secteurs": ["<id de secteur>"] }. Une <référence> est { "unite": "<id>" }, { "observation": "<id>" }, { "secteur": "<id>" } ou { "repere": "<nom>" }. Chaque renvoi [n] du texte a son geste de même n.` : base + consigneLeconsChef(siege)) + suite, bac,
+    { projet: PROJET, bac: bac.replaceAll('\\', '/'), session: session.id, reprise: connue ? '--resume' : '--session-id', systeme: sysChef });
   if (!connue) ecrireJson(relSession, session);
   // une réponse en retard sur le brouillon est abandonnée plutôt qu'affichée
   // fin de tour : si le compte rendu est déjà là ou si le tour a avancé, son commentaire tombe
@@ -3115,18 +3856,39 @@ function lireCorps(req) {
 // camp est à l'humain. Prendre un siège : il passe à « humain », les souverains de l'AUTRE camp passent à « ia », le mode
 // à « ia » ; les sièges de son propre camp ne changent pas. Ensuite seulement l'IA compose. partie.json, composition.choix.
 const choixAFaire = (partie) => !!partie.composition?.ouverte && !partie.composition?.choix;
-const composition = creerComposition({ racine: RACINE, lirePartie, selection, estHumain: (partie, siege) => choixAFaire(partie) || estHumain(partie, siege), lancer, atelier: ATELIER, consigneLecons,
+const composition = creerComposition({ racine: RACINE, lirePartie, selection, estHumain: (partie, siege) => choixAFaire(partie) || estHumain(partie, siege), lancer: lancerPhaseSouverain, atelier: ATELIER, consigneLecons,
   rangerBatailles: (camp, siege, liste) => bataillesServeur.rangerPourIA(camp, siege, liste) });      // l'IA range ses batailles en composant (outils/batailles-serveur.mjs)
 function etatDuChoix() {
   const partie = lirePartie();
   return { ouverte: !!partie.composition?.ouverte, a_faire: choixAFaire(partie), choix: partie.composition?.choix || null,
     sieges: Object.fromEntries(Object.entries(partie.sieges).filter(([, x]) => !x.etat_major).map(([id, x]) => [id, { nom: x.nom, role: x.role, camp: x.camp, tenu_par: partie.mode === 'ia' && x.tenu_par === 'ia' ? 'ia' : 'humain', compose: selection.compositeurs(x.camp).includes(id) }])) };
 }
+// LE SPECTATEUR : personne ne prend de siège. Tous les souverains passent à l'IA et la partie est « tout en IA » d'un
+// bout à l'autre (partie.auto) : les deux IA composent et placent, font leur reconnaissance et redéploient, la partie
+// s'installe (outils/installer-partie.mjs garde partie.auto), puis se joue seule ; on la regarde de la tribune.
+function prendreLaTribune() {
+  const partie = lirePartie();
+  if (!partie.composition?.ouverte) return [409, { erreur: 'La partie est commencée : suivez-la de la tribune.' }];
+  const deja = partie.composition.choix;
+  if (deja?.spectateur) return [200, { ok: true, ...etatDuChoix() }];
+  if (deja) return [409, { erreur: `Le siège de ${partie.sieges[deja.siege]?.nom || deja.siege} a déjà été pris : pour regarder une partie tout en IA, il faut rouvrir la composition.` }];
+  if (!(lireOuNul('lanceur.json') || {}).actif) return [409, { erreur: 'Les IA sont coupées (lanceur.json, « actif ») : personne ne composerait les armées.' }];
+  for (const x of Object.values(partie.sieges)) if (!x.etat_major) x.tenu_par = 'ia';
+  partie.mode = 'ia';
+  partie.auto = { jusqu: 9999, depuis: new Date().toISOString() };
+  partie.composition.choix = { spectateur: true, le: new Date().toISOString() };
+  ecrireJson('partie.json', partie);
+  console.log('  sièges : personne ne joue — partie tout en IA, suivie de la tribune');
+  setImmediate(() => { try { composition.suivre(); } catch (e) { console.error(e.message); } });
+  return [200, { ok: true, ...etatDuChoix() }];
+}
 function prendreLeSiege(siege) {
+  if (siege === 'spectateur') return prendreLaTribune();
   const partie = lirePartie(), s = partie.sieges[siege];
   if (!s || s.etat_major) return [400, { erreur: 'Siège inconnu.' }];
   if (!partie.composition?.ouverte) return [409, { erreur: 'La partie est commencée : les sièges ne se choisissent plus ici.' }];
   const deja = partie.composition.choix;
+  if (deja?.spectateur) return [409, { erreur: 'Cette partie se joue tout en IA, vous la regardez de la tribune. Pour prendre un siège, il faut rouvrir la composition.' }];
   if (deja) {
     // un second humain du même camp peut encore s'asseoir (deux souverains) ; changer de camp, non : l'IA compose déjà
     if (partie.sieges[deja.siege]?.camp === s.camp) { if (s.tenu_par !== 'humain') { s.tenu_par = 'humain'; ecrireJson('partie.json', partie); console.log(`  sièges : ${siege} est pris par un humain, aux côtés de ${deja.siege}`); } return [200, { ok: true, ...etatDuChoix() }]; }
@@ -3144,6 +3906,8 @@ function prendreLeSiege(siege) {
 }
 // Les batailles rangées à la main (page/batailles.html) : pendant la préparation, puis au premier tour avant la feuille.
 const bataillesServeur = creerBataillesServeur({ racine: RACINE, lirePartie, selection, preparation: () => composition.ouverte(), tour: () => etatDuTour(lirePartie(), 'ville') });
+// les commandants nommés : cinq personnages par camp, une session chacun, reprise de partie en partie (outils/commandants-nommes.mjs, page/commandants.html)
+const cmdNommes = creerCommandantsNommes({ racine: RACINE, lirePartie });
 // le vol de reconnaissance dessiné : la table trace la route, le serveur ne rend que ce qui est déjà survolé (outils/vol-serveur.mjs)
 const volServeur = creerVolServeur({ racine: RACINE, lirePartie, tour: () => etatDuTour(lirePartie(), 'ville'), estHumain });
 
@@ -3152,6 +3916,7 @@ const serveur = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');
     const chemin = decodeURIComponent(url.pathname);
     if (await bataillesServeur.traiter(req, res, url)) return;
+    if (await cmdNommes.traiter(req, res, url)) return;
     if (await volServeur.traiter(req, res, url)) return;
     if (chemin === '/api/siege-choisi' && req.method === 'GET') return repondre(res, 200, etatDuChoix());
     if (chemin === '/api/siege-choisi' && req.method === 'POST') return repondre(res, ...prendreLeSiege((url.searchParams.get('joueur') || '').toLowerCase()));
@@ -3180,8 +3945,19 @@ const serveur = http.createServer(async (req, res) => {
       if (c.auto === 'tour') partie.auto = { jusqu: tourActif, depuis: new Date().toISOString() };
       else if (c.auto === 'continu') partie.auto = { jusqu: 9999, depuis: new Date().toISOString() };
       else if (c.auto === 'stop') delete partie.auto;
+      // LA PAUSE, depuis la tribune : on coupe ou on rallume le lancement automatique (lanceur.json, actif). Ce qui tourne
+      // déjà (une IA qui écrit, l'arbitre qui résout) va à son terme ; rien de nouveau ne part tant que c'est coupé.
+      if (['pause', 'reprise', 'reprise-tour'].includes(c.lanceur)) {
+        if (siege !== 'arbitre') return repondre(res, 403, { erreur: 'La pause ne se commande que depuis la tribune.' });
+        const l = lireOuNul('lanceur.json') || {};
+        // « reprise-tour » : on rallume jusqu'à la fin du tour ouvert ; suivreLeTour remet la pause quand l'arbitre l'a résolu
+        const { pause_apres_tour: _p, ...sans } = l;
+        ecrireJson('lanceur.json', { ...sans, actif: c.lanceur !== 'pause', ...(c.lanceur === 'reprise-tour' ? { pause_apres_tour: partie.echelles[partie.echelle]?.tour ?? 1 } : {}) });
+        console.log(`  Tribune : lancement automatique ${c.lanceur === 'reprise' ? 'rallumé' : c.lanceur === 'reprise-tour' ? `rallumé pour le tour ${partie.echelles[partie.echelle]?.tour ?? 1}` : 'mis en pause'}`);
+      }
       ecrireJson('partie.json', partie);
       for (const e of ECHELLES) if (existe('echelles', `${e}.json`)) suivreLeTour(e);
+      if (c.lanceur === 'reprise' || c.lanceur === 'reprise-tour') rattraperCommentaire();
       return repondre(res, 200, { ok: true, mode: partie.mode, sieges: partie.sieges, auto: autoActif(partie) ? partie.auto : null });
     }
     if (chemin === '/api/etat' && req.method === 'GET') {
@@ -3237,6 +4013,7 @@ const serveur = http.createServer(async (req, res) => {
     }
     // Les messages aux commandants : les sceller (ils partent quand la feuille est rendue), ou les reprendre.
     if (chemin === '/api/prochaine-partie' && req.method === 'POST') { const [code, rep] = poserLaProchaine(siege, ech, await corps()); return repondre(res, code, rep); }
+    if (chemin === '/api/fin-partie' && req.method === 'POST') { if (siege !== 'arbitre') return repondre(res, 403, { erreur: "La fin de partie ne se décide que depuis la tribune." }); const [code, rep] = demanderFinTable(ech, await corps()); return repondre(res, code, rep); }
     if (chemin === '/api/abandon' && req.method === 'POST') { const [code, rep] = demanderAbandon(siege, ech, await corps()); return repondre(res, code, rep); }
     if (chemin === '/api/signal' && req.method === 'POST') { const [code, rep] = donnerSignal(siege, ech, await corps()); return repondre(res, code, rep); }
     if (chemin === '/api/reponse' && req.method === 'POST') { const [code, rep] = messagesCmd.repondreDemande(siege, ech, await corps()); if (code === 200) reagirAuxMessages(ech, siege); return repondre(res, code, rep); }
@@ -3267,10 +4044,39 @@ const serveur = http.createServer(async (req, res) => {
       if (partie.debug === false && siege !== 'arbitre') return repondre(res, 403, { erreur: 'Le mode debug est coupé pour les joueurs (partie.json).' });
       return repondre(res, 200, journalDebug());
     }
+    // les paris de la tribune (outils/paris.mjs) : ils parlent de la vérité du terrain, seul l'arbitre les lit
+    // le score en direct (outils/score-direct.mjs) : il parle de la vérité du terrain, seul l'arbitre le lit
+    if (chemin === '/api/score' && req.method === 'GET') {
+      // la tribune, et aussi chaque joueur : le même compte que celui que reçoit le souverain IA (scoreDitAuSouverain) ; un
+      // joueur ne voit que les signaux de son propre camp
+      const campScore = siege === 'arbitre' ? null : (partie.sieges?.[siege]?.camp || null);
+      if (siege !== 'arbitre' && !campScore) return repondre(res, 403, { erreur: 'Le score se lit depuis la tribune ou la page d\'un camp.' });
+      const signauxScore = campScore ? { [campScore]: toursDuSignal(campScore) } : { noirs: toursDuSignal('noirs'), verts: toursDuSignal('verts') };
+      return repondre(res, 200, { ...scoreDirect.etat(RACINE, partie), signaux: signauxScore, tour: partie.echelles?.ville?.tour ?? null });
+    }
+    // les pouces du spectateur sur les commentaires (outils/pouces.mjs) : la tribune seulement
+    if (chemin === '/api/pouces' && req.method === 'POST') {
+      if (siege !== 'arbitre') return repondre(res, 403, { erreur: 'Les pouces ne se donnent que depuis la tribune.' });
+      const c = await corps();
+      const r = pouces.noter(RACINE, partie, lireLignes(relCommentaire).find((m) => m.de === 'commentateur' && m.quand === c?.quand), { passage: c?.passage ?? null, avis: c?.avis === 'haut' || c?.avis === 'bas' ? c.avis : null, extrait: typeof c?.extrait === 'string' ? c.extrait : '' });
+      return repondre(res, r.erreur ? 409 : 200, r);
+    }
+    if (chemin === '/api/paris') {
+      if (siege !== 'arbitre') return repondre(res, 403, { erreur: 'Les paris ne se lisent que depuis la tribune.' });
+      if (req.method === 'GET') return repondre(res, 200, { ...paris.etat(RACINE, partie), tour: partie.echelles[ech]?.tour ?? null });
+      if (req.method === 'POST') {
+        const c = await corps();
+        const r = paris.agir(RACINE, partie, c && typeof c === 'object' ? c : {}, partie.echelles[ech]?.tour);
+        return repondre(res, r.erreur ? 409 : 200, r.erreur ? r : { ...r, tour: partie.echelles[ech]?.tour ?? null });
+      }
+    }
     if (chemin === '/api/chat' && req.method === 'GET') {
       // la tribune (page de l'arbitre) : le fil du commentateur, qui voit tout. Aucun siège ne le reçoit.
-      if (siege === 'arbitre') return repondre(res, 200, { camp: 'tribune', tribune: true, conseiller: false, sorts: {}, mj_occupe: !!enCours, occupe_a: enCours?.quoi || null,
-        lanceur_actif: !!(lireOuNul('lanceur.json') || {}).actif, messages: lireLignes(relCommentaire).map((m) => ({ ...m, fil: 'commentaire' })) });
+      if (siege === 'arbitre') return repondre(res, 200, { camp: 'tribune', tribune: true, mode_tribune: modeTribune(), voix_tribune: voixTribune(), conseiller: false, sorts: {}, mj_occupe: !!enCours || commentateurOccupe > 0, occupe_a: commentateurOccupe > 0 ? 'commentaire' : enCours?.quoi || null,
+        lanceur_actif: !!(lireOuNul('lanceur.json') || {}).actif, messages: [...(() => { const mis = pouces.parMessage(pouces.lire(RACINE, partie)); return lireLignes(relCommentaire).map((m) => ({ ...m, fil: 'commentaire', ...(mis[m.quand] ? { pouces: mis[m.quand] } : {}) })); })(),
+          // ce que l'arbitre a rendu à chaque camp (comptes rendus et dépêches) : la tribune lit les deux
+          ...[...new Set(Object.values(partie.sieges).map((s) => s.camp))].flatMap((k) => lireFil(k).filter((m) => m.de === 'mj' && (m.compte_rendu || m.depeche)).map((m, i, tous) => ({ ...m, fil: 'mj', pour_camp: k, quand: String(m.quand || '') + '#' + k + '-' + (m.tour ?? '') + (m.zone ? '-' + m.zone : '') })))]
+          .sort((a, b) => (Number(a.tour) || 0) - (Number(b.tour) || 0) || String(a.quand || '').localeCompare(String(b.quand || ''))) });
       if (!siegeValide()) return repondre(res, 400, { erreur: 'Siège inconnu.' });
       const camp = partie.sieges[siege].camp;
       const messages = [...lireFil(camp).map((m) => ({ ...m, fil: 'mj' })),
@@ -3334,9 +4140,25 @@ const serveur = http.createServer(async (req, res) => {
       }
       return repondre(res, 200, { ok: true, mode: modeDe(siege, cfg) });
     }
+    if (chemin === '/api/tribune-mode' && req.method === 'POST') {      // la bascule commentateur / analyste : elle vaut pour la prochaine prise de parole
+      if (siege !== 'arbitre') return repondre(res, 403, { erreur: 'Seule la tribune choisit sa voix.' });
+      const c = await corps(), v = voixTribune();
+      if (c?.voix === 'commentateur' || c?.voix === 'analyste' || c?.voix === 'coach') v[c.voix] = !!c.actif;      // un interrupteur
+      else { v.analyste = c?.mode === 'analyste'; v.commentateur = !v.analyste; }           // l'ancienne bascule : cette voix seule
+      ecrireJson(relModeTribune, { ...v, depuis: new Date().toISOString() });
+      return repondre(res, 200, { ok: true, mode: modeTribune(), voix: v });
+    }
     if (chemin === '/api/chat' && req.method === 'POST') {
       const c = await corps();
       const question = texte(c?.texte, 2000);
+      if (siege === 'arbitre') {
+        if (!question) return repondre(res, 400, { erreur: 'Question vide.' });
+        const l = lireOuNul('lanceur.json') || {};
+        // la tribune répond même quand la partie est en pause : la pause arrête les IA et l'arbitre, pas la conversation
+        if (!l.commentateur) return repondre(res, 409, { erreur: "Le commentateur n'est pas lancé : lanceur.json ne dit pas comment le lancer." });
+        questionAuCommentateur(ech, partie.echelles[ech].tour, question, typeof c?.a === 'string' ? c.a : null);
+        return repondre(res, 200, { ok: true });
+      }
       if (!siegeValide() || !question) return repondre(res, 400, { erreur: 'Question vide ou siège inconnu.' });
       const camp = partie.sieges[siege].camp, tour = partie.echelles[ech].tour;
       const actif = !!(lireOuNul('lanceur.json') || {}).actif;
@@ -3390,7 +4212,7 @@ const serveur = http.createServer(async (req, res) => {
       if (!fichier.startsWith(base) || !finDePartie(p0, p0.echelle || 'ville')) return repondre(res, 403, { erreur: 'Le palmarès ne se lit qu\'une fois la partie finie.' });
       return servirFichier(req, res, fichier);
     }
-    for (const prefixe of ['/page/', '/donnees/', '/pions/']) {
+    for (const prefixe of ['/page/', '/donnees/', '/pions/', '/tribune/']) {
       if (chemin.startsWith(prefixe)) {
         const base = abs(prefixe.slice(1));
         const fichier = path.normalize(path.join(RACINE, chemin));
@@ -3424,6 +4246,7 @@ serveur.listen(PORT, () => {
   const veiller = () => { for (const e of ECHELLES) if (existe('echelles', `${e}.json`)) { try { suivreLeTour(e); } catch (err) { console.error(err.message); } } };
   veiller();
   try { reprendreLaFile(); } catch (err) { console.error(err.message); }
+  setTimeout(rattraperCommentaire, 5000);      // un commentaire d'après-tour coupé par la relance
   // le tour peut aussi être avancé à la main dans partie.json : on regarde de temps en temps
-  setInterval(() => { if (!enCours) veiller(); }, 20000);
+  setInterval(() => { if (!enCours) veiller(); rattraperCommentaire(); }, 20000);      // le rattrapage aussi : une pause levée en éditant lanceur.json ne passe par aucune route
 });

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rejouerArchive } from '../horloge.mjs';
 import { tourParEvenements } from '../horloge-boucle.mjs';
+import { enJson, deJson } from '../horloge-tour.mjs';      // la mémoire passe par le même chemin que dans la partie
 
 const PROJET = path.dirname(path.dirname(path.dirname(fileURLToPath(import.meta.url))));
 const ARCHIVE = path.join(PROJET, 'archives', 'partie-1-victoire-amere');
@@ -44,8 +45,8 @@ essai('reprise après chaque arrêt, mémoire passée par un fichier : le même 
       r = tourParEvenements({ ...args, ordres }, { reprise, unArret: true });
       tout.arrets.push(...r.arrets); tout.journal.push(...r.journal);
       if (r.fini) break;
-      const e = JSON.parse(JSON.stringify({ ...r.etat, vus: [...r.etat.vus], suites: [...(r.etat.suites || [])] }));
-      reprise = { minute: r.minute, etat: { ...e, vus: new Set(e.vus), suites: new Set(e.suites) } }; ordres = JSON.parse(JSON.stringify(r.ordres));
+      const e = JSON.parse(JSON.stringify(enJson(r.etat)));
+      reprise = { minute: r.minute, etat: deJson(e) }; ordres = JSON.parse(JSON.stringify(r.ordres));
     }
     return { ...r, arrets: tout.arrets, journal: tout.journal };
   };

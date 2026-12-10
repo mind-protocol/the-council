@@ -1,9 +1,7 @@
-# Tour 03 — aux Noirs (deuxième heure de la nuit, premier jour)
+Deuxième jour, première heure.
 
-**Syrax** vous a portée du camp du couchant jusqu'au bord de la Néra, à côté de la bataille 1, hors de portée des scorpions de la porte du Roi : désormais, vous commandez cette bataille de vive voix.
+Syrax vous a portée de la plaine du couchant au quai d'amont. Elle a volé haut, hors de portée de toute batterie, et s'est posée près des nefs à scorpions. Vous commandez désormais d'ici.
 
-Autour de vous, dans le noir : le trébuchet est encore en montage, sa bataille se tient rangée aux baraques du gué, et vos éclaireurs à cheval (1) et (2) sont arrivés sur la route, au débouché de la porte du Roi. Personne n'a bougé contre vous.
+De votre place, vous voyez l'assaut de la Gadoue. Les hommes d'armes (1) battent la porte au bélier sous leurs mantelets. Elle est murée : le bélier frappe de la maçonnerie et l'entame à peine. Les arbalètes du rempart ont tiré une volée sur les mantelets, et quelques hommes sont tombés. Vos arbalétriers ont répondu et en ont fait tomber plusieurs au parapet. Rien d'autre ne bouge sur ce mur.
 
-**Le vent a tourné : il souffle désormais du nord.**
-
-Tous vos ordres sont partis.
+Vos lettres à l'assaut du port et à Caraxès sont parties à cheval avant que vous preniez l'air : elles arriveront à l'heure prochaine. Ce que l'assaut a vu du mur du fleuve, vous le saurez par ses cavaliers.

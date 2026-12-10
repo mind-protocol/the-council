@@ -1,0 +1,957 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Piquiers, qui commande « La garde de la porte de la Gadoue » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 49,
+  "bataille": {
+    "id": "otto-la-garde-de-la-porte-de-la-gadoue",
+    "nom": "La garde de la porte de la Gadoue",
+    "chef": "le capitaine des Piquiers",
+    "avec": "gad-piquiers",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "gad-piquiers",
+      "nom": "Piquiers",
+      "type": "piquiers",
+      "joueur": "otto",
+      "effectif": 355,
+      "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
+      "effectif_depart": 400,
+      "secteur": "crochet",
+      "lieu": "Le Crochet — Le carrefour des Cuisines",
+      "posture": "rentrés derrière la barricade des Cuisines, la tiennent",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "occupe_au_tour": 8,
+      "morts": 25,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "postes": [
+        {
+          "lieu": "crochet",
+          "effectif": 355
+        }
+      ],
+      "x": 3480,
+      "y": 1600
+    },
+    {
+      "id": "gad-scorpions",
+      "nom": "Batterie de scorpions (3)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 3,
+      "x": 3296,
+      "y": 631,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "sur_rempart": true,
+      "effectif": 12,
+      "effectif_depart": 12,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "gad-macons",
+      "nom": "Maçons et charpentiers (2)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 150,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "x": 3423,
+      "y": 672,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "en renfort",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 10
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Piquiers",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 37,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Piquiers",
+      "age": "12 heures",
+      "age_heures": 12,
+      "vu_au_tour": 43,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fumee-des-mers",
+      "pion": "fumee-des-mers",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Fumée-des-Mers",
+      "estimation": "Dragon monté : n'est plus là où on l'avait vu (Le Donjon Rouge) — parti on ne sait où",
+      "source": "lieu revu vide par Piquiers au tour 42",
+      "age": "22 heures",
+      "age_heures": 22,
+      "vu_au_tour": 38,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 42
+    },
+    {
+      "id": "obs-fer-hda-1",
+      "pion": "fer-hda-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (1)",
+      "estimation": "Hommes d'armes : n'est plus là où on l'avait vu (Le Crochet) — parti on ne sait où",
+      "source": "lieu revu vide par Piquiers au tour 44",
+      "age": "12 heures",
+      "age_heures": 12,
+      "vu_au_tour": 43,
+      "certitude": "rumeur",
+      "vu_en_marche": true,
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 44
+    },
+    {
+      "id": "obs-fer-hda-2",
+      "pion": "fer-hda-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (2)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Piquiers",
+      "age": "1 jour",
+      "age_heures": 44,
+      "vu_au_tour": 30,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-merc",
+      "pion": "fer-merc",
+      "pion_type": "mercenaires",
+      "genre": "troupe",
+      "titre": "Mercenaires",
+      "estimation": "Mercenaires : perdu de vue",
+      "source": "au contact : Piquiers",
+      "age": "2 jours",
+      "age_heures": 48,
+      "vu_au_tour": 28,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-arb",
+      "pion": "fer-arb",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers (1)",
+      "estimation": "Arbalétriers : perdu de vue",
+      "source": "au contact : Piquiers",
+      "age": "2 jours",
+      "age_heures": 48,
+      "vu_au_tour": 28,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-jures",
+      "pion": "fer-jures",
+      "pion_type": "garde-juree",
+      "genre": "troupe",
+      "titre": "Garde jurée",
+      "estimation": "Garde jurée : perdu de vue",
+      "source": "vu par : Piquiers",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 37,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-train-1",
+      "pion": "fer-train-1",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages (1)",
+      "estimation": "Train de bagages : perdu de vue",
+      "source": "au contact : Piquiers",
+      "age": "3 jours",
+      "age_heures": 60,
+      "vu_au_tour": 24,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-septons-1",
+      "pion": "septons-1",
+      "pion_type": "septons",
+      "genre": "troupe",
+      "titre": "Septons et prêcheurs",
+      "estimation": "Septons et prêcheurs : perdu de vue",
+      "source": "au contact : Piquiers",
+      "age": "1 jour",
+      "age_heures": 44,
+      "vu_au_tour": 30,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-flotte-escadre",
+      "pion": "flotte-escadre",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 10 nefs — L'embouchure de la Néra",
+      "source": "vu par : Piquiers",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "probable",
+      "x": 4700,
+      "y": -30,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-flotte-galeres",
+      "pion": "flotte-galeres",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre — 6 nefs — L'embouchure de la Néra",
+      "source": "vu par : Piquiers",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "probable",
+      "x": 4700,
+      "y": -30,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-flotte-scorpions",
+      "pion": "flotte-scorpions",
+      "pion_type": "nefs-a-scorpions",
+      "genre": "navires",
+      "titre": "Nefs à scorpions",
+      "estimation": "Nefs à scorpions — 2 nefs — L'embouchure de la Néra — en batterie",
+      "source": "vu par : Piquiers",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "probable",
+      "x": 4700,
+      "y": -30,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-port-hda",
+      "pion": "port-hda",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (3)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Piquiers",
+      "age": "1 jour",
+      "age_heures": 44,
+      "vu_au_tour": 30,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-port-marins-1",
+      "pion": "port-marins-1",
+      "pion_type": "marins-armes",
+      "genre": "troupe",
+      "titre": "Marins armés",
+      "estimation": "Marins armés : perdu de vue",
+      "source": "vu par : Piquiers",
+      "age": "4 jours",
+      "age_heures": 100,
+      "vu_au_tour": 6,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-port-marins-2",
+      "pion": "port-marins-2",
+      "pion_type": "marins-armes",
+      "genre": "troupe",
+      "titre": "Marins armés (2)",
+      "estimation": "Marins armés : perdu de vue",
+      "source": "au contact : Piquiers",
+      "age": "1 jour",
+      "age_heures": 44,
+      "vu_au_tour": 30,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-port-arb",
+      "pion": "port-arb",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers (2)",
+      "estimation": "Arbalétriers : perdu de vue",
+      "source": "au contact : Piquiers",
+      "age": "1 jour",
+      "age_heures": 44,
+      "vu_au_tour": 30,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-port-coupe",
+      "pion": "port-coupe",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets",
+      "estimation": "Coupe-jarrets : perdu de vue",
+      "source": "au contact : Piquiers",
+      "age": "4 jours",
+      "age_heures": 86,
+      "vu_au_tour": 12,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-foule-rue-fer",
+      "pion": "foule-rue-fer",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule de la rue de Fer",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "au contact : Piquiers",
+      "age": "1 jour",
+      "age_heures": 44,
+      "vu_au_tour": 30,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 42,
+      "parti_au_tour": 42,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Ma lettre d'hier tient : la bouche de la Voûte, Devant la barbacane, piques basses, rien n'entre ni ne sort armé. Une chose change : une foule du quartier s'est levée devant la barbacane, contre nous, après le feu du dragon. Cette foule n'est pas l'ennemi. On ne la charge pas, on ne la pique pas : on ouvre les rangs, on la laisse passer et crier. Les chevaliers lui font porter du pain. Le sang d'un habitant nous coûte plus cher qu'une heure de blocus. — LIMITE : Jamais de piques sur la foule, sauf pour se dégager si elle frappe les hommes, et alors on recule au lieu de tuer. On n'entre pas dans la Voûte ni sous la Salle des assommoirs. On ne descend pas la rue de Fer. La Gadoue reste close. — DEVANT L'IMPRÉVU : Si la foule se jette sur les Piquiers, rentrez en ordre derrière la barricade des Cuisines plutôt que de la sabrer. Si Caraxès descend bas sur vous, rentrez aux Cuisines. Si la Herse tombe, tenez les Cuisines et le Coude de la Geôle. Si l'ennemi de la barbacane veut se rendre, recevez-le désarmé et menez-le au marché aux poissons. — COMPTE RENDU ATTENDU : Dès réception : où sont les Piquiers, ce que fait la foule (nombre, humeur), ce qui sort ou entre dans la barbacane, ce qui monte de la rue de Fer, vos pertes.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "gad-piquiers",
+          "nom": "Piquiers",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3480,
+            "y": 1600,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "crochet",
+              "nom": "Le Crochet"
+            },
+            "repere": {
+              "nom": "Le carrefour des Cuisines",
+              "id": "carrefour-cuisines",
+              "distance_m": 25,
+              "distance_texte": "30 m",
+              "direction": null
+            },
+            "texte": "Le Crochet — Le carrefour des Cuisines"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3841,
+          "y": 1242,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 49,
+            "distance_texte": "50 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Donjon Rouge — 50 m au sud-est de : Le sommet d'Aegon"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Ma lettre d'hier tient : la bouche de la Voûte, Devant la barbacane, piques basses, rien n'entre ni ne sort armé. Une chose change : une foule du quartier s'est levée devant la barbacane, contre nous, après le feu du dragon. Cette foule n'est pas l'ennemi. On ne la charge pas, on ne la pique pas : on ouvre les rangs, on la laisse passer et crier. Les chevaliers lui font porter du pain. Le sang d'un habitant nous coûte plus cher qu'une heure de blocus.",
+        "condition": "Si la foule se jette sur les Piquiers, rentrez en ordre derrière la barricade des Cuisines plutôt que de la sabrer. Si Caraxès descend bas sur vous, rentrez aux Cuisines. Si la Herse tombe, tenez les Cuisines et le Coude de la Geôle. Si l'ennemi de la barbacane veut se rendre, recevez-le désarmé et menez-le au marché aux poissons.",
+        "suite": null,
+        "arret": "Jamais de piques sur la foule, sauf pour se dégager si elle frappe les hommes, et alors on recule au lieu de tuer. On n'entre pas dans la Voûte ni sous la Salle des assommoirs. On ne descend pas la rue de Fer. La Gadoue reste close.",
+        "roles": "",
+        "message": {
+          "mission": "Ma lettre d'hier tient : la bouche de la Voûte, Devant la barbacane, piques basses, rien n'entre ni ne sort armé. Une chose change : une foule du quartier s'est levée devant la barbacane, contre nous, après le feu du dragon. Cette foule n'est pas l'ennemi. On ne la charge pas, on ne la pique pas : on ouvre les rangs, on la laisse passer et crier. Les chevaliers lui font porter du pain. Le sang d'un habitant nous coûte plus cher qu'une heure de blocus.",
+          "limite": "Jamais de piques sur la foule, sauf pour se dégager si elle frappe les hommes, et alors on recule au lieu de tuer. On n'entre pas dans la Voûte ni sous la Salle des assommoirs. On ne descend pas la rue de Fer. La Gadoue reste close.",
+          "imprevu": "Si la foule se jette sur les Piquiers, rentrez en ordre derrière la barricade des Cuisines plutôt que de la sabrer. Si Caraxès descend bas sur vous, rentrez aux Cuisines. Si la Herse tombe, tenez les Cuisines et le Coude de la Geôle. Si l'ennemi de la barbacane veut se rendre, recevez-le désarmé et menez-le au marché aux poissons.",
+          "compte_rendu": "Dès réception : où sont les Piquiers, ce que fait la foule (nombre, humeur), ce qui sort ou entre dans la barbacane, ce qui monte de la rue de Fer, vos pertes."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-porte-de-la-gadoue",
+          "nom": "La garde de la porte de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "gad-piquiers",
+              "nom": "Piquiers"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "gad-arbaletriers",
+              "nom": "Arbalétriers (2)"
+            },
+            {
+              "id": "gad-scorpions",
+              "nom": "Batterie de scorpions (3)"
+            },
+            {
+              "id": "gad-macons",
+              "nom": "Maçons et charpentiers (2)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 44,
+      "parti_au_tour": 44,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La bouche de la Voûte est maintenant tenue par environ 330 hommes d'armes ennemis, piques et mantelets. Ne retournez pas les y affronter de front. Les Piquiers tiennent la barricade des Cuisines avec la garde de la porte de Fer, et s'y reposent. Attendez le signal : quand je le donnerai, c'est que Vhagar aura brûlé ce qui se tient Devant la barbacane ; alors les Piquiers sortent une heure sur ce qu'il en reste, avec nos chevaliers, pour les rejeter dans la Voûte, puis rentrent aux Cuisines. La Gadoue reste close, au rempart. — LIMITE : On n'entre pas dans la Voûte ni sous la Salle des assommoirs. On ne descend pas la rue de Fer. Jamais de piques sur la foule. On ne sort pas sans le signal. La Gadoue ne s'ouvre qu'à des chevaliers du roi reconnus. — DEVANT L'IMPRÉVU : Si l'ennemi monte sur les Cuisines, tenez la barricade avec les hommes d'armes. Si au signal l'ennemi est encore en ordre et non brûlé, ne chargez pas : tenez. Si Caraxès descend bas sur vous pendant la sortie, rentrez aux Cuisines. Si la Herse tombe, tenez les Cuisines et le Coude de la Geôle. — COMPTE RENDU ATTENDU : Dès réception : où sont les Piquiers, ce que vous voyez Devant la barbacane et dans la rue de Fer, vos pertes, et si vous êtes prêts au signal.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "gad-piquiers",
+          "nom": "Piquiers",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3480,
+            "y": 1600,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "crochet",
+              "nom": "Le Crochet"
+            },
+            "repere": {
+              "nom": "Le carrefour des Cuisines",
+              "id": "carrefour-cuisines",
+              "distance_m": 25,
+              "distance_texte": "30 m",
+              "direction": null
+            },
+            "texte": "Le Crochet — Le carrefour des Cuisines"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3488,
+          "y": 1576,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le carrefour des Cuisines",
+            "id": "carrefour-cuisines",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — Le carrefour des Cuisines"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La bouche de la Voûte est maintenant tenue par environ 330 hommes d'armes ennemis, piques et mantelets. Ne retournez pas les y affronter de front. Les Piquiers tiennent la barricade des Cuisines avec la garde de la porte de Fer, et s'y reposent. Attendez le signal : quand je le donnerai, c'est que Vhagar aura brûlé ce qui se tient Devant la barbacane ; alors les Piquiers sortent une heure sur ce qu'il en reste, avec nos chevaliers, pour les rejeter dans la Voûte, puis rentrent aux Cuisines. La Gadoue reste close, au rempart.",
+        "condition": "Si l'ennemi monte sur les Cuisines, tenez la barricade avec les hommes d'armes. Si au signal l'ennemi est encore en ordre et non brûlé, ne chargez pas : tenez. Si Caraxès descend bas sur vous pendant la sortie, rentrez aux Cuisines. Si la Herse tombe, tenez les Cuisines et le Coude de la Geôle.",
+        "suite": null,
+        "arret": "On n'entre pas dans la Voûte ni sous la Salle des assommoirs. On ne descend pas la rue de Fer. Jamais de piques sur la foule. On ne sort pas sans le signal. La Gadoue ne s'ouvre qu'à des chevaliers du roi reconnus.",
+        "roles": "",
+        "message": {
+          "mission": "La bouche de la Voûte est maintenant tenue par environ 330 hommes d'armes ennemis, piques et mantelets. Ne retournez pas les y affronter de front. Les Piquiers tiennent la barricade des Cuisines avec la garde de la porte de Fer, et s'y reposent. Attendez le signal : quand je le donnerai, c'est que Vhagar aura brûlé ce qui se tient Devant la barbacane ; alors les Piquiers sortent une heure sur ce qu'il en reste, avec nos chevaliers, pour les rejeter dans la Voûte, puis rentrent aux Cuisines. La Gadoue reste close, au rempart.",
+          "limite": "On n'entre pas dans la Voûte ni sous la Salle des assommoirs. On ne descend pas la rue de Fer. Jamais de piques sur la foule. On ne sort pas sans le signal. La Gadoue ne s'ouvre qu'à des chevaliers du roi reconnus.",
+          "imprevu": "Si l'ennemi monte sur les Cuisines, tenez la barricade avec les hommes d'armes. Si au signal l'ennemi est encore en ordre et non brûlé, ne chargez pas : tenez. Si Caraxès descend bas sur vous pendant la sortie, rentrez aux Cuisines. Si la Herse tombe, tenez les Cuisines et le Coude de la Geôle.",
+          "compte_rendu": "Dès réception : où sont les Piquiers, ce que vous voyez Devant la barbacane et dans la rue de Fer, vos pertes, et si vous êtes prêts au signal."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-porte-de-la-gadoue",
+          "nom": "La garde de la porte de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "gad-piquiers",
+              "nom": "Piquiers"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "gad-arbaletriers",
+              "nom": "Arbalétriers (2)"
+            },
+            {
+              "id": "gad-scorpions",
+              "nom": "Batterie de scorpions (3)"
+            },
+            {
+              "id": "gad-macons",
+              "nom": "Maçons et charpentiers (2)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 47,
+      "parti_au_tour": 47,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La garnison du Donjon Rouge n'a plus de traits et ne peut s'en refaire sous l'ennemi. Envoyez tout de suite vos Arbalétriers de la Gadoue au château : par le marché aux poissons jusqu'au Pied de la courtine sud, où se tiennent nos chevaliers, puis par les Échelles de la courtine sud dans l'enceinte, où le capitaine de la garnison les postera aux Cours. Ils passent à ses ordres. La porte de la Gadoue reste close et tenue par la batterie et les maçons. Les Piquiers tiennent toujours les Cuisines et attendent mon prochain signal pour la sortie, comme convenu. — LIMITE : Les arbalétriers ne passent pas par les Rues de la poterne, où des coupe-jarrets se cachent. La porte de la Gadoue ne s'ouvre pour personne. Les Piquiers ne sortent des Cuisines qu'à mon signal, et seulement sur un ennemi brûlé ou rompu. — DEVANT L'IMPRÉVU : Si la flotte ennemie quitte l'embouchure et vient sur le quai d'amont, gardez les arbalétriers à la Gadoue et prévenez-moi. Si les arbalétriers trouvent l'ennemi sur leur chemin, ils se rabattent sur les chevaliers du Pied de la courtine sud et tirent de là. Si les Cuisines sont attaquées, tenez avec la réserve et la garde du Coude. — COMPTE RENDU ATTENDU : Quand les arbalétriers sont partis et quand ils sont entrés au château ; ce que vous voyez du Crochet, de la barbacane et de la flotte ; vos pertes.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "gad-piquiers",
+          "nom": "Piquiers",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3480,
+            "y": 1600,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "crochet",
+              "nom": "Le Crochet"
+            },
+            "repere": {
+              "nom": "Le carrefour des Cuisines",
+              "id": "carrefour-cuisines",
+              "distance_m": 25,
+              "distance_texte": "30 m",
+              "direction": null
+            },
+            "texte": "Le Crochet — Le carrefour des Cuisines"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3541,
+          "y": 1009,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 138,
+            "distance_texte": "150 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le marché aux poissons — 150 m au nord-est de : Le marché aux poissons"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La garnison du Donjon Rouge n'a plus de traits et ne peut s'en refaire sous l'ennemi. Envoyez tout de suite vos Arbalétriers de la Gadoue au château : par le marché aux poissons jusqu'au Pied de la courtine sud, où se tiennent nos chevaliers, puis par les Échelles de la courtine sud dans l'enceinte, où le capitaine de la garnison les postera aux Cours. Ils passent à ses ordres. La porte de la Gadoue reste close et tenue par la batterie et les maçons. Les Piquiers tiennent toujours les Cuisines et attendent mon prochain signal pour la sortie, comme convenu.",
+        "condition": "Si la flotte ennemie quitte l'embouchure et vient sur le quai d'amont, gardez les arbalétriers à la Gadoue et prévenez-moi. Si les arbalétriers trouvent l'ennemi sur leur chemin, ils se rabattent sur les chevaliers du Pied de la courtine sud et tirent de là. Si les Cuisines sont attaquées, tenez avec la réserve et la garde du Coude.",
+        "suite": null,
+        "arret": "Les arbalétriers ne passent pas par les Rues de la poterne, où des coupe-jarrets se cachent. La porte de la Gadoue ne s'ouvre pour personne. Les Piquiers ne sortent des Cuisines qu'à mon signal, et seulement sur un ennemi brûlé ou rompu.",
+        "roles": "",
+        "message": {
+          "mission": "La garnison du Donjon Rouge n'a plus de traits et ne peut s'en refaire sous l'ennemi. Envoyez tout de suite vos Arbalétriers de la Gadoue au château : par le marché aux poissons jusqu'au Pied de la courtine sud, où se tiennent nos chevaliers, puis par les Échelles de la courtine sud dans l'enceinte, où le capitaine de la garnison les postera aux Cours. Ils passent à ses ordres. La porte de la Gadoue reste close et tenue par la batterie et les maçons. Les Piquiers tiennent toujours les Cuisines et attendent mon prochain signal pour la sortie, comme convenu.",
+          "limite": "Les arbalétriers ne passent pas par les Rues de la poterne, où des coupe-jarrets se cachent. La porte de la Gadoue ne s'ouvre pour personne. Les Piquiers ne sortent des Cuisines qu'à mon signal, et seulement sur un ennemi brûlé ou rompu.",
+          "imprevu": "Si la flotte ennemie quitte l'embouchure et vient sur le quai d'amont, gardez les arbalétriers à la Gadoue et prévenez-moi. Si les arbalétriers trouvent l'ennemi sur leur chemin, ils se rabattent sur les chevaliers du Pied de la courtine sud et tirent de là. Si les Cuisines sont attaquées, tenez avec la réserve et la garde du Coude.",
+          "compte_rendu": "Quand les arbalétriers sont partis et quand ils sont entrés au château ; ce que vous voyez du Crochet, de la barbacane et de la flotte ; vos pertes."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-porte-de-la-gadoue",
+          "nom": "La garde de la porte de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "gad-piquiers",
+              "nom": "Piquiers"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "gad-arbaletriers",
+              "nom": "Arbalétriers (2)"
+            },
+            {
+              "id": "gad-scorpions",
+              "nom": "Batterie de scorpions (3)"
+            },
+            {
+              "id": "gad-macons",
+              "nom": "Maçons et charpentiers (2)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 49
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "boyau",
+        "nom": "Le boyau",
+        "genre": "passage",
+        "x": 3358,
+        "y": 1137
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  }
+}

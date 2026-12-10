@@ -1,0 +1,409 @@
+{
+  "format": "wargame-port-real/vol@1",
+  "_lisez_moi": "ARBITRE SEUL. Le vol de reconnaissance tracé par un souverain, calculé par outils/vol.mjs sur la vérité du début du tour. « vus » : ce que le dragon voit, à quelle minute du vol, avec quelle qualité (grossier | estime | precis) — la table n’en reçoit que ce qui est déjà survolé. « tirs » : les batteries qui l’ont à portée ; le moteur les joue au départ du vol (« resultat ») — NE REJOUE AUCUN TIR : lance « node outils/vol.mjs appliquer », qui écrit blessures et place du dragon dans la vérité. « interrompu_a_la_minute » : le vol s’est arrêté là, rien de ce qui suit n’entre dans la vue du camp.",
+  "tour": 34,
+  "camp": "noirs",
+  "dragon": "fumee-des-mers",
+  "dragon_nom": "Fumée-des-Mers",
+  "cavalier": "Addam Velaryon",
+  "ordre": {
+    "points": [
+      [
+        1800,
+        -500
+      ],
+      [
+        3350,
+        1050
+      ],
+      [
+        3700,
+        900
+      ],
+      [
+        3980,
+        1250
+      ],
+      [
+        3650,
+        1600
+      ],
+      [
+        3300,
+        1450
+      ],
+      [
+        1800,
+        -500
+      ]
+    ],
+    "altitudes": [
+      "haut",
+      "haut",
+      "haut",
+      "haut",
+      "haut",
+      "haut"
+    ]
+  },
+  "depart": {
+    "x": 1800,
+    "y": -500,
+    "secteur": "nera-amont"
+  },
+  "pose": {
+    "x": 1800,
+    "y": -500,
+    "secteur": "nera-amont",
+    "nom": "La Néra en amont"
+  },
+  "longueur_m": 6429,
+  "duree_min": 3.5,
+  "nuit": true,
+  "reglages": {
+    "vitesse_kmh": 110,
+    "vitesse_m_min": 1833,
+    "duree_max_min": 60,
+    "longueur_max_m": 110000,
+    "vue_m": 500,
+    "vue_precise_m": 150,
+    "portee_scorpions_m": 350,
+    "nuit": true,
+    "points_max": 12
+  },
+  "vole_bas": false,
+  "tirs": [],
+  "vus": [
+    {
+      "minute": 0.7,
+      "pion": "fl-scorpions",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3589,
+      "y": 272,
+      "observation": {
+        "id": "obs-fl-scorpions",
+        "pion": "fl-scorpions",
+        "pion_type": "nefs-a-scorpions",
+        "genre": "navires",
+        "titre": "Nefs à scorpions",
+        "estimation": "Nefs à scorpions — des nefs — Le port et ses hangars",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3589,
+        "y": 272,
+        "secteur": "port",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.7
+      }
+    },
+    {
+      "minute": 0.7,
+      "pion": "syrax",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3639,
+      "y": 255,
+      "observation": {
+        "id": "obs-syrax",
+        "pion": "syrax",
+        "pion_type": "dragon",
+        "genre": "dragon",
+        "titre": "Syrax",
+        "estimation": "Dragon monté — Le port et ses hangars",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3639,
+        "y": 255,
+        "secteur": "port",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.7
+      }
+    },
+    {
+      "minute": 0.8,
+      "pion": "fl-amirale",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3700,
+      "y": 250,
+      "observation": {
+        "id": "obs-fl-amirale",
+        "pion": "fl-amirale",
+        "pion_type": "nef-amirale",
+        "genre": "navires",
+        "titre": "Nef amirale",
+        "estimation": "Nef amirale — des nefs — Le port et ses hangars",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3700,
+        "y": 250,
+        "secteur": "port",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.8
+      }
+    },
+    {
+      "minute": 0.8,
+      "pion": "fl-chalands",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3700,
+      "y": 250,
+      "observation": {
+        "id": "obs-fl-chalands",
+        "pion": "fl-chalands",
+        "pion_type": "chalands",
+        "genre": "navires",
+        "titre": "Chalands de débarquement",
+        "estimation": "Chalands de débarquement — des nefs — Le port et ses hangars",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3700,
+        "y": 250,
+        "secteur": "port",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.8
+      }
+    },
+    {
+      "minute": 0.8,
+      "pion": "fl-cogues",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3700,
+      "y": 250,
+      "observation": {
+        "id": "obs-fl-cogues",
+        "pion": "fl-cogues",
+        "pion_type": "cogues",
+        "genre": "navires",
+        "titre": "Cogues de transport",
+        "estimation": "Cogues de transport — des nefs — Le port et ses hangars",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3700,
+        "y": 250,
+        "secteur": "port",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.8
+      }
+    },
+    {
+      "minute": 0.8,
+      "pion": "fl-galeres",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3700,
+      "y": 250,
+      "observation": {
+        "id": "obs-fl-galeres",
+        "pion": "fl-galeres",
+        "pion_type": "galeres",
+        "genre": "navires",
+        "titre": "Galères de guerre",
+        "estimation": "Galères de guerre — des nefs — Le port et ses hangars",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3700,
+        "y": 250,
+        "secteur": "port",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.8
+      }
+    },
+    {
+      "minute": 0.9,
+      "pion": "fl-arbal",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3384,
+      "y": 625,
+      "observation": {
+        "id": "obs-fl-arbal",
+        "pion": "fl-arbal",
+        "pion_type": "arbaletriers",
+        "genre": "troupe",
+        "titre": "Arbalétriers",
+        "estimation": "Arbalétriers — nombre incertain, de nuit — La porte de la Gadoue",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3384,
+        "y": 625,
+        "secteur": "porte-gadoue",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.9
+      }
+    },
+    {
+      "minute": 0.9,
+      "pion": "fl-hda-1",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3290,
+      "y": 975,
+      "observation": {
+        "id": "obs-fl-hda-1",
+        "pion": "fl-hda-1",
+        "pion_type": "hommes-d-armes",
+        "genre": "troupe",
+        "titre": "Hommes d'armes (1)",
+        "estimation": "Hommes d'armes — nombre incertain, de nuit — Le marché aux poissons",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3290,
+        "y": 975,
+        "secteur": "marche-poissons",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.9
+      }
+    },
+    {
+      "minute": 0.9,
+      "pion": "fl-hda-2",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3330,
+      "y": 965,
+      "observation": {
+        "id": "obs-fl-hda-2",
+        "pion": "fl-hda-2",
+        "pion_type": "hommes-d-armes",
+        "genre": "troupe",
+        "titre": "Hommes d'armes (2)",
+        "estimation": "Hommes d'armes — nombre incertain, de nuit — Le marché aux poissons",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3330,
+        "y": 965,
+        "secteur": "marche-poissons",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.9
+      }
+    },
+    {
+      "minute": 0.9,
+      "pion": "fl-hda-3",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3250,
+      "y": 1020,
+      "observation": {
+        "id": "obs-fl-hda-3",
+        "pion": "fl-hda-3",
+        "pion_type": "hommes-d-armes",
+        "genre": "troupe",
+        "titre": "Hommes d'armes (3)",
+        "estimation": "Hommes d'armes — nombre incertain, de nuit — Le marché aux poissons",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3250,
+        "y": 1020,
+        "secteur": "marche-poissons",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.9
+      }
+    },
+    {
+      "minute": 0.9,
+      "pion": "fl-marins-1",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3405,
+      "y": 863,
+      "observation": {
+        "id": "obs-fl-marins-1",
+        "pion": "fl-marins-1",
+        "pion_type": "marins-armes",
+        "genre": "troupe",
+        "titre": "Marins armés (1)",
+        "estimation": "Marins armés — nombre incertain, de nuit — Le marché aux poissons",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3405,
+        "y": 863,
+        "secteur": "marche-poissons",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.9
+      }
+    },
+    {
+      "minute": 1,
+      "pion": "dj-arbaletriers",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3500,
+      "y": 1000,
+      "observation": {
+        "id": "obs-dj-arbaletriers",
+        "pion": "dj-arbaletriers",
+        "pion_type": "arbaletriers",
+        "genre": "troupe",
+        "titre": "Arbalétriers",
+        "estimation": "Arbalétriers — nombre incertain, de nuit — Le marché aux poissons",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3500,
+        "y": 1000,
+        "secteur": "marche-poissons",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1
+      }
+    }
+  ],
+  "interrompu_a_la_minute": null,
+  "resultat": {
+    "joue_le": "2026-12-09T18:25:40.614Z",
+    "fin": "pose",
+    "minute": 3.5,
+    "ou": {
+      "x": 1800,
+      "y": -500,
+      "secteur": "nera-amont",
+      "nom": "La Néra en amont"
+    },
+    "blessures": 0,
+    "dragon": {
+      "blessures": 0,
+      "taille": 2,
+      "endurance": 4,
+      "endurance_max": 4,
+      "feu": 2,
+      "etat": null,
+      "etat_cavalier": null
+    },
+    "lignes": [],
+    "des": [],
+    "changements": [],
+    "applique_le": null
+  },
+  "siege": "rhaenyra",
+  "monte": false,
+  "route": "donjon",
+  "donne_le": "2026-12-09T18:25:39.861Z",
+  "lance_le": null
+}

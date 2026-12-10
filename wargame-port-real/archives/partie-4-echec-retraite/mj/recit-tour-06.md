@@ -1,0 +1,8 @@
+# Récit du tour 06 (MJ) — cinquième heure de la nuit, jour 1
+
+- **Porte du Roi** : la bataille 1 donne l'assaut au bélier, de nuit (HORLOGE FAUSSE : l'assaut n'avait pas été joué, je l'ai résolu à la main). Les archers (1) et (2), à 150 m, tirent sur le Guet (2) au rempart : sans effet (2d6 = 1 et 4). Le rempart tire sur les hommes d'armes (1) au bélier : le Guet (2) et la milice (1) sans effet ; la batterie mobile, depuis la tour de la porte, touche : −9 hommes, dont 5 morts (reste 391). Le bélier, rempart défendu : 1d6 = 1 → la porte du Roi passe à 4 points (porte fêlée, les Verts l'ignorent). Le trébuchet en est à sa deuxième heure de montage sur trois.
+- **Vieille Porte** : HORLOGE FAUSSE : coupe-jarrets (2) et septons (1) remis à la porte, selon les rôles. Les seaux arrivent aux Tavernes-Basses à la 40e minute ; les septons (1) se replient sous la porte. Les hommes d'armes de la réserve arrivent à la 55e minute aux Tavernes-Basses : pas de contact ce tour. Quartier disputé ; colère à 5 contre les Verts.
+- **Quartiers du nord** : la proclamation des coupe-jarrets est une bévue (3 → 2) ; le prêche des septons (2) donne +2 → 4 contre les Verts.
+- **Fuite** : Maelor et Jaehaera, 2d6 = 9 (−1 enfant, +1 Garde Royale) → sortis par la poterne de la Gadoue et la barque de Larys, Néra passée ; l'escorte rentre à Maegor. Personne chez les Noirs ne les a vus.
+- **Larys** : 2d6 = 9 −1 = 8 → les Verts savent qu'il y a des prêcheurs gardés par des coupe-jarrets dans les quartiers du nord.
+- **Vhagar** (corbeau d'Orwyle, tour 1 → tour 7) arrive dans la nuit et se pose à la Fosse aux Dragons avec Aemond. Vu de nuit par personne chez les Noirs.

@@ -1,0 +1,671 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 17,
+  "phase": "assaut",
+  "moment": "Deuxième jour, la nuit — cinquième heure de la nuit — une heure",
+  "joueur": "capitaines_noirs",
+  "joueur_nom": "Les capitaines des Noirs",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-09T00:51:28.533Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "fl-cj-1",
+        "nom": "Coupe-jarrets (1)",
+        "type": "coupe-jarrets",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3400,
+          "y": 560,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 54,
+            "distance_texte": "50 m",
+            "direction": "au sud"
+          },
+          "texte": "Le port et ses hangars — 50 m au sud de : La porte de la Gadoue"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3302,
+        "y": 949,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le coin des Fours",
+          "id": "coin-fours",
+          "distance_m": 1,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le marché aux poissons — Le coin des Fours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine reçu ce tour : les coupe-jarrets (1), troupe légère et discrète, reconnaissent tout de suite le marché aux poissons jusqu'au coin des Fours et au rempart. Ils voient si les huit cents hommes d'armes, les arbalétriers et les scorpions y sont encore, combien, et où.",
+      "condition": "Ne pas engager le combat. S'ils trouvent l'ennemi en ligne : revenir à la place des Entrepôts sans se faire prendre. Ne pas aller au pied des murs du Donjon. Pas un coup aux habitants.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 16
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "fl-hda-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3282,
+          "y": 684,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La place des Entrepôts",
+            "id": "place-entrepots",
+            "distance_m": 57,
+            "distance_texte": "60 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "La porte de la Gadoue — 60 m à l'ouest de : La place des Entrepôts"
+        }
+      },
+      "verbe": {
+        "id": "avancer-artere",
+        "libelle": "Avancer par une artère",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3302,
+        "y": 949,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le coin des Fours",
+          "id": "coin-fours",
+          "distance_m": 1,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le marché aux poissons — Le coin des Fours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès que le marché aux poissons est vide d'ennemis",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "aucun-ennemi-dans",
+            "secteur": "marche-poissons"
+          }
+        ]
+      },
+      "but": "J'exécute l'ordre de la reine reçu ce tour : si l'ennemi a quitté le marché aux poissons, on prend le quartier en ordre, le coin des Fours, le carrefour des Marées et le rempart, sans aller plus loin. Ce quartier nous rapproche du château. Tant que l'ennemi y est, on tient la Gadoue comme avant.",
+      "condition": "Si l'ennemi revient en force du château : se replier en ordre sur la Gadoue sans se faire couper, et tenir la place et la brèche. Une litière, un convoi ou une personne royale qui paraît : c'est la cible première, à prendre vivante.",
+      "suite": null,
+      "arret": "Ni feu, ni pillage, ni coup porté aux habitants. Ne pas pousser au-delà du marché aux poissons, ni au pied des murs du Donjon, sous ses batteries. La brèche de la Gadoue reste gardée et la Gadoue tenue.",
+      "roles": "Hommes d'armes (1) et (2) : en tête, au coin des Fours, face au château. Hommes d'armes (3) : au carrefour des Marées, et ils tiennent le lien avec la place des Entrepôts. Marins armés (1) et (2) : montent sur le rempart du marché aux poissons et le tiennent. Garde jurée (1) : au coin des Fours, avec les hommes d'armes. Arbalétriers : derrière les hommes d'armes, ils tirent sur ce qui revient du château. Sapeurs : suivent à la place des Entrepôts, pas plus loin.",
+      "bataille": {
+        "id": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+        "nom": "L'assaut du port et de la Gadoue",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "fl-hda-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "fl-hda-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "fl-hda-3",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "fl-marins-1",
+            "nom": "Marins armés (1)"
+          },
+          {
+            "id": "fl-marins-2",
+            "nom": "Marins armés (2)"
+          },
+          {
+            "id": "fl-arbal",
+            "nom": "Arbalétriers"
+          },
+          {
+            "id": "fl-jures-1",
+            "nom": "Garde jurée (1)"
+          },
+          {
+            "id": "fl-jures-2",
+            "nom": "Garde jurée (2)"
+          },
+          {
+            "id": "fl-cj-1",
+            "nom": "Coupe-jarrets (1)"
+          },
+          {
+            "id": "fl-cj-2",
+            "nom": "Coupe-jarrets (2)"
+          },
+          {
+            "id": "fl-sapeurs",
+            "nom": "Sapeurs (1)"
+          },
+          {
+            "id": "fl-train",
+            "nom": "Train de bagages (1)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 16
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "fl-jures-2",
+        "nom": "Garde jurée (2)",
+        "type": "garde-juree",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3384,
+          "y": 612,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3384,
+        "y": 612,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine : la garde jurée (2) tient la brèche de la Gadoue quoi qu'il arrive, même si la bataille avance au marché aux poissons. C'est par elle que nous tenons la ville. Elle garde aussi le train, qui vient se mettre derrière elle.",
+      "condition": "Ne jamais quitter la brèche. Ne frapper aucun habitant.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 16
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "fl-train",
+        "nom": "Train de bagages (1)",
+        "type": "train",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3388,
+          "y": 760,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "Le carrefour des Marées",
+            "id": "carrefour-marees",
+            "distance_m": 23,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — Le carrefour des Marées"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3400,
+        "y": 560,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 54,
+          "distance_texte": "50 m",
+          "direction": "au sud"
+        },
+        "texte": "Le port et ses hangars — 50 m au sud de : La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine du tour 11 : le train est encore sur la place, sous le tir des scorpions. Il vient derrière la brèche, hors de leur tir, sous la garde de la garde jurée (2) et des coupe-jarrets (2) en réserve, et il y reste.",
+      "condition": "Ne jamais rester sans escorte. Ne pas suivre la bataille au marché aux poissons.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 16
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "fl-amirale",
+        "nom": "Nef amirale",
+        "type": "nef-amirale",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 3700,
+          "y": 250,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole au grain",
+            "distance_m": 151,
+            "distance_texte": "150 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain"
+        }
+      },
+      "verbe": {
+        "id": "bloquer-rade",
+        "libelle": "Bloquer la rade",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3700,
+        "y": 250,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le mole au grain",
+          "distance_m": 151,
+          "distance_texte": "150 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de vive voix de la reine : la Néra et la baie restent fermées pendant tout le tour, rien ne sort de Port-Réal par l'eau, surtout pas le roi ni les siens.",
+      "condition": "Les mêmes places à chaque heure du tour, sauf pour prendre un fuyard ou rembarquer les nôtres.",
+      "suite": null,
+      "arret": "Aucun feu sur les quais ni sur la ville. Toute la flotte reste à plus de 350 m du Donjon Rouge (vers 3523,1067) et des tours. Si un dragon ennemi attaque, les scorpions se groupent sur lui et le reste s'écarte vers l'aval.",
+      "roles": "Les galères tiennent le port en travers, éperons en avant. L'amirale, les cogues et les chalands se tiennent derrière elles, hors de tout tir ; les chalands restent prêts pour un capitaine de l'assaut qui les demanderait. Les scorpions et les barques gardent leurs ordres propres.",
+      "bataille": {
+        "id": "rhaenyra-l-escadre",
+        "nom": "L'escadre",
+        "chef": "le capitaine des Nef amirale",
+        "membres": [
+          {
+            "id": "fl-amirale",
+            "nom": "Nef amirale"
+          },
+          {
+            "id": "fl-galeres",
+            "nom": "Galères de guerre"
+          },
+          {
+            "id": "fl-cogues",
+            "nom": "Cogues de transport"
+          },
+          {
+            "id": "fl-scorpions",
+            "nom": "Nefs à scorpions"
+          },
+          {
+            "id": "fl-chalands",
+            "nom": "Chalands de débarquement"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "fl-barques",
+            "nom": "Barques de reconnaissance"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "fl-scorpions",
+        "nom": "Nefs à scorpions",
+        "type": "nefs-a-scorpions",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 3589,
+          "y": 272,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole au grain",
+            "distance_m": 156,
+            "distance_texte": "150 m",
+            "direction": "au nord"
+          },
+          "texte": "Le port et ses hangars — 150 m au nord de : Le mole au grain"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3600,
+        "y": 300,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'amont",
+          "distance_m": 167,
+          "distance_texte": "150 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le port et ses hangars — 150 m au sud-est de : Le quai d'amont"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine. Les deux nefs à scorpions mouillent groupées à moins de 200 m du quai d'amont pour la couvrir, elle et l'assaut, contre un dragon.",
+      "condition": "Elles tirent sur tout dragon ennemi qui passe à 350 m. Elles ne tirent pas sur la ville. Même poste à chaque heure du tour.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "fl-barques",
+        "nom": "Barques de reconnaissance",
+        "type": "barques",
+        "categorie": "barques",
+        "commandant": "",
+        "position": {
+          "x": 2950,
+          "y": 200,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "nera-amont",
+            "nom": "La Néra en amont"
+          },
+          "repere": {
+            "nom": "Les cales du chantier",
+            "distance_m": 60,
+            "distance_texte": "60 m",
+            "direction": "au nord"
+          },
+          "texte": "La Néra en amont — 60 m au nord de : Les cales du chantier"
+        }
+      },
+      "verbe": {
+        "id": "surveiller-route",
+        "libelle": "Surveiller le fleuve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2950,
+        "y": 200,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "nera-amont",
+          "nom": "La Néra en amont"
+        },
+        "repere": {
+          "nom": "Les cales du chantier",
+          "distance_m": 60,
+          "distance_texte": "60 m",
+          "direction": "au nord"
+        },
+        "texte": "La Néra en amont — 60 m au nord de : Les cales du chantier"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine. Les barques guettent l'amont et regardent le mur du fleuve, pan par pan, pour dire lesquels sont tenus et lesquels sont vides. Elles guettent toute embarcation mise à l'eau sous le mur ou sous le Donjon.",
+      "condition": "Elles restent à plus de 350 m du Donjon Rouge et de toute batterie qui reparaîtrait. Même guet à chaque heure du tour.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "n-archers",
+        "nom": "Archers",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3130,
+          "y": 3160,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-royal",
+            "nom": "Le faubourg royal"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 149,
+            "distance_texte": "150 m",
+            "direction": "au nord"
+          },
+          "texte": "Le faubourg royal — 150 m au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "tirer-colonne",
+        "libelle": "Tirer sur une troupe",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3130,
+        "y": 3160,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-royal",
+          "nom": "Le faubourg royal"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 149,
+          "distance_texte": "150 m",
+          "direction": "au nord"
+        },
+        "texte": "Le faubourg royal — 150 m au nord de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la lettre de la reine : retenir et user la garnison de la porte des Dragons sans m'user. Les archers ont cessé de tirer depuis deux tours ; ils reprennent, à cent soixante pas, sur les archers du parapet, où l'échange nous a été favorable. Chaque archer qu'ils abattent là-haut est un homme de moins pour le Donjon Rouge.",
+      "condition": "Si nous perdons plus d'un homme sur dix dans l'heure : reculer à deux cent cinquante pas et rester en vue. À trois tours de flèches : aller se refaire au train, devant la Vieille Porte. Si une sortie vient : reculer derrière les sapeurs et tirer sur elle.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 9,
+      "unite": {
+        "id": "o-eclaireurs-1",
+        "nom": "Éclaireurs à cheval (2)",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "",
+        "position": {
+          "x": 700,
+          "y": 1700,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rose",
+            "nom": "Le faubourg de la Rose"
+          },
+          "repere": {
+            "nom": "La porte des Dieux",
+            "distance_m": 434,
+            "distance_texte": "450 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le faubourg de la Rose — 450 m au sud-ouest de : La porte des Dieux"
+        }
+      },
+      "verbe": {
+        "id": "surveiller-route",
+        "libelle": "Surveiller une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": -300,
+        "y": 1050,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-couchant",
+          "nom": "La plaine du couchant"
+        },
+        "repere": {
+          "nom": "La bergerie du Lion",
+          "id": "bergerie-lion",
+          "distance_m": 256,
+          "distance_texte": "250 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "La plaine du couchant — 250 m au nord-ouest de : La bergerie du Lion"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : la battue est faite, les deux portes sont vues fermées et intactes. Les éclaireurs (2) retournent garder les routes de la Croix-du-Lion et du Vieux-Gué, que rien ne sorte par là.",
+      "condition": "Cavalier, litière ou convoi sur la route : donner l'alerte aux lances (3) et le suivre. Ennemi en force : se replier vers le camp en donnant l'alerte. Dragon : se disperser.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

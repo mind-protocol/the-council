@@ -1,0 +1,379 @@
+{
+  "format": "wargame-port-real/vol@1",
+  "_lisez_moi": "ARBITRE SEUL. Le vol de reconnaissance tracé par un souverain, calculé par outils/vol.mjs sur la vérité du début du tour. « vus » : ce que le dragon voit, à quelle minute du vol, avec quelle qualité (grossier | estime | precis) — la table n’en reçoit que ce qui est déjà survolé. « tirs » : les batteries qui l’ont à portée ; le moteur les joue au départ du vol (« resultat ») — NE REJOUE AUCUN TIR : lance « node outils/vol.mjs appliquer », qui écrit blessures et place du dragon dans la vérité. « interrompu_a_la_minute » : le vol s’est arrêté là, rien de ce qui suit n’entre dans la vue du camp.",
+  "tour": 29,
+  "camp": "noirs",
+  "dragon": "fumee-des-mers",
+  "dragon_nom": "Fumée-des-Mers",
+  "cavalier": "Addam Velaryon",
+  "ordre": {
+    "points": [
+      [
+        4400,
+        3600
+      ],
+      [
+        700,
+        2900
+      ],
+      [
+        300,
+        2000
+      ],
+      [
+        300,
+        1300
+      ],
+      [
+        800,
+        600
+      ],
+      [
+        4400,
+        3600
+      ]
+    ],
+    "altitudes": [
+      "haut",
+      "haut",
+      "haut",
+      "haut",
+      "haut"
+    ]
+  },
+  "depart": {
+    "x": 4400,
+    "y": 3600,
+    "secteur": "plaine-nord"
+  },
+  "pose": {
+    "x": 4400,
+    "y": 3600,
+    "secteur": "plaine-nord",
+    "nom": "La plaine du nord"
+  },
+  "longueur_m": 11144,
+  "duree_min": 6.1,
+  "nuit": true,
+  "reglages": {
+    "vitesse_kmh": 110,
+    "vitesse_m_min": 1833,
+    "duree_max_min": 120,
+    "longueur_max_m": 220000,
+    "vue_m": 500,
+    "vue_precise_m": 150,
+    "portee_scorpions_m": 350,
+    "nuit": true,
+    "points_max": 12
+  },
+  "vole_bas": false,
+  "tirs": [],
+  "vus": [
+    {
+      "minute": 0.2,
+      "pion": "renfort-hda-2",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3676,
+      "y": 3869,
+      "observation": {
+        "id": "obs-renfort-hda-2",
+        "pion": "renfort-hda-2",
+        "pion_type": "hommes-d-armes",
+        "genre": "troupe",
+        "titre": "Hommes d'armes du renfort (2)",
+        "estimation": "Hommes d'armes — nombre incertain, de nuit — La plaine du nord",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3676,
+        "y": 3869,
+        "secteur": "plaine-nord",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.2
+      }
+    },
+    {
+      "minute": 0.4,
+      "pion": "fer-sapeurs",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3283,
+      "y": 3200,
+      "observation": {
+        "id": "obs-fer-sapeurs",
+        "pion": "fer-sapeurs",
+        "pion_type": "sapeurs",
+        "genre": "troupe",
+        "titre": "Sapeurs",
+        "estimation": "Sapeurs — nombre incertain, de nuit — Le faubourg royal",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3283,
+        "y": 3200,
+        "secteur": "faubourg-royal",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.4
+      }
+    },
+    {
+      "minute": 0.4,
+      "pion": "renfort-hda-1",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3208,
+      "y": 3600,
+      "observation": {
+        "id": "obs-renfort-hda-1",
+        "pion": "renfort-hda-1",
+        "pion_type": "hommes-d-armes",
+        "genre": "troupe",
+        "titre": "Hommes d'armes du renfort (1)",
+        "estimation": "Hommes d'armes — nombre incertain, de nuit — La plaine du nord",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3208,
+        "y": 3600,
+        "secteur": "plaine-nord",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.4
+      }
+    },
+    {
+      "minute": 0.6,
+      "pion": "drg-macons",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3250,
+      "y": 3000,
+      "observation": {
+        "id": "obs-drg-macons",
+        "pion": "drg-macons",
+        "pion_type": "macons",
+        "genre": "troupe",
+        "titre": "Maçons et charpentiers",
+        "estimation": "Maçons et charpentiers — nombre incertain, de nuit — La porte des Dragons",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3250,
+        "y": 3000,
+        "secteur": "porte-dragons",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.6
+      }
+    },
+    {
+      "minute": 1.2,
+      "pion": "renfort-hda-3",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 1750,
+      "y": 3450,
+      "observation": {
+        "id": "obs-renfort-hda-3",
+        "pion": "renfort-hda-3",
+        "pion_type": "hommes-d-armes",
+        "genre": "troupe",
+        "titre": "Hommes d'armes du renfort (3)",
+        "estimation": "Hommes d'armes — nombre incertain, de nuit — Les abords de la Vieille Porte",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 1750,
+        "y": 3450,
+        "secteur": "abords-vieille-porte",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1.2
+      }
+    },
+    {
+      "minute": 2.6,
+      "pion": "couchant-chev-1",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 568,
+      "y": 1650,
+      "observation": {
+        "id": "obs-couchant-chev-1",
+        "pion": "couchant-chev-1",
+        "pion_type": "chevaliers",
+        "genre": "troupe",
+        "titre": "Chevaliers et lances (1)",
+        "estimation": "Chevaliers et lances — nombre incertain, de nuit — La plaine du couchant",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 568,
+        "y": 1650,
+        "secteur": "plaine-couchant",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 2.6
+      }
+    },
+    {
+      "minute": 2.6,
+      "pion": "couchant-chev-2",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 473,
+      "y": 1650,
+      "observation": {
+        "id": "obs-couchant-chev-2",
+        "pion": "couchant-chev-2",
+        "pion_type": "chevaliers",
+        "genre": "troupe",
+        "titre": "Chevaliers et lances (2)",
+        "estimation": "Chevaliers et lances — nombre incertain, de nuit — La plaine du couchant",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 473,
+        "y": 1650,
+        "secteur": "plaine-couchant",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 2.6
+      }
+    },
+    {
+      "minute": 5.1,
+      "pion": "caraxes",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3969,
+      "y": 1863,
+      "observation": {
+        "id": "obs-caraxes",
+        "pion": "caraxes",
+        "pion_type": "dragon",
+        "genre": "dragon",
+        "titre": "Caraxès",
+        "estimation": "Dragon monté — La porte de Fer",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3969,
+        "y": 1863,
+        "secteur": "porte-fer",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 5.1
+      }
+    },
+    {
+      "minute": 5.1,
+      "pion": "drg-arbaletriers",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3000,
+      "y": 2750,
+      "observation": {
+        "id": "obs-drg-arbaletriers",
+        "pion": "drg-arbaletriers",
+        "pion_type": "arbaletriers",
+        "genre": "troupe",
+        "titre": "Arbalétriers",
+        "estimation": "Arbalétriers — nombre incertain, de nuit — La porte des Dragons",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3000,
+        "y": 2750,
+        "secteur": "porte-dragons",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 5.1
+      }
+    },
+    {
+      "minute": 5.1,
+      "pion": "drg-manteaux",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3250,
+      "y": 2750,
+      "observation": {
+        "id": "obs-drg-manteaux",
+        "pion": "drg-manteaux",
+        "pion_type": "manteaux-d-or",
+        "genre": "troupe",
+        "titre": "Manteaux d'or (Guet)",
+        "estimation": "Manteaux d'or (Guet) — nombre incertain, de nuit — La porte des Dragons",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3250,
+        "y": 2750,
+        "secteur": "porte-dragons",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 5.1
+      }
+    },
+    {
+      "minute": 5.1,
+      "pion": "drg-scorpions",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3250,
+      "y": 3000,
+      "observation": {
+        "id": "obs-drg-scorpions",
+        "pion": "drg-scorpions",
+        "pion_type": "batterie-de-scorpions",
+        "genre": "engin",
+        "titre": "Batterie de scorpions",
+        "estimation": "Batterie de scorpions — La porte des Dragons",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3250,
+        "y": 3000,
+        "secteur": "porte-dragons",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 5.1
+      }
+    }
+  ],
+  "interrompu_a_la_minute": null,
+  "resultat": {
+    "joue_le": "2026-12-08T18:52:50.699Z",
+    "fin": "pose",
+    "minute": 6.1,
+    "ou": {
+      "x": 4400,
+      "y": 3600,
+      "secteur": "plaine-nord",
+      "nom": "La plaine du nord"
+    },
+    "blessures": 0,
+    "dragon": {
+      "blessures": 0,
+      "taille": 2,
+      "endurance": 4,
+      "endurance_max": 4,
+      "feu": 2,
+      "etat": null,
+      "etat_cavalier": null
+    },
+    "lignes": [],
+    "des": [],
+    "changements": [],
+    "applique_le": null
+  },
+  "siege": "rhaenyra",
+  "monte": false,
+  "route": "exterieur-ouest",
+  "donne_le": "2026-12-08T18:52:50.632Z",
+  "lance_le": null
+}

@@ -1,0 +1,539 @@
+{
+ "_lisez_moi": "La composition des noirs pour la seconde partie, choisie et placée dans page/selection.html. Écrit par outils/selection-serveur.mjs à chaque changement. SECRET : ne se montre jamais à l'autre camp.",
+ "camp": "noirs",
+ "role": "attaquant",
+ "budget": 268,
+ "cout": 267,
+ "reste": 1,
+ "maj": "2026-12-08T16:40:01.422Z",
+ "par": "rhaenyra",
+ "achats": [
+  {
+   "atout": "porte-felee",
+   "choix": {
+    "porte": "La porte de Fer"
+   }
+  },
+  {
+   "atout": "poterne-oubliee"
+  },
+  {
+   "atout": "corbeaux-interceptes"
+  }
+ ],
+ "reserve_atouts": 29,
+ "batailles": [
+  {
+   "id": "rhaenyra-la-colonne-de-fer",
+   "nom": "La colonne de Fer",
+   "siege": "rhaenyra",
+   "chef": {
+    "nom": "le capitaine des Hommes d'armes",
+    "pion": "fer-hda-1"
+   },
+   "membres": [
+    "fer-hda-1",
+    "fer-hda-2",
+    "fer-merc",
+    "fer-arb",
+    "fer-jures",
+    "fer-sapeurs",
+    "fer-train-1",
+    "fer-train-2"
+   ]
+  },
+  {
+   "id": "rhaenyra-le-debarquement-du-port",
+   "nom": "Le débarquement du port",
+   "siege": "rhaenyra",
+   "chef": {
+    "nom": "le capitaine des Hommes d'armes",
+    "pion": "port-hda"
+   },
+   "membres": [
+    "port-hda",
+    "port-marins-1",
+    "port-marins-2",
+    "port-arb",
+    "port-coupe"
+   ]
+  },
+  {
+   "id": "rhaenyra-la-flotte",
+   "nom": "La flotte",
+   "siege": "rhaenyra",
+   "chef": {
+    "nom": "le capitaine des Escadre de nefs de guerre",
+    "pion": "flotte-escadre"
+   },
+   "membres": [
+    "flotte-escadre",
+    "flotte-galeres",
+    "flotte-scorpions"
+   ]
+  },
+  {
+   "id": "rhaenyra-la-garde-du-couchant",
+   "nom": "La garde du couchant",
+   "siege": "rhaenyra",
+   "chef": {
+    "nom": "le capitaine des Chevaliers et lances",
+    "pion": "couchant-chev-1"
+   },
+   "membres": [
+    "couchant-chev-1",
+    "couchant-chev-2",
+    "couchant-eclaireurs"
+   ]
+  }
+ ],
+ "unites": [
+  {
+   "id": "dragon-syrax",
+   "ref": "dragon:syrax",
+   "type": "dragon",
+   "famille": "dragons",
+   "nom": "Syrax",
+   "joueur": "rhaenyra",
+   "prix": 36,
+   "x": 4800,
+   "y": 3400,
+   "secteur": "plaine-nord",
+   "lieu": "La plaine du nord — 350 m au sud de : Les Trois-Ormes"
+  },
+  {
+   "id": "dragon-caraxes",
+   "ref": "dragon:caraxes",
+   "type": "dragon",
+   "famille": "dragons",
+   "nom": "Caraxès",
+   "joueur": "rhaenyra",
+   "prix": 36,
+   "x": 3100,
+   "y": 4900,
+   "secteur": "plaine-nord",
+   "lieu": "La plaine du nord — 250 m au sud-ouest de : La Haye-le-Roi"
+  },
+  {
+   "id": "dragon-fumee",
+   "ref": "dragon:fumee-des-mers",
+   "type": "dragon",
+   "famille": "dragons",
+   "nom": "Fumée-des-Mers",
+   "joueur": "rhaenyra",
+   "prix": 16,
+   "x": 4400,
+   "y": 3600,
+   "secteur": "plaine-nord",
+   "lieu": "La plaine du nord — 300 m au nord de : La métairie de la Saline"
+  },
+  {
+   "id": "messagers-1",
+   "ref": "messagers",
+   "type": "messagers",
+   "famille": "soutiens",
+   "nom": "Messagers montés",
+   "joueur": "rhaenyra",
+   "prix": 2
+  },
+  {
+   "id": "messagers-2",
+   "ref": "messagers",
+   "type": "messagers",
+   "famille": "soutiens",
+   "nom": "Messagers montés",
+   "joueur": "rhaenyra",
+   "prix": 2
+  },
+  {
+   "id": "fer-hda-1",
+   "ref": "hommes-d-armes",
+   "type": "hommes-d-armes",
+   "famille": "troupes",
+   "nom": "Hommes d'armes",
+   "joueur": "rhaenyra",
+   "effectif": 400,
+   "prix": 14,
+   "x": 4600,
+   "y": 2800,
+   "secteur": "plaine-nord",
+   "lieu": "La plaine du nord — 550 m au sud de : La métairie de la Saline"
+  },
+  {
+   "id": "fer-belier",
+   "ref": "belier",
+   "type": "belier",
+   "famille": "engins",
+   "nom": "Bélier",
+   "joueur": "rhaenyra",
+   "prix": 1,
+   "lieu": "avec : Hommes d'armes",
+   "attache_a": "fer-hda-1"
+  },
+  {
+   "id": "fer-mantelets",
+   "ref": "mantelets",
+   "type": "mantelets",
+   "famille": "engins",
+   "nom": "Mantelets",
+   "joueur": "rhaenyra",
+   "prix": 1,
+   "lieu": "avec : Hommes d'armes",
+   "attache_a": "fer-hda-1"
+  },
+  {
+   "id": "fer-capitaine",
+   "ref": "capitaine-de-renom",
+   "type": "capitaine-de-renom",
+   "famille": "soutiens",
+   "nom": "Capitaine de renom",
+   "joueur": "rhaenyra",
+   "prix": 4,
+   "lieu": "avec : Hommes d'armes",
+   "attache_a": "fer-hda-1"
+  },
+  {
+   "id": "fer-hda-2",
+   "ref": "hommes-d-armes",
+   "type": "hommes-d-armes",
+   "famille": "troupes",
+   "nom": "Hommes d'armes",
+   "joueur": "rhaenyra",
+   "effectif": 400,
+   "prix": 14,
+   "x": 4600,
+   "y": 3000,
+   "secteur": "plaine-nord",
+   "lieu": "La plaine du nord — 350 m au sud-est de : La métairie de la Saline"
+  },
+  {
+   "id": "fer-echelles-1",
+   "ref": "echelles",
+   "type": "echelles",
+   "famille": "engins",
+   "nom": "Échelles",
+   "joueur": "rhaenyra",
+   "prix": 1,
+   "lieu": "avec : Hommes d'armes",
+   "attache_a": "fer-hda-2"
+  },
+  {
+   "id": "fer-merc",
+   "ref": "mercenaires",
+   "type": "mercenaires",
+   "famille": "troupes",
+   "nom": "Mercenaires",
+   "joueur": "rhaenyra",
+   "effectif": 300,
+   "prix": 11,
+   "x": 4600,
+   "y": 3200,
+   "secteur": "plaine-nord",
+   "lieu": "La plaine du nord — 200 m au sud-est de : La métairie de la Saline"
+  },
+  {
+   "id": "fer-echelles-2",
+   "ref": "echelles",
+   "type": "echelles",
+   "famille": "engins",
+   "nom": "Échelles",
+   "joueur": "rhaenyra",
+   "prix": 1,
+   "lieu": "avec : Mercenaires",
+   "attache_a": "fer-merc"
+  },
+  {
+   "id": "fer-arb",
+   "ref": "arbaletriers",
+   "type": "arbaletriers",
+   "famille": "troupes",
+   "nom": "Arbalétriers",
+   "joueur": "rhaenyra",
+   "effectif": 200,
+   "prix": 8,
+   "x": 4400,
+   "y": 3200,
+   "secteur": "plaine-nord",
+   "lieu": "La plaine du nord — 100 m au sud de : La métairie de la Saline"
+  },
+  {
+   "id": "fer-jures",
+   "ref": "garde-juree",
+   "type": "garde-juree",
+   "famille": "troupes",
+   "nom": "Garde jurée",
+   "joueur": "rhaenyra",
+   "effectif": 100,
+   "prix": 7,
+   "x": 4400,
+   "y": 3400,
+   "secteur": "plaine-nord",
+   "lieu": "La plaine du nord — 100 m au nord de : La métairie de la Saline"
+  },
+  {
+   "id": "fer-sapeurs",
+   "ref": "sapeurs",
+   "type": "sapeurs",
+   "famille": "troupes",
+   "nom": "Sapeurs",
+   "joueur": "rhaenyra",
+   "effectif": 100,
+   "prix": 6,
+   "x": 4200,
+   "y": 3200,
+   "secteur": "plaine-nord",
+   "lieu": "La plaine du nord — 250 m au sud-ouest de : La métairie de la Saline"
+  },
+  {
+   "id": "fer-train-1",
+   "ref": "train",
+   "type": "train",
+   "famille": "troupes",
+   "nom": "Train de bagages",
+   "joueur": "rhaenyra",
+   "effectif": 60,
+   "prix": 3,
+   "x": 4200,
+   "y": 3400,
+   "secteur": "plaine-nord",
+   "lieu": "La plaine du nord — 250 m à l'ouest de : La métairie de la Saline"
+  },
+  {
+   "id": "fer-train-2",
+   "ref": "train",
+   "type": "train",
+   "famille": "troupes",
+   "nom": "Train de bagages",
+   "joueur": "rhaenyra",
+   "effectif": 60,
+   "prix": 3,
+   "x": 4000,
+   "y": 3400,
+   "secteur": "plaine-nord",
+   "lieu": "La plaine du nord — 450 m à l'ouest de : La métairie de la Saline"
+  },
+  {
+   "id": "septons-1",
+   "ref": "septons",
+   "type": "septons",
+   "famille": "soutiens",
+   "nom": "Septons et prêcheurs",
+   "joueur": "rhaenyra",
+   "effectif": 20,
+   "prix": 3,
+   "x": 4600,
+   "y": 3400,
+   "secteur": "plaine-nord",
+   "lieu": "La plaine du nord — 200 m au nord-est de : La métairie de la Saline"
+  },
+  {
+   "id": "flotte-escadre",
+   "ref": "escadre",
+   "type": "escadre",
+   "famille": "bateaux",
+   "nom": "Escadre de nefs de guerre",
+   "joueur": "rhaenyra",
+   "quantite": 10,
+   "unite": "nef",
+   "prix": 10,
+   "x": 5200,
+   "y": 200,
+   "secteur": "embouchure",
+   "lieu": "L'embouchure de la Néra — 700 m au sud-est de : Le quai aux poissons"
+  },
+  {
+   "id": "flotte-galeres",
+   "ref": "galeres",
+   "type": "galeres",
+   "famille": "bateaux",
+   "nom": "Galères de guerre",
+   "joueur": "rhaenyra",
+   "quantite": 6,
+   "unite": "nef",
+   "prix": 9,
+   "x": 5200,
+   "y": 400,
+   "secteur": "embouchure",
+   "lieu": "L'embouchure de la Néra — 600 m à l'est de : Le quai aux poissons"
+  },
+  {
+   "id": "flotte-scorpions",
+   "ref": "nefs-a-scorpions",
+   "type": "nefs-a-scorpions",
+   "famille": "bateaux",
+   "nom": "Nefs à scorpions",
+   "joueur": "rhaenyra",
+   "quantite": 2,
+   "unite": "nef",
+   "prix": 8,
+   "x": 5400,
+   "y": 200,
+   "secteur": "embouchure",
+   "lieu": "L'embouchure de la Néra — 850 m au sud-est de : Le quai aux poissons"
+  },
+  {
+   "id": "port-hda",
+   "ref": "hommes-d-armes",
+   "type": "hommes-d-armes",
+   "famille": "troupes",
+   "nom": "Hommes d'armes",
+   "joueur": "rhaenyra",
+   "effectif": 400,
+   "prix": 14,
+   "lieu": "à bord : Escadre de nefs de guerre",
+   "a_bord_de": "flotte-escadre"
+  },
+  {
+   "id": "port-belier",
+   "ref": "belier",
+   "type": "belier",
+   "famille": "engins",
+   "nom": "Bélier",
+   "joueur": "rhaenyra",
+   "prix": 1,
+   "lieu": "avec : Hommes d'armes",
+   "attache_a": "port-hda"
+  },
+  {
+   "id": "port-mantelets",
+   "ref": "mantelets",
+   "type": "mantelets",
+   "famille": "engins",
+   "nom": "Mantelets",
+   "joueur": "rhaenyra",
+   "prix": 1,
+   "lieu": "avec : Hommes d'armes",
+   "attache_a": "port-hda"
+  },
+  {
+   "id": "port-marins-1",
+   "ref": "marins-armes",
+   "type": "marins-armes",
+   "famille": "troupes",
+   "nom": "Marins armés",
+   "joueur": "rhaenyra",
+   "effectif": 300,
+   "prix": 11,
+   "lieu": "à bord : Escadre de nefs de guerre",
+   "a_bord_de": "flotte-escadre"
+  },
+  {
+   "id": "port-marins-2",
+   "ref": "marins-armes",
+   "type": "marins-armes",
+   "famille": "troupes",
+   "nom": "Marins armés",
+   "joueur": "rhaenyra",
+   "effectif": 300,
+   "prix": 11,
+   "lieu": "à bord : Escadre de nefs de guerre",
+   "a_bord_de": "flotte-escadre"
+  },
+  {
+   "id": "port-arb",
+   "ref": "arbaletriers",
+   "type": "arbaletriers",
+   "famille": "troupes",
+   "nom": "Arbalétriers",
+   "joueur": "rhaenyra",
+   "effectif": 200,
+   "prix": 8,
+   "lieu": "à bord : Escadre de nefs de guerre",
+   "a_bord_de": "flotte-escadre"
+  },
+  {
+   "id": "port-coupe",
+   "ref": "coupe-jarrets",
+   "type": "coupe-jarrets",
+   "famille": "troupes",
+   "nom": "Coupe-jarrets",
+   "joueur": "rhaenyra",
+   "effectif": 80,
+   "prix": 5,
+   "discret": true,
+   "lieu": "à bord : Galères de guerre",
+   "a_bord_de": "flotte-galeres"
+  },
+  {
+   "id": "couchant-chev-1",
+   "ref": "chevaliers",
+   "type": "chevaliers",
+   "famille": "troupes",
+   "nom": "Chevaliers et lances",
+   "joueur": "rhaenyra",
+   "effectif": 200,
+   "prix": 9,
+   "x": 200,
+   "y": 1600,
+   "secteur": "plaine-couchant",
+   "lieu": "La plaine du couchant — 700 m à l'est de : La futaie de la Crête"
+  },
+  {
+   "id": "couchant-chev-2",
+   "ref": "chevaliers",
+   "type": "chevaliers",
+   "famille": "troupes",
+   "nom": "Chevaliers et lances",
+   "joueur": "rhaenyra",
+   "effectif": 200,
+   "prix": 9,
+   "x": 200,
+   "y": 1800,
+   "secteur": "plaine-couchant",
+   "lieu": "La plaine du couchant — 600 m au sud-est de : La ferme des Rosiers"
+  },
+  {
+   "id": "couchant-eclaireurs",
+   "ref": "eclaireurs",
+   "type": "eclaireurs",
+   "famille": "troupes",
+   "nom": "Éclaireurs à cheval",
+   "joueur": "rhaenyra",
+   "effectif": 60,
+   "prix": 2,
+   "discret": true,
+   "x": 400,
+   "y": 1000,
+   "secteur": "plaine-couchant",
+   "lieu": "La plaine du couchant — 250 m au nord-ouest de : Le moulin du Gué"
+  },
+  {
+   "id": "n2-eclaireurs-avances-r1",
+   "ref": "eclaireurs-avances",
+   "type": "eclaireurs-avances",
+   "famille": "reco",
+   "nom": "Éclaireurs avancés",
+   "joueur": "rhaenyra",
+   "prix": 0,
+   "reco": "eclaireur",
+   "x": 4600,
+   "y": 2200,
+   "secteur": "faubourg-rosby",
+   "lieu": "Le faubourg de Rosby — 250 m au nord-est de : La porte de Fer"
+  },
+  {
+   "id": "n2-piquets-r2",
+   "ref": "piquets",
+   "type": "piquets",
+   "famille": "reco",
+   "nom": "Piquets",
+   "joueur": "rhaenyra",
+   "prix": 0,
+   "reco": "piquet",
+   "x": 4400,
+   "y": 3300,
+   "secteur": "plaine-nord",
+   "lieu": "La plaine du nord — La métairie de la Saline"
+  }
+ ],
+ "par_ia": true,
+ "plan_ia": "Frapper dès la première heure par deux axes vers le Donjon Rouge : la colonne de Fer descend de la plaine du nord sur le faubourg de Rosby et enfonce la porte de Fer (fêlée en secret) au bélier sous mantelets, puis monte la rue de Fer jusqu'au château ; la flotte, partie de l'embouchure, débarque au port et force la Gadoue pour fixer la garnison par le marché aux poissons et fermer le fleuve. La garde jurée passe par la poterne oubliée dès que la colonne est au pied du château, droit sur le roi. À l'ouest, les chevaliers et les éclaireurs tiennent le couchant, surveillent les portes du Lion et des Dieux et la route de Villevieille pour qu'aucune famille ne sorte ; Syrax et Fumée-des-Mers couvrent la colonne de Fer contre Vhagar, sans jamais brûler dans les murs.",
+ "scellee": true,
+ "scellee_le": "2026-12-08T16:39:18.991Z",
+ "scellee_par": "rhaenyra",
+ "reco_prete": true,
+ "consignes_prises": {
+  "eclaireur": "rien-vu",
+  "espion": "fausse-reponse"
+ }
+}

@@ -1,0 +1,641 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 37,
+  "phase": "assaut",
+  "moment": "Cinquième jour, troisième heure du jour — une heure",
+  "joueur": "capitaines_noirs",
+  "joueur_nom": "Les capitaines des Noirs",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T19:26:07.504Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "fer-merc",
+        "nom": "Mercenaires",
+        "type": "mercenaires",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3842,
+          "y": 1287,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 26,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "assaillir-porte",
+        "libelle": "Assaillir une porte",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3734,
+        "y": 1241,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 93,
+          "distance_texte": "90 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "Le Donjon Rouge — Voûte de la barbacane",
+        "chateau": "voute"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu au tour 36 : la Voûte est ouverte, entrer et chasser la garde de maison (~70 à la Voûte), puis prendre la Salle des assommoirs et la Tour côté barbacane. Le train vert du rempart est à prendre entier, gens vivants et coffres fermés : il porte peut-être le trésor.",
+      "condition": "Seconde heure : Voûte prise -> pousser à la Salle des assommoirs (3734,1266) et y saisir le train vert, puis la Tour côté barbacane (3676,1290). Qui se rend a la vie sauve, armes posées, prisonniers gardés. Ne pas passer la Herse, ni le Pont-levis de Maegor, ni la grande cour. Aucun feu, aucun pillage. Si l'assaut est repoussé : tenir l'entrée de la Voûte sans refluer à découvert et attendre les hommes d'armes (2). Si Vhagar se lève : à couvert dans la Voûte et la Salle des assommoirs.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "fer-arb",
+        "nom": "Arbalétriers (1)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3841,
+          "y": 1242,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 49,
+            "distance_texte": "50 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Donjon Rouge — 50 m au sud-est de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "couvrir",
+        "libelle": "Couvrir par le tir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3676,
+        "y": 1290,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 140,
+          "distance_texte": "150 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Le Donjon Rouge — Tour côté barbacane",
+        "chateau": "tour-barbacane"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : faire baisser la tête aux défenseurs de la Tour côté barbacane et de la Voûte pendant que les mercenaires entrent ; ensuite couvrir les sapeurs à la Herse depuis la barbacane prise.",
+      "condition": "Dès que la Voûte est à nous, entrer s'y poster (3734,1241) et tirer de là sur la Herse et le Second bout de parapet ; quand la Tour côté barbacane est prise, s'y poster. Ne passer ni la Herse ni la grande cour. Si Vhagar se lève : à couvert dans la Voûte. Si une sortie frappe les sapeurs : tirer sur elle.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "fer-sapeurs",
+        "nom": "Sapeurs",
+        "type": "sapeurs",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3733,
+          "y": 1196,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 121,
+            "distance_texte": "100 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Donjon Rouge — 100 m au sud-ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "saper",
+        "libelle": "Saper un mur ou une porte",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3674,
+        "y": 1241,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 148,
+          "distance_texte": "150 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Le Donjon Rouge — Herse",
+        "chateau": "herse"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès que la Voûte et la Salle des assommoirs sont à nous",
+      "but": "J'exécute l'ordre reçu : saper la Herse sous les mantelets, trois heures au même endroit, couverts par les arbalétriers depuis la barbacane prise, pour ouvrir la route des cours et de ser Otto.",
+      "condition": "Tant que la garde de maison tient la Voûte ou la Salle des assommoirs, rester à couvert dans l'entrée de la Voûte sous les mantelets, derrière les mercenaires, sans avancer vers la Herse. Si une sortie les frappe : se replier derrière les mercenaires avec les mantelets et reprendre dès qu'elle est repoussée. Si Vhagar se lève : à couvert dans la Voûte, d'abord.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "flotte-escadre",
+        "nom": "Escadre de nefs de guerre",
+        "type": "escadre",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 4850,
+          "y": -90,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole des marchands",
+            "distance_m": 670,
+            "distance_texte": "650 m",
+            "direction": "au sud-est"
+          },
+          "texte": "L'embouchure de la Néra — 650 m au sud-est de : Le mole des marchands"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4700,
+        "y": -30,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "embouchure",
+          "nom": "L'embouchure de la Néra"
+        },
+        "repere": {
+          "nom": "Le mole des marchands",
+          "distance_m": 509,
+          "distance_texte": "500 m",
+          "direction": "au sud-est"
+        },
+        "texte": "L'embouchure de la Néra — 500 m au sud-est de : Le mole des marchands"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu de la reine : le chenal devant le mole des marchands reste fermé, rien ne sort du port par l'eau. La réquisition unique est faite, il n'y en aura pas d'autre.",
+      "condition": "Si la flotte risque d'être détruite par un dragon, l'escadre se replie au large de l'embouchure et les galères tiennent tant qu'elles le peuvent.",
+      "suite": null,
+      "arret": "Le blocus ne se dégarnit jamais : galères et scorpions ne quittent pas la ligne. Aucun feu, aucun pillage, aucune descente à terre, rester à plus de 350 m de la porte de la Gadoue.",
+      "roles": "Galères en travers du chenal, prêtes à éperonner et prendre toute barque ou nef qui sort. Nefs à scorpions en batterie, elles tirent sur un dragon qui vole bas à portée. Escadre en réserve sur la ligne, derrière les galères.",
+      "bataille": {
+        "id": "rhaenyra-la-flotte",
+        "nom": "La flotte",
+        "chef": "le capitaine des Escadre de nefs de guerre",
+        "membres": [
+          {
+            "id": "flotte-escadre",
+            "nom": "Escadre de nefs de guerre"
+          },
+          {
+            "id": "flotte-galeres",
+            "nom": "Galères de guerre"
+          },
+          {
+            "id": "flotte-scorpions",
+            "nom": "Nefs à scorpions"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "couchant-chev-1",
+        "nom": "Chevaliers et lances (1)",
+        "type": "chevaliers",
+        "categorie": "cavalerie",
+        "commandant": "",
+        "position": {
+          "x": 568,
+          "y": 1650,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "La porte du Lion",
+            "distance_m": 573,
+            "distance_texte": "550 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "La plaine du couchant — 550 m au nord-ouest de : La porte du Lion"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": -57,
+        "y": 2318,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-couchant",
+          "nom": "La plaine du couchant"
+        },
+        "repere": {
+          "nom": "La ferme des Rosiers",
+          "id": "ferme-rosiers",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La plaine du couchant — La ferme des Rosiers"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la consigne d'imprévu de la reine : l'ost du roi est devant la porte du Lion en force, on ne s'y accroche pas. Tenir la ferme des Rosiers, hors d'atteinte, en gardant l'œil sur les portes du Lion et des Dieux et sur la route de l'ouest, sans combattre l'avant-garde.",
+      "condition": "",
+      "suite": null,
+      "arret": "Aucun combat contre l'ost du roi. Ne pas approcher les murs à moins de 450 m. Aucun mal aux fermiers des Rosiers, rien pris sans payer. Si Vhagar paraît : se disperser vers le bois de la Butte et s'y reformer. Si une litière ou un convoi sort par l'ouest sans l'escorte de l'avant-garde : le prendre vivant, c'est plus important que tout.",
+      "roles": "Chevaliers (2), frais, en première ligne face au sud et au sud-est, vedettes vers la porte des Dieux ; Chevaliers (1) en arrière, face au sud-ouest, prêts à couvrir le décrochage.",
+      "bataille": {
+        "id": "rhaenyra-la-garde-du-couchant",
+        "nom": "La garde du couchant",
+        "chef": "le capitaine des Chevaliers et lances",
+        "membres": [
+          {
+            "id": "couchant-chev-1",
+            "nom": "Chevaliers et lances (1)"
+          },
+          {
+            "id": "couchant-chev-2",
+            "nom": "Chevaliers et lances (2)"
+          },
+          {
+            "id": "couchant-eclaireurs",
+            "nom": "Éclaireurs à cheval"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "couchant-eclaireurs",
+        "nom": "Éclaireurs à cheval",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "",
+        "position": {
+          "x": -106,
+          "y": 882,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "La bergerie du Lion",
+            "id": "bergerie-lion",
+            "distance_m": 1,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La plaine du couchant — La bergerie du Lion"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": -1080,
+        "y": 708,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-couchant",
+          "nom": "La plaine du couchant"
+        },
+        "repere": {
+          "nom": "Vieux-Gué",
+          "id": "vieux-gue",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La plaine du couchant — Vieux-Gué"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre du tour 34 : reconnaître le Vieux-Gué et la Néra en amont, interroger passeurs et gens du fleuve (en payant) sur un passage royal, barques, chevaux tenus prêts, camp de nuit ou dragon posé ; garder en même temps l'avant-garde de l'ost à l'œil, à bonne distance.",
+      "condition": "Ne pas passer la Néra en force, ne jamais se laisser accrocher. Si un parti ennemi s'approche à moins de 800 m : se replier par la Croix-du-Lion (-1033, 1222) puis vers la ferme des Rosiers, en restant à l'ouest de l'avant-garde. Si traces fraîches de la famille royale : les suivre de loin et donner l'alerte.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "port-hda",
+        "nom": "Hommes d'armes (3)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3790,
+          "y": 1805,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rue-fer",
+            "nom": "La rue de Fer"
+          },
+          "repere": {
+            "nom": "La place du Petit-Septuaire",
+            "id": "petit-septuaire",
+            "distance_m": 59,
+            "distance_texte": "60 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "La rue de Fer — 60 m au sud-ouest de : La place du Petit-Septuaire"
+        }
+      },
+      "verbe": {
+        "id": "relever",
+        "libelle": "Relever une colonne",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3592,
+        "y": 1696,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-fer",
+          "nom": "La rue de Fer"
+        },
+        "repere": {
+          "nom": "La place du Puits-de-Fer",
+          "id": "puits-fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rue de Fer — La place du Puits-de-Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre du tour 35 : relever au Puits-de-Fer les hommes d'armes (2) de la colonne et tenir la place en ordre à leur place, pour qu'ils puissent partir à la barbacane. Aucune charge sur la barricade des Cuisines.",
+      "condition": "Si la deuxième heure trouve la place encore tenue par les hommes d'armes (2), se poster derrière eux à couvert jusqu'à leur départ ; si la place est vide, l'occuper aussitôt.",
+      "suite": null,
+      "arret": "Pas de charge sur la barricade des Cuisines ni vers le Crochet. Aucun pillage, aucun feu, aucun mal aux habitants ni à la foule. Si Vhagar paraît : tous à couvert des maisons. Si une personne de la famille royale passe à portée : la prendre vivante, cela passe avant tout.",
+      "roles": "Hommes d'armes (3) en tête sur la place, face au carrefour des Cuisines, derrière le couvert des maisons ; marins (2) sur le flanc côté Crochet ; arbalétriers (2) en retrait derrière eux, tirent sur toute troupe verte qui sort de la barricade des Cuisines vers la place, puis rechargent.",
+      "bataille": {
+        "id": "rhaenyra-le-debarquement-du-port",
+        "nom": "Le débarquement du port",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "port-hda",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "port-marins-2",
+            "nom": "Marins armés (2)"
+          },
+          {
+            "id": "port-arb",
+            "nom": "Arbalétriers (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "port-marins-1",
+            "nom": "Marins armés (1)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "port-marins-1",
+        "nom": "Marins armés (1)",
+        "type": "marins-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4369,
+          "y": 2188,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La fourche des Courtines",
+            "id": "fourche-courtines",
+            "distance_m": 207,
+            "distance_texte": "200 m",
+            "direction": "au nord"
+          },
+          "texte": "La porte de Fer — 200 m au nord de : La fourche des Courtines"
+        }
+      },
+      "verbe": {
+        "id": "requisitionner",
+        "libelle": "Réquisitionner les vivres",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3800,
+        "y": 1830,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-fer",
+          "nom": "La rue de Fer"
+        },
+        "repere": {
+          "nom": "La place du Petit-Septuaire",
+          "id": "petit-septuaire",
+          "distance_m": 35,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "La rue de Fer — La place du Petit-Septuaire"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre du tour 35 : deuxième réquisition de la journée dans la rue de Fer, par une demi-compagnie, payée sur la parole de la reine, sans violence, tout porté au train (2) à la porte de Fer. L'autre demi-compagnie ne quitte pas le rempart de la porte de Fer ni les scorpions pris.",
+      "condition": "Si la rue de Fer s'agite contre nous, la réquisition cesse aussitôt et la demi-compagnie rentre au rempart. Si l'ost du roi paraît devant la porte de Fer : tous les marins (1) au rempart, la réquisition attend. Pas deux réquisitions dans la même heure ; jamais à la porte de Fer ni au Puits-de-Rosby.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 9,
+      "unite": {
+        "id": "renfort-hda-2",
+        "nom": "Hommes d'armes du renfort (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 2500,
+          "y": 3600,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La ferme des Clos",
+            "id": "ferme-clos",
+            "distance_m": 575,
+            "distance_texte": "600 m",
+            "direction": "au sud"
+          },
+          "texte": "La plaine du nord — 600 m au sud de : La ferme des Clos"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2200,
+        "y": 4700,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La ferme des Clos",
+          "id": "ferme-clos",
+          "distance_m": 565,
+          "distance_texte": "550 m",
+          "direction": "au nord"
+        },
+        "texte": "La plaine du nord — 550 m au nord de : La ferme des Clos"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu au tour 36 : trouver l'ost du roi. La reconnaissance pousse au nord-ouest, par la ferme des Clos, pour voir la route du nord et l'entrée de la plaine du couchant. Il faut savoir par où il vient, sa force, ses bannières, s'il a un dragon.",
+      "condition": "Ne pas livrer combat. Si l'ost paraît en force : décrocher en ordre vers renfort-hda-1 puis, avec elle, vers le faubourg de Rosby et la porte de Fer, sans se laisser couper. Si seuls des cavaliers la tâtent : faire front en ligne, piques devant, et revenir au pas sur hda-1. Si rien n'est vu à la seconde heure, tenir à la ferme des Clos en guet face au nord et à l'ouest. Rien ne se prend aux fermes sans payer.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

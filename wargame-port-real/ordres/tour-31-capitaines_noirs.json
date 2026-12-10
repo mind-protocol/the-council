@@ -1,0 +1,356 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 31,
+  "phase": "assaut",
+  "moment": "Troisième jour, la nuit — première heure de la nuit — une heure",
+  "joueur": "capitaines_noirs",
+  "joueur_nom": "Les capitaines des Noirs",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-09T18:10:00.750Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "fl-amirale",
+        "nom": "Nef amirale",
+        "type": "nef-amirale",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 3700,
+          "y": 250,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole au grain",
+            "distance_m": 151,
+            "distance_texte": "150 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain"
+        }
+      },
+      "verbe": {
+        "id": "bloquer-rade",
+        "libelle": "Bloquer la rade",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3700,
+        "y": 250,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le mole au grain",
+          "distance_m": 151,
+          "distance_texte": "150 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de vive voix de la reine : la Néra et la baie restent fermées toute la nuit, rien ne sort de Port-Réal par l'eau. C'est de nuit qu'on tente une fuite : le blocus doit être le plus serré maintenant.",
+      "condition": "Les mêmes places toute la nuit, sauf pour prendre un fuyard ou rembarquer les nôtres.",
+      "suite": null,
+      "arret": "Aucun feu sur les quais ni sur la ville. Toute la flotte reste à plus de 350 m du Donjon Rouge (vers 3523,1067), des tours et de toute batterie. Si un dragon ennemi attaque, les scorpions se groupent sur lui et le reste s'écarte vers l'aval.",
+      "roles": "Les galères tiennent le port en travers, éperons en avant, vigies doublées et fanaux masqués, prêtes à s'allumer pour éclairer un fuyard. L'amirale, les cogues et les chalands se tiennent derrière elles, hors de tout tir ; les chalands restent prêts pour un capitaine de l'assaut qui les demanderait. Les scorpions et les barques gardent leurs ordres propres.",
+      "bataille": {
+        "id": "rhaenyra-l-escadre",
+        "nom": "L'escadre",
+        "chef": "le capitaine des Nef amirale",
+        "membres": [
+          {
+            "id": "fl-amirale",
+            "nom": "Nef amirale"
+          },
+          {
+            "id": "fl-galeres",
+            "nom": "Galères de guerre"
+          },
+          {
+            "id": "fl-cogues",
+            "nom": "Cogues de transport"
+          },
+          {
+            "id": "fl-scorpions",
+            "nom": "Nefs à scorpions"
+          },
+          {
+            "id": "fl-chalands",
+            "nom": "Chalands de débarquement"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "fl-barques",
+            "nom": "Barques de reconnaissance"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "fl-scorpions",
+        "nom": "Nefs à scorpions",
+        "type": "nefs-a-scorpions",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 3589,
+          "y": 272,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole au grain",
+            "distance_m": 156,
+            "distance_texte": "150 m",
+            "direction": "au nord"
+          },
+          "texte": "Le port et ses hangars — 150 m au nord de : Le mole au grain"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3600,
+        "y": 300,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'amont",
+          "distance_m": 167,
+          "distance_texte": "150 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le port et ses hangars — 150 m au sud-est de : Le quai d'amont"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine. Les deux nefs à scorpions mouillent groupées à moins de 200 m du quai d'amont pour la couvrir, elle et l'assaut, contre un dragon.",
+      "condition": "Elles tirent sur tout dragon ennemi qui passe à 350 m. Elles ne tirent pas sur la ville. Même poste toute la nuit.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "fl-barques",
+        "nom": "Barques de reconnaissance",
+        "type": "barques",
+        "categorie": "barques",
+        "commandant": "",
+        "position": {
+          "x": 3320,
+          "y": 280,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "nera-amont",
+            "nom": "La Néra en amont"
+          },
+          "repere": {
+            "nom": "Le quai d'amont",
+            "distance_m": 171,
+            "distance_texte": "150 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "La Néra en amont — 150 m au sud-ouest de : Le quai d'amont"
+        }
+      },
+      "verbe": {
+        "id": "surveiller-route",
+        "libelle": "Surveiller le fleuve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3320,
+        "y": 280,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "nera-amont",
+          "nom": "La Néra en amont"
+        },
+        "repere": {
+          "nom": "Le quai d'amont",
+          "distance_m": 171,
+          "distance_texte": "150 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "La Néra en amont — 150 m au sud-ouest de : Le quai d'amont"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine. Les barques restent devant la grève de la Gadoue, feux éteints, l'oreille tendue : elles guettent toute embarcation qu'on mettrait à l'eau sous le mur pendant la nuit, et préviennent aussitôt les galères.",
+      "condition": "Elles restent à plus de 350 m du Donjon Rouge et de toute batterie. Si on leur tire dessus, elles reculent vers les cales du chantier (2950,200) et y reprennent le guet. Même poste toute la nuit.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "n-eclaireurs",
+        "nom": "Éclaireurs à cheval (1)",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "",
+        "position": {
+          "x": 4652,
+          "y": 2280,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rosby",
+            "nom": "Le faubourg de Rosby"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 358,
+            "distance_texte": "350 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg de Rosby — 350 m au nord-est de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "surveiller-route",
+        "libelle": "Surveiller une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4600,
+        "y": 2150,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-rosby",
+          "nom": "Le faubourg de Rosby"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 225,
+          "distance_texte": "200 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le faubourg de Rosby — 200 m au nord-est de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la lettre de la reine du tour 14 : c'est la première heure de la nuit, celle où l'on a déjà tenté de faire sortir quelqu'un par la porte de Fer. Dans le noir, on ne voit plus la porte de trois cent cinquante pas. Les éclaireurs s'en approchent à deux cent vingt-cinq pas, toujours hors de portée du rempart, pour entendre le vantail et voir les torches, et donnent l'alerte aux chevaliers à la moindre sortie.",
+      "condition": "Ne jamais s'approcher à moins de deux cents pas du rempart ni entrer dans la ville. Si on leur tire dessus : reculer de cent pas et continuer de guetter. Si une troupe sort en force : se replier sur les chevaliers et la suivre de loin.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "o-chevaliers-1",
+        "nom": "Chevaliers et lances (2)",
+        "type": "chevaliers",
+        "categorie": "cavalerie",
+        "commandant": "",
+        "position": {
+          "x": 650,
+          "y": 1850,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rose",
+            "nom": "Le faubourg de la Rose"
+          },
+          "repere": {
+            "nom": "La porte des Dieux",
+            "distance_m": 430,
+            "distance_texte": "450 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le faubourg de la Rose — 450 m à l'ouest de : La porte des Dieux"
+        }
+      },
+      "verbe": {
+        "id": "couper-route",
+        "libelle": "Couper une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1100,
+        "y": 850,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-couchant",
+          "nom": "La plaine du couchant"
+        },
+        "repere": {
+          "nom": "Le moulin du Gué",
+          "id": "moulin-gue",
+          "distance_m": 492,
+          "distance_texte": "500 m",
+          "direction": "à l'est"
+        },
+        "texte": "La plaine du couchant — 500 m à l'est de : Le moulin du Gué"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la lettre du tour 19 : la nuit est tombée, et c'est de nuit qu'Otto tentera de faire sortir le roi par la porte du Roi. Les lances (2) descendent tout de suite sur la route de la rive, derrière les lances (3), pour doubler la garde. Si une litière sort, elles lui barreront la route du gué.",
+      "condition": "Sortie avec litière ou chariots : barrer la route du gué avec les lances (3), harceler, prévenir la reine, faire signe à Fumée-des-Mers ; prendre vivantes les personnes royales. Sortie en force sans litière : reculer en ordre vers l'ouest en harcelant, ne pas poursuivre loin de la route. Jamais à moins de 200 pas du mur. Dragon ennemi : se disperser à couvert. Aucun pillage.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

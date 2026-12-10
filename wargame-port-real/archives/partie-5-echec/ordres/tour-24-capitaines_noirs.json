@@ -1,0 +1,490 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 24,
+  "phase": "assaut",
+  "moment": "Quatrième jour, treizième heure du jour — accalmie de deux heures",
+  "joueur": "capitaines_noirs",
+  "joueur_nom": "Les capitaines des Noirs",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T18:30:18.291Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "fer-sapeurs",
+        "nom": "Sapeurs",
+        "type": "sapeurs",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4403,
+          "y": 2060,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 77,
+            "distance_texte": "80 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "La porte de Fer — 80 m au nord-ouest de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "requisitionner",
+        "libelle": "Réquisitionner les vivres",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4680,
+        "y": 2030,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-rosby",
+          "nom": "Le faubourg de Rosby"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 243,
+          "distance_texte": "250 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le faubourg de Rosby — 250 m à l'est de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu au tour 23 : une réquisition au faubourg de Rosby, et toutes les rations vont au train (2) à la porte de Fer. Les sapeurs sont revenus de Rosby sans rien rapporter, alors on recommence, une seule fois. La réquisition faite, ils se portent au faubourg royal (3283,3200) par l'extérieur des murs pour y faire la seconde, une seule fois, avant l'aube du 5e jour.",
+      "condition": "Une seule réquisition par quartier, pas d'autre quartier, rien à la porte de Fer. Ne prendre qu'aux greniers et aux marchands : aucun mal aux habitants, aucun pillage. Si la colère d'un de ces quartiers atteint 3, ne rien y prendre et revenir au train (2). Si une troupe ennemie paraît dans le quartier, ne rien tenter et se replier sur la porte de Fer. Si Vhagar paraît, se mettre à couvert dans les maisons.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "flotte-escadre",
+        "nom": "Escadre de nefs de guerre",
+        "type": "escadre",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 4850,
+          "y": -90,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole des marchands",
+            "distance_m": 670,
+            "distance_texte": "650 m",
+            "direction": "au sud-est"
+          },
+          "texte": "L'embouchure de la Néra — 650 m au sud-est de : Le mole des marchands"
+        }
+      },
+      "verbe": {
+        "id": "bloquer-rade",
+        "libelle": "Bloquer la rade",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4700,
+        "y": -30,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "embouchure",
+          "nom": "L'embouchure de la Néra"
+        },
+        "repere": {
+          "nom": "Le mole des marchands",
+          "distance_m": 509,
+          "distance_texte": "500 m",
+          "direction": "au sud-est"
+        },
+        "texte": "L'embouchure de la Néra — 500 m au sud-est de : Le mole des marchands"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu au tour 16 (le déchargement est fini) : tenir le blocus du chenal devant le mole des marchands, pour que rien ne sorte du port par l'eau, et couvrir la flotte contre un dragon.",
+      "condition": "Si l'escadre est écrasée par un dragon ou une flotte supérieure, elle se replie au large vers l'est en gardant les galères entre l'ennemi et la mer.",
+      "suite": null,
+      "arret": "Ne jamais dégarnir le blocus. Ne pas remonter au-delà du quai d'aval. Rester à plus de 350 m de la porte de la Gadoue. Aucun feu sur la ville, aucun pillage, aucun combat à terre.",
+      "roles": "Les galères (6) sont en travers du chenal à (4700,-30). Elles arraisonnent à l'éperon et à l'abordage, sans faire de mal aux personnes, toute nef ou barque qui sort. Les nefs à scorpions (2) sont avec elles et tirent sur Vhagar s'il passe bas à moins de 350 m. L'escadre (10 nefs) reste en réserve au large à (4850,-90), prête à fermer la ligne.",
+      "bataille": {
+        "id": "rhaenyra-la-flotte",
+        "nom": "La flotte",
+        "chef": "le capitaine des Escadre de nefs de guerre",
+        "membres": [
+          {
+            "id": "flotte-escadre",
+            "nom": "Escadre de nefs de guerre"
+          },
+          {
+            "id": "flotte-galeres",
+            "nom": "Galères de guerre"
+          },
+          {
+            "id": "flotte-scorpions",
+            "nom": "Nefs à scorpions"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "couchant-chev-1",
+        "nom": "Chevaliers et lances (1)",
+        "type": "chevaliers",
+        "categorie": "cavalerie",
+        "commandant": "",
+        "position": {
+          "x": 568,
+          "y": 1650,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "La porte du Lion",
+            "distance_m": 573,
+            "distance_texte": "550 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "La plaine du couchant — 550 m au nord-ouest de : La porte du Lion"
+        }
+      },
+      "verbe": {
+        "id": "couper-route",
+        "libelle": "Couper une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 568,
+        "y": 1650,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-couchant",
+          "nom": "La plaine du couchant"
+        },
+        "repere": {
+          "nom": "La porte du Lion",
+          "distance_m": 573,
+          "distance_texte": "550 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "La plaine du couchant — 550 m au nord-ouest de : La porte du Lion"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu de la reine (tour 7) : fermer les routes de l'ouest (portes du Lion et des Dieux, routes de la Rose, de la Croix-du-Lion et du Vieux-Gué) et surveiller la porte du Roi et la Néra en amont, pour qu'aucune litière, convoi, cavalier ou barque n'en sorte sans être arrêté.",
+      "condition": "",
+      "suite": null,
+      "arret": "Jamais à moins de 450 m des murs ; n'assaillir aucune porte ; ne pas entrer dans la ville ; aucun feu ni pillage. Troupe ennemie plus forte : repli vers la futaie de la Crête (-470,1700) en gardant le contact par les éclaireurs. Dragon ennemi au-dessus : se disperser dans les bois et prévenir la reine.",
+      "roles": "couchant-chev-1 coupe la route à (568,1650), à plus de 450 m des murs. couchant-chev-2 en réserve de poursuite à (473,1650), prêt à fondre sur tout ce qui sort. couchant-eclaireurs à (1250,550), surveillent la porte du Roi, la rive de la Néra vers le Vieux-Gué et, de loin, la porte du Lion ; ils donnent l'alerte sur-le-champ.",
+      "bataille": {
+        "id": "rhaenyra-la-garde-du-couchant",
+        "nom": "La garde du couchant",
+        "chef": "le capitaine des Chevaliers et lances",
+        "membres": [
+          {
+            "id": "couchant-chev-1",
+            "nom": "Chevaliers et lances (1)"
+          },
+          {
+            "id": "couchant-chev-2",
+            "nom": "Chevaliers et lances (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "couchant-eclaireurs",
+            "nom": "Éclaireurs à cheval"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "port-marins-1",
+        "nom": "Marins armés (1)",
+        "type": "marins-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4317,
+          "y": 2094,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La fourche des Courtines",
+            "id": "fourche-courtines",
+            "distance_m": 116,
+            "distance_texte": "100 m",
+            "direction": "au nord"
+          },
+          "texte": "La porte de Fer — 100 m au nord de : La fourche des Courtines"
+        }
+      },
+      "verbe": {
+        "id": "requisitionner",
+        "libelle": "Réquisitionner les vivres",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4640,
+        "y": 1000,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "quai-royal",
+          "nom": "Le quai royal"
+        },
+        "repere": {
+          "nom": "Le quai royal",
+          "distance_m": 167,
+          "distance_texte": "150 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le quai royal — 150 m au sud-est de : Le quai royal"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine reçu au tour 23 : une seule réquisition au quai royal, que nous tenons et qui est calme, avant l'aube du 5e jour, pour nourrir la colonne ; rapporter ces rations et ce qui reste des vivres débarqués par la flotte au train (2) de la colonne.",
+      "condition": "Une seule réquisition, sans pillage ni mal aux habitants, rien d'autre que le quai royal. Si l'ennemi menace la porte de Fer ou si le quai n'est plus à nous, la demi-compagnie rentre aussitôt sur le rempart de la porte de Fer, réquisition faite ou non.",
+      "suite": null,
+      "arret": "",
+      "roles": "Une demi-compagnie au plus (150 marins) va au quai royal requérir et porter les vivres ; l'autre moitié et les flèches restent sur le rempart de la porte de Fer, près des scorpions pris, et ne la quittent pas.",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "renfort-hda-1",
+        "nom": "Hommes d'armes du renfort (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3208,
+          "y": 3600,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La Grange-aux-Dîmes",
+            "id": "grange-dimes",
+            "distance_m": 540,
+            "distance_texte": "550 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "La plaine du nord — 550 m au sud-ouest de : La Grange-aux-Dîmes"
+        }
+      },
+      "verbe": {
+        "id": "couper-route",
+        "libelle": "Couper une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3150,
+        "y": 3620,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La Grange-aux-Dîmes",
+          "id": "grange-dimes",
+          "distance_m": 582,
+          "distance_texte": "600 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "La plaine du nord — 600 m au sud-ouest de : La Grange-aux-Dîmes"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine : fermer la route qui sort de la porte des Dragons, à 600 m du mur, hors de portée des scorpions. Nul ne passe vers le nord ; toute personne de la famille royale est prise vivante et sans mal.",
+      "condition": "Tenir quoi qu'il arrive, de jour comme de nuit, guetteurs postés à 450 m de la porte (jamais plus près de 400 pas). Si une litière, un convoi ou des cavaliers sortent : barrer la route et les prendre, avec honneur. Si la garnison sort en force : ne pas se laisser accrocher, reculer avec hda-2 vers la ferme des Clos et tenir la route. Si Vhagar paraît : se disperser dans les fermes et reformer la ligne après son passage. Aucun feu, aucun pillage, aucune réquisition.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "renfort-hda-2",
+        "nom": "Hommes d'armes du renfort (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3323,
+          "y": 3600,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La Grange-aux-Dîmes",
+            "id": "grange-dimes",
+            "distance_m": 444,
+            "distance_texte": "450 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "La plaine du nord — 450 m au sud-ouest de : La Grange-aux-Dîmes"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "Placer une réserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3000,
+        "y": 3700,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "Hauteborne",
+          "id": "hauteborne",
+          "distance_m": 679,
+          "distance_texte": "700 m",
+          "direction": "au sud"
+        },
+        "texte": "La plaine du nord — 700 m au sud de : Hauteborne"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine : réserve de la ligne nord, en arrière et à l'ouest de hda-1, pour tomber sur tout convoi qui tenterait de filer par les chemins entre les deux portes et soutenir hda-1 ou hda-3.",
+      "condition": "Ne jamais approcher à moins de 400 pas du mur. Si un convoi ou une litière sort par l'une des deux portes, se porter en travers de sa route et le prendre. Si la garnison sort en force : reculer vers la ferme des Clos avec hda-1. Si Vhagar paraît : se disperser dans les fermes, reformer ensuite.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "renfort-hda-3",
+        "nom": "Hommes d'armes du renfort (3)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3144,
+          "y": 3420,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-royal",
+            "nom": "Le faubourg royal"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 408,
+            "distance_texte": "400 m",
+            "direction": "au nord"
+          },
+          "texte": "Le faubourg royal — 400 m au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "couper-route",
+        "libelle": "Couper une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1750,
+        "y": 3400,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La ferme du Puits-Blanc",
+          "id": "ferme-puits-blanc",
+          "distance_m": 285,
+          "distance_texte": "300 m",
+          "direction": "au sud"
+        },
+        "texte": "La plaine du nord — 300 m au sud de : La ferme du Puits-Blanc"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine : quitter les abords de la porte des Dragons (trop près du mur) et fermer la route qui sort de la Vieille Porte, à 600 m du mur, vers le nord et l'ouest.",
+      "condition": "En route, rester à plus de 600 m du mur. Une fois en place, tenir de jour comme de nuit, guetteurs à 450 m de la Vieille Porte. Si une litière, un convoi ou des cavaliers sortent : barrer et prendre, personnes gardées avec honneur. Si la garnison sort en force : reculer vers la ferme du Puits-Blanc puis la ferme des Clos sans se laisser accrocher. Si Vhagar paraît : se disperser dans les fermes et les bois, reformer après. Aucun feu, aucun pillage, aucune réquisition.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

@@ -27,6 +27,7 @@ async function prendreSiege(id) {
   if (!c?.ouverte || !c.sieges?.[id]) return;      // partie commencée, ou siège inconnu : la suite le dira
   if (c.a_faire || c.sieges[id].tenu_par === 'ia') await lire(`/api/siege-choisi?joueur=${encodeURIComponent(id)}`, { method: 'POST' });
 }
+let reglerAuSiege = async () => {};
 async function accueil(e) {
   console.error(e);
   $('selection').hidden = true; $('accueil').hidden = false;
@@ -40,10 +41,70 @@ async function accueil(e) {
     const a = ev.target.closest('a[data-prendre]');
     if (!a) return;
     ev.preventDefault();
-    try { await prendreSiege(a.dataset.prendre); location.href = a.href; }
+    try { await prendreSiege(a.dataset.prendre); await reglerAuSiege(a.dataset.prendre); location.href = a.href; }
     catch (err) { $('manque').hidden = false; $('manque').textContent = err.message; }
   };
+  // LES RÉGLAGES DE LA PARTIE, dès cet écran. La taille s'enregistre tout de suite (elle vaut pour les deux camps) ; la
+  // difficulté part avec le siège qu'on prend, puisqu'elle vaut pour le camp d'en face. Le spectateur n'a pas de camp d'en face.
+  const g = await lire('/api/selection/reglages').catch(() => null);
+  const T = $('accueil-taille'), D = $('accueil-difficulte'), note = $('reglages-accueil-note');
+  const spectateur = !!c?.choix?.spectateur;
+  if (g && c?.ouverte) {
+    $('reglages-accueil').hidden = false;
+    T.value = g.taille; D.value = spectateur ? 'normale' : g.difficulte || 'normale';
+    T.disabled = !g.modifiable; D.disabled = !g.modifiable || spectateur;
+    note.textContent = g.raison || (spectateur ? 'Spectateur : la difficulté ne joue pas, les deux camps sont à l’IA. Changer la taille fait refaire les armées.'
+      : 'La taille vaut pour les deux camps. La difficulté vaut pour le camp d’en face du siège que vous prenez ; elle ne joue pas pour un spectateur.');
+    T.onchange = async () => {
+      T.disabled = true;
+      try { await lire('/api/selection/reglages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ taille: T.value }) }); note.textContent = 'Taille enregistrée.'; }
+      catch (err) { note.textContent = err.message || 'Réglage refusé.'; }
+      T.disabled = false;
+    };
+  }
+  reglerAuSiege = async (id) => {
+    if (!g || !g.modifiable || $('reglages-accueil').hidden) return;
+    try { await lire(`/api/selection/reglages?joueur=${encodeURIComponent(id)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ taille: T.value, difficulte: D.value }) }); }
+    catch (err) { console.error(err); }      // refusé (l'autre camp est tenu par un joueur…) : l'écran de composition le dira
+  };
+  // LE SPECTATEUR : personne ne joue. Le choix fait, cet écran suit la préparation des deux IA, puis passe à la tribune.
+  if (spectateur) return tribune();
+  if (siege === 'arbitre' && c && !c.ouverte) { location.replace('/?joueur=arbitre'); return; }
+  $('spectateur').hidden = !c?.a_faire;
+  $('spectateur').onclick = async () => {
+    $('spectateur').disabled = true;
+    try {
+      if (g?.modifiable) await lire('/api/selection/reglages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ taille: T.value, difficulte: 'normale' }) }).catch(() => null);
+      D.value = 'normale'; D.disabled = true;
+      await lire('/api/siege-choisi?joueur=spectateur', { method: 'POST' }); tribune();
+    }
+    catch (err) { $('spectateur').disabled = false; $('manque').hidden = false; $('manque').textContent = err.message; }
+  };
   if (siege || !Object.keys(s).length) { $('manque').hidden = false; $('manque').textContent = e.message; }
+}
+// L'attente du spectateur : /api/composition ne dit que des étapes, jamais rien d'une armée.
+function tribune() {
+  $('liste-sieges').hidden = true; $('spectateur').hidden = true; $('manque').hidden = true; $('question-siege').hidden = true;
+  const z = $('tribune-attente'); z.hidden = false;
+  const depuis = Date.now(), ETAPES = { pieces: 'les éclaireurs partent', prises: 'chaque camp trie ce qu’il a pris', redeploiement: 'les rapports sont rendus : chaque camp redéploie', close: 'la reconnaissance est finie' };
+  const ligne = (etat, texte) => `<li class="${etat}">${esc(texte)}</li>`;
+  const voir = async () => {
+    let e = null;
+    try { e = await lire('/api/composition'); } catch { /* la table redémarre peut-être : on réessaie */ }
+    if (e && !e.ouverte) { z.innerHTML = '<p class="actif">La partie est installée : en tribune…</p>'; location.replace('/?joueur=arbitre'); return; }
+    if (e) {
+      const camps = Object.entries(e.camps || {}), r = e.reconnaissance, lignes = [];
+      for (const [camp, x] of camps) lignes.push(ligne(x.scellee ? 'fait' : x.en_cours ? 'en-cours' : 'attente',
+        `Les ${camp} (${x.nom}) : ${x.scellee ? 'armée composée, placée et scellée' : x.en_cours ? 'l’IA compose et place son armée…' : x.attend_le_lanceur ? 'les IA sont coupées (lanceur.json)' : 'en attente'}`));
+      lignes.push(ligne(!e.toutes_scellees ? 'attente' : r?.etape === 'close' ? 'fait' : 'en-cours',
+        `Les éclaireurs : ${!e.toutes_scellees || !r ? 'après les deux armées' : ETAPES[r.etape] || r.etape}${r ? camps.map(([camp]) => r.camps?.[camp]?.en_cours ? ` — les ${camp} : ${r.camps[camp].en_cours}` : r.camps?.[camp]?.pret ? ` — les ${camp} sont prêts` : '').join('') : ''}`));
+      lignes.push(ligne(e.installation?.erreur ? 'erreur' : 'attente', e.installation?.erreur ? `L’installation a échoué : ${e.installation.erreur}` : 'La partie s’installe, puis la tribune s’ouvre'));
+      const min = Math.floor((Date.now() - depuis) / 60000);
+      z.innerHTML = `<h2>Vous êtes spectateur</h2><p>Les deux camps sont à l’IA. Comptez une dizaine de minutes de préparation ; cette page passe seule à la tribune.</p><ol>${lignes.join('')}</ol><p class="depuis">${min ? `Depuis ${min} min sur cette page.` : ''}</p>`;
+    }
+    setTimeout(voir, 3000);
+  };
+  voir();
 }
 (siege ? prendreSiege(siege) : Promise.resolve()).then(demarrer).catch(accueil);
 
@@ -77,6 +138,24 @@ async function demarrer() {
   // ------------------------------------------------------------------ bandeau
   $('siege').innerHTML = `<span class="pastille" style="--c:${esc(d.siege.couleur)}"></span><span><strong>${esc(d.siege.nom)}</strong> <small>· camp des ${esc(d.camp)}, ${d.role === 'defenseur' ? 'défenseur' : 'attaquant'}</small></span>`;
   $('budget-total').textContent = d.budget;
+  // Les réglages de la partie : taille (les deux camps) et difficulté (le camp d'en face). Un changement refait le compte du
+  // budget côté serveur ; la page se recharge pour le reprendre partout.
+  if (d.reglages) {
+    const g = d.reglages, T = $('reglage-taille'), D = $('reglage-difficulte');
+    $('reglages-partie').hidden = false;
+    T.value = g.taille; D.value = g.pour === d.camp ? g.difficulte : 'normale';
+    T.disabled = !g.modifiable; D.disabled = !g.modifiable || !g.difficulte_reglable || g.difficulte_des_autres;
+    const base = d.budget_de_base != null ? ` Sans réglage, votre camp a ${d.budget_de_base} points.` : '';
+    T.title = (g.raison || 'Petite : 30 % de points en moins pour les deux camps. Grande : 30 % en plus.') + base;
+    D.title = g.raison || (g.difficulte_des_autres ? 'L’autre camp a réglé la difficulté.' : !g.difficulte_reglable ? 'La difficulté ne se règle que contre un camp tenu par l’IA.' : 'Facile : le camp d’en face a 30 % de points en moins. Difficile : 30 % en plus. Vos points ne changent pas.');
+    const regler = async (corps) => {
+      T.disabled = D.disabled = true;
+      try { await lire(`/api/selection/reglages?joueur=${encodeURIComponent(siege)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) }); location.reload(); }
+      catch (e) { alert(e.message || 'Réglage refusé.'); location.reload(); }
+    };
+    T.addEventListener('change', () => regler({ taille: T.value }));
+    D.addEventListener('change', () => regler({ difficulte: D.value }));
+  }
   $('legende-zone').innerHTML = `<strong>Votre zone : ${esc(zones.zone.nom)}</strong>${esc(zones.zone.description)} Bateaux sur l'eau, troupes à terre.`;
 
   // ------------------------------------------------------------------ la carte

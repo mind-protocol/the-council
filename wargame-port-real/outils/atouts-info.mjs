@@ -64,17 +64,24 @@ function distanceAuMur(x, y, mur) {
  *   carte    donnees/secteurs.json
  * Un pion déjà livré par le même atout (secret.livres) ne ressort que s'il n'y en a plus d'autre.
  */
-export function renseignements(registre, verite, carte, types, { tour = 1 } = {}) {
+export function renseignements(registre, verite, carte, types, { tour = 1, postes = [] } = {}) {
   const famille = {};
   for (const [f, liste] of Object.entries(types || {})) if (!f.startsWith('_')) for (const id of Object.keys(liste)) famille[id] = f;
   const dedans = new Set(carte.secteurs.filter((s) => s.dedans).map((s) => s.id));
   const candidat = (p, camp) => p.camp === AUTRE[camp] && !horsJeu(p) && !p.a_bord_de && !['personnes', 'reseaux'].includes(famille[p.type]);
   const res = { livres: [], muets: [], a_eteindre: [] };
+  // UN DRAGON, OU LE POSTE D'UN CHEF (le pion d'où un souverain commande : `postes`), n'est livré qu'AU QUARTIER PRÈS :
+  // les espions savent qu'il est là, pas à quel mètre. Sans cela le tirage donnait la personne du chef ennemi, que la
+  // règle écarte exprès (les personnes ne sortent pas du tirage).
+  const flou = (p) => famille[p.type] === 'dragons' || postes.includes(p.id);
+  const fiche = (p) => (flou(p) ? { pion: p.id, nom: p.nom, secteur: p.secteur, effectif: null, x: null, y: null, flou: true }
+    : { pion: p.id, nom: p.nom, secteur: p.secteur, effectif: p.effectif ?? p.nefs ?? p.engins ?? null, x: p.x, y: p.y });
+  res.fiche = fiche;
   const tirer = (e, liste, raison) => {
     if (!liste.length) { res.muets.push({ entree: e.id, camp: e.camp, raison: 'aucun pion adverse à livrer ce tour' }); return; }
     const deja = new Set(e.secret?.livres || []), neufs = liste.filter((p) => !deja.has(p.id));
     const p = choisir((neufs.length ? neufs : liste).slice().sort((a, b) => a.id.localeCompare(b.id)), e.secret?.graine || e.id, 'tour', tour);
-    res.livres.push({ atout: e.atout, entree: e.id, camp: e.camp, pion: p.id, nom: p.nom, secteur: p.secteur, effectif: p.effectif ?? p.nefs ?? p.engins ?? null, x: p.x, y: p.y, raison });
+    res.livres.push({ atout: e.atout, entree: e.id, camp: e.camp, ...fiche(p), raison });
   };
   for (const e of actifs(registre, 'espions-dans-la-place', tour)) {
     const secteur = e.choix?.secteur;
@@ -83,6 +90,7 @@ export function renseignements(registre, verite, carte, types, { tour = 1 } = {}
   }
   for (const e of actifs(registre, 'larys-a-l-oeuvre', tour)) {
     const larys = verite.pions.find((p) => /larys/i.test(p.id) || /Larys/.test(p.nom || ''));
+    if (!larys && (verite.sortis || []).some((p) => /larys/i.test(p.id) || /Larys/.test(p.nom || ''))) { res.a_eteindre.push({ entree: e.id, raison: 'lord Larys a quitté la carte' }); continue; }
     if (larys && (horsJeu(larys) || /pris|captif|otage|détenu/.test(`${larys.posture || ''} ${larys.etat || ''}`) || (larys.secteur && !dedans.has(larys.secteur)))) {
       res.a_eteindre.push({ entree: e.id, raison: 'lord Larys est pris, tué ou sorti de la ville' }); continue;
     }
@@ -97,7 +105,7 @@ export function poserRetouches(vision, livres, tour) {
   let n = 0;
   for (const l of livres) {
     if (vision.retouches.some((r) => r.camp === l.camp && r.pion === l.pion && r.source === l.entree && r.jusqu_au_tour === tour)) continue;
-    vision.retouches.push({ camp: l.camp, pion: l.pion, voir: 'oui', jusqu_au_tour: tour, source: l.entree, raison: `${l.raison} — tour ${tour}` });
+    vision.retouches.push({ camp: l.camp, pion: l.pion, voir: l.flou ? 'quartier' : 'oui', jusqu_au_tour: tour, source: l.entree, raison: `${l.raison} — tour ${tour}${l.flou ? ' (au quartier près)' : ''}` });
     n++;
   }
   return n;
@@ -216,7 +224,7 @@ export function leurresEventes(registre, verite, { tour = 1, portee = 250 } = {}
  * (les vues se calculent avant que le tour n'avance) : on prépare N+1. Sinon (mise en place) on prépare N.
  * Rend les lignes du compte rendu POUR L'ARBITRE SEUL, ou null s'il n'y a pas de registre.
  */
-export function gesteDuTour(racine, { essai = false, nuit = null, tour: tourVoulu = null } = {}) {
+export function gesteDuTour(racine, { essai = false, nuit = null, tour: tourVoulu = null, reglagesDefaut = null } = {}) {
   const lire = (rel) => JSON.parse(fs.readFileSync(path.join(racine, rel), 'utf8'));
   const lireOuNul = (rel) => { try { return lire(rel); } catch { return null; } };
   const ecrire = (rel, o) => { if (!essai) fs.writeFileSync(path.join(racine, rel), JSON.stringify(o, null, 2) + '\n'); };
@@ -237,16 +245,16 @@ export function gesteDuTour(racine, { essai = false, nuit = null, tour: tourVoul
   const entree = (id) => registre.atouts.find((x) => x.id === id);
 
   // espions, Larys
-  const r = renseignements(registre, verite, carte, types, { tour });
+  const r = renseignements(registre, verite, carte, types, { tour, postes: Object.values(partie.sieges || {}).map((s) => s.chef?.pion).filter(Boolean) });
   for (const l of r.livres) {
     const e = entree(l.entree); e.secret ??= {}; e.secret.tires ??= {};
     const deja = e.secret.tires[tour], p = deja && deja !== l.pion ? verite.pions.find((x) => x.id === deja) : null;
-    if (p) Object.assign(l, { pion: p.id, nom: p.nom, secteur: p.secteur, effectif: p.effectif ?? p.nefs ?? p.engins ?? null, x: p.x, y: p.y });      // déjà tiré ce tour : on garde le même
+    if (p) { delete l.flou; Object.assign(l, r.fiche(p)); }      // déjà tiré ce tour : on garde le même
     e.secret.tires[tour] = l.pion;
     e.secret.livres = [...new Set([...(e.secret.livres || []), l.pion])];
   }
   const poses = poserRetouches(vision, r.livres, tour);
-  for (const l of r.livres) L.push(`- ${l.raison} → ${l.camp} : ${l.nom} [${l.pion}], ${l.secteur}${l.effectif != null ? `, ${l.effectif}` : ''} — dans leur vue jusqu'au tour ${tour}`);
+  for (const l of r.livres) L.push(`- ${l.raison} → ${l.camp} : ${l.nom} [${l.pion}], ${l.secteur}${l.effectif != null ? `, ${l.effectif}` : ''}${l.flou ? ' (dragon ou poste de chef : au quartier près seulement)' : ''} — dans leur vue jusqu'au tour ${tour}`);
   for (const m of r.muets) L.push(`- ${m.entree} : ${m.raison}`);
   for (const x of r.a_eteindre) eteindre(entree(x.entree), x.raison);
 
@@ -261,6 +269,10 @@ export function gesteDuTour(racine, { essai = false, nuit = null, tour: tourVoul
     else if (e.secret.nuit_vue) eteindre(e, 'la première nuit est passée, l\'aube est là');
   }
   const f = facteursVue(registre, { tour: prochain, nuit: NUIT });      // la vue qu'on calcule est celle du tour qui s'ouvre
+  // Au tout premier calcul d'une partie, etat/vision.json n'a pas encore de « reglages » (outils/vues.mjs ne les y écrit
+  // qu'à la fin) : on part alors de ceux que vues.mjs nous passe. Sans cela la brume et la nuit sans lune ne jouaient pas
+  // dans la première vue, celle sur laquelle les joueurs écrivent leurs ordres du tour 1.
+  if (!vision.reglages && reglagesDefaut) vision.reglages = { ...reglagesDefaut };
   if (vision.reglages) { vision.reglages_base ??= { ...vision.reglages }; delete vision.reglages_base.navires_visibles_m; vision.reglages = reglagesPour(vision.reglages_base, f); }
   for (const t of f.raisons) L.push(`- ciel : ${t}`);
 

@@ -1,7 +1,9 @@
-# Tour 09 — aux Verts (huitième heure de la nuit, premier jour)
+Deuxième jour, septième heure.
 
-**Vhagar** est parti sur votre ordre vers le trébuchet des baraques du gué. Le prince Aemond a trouvé deux dragons ennemis en l'air au-dessus de l'armée de la reine. Comme vous l'aviez prescrit, il n'a pas cherché le combat : il est rentré se poser à la Fosse aux Dragons sans avoir brûlé. Le trébuchet est intact.
+De la courtine sud, on voit l'ennemi distribuer du grain aux habitants de la Gadoue : la colère du quartier contre lui retombe un peu, sans s'éteindre.
 
-**À l'ouest**, depuis les tours, on voit toujours les baraques du gué flamber, et deux ombres de dragons tourner au-dessus.
+La batterie du marché aux poissons a tiré sur les hommes d'armes ennemis de la place des Entrepôts, sans résultat visible. D'autres troupes ennemies entrent par la brèche.
 
-Vos lettres pour la réserve sont en route ; ce qui se passe sous la porte du Roi vous viendra par vos cavaliers.
+La Garde jurée (2) est rentrée au château.
+
+Le vent a tourné : il souffle maintenant de l'ouest.

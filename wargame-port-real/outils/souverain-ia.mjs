@@ -48,6 +48,17 @@ export const siegeEtatMajor = ({ camp, chef }, tour) => ({
 });
 
 const court = (v, n) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '');
+// Une partie de lettre trop longue n'est plus coupée au milieu d'un mot ni en silence : on garde les phrases entières
+// qui tiennent (à défaut, les mots entiers), et on le DIT au souverain, qui relit ses avertissements au tour suivant.
+// `dire` reçoit ce qui a été perdu : (longueur d'origine, derniers mots gardés).
+export function tailler(v, n, dire = null) {
+  const t = typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : '';
+  if (t.length <= n) return t;
+  const tete = t.slice(0, n), phrase = Math.max(tete.lastIndexOf('. '), tete.lastIndexOf(' ; '), tete.lastIndexOf('! '), tete.lastIndexOf('? '));
+  const garde = (phrase >= n * 0.5 ? tete.slice(0, phrase + 1) : tete.slice(0, Math.max(tete.lastIndexOf(' '), 1))).trim();
+  if (dire) dire(t.length, garde.split(' ').slice(-5).join(' '));
+  return garde;
+}
 const idDe = (x) => (x && typeof x === 'object' ? x.id : x);
 
 /**
@@ -61,12 +72,14 @@ export function convertir(corps, ctx) {
   const bats = (ctx.batailles || []).filter((b) => b.a_moi), enBataille = new Map();
   for (const b of bats) for (const m of b.membres || []) enBataille.set(m.id, b);
   const lettre = (m) => {
-    const dite = court(String(idDe(m?.bataille) ?? ''), 60) || '?', b = bats.find((x) => x.id === idDe(m?.bataille)), mission = court(m?.mission, 900);
+    const dite = court(String(idDe(m?.bataille) ?? ''), 60) || '?', b = bats.find((x) => x.id === idDe(m?.bataille));
+    const coupe = (partie, n) => (long, fin) => av.push(`lettre pour « ${b?.nom || dite} » : ta ${partie} faisait ${long} signes pour ${n} permis ; elle s'arrête à « … ${fin} » et le commandant n'a PAS lu la suite. Redis-lui l'essentiel, en plus court`);
+    const mission = tailler(m?.mission, 900, b ? coupe('mission', 900) : null);
     if (!b) return av.push(`lettre écartée : « ${dite} » n'est pas une de tes batailles`);
     if (servies.has(b.id)) return av.push(`lettre écartée : une seconde lettre pour « ${b.nom} » sur la même feuille`);
     if (!mission) return av.push(`lettre écartée : la lettre pour « ${b.nom} » n'a pas de mission`);
     servies.add(b.id);
-    const limite = court(m.limite, 600), imprevu = court(m.imprevu, 900), compte_rendu = court(m.compte_rendu, 400);
+    const limite = tailler(m.limite, 600, coupe('limite', 600)), imprevu = tailler(m.imprevu, 900, coupe('conduite devant l’imprévu', 900)), compte_rendu = tailler(m.compte_rendu, 400, coupe('demande de compte rendu', 400));
     ordres.push({
       bataille: b.id, verbe: { libelle: 'Message au commandant', libre: true }, quand: 'immédiatement',
       lieu: m.lieu && Number.isFinite(m.lieu.x) && Number.isFinite(m.lieu.y) ? { x: m.lieu.x, y: m.lieu.y } : null,
@@ -152,11 +165,20 @@ export function creerSouverainIA(d) {
     const lignes = miennes.map((b) => {
       const a = d.acheminement(x.c, ech, x.camp, siege, x.vue, b), k = su.get(b.id);
       const nouvelles = !k ? 'aucun rapport encore' : `dernier rapport au tour ${k.rapport_du_tour ?? '?'}${k.cavalier_en_route ? ', son cavalier est en route vers toi' : ''}`;
-      return `- \`${b.id}\` — « ${b.nom} », commandant : ${b.chef.nom || '?'} ; troupes : ${b.membres.map((m) => m.nom).join(', ') || '?'}. Ta lettre lui parviendrait ${a?.texte || 'par un trajet inconnu'}. Nouvelles : ${nouvelles}.`;
+      // par cavalier : dire la distance, la portée de voix et ce que la lettre coûte, pour que le souverain pèse où il se tient.
+      // Avec la réaction immédiate, une lettre d'un souverain IA qui arrive dans le tour joue à la minute où le cavalier
+      // atteint le commandant (serveur.mjs, reagirAuxLettresIA) ; sinon elle joue au tour dit.
+      let trajet = a?.texte || 'par un trajet inconnu';
+      if (a?.moyen === 'cavalier' && a.voix_m) {
+        const ou = a.distance_m != null ? `ton commandant est à ${a.distance_m} m de toi, hors de voix (${a.voix_m} m)` : `ton commandant est hors de voix (${a.voix_m} m)`;
+        const dansLeTour = x.c.cfg.commandants?.reaction_immediate === true && a.minutes < a.duree_tour_min;
+        trajet = `par cavalier : ${ou} ; ${dansLeTour ? `ta lettre l'atteint vers la minute ${a.minutes} de ce tour si la route est libre, et ses nouveaux ordres ne partent qu'à ce moment-là` : `ta lettre jouera au tour ${a.agit_au_tour}`}. ${a.route ? `Route du cavalier : ${a.route}. ` : ''}À moins de ${a.voix_m} m de lui, il refait ses ordres sans délai`;
+      }
+      return `- \`${b.id}\` — « ${b.nom} », commandant : ${b.chef.nom || '?'} ; troupes : ${b.membres.map((m) => m.nom).join(', ') || '?'}. Ta lettre lui parviendrait ${trajet}. Nouvelles : ${nouvelles}.`;
     });
     const directs = [...x.miennes.values()].filter((f) => !dedans.has(f.id));
     const cav = x.vue.cavaliers || d.cavaliersAuDepart(x.c.cfg, x.camp);
-    const enCourse = (cav?.en_course || []).map((k) => `vers ${k.vers}, de retour au tour ${k.retour_prevu ?? '?'}`).join(' ; ');
+    const enCourse = (cav?.en_course || []).map((k) => `vers ${k.vers}, ${k.etat || 'de retour au tour ' + (k.retour_prevu ?? '?')}`).join(' ; ');
     return [
       '', '---', regle.trim(), '',
       `TA SITUATION DE COMMANDEMENT, AU TOUR ${tour}.`,

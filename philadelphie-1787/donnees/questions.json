@@ -1,0 +1,30 @@
+{
+  "_lisez_moi": "Les six questions du prototype. `pos` place chaque option sur un axe de 0 à 1 ; un délégué a un point idéal sur le même axe et préfère l'option la plus proche. `virginie` : l'option du plan de la Virginie (null : le plan n'en dit rien).",
+  "questions": [
+    { "id": "chambres", "nom": "Le législatif", "court": "Chambres", "ouvre": 1, "virginie": "deux",
+      "options": [ { "id": "une", "pos": 0, "texte": "Une seule chambre" }, { "id": "deux", "pos": 1, "texte": "Deux chambres" } ] },
+    { "id": "executif", "nom": "L'exécutif", "court": "Exécutif", "ouvre": 1, "virginie": null,
+      "options": [ { "id": "college", "pos": 0, "texte": "Un collège de trois" }, { "id": "un", "pos": 1, "texte": "Un seul homme" } ] },
+    { "id": "basse", "nom": "Chambre basse : les sièges", "court": "Sièges, chambre basse", "ouvre": 2, "virginie": "population",
+      "options": [ { "id": "egale", "pos": 0, "texte": "Une voix égale par État" }, { "id": "population", "pos": 1, "texte": "Selon la population" } ] },
+    { "id": "senateurs", "nom": "Sénat : qui le désigne", "court": "Désignation du Sénat", "ouvre": 2, "virginie": "basse",
+      "options": [ { "id": "etats", "pos": 0, "texte": "Les législatures des États" }, { "id": "basse", "pos": 0.55, "texte": "La chambre basse, sur des listes des États" }, { "id": "peuple", "pos": 1, "texte": "Le peuple" } ] },
+    { "id": "senat", "nom": "Sénat : les sièges", "court": "Sièges, Sénat", "ouvre": 3, "virginie": "population",
+      "options": [ { "id": "egale", "pos": 0, "texte": "Une voix égale par État" }, { "id": "population", "pos": 1, "texte": "Selon la population" } ] },
+    { "id": "esclaves", "nom": "Les esclaves dans le calcul de la population", "court": "Comptage des esclaves", "ouvre": 4, "virginie": null,
+      "options": [ { "id": "non", "pos": 0, "texte": "Pas comptés" }, { "id": "trois-cinquiemes", "pos": 0.6, "texte": "Comptés aux trois cinquièmes" }, { "id": "entier", "pos": 1, "texte": "Comptés en entier" } ] }
+  ],
+  "semaines": [
+    { "n": 1, "dates": "28 mai – 2 juin 1787" },
+    { "n": 2, "dates": "4 – 9 juin 1787" },
+    { "n": 3, "dates": "11 – 16 juin 1787" },
+    { "n": 4, "dates": "18 – 23 juin 1787" },
+    { "n": 5, "dates": "25 – 30 juin 1787" },
+    { "n": 6, "dates": "2 – 7 juillet 1787" }
+  ],
+  "objectifs": [
+    { "id": "basse", "texte": "La chambre basse selon la population", "question": "basse", "option": "population" },
+    { "id": "senat", "texte": "Le Sénat selon la population", "question": "senat", "option": "population" },
+    { "id": "union", "texte": "Au moins neuf États prêts à signer", "etats": 9 }
+  ]
+}

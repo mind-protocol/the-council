@@ -1,0 +1,525 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 26,
+  "phase": "assaut",
+  "moment": "Quatrième jour, la nuit — deuxième heure de la nuit — une heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T18:39:18.845Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "dr-garde-maison",
+        "nom": "Garde de maison",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3734,
+          "y": 1241,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 93,
+            "distance_texte": "90 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Donjon Rouge — 90 m au sud-ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : la barque de lord Larys n'a pas pu prendre le trésor, et la rue de Fer s'est soulevée contre nous. L'avant-garde du roi sera devant la ville à l'aube. Votre mission : tenir le château jusqu'au jour, tous postes gardés (Voûte de la barbacane, Herse, Salle des assommoirs, Ses caves, Tour du sud-est, Courtine sud, Poterne de l'ouest, Escalier du boyau, Porte ferrée). Le trésor et ser Tyland RESTENT à Maegor, pont-levis relevé : on ne retente pas la barque cette nuit. Le château n'a pas été touché, c'est l'endroit le plus sûr pour l'or jusqu'à l'arrivée de l'ost.",
+      "condition": "Si des ennemis sortent d'un passage, des caves ou des Rues de la poterne, la Garde jurée et les arbalétriers les écrasent sur place, puis les maçons murent le débouché. Si la foule de la rue de Fer vient devant la barbacane, on ne tire pas sur des habitants tant qu'ils ne battent pas la porte : on se tient sous le parapet. Si la barbacane ou la poterne est forcée et que Maegor est menacé, alors seulement la Garde Royale emmène le trésor et ser Tyland par le passage dérobé de Maegor jusqu'à la barque, si le fleuve est vide.",
+      "suite": null,
+      "arret": "Aucune sortie. On n'ouvre ni la Poterne de l'ouest ni la Porte ferrée, même à des troupes amies qui se replient : elles tiennent dehors, au Coude de la Geôle. On n'ouvre à aucun héraut, rendu ou habitant.",
+      "roles": "",
+      "message": {
+        "mission": "Fait nouveau : la barque de lord Larys n'a pas pu prendre le trésor, et la rue de Fer s'est soulevée contre nous. L'avant-garde du roi sera devant la ville à l'aube. Votre mission : tenir le château jusqu'au jour, tous postes gardés (Voûte de la barbacane, Herse, Salle des assommoirs, Ses caves, Tour du sud-est, Courtine sud, Poterne de l'ouest, Escalier du boyau, Porte ferrée). Le trésor et ser Tyland RESTENT à Maegor, pont-levis relevé : on ne retente pas la barque cette nuit. Le château n'a pas été touché, c'est l'endroit le plus sûr pour l'or jusqu'à l'arrivée de l'ost.",
+        "limite": "Aucune sortie. On n'ouvre ni la Poterne de l'ouest ni la Porte ferrée, même à des troupes amies qui se replient : elles tiennent dehors, au Coude de la Geôle. On n'ouvre à aucun héraut, rendu ou habitant.",
+        "imprevu": "Si des ennemis sortent d'un passage, des caves ou des Rues de la poterne, la Garde jurée et les arbalétriers les écrasent sur place, puis les maçons murent le débouché. Si la foule de la rue de Fer vient devant la barbacane, on ne tire pas sur des habitants tant qu'ils ne battent pas la porte : on se tient sous le parapet. Si la barbacane ou la poterne est forcée et que Maegor est menacé, alors seulement la Garde Royale emmène le trésor et ser Tyland par le passage dérobé de Maegor jusqu'à la barque, si le fleuve est vide.",
+        "compte_rendu": "À chaque heure : l'état des postes, si le murage de la Porte ferrée est achevé, ce que font les coupe-jarrets du Crochet, et ce que la Courtine sud voit sur le fleuve."
+      },
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dr-garde-maison",
+            "nom": "Garde de maison"
+          },
+          {
+            "id": "dr-garde-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "dr-garde-juree",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "dr-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dr-scorpions-b",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "dr-train",
+            "nom": "Train de bagages"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "dr-scorpions-a",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dr-macons",
+            "nom": "Maçons et charpentiers (1)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "fer-hommes-d-armes",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3592,
+          "y": 1720,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "La place du Puits-de-Fer",
+            "id": "puits-fer",
+            "distance_m": 24,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — La place du Puits-de-Fer"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3488,
+        "y": 1576,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le carrefour des Cuisines",
+          "id": "carrefour-cuisines",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le Crochet — Le carrefour des Cuisines"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : une foule de quelque cinq cents habitants de la rue de Fer marche avec des torches sur la barricade du Puits-de-Fer. L'ennemi la suivra sans doute, mercenaires en tête. Votre mission : avec les Piquiers, barrer jusqu'à l'aube le chemin du château, entre le Puits-de-Fer et le carrefour des Cuisines, en gardant la troupe entière. L'ost du roi arrive au jour : durer suffit.",
+      "condition": "Si la foule se jette sur vous, repoussez-la de front, à la pique et au bouclier, sans la poursuivre et sans gâcher vos carreaux sur elle : ils sont pour les mercenaires qui viendront derrière. Si la foule et l'ennemi arrivent ensemble, décrochez en ordre sur les Cuisines avec les Piquiers et tenez-y. Si l'ennemi recule vers la porte de Fer, ne le suivez pas et faites-le-moi dire.",
+      "suite": null,
+      "arret": "Aucune poursuite à l'est du Puits-de-Fer, ni dans la foule ni derrière l'ennemi. Dernière ligne : le Coude de la Geôle, devant le Crochet.",
+      "roles": "",
+      "message": {
+        "mission": "Fait nouveau : une foule de quelque cinq cents habitants de la rue de Fer marche avec des torches sur la barricade du Puits-de-Fer. L'ennemi la suivra sans doute, mercenaires en tête. Votre mission : avec les Piquiers, barrer jusqu'à l'aube le chemin du château, entre le Puits-de-Fer et le carrefour des Cuisines, en gardant la troupe entière. L'ost du roi arrive au jour : durer suffit.",
+        "limite": "Aucune poursuite à l'est du Puits-de-Fer, ni dans la foule ni derrière l'ennemi. Dernière ligne : le Coude de la Geôle, devant le Crochet.",
+        "imprevu": "Si la foule se jette sur vous, repoussez-la de front, à la pique et au bouclier, sans la poursuivre et sans gâcher vos carreaux sur elle : ils sont pour les mercenaires qui viendront derrière. Si la foule et l'ennemi arrivent ensemble, décrochez en ordre sur les Cuisines avec les Piquiers et tenez-y. Si l'ennemi recule vers la porte de Fer, ne le suivez pas et faites-le-moi dire.",
+        "compte_rendu": "Sur-le-champ : ce que fait la foule et si l'ennemi la suit. Puis chaque heure : vos effectifs, votre ligne, et si la barricade des Cuisines est debout."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-de-fer",
+        "nom": "La garde de la porte de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "fer-hommes-d-armes",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "fer-arbaletriers",
+            "nom": "Arbalétriers (3)"
+          },
+          {
+            "id": "fer-macons",
+            "nom": "Maçons et charpentiers (3)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "fer-scorpions",
+            "nom": "Batterie de scorpions (4)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "gad-piquiers",
+        "nom": "Piquiers",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3560,
+          "y": 1700,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "La place du Puits-de-Fer",
+            "id": "puits-fer",
+            "distance_m": 32,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — La place du Puits-de-Fer"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3488,
+        "y": 1576,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le carrefour des Cuisines",
+          "id": "carrefour-cuisines",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le Crochet — Le carrefour des Cuisines"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : une foule de quelque cinq cents habitants de la rue de Fer marche sur la barricade du Puits-de-Fer, et l'ennemi la suivra sans doute, mercenaires en tête. Votre mission : avec les hommes d'armes de la porte de Fer, les Piquiers barrent jusqu'à l'aube le chemin du château entre le Puits-de-Fer et le carrefour des Cuisines. Gardez la troupe entière : l'ost du roi arrive au jour. La Gadoue reste close et tient du mur.",
+      "condition": "Si la foule se jette sur les piques, repoussez-la de front, sans la poursuivre. Si la foule et l'ennemi arrivent ensemble, décrochez en ordre sur les Cuisines, puis sur le Coude de la Geôle. Si des barques approchent des quais, la Gadoue tire et me prévient.",
+      "suite": null,
+      "arret": "Aucune poursuite au-delà du Puits-de-Fer. Dernière ligne : le Coude de la Geôle, en couvrant l'Escalier du boyau. La Gadoue n'ouvre à personne.",
+      "roles": "",
+      "message": {
+        "mission": "Fait nouveau : une foule de quelque cinq cents habitants de la rue de Fer marche sur la barricade du Puits-de-Fer, et l'ennemi la suivra sans doute, mercenaires en tête. Votre mission : avec les hommes d'armes de la porte de Fer, les Piquiers barrent jusqu'à l'aube le chemin du château entre le Puits-de-Fer et le carrefour des Cuisines. Gardez la troupe entière : l'ost du roi arrive au jour. La Gadoue reste close et tient du mur.",
+        "limite": "Aucune poursuite au-delà du Puits-de-Fer. Dernière ligne : le Coude de la Geôle, en couvrant l'Escalier du boyau. La Gadoue n'ouvre à personne.",
+        "imprevu": "Si la foule se jette sur les piques, repoussez-la de front, sans la poursuivre. Si la foule et l'ennemi arrivent ensemble, décrochez en ordre sur les Cuisines, puis sur le Coude de la Geôle. Si des barques approchent des quais, la Gadoue tire et me prévient.",
+        "compte_rendu": "Sur-le-champ : ce que fait la foule et si l'ennemi la suit. Puis chaque heure : vos effectifs, votre ligne, tout mouvement sur le fleuve."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-de-la-gadoue",
+        "nom": "La garde de la porte de la Gadoue",
+        "chef": "le capitaine des Piquiers",
+        "membres": [
+          {
+            "id": "gad-piquiers",
+            "nom": "Piquiers"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (2)"
+          },
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (3)"
+          },
+          {
+            "id": "gad-macons",
+            "nom": "Maçons et charpentiers (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "drg-manteaux",
+        "nom": "Manteaux d'or (Guet)",
+        "type": "manteaux-d-or",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3176,
+          "y": 2870,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "Le carrefour du Dragon-Tombé",
+            "id": "dragon-tombe",
+            "distance_m": 103,
+            "distance_texte": "100 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La porte des Dragons — 100 m au sud-est de : Le carrefour du Dragon-Tombé"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Fait nouveau : l'avant-garde du roi sera devant la ville à l'aube, par le nord. Lord Larys rapporte quelque quatre cents hommes d'armes ennemis sur la route du nord, à six cents pas devant votre porte. Votre mission : tenir la porte des Dragons et son mur ; si l'ost du roi accroche ces hommes devant la porte au jour, vos arbalétriers et votre batterie frappent l'ennemi à portée, du haut du mur.",
+      "condition": "Si les quatre cents attaquent la porte, tenez-la comme avant (maçons à la porte, Guet sur le mur). Si une foule ou des ennemis paraissent dans votre dos, par Rhaenys, faites face sur la barricade et liez-vous à la réserve devant la Fosse. Si l'ennemi décroche, ne le suivez pas.",
+      "suite": null,
+      "arret": "La porte reste fermée et personne ne sort, même pour aider l'ost, même devant des bannières vertes, tant que vous n'avez pas une lettre de ma main qui l'ordonne.",
+      "roles": "",
+      "message": {
+        "mission": "Fait nouveau : l'avant-garde du roi sera devant la ville à l'aube, par le nord. Lord Larys rapporte quelque quatre cents hommes d'armes ennemis sur la route du nord, à six cents pas devant votre porte. Votre mission : tenir la porte des Dragons et son mur ; si l'ost du roi accroche ces hommes devant la porte au jour, vos arbalétriers et votre batterie frappent l'ennemi à portée, du haut du mur.",
+        "limite": "La porte reste fermée et personne ne sort, même pour aider l'ost, même devant des bannières vertes, tant que vous n'avez pas une lettre de ma main qui l'ordonne.",
+        "imprevu": "Si les quatre cents attaquent la porte, tenez-la comme avant (maçons à la porte, Guet sur le mur). Si une foule ou des ennemis paraissent dans votre dos, par Rhaenys, faites face sur la barricade et liez-vous à la réserve devant la Fosse. Si l'ennemi décroche, ne le suivez pas.",
+        "compte_rendu": "Sur-le-champ si l'ost paraît ou si l'on se bat devant la porte. Sinon chaque heure : les quatre cents, et ce qu'on voit au nord."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-des-dragons",
+        "nom": "La garde de la porte des Dragons",
+        "chef": "le capitaine des Manteaux d'or (Guet)",
+        "membres": [
+          {
+            "id": "drg-manteaux",
+            "nom": "Manteaux d'or (Guet)"
+          },
+          {
+            "id": "drg-arbaletriers",
+            "nom": "Arbalétriers (4)"
+          },
+          {
+            "id": "drg-scorpions",
+            "nom": "Batterie de scorpions (5)"
+          },
+          {
+            "id": "drg-macons",
+            "nom": "Maçons et charpentiers (4)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "vhagar",
+        "nom": "Vhagar",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Aemond Targaryen",
+        "position": {
+          "x": 3589,
+          "y": 1146,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 175,
+            "distance_texte": "200 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Donjon Rouge — 200 m au sud-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "Se tenir en réserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3589,
+        "y": 1146,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 175,
+          "distance_texte": "200 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le Donjon Rouge — La grande cour",
+        "chateau": "grande-cour"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Vhagar reste posé dans la grande cour, sous les batteries, et se repose pour l'aube. Plus aucune passe au-dessus de la rue de Fer : son rugissement a levé la foule contre nous.",
+      "condition": "Ne s'envole que si un dragon ennemi frappe le château lui-même ; alors une passe brève pour le chasser, sans le poursuivre hors du cercle des batteries, et retour dans la grande cour.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "p-orwyle",
+        "nom": "le Grand Mestre Orwyle",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3420,
+          "y": 1235,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 16,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "envoyer-corbeau",
+        "libelle": "Envoyer un corbeau",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3420,
+        "y": 1235,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 16,
+          "distance_texte": "20 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Corbeau à l'avant-garde du roi : l'ennemi tient la porte de Fer et la rue de Fer, environ quatre cents hommes d'armes sont sur la route du nord à six cents pas de la porte des Dragons, la flotte est à l'embouchure. Frapper à l'aube ces quatre cents puis le dos de la colonne de la porte de Fer ; la ville et le château tiennent, aucune porte ne s'ouvrira avant qu'un messager de l'ost ne se présente au Donjon Rouge.",
+      "condition": "Si la roukerie est menacée, le Grand Mestre rentre à Maegor.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

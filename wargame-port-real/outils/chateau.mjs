@@ -9,6 +9,10 @@
 //   node outils/chateau.mjs porte <lieu> <etat> [--su-de noirs,verts]
 //        l'état d'une porte : ouverte, fermee, barree, muree, feu, enfoncee, herse (ou « rien » pour l'effacer).
 //        Écrit dans le plan (la vérité) ; avec --su-de, aussi dans ce que ces camps en savent (etat/chateau-<camp>.json).
+//   node outils/chateau.mjs battre <lieu> <fraction> [--sape] [--su-de noirs,verts]
+//        compte les points d'une porte ou d'une courtine battue (regles/donjon-rouge-2.md, « Enfoncer une porte ») : la fraction de la
+//        passe, lue au tableau (1/2, 1/3, 0.25…), s'ajoute à ce qui est déjà noté ; à 1 elle cède (état « enfoncee » ; avec --sape,
+//        en brèche : la herse n'y fait rien, les maçons ne la referment pas). « battre <lieu> 0 » dit où elle en est.
 //   node outils/chateau.mjs connaitre <camp> <n>   ce camp apprend le trajet secret n, en entier (plans qui ont des trajets)
 //   node outils/chateau.mjs lot <fichier>        PLUSIEURS COMMANDES EN UN APPEL : le fichier porte une commande par ligne, sans « node outils/chateau.mjs »
 //        devant (poster …, porte …, connaitre …). Chemin relatif au projet. Elles sont faites dans l'ordre ; une ligne refusée est dite, les autres passent.
@@ -48,7 +52,7 @@ if (cmd === 'lot') {
   let refus = 0;
   for (const l of lignes) {
     const mots = (l.replace(/^node\s+\S*chateau\.mjs\s+/, '').match(/"[^"]*"|\S+/g) || []).map((m) => m.replace(/^"|"$/g, ''));
-    if (!['poster', 'porte', 'connaitre'].includes(mots[0])) { refus++; console.log(`REFUSÉ — ${l} : une ligne commence par poster, porte ou connaitre`); continue; }
+    if (!['poster', 'porte', 'battre', 'connaitre'].includes(mots[0])) { refus++; console.log(`REFUSÉ — ${l} : une ligne commence par poster, porte, battre ou connaitre`); continue; }
     try { process.stdout.write(execFileSync(process.execPath, [fileURLToPath(import.meta.url), ...mots], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })); }
     catch (e) { refus++; console.log(`REFUSÉ — ${l} : ${String(e.stderr || e.message).trim().split(/\r?\n/)[0]}`); }
   }
@@ -95,6 +99,32 @@ if (cmd === 'lot') {
     ecrire(su, ...f);
   }
   console.log(`${l.id} (${l.nom}) : ${etat}${camps.length ? ' — su de ' + camps.join(', ') : ''}`);
+} else if (cmd === 'battre') {
+  // les points d'une porte battue : bélier, haches ou sape, à la fraction que donne le tableau pour la passe
+  const [nom, brut, ...reste] = args;
+  const l = nom && trouver(nom);
+  const m = /^(\d+(?:[.,]\d+)?)(?:\/(\d+(?:[.,]\d+)?))?$/.exec(String(brut ?? ''));
+  const num = (s) => Number(String(s).replace(',', '.'));
+  const part = m ? num(m[1]) / (m[2] ? num(m[2]) : 1) : NaN;
+  if (!l || !Number.isFinite(part) || part < 0 || part > 1) fin('usage : node outils/chateau.mjs battre <lieu> <fraction de la passe : 1/2, 1/3, 0.25, ou 0 pour lire> [--sape] [--su-de noirs,verts]');
+  if (l.etat === 'enfoncee') fin(`${l.id} (${l.nom}) est déjà enfoncée${l.breche ? ' (en brèche)' : ''}.`);
+  const sape = reste.includes('--sape');
+  const avant = Number(l.points_battus) || 0, apres = Math.min(1, Math.round((avant + part) * 1000) / 1000);
+  const cede = apres >= 0.999;
+  if (part > 0) {
+    l.points_battus = cede ? 1 : apres;
+    if (sape) l.sapee = true;
+    if (cede) { l.etat = 'enfoncee'; if (l.sapee) l.breche = true; }
+    ecrire(plan, ...FICHIER_PLAN);
+    const i = reste.indexOf('--su-de'), camps = cede && i >= 0 ? String(reste[i + 1] || '').split(',').filter(Boolean) : [];
+    for (const camp of camps) {
+      const f = ['etat', `chateau-${camp}.json`], su = fs.existsSync(abs(...f)) ? lire(...f) : { lieux: {} };
+      su.lieux ||= {}; su.lieux[l.id] ||= {}; su.lieux[l.id].etat = 'enfoncee';
+      ecrire(su, ...f);
+    }
+  }
+  const pc = (x) => Math.round(x * 100) + ' %';
+  console.log(`${l.id} (${l.nom}) : ${part > 0 ? `+${pc(part)}${sape ? ' par la sape' : ''}, ` : ''}${pc(part > 0 ? (cede ? 1 : apres) : avant)} du chemin${cede && part > 0 ? ` — ELLE CÈDE${l.breche ? ', en brèche : la herse n\'y fait rien, les maçons ne la referment pas' : ''}` : part > 0 ? ` ; il reste ${pc(1 - apres)}` : ''}`);
 } else if (cmd === 'connaitre') {
   // un camp apprend un trajet secret entier (plan.lieux[].trajets) : node outils/chateau.mjs connaitre verts 4
   const [camp, n] = args, t = Number(n), ids = plan.lieux.filter((l) => Array.isArray(l.trajets) && l.trajets.includes(t));

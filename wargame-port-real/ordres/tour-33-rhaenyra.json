@@ -1,0 +1,131 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 33,
+  "phase": "assaut",
+  "moment": "Troisième jour, la nuit — troisième heure de la nuit — une heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-09T18:22:03.175Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [
+    {
+      "texte": "Ser Otto, le marché aux poissons est à moi cette nuit, avec la Gadoue, la Vieille Porte, les routes, le fleuve et le ciel. Ma première offre tient encore, une seule fois : remettez le Donjon Rouge, et le roi Aegon, la reine Alicent et tous les leurs auront la vie sauve, leur rang et une garde d'honneur, sur ma parole et celle du prince Daemon, et sous la garantie de lord Corlys Velaryon. Gage : abaissez le pont de la barbacane à mes hérauts avant midi. Je ne retire rien. Sans gage, pas de trêve. Rhaenyra."
+    }
+  ],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "fl-hda-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3290,
+          "y": 975,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le coin des Fours",
+            "id": "coin-fours",
+            "distance_m": 28,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le marché aux poissons — Le coin des Fours"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Bien joué : le marché aux poissons est à nous. Votre mission est maintenant de le tenir en ordre, avec la Gadoue et la brèche. Avant l'aube, mettez vos hommes à couvert des maisons et du rempart, hors de la vue de la courtine sud du Donjon, dont les scorpions battent le quartier au jour. Barricadez les rues qui descendent du Donjon (vers la place des Officiers et les Fours-Bas) pour recevoir une sortie. Relevez vos troupes fatiguées par vos réserves. Proclamez dans le quartier au nom de la reine ; grain du train si sa colère monte à 3 contre nous.",
+      "condition": "Si l'ennemi sort du Donjon en force : recevez-le derrière vos barricades et ne le poursuivez pas sous les murs. Si les scorpions vous saignent au jour : reculez sur le rempart du fleuve et la lisière nord du quartier, sans le lâcher entier. Si une litière ou une personne royale paraît : la prendre vivante.",
+      "suite": null,
+      "arret": "À AUCUN PRIX : ni feu, ni pillage, ni coup porté aux habitants. Pas d'assaut contre les murs ni les portes du Donjon sans ordre de moi. La brèche de la Gadoue toujours gardée.",
+      "roles": "",
+      "message": {
+        "mission": "Bien joué : le marché aux poissons est à nous. Votre mission est maintenant de le tenir en ordre, avec la Gadoue et la brèche. Avant l'aube, mettez vos hommes à couvert des maisons et du rempart, hors de la vue de la courtine sud du Donjon, dont les scorpions battent le quartier au jour. Barricadez les rues qui descendent du Donjon (vers la place des Officiers et les Fours-Bas) pour recevoir une sortie. Relevez vos troupes fatiguées par vos réserves. Proclamez dans le quartier au nom de la reine ; grain du train si sa colère monte à 3 contre nous.",
+        "limite": "À AUCUN PRIX : ni feu, ni pillage, ni coup porté aux habitants. Pas d'assaut contre les murs ni les portes du Donjon sans ordre de moi. La brèche de la Gadoue toujours gardée.",
+        "imprevu": "Si l'ennemi sort du Donjon en force : recevez-le derrière vos barricades et ne le poursuivez pas sous les murs. Si les scorpions vous saignent au jour : reculez sur le rempart du fleuve et la lisière nord du quartier, sans le lâcher entier. Si une litière ou une personne royale paraît : la prendre vivante.",
+        "compte_rendu": "À la fin de l'heure puis à l'aube : ce que vous tenez dans le marché aux poissons, vos effectifs et moral, ce qui tient la courtine sud et la barbacane, la colère du quartier."
+      },
+      "bataille": {
+        "id": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+        "nom": "L'assaut du port et de la Gadoue",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "fl-hda-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "fl-hda-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "fl-marins-1",
+            "nom": "Marins armés (1)"
+          },
+          {
+            "id": "fl-marins-2",
+            "nom": "Marins armés (2)"
+          },
+          {
+            "id": "fl-jures-2",
+            "nom": "Garde jurée (2)"
+          },
+          {
+            "id": "fl-cj-1",
+            "nom": "Coupe-jarrets (1)"
+          },
+          {
+            "id": "fl-cj-2",
+            "nom": "Coupe-jarrets (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "fl-hda-3",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "fl-arbal",
+            "nom": "Arbalétriers"
+          },
+          {
+            "id": "fl-jures-1",
+            "nom": "Garde jurée (1)"
+          },
+          {
+            "id": "fl-sapeurs",
+            "nom": "Sapeurs (1)"
+          },
+          {
+            "id": "fl-train",
+            "nom": "Train de bagages (1)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

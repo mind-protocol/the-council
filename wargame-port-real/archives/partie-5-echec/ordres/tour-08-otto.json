@@ -1,0 +1,157 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 8,
+  "phase": "assaut",
+  "moment": "Troisième jour, la nuit — première heure de la nuit — une heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T17:35:32.764Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "dr-garde-maison",
+        "nom": "Garde de maison",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3735,
+          "y": 1286,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Donjon Rouge — 80 m à l'ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "La nuit est tombée. Cette nuit, les personnes royales quittent le château. Les enfants partent maintenant, avec leurs quatre chevaliers, par Le passage dérobé de Maegor et les barques de lord Larys, vers l'amont. La litière du roi part sur mon ordre, que je vous donne ici : dès que le roi est prêt, à la deuxième heure de la nuit, avec ses quatre chevaliers et la reine Helaena, par le même passage, vers l'amont et un autre hameau que celui des enfants. La reine douairière suit par la dernière barque. Pendant ce temps, vous tenez le château comme avant : la Voûte de la barbacane, la Herse et la Salle des assommoirs face au quai royal ; la Garde jurée à la Poterne de l'ouest et à la Porte ferrée ; la Garde Royale au Pont-levis de Maegor et au Passage dérobé de Maegor, qu'elle garde ouvert jusqu'au dernier départ puis referme. Les maçons finissent de murer les Rues de la poterne et la Porte",
+      "condition": "Si des barques ennemies, des nefs ou un dragon tiennent le fleuve en amont : personne ne part, les personnes restent à Maegor derrière le pont-levis, et vous me le faites dire. Si des ennemis sortent d'une cave ou d'un passage que nous ne connaissons pas : la Garde jurée les rejette, les maçons murent derrière, et vous me dites où. Si le bélier vient Devant la barbacane : les arbalétriers et la batterie (2) tirent d'abord sur ses porteurs et ses mantelets, la Garde de maison tient la Voûte.",
+      "suite": null,
+      "arret": "Aucune sortie. On n'ouvre la Voûte à personne, ni héraut, ni rendu, ni homme qui se dit des nôtres sans un mot de ma main. Jamais de départ vers l'aval. La Garde jurée ne quitte pas les passages pour la Herse : trente hommes au plus.",
+      "roles": "",
+      "message": {
+        "mission": "La nuit est tombée. Cette nuit, les personnes royales quittent le château. Les enfants partent maintenant, avec leurs quatre chevaliers, par Le passage dérobé de Maegor et les barques de lord Larys, vers l'amont. La litière du roi part sur mon ordre, que je vous donne ici : dès que le roi est prêt, à la deuxième heure de la nuit, avec ses quatre chevaliers et la reine Helaena, par le même passage, vers l'amont et un autre hameau que celui des enfants. La reine douairière suit par la dernière barque. Pendant ce temps, vous tenez le château comme avant : la Voûte de la barbacane, la Herse et la Salle des assommoirs face au quai royal ; la Garde jurée à la Poterne de l'ouest et à la Porte ferrée ; la Garde Royale au Pont-levis de Maegor et au Passage dérobé de Maegor, qu'elle garde ouvert jusqu'au dernier départ puis referme. Les maçons finissent de murer les Rues de la poterne et la Porte",
+        "limite": "Aucune sortie. On n'ouvre la Voûte à personne, ni héraut, ni rendu, ni homme qui se dit des nôtres sans un mot de ma main. Jamais de départ vers l'aval. La Garde jurée ne quitte pas les passages pour la Herse : trente hommes au plus.",
+        "imprevu": "Si des barques ennemies, des nefs ou un dragon tiennent le fleuve en amont : personne ne part, les personnes restent à Maegor derrière le pont-levis, et vous me le faites dire. Si des ennemis sortent d'une cave ou d'un passage que nous ne connaissons pas : la Garde jurée les rejette, les maçons murent derrière, et vous me dites où. Si le bélier vient Devant la barbacane : les arbalétriers et la batterie (2) tirent d'abord sur ses porteurs et ses mantelets, la Garde de maison tient la Voûte.",
+        "compte_rendu": "À chaque tour : les enfants sont-ils partis, et le roi ? Le passage des Rues de la poterne et la Porte ferrée sont-ils murés ? Ce que vous voyez au quai royal et Devant la barbacane."
+      },
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dr-garde-maison",
+            "nom": "Garde de maison"
+          },
+          {
+            "id": "dr-garde-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "dr-garde-juree",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "dr-scorpions-b",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "dr-train",
+            "nom": "Train de bagages"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "dr-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dr-scorpions-a",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dr-macons",
+            "nom": "Maçons et charpentiers (1)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "vhagar",
+        "nom": "Vhagar",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Aemond Targaryen",
+        "position": null
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Rappel de Vhagar (atout « Vhagar rappelé »)",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3589,
+        "y": 1146,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 175,
+          "distance_texte": "200 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le Donjon Rouge — La grande cour",
+        "chateau": "grande-cour"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès que le rappel est possible",
+      "but": "Je fais jouer le rappel de Vhagar, comme aux tours précédents : le prince Aemond revient à Port-Réal et se pose dans la grande cour du Donjon Rouge, sous nos batteries. L'ennemi est dans la ville depuis la porte de Fer : il faut le grand dragon sur la ville, et sa seule présence couvre le départ du roi par le fleuve.",
+      "condition": "L'ordre vaut à chaque tour jusqu'à ce que le rappel puisse s'appliquer. À son arrivée, Vhagar ne cherche aucun duel, ne poursuit aucun dragon hors du cercle des scorpions, et attend mes ordres dans la grande cour.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

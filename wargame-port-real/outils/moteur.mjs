@@ -110,12 +110,16 @@ export function etatSecteur(j, id) {
 // ------------------------------------------------------------------ dés et journal
 export function jet(j, formule, mod, motif) {
   const m = /^(\d{1,2})d(\d{1,3})$/.exec(formule);
-  const des = Array.from({ length: Number(m[1]) }, () => crypto.randomInt(1, Number(m[2]) + 1));
+  // UN ESSAI NE JETTE AUCUN DÉ. Il servait à vérifier une commande, et il sortait un vrai jet : l'arbitre voyait le résultat
+  // avant de décider s'il le jouait, puis l'appliquait à la main, sans ligne au journal. En essai, chaque dé vaut sa valeur
+  // du milieu (2d6 → 3 et 4) : on lit les modificateurs et ce que la commande écrirait, pas un résultat à garder.
+  const faces = Number(m[2]);
+  const des = Array.from({ length: Number(m[1]) }, (_, i) => ESSAI ? (i % 2 ? Math.ceil((faces + 1) / 2) : Math.floor((faces + 1) / 2)) : crypto.randomInt(1, faces + 1));
   const naturel = des.reduce((a, b) => a + b, 0);
   const r = { formule, des, naturel, modificateur: mod, total: naturel + mod, double: des.length === 2 && des[0] === des[1], motif };
   ajouter('mj/tirages.jsonl', { quand: new Date().toISOString(), formule, des, modificateur: mod, total: r.total, motif: `tour ${j.tour} — ${motif}`, par: 'resoudre' });
   j.des.push(r);
-  dire(j, `  dé ${formule}${mod ? (mod > 0 ? ' +' : ' ') + mod : ''} → [${des.join(', ')}] = ${r.total}   (${motif})`);
+  dire(j, `  dé ${formule}${mod ? (mod > 0 ? ' +' : ' ') + mod : ''} → [${des.join(', ')}] = ${r.total}   (${motif})${ESSAI ? `   — ESSAI : DÉ NON JETÉ, valeur du milieu ; au vrai jet le total ira de ${des.length + mod} à ${des.length * faces + mod}` : ''}`);
   return r;
 }
 export const dire = (j, texte) => { j.lignes.push(texte); };
@@ -133,5 +137,6 @@ export function conclure(j, commande, { ecrireVerite = true } = {}) {
   const sortie = [...j.lignes];
   if (j.changements.length) sortie.push('', ESSAI ? 'CHANGERAIT (essai, rien d\'écrit) :' : 'ÉCRIT DANS LA VÉRITÉ :', ...j.changements.map((c) => '  · ' + c));
   if (j.suite.length) sortie.push('', 'À FAIRE ENSUITE :', ...j.suite.map((c) => '  → ' + c));
+  if (ESSAI && j.des.length) sortie.push('', 'ESSAI : AUCUN DÉ N\'A ÉTÉ JETÉ (chaque dé est mis à sa valeur du milieu) et rien n\'est écrit. Ce résultat ne se joue pas et ne se reporte pas à la main : relance la même commande SANS --essai, c\'est elle qui jette le dé, écrit la vérité et laisse la ligne au journal.');
   console.log(sortie.join('\n'));
 }

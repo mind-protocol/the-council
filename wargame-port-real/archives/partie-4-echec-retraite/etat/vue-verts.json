@@ -1,0 +1,3167 @@
+{
+  "_lisez_moi": "Ce que le camp des Verts voit et sait. forces : les pions du camp, recopiés de la vérité. observations : ce que le camp croit savoir de l'autre (certitude : confirmé | probable | douteux | rumeur ; x, y null = sans lieu). RECALCULÉ à chaque tour par outils/vues.mjs ; une observation portant \"mj\": true appartient au MJ et n'est jamais recalculée.",
+  "camp": "verts",
+  "tour": 13,
+  "situation": "Aube. La ville est fermée et ses murs sont garnis. L'ennemi a pris ses positions pendant la nuit, hors de portée ; personne ne sait encore ce qu'il a rassemblé.",
+  "forces": [
+    {
+      "id": "vhagar",
+      "nom": "Vhagar",
+      "type": "dragon",
+      "cavalier": "Aemond Targaryen",
+      "taille": 5,
+      "feu": 5,
+      "endurance": 3,
+      "experience": 5,
+      "blessures": 0,
+      "retour": "tirage",
+      "notes": "L'horloge de la partie. L'arbitre tire en secret le tour de son retour possible, puis le corbeau qui l'appelle doit encore partir et arriver.",
+      "endurance_max": 4,
+      "joueur": "otto",
+      "secteur": "donjon-rouge",
+      "lieu": "hors carte, quelque part entre Harrenhal et la ville",
+      "posture": "posé dans la grande cour du Donjon Rouge, Aemond en selle",
+      "a_bord_de": null,
+      "repos_tours": 0,
+      "x": 3588,
+      "y": 1101
+    },
+    {
+      "id": "dreamfyre",
+      "nom": "Dreamfyre",
+      "type": "dragon",
+      "cavalier": "Helaena Targaryen",
+      "taille": 4,
+      "feu": 4,
+      "endurance": 3,
+      "experience": 1,
+      "blessures": 0,
+      "etat_cavalier": "tirage",
+      "notes": "Grand dragon, mais la reine Helaena est brisée depuis la mort de son fils : l'arbitre tire en secret si elle peut monter.",
+      "endurance_max": 3,
+      "joueur": "otto",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys",
+      "lieu": "La Fosse aux Dragons",
+      "posture": "posé, à la chaîne",
+      "a_bord_de": null,
+      "repos_tours": 0
+    },
+    {
+      "id": "shrykos",
+      "nom": "Shrykos",
+      "type": "dragon-enchaine",
+      "taille": 1,
+      "joueur": "otto",
+      "x": 3263,
+      "y": 1995,
+      "secteur": "rhaenys",
+      "lieu": "La Fosse aux Dragons",
+      "posture": "à la chaîne",
+      "a_bord_de": null
+    },
+    {
+      "id": "morghul",
+      "nom": "Morghul",
+      "type": "dragon-enchaine",
+      "taille": 1,
+      "joueur": "otto",
+      "x": 3265,
+      "y": 2085,
+      "secteur": "rhaenys",
+      "lieu": "La Fosse aux Dragons",
+      "posture": "à la chaîne",
+      "a_bord_de": null
+    },
+    {
+      "id": "p-aegon",
+      "nom": "Aegon II Targaryen",
+      "type": "personne",
+      "valeur": 10,
+      "etat": "alité, brûlé, ne marche pas seul",
+      "garde": "v-garde-royale",
+      "joueur": "otto",
+      "x": 3456,
+      "y": 1150,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge, appartements royaux",
+      "posture": "alité à Maegor, sous la Garde Royale",
+      "a_bord_de": null,
+      "pret_au_tour": 6
+    },
+    {
+      "id": "p-alicent",
+      "nom": "Alicent Hightower",
+      "type": "personne",
+      "valeur": 6,
+      "etat": "valide",
+      "garde": "v-hightower",
+      "joueur": "otto",
+      "x": 3460,
+      "y": 1147,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge",
+      "posture": "à Maegor, auprès du roi",
+      "a_bord_de": null,
+      "pret_au_tour": 4
+    },
+    {
+      "id": "p-otto",
+      "nom": "ser Otto Hightower",
+      "type": "personne",
+      "valeur": 6,
+      "etat": "valide ; Main du roi, il commande la défense",
+      "garde": "v-hightower",
+      "joueur": "otto",
+      "x": 3450,
+      "y": 1230,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge, tour de la Main",
+      "posture": null,
+      "a_bord_de": null,
+      "pret_au_tour": 4
+    },
+    {
+      "id": "p-helaena",
+      "nom": "Helaena Targaryen",
+      "type": "personne",
+      "valeur": 5,
+      "etat": "tirage (lié à celui de Dreamfyre)",
+      "garde": "v-garde-royale",
+      "joueur": "otto",
+      "x": 3452,
+      "y": 1145,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge, appartements royaux",
+      "posture": "à Maegor, près de ses enfants",
+      "a_bord_de": null,
+      "pret_au_tour": 4
+    },
+    {
+      "id": "p-jaehaera",
+      "nom": "la princesse Jaehaera",
+      "type": "personne",
+      "valeur": 4,
+      "etat": "enfant",
+      "garde": "v-garde-royale",
+      "joueur": "otto",
+      "secteur": "rive-sud",
+      "lieu": "Le Donjon Rouge, appartements royaux",
+      "posture": "passée la Néra en barque, vers la lisière du Bois-du-Roi",
+      "a_bord_de": null,
+      "pret_au_tour": 4,
+      "statut": "sorti de la ville",
+      "dernier_test_fuite": 6,
+      "x": 4185,
+      "y": -1530
+    },
+    {
+      "id": "p-maelor",
+      "nom": "le prince Maelor",
+      "type": "personne",
+      "valeur": 5,
+      "etat": "enfant en bas âge",
+      "garde": "v-garde-royale",
+      "joueur": "otto",
+      "secteur": "rive-sud",
+      "lieu": "Le Donjon Rouge, appartements royaux",
+      "posture": "passé la Néra en barque, vers la lisière du Bois-du-Roi",
+      "a_bord_de": null,
+      "pret_au_tour": 4,
+      "statut": "sorti de la ville",
+      "dernier_test_fuite": 6,
+      "x": 4175,
+      "y": -1524
+    },
+    {
+      "id": "p-larys",
+      "nom": "lord Larys Fort",
+      "type": "personne",
+      "valeur": 3,
+      "etat": "valide ; connaît les passages du château",
+      "garde": null,
+      "notes": "C'est par lui que passe toute fuite secrète : tant qu'il est libre, le test de fuite du roi est facilité.",
+      "joueur": "otto",
+      "x": 3456,
+      "y": 1293,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge",
+      "posture": "fouille les caves et passages",
+      "a_bord_de": null,
+      "pret_au_tour": 4
+    },
+    {
+      "id": "p-tyland",
+      "nom": "ser Tyland Lannister",
+      "type": "personne",
+      "valeur": 3,
+      "etat": "valide ; maître des finances, sait où est l'or",
+      "garde": "v-donjon",
+      "joueur": "otto",
+      "x": 3430,
+      "y": 1220,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge",
+      "posture": null,
+      "a_bord_de": null,
+      "pret_au_tour": 4
+    },
+    {
+      "id": "p-orwyle",
+      "nom": "le Grand Mestre Orwyle",
+      "type": "personne",
+      "valeur": 2,
+      "etat": "valide ; tient la roukerie et les corbeaux",
+      "garde": "v-donjon",
+      "notes": "Tant qu'il est libre et que la roukerie tient, un corbeau peut partir appeler Vhagar.",
+      "joueur": "otto",
+      "x": 3455,
+      "y": 1228,
+      "secteur": "donjon-rouge",
+      "lieu": "Salle du Trône",
+      "posture": null,
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "salle-trone"
+        }
+      ],
+      "pret_au_tour": 4
+    },
+    {
+      "id": "p-tresor",
+      "nom": "Le trésor royal",
+      "type": "tresor",
+      "valeur": 6,
+      "etat": "tirage : part déjà sortie de la ville",
+      "garde": "v-donjon",
+      "joueur": "otto",
+      "x": 3458,
+      "y": 1143,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge, caves",
+      "posture": "dans les caves de Maegor, sous la garde de ser Tyland",
+      "a_bord_de": null
+    },
+    {
+      "id": "dr-garde-a",
+      "nom": "Garde de maison (1)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 3735,
+      "y": 1286,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Voûte de la barbacane",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "voute",
+          "effectif": 200
+        }
+      ],
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "sur_rempart": true
+    },
+    {
+      "id": "dr-garde-b",
+      "nom": "Garde de maison (2)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 3530,
+      "y": 1391,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Crochet — Mur du nord",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "mur-nord",
+          "effectif": 200
+        }
+      ],
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "sur_rempart": true
+    },
+    {
+      "id": "dr-juree",
+      "nom": "Garde jurée",
+      "type": "garde-juree",
+      "joueur": "otto",
+      "effectif": 100,
+      "notes": "Ne teste jamais le moral, ne se rend pas : elle tient ou elle meurt sur place.",
+      "effectif_depart": 100,
+      "x": 3407,
+      "y": 1276,
+      "secteur": "donjon-rouge",
+      "lieu": "Porte ferrée",
+      "posture": "en renfort",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "porte-ferree",
+          "effectif": 100
+        }
+      ],
+      "moral": 10,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "sur_rempart": true
+    },
+    {
+      "id": "dr-garde-royale-1",
+      "nom": "Garde Royale et escorte (1)",
+      "type": "garde-royale",
+      "joueur": "otto",
+      "effectif": 30,
+      "effectif_depart": 30,
+      "x": 3456,
+      "y": 1147,
+      "secteur": "donjon-rouge",
+      "lieu": "Maegor",
+      "posture": "en renfort",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "maegor",
+          "effectif": 30
+        }
+      ],
+      "moral": 10,
+      "fatigue": 0,
+      "etat": "en ordre"
+    },
+    {
+      "id": "dr-garde-royale-2",
+      "nom": "Garde Royale et escorte (2)",
+      "type": "garde-royale",
+      "joueur": "otto",
+      "effectif": 30,
+      "effectif_depart": 30,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Poterne de l'ouest",
+      "posture": "en escorte",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "poterne",
+          "effectif": 30
+        }
+      ],
+      "moral": 10,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 3379,
+      "y": 1230,
+      "sur_rempart": true
+    },
+    {
+      "id": "dr-arbaletriers",
+      "nom": "Arbalétriers (1)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "x": 3523,
+      "y": 1067,
+      "secteur": "donjon-rouge",
+      "lieu": "Le marché aux poissons — Courtine sud",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "courtine-sud",
+          "effectif": 200
+        }
+      ],
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "sur_rempart": true
+    },
+    {
+      "id": "dr-scorpions",
+      "nom": "Batterie de scorpions (1)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 5,
+      "x": 3676,
+      "y": 1290,
+      "secteur": "donjon-rouge",
+      "lieu": "Tour côté barbacane",
+      "posture": "guette le ciel",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "tour-barbacane",
+          "effectif": 20
+        }
+      ],
+      "sur_rempart": true,
+      "effectif": 20,
+      "effectif_depart": 20,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "dr-macons",
+      "nom": "Maçons et charpentiers (1)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 150,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "x": 3599,
+      "y": 1213,
+      "secteur": "donjon-rouge",
+      "lieu": "Le boyau",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "boyau",
+          "effectif": 150
+        }
+      ],
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 4
+    },
+    {
+      "id": "dr-chasseurs",
+      "nom": "Chasseurs de dragons",
+      "type": "chasseurs-de-dragons",
+      "joueur": "otto",
+      "effectif": 60,
+      "notes": "Contre un dragon posé à 150 m ou moins : 2d6 + 3 − taille du dragon, blessure sur 9 ou plus. Discrets.",
+      "effectif_depart": 60,
+      "x": 3589,
+      "y": 1146,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — La grande cour",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "postes": [
+        {
+          "lieu": "grande-cour",
+          "effectif": 60
+        }
+      ]
+    },
+    {
+      "id": "gadoue-piques",
+      "nom": "Piquiers (1)",
+      "type": "piquiers",
+      "joueur": "otto",
+      "effectif": 400,
+      "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
+      "effectif_depart": 400,
+      "secteur": "rue-acier",
+      "lieu": "La rue d'Acier — Le carrefour des Trempes",
+      "posture": "en ligne derrière la barricade du carrefour des Trempes, face à la porte du Roi",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 2339,
+      "y": 1260,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "gadoue-guet",
+      "nom": "Manteaux d'or (Guet) (1)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 300,
+      "effectif_depart": 300,
+      "x": 3384,
+      "y": 780,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — 50 m à l'est de : La place des Entrepôts",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      }
+    },
+    {
+      "id": "gadoue-arbaletriers",
+      "nom": "Arbalétriers (2)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "x": 3384,
+      "y": 710,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — 50 m à l'est de : La place des Entrepôts",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "tir"
+      }
+    },
+    {
+      "id": "gadoue-scorpions",
+      "nom": "Batterie de scorpions (2)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 3,
+      "secteur": "rue-acier",
+      "lieu": "La porte du Roi — 50 m au nord de : Le carrefour des Cruches",
+      "posture": "servants repliés derrière la barricade des Trempes, engins abandonnés hors d'usage",
+      "a_bord_de": null,
+      "effectif": 12,
+      "effectif_depart": 12,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "engins abandonnés",
+      "fleches": 9,
+      "x": 2141,
+      "y": 1278,
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "gadoue-macons",
+      "nom": "Maçons et charpentiers (2)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 146,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "secteur": "rue-acier",
+      "lieu": "La rue d'Acier — Le carrefour des Trempes",
+      "posture": "barricadent le carrefour des Trempes",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 12,
+      "morts": 4,
+      "x": 2024,
+      "y": 1260,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "fer-piques",
+      "nom": "Piquiers (2)",
+      "type": "piquiers",
+      "joueur": "otto",
+      "effectif": 400,
+      "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
+      "effectif_depart": 400,
+      "x": 4473,
+      "y": 1992,
+      "secteur": "porte-fer",
+      "lieu": "La porte de Fer — La porte de Fer",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "occupe_au_tour": 4,
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "fer-guet",
+      "nom": "Manteaux d'or (Guet) (2)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 241,
+      "effectif_depart": 300,
+      "secteur": "rue-acier",
+      "lieu": "La rue d'Acier — Le carrefour des Trempes",
+      "posture": "rallié, à couvert dans les maisons derrière la ligne des Trempes",
+      "a_bord_de": null,
+      "moral": 3,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 7,
+      "morts": 9,
+      "x": 2224,
+      "y": 1330,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      },
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "fer-arbaletriers",
+      "nom": "Arbalétriers (3)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "x": 4415,
+      "y": 2062,
+      "secteur": "porte-fer",
+      "lieu": "La porte de Fer — 70 m au nord de : La porte de Fer",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "sur_rempart": true,
+      "formation": {
+        "id": "ligne",
+        "rang": "tir"
+      },
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "fer-scorpions",
+      "nom": "Batterie de scorpions (3)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 3,
+      "x": 4425,
+      "y": 1992,
+      "secteur": "porte-fer",
+      "lieu": "La porte de Fer — La porte de Fer",
+      "posture": "guette le ciel",
+      "a_bord_de": null,
+      "effectif": 12,
+      "effectif_depart": 12,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "sur_rempart": true,
+      "tour": "tours-la-porte-de-fer",
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "dragons-guet",
+      "nom": "Manteaux d'or (Guet) (3)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 300,
+      "effectif_depart": 300,
+      "x": 3159,
+      "y": 2825,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — 100 m au sud-est de : Le carrefour du Dragon-Tombé",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      },
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "dragons-milice",
+      "nom": "Milice urbaine (1)",
+      "type": "milice-urbaine",
+      "joueur": "otto",
+      "effectif": 360,
+      "effectif_depart": 400,
+      "secteur": "rue-acier",
+      "lieu": "La rue d'Acier — La place des Charbons",
+      "posture": "au repos",
+      "a_bord_de": null,
+      "moral": 3,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 7,
+      "morts": 5,
+      "x": 2367,
+      "y": 1355,
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "dragons-scorpions",
+      "nom": "Batterie de scorpions (4)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 2,
+      "x": 3160,
+      "y": 2870,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — 100 m au sud-est de : Le carrefour du Dragon-Tombé",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "effectif": 8,
+      "effectif_depart": 8,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "dragons-macons",
+      "nom": "Maçons et charpentiers (3)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 150,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "x": 3144,
+      "y": 3012,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — 100 m au sud-est de : Le carrefour du Dragon-Tombé",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 2,
+      "sur_rempart": true,
+      "tour": "tours-la-porte-des-dragons",
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "reserve-hommes-d-armes",
+      "nom": "Hommes d'armes",
+      "type": "hommes-d-armes",
+      "joueur": "otto",
+      "effectif": 400,
+      "effectif_depart": 400,
+      "secteur": "rue-acier",
+      "lieu": "La rue d'Acier — Le carrefour des Trempes",
+      "posture": "en ligne à la lisière du feu, face à la porte du Roi",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 2224,
+      "y": 1260,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "reserve-scorpions",
+      "nom": "Batterie de scorpions mobile",
+      "type": "scorpions-mobiles",
+      "joueur": "otto",
+      "engins": 2,
+      "notes": "Tir 3 à 350 m, comme la batterie fixe. Tour 10 : servants à 7 après l'incendie. Bouge d'un secteur par tour ; ne tire pas le tour où elle roule.",
+      "x": 2159,
+      "y": 1330,
+      "secteur": "rue-acier",
+      "lieu": "La rue d'Acier — Le carrefour des Trempes",
+      "posture": "engins en place",
+      "a_bord_de": null,
+      "effectif": 8,
+      "effectif_depart": 8,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 9,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      },
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "reserve-seaux",
+      "nom": "Compagnie du guet et des seaux",
+      "type": "guet-et-seaux",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Baisse le feu de son secteur d'un niveau par tour ; un feu de niveau 3 ne cède que sur 8 ou plus (2d6).",
+      "effectif_depart": 200,
+      "x": 2200,
+      "y": 1380,
+      "secteur": "rue-acier",
+      "lieu": "en marche vers La porte du Roi — La fourche du Pain",
+      "posture": "arrêtés derrière la ligne des Trempes, le quartier de la porte est à l'ennemi",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 7,
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "reserve-milice",
+      "nom": "Milice urbaine (2)",
+      "type": "milice-urbaine",
+      "joueur": "otto",
+      "effectif": 400,
+      "effectif_depart": 400,
+      "x": 1095,
+      "y": 1920,
+      "secteur": "porte-dieux",
+      "lieu": "La porte des Dieux — La porte des Dieux",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "sur_rempart": true,
+      "tour": "tours-la-porte-des-dieux",
+      "nouvelles_du_tour": 13
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté — Les baraques du gué",
+      "source": "vu du ciel par Vhagar, de haut, à la 3ᵉ minute du vol",
+      "certitude": "probable",
+      "x": 1500,
+      "y": 500,
+      "secteur": "baraques-gue",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.3,
+      "vu_au_tour": 13,
+      "age_heures": 1.96,
+      "age": "118 minutes"
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté — Les baraques du gué",
+      "source": "vu du ciel par Vhagar, de haut, à la 3ᵉ minute du vol",
+      "certitude": "probable",
+      "x": 1500,
+      "y": 250,
+      "secteur": "baraques-gue",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.3,
+      "vu_au_tour": 13,
+      "age_heures": 1.96,
+      "age": "118 minutes"
+    },
+    {
+      "id": "obs-voleur-de-moutons",
+      "pion": "voleur-de-moutons",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Voleur-de-Moutons",
+      "estimation": "Dragon monté — La baie de la Néra — en vol au-dessus de l'escadre, garde",
+      "source": "vu par : Vhagar",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 13,
+      "certitude": "probable",
+      "x": 6560,
+      "y": 860,
+      "secteur": "baie"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-1",
+      "pion": "n2-hommes-d-armes-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes — peut-être 300 hommes (entre 200 et 400) — Les baraques du gué",
+      "source": "vu du ciel par Vhagar, de haut, à la 3ᵉ minute du vol",
+      "certitude": "probable",
+      "x": 2000,
+      "y": 750,
+      "secteur": "baraques-gue",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.2,
+      "vu_au_tour": 13,
+      "age_heures": 1.96,
+      "age": "118 minutes"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-2",
+      "pion": "n2-hommes-d-armes-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes — peut-être 400 hommes (entre 300 et 500) — Les baraques du gué",
+      "source": "vu du ciel par Vhagar, de haut, à la 3ᵉ minute du vol",
+      "certitude": "probable",
+      "x": 1500,
+      "y": 500,
+      "secteur": "baraques-gue",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.3,
+      "vu_au_tour": 13,
+      "age_heures": 1.96,
+      "age": "118 minutes"
+    },
+    {
+      "id": "obs-n2-archers-1",
+      "pion": "n2-archers-1",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers — peut-être 300 hommes (entre 200 et 400) — Les baraques du gué",
+      "source": "vu du ciel par Vhagar, de haut, à la 3ᵉ minute du vol",
+      "certitude": "probable",
+      "x": 1750,
+      "y": 500,
+      "secteur": "baraques-gue",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.2,
+      "vu_au_tour": 13,
+      "age_heures": 1.96,
+      "age": "118 minutes"
+    },
+    {
+      "id": "obs-n2-levees-1",
+      "pion": "n2-levees-1",
+      "pion_type": "levees",
+      "genre": "troupe",
+      "titre": "Levées",
+      "estimation": "Levées — peut-être 500 hommes (entre 350 et 650) — Les baraques du gué",
+      "source": "vu du ciel par Vhagar, de haut, à la 3ᵉ minute du vol",
+      "certitude": "probable",
+      "x": 1500,
+      "y": 500,
+      "secteur": "baraques-gue",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.2,
+      "vu_au_tour": 13,
+      "age_heures": 1.96,
+      "age": "118 minutes"
+    },
+    {
+      "id": "obs-n2-coupe-jarrets-1",
+      "pion": "n2-coupe-jarrets-1",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets",
+      "estimation": "Coupe-jarrets : on sait qu'il existe, ni où ni combien",
+      "source": "bruits",
+      "age": "14 heures",
+      "age_heures": 14,
+      "vu_au_tour": 6,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-coupe-jarrets-2",
+      "pion": "n2-coupe-jarrets-2",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets (2)",
+      "estimation": "Coupe-jarrets : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 8)",
+      "age": "10 heures",
+      "age_heures": 10,
+      "vu_au_tour": 8,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-train-1",
+      "pion": "n2-train-1",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages",
+      "estimation": "Train de bagages — peut-être 50 hommes (entre 50 et 150) — Les baraques du gué",
+      "source": "vu du ciel par Vhagar, de haut, à la 3ᵉ minute du vol",
+      "certitude": "probable",
+      "x": 1500,
+      "y": 500,
+      "secteur": "baraques-gue",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.3,
+      "vu_au_tour": 13,
+      "age_heures": 1.96,
+      "age": "118 minutes"
+    },
+    {
+      "id": "obs-n2-archers-2",
+      "pion": "n2-archers-2",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers — peut-être 350 hommes (entre 250 et 450) — Les baraques du gué",
+      "source": "vu du ciel par Vhagar, de haut, à la 3ᵉ minute du vol",
+      "certitude": "probable",
+      "x": 1750,
+      "y": 500,
+      "secteur": "baraques-gue",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.2,
+      "vu_au_tour": 13,
+      "age_heures": 1.96,
+      "age": "118 minutes"
+    },
+    {
+      "id": "obs-n2-trebuchet-1",
+      "pion": "n2-trebuchet-1",
+      "pion_type": "trebuchet",
+      "genre": "engin",
+      "titre": "Trébuchet",
+      "estimation": "Trébuchet — Les baraques du gué",
+      "source": "vu du ciel par Vhagar, de haut, à la 3ᵉ minute du vol",
+      "certitude": "probable",
+      "x": 1750,
+      "y": 500,
+      "secteur": "baraques-gue",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.2,
+      "vu_au_tour": 13,
+      "age_heures": 1.96,
+      "age": "118 minutes"
+    },
+    {
+      "id": "obs-n2-levees-2",
+      "pion": "n2-levees-2",
+      "pion_type": "levees",
+      "genre": "troupe",
+      "titre": "Levées",
+      "estimation": "Levées — peut-être 550 hommes (entre 400 et 700) — Les baraques du gué",
+      "source": "vu du ciel par Vhagar, de haut, à la 3ᵉ minute du vol",
+      "certitude": "probable",
+      "x": 1500,
+      "y": 500,
+      "secteur": "baraques-gue",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.3,
+      "vu_au_tour": 13,
+      "age_heures": 1.96,
+      "age": "118 minutes"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-3",
+      "pion": "n2-hommes-d-armes-3",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes — peut-être 400 hommes (entre 300 et 500) — Les baraques du gué",
+      "source": "vu du ciel par Vhagar, de haut, à la 3ᵉ minute du vol",
+      "certitude": "probable",
+      "x": 1750,
+      "y": 500,
+      "secteur": "baraques-gue",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.2,
+      "vu_au_tour": 13,
+      "age_heures": 1.96,
+      "age": "118 minutes"
+    },
+    {
+      "id": "obs-n2-septons-1",
+      "pion": "n2-septons-1",
+      "pion_type": "septons",
+      "genre": "troupe",
+      "titre": "Septons et prêcheurs (1)",
+      "estimation": "Septons et prêcheurs : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 8)",
+      "age": "10 heures",
+      "age_heures": 10,
+      "vu_au_tour": 8,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-septons-2",
+      "pion": "n2-septons-2",
+      "pion_type": "septons",
+      "genre": "troupe",
+      "titre": "Septons et prêcheurs",
+      "estimation": "Septons et prêcheurs : on sait qu'il existe, ni où ni combien",
+      "source": "bruits",
+      "age": "14 heures",
+      "age_heures": 14,
+      "vu_au_tour": 6,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-escadre-1",
+      "pion": "n2-escadre-1",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 10 nefs — La baie de la Néra — en panne",
+      "source": "vu par : Garde de maison (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 13,
+      "certitude": "probable",
+      "x": 4972,
+      "y": 1152,
+      "secteur": "baie"
+    },
+    {
+      "id": "obs-n2-chevaliers-1",
+      "pion": "n2-chevaliers-1",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances",
+      "estimation": "Chevaliers et lances — peut-être 150 hommes — La plaine du couchant — coupe la route",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 13)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 13,
+      "certitude": "probable",
+      "x": 650,
+      "y": 1700,
+      "secteur": "plaine-couchant"
+    },
+    {
+      "id": "obs-n2-eclaireurs-4",
+      "pion": "n2-eclaireurs-4",
+      "pion_type": "eclaireurs",
+      "genre": "troupe",
+      "titre": "Éclaireurs à cheval",
+      "estimation": "Éclaireurs à cheval — peut-être 50 hommes — Les abords de la Vieille Porte — en reconnaissance",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 12)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1680,
+      "y": 2950,
+      "secteur": "abords-vieille-porte"
+    },
+    {
+      "id": "obs-n2-barques-1",
+      "pion": "n2-barques-1",
+      "pion_type": "barques",
+      "genre": "navires",
+      "titre": "Barques de reconnaissance",
+      "estimation": "Barques de reconnaissance : on sait qu'il existe, ni où ni combien",
+      "source": "bruits",
+      "age": "22 heures",
+      "age_heures": 22,
+      "vu_au_tour": 4,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-septons-3",
+      "pion": "n2-septons-3",
+      "pion_type": "septons",
+      "genre": "troupe",
+      "titre": "Septons et prêcheurs",
+      "estimation": "Septons et prêcheurs — peut-être 50 hommes (entre 50 et 150) — Les baraques du gué",
+      "source": "vu du ciel par Vhagar, de haut, à la 3ᵉ minute du vol",
+      "certitude": "probable",
+      "x": 1750,
+      "y": 750,
+      "secteur": "baraques-gue",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.2,
+      "vu_au_tour": 13,
+      "age_heures": 1.96,
+      "age": "118 minutes"
+    },
+    {
+      "id": "obs-dragon-caraxes",
+      "pion": "dragon-caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Caraxès — taille 3 — La plaine du couchant — 400 m au sud-est de : La Croix-du-Lion",
+      "source": "vu par : éclaireurs avancés, la veille",
+      "age": "5 jours",
+      "age_heures": 114,
+      "vu_au_tour": null,
+      "certitude": "probable",
+      "x": -693,
+      "y": 1017,
+      "secteur": "plaine-couchant"
+    },
+    {
+      "id": "obs-reco-prise-1",
+      "genre": "lieu",
+      "titre": "Espion ennemi pris",
+      "estimation": "Un espion ennemi cherchait à savoir : Scorpions et chasseurs de dragons. Il est reparti avec le rapport que vous lui avez dicté.",
+      "source": "votre chasseur d'espions",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": null,
+      "certitude": "confirmé",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "mj": true
+    }
+  ],
+  "atouts": {
+    "camp": "verts",
+    "role": "defenseur",
+    "compte": {
+      "role": "defenseur",
+      "budget": 297,
+      "plafond": 30,
+      "atouts": 29,
+      "handicaps": 1,
+      "points_rendus": 12,
+      "reste_pour_l_armee": 280
+    },
+    "atouts": [
+      {
+        "id": "verts-contre-espionnage",
+        "atout": "contre-espionnage",
+        "nom": "Contre-espionnage",
+        "famille": "preparatifs",
+        "camp": "verts",
+        "role": "defenseur",
+        "prix": 7,
+        "quantite": 1,
+        "etat": "actif",
+        "usages_restants": null,
+        "duree": {
+          "permanent": true
+        },
+        "choix": {},
+        "cibles": [],
+        "connu": "jamais",
+        "revele": false,
+        "revele_au_tour": null,
+        "regle": "Tout jet du réseau adverse où il risque d'être découvert se fait à −2. À la mise en place, outils/atouts.mjs a jeté 1d6 en secret : sur 5 ou 6, une des intelligences achetées par l'adversaire, tirée au sort, a échoué. Son effet de départ n'a pas été appliqué et le registre la porte « déjouée » ; l'adversaire la croit en place et ne l'apprend qu'en s'en servant.",
+        "marque": {
+          "icone": "contre-espionnage",
+          "cible": "camp",
+          "vue_par": [
+            "acheteur"
+          ]
+        }
+      },
+      {
+        "id": "verts-cloches-d-alarme",
+        "atout": "cloches-d-alarme",
+        "nom": "Cloches d'alarme",
+        "famille": "preparatifs",
+        "camp": "verts",
+        "role": "defenseur",
+        "prix": 4,
+        "quantite": 1,
+        "etat": "servi",
+        "usages_restants": 0,
+        "duree": {
+          "usages": 1
+        },
+        "choix": {},
+        "cibles": [],
+        "connu": "jeu",
+        "revele": true,
+        "revele_au_tour": 2,
+        "regle": "Au premier assaut donné de nuit contre un rempart, une porte ou un quai, l'attaquant n'a aucun bonus de surprise (pas de +2 au combat, pas de −2 aux batteries surprises) et l'alarme du château est donnée aussitôt. Servi après ce premier assaut de nuit.",
+        "marque": {
+          "icone": "cloches-d-alarme",
+          "cible": "camp",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "servi_au_tour": 2
+      },
+      {
+        "id": "verts-vhagar-rappele",
+        "atout": "vhagar-rappele",
+        "nom": "Vhagar rappelé",
+        "famille": "ciel",
+        "camp": "verts",
+        "role": "defenseur",
+        "prix": 18,
+        "quantite": 1,
+        "etat": "actif",
+        "usages_restants": 1,
+        "duree": {
+          "usages": 1
+        },
+        "choix": {},
+        "cibles": [],
+        "connu": "jeu",
+        "revele": false,
+        "revele_au_tour": null,
+        "regle": "Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.",
+        "marque": {
+          "icone": "vhagar-rappele",
+          "cible": "camp",
+          "vue_par": [
+            "acheteur"
+          ]
+        }
+      }
+    ],
+    "adverses": [
+      {
+        "id": "noirs-porte-felee",
+        "atout": "porte-felee",
+        "nom": "Porte fêlée",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "etat": "actif",
+        "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+        "revele_au_tour": 8,
+        "marque": {
+          "icone": "porte-felee",
+          "cible": "porte",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "cibles": [
+          {
+            "genre": "porte",
+            "id": "La porte du Roi",
+            "nom": "La porte du Roi",
+            "x": 1908,
+            "y": 654,
+            "servi": false,
+            "revele": true
+          }
+        ]
+      }
+    ],
+    "marques": [
+      {
+        "atout": "contre-espionnage",
+        "entree": "verts-contre-espionnage",
+        "nom": "Contre-espionnage",
+        "icone": "contre-espionnage",
+        "camp": "verts",
+        "a_soi": true,
+        "etat": "actif",
+        "regle": "Tout jet du réseau adverse où il risque d'être découvert se fait à −2. À la mise en place, outils/atouts.mjs a jeté 1d6 en secret : sur 5 ou 6, une des intelligences achetées par l'adversaire, tirée au sort, a échoué. Son effet de départ n'a pas été appliqué et le registre la porte « déjouée » ; l'adversaire la croit en place et ne l'apprend qu'en s'en servant.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "camp"
+        }
+      },
+      {
+        "atout": "cloches-d-alarme",
+        "entree": "verts-cloches-d-alarme",
+        "nom": "Cloches d'alarme",
+        "icone": "cloches-d-alarme",
+        "camp": "verts",
+        "a_soi": true,
+        "etat": "servi",
+        "regle": "Au premier assaut donné de nuit contre un rempart, une porte ou un quai, l'attaquant n'a aucun bonus de surprise (pas de +2 au combat, pas de −2 aux batteries surprises) et l'alarme du château est donnée aussitôt. Servi après ce premier assaut de nuit.",
+        "usages_restants": 0,
+        "quantite": 1,
+        "cible": {
+          "genre": "camp"
+        }
+      },
+      {
+        "atout": "vhagar-rappele",
+        "entree": "verts-vhagar-rappele",
+        "nom": "Vhagar rappelé",
+        "icone": "vhagar-rappele",
+        "camp": "verts",
+        "a_soi": true,
+        "etat": "actif",
+        "regle": "Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.",
+        "usages_restants": 1,
+        "quantite": 1,
+        "cible": {
+          "genre": "camp"
+        }
+      },
+      {
+        "atout": "porte-felee",
+        "entree": "noirs-porte-felee",
+        "nom": "Porte fêlée",
+        "icone": "porte-felee",
+        "camp": "noirs",
+        "a_soi": false,
+        "etat": "actif",
+        "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "porte",
+          "id": "La porte du Roi",
+          "nom": "La porte du Roi",
+          "x": 1908,
+          "y": 654,
+          "servi": false,
+          "revele": true
+        }
+      }
+    ]
+  },
+  "chefs": {
+    "otto": {
+      "x": 3450,
+      "y": 1230,
+      "lieu": "Le Donjon Rouge, tour de la Main"
+    }
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "boyau",
+        "nom": "Le boyau",
+        "genre": "passage",
+        "x": 3358,
+        "y": 1137
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  },
+  "peuple": {
+    "_": "La colère des quartiers où vous avez des troupes ou que vous tenez : 0 à 6, et le camp qu'elle vise. 4–5 : troubles ; 6 : émeute. « tenu » : vous y êtes seuls, vous pouvez y distribuer du grain, proclamer, pendre vos pillards.",
+    "quartiers": [
+      {
+        "id": "porte-dragons",
+        "nom": "La porte des Dragons",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "porte-vieille",
+        "nom": "La Vieille Porte",
+        "colere": 3,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "porte-dieux",
+        "nom": "La porte des Dieux",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "porte-lion",
+        "nom": "La porte du Lion",
+        "colere": 1,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "porte-gadoue",
+        "nom": "La porte de la Gadoue",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "porte-fer",
+        "nom": "La porte de Fer",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "rempart-couchant",
+        "nom": "Le rempart du couchant",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "marche-chevaux",
+        "nom": "Le marché aux chevaux",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "visenya",
+        "nom": "La colline de Visenya",
+        "colere": 1,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "rue-acier",
+        "nom": "La rue d'Acier",
+        "colere": 1,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "grande-place",
+        "nom": "La grande place",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "guilde",
+        "nom": "La Guilde des Alchimistes",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "casernes",
+        "nom": "Les casernes du Guet",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "culpucier",
+        "nom": "Le Culpucier",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "rive-nera",
+        "nom": "La rive de la Néra",
+        "colere": 1,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "marche-poissons",
+        "nom": "Le marché aux poissons",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "crochet",
+        "nom": "Le Crochet",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "donjon-rouge",
+        "nom": "Le Donjon Rouge",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "rue-fer",
+        "nom": "La rue de Fer",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "rhaenys",
+        "nom": "La colline de Rhaenys",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "rempart-levant",
+        "nom": "Le rempart du levant",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "quartier-mer",
+        "nom": "Le quartier de la mer",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      }
+    ]
+  },
+  "vivres": {
+    "_": "Vos vivres. Une ration nourrit un homme un jour ; le compte se fait à chaque aube. Une troupe qui ne mange pas perd du moral.",
+    "besoin_par_jour": 4727,
+    "dans_l_enceinte": 0,
+    "hors_de_l_enceinte": 4727,
+    "reserve_du_donjon": 11400,
+    "enceinte_coupee": false,
+    "quartiers_tenus": 21,
+    "part_gratuite_par_jour": 6300,
+    "magasins": 0,
+    "rations_des_trains": 0,
+    "jours_dans_l_enceinte": null,
+    "jours_hors_de_l_enceinte": null,
+    "affamees": []
+  },
+  "cavaliers": {
+    "total": 2,
+    "libres": 2,
+    "en_course": [],
+    "bulles": false,
+    "en_reconnaissance": false,
+    "rapports": [
+      {
+        "id": "bulle-voix-otto-la-garnison-du-donjon-rouge-10",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 10,
+        "parti_au_tour": 10,
+        "heure_depart": null,
+        "bataille": "otto-la-garnison-du-donjon-rouge",
+        "bataille_nom": "La garnison du Donjon Rouge",
+        "commandant_nom": "le capitaine des Garde de maison",
+        "qui": "le capitaine des Garde de maison",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Reçu, j'exécute l'ordre du t6. Pas un coup de feu, pas une perte. Rien de l'ennemi en vue ; la dernière nouvelle de dragons date du premier jour et ne vaut rien. Postes : Garde de maison (1) à la Voûte de la barbacane ; Garde de maison (2) au Mur du nord ; arbalétriers à la Courtine sud ; garde jurée à la Porte ferrée ; Garde Royale (1) à Maegor auprès du roi ; Garde Royale (2) à la Poterne de l'ouest pour l'escorte de nuit ; batterie en route pour la Tour côté barbacane ; chasseurs cachés sur Visenya. Les maçons n'ont PAS bougé de la Voûte : le boyau n'est pas encore muré, je les y renvoie. Personne encore à la Herse, au Premier bout de mur, au Second bout de parapet ni à la Tour du sud-est. Tout le monde est frais.",
+          "intention": "Les maçons murent le boyau, puis barricadent la Seconde porte. La batterie monte sur la Tour côté barbacane. Quarante hommes de la Garde de maison (2) descendent garder les caves, le reste tient le Mur du nord.",
+          "demande": "Il me manque des hommes pour le Premier bout de mur et la Tour du sud-est : si vous avez une compagnie à m'envoyer, c'est là qu'elle irait. Sinon, je dégarnis la Voûte.",
+          "ordres": [
+            "dr-macons Barricader une rue — J'exécute l'ordre d'Otto du t6, qui n'a pas pris : les maçons sont toujours à la Voûte. Ils vont murer Le boyau, le seul passage par-dessous qu'on connaisse, avant toute autre chose.",
+            "dr-scorpions Guetter le ciel — J'exécute l'ordre du t9. La batterie s'installe sur la Tour côté barbacane, d'où elle couvre la Voûte, la Herse et le Mur du nord. Elle ne tire que sur un dragon.",
+            "dr-garde-b Tenir un rempart — J'exécute l'ordre du t6. Le gros de la troupe tient le Mur du nord, mais quarante hommes sûrs descendent garder Ses caves et l'Escalier des caves, pour qu'aucun débouché par-dessous ne rest…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-cav-v-8-35",
+        "course": "cav-v-8-35",
+        "remis_au_tour": 10,
+        "parti_au_tour": 8,
+        "heure_depart": "Premier jour, la nuit — septième heure de la nuit",
+        "bataille": "otto-la-reserve-de-la-grande-place",
+        "bataille_nom": "La réserve de la grande place",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "porte-vieille",
+          "nom": "La Vieille Porte",
+          "x": 1830,
+          "y": 2620
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Cette lettre précise celle du tour 7, elle ne la change pas. Le quartier de la Vieille Porte est encore à nous seuls, mais sa colère contre nous est à 5 : à 6, une foule de cinq cents se lève à l'aube. N'attendez donc pas que la porte soit refermée. Dès cette lettre reçue, faites « Distribuer du grain » dans le quartier de la Vieille Porte par les seaux, qui sont derrière vous et hors du combat. C'est le seul geste sûr avant l'aube, et il passe avant tout le reste, sauf la porte elle-même. Les hommes d'armes chassent les coupe-jarrets et les prêcheurs, et referment la porte. Les seaux la barricadent ensuite. Le prince Aemond et Vhagar frappent ce tour le bélier de relève et les archers devant la porte du Roi. Vos deux batteries tirent sur ce qui bat la porte du Roi, et sur tout dragon ennemi qui paraîtrait. — LIMITE : Ne pas sortir des murs. Aucune violence contre les habitants, aucun pillage, aucun feu, et pas de réquisition dans ce quartier. Ne pas distribuer deux fois le même tour dans le même quartier. — DEVANT L'IMPRÉVU : Si la porte du Roi cède : cent hommes et les seaux tiennent la Vieille Porte, les trois cents autres vont à la fourche du Pain tenir la rue avec le Guet. Si la foule se lève malgré le grain : ne la chargez pas, reculez en ordre à la fourche des Tonnelles et donnez encore du grain dès que vous le pouvez. Si l'armée ennemie entre en force par la Vieille Porte : barrez la rue aux Tavernes-Basses. — COMPTE RENDU ATTENDU : Dès que le grain est donné : la colère du quartier et l'état de la porte. Puis ce que vous savez de la porte du Roi, à chaque alerte.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-v-9-46"
+      },
+      {
+        "id": "bulle-cav-v-9-42",
+        "course": "cav-v-9-42",
+        "remis_au_tour": 10,
+        "parti_au_tour": 9,
+        "heure_depart": "Premier jour, la nuit — huitième heure de la nuit",
+        "bataille": null,
+        "bataille_nom": null,
+        "commandant_nom": null,
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "rhaenys",
+          "nom": "La colline de Rhaenys",
+          "x": 3290,
+          "y": 2300
+        },
+        "ordre": "Brûler un point — Les baraques du gué — 350 m au sud-ouest de : La porte du Roi ; but : Brûler le trébuchet monté aux baraques du gué, à 250 m de la porte du Roi, et ce qui l'entoure de près. C'est leur dernier engin pour battre nos murs ;…",
+        "trouve": true,
+        "commandant": null
+      },
+      {
+        "id": "bulle-rap-v-9-43",
+        "course": "rap-v-9-43",
+        "remis_au_tour": 10,
+        "parti_au_tour": 9,
+        "heure_depart": "Premier jour, la nuit — neuvième heure de la nuit",
+        "bataille": "otto-la-garde-de-la-porte-de-la-gadoue",
+        "bataille_nom": "La garde de la porte de la Gadoue",
+        "commandant_nom": "le capitaine des Piquiers",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Piquiers",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "Reçu l'ordre du t7, exécuté. À la Gadoue, porte close et barricadée, mur du fleuve tenu : piquiers, arbalétriers et Guet sont au complet, frais et en ordre. Rien sur la Néra ni devant le quai d'amont. Les maçons sont à la porte du Roi, côté ville, vers (1931,865). Ils ont perdu deux hommes. Ce qu'ils voient : la porte du Roi est enfoncée, environ 300 hommes d'armes se battent au pied de la porte, et 400 autres, frais, attendent à 150 m dehors. Syrax et Caraxès sont tous deux au-dessus des baraques du gué : c'est probable, pas sûr. Les levées et une partie des archers ennemis sont ébranlés, et un corps d'hommes d'armes brûlé par Vhagar reflue vers leur camp. Leur trébuchet est monté. Une vingtaine de septons ennemis sont entrés et prêchent près de nos maçons.",
+          "intention": "La Gadoue tient porte close, comme ordonné. Les maçons barricadent la fourche du Pain pour y recueillir le Guet de la porte du Roi. S'ils en sont chassés, ils barricadent la place des Brasseurs.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir un rempart — J'exécute l'ordre reçu au t7 : la porte de la Gadoue reste close et tenue, avec le mur du fleuve, le quai d'amont et le marché aux poissons sous surveillance jour et nuit. Je ne la d…",
+            "gadoue-macons Barricader une rue — J'exécute le cas prévu par l'ordre du t7 : la porte du Roi est tombée, donc on barricade la fourche du Pain pour que le Guet de la porte du Roi s'y replie et que l'ennemi entré par la…"
+          ]
+        },
+        "releve": "4 troupes, 1048 hommes — La porte de la Gadoue, La porte du Roi ; 12 ennemis en vue",
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-v-10-47",
+            "parti_au_tour": 10,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : la porte du Roi est enfoncée, et l'ennemi se bat sous sa voûte. Le Guet (2), la milice (1) et vos maçons, qui barricadent la fourche du Pain, y tiennent seuls la rue jusqu'à l'arrivée de la réserve des hommes d'armes. Envoyez-y tout de suite vos Piquiers (1), par l'intérieur de la ville, à la fourche du Pain. Ils doivent tenir la rue derrière la barricade : c'est le verrou de la route de la grande place et du château. Une fois sur place, ils se règlent sur le capitaine des Hommes d'armes, qui commande à la porte du Roi. Le Guet (1) et les arbalétriers (2) gardent la Gadoue close et le mur du fleuve, derrière la barricade déjà dressée. — LIMITE : Seuls les piquiers partent. La porte de la Gadoue reste close, et personne ne sort des murs. À la porte du Roi, les piquiers tiennent la rue : ils ne sortent pas par la voûte pour poursuivre. — DEVANT L'IMPRÉVU : Si des barques ou une troupe ennemie se montrent devant la Gadoue avant le départ des piquiers : ils restent, vous tenez, et vous me prévenez. Si la fourche du Pain est déjà perdue quand ils arrivent : ils barrent la rue plus en arrière, devant la grande place, avec ce qui reflue, sans se faire tourner. Si un dragon ennemi passe : à couvert, et on laisse tirer les batteries. — COMPTE RENDU ATTENDU : Dites-moi l'heure de départ des piquiers. Puis, dès leur arrivée, ce qu'ils trouvent à la fourche du Pain. Et ce que l'on voit sur la Néra, à chaque alerte."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-v-9-45",
+        "course": "rap-v-9-45",
+        "remis_au_tour": 10,
+        "parti_au_tour": 9,
+        "heure_depart": "Premier jour, la nuit — neuvième heure de la nuit",
+        "bataille": "otto-la-garde-de-la-porte-des-dragons",
+        "bataille_nom": "La garde de la porte des Dragons",
+        "commandant_nom": "le capitaine des Manteaux d'or (Guet)",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Manteaux d'or (Guet)",
+        "vient_de": {
+          "secteur": "porte-dragons",
+          "nom": "La porte des Dragons",
+          "x": 3140,
+          "y": 2850
+        },
+        "commandant": {
+          "texte": "Toujours sur votre ordre du t5, que j'exécute. Porte des Dragons : rien devant nous, rien vu vers la Vieille Porte. Le Guet est frais et tient le mur, les scorpions sont sur la tour, au guet du ciel. Les maçons étaient encore à la porte ; je les envoie au Dragon-Tombé pour la barricade face à l'ouest. Porte du Roi, vu par la milice : la porte est enfoncée et environ 300 hommes d'armes se battent à son pied. Environ 400 autres sont en réserve à 150 m. Syrax et Caraxès sont aux baraques du gué. Un trébuchet est monté. Leurs levées et un corps d'hommes d'armes sont ébranlés ou en déroute après le feu de Vhagar. Une vingtaine de septons sont déjà dans la ville près de la milice. La milice a peu perdu, mais elle n'a plus que 8 traits et son moral flanche.",
+          "intention": "Tenir la porte des Dragons fermée et dresser la barricade du Dragon-Tombé. La milice tient le mur du Roi tant qu'elle a des traits, puis se replie aux Cruches.",
+          "demande": "Des flèches pour la milice de la porte du Roi, ou la permission de la retirer aux Cruches si la réserve ne peut refermer la brèche.",
+          "ordres": [
+            "toute la bataille Tenir un rempart — J'exécute l'ordre reçu au t5 : tenir la porte des Dragons et son mur, porte fermée, en gardant le flanc ouest (Vieille Porte) le long du mur du sud.",
+            "dragons-macons Se porter à — J'exécute l'ordre reçu au t5 (barricade du Dragon-Tombé face à l'ouest). Exception : les maçons sont restés à la porte malgré trois ordres de barricader ; je les déplace d'abord au carrefour…",
+            "dragons-milice Tenir un rempart — J'exécute l'ordre reçu au t5 : la milice reste à la porte du Roi, sous la réserve. Elle tient le mur et tire sur les hommes d'armes qui se battent au pied de la porte enfoncée, pour aid…"
+          ]
+        },
+        "releve": "4 troupes, 853 hommes — La porte des Dragons, La porte du Roi ; 12 ennemis en vue"
+      },
+      {
+        "id": "bulle-rap-v-9-46",
+        "course": "rap-v-9-46",
+        "remis_au_tour": 10,
+        "parti_au_tour": 9,
+        "heure_depart": "Premier jour, la nuit — neuvième heure de la nuit",
+        "bataille": "otto-la-reserve-de-la-grande-place",
+        "bataille_nom": "La réserve de la grande place",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "porte-vieille",
+          "nom": "La Vieille Porte",
+          "x": 1830,
+          "y": 2620
+        },
+        "commandant": {
+          "texte": "Reçu votre lettre de la porte du Roi : je l'exécute. À la Vieille Porte, les hommes d'armes ont fouillé le mur à l'est des Tavernes-Basses sans trouver les coupe-jarrets ni les prêcheurs. Ils se sont évanouis : je ne sais pas s'ils sont sortis ou s'ils se cachent dans le quartier. Aucune armée ennemie n'a été vue devant la porte. Les seaux ont commencé à distribuer le grain. Je ne connais pas encore la nouvelle colère du quartier. Les hommes d'armes sont quatre cents, frais et en ordre, sans perte. Ils sont à deux kilomètres du Pain. Comptez à peu près une heure de marche. Devant la porte du Roi, nos batteries voient environ trois cents hommes d'armes ennemis aux prises sous la voûte. Quatre cents autres attendent en réserve à cent cinquante mètres, intacts. Syrax et Caraxès sont posés, montés, aux baraques du gué, à trois cents mètres de la porte : ils peuvent frapper la rue d'un instant à l'autre. Leur trébuchet est monté hors de portée de nos scorpions. Une vingtaine de prêcheurs sont entrés et se trouvent au sud de la porte du Roi, vers les Brasseurs. La batterie mobile est à cinquante mètres de la voûte : elle est exposée.",
+          "intention": "Les quatre cents hommes d'armes vont tous au Pain, derrière la barricade des maçons, sans se diviser. Ils tiennent la rue jusqu'aux Cruches et ne contre-attaquent que si l'ennemi s'use. Les seaux referment et gardent seuls la Vieille Porte. Les batteries tirent d'abord sur les dragons. La mobile se repliera au Pain si la voûte est forcée.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Se porter à — J'exécute la lettre partie au tour 9 : la porte du Roi a cédé, tout notre effort passe derrière elle. Les hommes d'armes, en entier, gagnent au plus vite la fourche du Pain pour tenir la…",
+            "reserve-seaux Bloquer une porte — J'exécute la lettre du tour 9 : les seaux referment la Vieille Porte, la barricadent et la gardent seuls, pendant que les hommes d'armes partent pour la porte du Roi. Le grain est en co…",
+            "reserve-scorpions Tirer à vue — J'exécute la lettre : la batterie mobile tire d'abord sur tout dragon ennemi qui s'approche à 350 m (Syrax et Caraxès sont posés aux baraques du gué, à 300 m), puis sur les hommes d'armes…"
+          ]
+        },
+        "releve": "5 troupes, 1020 hommes — La Vieille Porte, La porte du Roi, La porte des Dieux ; 12 ennemis en vue",
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-v-9-41",
+            "parti_au_tour": 9,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : la porte du Roi a cédé à la septième heure (son vantail était fêlé d'avance). Une bannière d'hommes d'armes ennemie, environ 350, se bat sous la voûte contre le Guet (2) et la milice (1). Le reste de leur assaut a reculé : Vhagar a mis en fuite la bannière de relève, et leurs archers comme leurs levées se sont repliés derrière les levées de terre. Votre effort passe tout entier derrière la porte du Roi. Il faut tenir la rue entre le carrefour des Cruches et la fourche du Pain, avec le Guet (2), la milice (1) et les maçons (2) qui y sont déjà : laissez les maçons barricader à la fourche du Pain, puis rejetez dehors ce qui est entré si l'ennemi s'use. Vos deux batteries tirent sur ce qui passe la voûte et sur tout dragon. À la Vieille Porte, cent hommes et les seaux tiennent la porte refermée, et le grain est donné si ce n'est pas fait. Il faut tenir jusqu'au jour : chaque h — LIMITE : Ne pas sortir des murs, même derrière un ennemi qui fuit. Ne pas lâcher la fourche du Pain : derrière elle, la route de la grande place et du château est ouverte. Aucun feu, aucune violence contre les habitants. — DEVANT L'IMPRÉVU : Si la rue est perdue et que l'ennemi entre en force : décrochez en ordre jusqu'à la grande place et barrez-la, sans vous faire tourner ni écraser. Si un dragon ennemi paraît : tout le monde à couvert, et seules les batteries tirent. Si une foule se lève à la Vieille Porte : vous ne la chargez pas, vous reculez à la fourche des Tonnelles et vous redonnez du grain dès que vous le pouvez. — COMPTE RENDU ATTENDU : Dès cette lettre reçue, dites-moi qui tient la rue derrière la porte du Roi, ce que l'ennemi a fait entrer, vos pertes et l'état de la barricade. Ensuite, un rapport à chaque heure."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-v-10-50",
+        "course": "rap-v-10-50",
+        "remis_au_tour": 10,
+        "parti_au_tour": 10,
+        "heure_depart": "Premier jour, la nuit — dixième heure de la nuit",
+        "bataille": "otto-la-garde-de-la-porte-de-fer",
+        "bataille_nom": "La garde de la porte de Fer",
+        "commandant_nom": "le capitaine des Piquiers",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Piquiers",
+        "vient_de": {
+          "secteur": "porte-fer",
+          "nom": "La porte de Fer",
+          "x": 4230,
+          "y": 2000
+        },
+        "commandant": {
+          "texte": "Porte du Roi, enfoncée : le Guet (2) s'y bat au corps à corps contre environ 300 hommes d'armes, au pied de la porte. Il tient encore, en ordre, environ 290 hommes : nous avons perdu un homme sur vingt-cinq. Il ne lui reste que 8 traits. Derrière, environ 400 hommes d'armes frais attendent à 150 m. Deux dragons montés sont posés aux baraques du gué : Syrax et Caraxès. La troupe brûlée par Vhagar reflue vers leur camp. Archers et levées sont ébranlés et ont reculé, mais une bannière d'archers s'est ralliée autour de la reine. Leur trébuchet est monté et leur train arrivé. Une vingtaine de septons sont entrés dans le quartier, vers 1979,896. Porte de Fer : rien devant. Piques, arbalètes et scorpions sont frais et au mur.",
+          "intention": "Le Guet tient la porte enfoncée, à l'abri des tours. S'il est chassé, il tient au carrefour des Cruches. Au Fer, les piques rentrent en dedans de la porte et le reste tient le mur. J'applique votre ordre du t3.",
+          "demande": "Envoyez maintenant à la porte du Roi la contre-attaque des hommes d'armes que vous aviez promise : le Guet ne tiendra pas seul quand leur réserve de 400 hommes et deux dragons s'y jetteront.",
+          "ordres": [
+            "toute la bataille Tenir un rempart — J'exécute l'ordre d'Otto du t3 : tenir la porte de Fer et son mur, durer. Les piques rentrent EN DEDANS de la porte (côté ville, à 15 m du mur) : à 4473 elles semblent hors les murs,…",
+            "fer-guet Tenir — J'exécute l'ordre d'Otto du t3 (porte du Roi enfoncée) : le Guet bouche la porte enfoncée et le passage juste derrière, en gardant l'abri des tours et du parapet contre Syrax et Caraxès, en attendant la…"
+          ],
+          "ecrit_au_tour": 10
+        },
+        "releve": "4 troupes, 853 hommes — La porte de Fer, La rue d'Acier ; Manteaux d'or (Guet) (2) (en déroute) ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-voix-otto-la-garnison-du-donjon-rouge-11",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 11,
+        "parti_au_tour": 11,
+        "heure_depart": null,
+        "bataille": "otto-la-garnison-du-donjon-rouge",
+        "bataille_nom": "La garnison du Donjon Rouge",
+        "commandant_nom": "le capitaine des Garde de maison",
+        "qui": "le capitaine des Garde de maison",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Reçu l'ordre du t6, je l'exécute. Rien en vue de l'ennemi depuis le château ; pas de dragon vu depuis deux jours. Aucune perte, les hommes sont frais. Postes : Garde de maison (1) à la Voûte de la barbacane ; Garde de maison (2) au Mur du nord ; arbalétriers à la Courtine sud ; batterie à la Tour côté barbacane, qui guette le ciel ; garde jurée à la Porte ferrée, juste au-dessus de l'Escalier du boyau ; Garde Royale (1) à Maegor ; Garde Royale (2) à la Poterne de l'ouest, prête pour l'escorte de nuit ; chasseurs cachés sur la colline de Visenya. Les maçons sont restés bloqués à la Voûte depuis le t4 : le boyau n'est PAS encore muré, je les y envoie maintenant. Sont toujours vides : la Herse, le Premier bout de mur, le Second bout de parapet et la Tour du sud-est.",
+          "intention": "Maçons au boyau pour le murer, puis la Seconde porte. Garde de maison (2) au Mur du nord, avec quarante hommes à l'Escalier des caves.",
+          "demande": "Une compagnie pour le Premier bout de mur et la Tour du sud-est, qui restent vides.",
+          "ordres": [
+            "dr-macons Se porter à — J'exécute l'ordre d'Otto du t6 : finir Le boyau. Les maçons n'ont pas quitté la Voûte depuis le t4. Je les porte d'abord au boyau par un ordre de marche simple ; une fois sur place, ils le murent…",
+            "dr-garde-b Tenir un rempart — J'exécute l'ordre d'Otto du t6 : le gros de la Garde de maison (2) tient le Mur du nord. Quarante hommes sûrs restent en bas, à l'Escalier des caves (80 m du mur), pour garder Ses caves."
+          ]
+        }
+      },
+      {
+        "id": "bulle-cav-v-9-41",
+        "course": "cav-v-9-41",
+        "remis_au_tour": 11,
+        "parti_au_tour": 9,
+        "heure_depart": "Premier jour, la nuit — huitième heure de la nuit",
+        "bataille": "otto-la-reserve-de-la-grande-place",
+        "bataille_nom": "La réserve de la grande place",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "porte-vieille",
+          "nom": "La Vieille Porte",
+          "x": 1830,
+          "y": 2620
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : la porte du Roi a cédé à la septième heure (son vantail était fêlé d'avance). Une bannière d'hommes d'armes ennemie, environ 350, se bat sous la voûte contre le Guet (2) et la milice (1). Le reste de leur assaut a reculé : Vhagar a mis en fuite la bannière de relève, et leurs archers comme leurs levées se sont repliés derrière les levées de terre. Votre effort passe tout entier derrière la porte du Roi. Il faut tenir la rue entre le carrefour des Cruches et la fourche du Pain, avec le Guet (2), la milice (1) et les maçons (2) qui y sont déjà : laissez les maçons barricader à la fourche du Pain, puis rejetez dehors ce qui est entré si l'ennemi s'use. Vos deux batteries tirent sur ce qui passe la voûte et sur tout dragon. À la Vieille Porte, cent hommes et les seaux tiennent la porte refermée, et le grain est donné si ce n'est pas fait. Il faut tenir jusqu'au jour : chaque h — LIMITE : Ne pas sortir des murs, même derrière un ennemi qui fuit. Ne pas lâcher la fourche du Pain : derrière elle, la route de la grande place et du château est ouverte. Aucun feu, aucune violence contre les habitants. — DEVANT L'IMPRÉVU : Si la rue est perdue et que l'ennemi entre en force : décrochez en ordre jusqu'à la grande place et barrez-la, sans vous faire tourner ni écraser. Si un dragon ennemi paraît : tout le monde à couvert, et seules les batteries tirent. Si une foule se lève à la Vieille Porte : vous ne la chargez pas, vous reculez à la fourche des Tonnelles et vous redonnez du grain dès que vous le pouvez. — COMPTE RENDU ATTENDU : Dès cette lettre reçue, dites-moi qui tient la rue derrière la porte du Roi, ce que l'ennemi a fait entrer, vos pertes et l'état de la barricade. Ensuite, un rapport à chaque heure.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-v-10-52"
+      },
+      {
+        "id": "bulle-cav-v-10-47",
+        "course": "cav-v-10-47",
+        "remis_au_tour": 11,
+        "parti_au_tour": 10,
+        "heure_depart": "Premier jour, la nuit — neuvième heure de la nuit",
+        "bataille": "otto-la-garde-de-la-porte-de-la-gadoue",
+        "bataille_nom": "La garde de la porte de la Gadoue",
+        "commandant_nom": "le capitaine des Piquiers",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : la porte du Roi est enfoncée, et l'ennemi se bat sous sa voûte. Le Guet (2), la milice (1) et vos maçons, qui barricadent la fourche du Pain, y tiennent seuls la rue jusqu'à l'arrivée de la réserve des hommes d'armes. Envoyez-y tout de suite vos Piquiers (1), par l'intérieur de la ville, à la fourche du Pain. Ils doivent tenir la rue derrière la barricade : c'est le verrou de la route de la grande place et du château. Une fois sur place, ils se règlent sur le capitaine des Hommes d'armes, qui commande à la porte du Roi. Le Guet (1) et les arbalétriers (2) gardent la Gadoue close et le mur du fleuve, derrière la barricade déjà dressée. — LIMITE : Seuls les piquiers partent. La porte de la Gadoue reste close, et personne ne sort des murs. À la porte du Roi, les piquiers tiennent la rue : ils ne sortent pas par la voûte pour poursuivre. — DEVANT L'IMPRÉVU : Si des barques ou une troupe ennemie se montrent devant la Gadoue avant le départ des piquiers : ils restent, vous tenez, et vous me prévenez. Si la fourche du Pain est déjà perdue quand ils arrivent : ils barrent la rue plus en arrière, devant la grande place, avec ce qui reflue, sans se faire tourner. Si un dragon ennemi passe : à couvert, et on laisse tirer les batteries. — COMPTE RENDU ATTENDU : Dites-moi l'heure de départ des piquiers. Puis, dès leur arrivée, ce qu'ils trouvent à la fourche du Pain. Et ce que l'on voit sur la Néra, à chaque alerte.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-v-10-49"
+      },
+      {
+        "id": "bulle-cav-v-10-48",
+        "course": "cav-v-10-48",
+        "remis_au_tour": 11,
+        "parti_au_tour": 10,
+        "heure_depart": "Premier jour, la nuit — neuvième heure de la nuit",
+        "bataille": null,
+        "bataille_nom": null,
+        "commandant_nom": null,
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "rhaenys",
+          "nom": "La colline de Rhaenys",
+          "x": 3290,
+          "y": 2300
+        },
+        "ordre": "Se poser — Le Donjon Rouge — La grande cour ; but : Ramener Vhagar dans la grande cour du Donjon Rouge, sous les batteries du château et à portée de ma voix. Ainsi, mes ordres lui parviennent sans cavalier, et il peut frapper à l'aube, dès…",
+        "trouve": true,
+        "commandant": null
+      },
+      {
+        "id": "bulle-rap-v-10-49",
+        "course": "rap-v-10-49",
+        "remis_au_tour": 11,
+        "parti_au_tour": 10,
+        "heure_depart": "Premier jour, la nuit — dixième heure de la nuit",
+        "bataille": "otto-la-garde-de-la-porte-de-la-gadoue",
+        "bataille_nom": "La garde de la porte de la Gadoue",
+        "commandant_nom": "le capitaine des Piquiers",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Piquiers",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "Reçu votre ordre du t10, j'exécute : les piquiers (400, frais, en ordre) quittent la Gadoue ce tour, par l'intérieur de la ville. Rien devant la Gadoue, rien sur la Néra. Le Guet (1) et les arbalétriers (2) restent sur le mur, porte close, derrière la barricade. Fait nouveau, que vous ignorez peut-être : mes maçons ont été chassés de la fourche du Pain par un incendie ; ils ont perdu quatre hommes et sont ébranlés, vers la place des Charbons. Il y a deux heures, ils voyaient 300 hommes d'armes au pied de la porte du Roi et 400 frais en réserve à 150 m, Syrax et Caraxès aux baraques du gué, le trébuchet monté.",
+          "intention": "Je tiens la fourche du Pain pour perdue tant qu'elle brûle : piquiers et maçons barrent la rue à la place des Brasseurs, derrière une nouvelle barricade, et avancent à la fourche si le feu tombe et qu'elle est encore à nous.",
+          "demande": "Un feu à la fourche du Pain dans nos rues : s'il n'est pas éteint, il gagnera les quartiers et la colère contre nous — envoyez-y le Guet ou des seaux si vous en avez.",
+          "ordres": [
+            "gadoue-piques Se porter à — J'exécute l'ordre reçu au t10 (piquiers à la porte du Roi, par l'intérieur de la ville), adapté à un fait nouveau : les maçons ont été chassés de la fourche du Pain par un incendie. Je porte…",
+            "gadoue-macons Barricader une rue — J'exécute l'ordre du t7 (barricader derrière la porte du Roi tombée), en le reportant à la place des Brasseurs puisque l'incendie les a chassés de la fourche du Pain : dresser la barri…"
+          ]
+        },
+        "releve": "4 troupes, 1046 hommes — La porte de la Gadoue, La rue d'Acier ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-v-10-51",
+        "course": "rap-v-10-51",
+        "remis_au_tour": 11,
+        "parti_au_tour": 10,
+        "heure_depart": "Premier jour, la nuit — dixième heure de la nuit",
+        "bataille": "otto-la-garde-de-la-porte-des-dragons",
+        "bataille_nom": "La garde de la porte des Dragons",
+        "commandant_nom": "le capitaine des Manteaux d'or (Guet)",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Manteaux d'or (Guet)",
+        "vient_de": {
+          "secteur": "porte-dragons",
+          "nom": "La porte des Dragons",
+          "x": 3140,
+          "y": 2850
+        },
+        "commandant": {
+          "texte": "Toujours sous votre ordre du t5, je l'exécute. Porte des Dragons fermée et tenue : le Guet est au mur, frais, 300 hommes ; les deux scorpions sont sur la tour, au guet du ciel. Rien vu de l'ennemi chez nous ni vers la Vieille Porte. Les maçons sont restés à la porte : je les envoie de nouveau dresser la barricade du Dragon-Tombé face à l'ouest. Milice (porte du Roi) : elle a dû quitter le rempart, qui brûle. Elle est ébranlée, il lui reste 360 hommes et presque plus de flèches. À sa dernière vue, il y a deux heures : environ 300 hommes d'armes au pied de la porte du Roi enfoncée, 400 en réserve derrière eux, Syrax et Caraxès posés aux baraques du gué, un trébuchet monté, et leurs levées et archers ébranlés. Le feu de la porte du Roi peut gagner les rues.",
+          "intention": "Je tiens le mur et la porte des Dragons, et je barricade le Dragon-Tombé face à l'ouest. Je rallie la milice à la place des Charbons, hors du feu ; elle reste en réserve et ne combat pas.",
+          "demande": "Pour la milice ébranlée et sans flèches, dites-moi si elle doit retourner sous la réserve à la porte du Roi ou si elle peut redescendre vers moi.",
+          "ordres": [
+            "toute la bataille Tenir un rempart — J'exécute l'ordre reçu au t5 : tenir la porte des Dragons et son mur, porte fermée, et se garder de l'ouest (Vieille Porte) le long du mur du sud.",
+            "dragons-macons Barricader une rue — J'exécute l'ordre reçu au t5 : dresser la barricade du carrefour du Dragon-Tombé face à l'ouest, contre un ennemi qui viendrait de la Vieille Porte par l'intérieur. Exception : les ma…",
+            "dragons-milice Se reposer — J'improvise : la milice ébranlée a quitté le rempart en flammes de la porte du Roi. Elle se rallie à la place des Charbons, hors du feu et du contact, pour rester une réserve utilisable sous…"
+          ]
+        },
+        "releve": "4 troupes, 818 hommes — La porte des Dragons, La rue d'Acier ; Milice urbaine (1) (ébranlé) ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-v-10-52",
+        "course": "rap-v-10-52",
+        "remis_au_tour": 11,
+        "parti_au_tour": 10,
+        "heure_depart": "Premier jour, la nuit — dixième heure de la nuit",
+        "bataille": "otto-la-reserve-de-la-grande-place",
+        "bataille_nom": "La réserve de la grande place",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "rue-acier",
+          "nom": "La rue d'Acier",
+          "x": 2200,
+          "y": 1380
+        },
+        "commandant": {
+          "texte": "Reçu votre lettre de la porte du Roi, je l'exécute. Les hommes d'armes, 400, au complet et frais, sont en marche par la rue d'Acier vers la fourche du Pain. Ils n'y étaient pas encore à l'heure où j'écris. La batterie (2) voit environ 300 hommes d'armes ennemis tenir la voûte de la porte du Roi, et la rue derrière la porte en flammes. À 150 m dehors, 400 hommes d'armes ennemis attendent en réserve, intacts. Leur bannière brûlée par Vhagar reflue en déroute. Leurs archers et leurs levées se rallient sous la reine derrière les levées de terre. Syrax et Caraxès sont posés aux baraques du gué, montés : Syrax épuisée. Leur trébuchet est monté. Environ 50 prêcheurs sont ressortis de la ville. Je ne sais pas encore qui tient la rue entre les Cruches et le Pain, ni où en est la barricade. Je le dirai dès que j'y serai. Les seaux tiennent seuls la Vieille Porte bloquée : je n'ai pas pu laisser cent hommes d'armes, la troupe ne se divise pas. Je n'ai aucune nouvelle des coupe-jarrets depuis quatre heures.",
+          "intention": "Tenir la fourche du Pain derrière la barricade, rejeter l'ennemi vers la voûte s'il s'use, sans jamais passer la porte. La batterie (2) tire sur la voûte. Les seaux donnent du grain à la Vieille Porte.",
+          "demande": "La rue derrière la porte du Roi brûle et je n'ai personne pour l'éteindre : si vous avez une compagnie de seaux libre, envoyez-la au Pain avant que le feu ne gagne la grande place.",
+          "ordres": [
+            "toute la bataille Renforcer un poste — J'exécute l'ordre reçu au tour 10 : tenir la fourche du Pain derrière la barricade des maçons, avec le Guet (2) et la milice (1), pour fermer la route de la grande place et du chât…",
+            "gadoue-scorpions Tirer sur une colonne — J'exécute l'ordre reçu au tour 10 : tirer sur les hommes d'armes ennemis qui tiennent la voûte de la porte du Roi, pour les user avant la contre-attaque.",
+            "reserve-seaux Distribuer du grain — J'exécute l'ordre reçu aux tours 9 et 10. Je donne du grain au quartier de la Vieille Porte, qui était à 5 contre nous, pour qu'aucune foule ne s'y lève à l'aube. Les seaux restent à…"
+          ]
+        },
+        "releve": "5 troupes, 1020 hommes — La rue d'Acier, La porte du Roi, La Vieille Porte, La porte des Dieux ; 12 ennemis en vue",
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-v-11-53",
+            "parti_au_tour": 11,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : à la neuvième heure, deux dragons ennemis ont mis le feu à la porte du Roi, et tout le quartier de la porte brûle. La fourche du Pain est prise dans l'incendie : nos maçons et le Guet (2) en ont été chassés vers la rue d'Acier. N'entrez pas dans le feu. Votre mission change : barrez la route de la grande place et du château à la première rue qui ne brûle pas, face à la porte du Roi, entre le carrefour de l'Enclume, le carrefour des Trempes et la place des Charbons. Recueillez derrière vous tout ce qui reflue de la porte : le Guet (2), la milice (1), les maçons (2), que je vous rattache, et les Piquiers (1) de la Gadoue, qui marchent vers vous et se règlent sur vous. Faites barricader votre ligne par les maçons. Ramenez vos deux batteries hors du feu, à moins de 350 m de votre ligne, pour garder le ciel au-dessus d'elle. Le feu nous couvre quelques heures : il faut tenir ju — LIMITE : Ne pas sortir des murs. Ne pas entrer dans le quartier en feu, même pour poursuivre. Ne pas reculer au-delà de la grande place. Aucune réquisition, aucune violence contre les habitants. Les seaux ne quittent pas la Vieille Porte. — DEVANT L'IMPRÉVU : Si le feu gagne la rue d'Acier ou la colline de Visenya : reculez votre ligne d'une rue, en ordre, jusqu'à la place de la Suie au plus loin, et dites-le-moi. Si les dragons ennemis frappent votre ligne : tout le monde à couvert dans les maisons et derrière la barricade, seules les batteries tirent, on ne se disperse pas. Si l'ennemi passe en force à travers les cendres ou par une autre porte : décrochez en ordre sur la grande place et barrez-la, sans vous faire tourner ; si la grande place tombe, repliez-vous sur le Donjon Rouge par la colline d'Aegon. Si une foule se lève à la Vieille Porte : les seaux ne la chargent pas, ils reculent à la fourche des Tonnelles et redonnent du grain. — COMPTE RENDU ATTENDU : Dès cette lettre reçue : où est votre ligne, qui l'a rejointe (Guet, milice, maçons, piquiers), où va le feu, où sont les deux dragons ennemis et leur réserve de 400 hommes d'armes. Puis un rapport chaque heure, et aussitôt si l'ennemi passe le feu."
+          },
+          {
+            "course": "cav-v-11-54",
+            "parti_au_tour": 11,
+            "ordre": "Rattacher Maçons et charpentiers (2) à « La réserve de la grande place » ; but : Rattacher Maçons et charpentiers (2) à « La réserve de la grande place »"
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-v-11-56",
+        "course": "rap-v-11-56",
+        "remis_au_tour": 11,
+        "parti_au_tour": 11,
+        "heure_depart": "Deuxième jour, l'aube — première heure du jour",
+        "bataille": "otto-la-garde-de-la-porte-de-fer",
+        "bataille_nom": "La garde de la porte de Fer",
+        "commandant_nom": "le capitaine des Piquiers",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Piquiers",
+        "vient_de": {
+          "secteur": "porte-fer",
+          "nom": "La porte de Fer",
+          "x": 4230,
+          "y": 2000
+        },
+        "commandant": {
+          "texte": "Le Guet a été chassé de la porte du Roi par le feu des dragons : il est en déroute, environ 240 hommes sur 300, refoulé dans la rue de l'Acier, au sud du carrefour des Trempes, 7 traits restants. Ce que mes hommes y ont vu il y a deux heures : hommes d'armes (environ 300) au pied de la porte du Roi enfoncée, 400 autres en réserve à 150 m, Syrax et Caraxès montés aux baraques du gué, une vingtaine de septons entrés dans le quartier de la porte du Roi. À la porte de Fer, pas d'attaque : piques 400, arbalètes 200 et trois scorpions intacts. Les piques vont repasser en dedans du mur. Une escadre d'une dizaine de nefs de guerre est en panne dans la baie, vue de la porte de Fer.",
+          "intention": "Le Guet se rallie là où il est, sans revenir sous les dragons tant que vous ne l'ordonnez pas. Au Fer, je tiens porte et mur comme vous l'avez ordonné.",
+          "demande": "Où voulez-vous le Guet une fois rallié : de nouveau dans la rue derrière la porte du Roi, ou avec votre réserve ?",
+          "ordres": [
+            "fer-piques Se porter à — J'exécute l'ordre d'Otto du t3 (tenir la porte de Fer) : les piques sont encore à 30 m hors du mur, je les ramène en dedans, juste derrière la porte, pour la tenir de front si on l'attaque. Ne j…",
+            "fer-guet Tenir — J'improvise : le Guet a été chassé en déroute de la porte du Roi par le feu des dragons, l'y renvoyer tel quel serait le perdre. Il s'arrête où il est, se rallie à couvert des maisons, et ne fuit pas pl…"
+          ],
+          "ecrit_au_tour": 11
+        },
+        "releve": "4 troupes, 853 hommes — La porte de Fer, La rue d'Acier ; Manteaux d'or (Guet) (2) (en déroute) ; 2 ennemis en vue"
+      },
+      {
+        "id": "bulle-voix-otto-la-garnison-du-donjon-rouge-12",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 12,
+        "parti_au_tour": 12,
+        "heure_depart": null,
+        "bataille": "otto-la-garnison-du-donjon-rouge",
+        "bataille_nom": "La garnison du Donjon Rouge",
+        "commandant_nom": "le capitaine des Garde de maison",
+        "qui": "le capitaine des Garde de maison",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Ordre du t11 reçu, je l'exécute. Le boyau n'est pas encore muré : les maçons y vont maintenant, puis ils passent à la Seconde porte. Postes tenus, aucune perte. Voûte de la barbacane : Garde de maison (1), 200 hommes, frais. Mur du nord : Garde de maison (2), 200 hommes. Porte ferrée, Escalier du boyau et Poterne de l'ouest : la garde jurée, seule, 100 hommes. Maegor : Garde Royale (1) avec le roi. La GR2 part de la poterne pour le Pont-levis de Maegor. Courtine sud : les arbalétriers, 200 hommes, moral moyen. Tour côté barbacane : la batterie, 5 scorpions. Je rappelle les chasseurs de Visenya à la grande cour ; ils ne sont pas encore arrivés. Toujours vides : la Herse, le Premier bout de mur, le Second bout de parapet et la Tour du sud-est. Dragons vus : Voleur-de-Moutons en vol au-dessus de l'escadre, dans la baie. Dix nefs en panne dans la baie, à environ 1,5 km à l'est. Rien d'ennemi au pied des murs.",
+          "intention": "Murer le boyau, porter la GR2 au pont-levis de Maegor, ramener les chasseurs cachés dans la grande cour. Tous les autres restent à leur poste.",
+          "demande": null,
+          "ordres": [
+            "dr-macons Barricader une rue — J'exécute l'ordre reçu au t11 : murer Le boyau, avant tout le reste. Le passage sous le château doit être fermé avant le jour, quand les dragons peuvent venir.",
+            "dr-garde-royale-2 Se porter à — J'exécute l'ordre reçu au t11 : l'escorte est faite. La GR2 quitte la Poterne de l'ouest et tient le Pont-levis de Maegor, pour qu'aucun ennemi ne prenne le roi dans Maegor, par terre com…",
+            "dr-chasseurs Se porter à — J'exécute l'ordre reçu au t11 : les chasseurs rentrent de la colline de Visenya au château et se cachent dans La grande cour, près de Maegor, là où un dragon ennemi se poserait pour saisir le…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-rap-v-11-55",
+        "course": "rap-v-11-55",
+        "remis_au_tour": 12,
+        "parti_au_tour": 11,
+        "heure_depart": "Deuxième jour, l'aube — première heure du jour",
+        "bataille": "otto-la-garde-de-la-porte-de-la-gadoue",
+        "bataille_nom": "La garde de la porte de la Gadoue",
+        "commandant_nom": "le capitaine des Arbalétriers (2)",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Arbalétriers (2)",
+        "vient_de": {
+          "secteur": "rive-nera",
+          "nom": "La rive de la Néra",
+          "x": 2500,
+          "y": 660
+        },
+        "commandant": {
+          "texte": "Alerte fleuve : une escadre ennemie de dix nefs de guerre est en panne dans la baie de la Néra, vers l'embouchure, vue à l'instant par mes piquiers. Elle n'est pas encore devant la Gadoue. Les piquiers étaient déjà partis quand on l'a vue : ils sont à mi-chemin, au bord de la Néra, en ordre et frais, et vont à la place des Brasseurs, parce que la fourche du Pain brûle. Mes maçons ont été chassés de la fourche par le feu, ils sont au sud vers la place des Charbons ; il leur manque quatre hommes. Je les renvoie barricader la Brasseurs devant les piques. À la Gadoue, le Guet (300) et les arbalétriers (200) tiennent le rempart, porte close, derrière la barricade. Ils sont frais mais seuls : il n'y a plus de réserve.",
+          "intention": "Les piques et les maçons barrent la place des Brasseurs, sur la route de la grande place, et poussent jusqu'à la fourche quand le feu tombe. La Gadoue reste close et guette l'escadre.",
+          "demande": "Si l'escadre débarque à la Gadoue, il n'y a que 500 hommes sans réserve : dites-moi si je dois rappeler les piques ou si quelqu'un d'autre couvre le fleuve.",
+          "ordres": [
+            "gadoue-piques Se porter à — J'exécute l'ordre d'Otto du t10, adapté au feu de la fourche du Pain : les piques vont barrer la place des Brasseurs, verrou de la route de la grande place et du château. Ils tiennent la rue…",
+            "gadoue-macons Barricader une rue — J'improvise sur l'ordre du t7 : la fourche du Pain brûle et ne peut se bâtir. Les maçons quittent le bord de l'incendie et dressent la barricade sur la place des Brasseurs, devant les…",
+            "gadoue-arbaletriers Tenir un rempart — J'exécute l'ordre d'Otto : la Gadoue reste close et le mur du fleuve tenu. Une escadre de dix nefs ennemies est en panne dans la baie : les arbalétriers la guettent depuis le parap…"
+          ]
+        },
+        "releve": "4 troupes, 1046 hommes — La rive de la Néra, La porte de la Gadoue, La rue d'Acier ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-v-11-57",
+        "course": "rap-v-11-57",
+        "remis_au_tour": 12,
+        "parti_au_tour": 11,
+        "heure_depart": "Deuxième jour, l'aube — première heure du jour",
+        "bataille": "otto-la-garde-de-la-porte-des-dragons",
+        "bataille_nom": "La garde de la porte des Dragons",
+        "commandant_nom": "le capitaine des Manteaux d'or (Guet)",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Manteaux d'or (Guet)",
+        "vient_de": {
+          "secteur": "porte-dragons",
+          "nom": "La porte des Dragons",
+          "x": 3140,
+          "y": 2850
+        },
+        "commandant": {
+          "texte": "Toujours sur votre ordre du t5. Porte des Dragons fermée, rien perdu. Le Guet tient le mur, frais, 300 hommes, 12 traits. Scorpions en état sur la tour. Rien vu vers la Vieille Porte ni dans nos rues. Les maçons n'ont pas bougé de la porte depuis le t2, malgré deux ordres : la barricade du Dragon-Tombé n'est toujours pas faite ; je les garde à la porte, où ils la renforcent. En mer, au nord-est, une escadre ennemie d'une dizaine de nefs, en panne dans la baie. La milice est toujours au repos place des Charbons, ébranlée (360 hommes, peu de flèches), pas engagée.",
+          "intention": "Tenir le mur et la porte, le Guet prêt à descendre à la barricade si l'ennemi vient de l'ouest par l'intérieur ; scorpions au ciel.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir un rempart — J'exécute l'ordre reçu au t5 : tenir la porte des Dragons et son mur, porte fermée, sans sortie, en gardant l'oeil sur l'ouest (Vieille Porte ouverte).",
+            "dragons-scorpions Guetter le ciel — J'exécute l'ordre reçu : seuls les scorpions tirent si un dragon passe ; ils gardent le ciel de la porte et couvrent le Guet sur le mur."
+          ]
+        },
+        "releve": "4 troupes, 818 hommes — La porte des Dragons, La rue d'Acier ; Milice urbaine (1) (ébranlé) ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-v-11-58",
+        "course": "rap-v-11-58",
+        "remis_au_tour": 12,
+        "parti_au_tour": 11,
+        "heure_depart": "Deuxième jour, l'aube — première heure du jour",
+        "bataille": "otto-la-reserve-de-la-grande-place",
+        "bataille_nom": "La réserve de la grande place",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "rue-acier",
+          "nom": "La rue d'Acier",
+          "x": 2200,
+          "y": 1380
+        },
+        "commandant": {
+          "texte": "Reçu la lettre du tour 11 et le rattachement des maçons (2). J'exécute. Mes hommes d'armes, quatre cents, frais et en ordre, sans pertes, sont à la lisière du feu entre les Trempes et la place des Charbons. Je ne sais pas encore si le Guet (2), la milice (1), les maçons et les piquiers m'ont rejoint : je les attends derrière la ligne. Je vois toute l'armée ennemie massée aux baraques du gué, devant la porte du Roi. Syrax est posée, épuisée, la reine en selle, et Caraxès est posé à côté. Trois bannières d'hommes d'armes, environ trois cents, quatre cents et quatre cents hommes, sont en mouvement : celle de trois cents est presque sous la voûte. Il y a aussi deux corps d'archers d'environ trois cents et trois cent cinquante, deux levées d'environ cinq cents, le trébuchet, le train et des prêcheurs. Leurs dix nefs sont en panne dans la baie. Je n'ai pas de nouvelles fraîches de la Vieille Porte : les seaux y gardent la porte et le grain, et des éclaireurs ennemis rôdent dehors. La batterie (2) est fixe : elle ne peut pas suivre la ligne. Elle reste au bord du feu tant qu'elle peut tirer, et ses servants l'abandonneront si le feu l'atteint.",
+          "intention": "Je barre la route au carrefour des Trempes et je fais barricader par les maçons, des Trempes jusqu'à la fourche du Marteau. La batterie mobile se replie à la fourche du Marteau pour garder le ciel au-dessus de la ligne. Si le feu gagne la rue d'Acier, je recule d'une rue, jusqu'à la place de la Suie au plus loin.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Barricader une rue — J'exécute la lettre du tour 11 : barrer la route de la grande place et du château à la première rue qui ne brûle pas, face à la porte du Roi, sur la ligne carrefour de l'Enclume, c…",
+            "reserve-scorpions Déplacer les engins — J'exécute la lettre du tour 11 : sortir la batterie mobile du quartier en feu et la mettre à la fourche du Marteau, à 150 m derrière la ligne, pour garder le ciel au-dessus de l'E…",
+            "gadoue-scorpions Guetter le ciel — J'improvise : la batterie (2) est fixe et ne peut pas rejoindre la ligne comme le veut la lettre du tour 11. Elle reste en place tant que le feu l'épargne, garde le ciel au-dessus de l…"
+          ]
+        },
+        "releve": "5 troupes, 1020 hommes — La rue d'Acier, La porte du Roi, La Vieille Porte, La porte des Dieux ; 14 ennemis en vue",
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-v-11-53",
+            "parti_au_tour": 11,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : à la neuvième heure, deux dragons ennemis ont mis le feu à la porte du Roi, et tout le quartier de la porte brûle. La fourche du Pain est prise dans l'incendie : nos maçons et le Guet (2) en ont été chassés vers la rue d'Acier. N'entrez pas dans le feu. Votre mission change : barrez la route de la grande place et du château à la première rue qui ne brûle pas, face à la porte du Roi, entre le carrefour de l'Enclume, le carrefour des Trempes et la place des Charbons. Recueillez derrière vous tout ce qui reflue de la porte : le Guet (2), la milice (1), les maçons (2), que je vous rattache, et les Piquiers (1) de la Gadoue, qui marchent vers vous et se règlent sur vous. Faites barricader votre ligne par les maçons. Ramenez vos deux batteries hors du feu, à moins de 350 m de votre ligne, pour garder le ciel au-dessus d'elle. Le feu nous couvre quelques heures : il faut tenir ju — LIMITE : Ne pas sortir des murs. Ne pas entrer dans le quartier en feu, même pour poursuivre. Ne pas reculer au-delà de la grande place. Aucune réquisition, aucune violence contre les habitants. Les seaux ne quittent pas la Vieille Porte. — DEVANT L'IMPRÉVU : Si le feu gagne la rue d'Acier ou la colline de Visenya : reculez votre ligne d'une rue, en ordre, jusqu'à la place de la Suie au plus loin, et dites-le-moi. Si les dragons ennemis frappent votre ligne : tout le monde à couvert dans les maisons et derrière la barricade, seules les batteries tirent, on ne se disperse pas. Si l'ennemi passe en force à travers les cendres ou par une autre porte : décrochez en ordre sur la grande place et barrez-la, sans vous faire tourner ; si la grande place tombe, repliez-vous sur le Donjon Rouge par la colline d'Aegon. Si une foule se lève à la Vieille Porte : les seaux ne la chargent pas, ils reculent à la fourche des Tonnelles et redonnent du grain. — COMPTE RENDU ATTENDU : Dès cette lettre reçue : où est votre ligne, qui l'a rejointe (Guet, milice, maçons, piquiers), où va le feu, où sont les deux dragons ennemis et leur réserve de 400 hommes d'armes. Puis un rapport chaque heure, et aussitôt si l'ennemi passe le feu."
+          },
+          {
+            "course": "cav-v-11-54",
+            "parti_au_tour": 11,
+            "ordre": "Rattacher Maçons et charpentiers (2) à « La réserve de la grande place » ; but : Rattacher Maçons et charpentiers (2) à « La réserve de la grande place »"
+          },
+          {
+            "course": "cav-v-12-59",
+            "parti_au_tour": 12,
+            "ordre": "Rattacher Piquiers (1) à « La réserve de la grande place » ; but : Rattacher Piquiers (1) à « La réserve de la grande place »"
+          },
+          {
+            "course": "cav-v-12-60",
+            "parti_au_tour": 12,
+            "ordre": "Rattacher Manteaux d'or (Guet) (2) à « La réserve de la grande place » ; but : Rattacher Manteaux d'or (Guet) (2) à « La réserve de la grande place »"
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-v-12-62",
+        "course": "rap-v-12-62",
+        "remis_au_tour": 12,
+        "parti_au_tour": 12,
+        "heure_depart": "Deuxième jour, septième heure du jour",
+        "bataille": "otto-la-garde-de-la-porte-de-fer",
+        "bataille_nom": "La garde de la porte de Fer",
+        "commandant_nom": "le capitaine des Piquiers",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Piquiers",
+        "vient_de": {
+          "secteur": "porte-fer",
+          "nom": "La porte de Fer",
+          "x": 4230,
+          "y": 2000
+        },
+        "commandant": {
+          "texte": "Ordre du t3 toujours exécuté. Porte de Fer fermée et tenue : arbalétriers (200, frais, 12 traits) sur le rempart, scorpions (3 engins) sur la tour de la porte, piques (400, frais) que je fais rentrer derrière la porte. Rien devant le Fer. Vu de la porte : l'escadre de dix nefs toujours en panne dans la baie, un dragon (Voleur-de-Moutons, probable) en vol au-dessus d'elle. Le Guet (2) a été chassé de la porte du Roi par le feu des dragons : environ 240 hommes sur 300, en déroute, moral très bas, 7 traits ; il se rallie dans la rue de l'Acier (vers 2200,1400) et je ne le renvoie pas sous les dragons.",
+          "intention": "Tenir la porte de Fer, porte close, et rallier le Guet sur place en attendant votre ordre.",
+          "demande": "Où voulez-vous le Guet une fois rallié : revenir tenir la rue derrière la porte du Roi, ou rejoindre le Fer ?",
+          "ordres": [
+            "toute la bataille Tenir un rempart — J'exécute l'ordre du t3 : la garde tient la porte de Fer et son mur, porte fermée. Les piques doivent être DANS les murs, derrière la porte, et non dehors à 4473.",
+            "fer-guet Tenir — Improvisé : le Guet, chassé de la porte du Roi par les dragons, est en déroute. Il se rallie sur place, à couvert dans les maisons, sans retourner sous les dragons et sans quitter le quartier tant qu'Ot…"
+          ],
+          "ecrit_au_tour": 12
+        },
+        "releve": "3 troupes, 612 hommes — La porte de Fer ; 2 ennemis en vue"
+      },
+      {
+        "id": "bulle-voix-otto-la-garnison-du-donjon-rouge-13",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 13,
+        "parti_au_tour": 13,
+        "heure_depart": null,
+        "bataille": "otto-la-garnison-du-donjon-rouge",
+        "bataille_nom": "La garnison du Donjon Rouge",
+        "commandant_nom": "le capitaine des Garde de maison",
+        "qui": "le capitaine des Garde de maison",
+        "vient_de": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Reçu votre ordre du t12, je l'exécute. Le boyau n'est pas encore muré : les maçons y sont mis de nouveau, en premier, avant la Seconde porte. Postes : Garde de maison (1) à la Voûte et à la Herse, d'où partent cinquante hommes vers le Premier bout de mur et cinquante vers la Tour du sud-est. Garde de maison (2) au Mur du nord, quarante d'entre eux descendent à Ses caves et à l'Escalier des caves. Garde jurée à la Porte ferrée. Garde Royale (2) à la Poterne de l'ouest et à l'Escalier du boyau. Garde Royale (1) dans Maegor avec le roi. Arbalétriers sur la Courtine sud. Batterie sur la Tour côté barbacane, elle guette le ciel. Les chasseurs de dragons sont arrivés à La grande cour, d'après votre ordre du t11. Personne n'a de pertes, tous sont frais. Dans la baie, le Voleur-de-Moutons vole au-dessus de l'escadre ennemie, et dix nefs sont en panne près du quai royal. Aucun ennemi n'est au pied de nos murs.",
+          "intention": "Murer le boyau, puis barricader la Seconde porte. Garnir le Premier bout et la Tour du sud-est sur la Garde de maison (1), garder les caves avec quarante hommes de la Garde de maison (2), et tenir la Poterne et l'Escalier du boyau avec la Garde Royale (2). Les chasseurs restent cachés dans La grande cour, près de Maegor, comme vous l'aviez dit au t11 : je comprends que votre ordre du t12 de les garder sur Visenya a été écrit avant leur arrivée.",
+          "demande": "Les chasseurs sont dans La grande cour, près de Maegor et de Vhagar : les laissez-vous là, ou dois-je les renvoyer hors du château, sur la colline de Visenya ?",
+          "ordres": [
+            "dr-macons Barricader une rue — J'exécute l'ordre reçu au t12 : murer Le boyau avant toute autre chose, pour fermer le passage par lequel l'ennemi peut venir sous le château. Ensuite, barricader la Seconde porte.",
+            "dr-garde-royale-2 Tenir — J'exécute l'ordre reçu au t12 : la Garde Royale (2) tient la Poterne de l'ouest et l'Escalier du boyau, avec la garde jurée à la Porte ferrée, contre un coup de main venu par-dessous ou par l'o…",
+            "dr-garde-a Tenir un rempart — J'exécute l'ordre reçu au t12 : garnir le Premier bout de mur et la Tour du sud-est avec des hommes de la Garde de maison (1), sans laisser vides la Voûte et la Herse. Aucun mur côté ville…",
+            "dr-garde-b Tenir un rempart — J'exécute les ordres reçus aux t6 et t12 : la Garde de maison (2) tient le Mur du nord. Elle détache enfin quarante hommes sûrs pour garder Ses caves et l'Escalier des caves, ce qui n'avait…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-cav-v-11-53",
+        "course": "cav-v-11-53",
+        "remis_au_tour": 13,
+        "parti_au_tour": 11,
+        "heure_depart": "Premier jour, la nuit — dixième heure de la nuit",
+        "bataille": "otto-la-reserve-de-la-grande-place",
+        "bataille_nom": "La réserve de la grande place",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "rue-acier",
+          "nom": "La rue d'Acier",
+          "x": 2200,
+          "y": 1380
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : à la neuvième heure, deux dragons ennemis ont mis le feu à la porte du Roi, et tout le quartier de la porte brûle. La fourche du Pain est prise dans l'incendie : nos maçons et le Guet (2) en ont été chassés vers la rue d'Acier. N'entrez pas dans le feu. Votre mission change : barrez la route de la grande place et du château à la première rue qui ne brûle pas, face à la porte du Roi, entre le carrefour de l'Enclume, le carrefour des Trempes et la place des Charbons. Recueillez derrière vous tout ce qui reflue de la porte : le Guet (2), la milice (1), les maçons (2), que je vous rattache, et les Piquiers (1) de la Gadoue, qui marchent vers vous et se règlent sur vous. Faites barricader votre ligne par les maçons. Ramenez vos deux batteries hors du feu, à moins de 350 m de votre ligne, pour garder le ciel au-dessus d'elle. Le feu nous couvre quelques heures : il faut tenir ju — LIMITE : Ne pas sortir des murs. Ne pas entrer dans le quartier en feu, même pour poursuivre. Ne pas reculer au-delà de la grande place. Aucune réquisition, aucune violence contre les habitants. Les seaux ne quittent pas la Vieille Porte. — DEVANT L'IMPRÉVU : Si le feu gagne la rue d'Acier ou la colline de Visenya : reculez votre ligne d'une rue, en ordre, jusqu'à la place de la Suie au plus loin, et dites-le-moi. Si les dragons ennemis frappent votre ligne : tout le monde à couvert dans les maisons et derrière la barricade, seules les batteries tirent, on ne se disperse pas. Si l'ennemi passe en force à travers les cendres ou par une autre porte : décrochez en ordre sur la grande place et barrez-la, sans vous faire tourner ; si la grande place tombe, repliez-vous sur le Donjon Rouge par la colline d'Aegon. Si une foule se lève à la Vieille Porte : les seaux ne la chargent pas, ils reculent à la fourche des Tonnelles et redonnent du grain. — COMPTE RENDU ATTENDU : Dès cette lettre reçue : où est votre ligne, qui l'a rejointe (Guet, milice, maçons, piquiers), où va le feu, où sont les deux dragons ennemis et leur réserve de 400 hommes d'armes. Puis un rapport chaque heure, et aussitôt si l'ennemi passe le feu.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-v-12-64"
+      },
+      {
+        "id": "bulle-cav-v-11-54",
+        "course": "cav-v-11-54",
+        "remis_au_tour": 13,
+        "parti_au_tour": 11,
+        "heure_depart": "Premier jour, la nuit — dixième heure de la nuit",
+        "bataille": "otto-la-reserve-de-la-grande-place",
+        "bataille_nom": "La réserve de la grande place",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "rue-acier",
+          "nom": "La rue d'Acier",
+          "x": 2200,
+          "y": 1380
+        },
+        "ordre": "Rattacher Maçons et charpentiers (2) à « La réserve de la grande place » ; but : Rattacher Maçons et charpentiers (2) à « La réserve de la grande place »",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-v-12-64"
+      },
+      {
+        "id": "bulle-cav-v-12-59",
+        "course": "cav-v-12-59",
+        "remis_au_tour": 13,
+        "parti_au_tour": 12,
+        "heure_depart": "Deuxième jour, l'aube — première heure du jour",
+        "bataille": "otto-la-reserve-de-la-grande-place",
+        "bataille_nom": "La réserve de la grande place",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "rue-acier",
+          "nom": "La rue d'Acier",
+          "x": 2200,
+          "y": 1380
+        },
+        "ordre": "Rattacher Piquiers (1) à « La réserve de la grande place » ; but : Rattacher Piquiers (1) à « La réserve de la grande place »",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-v-12-64"
+      },
+      {
+        "id": "bulle-cav-v-12-60",
+        "course": "cav-v-12-60",
+        "remis_au_tour": 13,
+        "parti_au_tour": 12,
+        "heure_depart": "Deuxième jour, l'aube — première heure du jour",
+        "bataille": "otto-la-reserve-de-la-grande-place",
+        "bataille_nom": "La réserve de la grande place",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "rue-acier",
+          "nom": "La rue d'Acier",
+          "x": 2200,
+          "y": 1380
+        },
+        "ordre": "Rattacher Manteaux d'or (Guet) (2) à « La réserve de la grande place » ; but : Rattacher Manteaux d'or (Guet) (2) à « La réserve de la grande place »",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-v-12-64"
+      },
+      {
+        "id": "bulle-rap-v-12-61",
+        "course": "rap-v-12-61",
+        "remis_au_tour": 13,
+        "parti_au_tour": 12,
+        "heure_depart": "Deuxième jour, septième heure du jour",
+        "bataille": "otto-la-garde-de-la-porte-de-la-gadoue",
+        "bataille_nom": "La garde de la porte de la Gadoue",
+        "commandant_nom": "le capitaine des Arbalétriers (2)",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Arbalétriers (2)",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "Capitaine des arbalétriers, à la Gadoue. Le capitaine des piquiers est parti avec ses hommes vers la porte du Roi, et je commande à sa place ce qui reste : le Guet (1), trois cents hommes, et mes arbalétriers (2), deux cents hommes. Tous frais, en ordre, sans perte, carreaux pleins. La porte est close, la barricade debout. Sur l'eau : l'escadre ennemie de dix nefs de guerre est toujours en panne dans la baie, au large du quai royal. Elle n'a pas bougé et je ne vois aucune barque sur la Néra. Rien d'ennemi devant la porte.",
+          "intention": "Je tiens la porte et le mur du fleuve, porte close : arbalétriers au rempart face au quai et à la Néra, Guet au mur et à la barricade. Si l'escadre met ses barques à l'eau ou remonte la Néra, je vous préviens aussitôt.",
+          "demande": "La Gadoue n'a plus de réserve : si l'escadre débarque en force, il me faudra une troupe de plus derrière la barricade.",
+          "ordres": [
+            "toute la bataille Tenir un rempart — J'exécute l'ordre reçu au t10 : garder la porte de la Gadoue close et le mur du fleuve, derrière la barricade. L'escadre ennemie de dix nefs est en panne dans la baie : la Gadoue, po…"
+          ]
+        },
+        "releve": "2 troupes, 500 hommes — La porte de la Gadoue ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-v-12-63",
+        "course": "rap-v-12-63",
+        "remis_au_tour": 13,
+        "parti_au_tour": 12,
+        "heure_depart": "Deuxième jour, septième heure du jour",
+        "bataille": "otto-la-garde-de-la-porte-des-dragons",
+        "bataille_nom": "La garde de la porte des Dragons",
+        "commandant_nom": "le capitaine des Manteaux d'or (Guet)",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Manteaux d'or (Guet)",
+        "vient_de": {
+          "secteur": "porte-dragons",
+          "nom": "La porte des Dragons",
+          "x": 3140,
+          "y": 2850
+        },
+        "commandant": {
+          "texte": "Porte des Dragons, tour 13. J'exécute toujours votre ordre du t5. La porte est fermée et entière. Le Guet (300 hommes, frais, en ordre) tient le mur au-dessus de la porte, les scorpions sont sur la tour (2 engins, en état) et les maçons à la porte, qu'ils renforcent. Aucune perte cette heure. Rien vu vers la Vieille Porte ni le long du mur du sud. Dans la baie, l'escadre de dix nefs ennemies est toujours en panne, au large à l'est ; elle n'a pas approché de nous. La milice est toujours au repos place des Charbons (360 hommes, ébranlée, presque sans flèches), et je n'ai rien vu de neuf à la porte du Roi depuis six heures.",
+          "intention": "Je tiens mon mur et ma porte, et je guette vers l'ouest et vers l'eau. Si l'ennemi vient par l'intérieur, je tiendrai la barricade du Dragon-Tombé et la tour.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir un rempart — J'exécute l'ordre d'Otto reçu au t5 : tenir la porte des Dragons et son mur, porte fermée. Rien de neuf devant nous ; je garde les mêmes postes et j'ouvre l'œil vers l'ouest (Vieille…"
+          ]
+        },
+        "releve": "4 troupes, 818 hommes — La porte des Dragons, La rue d'Acier ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-v-12-64",
+        "course": "rap-v-12-64",
+        "remis_au_tour": 13,
+        "parti_au_tour": 12,
+        "heure_depart": "Deuxième jour, septième heure du jour",
+        "bataille": "otto-la-reserve-de-la-grande-place",
+        "bataille_nom": "La réserve de la grande place",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "rue-acier",
+          "nom": "La rue d'Acier",
+          "x": 2200,
+          "y": 1380
+        },
+        "commandant": {
+          "texte": "Reçu le rattachement des maçons (2), des piquiers (1) et du Guet (2) : ils sont dans ma ligne. La ligne tient la rue d'Acier. Les piquiers (400, frais) sont derrière la barricade des Trempes, et les maçons l'achèvent. Les hommes d'armes (400, frais) sont près des Charbons. Le Guet (2) est rallié à couvert derrière les Trempes : 240 hommes, ébranlés, peu de flèches. La batterie mobile est à la fourche du Marteau. Je n'ai personne à l'Enclume, et la milice (1) ne nous a pas rejoints. Aucune perte cette heure. La batterie (2) est fixe : elle n'a pas pu sortir du quartier de la porte du Roi et guette encore le ciel. Ce qu'elle voit : Syrax (épuisée, la reine en selle) et Caraxès sont posés aux baraques du gué. Sous la voûte et devant la porte, trois bannières d'hommes d'armes (300 à 400 chacune), deux corps d'archers, deux levées et des septons font la chaîne des seaux depuis la Néra : l'ennemi éteint le feu de la porte. Leur trébuchet et leur train sont en marche au gué. Dix nefs sont en panne dans la baie. Des éclaireurs rôdent devant la Vieille Porte.",
+          "intention": "Je tiens la ligne des Trempes. Les hommes d'armes passent à la fourche du Marteau, et les maçons y barricadent après les Trempes. La batterie (2) reste à guetter. Si l'ennemi entre dans le quartier, elle tire une fois puis on l'abandonne. Quand le feu tombera, je suppose qu'ils passeront par les cendres.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — J'exécute l'ordre reçu au t11 : barrer à la première rue qui ne brûle pas la route qui mène de la porte du Roi à la grande place et au château, entre l'Enclume, les Trempes et les Charbons, et…",
+            "gadoue-scorpions Guetter le ciel — J'improvise sur l'ordre de ramener les batteries : celle-ci est fixe et ne peut pas rouler. Elle reste à garder le ciel au-dessus de la porte du Roi et des deux dragons posés au gué, e…"
+          ]
+        },
+        "releve": "8 troupes, 1807 hommes — La rue d'Acier, La Vieille Porte, La porte des Dieux, La porte du Roi ; 14 ennemis en vue",
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-v-13-65",
+            "parti_au_tour": 13,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Votre mission du tour 11 tient : barrer la route de la grande place et du château face à la porte du Roi, sur la ligne Enclume, Trempes, place des Charbons, derrière la barricade des maçons. Le Guet (2) et les Piquiers (1) sont à vous. Je vous rattache aussi la milice (1), qui se repose à la place des Charbons : gardez-la en seconde ligne, à couvert, sans l'engager tant qu'elle est ébranlée. Fait à régler pendant l'accalmie : le quartier de la Vieille Porte est à 3 contre nous. Les seaux y donnent du grain (« Distribuer du grain ») une fois, ce tour, sans réquisition. Le quartier de la porte du Roi est en colère contre les Noirs : n'y faites rien qui la retourne, et si le feu reprend vers nos rues, les seaux éteignent avant tout. Il faut durer : chaque heure gagnée rapproche les secours. — LIMITE : Ne pas sortir des murs, ne pas entrer dans les cendres de la porte du Roi pour poursuivre. Ne pas reculer au-delà de la grande place sans que la ligne soit tournée ou enfoncée. Aucune réquisition, aucune violence contre les habitants. Les seaux ne quittent pas la Vieille Porte. — DEVANT L'IMPRÉVU : Si l'ennemi passe les cendres en force : décrochez en ordre sur la grande place et barrez-la ; si elle tombe, repliez-vous sur le Donjon Rouge par la colline d'Aegon, où la Seconde porte vous sera ouverte. Si les dragons ennemis frappent la ligne : à couvert dans les maisons et derrière la barricade, seule la batterie mobile tire, on ne se disperse pas. Si la batterie (2), fixe, est menacée par le feu ou par l'ennemi : ses servants l'abandonnent après avoir démonté ce qu'ils peuvent, mieux vaut un engin perdu que douze hommes. Si une foule se lève à la Vieille Porte : on ne la charge pas, on recule aux Tonnelles et on redonne du grain. — COMPTE RENDU ATTENDU : À la fin de l'accalmie : où est la ligne, qui l'a rejointe, l'état de la barricade, la colère de la Vieille Porte après le grain, et ce que fait l'ennemi aux baraques du gué (dragons, trébuchet, bannières). Puis aussitôt si l'ennemi passe le feu."
+          },
+          {
+            "course": "cav-v-13-66",
+            "parti_au_tour": 13,
+            "ordre": "Rattacher Milice urbaine (1) à « La réserve de la grande place » ; but : Rattacher Milice urbaine (1) à « La réserve de la grande place »"
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-v-13-68",
+        "course": "rap-v-13-68",
+        "remis_au_tour": 13,
+        "parti_au_tour": 13,
+        "heure_depart": "Deuxième jour, dixième heure du jour",
+        "bataille": "otto-la-garde-de-la-porte-de-fer",
+        "bataille_nom": "La garde de la porte de Fer",
+        "commandant_nom": "le capitaine des Piquiers",
+        "arrive_a": {
+          "secteur": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3450,
+          "y": 1230
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Piquiers",
+        "vient_de": {
+          "secteur": "porte-fer",
+          "nom": "La porte de Fer",
+          "x": 4230,
+          "y": 2000
+        },
+        "commandant": {
+          "texte": "Porte de Fer, tour 13. Rien de neuf depuis mon dernier pli. La porte est fermée et tenue. Les arbalètes sont sur le mur, au sud de la porte, et les scorpions sur la tour de la porte. Les piques sont encore signalées un peu en avant de la porte : je les fais rentrer derrière, côté ville. Nous n'avons perdu personne, et les hommes sont frais : quatre cents piques, deux cents arbalètes, trois scorpions, douze volées chacun. Devant nous, à terre, rien. Dans la baie, on voit toujours l'escadre de dix nefs en panne, avec Voleur-de-Moutons qui tourne au-dessus. Je n'ai plus de nouvelles du Guet, qui ne dépend plus de moi.",
+          "intention": "Je tiens la porte de Fer et son mur, porte fermée et sans sortie. Les scorpions guettent le dragon de la baie.",
+          "demande": null,
+          "ordres": [
+            "fer-piques Se porter à — J'exécute l'ordre d'Otto du t3 (tenir la porte de Fer) : les piques sont encore signalées hors les murs, à 4473. Elles rentrent derrière la porte, côté ville, pour la tenir de l'intérieur ; aucu…",
+            "fer-arbaletriers Tenir un rempart — J'exécute l'ordre d'Otto : tenir le mur de la porte de Fer. Rester à couvert du parapet, tirer sur toute troupe qui vient au pied de la porte ou débarque devant le mur, en alternant t…",
+            "fer-scorpions Guetter le ciel — J'improvise dans le cadre de la mission : Voleur-de-Moutons garde l'escadre dans la baie, à portée de vol. La batterie, sur la tour de la porte de Fer, guette le ciel et tire sur tout dra…"
+          ],
+          "ecrit_au_tour": 13
+        },
+        "releve": "3 troupes, 612 hommes — La porte de Fer ; 2 ennemis en vue"
+      }
+    ],
+    "attendus": {
+      "les_miens": [
+        {
+          "id": "cav-v-13-65",
+          "genre": "retour",
+          "vers": "reserve-hommes-d-armes",
+          "bataille": "otto-la-reserve-de-la-grande-place",
+          "ordre": "MESSAGE AU COMMANDANT — MISSION : Votre mission du tour 11 tient : barrer la route de la grande place et du château face à la porte du Roi, sur la ligne Enclume, Trempes, place des Charbons, derrière la barricade des maçons. Le Guet (2) et les Piquiers (1) sont à vous. Je vous rattache aussi la milice (1), qui se repose à la place des Charbons : gardez-la en seconde ligne, à couvert, sans l'engager tant qu'elle est ébranlée. Fait à régler pendant l'accalmie : le quartier de la Vieille Porte est à 3 contre nous. Les seaux y donnent du grain (« Distribuer du grain ») une fois, ce tour, sans réquisition. Le quartier de la porte du Roi est en colère contre les Noirs : n'y faites rien qui la retourne, et si le feu reprend vers nos rues, les seaux éteignent avant tout. Il faut durer : chaque heure gagnée rapproche les secours. — LIMITE : Ne pas sortir des murs, ne pas entrer dans les cendres de la porte du Roi pour poursuivre. Ne pas reculer au-delà de la grande place sans que la ligne soit tournée ou enfoncée. Aucune réquisition, aucune violence contre les habitants. Les seaux ne quittent pas la Vieille Porte. — DEVANT L'IMPRÉVU : Si l'ennemi passe les cendres en force : décrochez en ordre sur la grande place et barrez-la ; si elle tombe, repliez-vous sur le Donjon Rouge par la colline d'Aegon, où la Seconde porte vous sera ouverte. Si les dragons ennemis frappent la ligne : à couvert dans les maisons et derrière la barricade, seule la batterie mobile tire, on ne se disperse pas. Si la batterie (2), fixe, est menacée par le feu ou par l'ennemi : ses servants l'abandonnent après avoir démonté ce qu'ils peuvent, mieux vaut un engin perdu que douze hommes. Si une foule se lève à la Vieille Porte : on ne la charge pas, on recule aux Tonnelles et on redonne du grain. — COMPTE RENDU ATTENDU : À la fin de l'accalmie : où est la ligne, qui l'a rejointe, l'état de la barricade, la colère de la Vieille Porte après le grain, et ce que fait l'ennemi aux baraques du gué (dragons, trébuchet, bannières). Puis aussitôt si l'ennemi passe le feu.",
+          "parti_au_tour": 13,
+          "arrivee_prevue_au_tour": 13,
+          "attendu_au_tour": 14,
+          "silence_tours": 0,
+          "etat": "en route"
+        },
+        {
+          "id": "cav-v-13-66",
+          "genre": "retour",
+          "vers": "reserve-hommes-d-armes",
+          "bataille": "otto-la-reserve-de-la-grande-place",
+          "ordre": "Rattacher Milice urbaine (1) à « La réserve de la grande place » ; but : Rattacher Milice urbaine (1) à « La réserve de la grande place »",
+          "parti_au_tour": 13,
+          "arrivee_prevue_au_tour": 13,
+          "attendu_au_tour": 14,
+          "silence_tours": 0,
+          "etat": "en route"
+        }
+      ],
+      "des_batailles": [
+        {
+          "bataille": "otto-la-garnison-du-donjon-rouge",
+          "nom": "La garnison du Donjon Rouge",
+          "commandant": "le capitaine des Garde de maison",
+          "dernier_rapport_au_tour": 13,
+          "sans_rapport_depuis_tours": 0,
+          "premier_cavalier_a_venir": true,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        },
+        {
+          "bataille": "otto-la-garde-de-la-porte-de-la-gadoue",
+          "nom": "La garde de la porte de la Gadoue",
+          "commandant": "le capitaine des Arbalétriers (2)",
+          "dernier_rapport_au_tour": 13,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": "rap-v-13-67",
+          "parti_au_tour": 13,
+          "attendu_au_tour": 14,
+          "silence_tours": 0,
+          "etat": "en route"
+        },
+        {
+          "bataille": "otto-la-garde-de-la-porte-de-fer",
+          "nom": "La garde de la porte de Fer",
+          "commandant": "le capitaine des Piquiers",
+          "dernier_rapport_au_tour": 13,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        },
+        {
+          "bataille": "otto-la-garde-de-la-porte-des-dragons",
+          "nom": "La garde de la porte des Dragons",
+          "commandant": "le capitaine des Manteaux d'or (Guet)",
+          "dernier_rapport_au_tour": 13,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": "rap-v-13-69",
+          "parti_au_tour": 13,
+          "attendu_au_tour": 14,
+          "silence_tours": 0,
+          "etat": "en route"
+        },
+        {
+          "bataille": "otto-la-reserve-de-la-grande-place",
+          "nom": "La réserve de la grande place",
+          "commandant": "le capitaine des Hommes d'armes",
+          "dernier_rapport_au_tour": 13,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": "rap-v-13-70",
+          "parti_au_tour": 13,
+          "attendu_au_tour": 14,
+          "silence_tours": 0,
+          "etat": "en route"
+        }
+      ]
+    },
+    "batailles": [
+      {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "rapport_du_tour": 13,
+        "cavalier_en_route": false
+      },
+      {
+        "id": "otto-la-garde-de-la-porte-de-la-gadoue",
+        "nom": "La garde de la porte de la Gadoue",
+        "chef": "le capitaine des Arbalétriers (2)",
+        "rapport_du_tour": 13,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "otto-la-garde-de-la-porte-de-fer",
+        "nom": "La garde de la porte de Fer",
+        "chef": "le capitaine des Piquiers",
+        "rapport_du_tour": 13,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "otto-la-garde-de-la-porte-des-dragons",
+        "nom": "La garde de la porte des Dragons",
+        "chef": "le capitaine des Manteaux d'or (Guet)",
+        "rapport_du_tour": 13,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "otto-la-reserve-de-la-grande-place",
+        "nom": "La réserve de la grande place",
+        "chef": "le capitaine des Hommes d'armes",
+        "rapport_du_tour": 13,
+        "cavalier_en_route": true
+      }
+    ]
+  },
+  "messagers": [
+    {
+      "id": "cav-v-13-65",
+      "porteur": "cavalier",
+      "nom": "Cavalier du souverain",
+      "vers": "reserve-hommes-d-armes",
+      "ordre": "MESSAGE AU COMMANDANT — MISSION : Votre mission du tour 11 tient : barrer la route de la grande place et du château face à la porte du Roi, sur la ligne Enclume, Trempes, place des Charbons, derrière la barricade des maçons. Le Guet (2) et les Piquiers (1) sont à vous. Je vous rattache aussi la milice (1), qui se repose à la place des Charbons : gardez-la en seconde ligne, à couvert, sans l'engager tant qu'elle est ébranlée. Fait à régler pendant l'accalmie : le quartier de la Vieille Porte est à 3 contre nous. Les seaux y donnent du grain (« Distribuer du grain ») une fois, ce tour, sans réquisition. Le quartier de la porte du Roi est en colère contre les Noirs : n'y faites rien qui la retourne, et si le feu reprend vers nos rues, les seaux éteignent avant tout. Il faut durer : chaque heure gagnée rapproche les secours. — LIMITE : Ne pas sortir des murs, ne pas entrer dans les cendres de la porte du Roi pour poursuivre. Ne pas reculer au-delà de la grande place sans que la ligne soit tournée ou enfoncée. Aucune réquisition, aucune violence contre les habitants. Les seaux ne quittent pas la Vieille Porte. — DEVANT L'IMPRÉVU : Si l'ennemi passe les cendres en force : décrochez en ordre sur la grande place et barrez-la ; si elle tombe, repliez-vous sur le Donjon Rouge par la colline d'Aegon, où la Seconde porte vous sera ouverte. Si les dragons ennemis frappent la ligne : à couvert dans les maisons et derrière la barricade, seule la batterie mobile tire, on ne se disperse pas. Si la batterie (2), fixe, est menacée par le feu ou par l'ennemi : ses servants l'abandonnent après avoir démonté ce qu'ils peuvent, mieux vaut un engin perdu que douze hommes. Si une foule se lève à la Vieille Porte : on ne la charge pas, on recule aux Tonnelles et on redonne du grain. — COMPTE RENDU ATTENDU : À la fin de l'accalmie : où est la ligne, qui l'a rejointe, l'état de la barricade, la colère de la Vieille Porte après le grain, et ce que fait l'ennemi aux baraques du gué (dragons, trébuchet, bannières). Puis aussitôt si l'ennemi passe le feu.",
+      "x": 3450,
+      "y": 1230,
+      "depart": "au tour 13",
+      "arrivee_prevue": "arrivé",
+      "etat": "arrivé",
+      "trajet": [
+        [
+          3640,
+          1220
+        ],
+        [
+          3400,
+          1500
+        ],
+        [
+          2808,
+          1440
+        ],
+        [
+          2200,
+          1380
+        ]
+      ]
+    },
+    {
+      "id": "cav-v-13-66",
+      "porteur": "cavalier",
+      "nom": "Cavalier du souverain",
+      "vers": "reserve-hommes-d-armes",
+      "ordre": "Rattacher Milice urbaine (1) à « La réserve de la grande place » ; but : Rattacher Milice urbaine (1) à « La réserve de la grande place »",
+      "x": 3450,
+      "y": 1230,
+      "depart": "au tour 13",
+      "arrivee_prevue": "arrivé",
+      "etat": "arrivé",
+      "trajet": [
+        [
+          3640,
+          1220
+        ],
+        [
+          3400,
+          1500
+        ],
+        [
+          2808,
+          1440
+        ],
+        [
+          2200,
+          1380
+        ]
+      ]
+    }
+  ]
+}

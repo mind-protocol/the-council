@@ -1,0 +1,484 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 10,
+  "phase": "assaut",
+  "moment": "Troisième jour, la nuit — troisième heure de la nuit — une heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T17:42:04.740Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "dr-garde-maison",
+        "nom": "Garde de maison",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3735,
+          "y": 1286,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Donjon Rouge — 80 m à l'ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3459,
+        "y": 1201,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 35,
+          "distance_texte": "40 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Le roi et la reine Helaena sont cachés dans une maison de la rive, au Culpucier, et les enfants chez les gens de Larys, au marché aux poissons : tous retentent le passage vers l'amont cette heure. Que la Garde Royale garde le Passage dérobé de Maegor ouvert pour eux seuls, prêt à les reprendre si la barque échoue encore, et le referme derrière le dernier. Le reste ne change pas : la Garde de maison tient la Voûte de la barbacane, la Herse, la Salle des assommoirs et la Tour du sud-est ; les arbalétriers la Tour côté barbacane ; la Garde jurée la Poterne de l'ouest, la Porte ferrée et l'Escalier du boyau, à demeure, comme le demandent les piquiers du Coude de la Geôle ; les maçons achèvent le murage des Rues de la poterne et de la Porte ferrée. La reine douairière, le trésor et moi restons à Maegor, derrière le Pont-levis de Maegor.",
+      "condition": "Si le fleuve en amont est tenu par l'ennemi ou si la barque échoue une troisième fois : le roi, la reine Helaena et les enfants rentrent à Maegor par le passage dérobé avant l'aube, sous la Garde Royale, et vous me le dites. Si des ennemis sortent d'une cave ou d'un passage : la Garde jurée les rejette, les maçons murent derrière. Si nos troupes de la rue de Fer refluent au Crochet : Porte ferrée et Poterne restent closes, la Tour côté barbacane les couvre.",
+      "suite": null,
+      "arret": "Aucune sortie. On n'ouvre la Voûte ni la Poterne à personne sans un mot de ma main. Jamais de départ vers l'aval ni par le port. La Garde jurée ne quitte pas les passages.",
+      "roles": "",
+      "message": {
+        "mission": "Le roi et la reine Helaena sont cachés dans une maison de la rive, au Culpucier, et les enfants chez les gens de Larys, au marché aux poissons : tous retentent le passage vers l'amont cette heure. Que la Garde Royale garde le Passage dérobé de Maegor ouvert pour eux seuls, prêt à les reprendre si la barque échoue encore, et le referme derrière le dernier. Le reste ne change pas : la Garde de maison tient la Voûte de la barbacane, la Herse, la Salle des assommoirs et la Tour du sud-est ; les arbalétriers la Tour côté barbacane ; la Garde jurée la Poterne de l'ouest, la Porte ferrée et l'Escalier du boyau, à demeure, comme le demandent les piquiers du Coude de la Geôle ; les maçons achèvent le murage des Rues de la poterne et de la Porte ferrée. La reine douairière, le trésor et moi restons à Maegor, derrière le Pont-levis de Maegor.",
+        "limite": "Aucune sortie. On n'ouvre la Voûte ni la Poterne à personne sans un mot de ma main. Jamais de départ vers l'aval ni par le port. La Garde jurée ne quitte pas les passages.",
+        "imprevu": "Si le fleuve en amont est tenu par l'ennemi ou si la barque échoue une troisième fois : le roi, la reine Helaena et les enfants rentrent à Maegor par le passage dérobé avant l'aube, sous la Garde Royale, et vous me le dites. Si des ennemis sortent d'une cave ou d'un passage : la Garde jurée les rejette, les maçons murent derrière. Si nos troupes de la rue de Fer refluent au Crochet : Porte ferrée et Poterne restent closes, la Tour côté barbacane les couvre.",
+        "compte_rendu": "À chaque tour, de vive voix : le roi a-t-il passé le fleuve, les enfants aussi ? Le murage est-il fini ? Ce que vous voyez Devant la barbacane, au quai royal et sur le fleuve."
+      },
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dr-garde-maison",
+            "nom": "Garde de maison"
+          },
+          {
+            "id": "dr-garde-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "dr-garde-juree",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "dr-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dr-scorpions-b",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "dr-train",
+            "nom": "Train de bagages"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "dr-scorpions-a",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dr-macons",
+            "nom": "Maçons et charpentiers (1)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "p-aegon",
+        "nom": "Aegon II Targaryen",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 2865,
+          "y": 1047,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "culpucier",
+            "nom": "Le Culpucier"
+          },
+          "repere": {
+            "nom": "La croisée de la Soie et du Fleuve",
+            "id": "croisee-soie-fleuve",
+            "distance_m": 248,
+            "distance_texte": "250 m",
+            "direction": "au sud"
+          },
+          "texte": "Le Culpucier — 250 m au sud de : La croisée de la Soie et du Fleuve"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "fuir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2146,
+        "y": -1672,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "L'essart du Bac",
+          "id": "essart-bac",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — L'essart du Bac"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Le roi retente le passage du fleuve cette nuit, en litière, sous ses quatre chevaliers, par les barques de lord Larys, vers l'amont puis l'essart du Bac. Sa personne passe avant tout le reste.",
+      "condition": "Si le fleuve en amont est tenu par l'ennemi ou si la barque ne passe pas avant l'aube : il rentre à Maegor par le passage dérobé, jamais vers l'aval ni par le port.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "p-helaena",
+        "nom": "Helaena Targaryen",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 2821,
+          "y": 1076,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "culpucier",
+            "nom": "Le Culpucier"
+          },
+          "repere": {
+            "nom": "La croisée de la Soie et du Fleuve",
+            "id": "croisee-soie-fleuve",
+            "distance_m": 238,
+            "distance_texte": "250 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Culpucier — 250 m au sud-ouest de : La croisée de la Soie et du Fleuve"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "fuir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2146,
+        "y": -1672,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "L'essart du Bac",
+          "id": "essart-bac",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — L'essart du Bac"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "La reine Helaena passe avec le roi, dans la même barque, sous la même escorte, pour être hors de prise.",
+      "condition": "Si le roi ne peut pas passer, elle reste avec lui et rentre avec lui à Maegor.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "p-jaehaera",
+        "nom": "la princesse Jaehaera",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3496,
+          "y": 917,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 43,
+            "distance_texte": "40 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le marché aux poissons — 40 m au nord-est de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "fuir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2146,
+        "y": -1672,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "L'essart du Bac",
+          "id": "essart-bac",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — L'essart du Bac"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "La princesse retente le passage vers l'amont par la barque des gens de Larys, avec son frère et leurs chevaliers, vers l'essart du Bac.",
+      "condition": "Si la barque ne passe pas avant l'aube ou si le fleuve en amont est tenu : elle reste cachée chez les gens de Larys, jamais vers l'aval.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "p-maelor",
+        "nom": "le prince Maelor",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3497,
+          "y": 967,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 79,
+            "distance_texte": "80 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le marché aux poissons — 80 m au nord-est de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "fuir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2146,
+        "y": -1672,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "L'essart du Bac",
+          "id": "essart-bac",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — L'essart du Bac"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Le prince Maelor passe avec sa sœur, dans la même barque, sous la même garde, vers l'essart du Bac.",
+      "condition": "S'il ne peut passer, il reste caché avec sa sœur chez les gens de Larys.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "p-alicent",
+        "nom": "Alicent Hightower",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3456,
+          "y": 1147,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "au sud"
+          },
+          "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "rester",
+        "libelle": "rester",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "La reine douairière reste à Maegor, derrière le pont-levis, jusqu'à ce que le roi et les enfants aient passé : elle partira par la dernière barque.",
+      "condition": "Si l'ennemi entre dans les cours, elle ne bouge pas de Maegor.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "vhagar",
+        "nom": "Vhagar",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Aemond Targaryen",
+        "position": null
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Rappel de Vhagar (atout « Vhagar rappelé »)",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3589,
+        "y": 1146,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 175,
+          "distance_texte": "200 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le Donjon Rouge — La grande cour",
+        "chateau": "grande-cour"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès que le rappel est possible",
+      "but": "Je fais jouer le rappel de Vhagar : le prince Aemond revient et se pose dans la grande cour du Donjon Rouge, sous nos batteries. Sa présence couvre le passage du roi sur le fleuve et fige l'ennemi entré par la porte de Fer.",
+      "condition": "L'ordre vaut à chaque tour jusqu'à ce que le rappel s'applique. À son arrivée, aucun duel, aucune poursuite hors du cercle des scorpions : il attend mes ordres dans la grande cour.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

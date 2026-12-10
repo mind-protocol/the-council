@@ -1,0 +1,8 @@
+# Tour 36 — cinquième jour, deuxième heure
+
+- **Barbacane.** La brèche de la Voûte est ouverte, mais les mercenaires sont ébranlés (moral 5) et n'y entrent pas. Comme aucune colonne ne se masse pour entrer, la condition de Vhagar ne joue pas et il reste posé. Tirs : arbalétriers verts (100 montés à la Salle des assommoirs) et batterie (2) sur les mercenaires (291 → 257) ; les mercenaires répondent sans effet ; les arbalétriers noirs tirent sur la Garde de maison de la Voûte (−2, 192). Les maçons (1) sont dans Les cours, derrière leur barricade.
+- **Personnes vertes.** Otto, Larys et Orwyle passent à Maegor avec le trésor, pont-levis relevé. Personne ne sort par la Poterne : les coupe-jarrets, cachés, ne voient rien.
+- **Plaine du couchant.** L'ordre de charge reçu par l'avant-garde de l'ost arrive au début de l'heure. Les 600 lances partent de la route de la Croix-du-Lion (2 km). Les lances noires les voient à un kilomètre et décrochent au trot vers le nord, comme leurs ordres le demandent. Jet du décrochage 5 +2 = 7 : l'arrière-garde (lances 1) est effleurée, −10 (5 morts). L'avant-garde ne poursuit pas au-delà d'un kilomètre et se rallie devant la porte du Lion (~700,1450). Ses éclaireurs partent faire le tour par le nord-ouest.
+- **Rue de Fer.** Une demi-compagnie des marins (1) réquisitionne (300 rations, payées), puis revient au rempart de la porte de Fer. Les septons prêchent à la place du Petit-Septuaire (réussi). Colère finale : 5 contre les Verts.
+- **Nord.** Renfort en place ; l'ordre de la reine (trouver l'ost) est arrivé au commandant.
+- **Fin d'heure.** Feu du Donjon Rouge : il reste à 1. Caraxès a récupéré (4/4).

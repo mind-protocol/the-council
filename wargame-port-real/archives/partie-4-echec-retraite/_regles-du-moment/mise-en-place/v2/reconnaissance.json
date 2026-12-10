@@ -1,0 +1,398 @@
+{
+ "_lisez_moi": "SECRET. La reconnaissance d'avant la bataille (outils/reconnaissance.mjs) : les prises, les décisions et les rapports des DEUX camps. Ne se montre à personne en entier.",
+ "etape": "close",
+ "depuis": "2026-12-08T14:01:09.584Z",
+ "camps": {
+  "noirs": {
+   "prises": [],
+   "prises_decidees": true,
+   "rapport": {
+    "eclaireurs": [
+     {
+      "id": "n2-eclaireurs-avances-1",
+      "nom": "Éclaireurs 1",
+      "x": 2068,
+      "y": 846,
+      "lieu": "La porte du Roi — 80 m à l'ouest de : La place des Brasseurs",
+      "rentre": true,
+      "vus": []
+     }
+    ],
+    "espions": [
+     {
+      "id": "n2-espion-1",
+      "nom": "Espion 1",
+      "sujet": "contre-dragons",
+      "sujet_nom": "Scorpions et chasseurs de dragons",
+      "question": "Qu'ont-ils contre un dragon ?",
+      "rentre": true,
+      "_retourne": true,
+      "lignes": [],
+      "texte": "Rien de tel dans leur armée."
+     }
+    ]
+   },
+   "redeploiement": {
+    "max": 8,
+    "origine": {
+     "dragon-syrax": [
+      -554,
+      664
+     ],
+     "dragon-caraxes": [
+      -693,
+      1017
+     ],
+     "n2-dragon-voleur-de-moutons-1": [
+      -702,
+      405
+     ],
+     "n2-hommes-d-armes-1": [
+      640,
+      487
+     ],
+     "n2-eclaireurs-1": [
+      -706,
+      2660
+     ],
+     "n2-eclaireurs-2": [
+      -464,
+      3004
+     ],
+     "n2-hommes-d-armes-2": [
+      491,
+      698
+     ],
+     "n2-archers-1": [
+      211,
+      722
+     ],
+     "n2-levees-1": [
+      501,
+      553
+     ],
+     "n2-coupe-jarrets-1": [
+      1424,
+      3384
+     ],
+     "n2-coupe-jarrets-2": [
+      1147,
+      3311
+     ],
+     "n2-train-1": [
+      323,
+      483
+     ],
+     "n2-archers-2": [
+      91,
+      1022
+     ],
+     "n2-trebuchet-1": [
+      47,
+      536
+     ],
+     "n2-levees-2": [
+      400,
+      680
+     ],
+     "n2-hommes-d-armes-3": [
+      -39,
+      680
+     ],
+     "n2-septons-1": [
+      1136,
+      3596
+     ],
+     "n2-septons-2": [
+      1348,
+      3861
+     ],
+     "n2-escadre-1": [
+      4972,
+      1152
+     ],
+     "n2-chevaliers-1": [
+      4433,
+      3310
+     ],
+     "n2-eclaireurs-3": [
+      4662,
+      2708
+     ],
+     "n2-eclaireurs-4": [
+      3397,
+      3500
+     ],
+     "n2-barques-1": [
+      3248,
+      79
+     ],
+     "n2-septons-3": [
+      -142,
+      398
+     ]
+    },
+    "deplaces": [],
+    "pret": true
+   }
+  },
+  "verts": {
+   "prises": [
+    {
+     "id": "prise-1",
+     "genre": "espion",
+     "_piece": "n2-espion-1",
+     "sujet": "contre-dragons",
+     "sujet_nom": "Scorpions et chasseurs de dragons",
+     "par": "v2-chasseur-d-espions-r3",
+     "vrai": [
+      {
+       "ref": "batterie-de-scorpions",
+       "nom": "Batterie de scorpions",
+       "nombre": 4,
+       "detail": "5 engins + 3 engins + 3 engins + 2 engins"
+      },
+      {
+       "ref": "chasseurs-de-dragons",
+       "nom": "Chasseurs de dragons",
+       "nombre": 1,
+       "detail": "60 hommes"
+      },
+      {
+       "ref": "scorpions-mobiles",
+       "nom": "Batterie de scorpions mobile",
+       "nombre": 1,
+       "detail": "2 engins"
+      }
+     ],
+     "decision": {
+      "sort": "retourner",
+      "faux": []
+     }
+    }
+   ],
+   "prises_decidees": true,
+   "rapport": {
+    "eclaireurs": [
+     {
+      "id": "v2-eclaireurs-avances-r1",
+      "nom": "Éclaireurs 1",
+      "x": 0,
+      "y": 1500,
+      "lieu": "La plaine du couchant — 500 m au sud-est de : La futaie de la Crête",
+      "rentre": true,
+      "vus": [
+       {
+        "pion": "dragon-caraxes",
+        "ref": "dragon:caraxes",
+        "type": "dragon",
+        "genre": "dragon",
+        "nom": "Caraxès",
+        "detail": "taille 3",
+        "x": -693,
+        "y": 1017,
+        "secteur": "plaine-couchant",
+        "lieu": "La plaine du couchant — 400 m au sud-est de : La Croix-du-Lion"
+       },
+       {
+        "pion": "n2-hommes-d-armes-2",
+        "ref": "hommes-d-armes",
+        "type": "hommes-d-armes",
+        "genre": "troupe",
+        "nom": "Hommes d'armes",
+        "detail": "400 hommes",
+        "x": 491,
+        "y": 698,
+        "secteur": "plaine-couchant",
+        "lieu": "La plaine du couchant — 200 m au sud-ouest de : Le moulin du Gué"
+       },
+       {
+        "pion": "n2-archers-1",
+        "ref": "archers",
+        "type": "archers",
+        "genre": "troupe",
+        "nom": "Archers",
+        "detail": "300 hommes",
+        "x": 211,
+        "y": 722,
+        "secteur": "plaine-couchant",
+        "lieu": "La plaine du couchant — 350 m au sud-est de : La bergerie du Lion"
+       },
+       {
+        "pion": "n2-archers-2",
+        "ref": "archers",
+        "type": "archers",
+        "genre": "troupe",
+        "nom": "Archers",
+        "detail": "300 hommes",
+        "x": 91,
+        "y": 1022,
+        "secteur": "plaine-couchant",
+        "lieu": "La plaine du couchant — 250 m au nord-est de : La bergerie du Lion"
+       },
+       {
+        "pion": "n2-trebuchet-1",
+        "ref": "trebuchet",
+        "type": "trebuchet",
+        "genre": "engin",
+        "nom": "Trébuchet",
+        "detail": "",
+        "x": 47,
+        "y": 536,
+        "secteur": "plaine-couchant",
+        "lieu": "La plaine du couchant — 400 m au sud-est de : La bergerie du Lion"
+       },
+       {
+        "pion": "n2-levees-2",
+        "ref": "levees",
+        "type": "levees",
+        "genre": "troupe",
+        "nom": "Levées",
+        "detail": "450 hommes",
+        "x": 400,
+        "y": 680,
+        "secteur": "plaine-couchant",
+        "lieu": "La plaine du couchant — 300 m au sud-ouest de : Le moulin du Gué"
+       },
+       {
+        "pion": "n2-hommes-d-armes-3",
+        "ref": "hommes-d-armes",
+        "type": "hommes-d-armes",
+        "genre": "troupe",
+        "nom": "Hommes d'armes",
+        "detail": "400 hommes",
+        "x": -39,
+        "y": 680,
+        "secteur": "plaine-couchant",
+        "lieu": "La plaine du couchant — 200 m au sud de : La bergerie du Lion"
+       }
+      ]
+     }
+    ],
+    "espions": []
+   },
+   "redeploiement": {
+    "max": 9,
+    "origine": {
+     "dr-garde-a": [
+      3800,
+      1200
+     ],
+     "dr-garde-b": [
+      3600,
+      1200
+     ],
+     "dr-juree": [
+      3800,
+      1400
+     ],
+     "dr-garde-royale-1": [
+      4000,
+      1200
+     ],
+     "dr-garde-royale-2": [
+      3600,
+      1400
+     ],
+     "dr-arbaletriers": [
+      3400,
+      1200
+     ],
+     "dr-scorpions": [
+      4000,
+      1000
+     ],
+     "dr-macons": [
+      3800,
+      1000
+     ],
+     "dr-chasseurs": [
+      4000,
+      800
+     ],
+     "gadoue-piques": [
+      3400,
+      800
+     ],
+     "gadoue-guet": [
+      3200,
+      700
+     ],
+     "gadoue-arbaletriers": [
+      3200,
+      800
+     ],
+     "gadoue-scorpions": [
+      3200,
+      600
+     ],
+     "gadoue-macons": [
+      3000,
+      600
+     ],
+     "fer-piques": [
+      4400,
+      2000
+     ],
+     "fer-guet": [
+      4200,
+      2000
+     ],
+     "fer-arbaletriers": [
+      4400,
+      1800
+     ],
+     "fer-scorpions": [
+      4200,
+      2400
+     ],
+     "dragons-guet": [
+      3200,
+      3000
+     ],
+     "dragons-milice": [
+      3000,
+      2800
+     ],
+     "dragons-scorpions": [
+      3000,
+      3000
+     ],
+     "dragons-macons": [
+      3200,
+      2800
+     ],
+     "reserve-hommes-d-armes": [
+      2400,
+      1800
+     ],
+     "reserve-scorpions": [
+      2400,
+      2000
+     ],
+     "reserve-seaux": [
+      2200,
+      1800
+     ],
+     "reserve-milice": [
+      2200,
+      2000
+     ]
+    },
+    "deplaces": [
+     "reserve-hommes-d-armes",
+     "fer-piques",
+     "fer-arbaletriers",
+     "reserve-scorpions",
+     "dr-chasseurs",
+     "dragons-milice",
+     "fer-guet",
+     "gadoue-scorpions",
+     "reserve-milice"
+    ],
+    "pret": true
+   }
+  }
+ },
+ "close_le": "2026-12-08T14:03:08.216Z"
+}

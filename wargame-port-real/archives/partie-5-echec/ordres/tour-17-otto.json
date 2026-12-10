@@ -1,0 +1,293 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 17,
+  "phase": "assaut",
+  "moment": "Quatrième jour, deuxième heure du jour — une heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T18:08:04.871Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "fer-hommes-d-armes",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3592,
+          "y": 1720,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "La place du Puits-de-Fer",
+            "id": "puits-fer",
+            "distance_m": 24,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — La place du Puits-de-Fer"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3592,
+        "y": 1696,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-fer",
+          "nom": "La rue de Fer"
+        },
+        "repere": {
+          "nom": "La place du Puits-de-Fer",
+          "id": "puits-fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rue de Fer — La place du Puits-de-Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Les Piquiers SONT au Puits-de-Fer depuis le tour 13 : leur capitaine m'écrit qu'il tient la barricade avec environ 390 piques, en ordre, à votre gauche, côté ouest de la place. Prenez langue avec lui dès cette lettre et tenez la barricade ensemble : ses piques au front de la rue, vos hommes d'armes en soutien derrière pour se refaire, vos arbalétriers derrière la barricade, qui ne tirent que sur l'assaut. Le Puits-de-Fer ferme le chemin du château jusqu'à l'arrivée de l'ost du roi, qu'on annonce dans un jour. Les maçons, une fois ralliés, achèvent la barricade des Cuisines : c'est votre ligne de recueil.",
+      "condition": "Si Caraxès plonge sur la barricade : à couvert dans les maisons, puis reprenez la barricade dès qu'il remonte ; Vhagar sortira contre une colonne qui donne l'assaut. Si la barricade est forcée : repli en ordre sur les Cuisines, avec les Piquiers, et faites-le dire aussitôt au château. Si les Hommes d'armes (2) de la réserve refluent vers vous : recueillez-les derrière la barricade.",
+      "suite": null,
+      "arret": "Aucune sortie à l'est du Puits-de-Fer. Repli seulement sur la barricade des Cuisines, puis le Crochet, jamais au-delà.",
+      "roles": "",
+      "message": {
+        "mission": "Les Piquiers SONT au Puits-de-Fer depuis le tour 13 : leur capitaine m'écrit qu'il tient la barricade avec environ 390 piques, en ordre, à votre gauche, côté ouest de la place. Prenez langue avec lui dès cette lettre et tenez la barricade ensemble : ses piques au front de la rue, vos hommes d'armes en soutien derrière pour se refaire, vos arbalétriers derrière la barricade, qui ne tirent que sur l'assaut. Le Puits-de-Fer ferme le chemin du château jusqu'à l'arrivée de l'ost du roi, qu'on annonce dans un jour. Les maçons, une fois ralliés, achèvent la barricade des Cuisines : c'est votre ligne de recueil.",
+        "limite": "Aucune sortie à l'est du Puits-de-Fer. Repli seulement sur la barricade des Cuisines, puis le Crochet, jamais au-delà.",
+        "imprevu": "Si Caraxès plonge sur la barricade : à couvert dans les maisons, puis reprenez la barricade dès qu'il remonte ; Vhagar sortira contre une colonne qui donne l'assaut. Si la barricade est forcée : repli en ordre sur les Cuisines, avec les Piquiers, et faites-le dire aussitôt au château. Si les Hommes d'armes (2) de la réserve refluent vers vous : recueillez-les derrière la barricade.",
+        "compte_rendu": "Dès réception : vos effectifs, l'état de vos hommes et des maçons, et confirmez que vous avez joint le capitaine des Piquiers. Puis chaque heure : la barricade tient-elle, et ce que font la colonne du port et Caraxès."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-de-fer",
+        "nom": "La garde de la porte de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "fer-hommes-d-armes",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "fer-arbaletriers",
+            "nom": "Arbalétriers (3)"
+          },
+          {
+            "id": "fer-macons",
+            "nom": "Maçons et charpentiers (3)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "fer-scorpions",
+            "nom": "Batterie de scorpions (4)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "gad-piquiers",
+        "nom": "Piquiers",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3560,
+          "y": 1700,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "La place du Puits-de-Fer",
+            "id": "puits-fer",
+            "distance_m": 32,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — La place du Puits-de-Fer"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3560,
+        "y": 1700,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "La place du Puits-de-Fer",
+          "id": "puits-fer",
+          "distance_m": 32,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "Le Crochet — La place du Puits-de-Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Votre demande est servie : la Poterne de l'ouest est tenue à demeure par deux cents arbalétriers du château et l'Escalier du boyau par cent hommes de la Garde jurée, qui ne le quitteront pas. Vous n'avez plus à vous soucier de vos arrières. Les Piquiers continuent de tenir la barricade du Puits-de-Fer avec les Hommes d'armes (1) et les Arbalétriers (3) ; ces derniers sont éprouvés : portez le front de la rue, laissez-les se refaire derrière vous. La Gadoue garde ses ordres : porte close, aucune sortie.",
+      "condition": "Si la barricade cède : repli en ordre sur le Coude de la Geôle en couvrant l'Escalier du boyau, comme prévu. Si Caraxès plonge : à couvert, puis reprenez la barricade. Si la Gadoue est attaquée de front : elle tient seule.",
+      "suite": null,
+      "arret": "Pas un pas à l'est du Puits-de-Fer. La Gadoue n'ouvre à personne et ne sort pas.",
+      "roles": "",
+      "message": {
+        "mission": "Votre demande est servie : la Poterne de l'ouest est tenue à demeure par deux cents arbalétriers du château et l'Escalier du boyau par cent hommes de la Garde jurée, qui ne le quitteront pas. Vous n'avez plus à vous soucier de vos arrières. Les Piquiers continuent de tenir la barricade du Puits-de-Fer avec les Hommes d'armes (1) et les Arbalétriers (3) ; ces derniers sont éprouvés : portez le front de la rue, laissez-les se refaire derrière vous. La Gadoue garde ses ordres : porte close, aucune sortie.",
+        "limite": "Pas un pas à l'est du Puits-de-Fer. La Gadoue n'ouvre à personne et ne sort pas.",
+        "imprevu": "Si la barricade cède : repli en ordre sur le Coude de la Geôle en couvrant l'Escalier du boyau, comme prévu. Si Caraxès plonge : à couvert, puis reprenez la barricade. Si la Gadoue est attaquée de front : elle tient seule.",
+        "compte_rendu": "Chaque heure : vos pertes, l'état des piques, ce que fait la colonne du port, et tout dragon qui descend."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-de-la-gadoue",
+        "nom": "La garde de la porte de la Gadoue",
+        "chef": "le capitaine des Piquiers",
+        "membres": [
+          {
+            "id": "gad-piquiers",
+            "nom": "Piquiers"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (2)"
+          },
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (3)"
+          },
+          {
+            "id": "gad-macons",
+            "nom": "Maçons et charpentiers (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "res-hommes-d-armes",
+        "nom": "Hommes d'armes (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3625,
+          "y": 1996,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rue-fer",
+            "nom": "La rue de Fer"
+          },
+          "repere": {
+            "nom": "La place du Petit-Septuaire",
+            "id": "petit-septuaire",
+            "distance_m": 251,
+            "distance_texte": "250 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "La rue de Fer — 250 m au nord-ouest de : La place du Petit-Septuaire"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3625,
+        "y": 1996,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-fer",
+          "nom": "La rue de Fer"
+        },
+        "repere": {
+          "nom": "La place du Petit-Septuaire",
+          "id": "petit-septuaire",
+          "distance_m": 251,
+          "distance_texte": "250 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "La rue de Fer — 250 m au nord-ouest de : La place du Petit-Septuaire"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Oui, les Piquiers sont au Puits-de-Fer depuis le tour 13 et tiennent la barricade avec les Hommes d'armes (1). Votre mission ne change pas : tenir l'embranchement tant qu'il coûte plus à l'ennemi qu'à vous, pour couvrir la Fosse aux Dragons. Les chasseurs restent cachés près de la Fosse, la batterie mobile garde le ciel de Rhaenys.",
+      "condition": "Si la colonne du port vous coupe du Puits-de-Fer : repli devant l'entrée de la Fosse aux Dragons et tenez-la, en liaison avec la garde de la porte des Dragons par la rue. Si un dragon ennemi se pose près de la Fosse : les chasseurs frappent. Si l'ennemi lâche le Petit-Septuaire : vous ne poursuivez pas.",
+      "suite": null,
+      "arret": "Aucune sortie. On ne se laisse pas couper : on recule en ordre, on ne meurt pas sur place.",
+      "roles": "",
+      "message": {
+        "mission": "Oui, les Piquiers sont au Puits-de-Fer depuis le tour 13 et tiennent la barricade avec les Hommes d'armes (1). Votre mission ne change pas : tenir l'embranchement tant qu'il coûte plus à l'ennemi qu'à vous, pour couvrir la Fosse aux Dragons. Les chasseurs restent cachés près de la Fosse, la batterie mobile garde le ciel de Rhaenys.",
+        "limite": "Aucune sortie. On ne se laisse pas couper : on recule en ordre, on ne meurt pas sur place.",
+        "imprevu": "Si la colonne du port vous coupe du Puits-de-Fer : repli devant l'entrée de la Fosse aux Dragons et tenez-la, en liaison avec la garde de la porte des Dragons par la rue. Si un dragon ennemi se pose près de la Fosse : les chasseurs frappent. Si l'ennemi lâche le Petit-Septuaire : vous ne poursuivez pas.",
+        "compte_rendu": "Chaque heure : la barricade tient-elle, vos pertes, si la route du Puits-de-Fer est encore ouverte, ce que font le Petit-Septuaire et la colonne du port."
+      },
+      "bataille": {
+        "id": "otto-la-reserve-de-la-rue-de-fer",
+        "nom": "La réserve de la rue de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "res-hommes-d-armes",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "res-chasseurs",
+            "nom": "Chasseurs de dragons"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "res-scorpions-mobiles",
+            "nom": "Batterie de scorpions mobile"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

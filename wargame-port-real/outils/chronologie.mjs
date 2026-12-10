@@ -16,6 +16,9 @@ import { lireMoment } from './horloge-rencontres.mjs';
 import { courrierDuTour, sortDeLOrdre } from './cavaliers.mjs';
 import { lecturesDe, lire as lireOrdre } from './lecture-ordres.mjs';
 import { lirePlan, enceintesCloses, recentrerOrdres } from './lieux-chateau.mjs';
+import { consignesDuTour, seRemettre } from './consignes.mjs';
+import { dragonsLibres } from './dragon-libre.mjs';
+import { apaiser as apaiserSeptuaire, oublierSiPerdu as oublierSeptuaire } from './septuaire.mjs';
 
 const ICI = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const lireJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
@@ -28,7 +31,8 @@ function feuilles(racine, partie, tour) {
   for (const siege of Object.keys(partie.sieges || {})) {
     const f = lireJson(path.join(racine, 'ordres', `tour-${deux(tour)}-${siege}.json`));
     const L = lecturesDe(racine, tour);
-    (f?.ordres || []).forEach((o, i) => res.push({ siege, rang: i + 1, o: L ? lireOrdre(o, siege, i + 1, L) : o }));
+    // parvient_min : l'ordre d'un commandant donné à l'arrivée d'un cavalier ne part qu'à cette minute (serveur.mjs, jouerCommandants)
+    (f?.ordres || []).forEach((o, i) => res.push({ siege, rang: i + 1, o: L ? lireOrdre(o, siege, i + 1, L) : o, ...(o?.parvient_min > 0 ? { depart: Math.round(o.parvient_min) } : {}) }));
   }
   return res;
 }
@@ -68,12 +72,31 @@ export function preparerTour(racine, tour = null, { ecrire = false } = {}) {    
       const ids = idsDe(x.o).filter((id) => !neufs.has(id) && !vus.has(id));
       if (!ids.length) continue;
       for (const id of idsDe(x.o)) vus.add(id);
-      suivis.push({ siege: x.siege, o: x.o, ancien: true });
+      suivis.push({ siege: x.siege, o: x.o, ancien: true, du_tour: t });
     }
   }
   // au château, une troupe envoyée à une tour, un mur ou une porte du plan reste dans l'enceinte (outils/lieux-chateau.mjs)
   try { cav.recentres = recentrerOrdres([...ordres, ...suivis], { verite, partie, plan: lirePlan(racine) || lirePlan(ICI), enceintes: enceintesCloses(racine), carte }); } catch (e) { cav.recentres_erreur = String(e?.message || e); }
-  return { partie, ech, verite, carte, types, ordres: [...ordres, ...suivis], horizon, moment, tour, heures, cav };
+  // LES CONSIGNES PERMANENTES (outils/consignes.mjs, donnees/consignes.json) : une troupe sans ordre neuf ni ordre poursuivi
+  // applique la consigne de son type là où elle est ; l'horloge la joue comme un ordre, sans cavalier.
+  let consignes = [];
+  try {
+    const rem = seRemettre(verite, tour, moment, { types }); cav.remises = rem.remises.length; cav.ralliements = rem.tests;
+    if (ecrire && rem.tests.length) fs.appendFileSync(path.join(racine, 'mj', 'calculs.jsonl'), rem.tests.map((x) => JSON.stringify({ quand: new Date().toISOString(), tour, commande: `horloge : ralliement ${x.nom}`, source: 'horloge', minute: 0,
+      lignes: [`HORLOGE — RALLIEMENT au début du tour — ${x.nom} (${x.de}) : 2d6 = ${x.des[0]} + ${x.des[1]} pour ${x.seuil} ou moins${x.appui ? ` (+1 : ${x.appui})` : ''}${x.de === 'en déroute' ? ' (−2 : en déroute)' : ''} → ${x.reussi ? 'RÉUSSI, ' + x.vers : 'raté, nouveau test dans deux heures'}`], des: [], changements: x.reussi ? [`${x.nom} : ${x.de} → ${x.vers}`] : [], suite: [] })).join('\n') + '\n');
+  } catch (e) { cav.remises_erreur = String(e?.message || e); }
+  // LE VIEUX SEPTUAIRE tenu par les Verts apaise son quartier et ses voisins (outils/septuaire.mjs)
+  try { oublierSeptuaire(verite, { types }); cav.septuaire_apaise = apaiserSeptuaire(verite, tour, moment, { types }); } catch (e) { cav.septuaire_erreur = String(e?.message || e); }      // les troupes ébranlées qui se remettent
+  try { consignes = consignesDuTour({ verite, carte, types, ordonnes: new Set([...neufs, ...vus]), tour }); cav.consignes = consignes.length; } catch (e) { cav.consignes_erreur = String(e?.message || e); }
+  // LE DRAGON LIBRE (outils/dragon-libre.mjs) : hors de chaîne et sans cavalier, il n'obéit plus ; 2d6 chaque heure décident de lui
+  let tous = [...ordres, ...suivis, ...consignes];
+  try {
+    const dl = dragonsLibres({ verite, carte, types, tour, heures, ordres: tous });
+    tous = [...dl.ordres, ...dl.ajout]; cav.dragons_libres = dl.faits;
+    if (ecrire && dl.faits.length) fs.appendFileSync(path.join(racine, 'mj', 'calculs.jsonl'), dl.faits.map((x) => JSON.stringify({ quand: new Date().toISOString(), tour, commande: `horloge : dragon libre ${x.nom}`, source: 'horloge', minute: x.heure * 60,
+      lignes: [`HORLOGE — DRAGON LIBRE — ${x.nom}, heure ${x.heure + 1} du tour : 2d6 = ${x.des[0]} + ${x.des[1]}${x.appel ? ' +2 (on l\'appelle depuis son antre)' : ''} = ${x.total} → ${x.issue}${x.ordres_ignores ? ` ; ${x.ordres_ignores} ordre(s) qui le nommaient NON exécuté(s) : sans cavalier, il n'obéit pas` : ''}`] })).join('\n') + '\n');
+  } catch (e) { cav.dragons_libres_erreur = String(e?.message || e); }
+  return { partie, ech, verite, carte, types, ordres: tous, horizon, moment, tour, heures, cav };
 }
 
 export function chronologie(racine, tour = null) {

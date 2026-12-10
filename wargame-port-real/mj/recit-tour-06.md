@@ -1,8 +1,18 @@
-# Récit du tour 06 (MJ) — cinquième heure de la nuit, jour 1
+# Récit du tour 06 — deuxième jour, quatrième heure (arbitre seul)
 
-- **Porte du Roi** : la bataille 1 donne l'assaut au bélier, de nuit (HORLOGE FAUSSE : l'assaut n'avait pas été joué, je l'ai résolu à la main). Les archers (1) et (2), à 150 m, tirent sur le Guet (2) au rempart : sans effet (2d6 = 1 et 4). Le rempart tire sur les hommes d'armes (1) au bélier : le Guet (2) et la milice (1) sans effet ; la batterie mobile, depuis la tour de la porte, touche : −9 hommes, dont 5 morts (reste 391). Le bélier, rempart défendu : 1d6 = 1 → la porte du Roi passe à 4 points (porte fêlée, les Verts l'ignorent). Le trébuchet en est à sa deuxième heure de montage sur trois.
-- **Vieille Porte** : HORLOGE FAUSSE : coupe-jarrets (2) et septons (1) remis à la porte, selon les rôles. Les seaux arrivent aux Tavernes-Basses à la 40e minute ; les septons (1) se replient sous la porte. Les hommes d'armes de la réserve arrivent à la 55e minute aux Tavernes-Basses : pas de contact ce tour. Quartier disputé ; colère à 5 contre les Verts.
-- **Quartiers du nord** : la proclamation des coupe-jarrets est une bévue (3 → 2) ; le prêche des septons (2) donne +2 → 4 contre les Verts.
-- **Fuite** : Maelor et Jaehaera, 2d6 = 9 (−1 enfant, +1 Garde Royale) → sortis par la poterne de la Gadoue et la barque de Larys, Néra passée ; l'escorte rentre à Maegor. Personne chez les Noirs ne les a vus.
-- **Larys** : 2d6 = 9 −1 = 8 → les Verts savent qu'il y a des prêcheurs gardés par des coupe-jarrets dans les quartiers du nord.
-- **Vhagar** (corbeau d'Orwyle, tour 1 → tour 7) arrive dans la nuit et se pose à la Fosse aux Dragons avec Aemond. Vu de nuit par personne chez les Noirs.
+**Gadoue.**
+- Caraxès intimide (horloge) : aucune troupe de qualité 1, pas de test.
+- Les Hommes d'armes (3) longent le chemin de ronde vers l'est et attaquent les Arbalétriers (1) (le détachement du mur) et les Arbalétriers (3). Passage étroit (140 de front), rapport 2:1, dé 10 : percée.
+  - Pertes noires : 13, dont 7 morts (Hommes d'armes (3) : 387).
+  - Pertes vertes : Arbalétriers (1) 26, dont 13 morts ; Arbalétriers (3) 24, dont 12 morts.
+  - Les deux troupes d'arbalétriers sont ébranlées et chassées à l'est de la porte. Les Noirs tiennent les 3 crans du chemin de ronde.
+- Les Hommes d'armes (1), recentrés au port par le calcul des vues, n'atteignent la brèche qu'à 0 h 49 : contact sans passe de combat.
+- Le tir des Arbalétriers (3), qui rechargeaient, est annulé : 12 hommes rendus aux Hommes d'armes (1).
+- La colère monte à 5 contre les Noirs à la Gadoue (combat de rue).
+
+**Vieille Porte.**
+- Les Levées escaladent le pan (outil : vide à la minute 6).
+- La Milice (3) vient sur le pan et les tire pendant qu'elles dressent les échelles : 6 %, 27 hommes.
+- Combat d'escalade, une manche : Levées −6 %, milice −9 %. Rien n'est tranché.
+
+**Ailleurs.** Les Hommes d'armes (2) verts et la Garde de maison (2) marchent vers la Gadoue et vers la porte du Roi. Les postes du château ont bougé vers Maegor et la courtine sud. Faveur des Noirs à la rive de la Néra et aux abords de la Vieille Porte.

@@ -96,7 +96,7 @@
       "resume": "Une porte de la ville, sabotée de l'intérieur, n'a que la moitié de sa solidité.",
       "choix": [{ "cle": "porte", "genre": "porte", "libelle": "La porte sabotée" }],
       "depart": [{ "op": "porte", "porte": "@porte", "facteur": 0.5 }],
-      "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+      "regle": "Cette porte commence à la moitié des points qu'elle a à la mise en place, arrondie au-dessus : 5 pour une porte ordinaire de 10, davantage si le défenseur l'a renforcée : le sabotage n'entame que le bois, et une porte murée (16 points) garde ses 6 points de mur, soit 11, et reste murée. Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
       "duree": { "permanent": true }, "connu": "jeu",
       "marque": { "icone": "porte-felee", "cible": "porte", "de": "porte", "vue_par": ["acheteur"] }
     },
@@ -139,7 +139,7 @@
       "resume": "Vous connaissez un passage du château que ses défenseurs ont oublié : cinquante hommes par tour.",
       "choix": [{ "cle": "passage", "genre": "passage-chateau", "libelle": "Le passage (sinon tiré au sort parmi ceux du plan)", "facultatif": true }],
       "depart": [{ "op": "chateau-connu", "lieu": "@passage", "connu_de": ["$acheteur"] }],
-      "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+      "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il le trouve en fouillant : une troupe passe le tour entier à fouiller un lieu sans rien faire d'autre, et le moteur jette (`node outils/resoudre.mjs fouille --pion <troupe> --lieu <lieu> [--avec <personne>]`) — trouvé sur 9+ (2d6) si le passage est à 150 m au plus du lieu fouillé, +1 à 50 hommes, +2 à 150, +1 si un maître-espion mène la fouille, +1 par tour déjà passé à fouiller ce lieu ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
       "duree": { "permanent": true }, "connu": "jeu",
       "marque": { "icone": "poterne-oubliee", "cible": "lieu", "de": "passage", "vue_par": ["acheteur"] }
     },
@@ -170,7 +170,7 @@
       "resume": "Une porte est murée : seize points au lieu de dix, mais elle ne s'ouvre plus pour personne.",
       "choix": [{ "cle": "porte", "genre": "porte", "libelle": "La porte murée" }],
       "depart": [{ "op": "porte", "porte": "@porte", "points": 16, "champs": { "muree": true } }],
-      "regle": "Cette porte commence à 16 points et porte `muree: true`. Elle ne s'ouvre plus : ni sortie du défenseur, ni réseau, ni porte achetée. On ne la passe qu'en la détruisant. L'attaquant le voit dès qu'une de ses troupes ou un de ses éclaireurs est à vue de la porte.",
+      "regle": "Cette porte commence à 16 points et porte `muree: true`. Elle ne s'ouvre plus : ni sortie du défenseur, ni réseau, ni porte achetée. On ne la passe qu'en la détruisant, et c'est de la maçonnerie : le bélier n'y fait que 1d3 + 1 par heure (1d3 sous le tir du rempart) au lieu de 1d6 + 2, les haches n'y font rien ; la sape, le trébuchet et le feu d'un dragon gardent leur effet. L'attaquant le voit dès qu'une de ses troupes ou un de ses éclaireurs est à vue de la porte.",
       "duree": { "permanent": true }, "connu": "jeu",
       "marque": { "icone": "porte-muree", "cible": "porte", "de": "porte", "vue_par": ["acheteur"] }
     },

@@ -1,81 +1,62 @@
 # Chronologie du tour 11
 
-Le tour dure 1 heure(s), à partir de : Premier jour, la nuit — dixième heure de la nuit — une heure. L'horloge a fait marcher chaque troupe minute par minute, d'après la vérité et les feuilles, SANS rien écrire dans la partie.
+Le tour dure 3 heure(s), à partir de : Deuxième jour, onzième heure du jour — accalmie de trois heures. L'horloge a fait marcher chaque troupe minute par minute, d'après la vérité et les feuilles, SANS rien écrire dans la partie.
 Elle ne remplace pas ton jugement : si elle contredit ce que tu constates, c'est toi qui as raison.
 
-## 1. Ce que tu dois juger — 0 question(s), dans l'ordre du temps
+## 1. Ce que tu dois juger — 1 question(s), dans l'ordre du temps
 
-Rien : aucun ordre de ce tour ne demande de jugement selon l'horloge.
+- **0 h 38** — ordre en phrases — Septons et prêcheurs (1) : « Prêcher pour apaiser le quartier » — à La Vieille Porte
 
 ## 2. Ce que le moteur calcule seul — 0 rencontre(s) : lance l'outil, ne juge pas
 
 Rien.
 
-## 3. Face à face sans combat — 8
+## 3. Face à face sans combat — 1
 
-- minute 40 — Hommes d'armes (1) à La porte du Roi, face à Batterie de scorpions (2), Maçons et charpentiers (2), Hommes d'armes, Batterie de scorpions mobile : s'arrête au contact, sans ordre d'attaquer
-- minute 40 — Hommes d'armes (2) à La porte du Roi, face à Batterie de scorpions (2), Maçons et charpentiers (2), Hommes d'armes, Batterie de scorpions mobile : s'arrête au contact, sans ordre d'attaquer
-- minute 40 — Archers (2) à La porte du Roi, face à Batterie de scorpions (2), Maçons et charpentiers (2), Hommes d'armes, Batterie de scorpions mobile : s'arrête au contact, sans ordre d'attaquer
-- minute 40 — Archers (1) à La porte du Roi, face à Batterie de scorpions (2), Maçons et charpentiers (2), Hommes d'armes, Batterie de scorpions mobile : s'arrête au contact, sans ordre d'attaquer
-- minute 40 — Hommes d'armes (3) à La porte du Roi, face à Batterie de scorpions (2), Maçons et charpentiers (2), Hommes d'armes, Batterie de scorpions mobile : s'arrête au contact, sans ordre d'attaquer
-- minute 46 — Levées (2) à La porte du Roi, face à Batterie de scorpions (2), Maçons et charpentiers (2), Hommes d'armes, Batterie de scorpions mobile : s'arrête au contact, sans ordre d'attaquer
-- minute 46 — Levées (1) à La porte du Roi, face à Batterie de scorpions (2), Maçons et charpentiers (2), Hommes d'armes, Batterie de scorpions mobile : s'arrête au contact, sans ordre d'attaquer
-- minute 56 — Train de bagages à La porte du Roi, face à Batterie de scorpions (2), Maçons et charpentiers (2), Hommes d'armes, Batterie de scorpions mobile : s'arrête au contact, sans ordre d'attaquer
+- 0 h 24 — Éclaireurs à cheval (1) à La porte des Dragons, face à Piquiers (2), Archers, Maçons et charpentiers (3) : s'arrête au contact, sans ordre d'attaquer
 
 ## 4. Minute par minute
 
-- minute 0 — Maçons et charpentiers (3), à La porte des Dragons : deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille
-- minute 0 — Compagnie du guet et des seaux, à La Vieille Porte : deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille
-- minute 0 — Vhagar, à Le Donjon Rouge : dragon : Se tenir en réserve
-- minute 0 — le Grand Mestre Orwyle, à Le Donjon Rouge : courrier : Envoyer un corbeau
-- minute 0 — Manteaux d'or (Guet) (2), à La rue d'Acier : refus : la troupe est en déroute, elle n'obéit pas
-- minute 0 — combat « porte-roi:porte » : l'assaillant n'est plus là (La porte du Roi)
-- minute 0 — Coupe-jarrets (1), à Les quartiers du nord : tient
-- minute 0 — Piquiers (2), à La porte de Fer : tient
-- minute 0 — Manteaux d'or (Guet) (3), à La porte des Dragons : tient
-- minute 0 — Batterie de scorpions (4), à La porte des Dragons : tient
-- minute 0 — Maçons et charpentiers (3), à La porte des Dragons : tient
-- minute 0 — Milice urbaine (1), à La rue d'Acier : tient
-- minute 0 — Maçons et charpentiers (1), à Le Donjon Rouge : tient
-- minute 0 — Garde de maison (2), à Le Donjon Rouge : tient
-- minute 0 — Batterie de scorpions (2), à La porte du Roi : tient
-- minute 0 — Compagnie du guet et des seaux, à La Vieille Porte : tient
-- minute 9 — Éclaireurs à cheval (1), à Le faubourg de la Rose : arrive
-- minute 9 — Éclaireurs à cheval (2), à Le faubourg de la Rose : arrive
-- minute 20 — Piquiers (1), à Le Culpucier : passe
-- minute 36 — Septons et prêcheurs (3), à La porte du Roi : arrive
-- minute 36 — Maçons et charpentiers (2), à La porte du Roi : arrive
-- minute 36 — Hommes d'armes, à La porte du Roi : arrive
-- minute 40 — Hommes d'armes (1), à La porte du Roi : arrive
-- minute 40 — Hommes d'armes (1), à La porte du Roi : face à face
-- minute 40 — Hommes d'armes (2), à La porte du Roi : arrive
-- minute 40 — Hommes d'armes (2), à La porte du Roi : face à face
-- minute 40 — Archers (2), à La porte du Roi : arrive
-- minute 40 — Archers (2), à La porte du Roi : face à face
-- minute 40 — Archers (1), à La porte du Roi : arrive
-- minute 40 — Archers (1), à La porte du Roi : face à face
-- minute 40 — Hommes d'armes (3), à La porte du Roi : arrive
-- minute 40 — Hommes d'armes (3), à La porte du Roi : face à face
-- minute 46 — Levées (2), à La porte du Roi : arrive
-- minute 46 — Levées (2), à La porte du Roi : face à face
-- minute 46 — Levées (1), à La porte du Roi : arrive
-- minute 46 — Levées (1), à La porte du Roi : face à face
-- minute 48 — Piquiers (1), à La rive de la Néra : passe
-- minute 56 — Train de bagages, à La porte du Roi : arrive
-- minute 56 — Train de bagages, à La porte du Roi : face à face
-- minute 60 — Hommes d'armes (1), à La porte du Roi : fin d'heure : le quartier brûle (niveau 2) — elle en sort, ou perd 10 %
-- minute 60 — Hommes d'armes (2), à La porte du Roi : fin d'heure : le quartier brûle (niveau 2) — elle en sort, ou perd 10 %
-- minute 60 — Archers (1), à La porte du Roi : fin d'heure : le quartier brûle (niveau 2) — elle en sort, ou perd 10 %
-- minute 60 — Levées (1), à La porte du Roi : fin d'heure : le quartier brûle (niveau 2) — elle en sort, ou perd 10 %
-- minute 60 — Train de bagages, à La porte du Roi : fin d'heure : le quartier brûle (niveau 2) — elle en sort, ou perd 10 %
-- minute 60 — Archers (2), à La porte du Roi : fin d'heure : le quartier brûle (niveau 2) — elle en sort, ou perd 10 %
-- minute 60 — Levées (2), à La porte du Roi : fin d'heure : le quartier brûle (niveau 2) — elle en sort, ou perd 10 %
-- minute 60 — Hommes d'armes (3), à La porte du Roi : fin d'heure : le quartier brûle (niveau 2) — elle en sort, ou perd 10 %
-- minute 60 — Septons et prêcheurs (3), à La porte du Roi : fin d'heure : le quartier brûle (niveau 2) — elle en sort, ou perd 10 %
-- minute 60 — Batterie de scorpions (2), à La porte du Roi : fin d'heure : le quartier brûle (niveau 2) — elle en sort, ou perd 10 %
-- minute 60 — Maçons et charpentiers (2), à La porte du Roi : fin d'heure : le quartier brûle (niveau 2) — elle en sort, ou perd 10 %
-- minute 60 — Hommes d'armes, à La porte du Roi : fin d'heure : le quartier brûle (niveau 2) — elle en sort, ou perd 10 %
-- minute 60 — Batterie de scorpions mobile, à La porte du Roi : fin d'heure : le quartier brûle (niveau 2) — elle en sort, ou perd 10 %
-- minute 60 — Trébuchet, à Les baraques du gué : fin d'heure : le quartier brûle (niveau 3) — elle en sort, ou perd 10 %
+- 0 h 00 — Marins armés (2), à La porte de la Gadoue : deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille
+- 0 h 00 — Train de bagages (1), à La porte de la Gadoue : deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille
+- 0 h 00 — Coupe-jarrets (1), à La porte de la Gadoue : deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille
+- 0 h 00 — Nefs à scorpions, à Le port et ses hangars : deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille
+- 0 h 00 — Manteaux d'or (Guet) (1), à Le Donjon Rouge : réorganisation des batailles : Rattacher Manteaux d'or (Guet) (1) à « La garnison du Donjon Rouge »
+- 0 h 00 — Coupe-jarrets (1), à La porte de la Gadoue : attend : attend la nuit
+- 0 h 00 — Nef amirale, à Le port et ses hangars : navire : Bloquer la rade, déjà sur place et sans navire ennemi
+- 0 h 00 — Galères de guerre, à Le port et ses hangars : navire : Bloquer la rade, déjà sur place et sans navire ennemi
+- 0 h 00 — Cogues de transport, à Le port et ses hangars : navire : Bloquer la rade, déjà sur place et sans navire ennemi
+- 0 h 00 — Chalands de débarquement, à Le port et ses hangars : navire : Bloquer la rade, déjà sur place et sans navire ennemi
+- 0 h 00 — Nefs à scorpions, à Le port et ses hangars : navire : Tenir, reste où il est
+- 0 h 00 — Barques de reconnaissance, à La Néra en amont : navire : Surveiller le fleuve, reste où il est
+- 0 h 00 — Archers, à Le faubourg royal : attend : le signal n'est pas donné
+- 0 h 00 — Sapeurs (2), à La plaine du nord : attend : le signal n'est pas donné
+- 0 h 00 — combat « porte-vieille:escalade » : le combat s'est tu depuis plus d'une heure (La Vieille Porte)
+- 0 h 00 — combat « porte-gadoue:porte » : le combat s'est tu depuis plus d'une heure (La porte de la Gadoue)
+- 0 h 00 — combat « porte-gadoue:rue » : le combat s'est tu depuis plus d'une heure (La porte de la Gadoue)
+- 0 h 00 — Piquiers, à La Vieille Porte : arrive
+- 0 h 00 — Arbalétriers (3), à Le marché aux poissons : tient
+- 0 h 00 — Batterie de scorpions (5), à Le marché aux poissons : tient
+- 0 h 00 — Piquiers (1), à La porte de Fer : tient
+- 0 h 00 — Piquiers (2), à La porte des Dragons : tient
+- 0 h 00 — Archers, à La porte des Dragons : tient
+- 0 h 00 — Garde de maison (1), à Le Donjon Rouge : tient
+- 0 h 00 — Arbalétriers (1), à Le marché aux poissons : tient
+- 0 h 00 — Train de bagages, à Le Donjon Rouge : tient
+- 0 h 00 — Milice urbaine (1), à La porte du Lion : tient
+- 0 h 00 — Hommes d'armes (1), à La porte de la Gadoue : tient
+- 0 h 00 — Hommes d'armes (2), à La porte de la Gadoue : tient
+- 0 h 00 — Marins armés (1), à La porte de la Gadoue : tient
+- 0 h 00 — Arbalétriers, à La porte de la Gadoue : tient
+- 0 h 00 — Garde jurée (1), à La porte de la Gadoue : tient
+- 0 h 00 — Coupe-jarrets (2), à La porte de la Gadoue : tient
+- 0 h 00 — Sapeurs (1), à La porte de la Gadoue : tient
+- 0 h 00 — Marins armés (2), à La porte de la Gadoue : tient
+- 0 h 09 — Éclaireurs à cheval (2), à Le faubourg de la Rose : arrive
+- 0 h 09 — Éclaireurs à cheval (1), à Les quartiers du nord : passe
+- 0 h 21 — Train de bagages (1), à Le port et ses hangars : arrive
+- 0 h 24 — Éclaireurs à cheval (1), à La porte des Dragons : arrive
+- 0 h 24 — Éclaireurs à cheval (1), à La porte des Dragons : face à face
+- 0 h 57 — Milice urbaine (2), à La porte des Dieux : arrive
 
-Ordres des souverains : 3 de vive voix, 0 portés par cavalier dans le tour, 2 qui arriveront plus tard, 0 jamais partis ; 0 reçus d'un tour d'avant.
+Ordres des souverains : 2 de vive voix, 4 portés par cavalier dans le tour, 0 qui arriveront plus tard, 0 jamais partis ; 0 reçus d'un tour d'avant.

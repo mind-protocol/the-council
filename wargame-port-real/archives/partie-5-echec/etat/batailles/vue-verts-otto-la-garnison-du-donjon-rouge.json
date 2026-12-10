@@ -1,0 +1,1072 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Garde de maison, qui commande « La garnison du Donjon Rouge » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 49,
+  "bataille": {
+    "id": "otto-la-garnison-du-donjon-rouge",
+    "nom": "La garnison du Donjon Rouge",
+    "chef": "le capitaine des Garde de maison",
+    "avec": "dr-garde-maison",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "dr-garde-maison",
+      "nom": "Garde de maison",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 133,
+      "effectif_depart": 200,
+      "x": 3589,
+      "y": 1259,
+      "secteur": "donjon-rouge",
+      "lieu": "Les cours",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "cours",
+          "effectif": 45,
+          "vu": true
+        },
+        {
+          "lieu": "caves-main",
+          "effectif": 25
+        },
+        {
+          "lieu": "premier-bout",
+          "effectif": 20,
+          "vu": true
+        },
+        {
+          "lieu": "second-bout",
+          "effectif": 20,
+          "vu": true
+        },
+        {
+          "lieu": "tour-sud-est",
+          "effectif": 15
+        },
+        {
+          "lieu": "courtine-sud",
+          "effectif": 8
+        }
+      ],
+      "sur_rempart": true,
+      "moral": 8,
+      "fatigue": 5,
+      "etat": "en ordre",
+      "fleches": 0,
+      "morts": 38,
+      "combat_arbitre_au_tour": 49
+    },
+    {
+      "id": "dr-garde-royale",
+      "nom": "Garde Royale et escorte",
+      "type": "garde-royale",
+      "joueur": "otto",
+      "effectif": 30,
+      "effectif_depart": 30,
+      "x": 3456,
+      "y": 1147,
+      "secteur": "donjon-rouge",
+      "lieu": "Maegor",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "maegor",
+          "effectif": 30
+        }
+      ],
+      "moral": 10,
+      "fatigue": 2,
+      "etat": "en ordre"
+    },
+    {
+      "id": "dr-garde-juree",
+      "nom": "Garde jurée",
+      "type": "garde-juree",
+      "joueur": "otto",
+      "effectif": 96,
+      "notes": "Ne teste jamais le moral, ne se rend pas : elle tient ou elle meurt sur place.",
+      "effectif_depart": 100,
+      "x": 3393,
+      "y": 1276,
+      "secteur": "donjon-rouge",
+      "lieu": "Escalier du boyau",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "escalier-boyau",
+          "effectif": 96
+        }
+      ],
+      "moral": 10,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "morts": 4
+    },
+    {
+      "id": "dr-arbaletriers",
+      "nom": "Arbalétriers (1)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 159,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "x": 3379,
+      "y": 1230,
+      "secteur": "donjon-rouge",
+      "lieu": "Les cours",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 5,
+      "etat": "en ordre",
+      "fleches": 0,
+      "postes": [
+        {
+          "lieu": "cours",
+          "effectif": 59,
+          "vu": true
+        },
+        {
+          "lieu": "poterne",
+          "effectif": 100
+        }
+      ],
+      "sur_rempart": true,
+      "morts": 25,
+      "combat_arbitre_au_tour": 49
+    },
+    {
+      "id": "dr-scorpions-a",
+      "nom": "Batterie de scorpions (1)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 6,
+      "x": 1300,
+      "y": 1480,
+      "secteur": "porte-lion",
+      "lieu": "La porte du Lion — 250 m à l'est de : La porte du Lion",
+      "posture": "en batterie",
+      "a_bord_de": null,
+      "effectif": 24,
+      "effectif_depart": 24,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "dr-scorpions-b",
+      "nom": "Batterie de scorpions (2)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 0,
+      "engins_perdus": "4 engins laissés dans la Tour côté barbacane, prise au tour 40",
+      "x": 3675,
+      "y": 1286,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Herse",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "herse",
+          "effectif": 10
+        }
+      ],
+      "effectif": 10,
+      "effectif_depart": 16,
+      "moral": 5,
+      "fatigue": 1,
+      "etat": "ébranlé",
+      "fleches": 6,
+      "sur_rempart": true,
+      "supprime_au_tour": 32,
+      "morts": 3
+    },
+    {
+      "id": "dr-macons",
+      "nom": "Maçons et charpentiers (1)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 146,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "secteur": "donjon-rouge",
+      "lieu": "Les cours",
+      "posture": "distribue du grain",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "postes": [
+        {
+          "lieu": "cours",
+          "effectif": 146
+        }
+      ],
+      "occupe_au_tour": 35,
+      "x": 3590,
+      "y": 1304,
+      "morts": 4
+    },
+    {
+      "id": "dr-train",
+      "nom": "Train de bagages",
+      "type": "train",
+      "joueur": "otto",
+      "effectif": 60,
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "x": 3589,
+      "y": 1146,
+      "secteur": "donjon-rouge",
+      "lieu": "La grande cour",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "grande-cour",
+          "effectif": 60
+        }
+      ],
+      "moral": 0,
+      "fatigue": 2,
+      "etat": "ébranlé",
+      "rations": 6000,
+      "morts": 1
+    },
+    {
+      "id": "gad-arbaletriers",
+      "nom": "Arbalétriers (2)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 191,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "en marche vers Le marché aux poissons — Pied de la courtine sud",
+      "posture": "montés par les Échelles de la courtine sud, postés aux Cours et au Premier bout de mur, carquois pleins",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 2,
+      "etat": "en ordre",
+      "fleches": 11,
+      "postes": [
+        {
+          "lieu": "cours",
+          "effectif": 131,
+          "vu": true
+        },
+        {
+          "lieu": "premier-bout",
+          "effectif": 60,
+          "vu": true
+        }
+      ],
+      "x": 3588,
+      "y": 1214,
+      "morts": 5,
+      "sur_rempart": true,
+      "combat_arbitre_au_tour": 49
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Garde de maison",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 37,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté : n'est plus là où on l'avait vu (Le Donjon Rouge) — parti on ne sait où",
+      "source": "lieu revu vide par Garde de maison au tour 46",
+      "age": "12 heures",
+      "age_heures": 12,
+      "vu_au_tour": 43,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 46
+    },
+    {
+      "id": "obs-fumee-des-mers",
+      "pion": "fumee-des-mers",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Fumée-des-Mers",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Batterie de scorpions (1)",
+      "age": "22 heures",
+      "age_heures": 22,
+      "vu_au_tour": 38,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-hda-1",
+      "pion": "fer-hda-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (1)",
+      "estimation": "Hommes d'armes — environ 240 hommes — Le Donjon Rouge — en garde",
+      "source": "au contact : Batterie de scorpions (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "confirmé",
+      "x": 3734,
+      "y": 1241,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-fer-hda-2",
+      "pion": "fer-hda-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (2)",
+      "estimation": "Hommes d'armes — environ 150 hommes — Le Donjon Rouge — retranchés",
+      "source": "au contact : Batterie de scorpions (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "confirmé",
+      "x": 3674,
+      "y": 1241,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-fer-jures",
+      "pion": "fer-jures",
+      "pion_type": "garde-juree",
+      "genre": "troupe",
+      "titre": "Garde jurée",
+      "estimation": "Garde jurée — environ 30 hommes — Le Donjon Rouge — retranchés",
+      "source": "au contact : Batterie de scorpions (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "confirmé",
+      "x": 3674,
+      "y": 1241,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-fer-sapeurs",
+      "pion": "fer-sapeurs",
+      "pion_type": "sapeurs",
+      "genre": "troupe",
+      "titre": "Sapeurs",
+      "estimation": "Sapeurs — environ 50 hommes — Le Donjon Rouge",
+      "source": "au contact : Batterie de scorpions (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "confirmé",
+      "x": 3674,
+      "y": 1241,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-flotte-escadre",
+      "pion": "flotte-escadre",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 10 nefs — L'embouchure de la Néra",
+      "source": "vu par : Garde Royale et escorte",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "probable",
+      "x": 4700,
+      "y": -30,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-flotte-galeres",
+      "pion": "flotte-galeres",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre — 6 nefs — L'embouchure de la Néra",
+      "source": "vu par : Garde Royale et escorte",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "probable",
+      "x": 4700,
+      "y": -30,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-flotte-scorpions",
+      "pion": "flotte-scorpions",
+      "pion_type": "nefs-a-scorpions",
+      "genre": "navires",
+      "titre": "Nefs à scorpions",
+      "estimation": "Nefs à scorpions — 2 nefs — L'embouchure de la Néra — en batterie",
+      "source": "vu par : Garde Royale et escorte",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "probable",
+      "x": 4700,
+      "y": -30,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-port-coupe",
+      "pion": "port-coupe",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets",
+      "estimation": "Coupe-jarrets : perdu de vue",
+      "source": "au contact : Maçons et charpentiers (1)",
+      "age": "1 jour",
+      "age_heures": 28,
+      "vu_au_tour": 35,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-renfort-hda-1",
+      "pion": "renfort-hda-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes du renfort (1)",
+      "estimation": "Hommes d'armes — environ 400 hommes — Le Donjon Rouge — en marche",
+      "source": "au contact : Batterie de scorpions (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 49,
+      "certitude": "confirmé",
+      "x": 3841,
+      "y": 1242,
+      "secteur": "donjon-rouge"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 47,
+      "parti_au_tour": 47,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Vous avez tenu la barricade des Cours : c'est cela qui sauve le château. Tenez-la, puis la Seconde porte, puis le Pont-levis de Maegor, jusqu'à l'ost. Cette nuit, Vhagar passe en feu sur la Herse et la brèche, où l'ennemi repoussé s'entasse avec le bélier et les sapeurs : vos hommes se couchent derrière la barricade le temps du passage, puis tout ce qui a encore des traits tire sur ce qui reste debout dans la brèche. Puisque le train ne peut ravitailler sous l'ennemi, je vous envoie les Arbalétriers de la Gadoue, deux cents hommes aux carquois pleins : ils montent par le Pied de la courtine sud et les Échelles de la courtine sud ; recevez-les et postez-les aux Cours. Ser Tyland sort le trésor par le Boyau : que rien ne gêne son passage. — LIMITE : La Seconde porte et le Pont-levis de Maegor ne s'ouvrent pour personne, ni héraut, ni pli, ni rendu. Personne ne sort par la brèche, même après le feu. On ne dégarnit ni la Poterne de l'ouest ni l'Escalier du boyau. On ne tire pas sur la foule. — DEVANT L'IMPRÉVU : Si un dragon ennemi descend sur la cour, tout ce qui a des traits tire sur lui. Si la barricade des Cours cède, repli en ordre sur la Seconde porte, puis Maegor, train compris si on le peut. Si des ennemis sortent des Rues de la poterne ou d'une cave, la Garde jurée et les arbalétriers de la Poterne les arrêtent, et vous me dites par où ils sont sortis. Si l'ennemi de la brèche demande à se rendre, recevez-le désarmé, un par un. — COMPTE RENDU ATTENDU : Après le passage de Vhagar : ce qu'il a brûlé (bélier, sapeurs, combien d'hommes), ce qui reste dans la brèche et à la Voûte, l'arrivée des arbalétriers de la Gadoue, vos pertes et vos traits.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "dr-garde-maison",
+          "nom": "Garde de maison",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3590,
+            "y": 1304,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "donjon-rouge",
+              "nom": "Le Donjon Rouge"
+            },
+            "repere": {
+              "nom": "Le Donjon Rouge",
+              "distance_m": 177,
+              "distance_texte": "200 m",
+              "direction": "au nord-est"
+            },
+            "texte": "Le Donjon Rouge — 200 m au nord-est de : Le Donjon Rouge"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3589,
+          "y": 1259,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 161,
+            "distance_texte": "150 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Vous avez tenu la barricade des Cours : c'est cela qui sauve le château. Tenez-la, puis la Seconde porte, puis le Pont-levis de Maegor, jusqu'à l'ost. Cette nuit, Vhagar passe en feu sur la Herse et la brèche, où l'ennemi repoussé s'entasse avec le bélier et les sapeurs : vos hommes se couchent derrière la barricade le temps du passage, puis tout ce qui a encore des traits tire sur ce qui reste debout dans la brèche. Puisque le train ne peut ravitailler sous l'ennemi, je vous envoie les Arbalétriers de la Gadoue, deux cents hommes aux carquois pleins : ils montent par le Pied de la courtine sud et les Échelles de la courtine sud ; recevez-les et postez-les aux Cours. Ser Tyland sort le trésor par le Boyau : que rien ne gêne son passage.",
+        "condition": "Si un dragon ennemi descend sur la cour, tout ce qui a des traits tire sur lui. Si la barricade des Cours cède, repli en ordre sur la Seconde porte, puis Maegor, train compris si on le peut. Si des ennemis sortent des Rues de la poterne ou d'une cave, la Garde jurée et les arbalétriers de la Poterne les arrêtent, et vous me dites par où ils sont sortis. Si l'ennemi de la brèche demande à se rendre, recevez-le désarmé, un par un.",
+        "suite": null,
+        "arret": "La Seconde porte et le Pont-levis de Maegor ne s'ouvrent pour personne, ni héraut, ni pli, ni rendu. Personne ne sort par la brèche, même après le feu. On ne dégarnit ni la Poterne de l'ouest ni l'Escalier du boyau. On ne tire pas sur la foule.",
+        "roles": "",
+        "message": {
+          "mission": "Vous avez tenu la barricade des Cours : c'est cela qui sauve le château. Tenez-la, puis la Seconde porte, puis le Pont-levis de Maegor, jusqu'à l'ost. Cette nuit, Vhagar passe en feu sur la Herse et la brèche, où l'ennemi repoussé s'entasse avec le bélier et les sapeurs : vos hommes se couchent derrière la barricade le temps du passage, puis tout ce qui a encore des traits tire sur ce qui reste debout dans la brèche. Puisque le train ne peut ravitailler sous l'ennemi, je vous envoie les Arbalétriers de la Gadoue, deux cents hommes aux carquois pleins : ils montent par le Pied de la courtine sud et les Échelles de la courtine sud ; recevez-les et postez-les aux Cours. Ser Tyland sort le trésor par le Boyau : que rien ne gêne son passage.",
+          "limite": "La Seconde porte et le Pont-levis de Maegor ne s'ouvrent pour personne, ni héraut, ni pli, ni rendu. Personne ne sort par la brèche, même après le feu. On ne dégarnit ni la Poterne de l'ouest ni l'Escalier du boyau. On ne tire pas sur la foule.",
+          "imprevu": "Si un dragon ennemi descend sur la cour, tout ce qui a des traits tire sur lui. Si la barricade des Cours cède, repli en ordre sur la Seconde porte, puis Maegor, train compris si on le peut. Si des ennemis sortent des Rues de la poterne ou d'une cave, la Garde jurée et les arbalétriers de la Poterne les arrêtent, et vous me dites par où ils sont sortis. Si l'ennemi de la brèche demande à se rendre, recevez-le désarmé, un par un.",
+          "compte_rendu": "Après le passage de Vhagar : ce qu'il a brûlé (bélier, sapeurs, combien d'hommes), ce qui reste dans la brèche et à la Voûte, l'arrivée des arbalétriers de la Gadoue, vos pertes et vos traits."
+        },
+        "bataille": {
+          "id": "otto-la-garnison-du-donjon-rouge",
+          "nom": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "membres": [
+            {
+              "id": "dr-garde-maison",
+              "nom": "Garde de maison"
+            },
+            {
+              "id": "dr-garde-royale",
+              "nom": "Garde Royale et escorte"
+            },
+            {
+              "id": "dr-garde-juree",
+              "nom": "Garde jurée"
+            },
+            {
+              "id": "dr-arbaletriers",
+              "nom": "Arbalétriers (1)"
+            },
+            {
+              "id": "dr-scorpions-b",
+              "nom": "Batterie de scorpions (2)"
+            },
+            {
+              "id": "dr-macons",
+              "nom": "Maçons et charpentiers (1)"
+            },
+            {
+              "id": "dr-train",
+              "nom": "Train de bagages"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "dr-scorpions-a",
+              "nom": "Batterie de scorpions (1)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 47,
+      "parti_au_tour": 47,
+      "par": "cavalier",
+      "texte": "Rattacher Arbalétriers (2) à « La garnison du Donjon Rouge » ; but : Rattacher Arbalétriers (2) à « La garnison du Donjon Rouge »",
+      "ordre": {
+        "rang": 5,
+        "unite": {
+          "id": "dr-garde-maison",
+          "nom": "Garde de maison",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3590,
+            "y": 1304,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "donjon-rouge",
+              "nom": "Le Donjon Rouge"
+            },
+            "repere": {
+              "nom": "Le Donjon Rouge",
+              "distance_m": 177,
+              "distance_texte": "200 m",
+              "direction": "au nord-est"
+            },
+            "texte": "Le Donjon Rouge — 200 m au nord-est de : Le Donjon Rouge"
+          }
+        },
+        "verbe": {
+          "id": "reorganiser",
+          "libelle": "Rattacher Arbalétriers (2) à « La garnison du Donjon Rouge »",
+          "libre": false,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "",
+        "but": "Rattacher Arbalétriers (2) à « La garnison du Donjon Rouge »",
+        "condition": "",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "bataille": {
+          "id": "otto-la-garnison-du-donjon-rouge",
+          "nom": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "membres": [
+            {
+              "id": "dr-garde-maison",
+              "nom": "Garde de maison"
+            },
+            {
+              "id": "dr-garde-royale",
+              "nom": "Garde Royale et escorte"
+            },
+            {
+              "id": "dr-garde-juree",
+              "nom": "Garde jurée"
+            },
+            {
+              "id": "dr-arbaletriers",
+              "nom": "Arbalétriers (1)"
+            },
+            {
+              "id": "dr-scorpions-b",
+              "nom": "Batterie de scorpions (2)"
+            },
+            {
+              "id": "dr-macons",
+              "nom": "Maçons et charpentiers (1)"
+            },
+            {
+              "id": "dr-train",
+              "nom": "Train de bagages"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "dr-scorpions-a",
+              "nom": "Batterie de scorpions (1)"
+            }
+          ]
+        },
+        "reorganisation": {
+          "action": "rattacher",
+          "troupe": {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (2)"
+          },
+          "de": {
+            "id": "otto-la-garde-de-la-porte-de-la-gadoue",
+            "nom": "La garde de la porte de la Gadoue"
+          }
+        },
+        "transmission": null,
+        "porte_ordre": null
+      }
+    },
+    {
+      "recu_au_tour": 48,
+      "parti_au_tour": 48,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Le feu de Vhagar est tombé sur la Voûte : environ 290 hommes d'armes y ont été brûlés et ont perdu leurs mantelets. Dans la Herse et la Salle des assommoirs restent, à couvert, environ 180 hommes d'armes, 30 jurés et 50 sapeurs avec le bélier. Votre mission ne change pas : tenez la barricade des Cours, puis la Seconde porte, puis le Pont-levis de Maegor, jusqu'à l'ost. Les Arbalétriers de la Gadoue arrivent par les Échelles de la courtine sud : postez-les là d'où ils battent la Herse et le bélier avant qu'il soit mené aux Cours. Ser Tyland ressort le trésor par le Boyau cette nuit : gardez l'Escalier du boyau. À l'aube, Vhagar repassera sur la Herse : vos hommes à couvert le temps du passage. — LIMITE : La Seconde porte et le Pont-levis de Maegor ne s'ouvrent pour personne, ni héraut, ni pli, ni rendu. Personne ne sort par la brèche. On ne dégarnit ni la Poterne de l'ouest ni l'Escalier du boyau. On ne tire pas sur la foule. — DEVANT L'IMPRÉVU : Si le bélier avance sur la barricade des Cours, tous les traits sur ses porteurs et ses sapeurs, pierres et huile des Bouts de mur. Si les Cours cèdent, repli en ordre sur la Seconde porte, puis Maegor. Si des ennemis sortent d'une cave ou des Rues de la poterne, la Garde jurée et la Poterne les arrêtent et vous me dites par où. Si un dragon ennemi descend sur la cour, tout ce qui a des traits tire sur lui. — COMPTE RENDU ATTENDU : Dès réception : les arbalétriers de la Gadoue sont-ils entrés, et avec combien de traits ; ce qui reste dans la Herse et la Voûte ; le bélier ; vos pertes.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "dr-garde-maison",
+          "nom": "Garde de maison",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3589,
+            "y": 1259,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "donjon-rouge",
+              "nom": "Le Donjon Rouge"
+            },
+            "repere": {
+              "nom": "Le Donjon Rouge",
+              "distance_m": 161,
+              "distance_texte": "150 m",
+              "direction": "à l'est"
+            },
+            "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3589,
+          "y": 1259,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 161,
+            "distance_texte": "150 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Le feu de Vhagar est tombé sur la Voûte : environ 290 hommes d'armes y ont été brûlés et ont perdu leurs mantelets. Dans la Herse et la Salle des assommoirs restent, à couvert, environ 180 hommes d'armes, 30 jurés et 50 sapeurs avec le bélier. Votre mission ne change pas : tenez la barricade des Cours, puis la Seconde porte, puis le Pont-levis de Maegor, jusqu'à l'ost. Les Arbalétriers de la Gadoue arrivent par les Échelles de la courtine sud : postez-les là d'où ils battent la Herse et le bélier avant qu'il soit mené aux Cours. Ser Tyland ressort le trésor par le Boyau cette nuit : gardez l'Escalier du boyau. À l'aube, Vhagar repassera sur la Herse : vos hommes à couvert le temps du passage.",
+        "condition": "Si le bélier avance sur la barricade des Cours, tous les traits sur ses porteurs et ses sapeurs, pierres et huile des Bouts de mur. Si les Cours cèdent, repli en ordre sur la Seconde porte, puis Maegor. Si des ennemis sortent d'une cave ou des Rues de la poterne, la Garde jurée et la Poterne les arrêtent et vous me dites par où. Si un dragon ennemi descend sur la cour, tout ce qui a des traits tire sur lui.",
+        "suite": null,
+        "arret": "La Seconde porte et le Pont-levis de Maegor ne s'ouvrent pour personne, ni héraut, ni pli, ni rendu. Personne ne sort par la brèche. On ne dégarnit ni la Poterne de l'ouest ni l'Escalier du boyau. On ne tire pas sur la foule.",
+        "roles": "",
+        "message": {
+          "mission": "Le feu de Vhagar est tombé sur la Voûte : environ 290 hommes d'armes y ont été brûlés et ont perdu leurs mantelets. Dans la Herse et la Salle des assommoirs restent, à couvert, environ 180 hommes d'armes, 30 jurés et 50 sapeurs avec le bélier. Votre mission ne change pas : tenez la barricade des Cours, puis la Seconde porte, puis le Pont-levis de Maegor, jusqu'à l'ost. Les Arbalétriers de la Gadoue arrivent par les Échelles de la courtine sud : postez-les là d'où ils battent la Herse et le bélier avant qu'il soit mené aux Cours. Ser Tyland ressort le trésor par le Boyau cette nuit : gardez l'Escalier du boyau. À l'aube, Vhagar repassera sur la Herse : vos hommes à couvert le temps du passage.",
+          "limite": "La Seconde porte et le Pont-levis de Maegor ne s'ouvrent pour personne, ni héraut, ni pli, ni rendu. Personne ne sort par la brèche. On ne dégarnit ni la Poterne de l'ouest ni l'Escalier du boyau. On ne tire pas sur la foule.",
+          "imprevu": "Si le bélier avance sur la barricade des Cours, tous les traits sur ses porteurs et ses sapeurs, pierres et huile des Bouts de mur. Si les Cours cèdent, repli en ordre sur la Seconde porte, puis Maegor. Si des ennemis sortent d'une cave ou des Rues de la poterne, la Garde jurée et la Poterne les arrêtent et vous me dites par où. Si un dragon ennemi descend sur la cour, tout ce qui a des traits tire sur lui.",
+          "compte_rendu": "Dès réception : les arbalétriers de la Gadoue sont-ils entrés, et avec combien de traits ; ce qui reste dans la Herse et la Voûte ; le bélier ; vos pertes."
+        },
+        "bataille": {
+          "id": "otto-la-garnison-du-donjon-rouge",
+          "nom": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "membres": [
+            {
+              "id": "dr-garde-maison",
+              "nom": "Garde de maison"
+            },
+            {
+              "id": "dr-garde-royale",
+              "nom": "Garde Royale et escorte"
+            },
+            {
+              "id": "dr-garde-juree",
+              "nom": "Garde jurée"
+            },
+            {
+              "id": "dr-arbaletriers",
+              "nom": "Arbalétriers (1)"
+            },
+            {
+              "id": "dr-scorpions-b",
+              "nom": "Batterie de scorpions (2)"
+            },
+            {
+              "id": "dr-macons",
+              "nom": "Maçons et charpentiers (1)"
+            },
+            {
+              "id": "dr-train",
+              "nom": "Train de bagages"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "dr-scorpions-a",
+              "nom": "Batterie de scorpions (1)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      }
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il n'est pas rentré : ce que tu écris ne partira pas ce tour, sauf par un cavalier du souverain",
+    "part": false,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": -1
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "boyau",
+        "nom": "Le boyau",
+        "genre": "passage",
+        "x": 3358,
+        "y": 1137
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  }
+}

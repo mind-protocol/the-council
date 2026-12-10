@@ -4,12 +4,12 @@
   "echelle": "ville",
   "tour": 8,
   "phase": "assaut",
-  "moment": "Premier jour, la nuit — septième heure de la nuit — une heure",
+  "moment": "Deuxième jour, sixième heure du jour — une heure",
   "joueur": "otto",
   "joueur_nom": "Ser Otto Hightower",
   "camp": "verts",
   "rendu_par": "ia",
-  "rendu_le": "2026-12-08T14:53:03.249Z",
+  "rendu_le": "2026-12-09T00:06:56.725Z",
   "avertissements": [],
   "signaux": [],
   "plis": [],
@@ -17,14 +17,77 @@
     {
       "rang": 1,
       "unite": {
-        "id": "reserve-hommes-d-armes",
-        "nom": "Hommes d'armes",
-        "type": "hommes-d-armes",
+        "id": "dieux-milice",
+        "nom": "Milice urbaine (2)",
+        "type": "milice-urbaine",
         "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 1805,
-          "y": 2610,
+          "x": 1200,
+          "y": 2000,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dieux",
+            "nom": "La porte des Dieux"
+          },
+          "repere": {
+            "nom": "Le carrefour des Harnais",
+            "id": "carrefour-harnais",
+            "distance_m": 98,
+            "distance_texte": "100 m",
+            "direction": "au nord"
+          },
+          "texte": "La porte des Dieux — 100 m au nord de : Le carrefour des Harnais"
+        }
+      },
+      "verbe": {
+        "id": "renforcer",
+        "libelle": "Renforcer un poste",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1812,
+        "y": 2628,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-vieille",
+          "nom": "La Vieille Porte"
+        },
+        "repere": {
+          "nom": "Le carrefour des Tavernes-Basses",
+          "id": "tavernes-basses",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La Vieille Porte — Le carrefour des Tavernes-Basses"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Quatre cents levées ennemies ont passé le mur à la Vieille Porte et se battent dans les rues contre la Milice (3), ébranlée. Rejoignez-la au carrefour des Tavernes-Basses, tenez la rue avec elle et empêchez l'ennemi de gagner la porte par l'intérieur pour l'ouvrir aux siens. La porte des Dieux reste aux scorpions : devant elle, on n'a vu que des chevaliers, qui n'escaladent pas.",
+      "condition": "Si de l'infanterie ennemie dresse des échelles contre la porte des Dieux avant votre départ, restez-y et tenez le rempart. Si la Vieille Porte est déjà ouverte et l'ennemi entre en force, ne vous jetez pas dans la mêlée : tenez la rue au carrefour des Auberges, avec la Milice (3) repliée sur vous. Ne sortez jamais des murs.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "vieille-milice",
+        "nom": "Milice urbaine (3)",
+        "type": "milice-urbaine",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1800,
+          "y": 2600,
           "dans_les_murs": true,
           "secteur": {
             "id": "porte-vieille",
@@ -33,136 +96,42 @@
           "repere": {
             "nom": "Le carrefour des Tavernes-Basses",
             "id": "tavernes-basses",
-            "distance_m": 19,
-            "distance_texte": "20 m",
+            "distance_m": 30,
+            "distance_texte": "30 m",
             "direction": null
           },
           "texte": "La Vieille Porte — Le carrefour des Tavernes-Basses"
         }
       },
       "verbe": {
-        "id": "autre",
-        "libelle": "Message au commandant",
-        "libre": true,
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 1752,
-        "y": 2784,
+        "x": 1812,
+        "y": 2628,
         "dans_les_murs": true,
         "secteur": {
           "id": "porte-vieille",
           "nom": "La Vieille Porte"
         },
         "repere": {
-          "nom": "La Vieille Porte",
+          "nom": "Le carrefour des Tavernes-Basses",
+          "id": "tavernes-basses",
           "distance_m": 0,
           "distance_texte": "0 m",
           "direction": null
         },
-        "texte": "La Vieille Porte — La Vieille Porte"
+        "texte": "La Vieille Porte — Le carrefour des Tavernes-Basses"
       },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "Cette lettre précise celle du tour 7, elle ne la change pas. Le quartier de la Vieille Porte est encore à nous seuls, mais sa colère contre nous est à 5 : à 6, une foule de cinq cents se lève à l'aube. N'attendez donc pas que la porte soit refermée. Dès cette lettre reçue, faites « Distribuer du grain » dans le quartier de la Vieille Porte par les seaux, qui sont derrière vous et hors du combat. C'est le seul geste sûr avant l'aube, et il passe avant tout le reste, sauf la porte elle-même. Les hommes d'armes chassent les coupe-jarrets et les prêcheurs, et referment la porte. Les seaux la barricadent ensuite. Le prince Aemond et Vhagar frappent ce tour le bélier de relève et les archers devant la porte du Roi. Vos deux batteries tirent sur ce qui bat la porte du Roi, et sur tout dragon ennemi qui paraîtrait.",
-      "condition": "Si la porte du Roi cède : cent hommes et les seaux tiennent la Vieille Porte, les trois cents autres vont à la fourche du Pain tenir la rue avec le Guet. Si la foule se lève malgré le grain : ne la chargez pas, reculez en ordre à la fourche des Tonnelles et donnez encore du grain dès que vous le pouvez. Si l'armée ennemie entre en force par la Vieille Porte : barrez la rue aux Tavernes-Basses.",
-      "suite": null,
-      "arret": "Ne pas sortir des murs. Aucune violence contre les habitants, aucun pillage, aucun feu, et pas de réquisition dans ce quartier. Ne pas distribuer deux fois le même tour dans le même quartier.",
-      "roles": "",
-      "message": {
-        "mission": "Cette lettre précise celle du tour 7, elle ne la change pas. Le quartier de la Vieille Porte est encore à nous seuls, mais sa colère contre nous est à 5 : à 6, une foule de cinq cents se lève à l'aube. N'attendez donc pas que la porte soit refermée. Dès cette lettre reçue, faites « Distribuer du grain » dans le quartier de la Vieille Porte par les seaux, qui sont derrière vous et hors du combat. C'est le seul geste sûr avant l'aube, et il passe avant tout le reste, sauf la porte elle-même. Les hommes d'armes chassent les coupe-jarrets et les prêcheurs, et referment la porte. Les seaux la barricadent ensuite. Le prince Aemond et Vhagar frappent ce tour le bélier de relève et les archers devant la porte du Roi. Vos deux batteries tirent sur ce qui bat la porte du Roi, et sur tout dragon ennemi qui paraîtrait.",
-        "limite": "Ne pas sortir des murs. Aucune violence contre les habitants, aucun pillage, aucun feu, et pas de réquisition dans ce quartier. Ne pas distribuer deux fois le même tour dans le même quartier.",
-        "imprevu": "Si la porte du Roi cède : cent hommes et les seaux tiennent la Vieille Porte, les trois cents autres vont à la fourche du Pain tenir la rue avec le Guet. Si la foule se lève malgré le grain : ne la chargez pas, reculez en ordre à la fourche des Tonnelles et donnez encore du grain dès que vous le pouvez. Si l'armée ennemie entre en force par la Vieille Porte : barrez la rue aux Tavernes-Basses.",
-        "compte_rendu": "Dès que le grain est donné : la colère du quartier et l'état de la porte. Puis ce que vous savez de la porte du Roi, à chaque alerte."
-      },
-      "bataille": {
-        "id": "otto-la-reserve-de-la-grande-place",
-        "nom": "La réserve de la grande place",
-        "chef": "le capitaine des Hommes d'armes",
-        "membres": [
-          {
-            "id": "reserve-hommes-d-armes",
-            "nom": "Hommes d'armes"
-          },
-          {
-            "id": "reserve-seaux",
-            "nom": "Compagnie du guet et des seaux"
-          }
-        ],
-        "detachees": [
-          {
-            "id": "reserve-scorpions",
-            "nom": "Batterie de scorpions mobile"
-          },
-          {
-            "id": "reserve-milice",
-            "nom": "Milice urbaine (2)"
-          },
-          {
-            "id": "gadoue-scorpions",
-            "nom": "Batterie de scorpions (2)"
-          }
-        ]
-      },
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 2,
-      "unite": {
-        "id": "vhagar",
-        "nom": "Vhagar",
-        "type": "dragon",
-        "categorie": "dragon",
-        "commandant": "Aemond Targaryen",
-        "position": {
-          "x": 3310,
-          "y": 2060,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "rhaenys",
-            "nom": "La colline de Rhaenys"
-          },
-          "repere": {
-            "nom": "La Fosse aux Dragons",
-            "distance_m": 50,
-            "distance_texte": "50 m",
-            "direction": "au nord-est"
-          },
-          "texte": "La colline de Rhaenys — 50 m au nord-est de : La Fosse aux Dragons"
-        }
-      },
-      "verbe": {
-        "id": "bruler-point",
-        "libelle": "bruler-point",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 1850,
-        "y": 590,
-        "dans_les_murs": false,
-        "secteur": {
-          "id": "baraques-gue",
-          "nom": "Les baraques du gué"
-        },
-        "repere": {
-          "nom": "La porte du Roi",
-          "distance_m": 86,
-          "distance_texte": "90 m",
-          "direction": "au sud-ouest"
-        },
-        "texte": "Les baraques du gué — 90 m au sud-ouest de : La porte du Roi"
-      },
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "immédiatement",
-      "but": "Briser l'assaut de la porte du Roi. Il faut brûler le second bélier et la bannière d'hommes d'armes qui le sert, puis les archers massés à 150 m du mur, aux baraques du gué. La flamme part du côté des champs, à quarante pas au moins du vantail : la porte ne doit pas brûler. Un seul piqué bref, puis Vhagar rentre se poser à la Fosse aux Dragons, sous nos batteries.",
-      "condition": "Si un dragon ennemi est en l'air ou se montre : pas de duel, retour aussitôt à la Fosse. Si des scorpions ennemis tirent au piqué, il ne repasse pas. Si le bélier de relève a déjà été retiré, il brûle les archers seuls.",
+      "but": "Tenir le carrefour des Tavernes-Basses contre les levées qui ont passé le mur, et surtout ne pas les laisser atteindre la Vieille Porte pour l'ouvrir. La Milice (2) de la porte des Dieux arrive en renfort dans l'heure : tenez jusqu'à elle.",
+      "condition": "Si vous êtes débordés, repliez-vous en ordre vers le carrefour des Auberges, où la Milice (2) vous recueille, plutôt que de vous disperser. Pas de poursuite hors des murs.",
       "suite": null,
       "arret": "",
       "roles": "",
@@ -174,14 +143,14 @@
     {
       "rang": 3,
       "unite": {
-        "id": "p-larys",
-        "nom": "lord Larys Fort",
+        "id": "p-orwyle",
+        "nom": "le Grand Mestre Orwyle",
         "type": "personne",
         "categorie": "personne",
         "commandant": "",
         "position": {
-          "x": 3456,
-          "y": 1293,
+          "x": 3420,
+          "y": 1235,
           "dans_les_murs": true,
           "secteur": {
             "id": "donjon-rouge",
@@ -189,22 +158,22 @@
           },
           "repere": {
             "nom": "Le Donjon Rouge",
-            "distance_m": 73,
-            "distance_texte": "70 m",
-            "direction": "au nord"
+            "distance_m": 16,
+            "distance_texte": "20 m",
+            "direction": null
           },
-          "texte": "Le Donjon Rouge — 70 m au nord de : Le Donjon Rouge"
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
         }
       },
       "verbe": {
-        "id": "autre",
-        "libelle": "Chercher les passages et retourner la Vieille Porte",
+        "id": "envoyer-corbeau",
+        "libelle": "Envoyer un corbeau",
         "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 3456,
-        "y": 1293,
+        "x": 3420,
+        "y": 1235,
         "dans_les_murs": true,
         "secteur": {
           "id": "donjon-rouge",
@@ -212,19 +181,18 @@
         },
         "repere": {
           "nom": "Le Donjon Rouge",
-          "distance_m": 73,
-          "distance_texte": "70 m",
-          "direction": "au nord"
+          "distance_m": 16,
+          "distance_texte": "20 m",
+          "direction": null
         },
-        "texte": "Le Donjon Rouge — Ses caves",
-        "chateau": "caves-main"
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
       },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "Des coupe-jarrets sont entrés en ville par un passage que nous ne connaissons pas. Lord Larys fait fouiller les caves, les égouts et les débouchés de passage du château et du sud de la ville, pour trouver l'entrée et la faire garder. Ses gens continuent aussi de dire dans le quartier de la Vieille Porte que le pain du roi arrive, et que ce sont les coupe-jarrets de la reine qui ont ouvert la porte au pillage.",
-      "condition": "Larys ne sort pas du Donjon Rouge. Si ses gens sont démasqués, ils se taisent et rentrent. Tout passage trouvé m'est signalé aussitôt.",
+      "but": "Un corbeau de plus au prince Aemond : la porte de la Gadoue est tombée, l'ennemi est dans la ville basse avec deux dragons posés au port ; que Vhagar revienne à Port-Réal sans délai, et se pose au Donjon Rouge, sous nos batteries.",
+      "condition": "Si la roukerie est menacée, le Grand Mestre rentre à Maegor avec ses corbeaux.",
       "suite": null,
       "arret": "",
       "roles": "",

@@ -22,7 +22,7 @@
 //
 // Il se lance UNE fois, après outils/installer-partie.mjs (et ses tirages), avant le premier tour. Il refuse de
 // toucher à une partie commencée. Les défenses s'appliquent avant les intelligences : une porte murée puis fêlée
-// vaut 8 points. Sans --detail il n'affiche aucun secret : on peut le lancer devant les joueurs.
+// vaut 11 points (la fêlure ne touche que le bois : 5 + 6 de mur). Sans --detail il n'affiche aucun secret : on peut le lancer devant les joueurs.
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -327,8 +327,13 @@ export function appliquer(entrees, ctx) {
       switch (o.op) {
         case 'porte': {
           const p = v.portes[val(o.porte)], avant = p.points;
-          if (o.points != null) p.points = o.points;
-          if (o.facteur != null) p.points = Math.ceil(p.points * o.facteur);
+          // une porte MURÉE garde en « bois » ce que valait le vantail avant le mur : un sabotage (facteur) n'entame que ce bois,
+          // pas la maçonnerie posée derrière. Murée (16) puis fêlée : 5 de bois + 6 de mur = 11.
+          if (o.points != null) { if (champs(o.champs).muree && o.points > avant) p.bois = avant; p.points = o.points; }
+          if (o.facteur != null) {
+            if (p.muree && p.bois > 0 && p.points > p.bois) { const bois = Math.ceil(p.bois * o.facteur); p.points = bois + (p.points - p.bois); p.bois = bois; }
+            else p.points = Math.ceil(p.points * o.facteur);
+          }
           Object.assign(p, champs(o.champs));
           dire(e, `${val(o.porte)} : ${avant} → ${p.points} points${p.muree ? ', murée' : ''}`); break;
         }

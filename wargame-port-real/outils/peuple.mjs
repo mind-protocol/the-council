@@ -35,9 +35,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { REGLAGES as REGLAGES_VIVRES, lireReglages as reglagesVivres, initialiser, tenant, enceinteCoupee, trainValide } from './vivres.mjs';
+import { REGLAGES as REGLAGES_VIVRES, lireReglages as reglagesVivres, initialiser, tenant, domine, enceinteCoupee, trainValide } from './vivres.mjs';
 import { alea, testerMoral } from './horloge-combat.mjs';
 import { ficheDe, familleDe, enEtat } from './horloge-rencontres.mjs';
+import { faveurPour, monterContre } from './colere.mjs';
+import { chaire as chaireDuSeptuaire } from './septuaire.mjs';
 
 const ICI = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const lireOuNul = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
@@ -46,13 +48,14 @@ export const REGLAGES = {
   emeute_auto: true,              // les comptes d'aube font naître et retomber les foules
   proclamation_seuil: 8,          // 2d6 : à ce total ou plus, la proclamation porte
   proclamation_bevue: 4,          // à ce total ou moins, elle se retourne contre le camp
-  proclamations_par_jour: 1,      // par quartier et par camp : on ne proclame pas deux fois la même chose
+  proclamations_par_jour: 0,      // par quartier et par camp ; 0 = sans limite (10 décembre) : reste la limite d'un geste par heure
   qualite_disciplinee: 3,         // une troupe « disciplinée » : cette qualité ou plus
   pillage_colere: 2,              // ce qu'un pillage ajoute à la colère, contre la troupe
   colere_emeute: 6,               // à ce niveau, la foule se lève
   foule_effectif: 500,
   foule_rentre_a: 4,              // colère redescendue à ce niveau ou moins : la foule rentre chez elle
   colere_apres_dispersion: 5,     // une foule dispersée au combat laisse la colère à ce niveau au plus
+  geste_pres_foule_m: 200,        // un geste fait à cette distance d'une foule debout compte aussi dans son quartier d'origine
 };
 export function lireReglages(racine = process.env.WARGAME_RACINE || ICI) {
   const e = lireOuNul(path.join(racine, 'echelles', 'ville.json')) || lireOuNul(path.join(ICI, 'echelles', 'ville.json')) || {};
@@ -66,33 +69,35 @@ const d6 = (rng) => 1 + Math.floor(rng() * 6);
 const habite = (c) => !!c && c.nature !== 'eau' && c.nature !== 'campagne';
 const journal = (verite, ligne) => { ((verite.peuple ??= {}).gestes ??= []).push(ligne); return ligne; };
 
-/** Un geste a-t-il déjà compté ce tour dans ce quartier ? (livret : un seul geste compte par quartier et par tour) */
-export const gesteDejaCompte = (verite, id, tour) => tour != null && verite.secteurs?.[id]?.faveur_au_tour === tour;
+/**
+ * Un geste a-t-il déjà compté CETTE HEURE dans ce quartier ? Le livret disait « par tour » quand un tour valait une heure ;
+ * un tour d'accalmie en vaut deux, trois ou six, et trois heures de distribution ne valaient qu'une. `heure` : le rang de
+ * l'heure dans le tour, 0 pour la première. Un tour d'une heure se comporte comme avant.
+ */
+export const gesteDejaCompte = (verite, id, tour, heure = 0) => { const s = verite.secteurs?.[id]; return tour != null && s?.faveur_au_tour === tour && (s.faveur_a_l_heure ?? 0) === (heure || 0); };
+const marquerGeste = (s, tour, heure = 0) => { if (tour != null) { s.faveur_au_tour = tour; s.faveur_a_l_heure = heure || 0; } };
 
 /**
  * LA FAVEUR. Le geste d'un camp : la colère tournée contre lui baisse de 1 ; s'il n'y en a pas, elle monte de 1 contre
  * l'autre. `seulementContre` : le geste ne fait que baisser la colère tournée contre ce camp (pendre ses pillards).
  * Rend { ok, effet: 'baisse' | 'monte' | 'rien', avant, colere, contre } ou { erreur }. Modifie la vérité.
  */
-export function faveur(verite, id, camp, { tour = null, seulementContre = false } = {}) {
+export function faveur(verite, id, camp, { tour = null, heure = 0, seulementContre = false } = {}) {
   const s = verite.secteurs?.[id], autre = AUTRE[camp];
   if (!s || !autre) return { erreur: 'quartier ou camp inconnu' };
-  if (gesteDejaCompte(verite, id, tour)) return { erreur: 'un geste a déjà compté ce tour dans ce quartier' };
-  if (tour != null) s.faveur_au_tour = tour;
-  const avant = s.colere || 0;
-  let effet = 'rien';
-  if (avant > 0 && s.contre === camp) { s.colere = avant - 1; effet = 'baisse'; if (!s.colere) s.contre = null; }
-  else if (seulementContre || (avant > 0 && s.contre && s.contre !== autre)) effet = 'rien';
-  else { s.colere = Math.min(6, avant + 1); s.contre = autre; effet = 'monte'; }
-  return { ok: true, effet, avant, colere: s.colere || 0, contre: s.contre || null };
+  if (gesteDejaCompte(verite, id, tour, heure)) return { erreur: 'un geste a déjà compté cette heure dans ce quartier' };
+  marquerGeste(s, tour, heure);
+  const f = faveurPour(s, camp, { seulementContre });      // la même règle que partout (outils/colere.mjs)
+  return { ok: true, effet: f.effet, avant: f.avant, colere: f.colere, contre: f.contre };
 }
 
-const verifier = (verite, camp, id, secteur, tour) => {
+const verifier = (verite, camp, id, secteur, tour, heure = 0) => {
   const c = secteur(id), s = verite.secteurs?.[id];
   if (!AUTRE[camp]) return 'camp inconnu';
   if (!c || !s || !habite(c)) return 'il n\'y a pas d\'habitants ici : le geste se fait dans un quartier de la ville ou d\'un faubourg';
-  if (tenant(verite, id) !== camp) return 'ce camp ne tient pas ce quartier seul : l\'ennemi y est, ou il est à l\'autre';
-  if (gesteDejaCompte(verite, id, tour)) return 'un geste a déjà compté ce tour dans ce quartier';
+  // tenir SEUL n'est plus demandé : il suffit de DOMINER le quartier (seul, ou à quatre contre un — outils/vivres.mjs, domine)
+  if (domine(verite, id) !== camp) return 'ce camp ne domine pas ce quartier : l\'ennemi y est en force (il faut y être seul, ou à quatre contre un), ou le quartier est à l\'autre';
+  if (gesteDejaCompte(verite, id, tour, heure)) return 'un geste a déjà compté cette heure dans ce quartier';
   return null;
 };
 
@@ -105,9 +110,9 @@ export function rationsADonner(verite, camp, R = REGLAGES_VIVRES, voisins = () =
 }
 
 /** DISTRIBUER DU GRAIN. Rend { ok, rations, pris: { magasins, trains, donjon }, effet, colere, contre } ou { erreur }. */
-export function distribuerGrain(verite, camp, id, { tour = null, jour = null, secteur, voisins = () => [], R = REGLAGES_VIVRES } = {}) {
+export function distribuerGrain(verite, camp, id, { tour = null, heure = 0, jour = null, secteur, voisins = () => [], R = REGLAGES_VIVRES } = {}) {
   initialiser(verite, R);
-  const non = verifier(verite, camp, id, secteur, tour);
+  const non = verifier(verite, camp, id, secteur, tour, heure);
   if (non) return { erreur: non };
   if ((verite.secteurs[id].feu || 0) >= 3) return { erreur: 'ce quartier est embrasé : il n\'y a plus personne à nourrir' };
   const n = R.distribution_rations ?? 300, D = rationsADonner(verite, camp, R, voisins);
@@ -116,7 +121,7 @@ export function distribuerGrain(verite, camp, id, { tour = null, jour = null, se
   pris.magasins = Math.min(reste, D.magasins); verite.vivres.magasins[camp] = D.magasins - pris.magasins; reste -= pris.magasins;
   for (const t of D.trains) { if (!reste) break; const p = Math.min(reste, t.rations || 0); t.rations -= p; pris.trains += p; reste -= p; }
   if (reste) { pris.donjon = Math.min(reste, D.donjon); verite.vivres.donjon.rations -= pris.donjon; reste -= pris.donjon; }
-  const f = faveur(verite, id, camp, { tour });
+  const f = faveur(verite, id, camp, { tour, heure });
   if (jour != null) verite.secteurs[id].apaise_au_jour = jour;
   return { ok: true, rations: n, pris, effet: f.effet, avant: f.avant, colere: f.colere, contre: f.contre, magasins: verite.vivres.magasins[camp] };
 }
@@ -126,23 +131,23 @@ export function distribuerGrain(verite, camp, id, { tour = null, jour = null, se
  * (`tenu_depuis_avant`), −1 si le quartier brûle ou a brûlé. Seuil ou plus : un geste de faveur ; bévue ou moins : le
  * geste profite à l'autre camp ; entre les deux : rien. `rng` : le hasard de cet événement (semé, comme l'horloge).
  */
-export function proclamer(verite, camp, id, { tour = null, jour = null, secteur, tenu_depuis_avant = false, rng = null, RP = REGLAGES } = {}) {
-  const non = verifier(verite, camp, id, secteur, tour);
+export function proclamer(verite, camp, id, { tour = null, heure = 0, jour = null, secteur, tenu_depuis_avant = false, rng = null, RP = REGLAGES } = {}) {
+  const non = verifier(verite, camp, id, secteur, tour, heure);
   if (non) return { erreur: non };
   const s = verite.secteurs[id], faites = (s.proclame_au_jour ??= {});
-  if (jour != null && faites[camp]?.jour === jour && faites[camp].n >= RP.proclamations_par_jour) return { erreur: `ce camp a déjà fait sa proclamation dans ce quartier aujourd'hui (${RP.proclamations_par_jour} par jour)` };
+  if (RP.proclamations_par_jour > 0 && jour != null && faites[camp]?.jour === jour && faites[camp].n >= RP.proclamations_par_jour) return { erreur: `ce camp a déjà fait sa proclamation dans ce quartier aujourd'hui (${RP.proclamations_par_jour} par jour)` };
   if (jour != null) faites[camp] = { jour, n: (faites[camp]?.jour === jour ? faites[camp].n : 0) + 1 };
   const mods = [];
   if (tenu_depuis_avant) mods.push([1, 'une troupe disciplinée tient le quartier depuis le tour d\'avant']);
   if ((s.feu || 0) > 0 || s.a_brule) mods.push([-1, 'le quartier a brûlé']);
-  rng ||= alea(`${tour}|proclamer|${camp}|${id}`);
+  rng ||= alea(`${tour}|proclamer|${camp}|${id}` + (heure ? `|h${heure}` : ''));
   const des = [d6(rng), d6(rng)], total = des[0] + des[1] + mods.reduce((n, m) => n + m[0], 0);
   const issue = total >= RP.proclamation_seuil ? 'réussie' : total <= RP.proclamation_bevue ? 'bévue' : 'sans effet';
   // l'essai a compté : qu'elle porte ou non, plus aucun geste ne compte ce tour dans ce quartier
   let f;
-  if (issue === 'réussie') { f = faveur(verite, id, camp, { tour }); if (jour != null) s.apaise_au_jour = jour; }
-  else if (issue === 'bévue') f = faveur(verite, id, AUTRE[camp], { tour });
-  else { if (tour != null) s.faveur_au_tour = tour; f = { effet: 'rien', avant: s.colere || 0, colere: s.colere || 0, contre: s.contre || null }; }
+  if (issue === 'réussie') { f = faveur(verite, id, camp, { tour, heure }); if (jour != null) s.apaise_au_jour = jour; }
+  else if (issue === 'bévue') f = faveur(verite, id, AUTRE[camp], { tour, heure });
+  else { marquerGeste(s, tour, heure); f = { effet: 'rien', avant: s.colere || 0, colere: s.colere || 0, contre: s.contre || null }; }
   return { ok: true, issue, des, mods, total, effet: f.effet, avant: f.avant, colere: f.colere, contre: f.contre };
 }
 
@@ -150,10 +155,9 @@ export function proclamer(verite, camp, id, { tour = null, jour = null, secteur,
 export function marquerPillage(verite, id, pionId, { tour = null, colere = REGLAGES.pillage_colere } = {}) {
   const s = verite.secteurs?.[id], p = (verite.pions || []).find((x) => x.id === pionId);
   if (!s || !p || !AUTRE[p.camp]) return { erreur: 'quartier inconnu, ou troupe qui n\'est à aucun des deux camps' };
-  const avant = s.colere || 0;
-  s.colere = Math.min(6, avant + colere); s.contre = p.camp;
+  const c = monterContre(s, colere, p.camp);      // le compte signé (outils/colere.mjs) : le pillage retire d'abord à la colère contre l'autre camp
   (s.pillages ??= []).push({ pion: p.id, camp: p.camp, tour });
-  return { ok: true, avant, colere: s.colere, contre: s.contre };
+  return { ok: true, avant: c.avant, avant_contre: c.avant_contre, colere: c.colere, contre: c.contre };
 }
 /** Les pillages d'un camp dans un quartier dont les coupables n'ont pas encore été pendus. */
 export const pillagesImpunis = (verite, id, camp) => (verite.secteurs?.[id]?.pillages || []).filter((x) => x.camp === camp && x.pendu_au_tour == null);
@@ -162,12 +166,12 @@ export const pillagesImpunis = (verite, id, camp) => (verite.secteurs?.[id]?.pil
  * PENDRE LES PILLARDS. Seulement là où une troupe du camp a pillé. La colère tournée contre ce camp baisse de 1 (rien
  * d'autre : on ne gagne pas la ville en pendant ses propres hommes), et chaque troupe fautive encore en état teste son moral.
  */
-export function pendrePillards(verite, camp, id, { tour = null, jour = null, secteur, types = null, rng = null } = {}) {
-  const non = verifier(verite, camp, id, secteur, tour);
+export function pendrePillards(verite, camp, id, { tour = null, heure = 0, jour = null, secteur, types = null, rng = null } = {}) {
+  const non = verifier(verite, camp, id, secteur, tour, heure);
   if (non) return { erreur: non };
   const dus = pillagesImpunis(verite, id, camp);
   if (!dus.length) return { erreur: 'aucune troupe de ce camp n\'a pillé ce quartier (ou les coupables sont déjà pendus)' };
-  const f = faveur(verite, id, camp, { tour, seulementContre: true });
+  const f = faveur(verite, id, camp, { tour, heure, seulementContre: true });
   for (const x of dus) x.pendu_au_tour = tour ?? true;
   if (jour != null) verite.secteurs[id].apaise_au_jour = jour;
   const tests = [];
@@ -204,6 +208,11 @@ export function ciblePlusProche(verite, id, camp, { secteur, voisins = () => [],
 export function emeutes(verite, { tour = null, jour = null, secteur, voisins = () => [], types = null, RP = REGLAGES, sortie = {} } = {}) {
   const dire = sortie.dire || (() => {}), changer = sortie.changer || (() => {}), ensuite = sortie.ensuite || (() => {});
   const res = { nees: [], retombees: [], passes: [] };
+  // 0. une foule qui a perdu son quartier d'origine (ne_de effacé en route) : il se relit dans son id « foule-<secteur> »
+  for (const p of (verite.pions || []).filter((x) => x.camp === 'peuple' && !x.ne_de && !x.retombee && /^foule-/.test(x.id || ''))) {
+    const o = p.id.slice('foule-'.length);
+    if (verite.secteurs?.[o] && secteur(o)) { p.ne_de = o; changer(`${p.nom} : quartier d'origine relu dans son id (${o})`); }
+  }
   // 1. ce qui retombe
   for (const p of (verite.pions || []).filter((x) => x.camp === 'peuple' && x.ne_de && !x.retombee)) {
     const s = verite.secteurs?.[p.ne_de];
@@ -212,6 +221,26 @@ export function emeutes(verite, { tour = null, jour = null, secteur, voisins = (
       const avant = s.colere || 0; s.colere = Math.min(avant, RP.colere_apres_dispersion);
       Object.assign(p, { retombee: 'dispersée', retombee_au_tour: tour, posture: 'dispersée, hors jeu', etat: 'hors jeu' }); delete p.cible; delete s.emeute_levee_au_tour;
       changer(`${p.nom} : dispersée au combat, l'émeute est finie ; colère de ${p.ne_de} ${avant} → ${s.colere}`);
+      // LA NOUVELLE DU SANG (réglage du 10 décembre) : la ville apprend qu'on a chargé la foule. +1 contre le camp qui l'a
+      // dispersée (celui qu'elle combattait) dans tous les autres quartiers dans les murs, une fois par foule. La nouvelle seule
+      // ne porte aucun quartier au-delà de 5 : elle rend la ville prête à se lever, elle ne lève pas de foule elle-même.
+      const coupable = p.contre || null;
+      if (coupable && !p.nouvelle_sue_au_tour) {
+        p.nouvelle_sue_au_tour = tour;
+        let n = 0;
+        for (const [id, q] of Object.entries(verite.secteurs || {})) {
+          const c = secteur(id);
+          if (id === p.ne_de || !c || !c.dedans || c.nature !== 'ville' || !q) continue;
+          if ((q.colere || 0) >= 5 && q.contre === coupable) continue;      // déjà à 5 ou plus contre lui : la nouvelle n'y ajoute rien
+          monterContre(q, 1, coupable);
+          if (q.contre === coupable && (q.colere || 0) > 5) q.colere = 5;
+          n++;
+        }
+        if (n) {
+          changer(`LA NOUVELLE DU SANG COURT EN VILLE — ${p.nom} chargée et dispersée : colère +1 contre les ${coupable} dans ${n} quartier(s) dans les murs (jamais au-delà de 5 par la nouvelle seule)`);
+          ensuite(`dis dans le compte rendu des ${coupable} que la ville sait qu'on a chargé la foule de ${p.ne_de}, et qu'elle gronde.`);
+        }
+      }
       res.retombees.push({ id: p.id, comment: 'dispersée' });
     } else if ((s.colere || 0) <= RP.foule_rentre_a) {      // la colère est redescendue : elle rentre chez elle
       Object.assign(p, { retombee: 'rentrée', retombee_au_tour: tour, posture: 'rentrée chez elle, hors jeu', etat: 'hors jeu' }); delete p.cible; delete s.emeute_levee_au_tour;
@@ -260,23 +289,43 @@ export function retomberApresGeste(verite, id, { tour = null, RP = REGLAGES } = 
  * rentrer la foule s'il y a lieu. `verbe` : distribuer-grain | proclamer | pendre-pillards. Rend le résultat du geste.
  */
 export const GESTES = { 'distribuer-grain': 'grain distribué', proclamer: 'proclamation', 'pendre-pillards': 'pillards pendus' };
-export function jouerGeste(verite, verbe, { pion, camp, quartier: id, tour = null, jour = null, secteur, voisins = () => [], types = null, tenu_depuis_avant = false, R = REGLAGES_VIVRES, RP = REGLAGES } = {}) {
-  const q = verbe === 'distribuer-grain' ? (R.actif === false ? { erreur: 'les vivres sont éteints' } : distribuerGrain(verite, camp, id, { tour, jour, secteur, voisins, R }))
-    : verbe === 'proclamer' ? proclamer(verite, camp, id, { tour, jour, secteur, tenu_depuis_avant, RP })
-    : verbe === 'pendre-pillards' ? pendrePillards(verite, camp, id, { tour, jour, secteur, types })
+export function jouerGeste(verite, verbe, { pion, camp, quartier: id, tour = null, heure = 0, jour = null, secteur, voisins = () => [], types = null, tenu_depuis_avant = false, R = REGLAGES_VIVRES, RP = REGLAGES } = {}) {
+  const q = verbe === 'distribuer-grain' ? (R.actif === false ? { erreur: 'les vivres sont éteints' } : distribuerGrain(verite, camp, id, { tour, heure, jour, secteur, voisins, R }))
+    : verbe === 'proclamer' ? proclamer(verite, camp, id, { tour, heure, jour, secteur, tenu_depuis_avant, RP })
+    : verbe === 'pendre-pillards' ? pendrePillards(verite, camp, id, { tour, heure, jour, secteur, types })
     : { erreur: 'geste inconnu' };
   if (q.erreur) return q;
+  // LA CHAIRE DU VIEUX SEPTUAIRE : une proclamation réussie faite depuis l'enclos, par le camp qui le tient, porte aussi dans
+  // les quartiers voisins (outils/septuaire.mjs)
+  if (verbe === 'proclamer' && q.issue === 'réussie') { try { const ch = chaireDuSeptuaire(verite, (verite.pions || []).find((x) => x.id === pion), camp, { tour, heure, jour, faveur, types }); if (ch) q.chaire = ch; } catch { /* pas de plan du septuaire */ } }
+  // LA FOULE À PORTÉE (réglage du 10 décembre) : le pain ou la proclamation se donnent devant la foule elle-même. Le geste
+  // compte aussi sur la colère de son quartier d'origine, une fois par heure dans ce quartier, avec le même effet (une
+  // bévue profite à l'autre camp) ; la foule rentre chez elle si cette colère tombe à 4 ou moins.
+  const foules = [];
+  if (verbe === 'distribuer-grain' || (verbe === 'proclamer' && (q.issue === 'réussie' || q.issue === 'bévue'))) {
+    const qui = verbe === 'proclamer' && q.issue === 'bévue' ? AUTRE[camp] : camp, P = (verite.pions || []).find((x) => x.id === pion);
+    const portee = RP.geste_pres_foule_m ?? 200;
+    if (P && Number.isFinite(P.x) && Number.isFinite(P.y)) for (const f of (verite.pions || []).filter((x) => x.camp === 'peuple' && x.ne_de && x.ne_de !== id && !x.retombee && fouleDebout(x) && Number.isFinite(x.x) && Number.isFinite(x.y) && Math.hypot(x.x - P.x, x.y - P.y) <= portee)) {
+      const o = f.ne_de;
+      if (foules.some((x) => x.secteur === o) || gesteDejaCompte(verite, o, tour, heure)) continue;
+      const r = faveur(verite, o, qui, { tour, heure });
+      if (r.erreur) continue;
+      const rent = retomberApresGeste(verite, o, { tour, RP });
+      foules.push({ foule: f.id, secteur: o, effet: r.effet, avant: r.avant, colere: r.colere, contre: r.contre, ...(rent ? { rentree: rent } : {}) });
+    }
+  }
   const rentree = retomberApresGeste(verite, id, { tour, RP });
-  journal(verite, { tour, pion, camp, secteur: id, geste: verbe, ...(q.rations ? { rations: q.rations } : {}), ...(q.issue ? { issue: q.issue, total: q.total } : {}), effet: q.effet, avant: q.avant, colere: q.colere, contre: q.contre,
-    ...(q.fautives ? { fautives: q.fautives } : {}), ...(rentree ? { foule_rentree: rentree } : {}) });
-  return { ...q, foule_rentree: rentree };
+  journal(verite, { tour, ...(heure ? { heure: heure + 1 } : {}), pion, camp, secteur: id, geste: verbe, ...(q.rations ? { rations: q.rations } : {}), ...(q.issue ? { issue: q.issue, total: q.total } : {}), effet: q.effet, avant: q.avant, colere: q.colere, contre: q.contre,
+    ...(q.fautives ? { fautives: q.fautives } : {}), ...(q.chaire ? { chaire: q.chaire } : {}), ...(rentree ? { foule_rentree: rentree } : {}), ...(foules.length ? { foules } : {}) });
+  return { ...q, foule_rentree: rentree, ...(foules.length ? { foules } : {}) };
 }
 
 /** La phrase du dossier de l'arbitre pour un geste fait. `nom(id)` : le nom d'un pion. */
 export function ligneDuDossier(g, nom = (id) => id) {
   const col = `colère du quartier ${g.avant} → ${g.colere}${g.contre ? ` contre les ${g.contre}` : ''}`;
   const tete = `${nom(g.pion)} à ${g.secteur}`;
-  const queue = g.foule_rentree ? ' ; la foule rentre chez elle' : '';
+  const queue = (g.foule_rentree ? ' ; la foule rentre chez elle' : '')
+    + (g.foules || []).map((f) => ` ; devant ${nom(f.foule)}, colère de ${f.secteur} ${f.avant} → ${f.colere}${f.rentree ? ', elle rentre chez elle' : ''}`).join('');
   if (g.geste === 'distribuer-grain') return `🍞 ${tete} : ${g.rations} rations distribuées par les ${g.camp} ; ${col}${queue}`;
   if (g.geste === 'proclamer') return `📜 ${tete} : proclamation des ${g.camp} — ${g.issue} (${g.total}) ; ${col}${queue}`;
   return `🪢 ${tete} : pillards pendus par les ${g.camp} ; ${col}${(g.fautives || []).length ? ` ; moral des fautives : ${g.fautives.map((f) => `${nom(f.pion)} ${f.issue}`).join(', ')}` : ''}${queue}`;
@@ -290,7 +339,7 @@ export function pourLaVue(verite, camp, secteur) {
     const present = (verite.pions || []).some((p) => p.camp === camp && p.secteur === id && p.effectif > 0);
     if (!present && tenant(verite, id) !== camp) continue;
     L.push({ id, nom: secteur(id)?.nom || id, colere: s.colere || 0, contre: s.colere ? s.contre || null : null,
-      etat: (s.colere || 0) >= 6 ? 'émeute' : (s.colere || 0) >= 4 ? 'troubles' : 'calme', tenu: tenant(verite, id) === camp,
+      etat: (s.colere || 0) >= 6 ? 'émeute' : (s.colere || 0) >= 4 ? 'troubles' : 'calme', tenu: domine(verite, id) === camp,
       pillards_a_pendre: pillagesImpunis(verite, id, camp).length > 0 });
   }
   return L;
@@ -320,10 +369,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     ecrire(); console.log(`pillage marqué : colère ${r.avant} → ${r.colere} contre les ${r.contre} ; ce camp pourra y « pendre les pillards »`);
   } else if (a[0] === 'geste') {      // pour un ordre en phrases : le même geste que celui que l'horloge joue
     const camp = val('--camp'), id = val('--secteur');
-    if (!(a[1] in GESTES) || !CAMPS.includes(camp) || !id) { console.error('geste distribuer-grain|proclamer|pendre-pillards --camp noirs|verts --secteur <id> [--pion <id>]'); process.exit(1); }
+    if (!(a[1] in GESTES) || !CAMPS.includes(camp) || !id) { console.error('geste distribuer-grain|proclamer|pendre-pillards --camp noirs|verts --secteur <id> [--pion <id>] [--heure N : la Nième heure du tour, un geste compte par quartier et par heure]'); process.exit(1); }
     const la = (verite.pions || []).filter((p) => p.camp === camp && p.secteur === id && p.effectif > 0);
     const reglee = (p) => ((types ? ficheDe(types, p).qualite : null) ?? 3) >= RP.qualite_disciplinee;
-    const g = jouerGeste(verite, a[1], { pion: val('--pion') || la[0]?.id || null, camp, quartier: id, tour, jour: verite.horloge?.jour ?? null, secteur, voisins, types, tenu_depuis_avant: a.includes('--tenu-depuis-avant') && la.some(reglee), R: reglagesVivres(racine), RP });
+    const g = jouerGeste(verite, a[1], { pion: val('--pion') || la[0]?.id || null, camp, quartier: id, tour, heure: Math.max(0, (Number(val('--heure')) || 1) - 1), jour: verite.horloge?.jour ?? null, secteur, voisins, types, tenu_depuis_avant: a.includes('--tenu-depuis-avant') && la.some(reglee), R: reglagesVivres(racine), RP });
     if (g.erreur) { console.error(`${GESTES[a[1]]} : refusé — ${g.erreur}`); process.exit(1); }
     ecrire(); console.log(ligneDuDossier(verite.peuple.gestes.at(-1), (x) => (verite.pions || []).find((p) => p.id === x)?.nom || x || 'une troupe'));
   } else if (a[0] === 'emeutes') {

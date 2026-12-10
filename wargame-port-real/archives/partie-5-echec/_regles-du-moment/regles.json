@@ -1,0 +1,2252 @@
+{
+  "_lisez_moi": "COPIE de echelles/ville.json, refaite par outils/installer-partie.mjs. Ne pas modifier ici : modifier echelles/ville.json.",
+  "id": "ville",
+  "nom": "Port-Réal",
+  "bouton": "La ville",
+  "unites": {
+    "distance": "m",
+    "duree": "h"
+  },
+  "genre_fond": "ville",
+  "genre_graphe": "rues",
+  "fichiers": {
+    "chateau": "donnees/donjon.json",
+    "fond": "donnees/fond.json",
+    "bati": "donnees/bati.json",
+    "reperes": "donnees/reperes.json",
+    "secteurs": "donnees/secteurs.json",
+    "graphe": "donnees/rues.json",
+    "types": "donnees/types-pions.json"
+  },
+  "facteur_zoom": 1,
+  "zoom_max": 8,
+  "cadre_ville": [
+    950,
+    250,
+    4750,
+    3150
+  ],
+  "bornes": [
+    -1800,
+    -1800,
+    7600,
+    5400
+  ],
+  "_lieutenants": "Un siège lieutenant d'un autre (ici Daemon, lieutenant de la reine, tant que l'IA le tient : tenu par un humain, il redevient souverain, voir outils/sieges.mjs) n'a plus de troupes à lui : les deux sièges commandent toutes les troupes des deux. Le lieutenant donne des ordres aux troupes restées sans rien à faire ; un ordre du chef passe toujours avant le sien.",
+  "lieutenants": {
+    "daemon": "rhaenyra"
+  },
+  "_commandants": "Le commandement par cavaliers (livret, chapitre 13 bis ; outils/cavaliers.mjs). Pour chaque camp de « camps » qui est rangé en batailles : le souverain n'a plus de plafond d'ordres (« ordres_du_souverain » n'est qu'un garde-fou), mais un ordre ne part qu'à la voix (cible dans son secteur) ou par un cavalier libre ; chaque bataille a son commandant, joué à part par l'IA du lieutenant, qui ne sait que ce que sa bataille voit ; le souverain ne sait d'une bataille que le dernier rapport arrivé. Retirer un camp de la liste le remet à l'ancien système.",
+  "commandants": {
+    "camps": [
+      "noirs",
+      "verts"
+    ],
+    "batailles_gratuites": 5,
+    "batailles_max": 5,
+    "etendue_bataille_m": 300,
+    "cavaliers_du_souverain": 2,
+    "cavaliers_par_achat": 2,
+    "kmh": {
+      "route": 12,
+      "ville": 6,
+      "ruelle": 4
+    },
+    "trouver_min": 10,
+    "ordres_du_souverain": 12,
+    "voler_ou_commander": false,
+    "reaction_immediate": true
+  },
+  "_ordres_sans_lieutenant": "Un siège qui n'a pas de lieutenant et n'en est pas un (Otto, qu'il soit tenu par un humain ou par l'IA) donne plus d'ordres par tour : la limite de la phase est multipliée par ce facteur, arrondie au-dessus. Le lieutenant a la même limite que son chef.",
+  "ordres_sans_lieutenant": 1.5,
+  "_arbitres_par_zone": "Un arbitre par zone de combat. « actif »: false (ou moins de « zones_min » zones ce tour-là) = rien ne change, l'arbitre unique résout tout le tour. Sinon : l'arbitre principal règle d'abord ce qui traverse la carte (dragons, atouts, feux, quartiers calmes), puis un arbitre par zone travaille en même temps que les autres (au plus « en_parallele_max » à la fois) dans atelier/zones/tour-NN/, leurs résultats sont fusionnés sans IA (outils/fusion-zones.mjs), et l'arbitre principal écrit les comptes rendus. Les arbitres de zone se lancent comme « mj_zone » de lanceur.json, à défaut comme « mj ». Relu à chaque tour : pas besoin de relancer le serveur.",
+  "arbitres_par_zone": {
+    "actif": false,
+    "zones_min": 2,
+    "en_parallele_max": 4
+  },
+  "_lecture_des_ordres": "« actif »: true = avant de résoudre, l'arbitre lit les ordres écrits en phrases et dit à quel ordre du moteur chacun revient (outils/lecture-ordres.mjs) ; le moteur les exécute alors seul. Relu à chaque tour : pas besoin de relancer le serveur.",
+  "lecture_des_ordres": {
+    "actif": true
+  },
+  "_chronologie_du_tour": "« actif »: true = avant de résoudre, l'horloge déroule le tour minute par minute sur une copie (outils/chronologie.mjs) et l'écrit dans mj/chronologie-tour-NN.md ; l'arbitre résout dans cet ordre et ne juge que les questions qu'elle lui laisse. Elle n'écrit rien dans la partie. Relu à chaque tour.",
+  "chronologie_du_tour": {
+    "actif": true
+  },
+  "_tour_en_double": "« actif »: true = à chaque résolution, la boucle par événements joue aussi le tour sur une copie (outils/horloge-double.mjs --jouer), puis est comparée à ce que l'arbitre a fait (--comparer). Elle n'écrit rien dans la partie, seulement mj/double/. Pour couper : false, sans relance.",
+  "tour_en_double": {
+    "actif": true
+  },
+  "_tour_par_evenements": "Allumé : l'horloge joue le tour pour de vrai à la place du moteur de tour, et l'arbitre ne règle que les arrêts du temps (outils/horloge-tour.mjs). arrets_max : au-delà, le tour se finit sans plus s'arrêter.",
+  "tour_par_evenements": {
+    "actif": true,
+    "arrets_max": 8
+  },
+  "_vivres": "Réglages des vivres (outils/vivres.mjs, livret 14 bis) : seules les valeurs écrites ici remplacent celles du code. distribution_rations : ce que coûte « Distribuer du grain » dans un quartier.",
+  "vivres": {
+    "distribution_rations": 300
+  },
+  "_peuple": "Réglages du peuple (outils/peuple.mjs, livret chapitre 12). emeute_auto : true = aux comptes d'aube, le moteur fait naître la foule d'un quartier à colère 6 et la fait retomber ; false = l'arbitre le fait à la main, comme avant. ÉTEINT pendant la partie 2 : mettre true pour la partie 3 (relu à chaque aube, sans relance). proclamation_seuil / proclamation_bevue : 2d6, à ce total ou plus elle porte, à ce total ou moins elle se retourne ; proclamations_par_jour : par quartier et par camp ; foule_rentre_a : colère à laquelle la foule rentre chez elle ; colere_apres_dispersion : colère laissée par une foule dispersée au combat.",
+  "peuple": {
+    "emeute_auto": false,
+    "proclamation_seuil": 8,
+    "proclamation_bevue": 4,
+    "proclamations_par_jour": 1,
+    "foule_effectif": 500,
+    "foule_rentre_a": 4,
+    "colere_apres_dispersion": 5
+  },
+  "_alarme": "L'alarme au château (outils/alarme.mjs, livret chapitre 14). Elle est donnée quand une porte de la ville tombe ou qu'un feu prend dans les murs. pret_apres_tours : le nombre de tours qu'il faut ensuite à une personne pour être prête à fuir. par_pion : ceux qui en demandent plus (le roi alité). Un pion qui porte lui-même pret_apres_tours passe devant.",
+  "alarme": {
+    "pret_apres_tours": 2,
+    "par_pion": {
+      "p-aegon": 4
+    }
+  },
+  "_remparts": "Les remparts (outils/remparts.mjs, livret chapitres 6 et 8). actif : false = l'horloge ne regarde plus qui est sur un rempart. rayon_m : une troupe à cette distance du mur de la ville, côté ville, est sur le rempart. tour_m : à cette distance d'une tour nommée (donnees/tours-rempart.json), elle y est postée. L'escalade : escalade_mod = malus de l'assaillant à l'échelle ; escalade_front = hommes engagés par troupe à échelles ; dresser_min = minutes passées à dresser les échelles avant la mêlée, sous le tir (+2 pour qui tire sur elle) ; echelles_perdues = un assaut repoussé perd ses échelles.",
+  "remparts": {
+    "actif": true,
+    "rayon_m": 30,
+    "tour_m": 40,
+    "escalade_mod": -3,
+    "escalade_front": 100,
+    "dresser_min": 30,
+    "echelles_perdues": true
+  },
+  "limite_ordres": 5,
+  "phases": {
+    "approche": {
+      "nom": "L'approche",
+      "duree_tour_heures": 12,
+      "duree_tour_texte": "une demi-journée",
+      "moments": [
+        "dès le début du tour",
+        "dans la matinée",
+        "vers midi",
+        "dans l'après-midi",
+        "au crépuscule",
+        "à la nuit tombée",
+        "au signal convenu",
+        "quand la condition est remplie"
+      ],
+      "limite_ordres": 5
+    },
+    "plan": {
+      "nom": "Le plan d'assaut",
+      "duree_tour_heures": null,
+      "duree_tour_texte": "avant le premier tour d'assaut",
+      "limite_ordres": 0,
+      "aide": "Un ordre par unité, sans plafond : objectif, axe, moment ou signal de départ, et consigne en cas d'échec (la condition). Pendant l'assaut, une unité sans ordre nouveau suit son plan.",
+      "moments": [
+        "dès le début de l'assaut",
+        "au signal convenu",
+        "à l'heure dite",
+        "dès que la voie est ouverte",
+        "quand l'unité voisine est engagée",
+        "quand la condition est remplie"
+      ]
+    },
+    "assaut": {
+      "nom": "L'assaut",
+      "pas_variable": {
+        "auto": true,
+        "_auto": "Vrai : la durée du tour suivant est calculée par outils/accalmie.mjs après l'arbitre (il ne la décide plus), et un tour long est coupé au premier combat par outils/horloge-tour.mjs. Faux ou absent : l'arbitre décide, comme avant.",
+        "_": "Quand personne ne se bat, l'arbitre peut faire durer le tour suivant plus d'une heure. Il l'écrit dans partie.json : echelles.ville.duree_tour_heures. Absent ou 1 : le tour dure une heure.",
+        "heures_permises": [
+          1,
+          2,
+          3
+        ],
+        "distance_de_contact_m": 400
+      },
+      "duree_tour_heures": 2,
+      "duree_des_le_tour": 41,
+      "duree_tour_texte": "environ deux heures",
+      "moments": [
+        "immédiatement",
+        "au signal convenu",
+        "à la mi-tour",
+        "à la deuxième heure",
+        "en fin de tour",
+        "dès que la voie est ouverte",
+        "quand la condition est remplie"
+      ],
+      "limite_ordres": 4
+    }
+  },
+  "_vitesses": "Vitesses de repli, en km/h, utilisées seulement quand le type du pion n'en donne pas dans donnees/types-pions.json (vitesse_kmh). PROVISOIRE.",
+  "vitesses_kmh": {
+    "colonne": {
+      "rue": 3,
+      "route": 4,
+      "hors_piste": 3
+    },
+    "cavalerie": {
+      "rue": 5,
+      "route": 8,
+      "hors_piste": 6
+    },
+    "agents": {
+      "rue": 4.5,
+      "route": 5,
+      "hors_piste": 4
+    },
+    "navires": {
+      "ligne_droite": 7.5
+    },
+    "dragon": {
+      "ligne_droite": 60
+    }
+  },
+  "facteur_voie": {
+    "artere": 1,
+    "rue": 0.8,
+    "ruelle": 0.5,
+    "escalier": 0.35,
+    "quai": 1,
+    "abord": 1
+  },
+  "detour_hors_piste": 1.2,
+  "types_unite": {
+    "colonne": {
+      "nom": "Colonne à pied",
+      "pluriel": "Colonnes"
+    },
+    "cavalerie": {
+      "nom": "Cavalerie",
+      "pluriel": "Cavalerie"
+    },
+    "navires": {
+      "nom": "Navires",
+      "pluriel": "Flotte"
+    },
+    "dragon": {
+      "nom": "Dragon",
+      "pluriel": "Dragons"
+    },
+    "agents": {
+      "nom": "Agents dans la place",
+      "pluriel": "Agents"
+    },
+    "defense": {
+      "nom": "Engins de défense",
+      "pluriel": "Défenses"
+    },
+    "personne": {
+      "nom": "Personne ou trésor",
+      "pluriel": "Personnes"
+    },
+    "eclaireurs": {
+      "nom": "Éclaireurs",
+      "pluriel": "Éclaireurs"
+    },
+    "barques": {
+      "nom": "Barques de reconnaissance",
+      "pluriel": "Éclaireurs"
+    }
+  },
+  "_verbes": "Listes proposées selon la phase et le type d'unité. « lourd » : action lourde pour un dragon (la page avertit, sans bloquer, si un dragon en reçoit plus d'une dans un même tour d'assaut). Le choix « autre » en texte libre est toujours offert par la page.",
+  "verbes": {
+    "approche": {
+      "colonne": [
+        {
+          "id": "bombarder",
+          "libelle": "Bombarder (trébuchet)",
+          "emoji": "🪨",
+          "fleche": "assaut",
+          "types": [
+            "trebuchet"
+          ]
+        },
+        {
+          "id": "requisitionner",
+          "libelle": "Réquisitionner les vivres",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "distribuer-grain",
+          "libelle": "Distribuer du grain",
+          "emoji": "🍞",
+          "fleche": "tenir"
+        },
+        {
+          "id": "proclamer",
+          "libelle": "Faire une proclamation",
+          "emoji": "📜",
+          "fleche": "tenir"
+        },
+        {
+          "id": "pendre-pillards",
+          "libelle": "Pendre les pillards",
+          "emoji": "🪢",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-porter",
+          "libelle": "Se porter à",
+          "emoji": "🚶",
+          "fleche": "marche"
+        },
+        {
+          "id": "couper-route",
+          "libelle": "Couper une route",
+          "emoji": "✂️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "bloquer-porte",
+          "libelle": "Bloquer une porte",
+          "emoji": "🚧",
+          "fleche": "tenir"
+        },
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "preparer-echelles",
+          "libelle": "Préparer échelles et béliers",
+          "emoji": "🪜",
+          "fleche": "tenir"
+        },
+        {
+          "id": "placer-reserve",
+          "libelle": "Placer une réserve",
+          "emoji": "⏳",
+          "fleche": "tenir"
+        },
+        {
+          "id": "sommer",
+          "libelle": "Sommer ou parlementer",
+          "emoji": "📜",
+          "fleche": "messager"
+        },
+        {
+          "id": "coup-interieur",
+          "libelle": "Déclencher un coup de l'intérieur",
+          "emoji": "🗝️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "debarquer",
+          "libelle": "Débarquer",
+          "emoji": "⚓",
+          "fleche": "marche"
+        },
+        {
+          "id": "tenir-rempart",
+          "libelle": "Tenir un rempart",
+          "emoji": "🧱",
+          "fleche": "tenir"
+        },
+        {
+          "id": "renforcer",
+          "libelle": "Renforcer un poste",
+          "emoji": "➕",
+          "fleche": "tenir"
+        },
+        {
+          "id": "ouvrir-porte",
+          "libelle": "Ouvrir une porte aux siens",
+          "emoji": "🚪",
+          "fleche": "tenir"
+        },
+        {
+          "id": "barricader",
+          "libelle": "Barricader une rue",
+          "emoji": "🪵",
+          "fleche": "tenir"
+        },
+        {
+          "id": "faire-sortie",
+          "libelle": "Faire une sortie",
+          "emoji": "🗡️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "patrouiller",
+          "libelle": "Patrouiller",
+          "emoji": "👣",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "mettre-surete",
+          "libelle": "Mettre en sûreté",
+          "emoji": "🔒",
+          "fleche": "tenir"
+        },
+        {
+          "id": "couvrir",
+          "libelle": "Couvrir par le tir",
+          "emoji": "🏹",
+          "fleche": "tenir"
+        },
+        {
+          "id": "tirer-colonne",
+          "libelle": "Tirer sur une troupe",
+          "emoji": "🎯",
+          "fleche": "assaut"
+        },
+        {
+          "id": "escorter",
+          "libelle": "Escorter",
+          "emoji": "🛡️",
+          "fleche": "marche"
+        },
+        {
+          "id": "eteindre-feu",
+          "libelle": "Éteindre un feu",
+          "emoji": "🪣",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-reposer",
+          "libelle": "Se reposer",
+          "emoji": "💤",
+          "fleche": "tenir"
+        }
+      ],
+      "cavalerie": [
+        {
+          "id": "requisitionner",
+          "libelle": "Réquisitionner les vivres",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "distribuer-grain",
+          "libelle": "Distribuer du grain",
+          "emoji": "🍞",
+          "fleche": "tenir"
+        },
+        {
+          "id": "proclamer",
+          "libelle": "Faire une proclamation",
+          "emoji": "📜",
+          "fleche": "tenir"
+        },
+        {
+          "id": "pendre-pillards",
+          "libelle": "Pendre les pillards",
+          "emoji": "🪢",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-porter",
+          "libelle": "Se porter à",
+          "emoji": "🚶",
+          "fleche": "marche"
+        },
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "couper-route",
+          "libelle": "Couper une route",
+          "emoji": "✂️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "bloquer-porte",
+          "libelle": "Bloquer une porte",
+          "emoji": "🚧",
+          "fleche": "tenir"
+        },
+        {
+          "id": "placer-reserve",
+          "libelle": "Placer une réserve",
+          "emoji": "⏳",
+          "fleche": "tenir"
+        },
+        {
+          "id": "sommer",
+          "libelle": "Sommer ou parlementer",
+          "emoji": "📜",
+          "fleche": "messager"
+        },
+        {
+          "id": "tenir-rempart",
+          "libelle": "Tenir un rempart",
+          "emoji": "🧱",
+          "fleche": "tenir"
+        },
+        {
+          "id": "renforcer",
+          "libelle": "Renforcer un poste",
+          "emoji": "➕",
+          "fleche": "tenir"
+        },
+        {
+          "id": "ouvrir-porte",
+          "libelle": "Ouvrir une porte aux siens",
+          "emoji": "🚪",
+          "fleche": "tenir"
+        },
+        {
+          "id": "barricader",
+          "libelle": "Barricader une rue",
+          "emoji": "🪵",
+          "fleche": "tenir"
+        },
+        {
+          "id": "faire-sortie",
+          "libelle": "Faire une sortie",
+          "emoji": "🗡️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "patrouiller",
+          "libelle": "Patrouiller",
+          "emoji": "👣",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "mettre-surete",
+          "libelle": "Mettre en sûreté",
+          "emoji": "🔒",
+          "fleche": "tenir"
+        },
+        {
+          "id": "escorter",
+          "libelle": "Escorter",
+          "emoji": "🛡️",
+          "fleche": "marche"
+        },
+        {
+          "id": "se-reposer",
+          "libelle": "Se reposer",
+          "emoji": "💤",
+          "fleche": "tenir"
+        }
+      ],
+      "navires": [
+        {
+          "id": "se-porter",
+          "libelle": "Faire voile vers",
+          "emoji": "⛵",
+          "fleche": "eau"
+        },
+        {
+          "id": "debarquer",
+          "libelle": "Débarquer",
+          "emoji": "⚓",
+          "fleche": "eau"
+        },
+        {
+          "id": "bloquer-rade",
+          "libelle": "Bloquer la rade",
+          "emoji": "⛓️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "couper-route",
+          "libelle": "Couper une route (par l'eau)",
+          "emoji": "✂️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "placer-reserve",
+          "libelle": "Placer une réserve",
+          "emoji": "⏳",
+          "fleche": "tenir"
+        },
+        {
+          "id": "sommer",
+          "libelle": "Sommer ou parlementer",
+          "emoji": "📜",
+          "fleche": "messager"
+        }
+      ],
+      "dragon": [
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "intimider",
+          "libelle": "Intimider sans brûler",
+          "emoji": "😱",
+          "fleche": "feinte"
+        },
+        {
+          "id": "couvrir",
+          "libelle": "Couvrir une colonne",
+          "emoji": "☂️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "couper-route",
+          "libelle": "Couper une route",
+          "emoji": "✂️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "sommer",
+          "libelle": "Sommer ou parlementer",
+          "emoji": "📜",
+          "fleche": "messager"
+        },
+        {
+          "id": "se-poser",
+          "libelle": "Se poser",
+          "emoji": "🛬",
+          "fleche": "tenir"
+        },
+        {
+          "id": "placer-reserve",
+          "libelle": "Se tenir en réserve",
+          "emoji": "⏳",
+          "fleche": "tenir"
+        },
+        {
+          "id": "dechainer",
+          "libelle": "Déchaîner (dragon à la chaîne)",
+          "emoji": "🔓",
+          "fleche": "vol"
+        },
+        {
+          "id": "porter-ordre",
+          "libelle": "Porter un ordre",
+          "lourd": true,
+          "emoji": "📨",
+          "fleche": "messager"
+        }
+      ],
+      "agents": [
+        {
+          "id": "coup-interieur",
+          "libelle": "Déclencher un coup de l'intérieur",
+          "emoji": "🗝️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "sommer",
+          "libelle": "Sommer ou parlementer",
+          "emoji": "📜",
+          "fleche": "messager"
+        },
+        {
+          "id": "se-porter",
+          "libelle": "Se porter à",
+          "emoji": "🚶",
+          "fleche": "marche"
+        }
+      ],
+      "defense": [
+        {
+          "id": "guetter-ciel",
+          "libelle": "Guetter le ciel",
+          "emoji": "👀",
+          "fleche": "tenir"
+        },
+        {
+          "id": "tirer-vue",
+          "libelle": "Tirer à vue",
+          "emoji": "🏹",
+          "fleche": "assaut"
+        },
+        {
+          "id": "retenir-tir",
+          "libelle": "Retenir le tir jusqu'au signal",
+          "emoji": "🤚",
+          "fleche": "tenir"
+        },
+        {
+          "id": "masquer",
+          "libelle": "Se masquer",
+          "emoji": "🫥",
+          "fleche": "tenir"
+        },
+        {
+          "id": "deplacer-engins",
+          "libelle": "Déplacer les engins",
+          "emoji": "🛞",
+          "fleche": "marche"
+        }
+      ],
+      "personne": [
+        {
+          "id": "rester",
+          "libelle": "Rester où l'on est",
+          "emoji": "🏠",
+          "fleche": "tenir"
+        },
+        {
+          "id": "mettre-surete",
+          "libelle": "Se mettre en sûreté",
+          "emoji": "🔒",
+          "fleche": "tenir"
+        },
+        {
+          "id": "fuir",
+          "libelle": "Fuir la ville",
+          "emoji": "🐎",
+          "fleche": "marche"
+        },
+        {
+          "id": "se-cacher",
+          "libelle": "Se cacher",
+          "emoji": "🙈",
+          "fleche": "tenir"
+        },
+        {
+          "id": "parlementer",
+          "libelle": "Parlementer",
+          "emoji": "🕊️",
+          "fleche": "messager"
+        },
+        {
+          "id": "envoyer-corbeau",
+          "libelle": "Envoyer un corbeau",
+          "emoji": "🪶",
+          "fleche": "messager"
+        },
+        {
+          "id": "se-rendre",
+          "libelle": "Se rendre",
+          "emoji": "🏳️",
+          "fleche": "marche"
+        }
+      ],
+      "eclaireurs": [
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "surveiller-route",
+          "libelle": "Surveiller une route",
+          "emoji": "👁️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "intercepter-messager",
+          "libelle": "Intercepter un messager",
+          "emoji": "🕵️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "se-porter",
+          "libelle": "Se porter à",
+          "emoji": "🚶",
+          "fleche": "marche"
+        },
+        {
+          "id": "donner-alerte",
+          "libelle": "Donner l'alerte",
+          "emoji": "📯",
+          "fleche": "messager"
+        },
+        {
+          "id": "se-replier",
+          "libelle": "Se replier",
+          "emoji": "🏃",
+          "fleche": "marche"
+        }
+      ],
+      "barques": [
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "sonder-rive",
+          "libelle": "Sonder un quai ou une rive",
+          "emoji": "📏",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "surveiller-route",
+          "libelle": "Surveiller le fleuve",
+          "emoji": "👁️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "intercepter-messager",
+          "libelle": "Intercepter un messager",
+          "emoji": "🕵️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "porter-message",
+          "libelle": "Porter un message ou quelques hommes",
+          "emoji": "✉️",
+          "fleche": "messager"
+        },
+        {
+          "id": "se-porter",
+          "libelle": "Faire voile vers",
+          "emoji": "⛵",
+          "fleche": "eau"
+        },
+        {
+          "id": "se-replier",
+          "libelle": "Se replier",
+          "emoji": "🏃",
+          "fleche": "eau"
+        }
+      ]
+    },
+    "assaut": {
+      "colonne": [
+        {
+          "id": "bombarder",
+          "libelle": "Bombarder (trébuchet)",
+          "emoji": "🪨",
+          "fleche": "assaut",
+          "types": [
+            "trebuchet"
+          ]
+        },
+        {
+          "id": "requisitionner",
+          "libelle": "Réquisitionner les vivres",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "distribuer-grain",
+          "libelle": "Distribuer du grain",
+          "emoji": "🍞",
+          "fleche": "tenir"
+        },
+        {
+          "id": "proclamer",
+          "libelle": "Faire une proclamation",
+          "emoji": "📜",
+          "fleche": "tenir"
+        },
+        {
+          "id": "pendre-pillards",
+          "libelle": "Pendre les pillards",
+          "emoji": "🪢",
+          "fleche": "tenir"
+        },
+        {
+          "id": "assaillir-porte",
+          "libelle": "Assaillir une porte",
+          "emoji": "🚪",
+          "fleche": "assaut"
+        },
+        {
+          "id": "assaillir-rempart",
+          "libelle": "Assaillir un rempart",
+          "emoji": "🧗",
+          "fleche": "assaut"
+        },
+        {
+          "id": "avancer-artere",
+          "libelle": "Avancer par une artère",
+          "emoji": "➡️",
+          "fleche": "marche"
+        },
+        {
+          "id": "tenir",
+          "libelle": "Tenir",
+          "emoji": "✋",
+          "fleche": "tenir"
+        },
+        {
+          "id": "contourner",
+          "libelle": "Contourner",
+          "emoji": "↪️",
+          "fleche": "marche"
+        },
+        {
+          "id": "se-replier",
+          "libelle": "Se replier",
+          "emoji": "🏃",
+          "fleche": "marche"
+        },
+        {
+          "id": "relever",
+          "libelle": "Relever une colonne",
+          "emoji": "🔁",
+          "fleche": "tenir"
+        },
+        {
+          "id": "engager-reserve",
+          "libelle": "Engager la réserve",
+          "emoji": "📣",
+          "fleche": "tenir"
+        },
+        {
+          "id": "saisir-personne",
+          "libelle": "Saisir une personne",
+          "emoji": "🪢",
+          "fleche": "assaut"
+        },
+        {
+          "id": "garder-tresor",
+          "libelle": "Garder le trésor",
+          "emoji": "💰",
+          "fleche": "tenir"
+        },
+        {
+          "id": "securiser-greniers",
+          "libelle": "Sécuriser les greniers",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "interdire-pillage",
+          "libelle": "Interdire le pillage",
+          "emoji": "🚫",
+          "fleche": "tenir"
+        },
+        {
+          "id": "autoriser-pillage",
+          "libelle": "Autoriser le pillage",
+          "emoji": "🏴",
+          "fleche": "tenir"
+        },
+        {
+          "id": "tenir-rempart",
+          "libelle": "Tenir un rempart",
+          "emoji": "🧱",
+          "fleche": "tenir"
+        },
+        {
+          "id": "contre-attaquer",
+          "libelle": "Contre-attaquer",
+          "emoji": "⚔️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "renforcer",
+          "libelle": "Renforcer un poste",
+          "emoji": "➕",
+          "fleche": "tenir"
+        },
+        {
+          "id": "ouvrir-porte",
+          "libelle": "Ouvrir une porte aux siens",
+          "emoji": "🚪",
+          "fleche": "tenir"
+        },
+        {
+          "id": "barricader",
+          "libelle": "Barricader une rue",
+          "emoji": "🪵",
+          "fleche": "tenir"
+        },
+        {
+          "id": "faire-sortie",
+          "libelle": "Faire une sortie",
+          "emoji": "🗡️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "se-rendre",
+          "libelle": "Se rendre",
+          "emoji": "🏳️",
+          "fleche": "marche"
+        },
+        {
+          "id": "couvrir",
+          "libelle": "Couvrir par le tir",
+          "emoji": "🏹",
+          "fleche": "tenir"
+        },
+        {
+          "id": "tirer-colonne",
+          "libelle": "Tirer sur une troupe",
+          "emoji": "🎯",
+          "fleche": "assaut"
+        },
+        {
+          "id": "saper",
+          "libelle": "Saper un mur ou une porte",
+          "emoji": "⛏️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "poursuivre",
+          "libelle": "Poursuivre",
+          "emoji": "🏇",
+          "fleche": "assaut"
+        },
+        {
+          "id": "escorter",
+          "libelle": "Escorter",
+          "emoji": "🛡️",
+          "fleche": "marche"
+        },
+        {
+          "id": "eteindre-feu",
+          "libelle": "Éteindre un feu",
+          "emoji": "🪣",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-reposer",
+          "libelle": "Se reposer",
+          "emoji": "💤",
+          "fleche": "tenir"
+        }
+      ],
+      "cavalerie": [
+        {
+          "id": "requisitionner",
+          "libelle": "Réquisitionner les vivres",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "distribuer-grain",
+          "libelle": "Distribuer du grain",
+          "emoji": "🍞",
+          "fleche": "tenir"
+        },
+        {
+          "id": "proclamer",
+          "libelle": "Faire une proclamation",
+          "emoji": "📜",
+          "fleche": "tenir"
+        },
+        {
+          "id": "pendre-pillards",
+          "libelle": "Pendre les pillards",
+          "emoji": "🪢",
+          "fleche": "tenir"
+        },
+        {
+          "id": "avancer-artere",
+          "libelle": "Avancer par une artère",
+          "emoji": "➡️",
+          "fleche": "marche"
+        },
+        {
+          "id": "contourner",
+          "libelle": "Contourner",
+          "emoji": "↪️",
+          "fleche": "marche"
+        },
+        {
+          "id": "tenir",
+          "libelle": "Tenir",
+          "emoji": "✋",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-replier",
+          "libelle": "Se replier",
+          "emoji": "🏃",
+          "fleche": "marche"
+        },
+        {
+          "id": "engager-reserve",
+          "libelle": "Engager la réserve",
+          "emoji": "📣",
+          "fleche": "tenir"
+        },
+        {
+          "id": "saisir-personne",
+          "libelle": "Saisir une personne",
+          "emoji": "🪢",
+          "fleche": "assaut"
+        },
+        {
+          "id": "garder-tresor",
+          "libelle": "Garder le trésor",
+          "emoji": "💰",
+          "fleche": "tenir"
+        },
+        {
+          "id": "securiser-greniers",
+          "libelle": "Sécuriser les greniers",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "interdire-pillage",
+          "libelle": "Interdire le pillage",
+          "emoji": "🚫",
+          "fleche": "tenir"
+        },
+        {
+          "id": "autoriser-pillage",
+          "libelle": "Autoriser le pillage",
+          "emoji": "🏴",
+          "fleche": "tenir"
+        },
+        {
+          "id": "tenir-rempart",
+          "libelle": "Tenir un rempart",
+          "emoji": "🧱",
+          "fleche": "tenir"
+        },
+        {
+          "id": "contre-attaquer",
+          "libelle": "Contre-attaquer",
+          "emoji": "⚔️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "renforcer",
+          "libelle": "Renforcer un poste",
+          "emoji": "➕",
+          "fleche": "tenir"
+        },
+        {
+          "id": "ouvrir-porte",
+          "libelle": "Ouvrir une porte aux siens",
+          "emoji": "🚪",
+          "fleche": "tenir"
+        },
+        {
+          "id": "barricader",
+          "libelle": "Barricader une rue",
+          "emoji": "🪵",
+          "fleche": "tenir"
+        },
+        {
+          "id": "faire-sortie",
+          "libelle": "Faire une sortie",
+          "emoji": "🗡️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "se-rendre",
+          "libelle": "Se rendre",
+          "emoji": "🏳️",
+          "fleche": "marche"
+        },
+        {
+          "id": "poursuivre",
+          "libelle": "Poursuivre",
+          "emoji": "🏇",
+          "fleche": "assaut"
+        },
+        {
+          "id": "escorter",
+          "libelle": "Escorter",
+          "emoji": "🛡️",
+          "fleche": "marche"
+        },
+        {
+          "id": "se-reposer",
+          "libelle": "Se reposer",
+          "emoji": "💤",
+          "fleche": "tenir"
+        }
+      ],
+      "dragon": [
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "supprimer-defense",
+          "libelle": "Supprimer une défense",
+          "lourd": true,
+          "emoji": "🎯",
+          "fleche": "assaut"
+        },
+        {
+          "id": "bruler-point",
+          "libelle": "Brûler un point",
+          "lourd": true,
+          "emoji": "🔥",
+          "fleche": "assaut"
+        },
+        {
+          "id": "chasser-dragon",
+          "libelle": "Chasser un dragon adverse",
+          "lourd": true,
+          "emoji": "🐉",
+          "fleche": "assaut"
+        },
+        {
+          "id": "intimider",
+          "libelle": "Intimider sans brûler",
+          "emoji": "😱",
+          "fleche": "feinte"
+        },
+        {
+          "id": "couvrir",
+          "libelle": "Couvrir une colonne",
+          "emoji": "☂️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-poser",
+          "libelle": "Se poser",
+          "emoji": "🛬",
+          "fleche": "tenir"
+        },
+        {
+          "id": "saisir-personne",
+          "libelle": "Saisir une personne",
+          "emoji": "🪢",
+          "fleche": "assaut"
+        },
+        {
+          "id": "porter-ordre",
+          "libelle": "Porter un ordre",
+          "lourd": true,
+          "emoji": "📨",
+          "fleche": "messager"
+        }
+      ],
+      "navires": [
+        {
+          "id": "forcer-quais",
+          "libelle": "Forcer les quais",
+          "emoji": "🌊",
+          "fleche": "assaut"
+        },
+        {
+          "id": "debarquer-ville",
+          "libelle": "Débarquer en ville",
+          "emoji": "🏙️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "diversion",
+          "libelle": "Faire diversion",
+          "emoji": "🎭",
+          "fleche": "feinte"
+        },
+        {
+          "id": "tenir",
+          "libelle": "Tenir",
+          "emoji": "✋",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-replier",
+          "libelle": "Se replier",
+          "emoji": "🏃",
+          "fleche": "eau"
+        },
+        {
+          "id": "engager-reserve",
+          "libelle": "Engager la réserve",
+          "emoji": "📣",
+          "fleche": "tenir"
+        },
+        {
+          "id": "securiser-greniers",
+          "libelle": "Sécuriser les greniers",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "interdire-pillage",
+          "libelle": "Interdire le pillage",
+          "emoji": "🚫",
+          "fleche": "tenir"
+        },
+        {
+          "id": "autoriser-pillage",
+          "libelle": "Autoriser le pillage",
+          "emoji": "🏴",
+          "fleche": "tenir"
+        }
+      ],
+      "agents": [
+        {
+          "id": "coup-interieur",
+          "libelle": "Déclencher un coup de l'intérieur",
+          "emoji": "🗝️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "saisir-personne",
+          "libelle": "Saisir une personne",
+          "emoji": "🪢",
+          "fleche": "assaut"
+        },
+        {
+          "id": "securiser-greniers",
+          "libelle": "Sécuriser les greniers",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "garder-tresor",
+          "libelle": "Garder le trésor",
+          "emoji": "💰",
+          "fleche": "tenir"
+        },
+        {
+          "id": "tenir",
+          "libelle": "Tenir",
+          "emoji": "✋",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-replier",
+          "libelle": "Se disperser",
+          "emoji": "🏃",
+          "fleche": "marche"
+        }
+      ],
+      "defense": [
+        {
+          "id": "tirer-dragon",
+          "libelle": "Tirer sur un dragon",
+          "emoji": "🐲",
+          "fleche": "assaut"
+        },
+        {
+          "id": "tirer-colonne",
+          "libelle": "Tirer sur une colonne",
+          "emoji": "🏹",
+          "fleche": "assaut"
+        },
+        {
+          "id": "retenir-tir",
+          "libelle": "Retenir le tir jusqu'au signal",
+          "emoji": "🤚",
+          "fleche": "tenir"
+        },
+        {
+          "id": "tenir",
+          "libelle": "Tenir",
+          "emoji": "✋",
+          "fleche": "tenir"
+        },
+        {
+          "id": "abandonner",
+          "libelle": "Abandonner les engins",
+          "emoji": "💨",
+          "fleche": "marche"
+        }
+      ],
+      "personne": [
+        {
+          "id": "rester",
+          "libelle": "Rester où l'on est",
+          "emoji": "🏠",
+          "fleche": "tenir"
+        },
+        {
+          "id": "mettre-surete",
+          "libelle": "Se mettre en sûreté",
+          "emoji": "🔒",
+          "fleche": "tenir"
+        },
+        {
+          "id": "fuir",
+          "libelle": "Fuir la ville",
+          "emoji": "🐎",
+          "fleche": "marche"
+        },
+        {
+          "id": "se-cacher",
+          "libelle": "Se cacher",
+          "emoji": "🙈",
+          "fleche": "tenir"
+        },
+        {
+          "id": "parlementer",
+          "libelle": "Parlementer",
+          "emoji": "🕊️",
+          "fleche": "messager"
+        },
+        {
+          "id": "envoyer-corbeau",
+          "libelle": "Envoyer un corbeau",
+          "emoji": "🪶",
+          "fleche": "messager"
+        },
+        {
+          "id": "se-rendre",
+          "libelle": "Se rendre",
+          "emoji": "🏳️",
+          "fleche": "marche"
+        }
+      ],
+      "eclaireurs": [
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "surveiller-route",
+          "libelle": "Surveiller une route",
+          "emoji": "👁️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "intercepter-messager",
+          "libelle": "Intercepter un messager",
+          "emoji": "🕵️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "se-porter",
+          "libelle": "Se porter à",
+          "emoji": "🚶",
+          "fleche": "marche"
+        },
+        {
+          "id": "donner-alerte",
+          "libelle": "Donner l'alerte",
+          "emoji": "📯",
+          "fleche": "messager"
+        },
+        {
+          "id": "se-replier",
+          "libelle": "Se replier",
+          "emoji": "🏃",
+          "fleche": "marche"
+        }
+      ],
+      "barques": [
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "sonder-rive",
+          "libelle": "Sonder un quai ou une rive",
+          "emoji": "📏",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "surveiller-route",
+          "libelle": "Surveiller le fleuve",
+          "emoji": "👁️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "intercepter-messager",
+          "libelle": "Intercepter un messager",
+          "emoji": "🕵️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "porter-message",
+          "libelle": "Porter un message ou quelques hommes",
+          "emoji": "✉️",
+          "fleche": "messager"
+        },
+        {
+          "id": "se-porter",
+          "libelle": "Faire voile vers",
+          "emoji": "⛵",
+          "fleche": "eau"
+        },
+        {
+          "id": "se-replier",
+          "libelle": "Se replier",
+          "emoji": "🏃",
+          "fleche": "eau"
+        }
+      ]
+    },
+    "plan": {
+      "colonne": [
+        {
+          "id": "bombarder",
+          "libelle": "Bombarder (trébuchet)",
+          "emoji": "🪨",
+          "fleche": "assaut",
+          "types": [
+            "trebuchet"
+          ]
+        },
+        {
+          "id": "requisitionner",
+          "libelle": "Réquisitionner les vivres",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "distribuer-grain",
+          "libelle": "Distribuer du grain",
+          "emoji": "🍞",
+          "fleche": "tenir"
+        },
+        {
+          "id": "proclamer",
+          "libelle": "Faire une proclamation",
+          "emoji": "📜",
+          "fleche": "tenir"
+        },
+        {
+          "id": "pendre-pillards",
+          "libelle": "Pendre les pillards",
+          "emoji": "🪢",
+          "fleche": "tenir"
+        },
+        {
+          "id": "assaillir-porte",
+          "libelle": "Assaillir une porte",
+          "emoji": "🚪",
+          "fleche": "assaut"
+        },
+        {
+          "id": "assaillir-rempart",
+          "libelle": "Assaillir un rempart",
+          "emoji": "🧗",
+          "fleche": "assaut"
+        },
+        {
+          "id": "avancer-artere",
+          "libelle": "Avancer par une artère",
+          "emoji": "➡️",
+          "fleche": "marche"
+        },
+        {
+          "id": "tenir",
+          "libelle": "Tenir",
+          "emoji": "✋",
+          "fleche": "tenir"
+        },
+        {
+          "id": "contourner",
+          "libelle": "Contourner",
+          "emoji": "↪️",
+          "fleche": "marche"
+        },
+        {
+          "id": "se-replier",
+          "libelle": "Se replier",
+          "emoji": "🏃",
+          "fleche": "marche"
+        },
+        {
+          "id": "relever",
+          "libelle": "Relever une colonne",
+          "emoji": "🔁",
+          "fleche": "tenir"
+        },
+        {
+          "id": "engager-reserve",
+          "libelle": "Engager la réserve",
+          "emoji": "📣",
+          "fleche": "tenir"
+        },
+        {
+          "id": "saisir-personne",
+          "libelle": "Saisir une personne",
+          "emoji": "🪢",
+          "fleche": "assaut"
+        },
+        {
+          "id": "garder-tresor",
+          "libelle": "Garder le trésor",
+          "emoji": "💰",
+          "fleche": "tenir"
+        },
+        {
+          "id": "securiser-greniers",
+          "libelle": "Sécuriser les greniers",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "interdire-pillage",
+          "libelle": "Interdire le pillage",
+          "emoji": "🚫",
+          "fleche": "tenir"
+        },
+        {
+          "id": "autoriser-pillage",
+          "libelle": "Autoriser le pillage",
+          "emoji": "🏴",
+          "fleche": "tenir"
+        },
+        {
+          "id": "tenir-rempart",
+          "libelle": "Tenir un rempart",
+          "emoji": "🧱",
+          "fleche": "tenir"
+        },
+        {
+          "id": "contre-attaquer",
+          "libelle": "Contre-attaquer",
+          "emoji": "⚔️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "renforcer",
+          "libelle": "Renforcer un poste",
+          "emoji": "➕",
+          "fleche": "tenir"
+        },
+        {
+          "id": "ouvrir-porte",
+          "libelle": "Ouvrir une porte aux siens",
+          "emoji": "🚪",
+          "fleche": "tenir"
+        },
+        {
+          "id": "barricader",
+          "libelle": "Barricader une rue",
+          "emoji": "🪵",
+          "fleche": "tenir"
+        },
+        {
+          "id": "faire-sortie",
+          "libelle": "Faire une sortie",
+          "emoji": "🗡️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "se-rendre",
+          "libelle": "Se rendre",
+          "emoji": "🏳️",
+          "fleche": "marche"
+        },
+        {
+          "id": "couvrir",
+          "libelle": "Couvrir par le tir",
+          "emoji": "🏹",
+          "fleche": "tenir"
+        },
+        {
+          "id": "tirer-colonne",
+          "libelle": "Tirer sur une troupe",
+          "emoji": "🎯",
+          "fleche": "assaut"
+        },
+        {
+          "id": "saper",
+          "libelle": "Saper un mur ou une porte",
+          "emoji": "⛏️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "poursuivre",
+          "libelle": "Poursuivre",
+          "emoji": "🏇",
+          "fleche": "assaut"
+        },
+        {
+          "id": "escorter",
+          "libelle": "Escorter",
+          "emoji": "🛡️",
+          "fleche": "marche"
+        },
+        {
+          "id": "eteindre-feu",
+          "libelle": "Éteindre un feu",
+          "emoji": "🪣",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-reposer",
+          "libelle": "Se reposer",
+          "emoji": "💤",
+          "fleche": "tenir"
+        }
+      ],
+      "cavalerie": [
+        {
+          "id": "requisitionner",
+          "libelle": "Réquisitionner les vivres",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "distribuer-grain",
+          "libelle": "Distribuer du grain",
+          "emoji": "🍞",
+          "fleche": "tenir"
+        },
+        {
+          "id": "proclamer",
+          "libelle": "Faire une proclamation",
+          "emoji": "📜",
+          "fleche": "tenir"
+        },
+        {
+          "id": "pendre-pillards",
+          "libelle": "Pendre les pillards",
+          "emoji": "🪢",
+          "fleche": "tenir"
+        },
+        {
+          "id": "avancer-artere",
+          "libelle": "Avancer par une artère",
+          "emoji": "➡️",
+          "fleche": "marche"
+        },
+        {
+          "id": "contourner",
+          "libelle": "Contourner",
+          "emoji": "↪️",
+          "fleche": "marche"
+        },
+        {
+          "id": "tenir",
+          "libelle": "Tenir",
+          "emoji": "✋",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-replier",
+          "libelle": "Se replier",
+          "emoji": "🏃",
+          "fleche": "marche"
+        },
+        {
+          "id": "engager-reserve",
+          "libelle": "Engager la réserve",
+          "emoji": "📣",
+          "fleche": "tenir"
+        },
+        {
+          "id": "saisir-personne",
+          "libelle": "Saisir une personne",
+          "emoji": "🪢",
+          "fleche": "assaut"
+        },
+        {
+          "id": "garder-tresor",
+          "libelle": "Garder le trésor",
+          "emoji": "💰",
+          "fleche": "tenir"
+        },
+        {
+          "id": "securiser-greniers",
+          "libelle": "Sécuriser les greniers",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "interdire-pillage",
+          "libelle": "Interdire le pillage",
+          "emoji": "🚫",
+          "fleche": "tenir"
+        },
+        {
+          "id": "autoriser-pillage",
+          "libelle": "Autoriser le pillage",
+          "emoji": "🏴",
+          "fleche": "tenir"
+        },
+        {
+          "id": "tenir-rempart",
+          "libelle": "Tenir un rempart",
+          "emoji": "🧱",
+          "fleche": "tenir"
+        },
+        {
+          "id": "contre-attaquer",
+          "libelle": "Contre-attaquer",
+          "emoji": "⚔️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "renforcer",
+          "libelle": "Renforcer un poste",
+          "emoji": "➕",
+          "fleche": "tenir"
+        },
+        {
+          "id": "ouvrir-porte",
+          "libelle": "Ouvrir une porte aux siens",
+          "emoji": "🚪",
+          "fleche": "tenir"
+        },
+        {
+          "id": "barricader",
+          "libelle": "Barricader une rue",
+          "emoji": "🪵",
+          "fleche": "tenir"
+        },
+        {
+          "id": "faire-sortie",
+          "libelle": "Faire une sortie",
+          "emoji": "🗡️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "se-rendre",
+          "libelle": "Se rendre",
+          "emoji": "🏳️",
+          "fleche": "marche"
+        },
+        {
+          "id": "poursuivre",
+          "libelle": "Poursuivre",
+          "emoji": "🏇",
+          "fleche": "assaut"
+        },
+        {
+          "id": "escorter",
+          "libelle": "Escorter",
+          "emoji": "🛡️",
+          "fleche": "marche"
+        },
+        {
+          "id": "se-reposer",
+          "libelle": "Se reposer",
+          "emoji": "💤",
+          "fleche": "tenir"
+        }
+      ],
+      "dragon": [
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "supprimer-defense",
+          "libelle": "Supprimer une défense",
+          "lourd": true,
+          "emoji": "🎯",
+          "fleche": "assaut"
+        },
+        {
+          "id": "bruler-point",
+          "libelle": "Brûler un point",
+          "lourd": true,
+          "emoji": "🔥",
+          "fleche": "assaut"
+        },
+        {
+          "id": "chasser-dragon",
+          "libelle": "Chasser un dragon adverse",
+          "lourd": true,
+          "emoji": "🐉",
+          "fleche": "assaut"
+        },
+        {
+          "id": "intimider",
+          "libelle": "Intimider sans brûler",
+          "emoji": "😱",
+          "fleche": "feinte"
+        },
+        {
+          "id": "couvrir",
+          "libelle": "Couvrir une colonne",
+          "emoji": "☂️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-poser",
+          "libelle": "Se poser",
+          "emoji": "🛬",
+          "fleche": "tenir"
+        },
+        {
+          "id": "saisir-personne",
+          "libelle": "Saisir une personne",
+          "emoji": "🪢",
+          "fleche": "assaut"
+        },
+        {
+          "id": "porter-ordre",
+          "libelle": "Porter un ordre",
+          "lourd": true,
+          "emoji": "📨",
+          "fleche": "messager"
+        }
+      ],
+      "navires": [
+        {
+          "id": "forcer-quais",
+          "libelle": "Forcer les quais",
+          "emoji": "🌊",
+          "fleche": "assaut"
+        },
+        {
+          "id": "debarquer-ville",
+          "libelle": "Débarquer en ville",
+          "emoji": "🏙️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "diversion",
+          "libelle": "Faire diversion",
+          "emoji": "🎭",
+          "fleche": "feinte"
+        },
+        {
+          "id": "tenir",
+          "libelle": "Tenir",
+          "emoji": "✋",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-replier",
+          "libelle": "Se replier",
+          "emoji": "🏃",
+          "fleche": "eau"
+        },
+        {
+          "id": "engager-reserve",
+          "libelle": "Engager la réserve",
+          "emoji": "📣",
+          "fleche": "tenir"
+        },
+        {
+          "id": "securiser-greniers",
+          "libelle": "Sécuriser les greniers",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "interdire-pillage",
+          "libelle": "Interdire le pillage",
+          "emoji": "🚫",
+          "fleche": "tenir"
+        },
+        {
+          "id": "autoriser-pillage",
+          "libelle": "Autoriser le pillage",
+          "emoji": "🏴",
+          "fleche": "tenir"
+        }
+      ],
+      "agents": [
+        {
+          "id": "coup-interieur",
+          "libelle": "Déclencher un coup de l'intérieur",
+          "emoji": "🗝️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "saisir-personne",
+          "libelle": "Saisir une personne",
+          "emoji": "🪢",
+          "fleche": "assaut"
+        },
+        {
+          "id": "securiser-greniers",
+          "libelle": "Sécuriser les greniers",
+          "emoji": "🌾",
+          "fleche": "tenir"
+        },
+        {
+          "id": "garder-tresor",
+          "libelle": "Garder le trésor",
+          "emoji": "💰",
+          "fleche": "tenir"
+        },
+        {
+          "id": "tenir",
+          "libelle": "Tenir",
+          "emoji": "✋",
+          "fleche": "tenir"
+        },
+        {
+          "id": "se-replier",
+          "libelle": "Se disperser",
+          "emoji": "🏃",
+          "fleche": "marche"
+        }
+      ],
+      "defense": [
+        {
+          "id": "tirer-dragon",
+          "libelle": "Tirer sur un dragon",
+          "emoji": "🐲",
+          "fleche": "assaut"
+        },
+        {
+          "id": "tirer-colonne",
+          "libelle": "Tirer sur une colonne",
+          "emoji": "🏹",
+          "fleche": "assaut"
+        },
+        {
+          "id": "retenir-tir",
+          "libelle": "Retenir le tir jusqu'au signal",
+          "emoji": "🤚",
+          "fleche": "tenir"
+        },
+        {
+          "id": "tenir",
+          "libelle": "Tenir",
+          "emoji": "✋",
+          "fleche": "tenir"
+        },
+        {
+          "id": "abandonner",
+          "libelle": "Abandonner les engins",
+          "emoji": "💨",
+          "fleche": "marche"
+        }
+      ],
+      "personne": [
+        {
+          "id": "rester",
+          "libelle": "Rester où l'on est",
+          "emoji": "🏠",
+          "fleche": "tenir"
+        },
+        {
+          "id": "mettre-surete",
+          "libelle": "Se mettre en sûreté",
+          "emoji": "🔒",
+          "fleche": "tenir"
+        },
+        {
+          "id": "fuir",
+          "libelle": "Fuir la ville",
+          "emoji": "🐎",
+          "fleche": "marche"
+        },
+        {
+          "id": "se-cacher",
+          "libelle": "Se cacher",
+          "emoji": "🙈",
+          "fleche": "tenir"
+        },
+        {
+          "id": "parlementer",
+          "libelle": "Parlementer",
+          "emoji": "🕊️",
+          "fleche": "messager"
+        },
+        {
+          "id": "envoyer-corbeau",
+          "libelle": "Envoyer un corbeau",
+          "emoji": "🪶",
+          "fleche": "messager"
+        },
+        {
+          "id": "se-rendre",
+          "libelle": "Se rendre",
+          "emoji": "🏳️",
+          "fleche": "marche"
+        }
+      ],
+      "eclaireurs": [
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "surveiller-route",
+          "libelle": "Surveiller une route",
+          "emoji": "👁️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "intercepter-messager",
+          "libelle": "Intercepter un messager",
+          "emoji": "🕵️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "se-porter",
+          "libelle": "Se porter à",
+          "emoji": "🚶",
+          "fleche": "marche"
+        },
+        {
+          "id": "donner-alerte",
+          "libelle": "Donner l'alerte",
+          "emoji": "📯",
+          "fleche": "messager"
+        },
+        {
+          "id": "se-replier",
+          "libelle": "Se replier",
+          "emoji": "🏃",
+          "fleche": "marche"
+        }
+      ],
+      "barques": [
+        {
+          "id": "reconnaitre",
+          "libelle": "Reconnaître",
+          "emoji": "🔭",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "sonder-rive",
+          "libelle": "Sonder un quai ou une rive",
+          "emoji": "📏",
+          "fleche": "reconnaitre"
+        },
+        {
+          "id": "surveiller-route",
+          "libelle": "Surveiller le fleuve",
+          "emoji": "👁️",
+          "fleche": "tenir"
+        },
+        {
+          "id": "intercepter-messager",
+          "libelle": "Intercepter un messager",
+          "emoji": "🕵️",
+          "fleche": "assaut"
+        },
+        {
+          "id": "porter-message",
+          "libelle": "Porter un message ou quelques hommes",
+          "emoji": "✉️",
+          "fleche": "messager"
+        },
+        {
+          "id": "se-porter",
+          "libelle": "Faire voile vers",
+          "emoji": "⛵",
+          "fleche": "eau"
+        },
+        {
+          "id": "se-replier",
+          "libelle": "Se replier",
+          "emoji": "🏃",
+          "fleche": "eau"
+        }
+      ]
+    }
+  },
+  "_emojis": "Chaque verbe porte son « emoji », montré partout où le verbe apparaît (liste, feuille, carte). emoji_verbe_libre : celui du verbe « Autre… » ; emoji_par_defaut : celui d'un verbe qui n'en a pas.",
+  "emoji_verbe_libre": "",
+  "emoji_par_defaut": "📌",
+  "_equipements": "Les engins qu'un pion peut porter (champ « equipements » du pion). emoji : la petite icône accolée au pion ; permet : ce que l'engin rend possible ; verbes : les verbes pour lesquels la feuille avertit (sans bloquer) si le pion n'a pas l'engin ; sans : le texte de cet avertissement.",
+  "equipements": {
+    "échelles": {
+      "emoji": "🪜",
+      "permet": "escalader un rempart",
+      "verbes": [
+        "assaillir-rempart"
+      ],
+      "sans": "sans échelles, pas d'escalade"
+    },
+    "bélier": {
+      "emoji": "🐏",
+      "permet": "enfoncer une porte",
+      "verbes": [
+        "assaillir-porte"
+      ],
+      "sans": "sans bélier, la porte s'attaque à la hache, bien plus lentement"
+    },
+    "grappins": {
+      "emoji": "🪝",
+      "permet": "aborder un quai ou un navire",
+      "verbes": []
+    },
+    "fascines": {
+      "emoji": "🌿",
+      "permet": "combler un fossé",
+      "verbes": []
+    }
+  },
+  "_categorie_des_types": "Types de pions (donnees/types-pions.json) rangés dans une catégorie à eux plutôt que dans celle de leur famille : la catégorie choisit la liste de verbes, le groupe dans la liste des forces et la forme du pion quand il n'a pas de dessin.",
+  "categorie_des_types": {
+    "eclaireurs": "eclaireurs",
+    "barques": "barques",
+    "scorpions-mobiles": "defense"
+  },
+  "_limite_ordres": "La limite d'ordres par siège et par tour se lit dans chaque phase (phases.<phase>.limite_ordres ; 0 = sans plafond, un ordre par unité). « limite_ordres » à la racine n'est que la valeur de repli.",
+  "_commandement": "En assaut, un ordre donné à une unité que le chef a sous la main (même secteur, ou à moins de portee_voix_m) prend effet tout de suite ; tout autre part par messager, à la vitesse ci-dessous (km/h : cavalier par les rues et hors les murs, barque sur l'eau). La place du chef de chaque siège est dans partie.json (sieges.<siège>.chef), et le MJ peut la changer dans la vue du camp (chefs.<siège>).",
+  "commandement": {
+    "portee_voix_m": 150,
+    "messager": {
+      "cavalier": {
+        "rue": 4,
+        "route": 9,
+        "hors_piste": 6.75
+      },
+      "barque": {
+        "ligne_droite": 6
+      }
+    }
+  },
+  "_fleches": "Le vocabulaire des flèches de la carte. Chaque verbe porte « fleche » (un des genres ci-dessous) : c'est le style du trait qui va de l'unité au lieu. Les ordres retenus sont en trait plein, les propositions du chef des armées en pointillé pâle.",
+  "fleches": {
+    "marche": {
+      "nom": "Marche",
+      "sens": "une troupe se déplace"
+    },
+    "assaut": {
+      "nom": "Assaut",
+      "sens": "on attaque, on force, on brûle"
+    },
+    "feinte": {
+      "nom": "Feinte",
+      "sens": "diversion, leurre, intimidation : on veut être vu"
+    },
+    "vol": {
+      "nom": "Vol de dragon",
+      "sens": "un dragon va en ligne droite"
+    },
+    "eau": {
+      "nom": "Mouvement par eau",
+      "sens": "navires et barques"
+    },
+    "messager": {
+      "nom": "Messager",
+      "sens": "un ordre, un pli, une sommation qui voyage"
+    },
+    "tenir": {
+      "nom": "Tenir sur place",
+      "sens": "garder, bloquer, se retrancher, préparer"
+    },
+    "reconnaitre": {
+      "nom": "Reconnaître",
+      "sens": "aller voir sans s'engager"
+    }
+  },
+  "_conseiller": "Le chef des armées (nom interne : conseiller). modes : les trois façons de travailler avec lui (les noms et les aides se changent ici) ; defaut : le mode au départ ; delai_s : combien de secondes de calme après un changement fait à la main dans la feuille avant qu'il ne prenne la parole. objectif : le repère où se posent, sur la carte, ses paroles qui ne désignent aucun lieu.",
+  "_vol": "vol.depart — \"aussitot\" : le vol de reconnaissance tracé part dès qu'il est tracé (le souverain voit avant d'écrire ses ordres), un seul par tour ; \"fin\" : il part quand toutes les feuilles sont rendues.",
+  "vol": {
+    "depart": "aussitot"
+  },
+  "_fin_de_tour_auto": "conseiller.fin_de_tour_auto — quand le chef des armées a fait partir les messages aux commandants (ou que le souverain dit qu'il n'envoie rien ce tour, par exemple en reconnaissance), sa feuille est rendue toute seule après delai_s secondes, annulables dans la page. actif : false = éteint, il presse « Fin du tour » lui-même. La page relit ce réglage à son chargement.",
+  "conseiller": {
+    "fin_de_tour_auto": {
+      "actif": true,
+      "delai_s": 20
+    },
+    "fin_de_tour": false,
+    "reponse_breve": true,
+    "defaut": "proposer",
+    "delai_s": 12,
+    "modes": {
+      "conseiller": {
+        "nom": "Commander",
+        "aide": "Vous dites ce que vous voulez, en mots ; il inscrit lui-même les ordres dans la feuille, étape par étape, et vous rend les choix qui ont un prix."
+      },
+      "proposer": {
+        "nom": "Proposer",
+        "aide": "Il n'inscrit rien : ses ordres restent en proposition au-dessus des unités, à valider ou supprimer d'un clic."
+      },
+      "aide-de-camp": {
+        "nom": "Aide de camp",
+        "aide": "Mode difficile : il vous dit tout ce qu'il sait (rapports, demandes, délais, règles, ce qui attend votre main) et écrit sous votre dictée, mais ne donne aucun avis, aucun plan, aucune réponse toute prête."
+      },
+      "veiller": {
+        "nom": "Veiller",
+        "aide": "Presque muet : il ne parle que pour signaler un manque ou une erreur, et n'inscrit rien."
+      }
+    },
+    "objectif": "Le Donjon Rouge"
+  }
+}

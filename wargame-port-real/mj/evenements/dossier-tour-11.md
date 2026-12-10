@@ -1,42 +1,33 @@
-## Le tour 11 joué par événements — 1 h
+## Le tour 11 joué par événements — 3 h
 
 LE TEMPS S'EST ARRÊTÉ (0) — à toi de répondre, dans l'ordre :
   (jamais)
 
-QUESTIONS QUI N'ARRÊTENT PAS LE TEMPS (0) — seules leurs troupes attendent :
-  (aucune)
+QUESTIONS QUI N'ARRÊTENT PAS LE TEMPS (1) — seules leurs troupes attendent :
+  ? 0 h 38 — interpretation : Septons et prêcheurs (1) : « Prêcher pour apaiser le quartier » — Septons et prêcheurs (1)
 
 RÉGLÉ PAR L'HORLOGE (0) — c'est fait dans la vérité, ne le refais pas :
   (rien)
 
-MARCHES FAITES (6) :
-  → 0 h 09 — Éclaireurs à cheval (1) : abords-vieille-porte → faubourg-rose
-  → 0 h 09 — Éclaireurs à cheval (2) : abords-vieille-porte → faubourg-rose
-  → 0 h 36 — Septons et prêcheurs (3) : baraques-gue → porte-roi
-  → 0 h 48 — Piquiers (1) : porte-gadoue → rive-nera
-  → 0 h 36 — Maçons et charpentiers (2) : rue-acier → porte-roi
-  → 0 h 36 — Hommes d'armes : rue-acier → porte-roi
+MARCHES FAITES (5) :
+  → 0 h 21 — Train de bagages (1) : porte-gadoue → port
+  → 0 h 00 — Piquiers : abords-vieille-porte → porte-vieille
+  → 0 h 09 — Éclaireurs à cheval (1) : porte-vieille → quartiers-nord
+  → 0 h 09 — Éclaireurs à cheval (2) : plaine-couchant → faubourg-rose
+  → 0 h 57 — Milice urbaine (2) : rempart-couchant → porte-dieux
 
-ENCORE EN MARCHE (10) — l'horloge poursuivra sans ordre nouveau :
-  … Hommes d'armes (1) : vers La porte du Roi — La porte du Roi, parvenue à baraques-gue
-  … Hommes d'armes (2) : vers La porte du Roi — La porte du Roi, parvenue à baraques-gue
-  … Archers (1) : vers La porte du Roi — La porte du Roi, parvenue à baraques-gue
-  … Levées (1) : vers La porte du Roi — La porte du Roi, parvenue à baraques-gue
-  … Train de bagages : vers La porte du Roi — La porte du Roi, parvenue à baraques-gue
-  … Archers (2) : vers La porte du Roi — La porte du Roi, parvenue à baraques-gue
-  … Trébuchet : vers La porte du Roi — La porte du Roi, parvenue à baraques-gue
-  … Levées (2) : vers La porte du Roi — La porte du Roi, parvenue à baraques-gue
-  … Hommes d'armes (3) : vers La porte du Roi — La porte du Roi, parvenue à baraques-gue
-  … Piquiers (1) : vers La porte du Roi — La place des Brasseurs, parvenue à rive-nera
+ENCORE EN MARCHE (1) — l'horloge poursuivra sans ordre nouveau :
+  … Éclaireurs à cheval (1) : vers La porte des Dragons — Le carrefour de l'Auberge-Grise, parvenue à quartiers-nord
 
-TENUES POSÉES PAR L'HORLOGE — c'est fait dans la vérité, ne le refais pas : 6 troupe(s) placée(s) au point de leur ordre, 4 posture(s) écrite(s), 1 bataille(s) rangée(s), 1 troupe(s) postée(s) à un lieu du château.
+TENUES POSÉES PAR L'HORLOGE — c'est fait dans la vérité, ne le refais pas : 12 troupe(s) placée(s) au point de leur ordre, 6 posture(s) écrite(s), 0 bataille(s) rangée(s).
 
-ORDRES QUE L'HORLOGE N'A PAS EXÉCUTÉS — à toi (5) :
-  ✋ Coupe-jarrets (1) : proclamation : refusé — ce camp a déjà fait sa proclamation dans ce quartier aujourd'hui (1 par jour)
-  ✋ Septons et prêcheurs (2) : proclamation : refusé — ce camp a déjà fait sa proclamation dans ce quartier aujourd'hui (1 par jour)
-  ✋ Maçons et charpentiers (2) : ordre non exécuté par l'horloge (Barricader une rue) : verbe que le suivi ne sait pas poser
-  ✋ Maçons et charpentiers (3) : ordre non exécuté par l'horloge (Barricader une rue) : verbe que le suivi ne sait pas poser
-  ✋ Batterie de scorpions (2) : ordre non exécuté par l'horloge (Tirer sur une colonne) : verbe que le suivi ne sait pas poser
+ORDRES QUE L'HORLOGE N'A PAS EXÉCUTÉS — à toi (6) :
+  ✋ Nef amirale : ordre « Bloquer la rade » (Le port et ses hangars — 150 m au nord-est de : Le mole au grain) : l'horloge ne déplace pas un navire — fais-le toi-même
+  ✋ Galères de guerre : ordre « Bloquer la rade » (Le port et ses hangars — 150 m au nord-est de : Le mole au grain) : l'horloge ne déplace pas un navire — fais-le toi-même
+  ✋ Cogues de transport : ordre « Bloquer la rade » (Le port et ses hangars — 150 m au nord-est de : Le mole au grain) : l'horloge ne déplace pas un navire — fais-le toi-même
+  ✋ Chalands de débarquement : ordre « Bloquer la rade » (Le port et ses hangars — 150 m au nord-est de : Le mole au grain) : l'horloge ne déplace pas un navire — fais-le toi-même
+  ✋ Barques de reconnaissance : ordre « Surveiller le fleuve » (La Néra en amont — 60 m au nord de : Les cales du chantier) : l'horloge ne déplace pas un navire — fais-le toi-même
+  ✋ Piquiers (2) : ordre non exécuté par l'horloge (Barricader une rue) : verbe que le suivi ne sait pas poser
 
 GESTES POUR LE PEUPLE FAITS PAR L'HORLOGE (1) — c'est fait dans la vérité (rations données, colère changée, moral testé) ; ne le refais pas, dis-le au camp qui l'a ordonné, et à l'autre s'il voit le quartier :
-  🍞 Compagnie du guet et des seaux à porte-vieille : 300 rations distribuées par les verts ; colère du quartier 4 → 3 contre les verts
+  🍞 Marins armés (2) à porte-gadoue : 300 rations distribuées par les noirs ; colère du quartier 4 → 3 contre les noirs

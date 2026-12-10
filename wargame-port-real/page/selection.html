@@ -14,8 +14,17 @@
 <div id="accueil" hidden>
   <h1>La prise de Port-Réal</h1>
   <p class="sous-titre">Seconde partie — chaque camp compose son armée et la place, en secret.</p>
-  <p>Quel siège prenez-vous ? L'autre camp sera tenu par l'IA.</p>
+  <p id="question-siege">Quel siège prenez-vous ? L'autre camp sera tenu par l'IA.</p>
+  <!-- Les réglages de la partie, avant de choisir : la taille vaut pour les deux camps, la difficulté pour le camp d'en face du siège pris -->
+  <div id="reglages-accueil" class="reglages-accueil" hidden>
+    <label>Taille de la partie <select id="accueil-taille"><option value="petite">Petite (les deux camps −30 %)</option><option value="normale">Normale</option><option value="grande">Grande (les deux camps +30 %)</option></select></label>
+    <label>Difficulté <select id="accueil-difficulte"><option value="facile">Facile (adversaire −30 %)</option><option value="normale">Normale</option><option value="difficile">Difficile (adversaire +30 %)</option></select></label>
+    <p id="reglages-accueil-note" class="note"></p>
+  </div>
   <nav id="liste-sieges"></nav>
+  <!-- Regarder sans jouer : les deux camps à l'IA, puis la tribune (page/selection.js, tribune) -->
+  <button type="button" id="spectateur" hidden><strong>Spectateur</strong><span>Vous ne jouez pas : les deux IA composent, placent, envoient leurs éclaireurs, puis se battent. Vous regardez tout de la tribune, avec le commentateur.</span></button>
+  <section id="tribune-attente" aria-live="polite" hidden></section>
   <p id="manque" class="manque" hidden></p>
 </div>
 
@@ -26,6 +35,11 @@
       <span class="phase">Composition et placement</span>
     </div>
     <div id="siege" class="siege"></div>
+    <!-- Les réglages de la partie (outils/selection-serveur.mjs) : la taille vaut pour les deux camps, la difficulté pour le camp d'en face -->
+    <div id="reglages-partie" class="reglages-partie" hidden>
+      <label>Taille <select id="reglage-taille"><option value="petite">Petite (−30 %)</option><option value="normale">Normale</option><option value="grande">Grande (+30 %)</option></select></label>
+      <label>Difficulté <select id="reglage-difficulte"><option value="facile">Facile (adversaire −30 %)</option><option value="normale">Normale</option><option value="difficile">Difficile (adversaire +30 %)</option></select></label>
+    </div>
     <div id="budget" aria-live="polite">
       <div class="chiffres"><strong id="depense">0</strong><span> / <span id="budget-total">0</span> points</span><span id="reste" class="reste"></span></div>
       <div class="jauge" role="progressbar" aria-label="Budget dépensé" aria-valuemin="0"><span id="jauge"></span></div>
@@ -64,6 +78,7 @@
     <div class="tete-armee">
       <h2>L'armée <small id="compte-armee"></small></h2>
       <a id="lien-batailles" href="/page/batailles.html" onclick="this.href='/page/batailles.html'+location.search" title="Ranger vos troupes en batailles : quelles troupes sous quel chef">Batailles</a>
+      <a id="lien-commandants" href="/page/commandants.html" onclick="this.href='/page/commandants.html'+location.search" title="Choisir le personnage qui commande chaque bataille">Commandants</a>
       <button type="button" id="tout-revendre" title="Revendre tout ce qui peut l'être">Tout revendre</button>
     </div>
     <!-- La reconnaissance : prises, rapport, redéploiement (page/selection-reco.js) -->

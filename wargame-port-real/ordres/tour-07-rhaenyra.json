@@ -1,17 +1,156 @@
 {
-  "format": "wargame-port-real/ordres@1",
-  "partie": "prise-de-port-real",
-  "echelle": "ville",
-  "tour": 7,
-  "phase": "assaut",
-  "moment": "Premier jour, la nuit — sixième heure de la nuit — une heure",
-  "joueur": "rhaenyra",
-  "joueur_nom": "Rhaenyra Targaryen",
-  "camp": "noirs",
-  "rendu_par": "humain",
-  "rendu_le": "2026-12-08T14:49:59.362Z",
-  "avertissements": [],
-  "signaux": [],
-  "plis": [],
-  "ordres": []
+ "format": "wargame-port-real/ordres@1",
+ "partie": "prise-de-port-real",
+ "echelle": "ville",
+ "tour": 7,
+ "phase": "assaut",
+ "moment": "Deuxième jour, cinquième heure du jour — une heure",
+ "joueur": "rhaenyra",
+ "joueur_nom": "Rhaenyra Targaryen",
+ "camp": "noirs",
+ "rendu_par": "ia",
+ "rendu_le": "2026-12-08T23:40:31.561Z",
+ "avertissements": [],
+ "signaux": [],
+ "plis": [],
+ "ordres": [
+  {
+   "rang": 1,
+   "unite": {
+    "id": "fl-hda-1",
+    "nom": "Hommes d'armes (1)",
+    "type": "hommes-d-armes",
+    "categorie": "colonne",
+    "commandant": "un capitaine de renom",
+    "position": {
+     "x": 3390,
+     "y": 585,
+     "dans_les_murs": false,
+     "secteur": {
+      "id": "porte-gadoue",
+      "nom": "La porte de la Gadoue"
+     },
+     "repere": {
+      "nom": "La porte de la Gadoue",
+      "distance_m": 28,
+      "distance_texte": "30 m",
+      "direction": null
+     },
+     "texte": "La porte de la Gadoue — La porte de la Gadoue"
+    }
+   },
+   "verbe": {
+    "id": "autre",
+    "libelle": "Message au commandant",
+    "libre": true,
+    "lourd": false
+   },
+   "lieu": {
+    "x": 3339,
+    "y": 684,
+    "dans_les_murs": true,
+    "secteur": {
+     "id": "porte-gadoue",
+     "nom": "La porte de la Gadoue"
+    },
+    "repere": {
+     "nom": "La place des Entrepôts",
+     "id": "place-entrepots",
+     "distance_m": 0,
+     "distance_texte": "0 m",
+     "direction": null
+    },
+    "texte": "La porte de la Gadoue — La place des Entrepôts"
+   },
+   "cible": null,
+   "axe": null,
+   "formation": null,
+   "quand": "immédiatement",
+   "but": "Finissez de prendre la Gadoue cette heure : la brèche, la porte et tout le parapet, des deux côtés. Prenez ou chassez la batterie de scorpions ennemie vue près de la porte (vers 3330, 730) : elle bat le quai d'amont, où se tiennent les dragons. Ensuite, tenez en ordre la porte et la place des Entrepôts (3339, 684). Le quartier de la Gadoue est à 5 de colère contre nous : il faut le calmer. Dès qu'il n'y a plus d'ennemi dans le quartier, distribuez-y du grain depuis le train (300 rations), puis tenez-le sans combat. Les coupe-jarrets gardent leur consigne : au crépuscule, le boyau, puis Maegor, pour prendre le roi et sa famille vivants.",
+   "condition": "Si la colonne des casernes attaque : recevez-la à la porte et du haut du mur, sans la poursuivre. Si la brèche est reprise : tenez-la du dehors, sous les mantelets, et les hommes d'armes (2) et (3) gardent le mur. Si une foule se lève : ne frappez pas, retirez-vous en ordre sur la porte et distribuez le grain. Si un dragon ennemi paraît : à couvert, sans rompre. Si une litière ou une personne royale sort : c'est la cible première.",
+   "suite": null,
+   "arret": "À AUCUN PRIX : ni feu, ni pillage, ni violence aux habitants ou aux personnes royales. Le quartier est au bord de l'émeute, et une émeute nous coûterait la porte. Caraxès ne passera plus au-dessus de la Gadoue. De jour, pas plus loin que la place des Entrepôts. Pas de réquisition dans ce quartier. Le train et les sapeurs ne restent jamais sans escorte.",
+   "roles": "",
+   "message": {
+    "mission": "Finissez de prendre la Gadoue cette heure : la brèche, la porte et tout le parapet, des deux côtés. Prenez ou chassez la batterie de scorpions ennemie vue près de la porte (vers 3330, 730) : elle bat le quai d'amont, où se tiennent les dragons. Ensuite, tenez en ordre la porte et la place des Entrepôts (3339, 684). Le quartier de la Gadoue est à 5 de colère contre nous : il faut le calmer. Dès qu'il n'y a plus d'ennemi dans le quartier, distribuez-y du grain depuis le train (300 rations), puis tenez-le sans combat. Les coupe-jarrets gardent leur consigne : au crépuscule, le boyau, puis Maegor, pour prendre le roi et sa famille vivants.",
+    "limite": "À AUCUN PRIX : ni feu, ni pillage, ni violence aux habitants ou aux personnes royales. Le quartier est au bord de l'émeute, et une émeute nous coûterait la porte. Caraxès ne passera plus au-dessus de la Gadoue. De jour, pas plus loin que la place des Entrepôts. Pas de réquisition dans ce quartier. Le train et les sapeurs ne restent jamais sans escorte.",
+    "imprevu": "Si la colonne des casernes attaque : recevez-la à la porte et du haut du mur, sans la poursuivre. Si la brèche est reprise : tenez-la du dehors, sous les mantelets, et les hommes d'armes (2) et (3) gardent le mur. Si une foule se lève : ne frappez pas, retirez-vous en ordre sur la porte et distribuez le grain. Si un dragon ennemi paraît : à couvert, sans rompre. Si une litière ou une personne royale sort : c'est la cible première.",
+    "compte_rendu": "À la fin de l'heure : qui tient la porte et le parapet, le sort de la batterie ennemie, où est la colonne des casernes, si le grain est distribué, vos pertes."
+   },
+   "bataille": {
+    "id": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+    "nom": "L'assaut du port et de la Gadoue",
+    "chef": "le capitaine des Hommes d'armes",
+    "membres": [
+     {
+      "id": "fl-hda-1",
+      "nom": "Hommes d'armes (1)"
+     },
+     {
+      "id": "fl-hda-3",
+      "nom": "Hommes d'armes (3)"
+     },
+     {
+      "id": "fl-marins-1",
+      "nom": "Marins armés (1)"
+     },
+     {
+      "id": "fl-marins-2",
+      "nom": "Marins armés (2)"
+     },
+     {
+      "id": "fl-arbal",
+      "nom": "Arbalétriers"
+     },
+     {
+      "id": "fl-jures-1",
+      "nom": "Garde jurée (1)"
+     },
+     {
+      "id": "fl-jures-2",
+      "nom": "Garde jurée (2)"
+     },
+     {
+      "id": "fl-cj-1",
+      "nom": "Coupe-jarrets (1)"
+     },
+     {
+      "id": "fl-cj-2",
+      "nom": "Coupe-jarrets (2)"
+     },
+     {
+      "id": "fl-sapeurs",
+      "nom": "Sapeurs (1)"
+     },
+     {
+      "id": "fl-train",
+      "nom": "Train de bagages (1)"
+     }
+    ],
+    "detachees": [
+     {
+      "id": "fl-hda-2",
+      "nom": "Hommes d'armes (2)"
+     }
+    ]
+   },
+   "reorganisation": null,
+   "transmission": null,
+   "porte_ordre": null
+  }
+ ],
+ "vols": [
+  {
+   "dragon": "fumee-des-mers",
+   "route": "nord-ville",
+   "altitude": "haut",
+   "suite": "vol de reconnaissance tracé pour l'IA : etat/vols/tour-07-fumee-des-mers.json (Fumée-des-Mers, route « nord-ville », 10747 m, 5.9 min)"
+  },
+  {
+   "dragon": "caraxes",
+   "route": "sud-ville",
+   "altitude": "haut",
+   "suite": "vol de reconnaissance tracé pour l'IA : etat/vols/tour-07-caraxes.json (Caraxès, route « sud-ville », 4563 m, 2.5 min)"
+  }
+ ]
 }

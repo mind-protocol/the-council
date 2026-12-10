@@ -1,0 +1,131 @@
+{
+  "format": "ticket-horloge/1",
+  "id": "t43-lecture-otto-3",
+  "type": "interpretation",
+  "minute": 0,
+  "echeance": 10,
+  "bloque": [
+    "ost-chev-1"
+  ],
+  "question": "Chevaliers de l'avant-garde (1) a reçu un ordre écrit en phrases : « Apaiser la foule par le pain et la parole ». À quel ordre du moteur revient-il, contre qui, où, et part-il tout de suite ?",
+  "dossier": {
+    "troupes": [
+      {
+        "id": "ost-chev-1",
+        "nom": "Chevaliers de l'avant-garde (1)",
+        "camp": "verts",
+        "type": "chevaliers",
+        "secteur": "donjon-rouge",
+        "lieu": "Le Crochet",
+        "posture": "a débouché devant la barbacane par le pied de la courtine sud : personne à charger dehors, tient la place",
+        "etat": "en ordre",
+        "effectif": 200,
+        "effectif_depart": 200,
+        "moral": 8,
+        "fatigue": 3,
+        "chef": "un capitaine de renom",
+        "fiche": {
+          "famille": "troupes",
+          "qualite": 4,
+          "melee": 5,
+          "protection": 5,
+          "rupture_pct": 40,
+          "tir": {
+            "force": 0,
+            "portee_m": 0
+          }
+        }
+      }
+    ],
+    "quartiers": [
+      {
+        "id": "donjon-rouge",
+        "nom": "Le Donjon Rouge",
+        "nature": "chateau",
+        "etat": {
+          "feu": 1,
+          "colere": 4,
+          "contre": "verts",
+          "tenu_par": "verts",
+          "emeute_levee_au_tour": 41,
+          "a_brule": true,
+          "faveur_au_tour": 42
+        }
+      }
+    ],
+    "ordre": {
+      "verbe": "Apaiser la foule par le pain et la parole",
+      "quand": "immédiatement",
+      "but": "Continuer de calmer les gens du pied du château, encore en colère contre nous : le capitaine revoit les meneurs au nom du roi, fait porter trois cents pains pris au train, et dit que le feu vient du dragon rouge et des sapeurs de la princesse. Pas une goutte de sang.",
+      "condition": "Si la foule frappe les hommes, on recule au pied de la courtine sud sans sabrer. Si Caraxès descend bas, repli au pied de la courtine sud.",
+      "suite": null,
+      "lieu": "Le Donjon Rouge — Devant la barbacane",
+      "cible": null
+    }
+  },
+  "perimetre": {
+    "pions": [
+      "ost-chev-1"
+    ],
+    "secteurs": [
+      "donjon-rouge"
+    ],
+    "sorties": [
+      "crochet",
+      "marche-poissons",
+      "quartier-mer",
+      "rue-fer"
+    ]
+  },
+  "reponses": {
+    "cles": [
+      "intention",
+      "recit",
+      "demande",
+      "raison"
+    ],
+    "champs": {
+      "pion": [],
+      "secteur": []
+    },
+    "verbes": [
+      "tenir",
+      "tenir-rempart",
+      "marcher",
+      "renforcer",
+      "contre-attaquer",
+      "assaillir-rempart",
+      "assaillir-porte",
+      "faire-sortie",
+      "tirer-colonne",
+      "couvrir",
+      "retenir-tir",
+      "barricader",
+      "se-replier",
+      "se-cacher",
+      "eteindre",
+      "garder",
+      "parlementer"
+    ],
+    "quand": [
+      "maintenant",
+      "attendre"
+    ]
+  },
+  "defaut": {
+    "ticket": "t43-lecture-otto-3",
+    "par": "règle par défaut",
+    "intention": {
+      "verbe": "tenir",
+      "cible": null,
+      "secteur": "donjon-rouge",
+      "quand": "maintenant"
+    }
+  },
+  "graine": "t43-lecture-otto-3",
+  "feuille": {
+    "siege": "otto",
+    "rang": 3,
+    "bataille": null
+  }
+}

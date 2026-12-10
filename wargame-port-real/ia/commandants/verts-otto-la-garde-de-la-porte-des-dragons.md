@@ -1,6 +1,11 @@
-# Carnet — capitaine du Guet, garde de la porte des Dragons
+# Carnet — garde de la porte des Dragons (tour 53, vue t52 ; jour 5, 1re heure ; nuit au t60)
 
-1. **Plan** (t13, toujours sur l'ordre d'Otto reçu au t5) : tenir la porte des Dragons et son mur, porte fermée, sans sortie. Un seul ordre de bataille, tenir-rempart : le Guet au mur (3159,2825), les scorpions sur la tour (ils guettent le ciel, tirent sur un dragon ou sur des embarcations de tête), les maçons à la porte (toujours « occupé t2 », ils la renforcent). Si l'ennemi vient de l'ouest en force : le Guet tient la barricade (3084,2916), les autres la tour. Si des barques approchent : le Guet tire depuis le mur. Interdit : ouvrir, sortir, marcher sur la Vieille Porte.
-2. **Ennemi** : le gros des Noirs était devant la porte du Roi enfoncée, avec Syrax, Caraxès et un trébuchet (vu au t9, douteux, et ma vue n'a rien de plus récent). Une escadre de 10 nefs était en panne dans la baie (4972,1152) au t12 (probable). Un débarquement à l'est est possible. Rien vu chez nous.
-3. **J'attends** : un nouvel ordre d'Otto, et du mouvement de l'escadre. La milice reste au repos place des Charbons (ébranlée, 7 flèches) ; je ne lui ai donné aucun ordre.
-4. **Pas fait** : pas de reconnaissance vers la Vieille Porte (interdit). Aucune demande à Otto, puisque rien ne le justifie. Ma vue affichait encore « tour 12 », sans aucune nouvelle observation.
+1. **Plan** : je suis la lettre d'Otto du t52 : gagner la foule par le grain, sans dégarnir la porte de la Fosse.
+   - t52 : grain donné sur la colline de Rhaenys par les maçons.
+   - t53 : les maçons portent le grain au bord du quartier de la porte des Dragons, vers (3150,2600). Je ne connais pas la frontière exacte des quartiers. S'ils voient l'ennemi, ils remontent.
+   - t54 : retour des maçons au grain sur Rhaenys, puis alterner les deux quartiers si tout reste calme.
+   - Piquiers à la porte de la Fosse, archers au rempart (6 volées).
+   - Jamais d'arme contre la foule. Si plus de 1 000 hommes nous pressent : rue de Fer.
+2. **Ennemi** : plus rien de visible autour de la Fosse au jour. Fumée-des-Mers en amont de la Néra. Le reste est perdu de vue.
+3. **J'attends** : l'accueil du grain au quartier de la porte des Dragons ; un retour de l'ennemi.
+4. **Pas fait** : je n'ai pas envoyé de compagnie de piquiers, l'unité est indivisible.

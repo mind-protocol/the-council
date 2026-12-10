@@ -25,10 +25,10 @@ function reglages() {
   } catch { return null; }
 }
 
-/** Ce qu'on dit vraiment : sans renvois [n], sans gras, sans titres ni puces. */
+/** Ce qu'on dit vraiment : sans renvois [n], sans gras ni italique, sans emojis, sans titres ni puces. */
 export function nettoyer(texte) {
   return String(texte || '')
-    .replace(/\s*\[\d+\]/g, '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/^\s*#+\s*/gm, '').replace(/^\s*[-*•]\s+/gm, '')
+    .replace(/\s*\[\d+\]/g, '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*([^*\n]+?)\*/g, '$1').replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').replace(/^\s*#+\s*/gm, '').replace(/^\s*[-*•]\s+/gm, '')
     .replace(/\s+/g, ' ').trim().slice(0, LONGUEUR_MAX);
 }
 

@@ -1,0 +1,241 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 16,
+  "phase": "assaut",
+  "moment": "Quatrième jour, l'aube — première heure du jour — une heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T18:05:37.033Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "flotte-escadre",
+        "nom": "Escadre de nefs de guerre",
+        "type": "escadre",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 4700,
+          "y": -30,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole des marchands",
+            "distance_m": 509,
+            "distance_texte": "500 m",
+            "direction": "au sud-est"
+          },
+          "texte": "L'embouchure de la Néra — 500 m au sud-est de : Le mole des marchands"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4128,
+        "y": 504,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'aval",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le port et ses hangars — Le quai d'aval"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Les galères et les nefs à scorpions continuent de tenir le chenal devant le mole des marchands : rien ne sort par l'eau. L'escadre retourne dès maintenant au quai d'aval et y met à terre une seconde fois tout ce qu'elle porte au-delà de deux jours d'équipage. Ces vivres vont aux marins (1) et à la porte de Fer : l'armée de terre n'a plus qu'un jour de rations.",
+      "condition": "Si Vhagar paraît au-dessus du port, l'escadre s'écarte du quai et les scorpions le tirent s'il vole bas. Si une barque ou une nef tente de sortir, les galères la prennent sans faire de mal aux personnes. Si le quai d'aval est menacé, l'escadre rembarque et revient sur la ligne.",
+      "suite": null,
+      "arret": "Le blocus du chenal ne se dégarnit jamais : les galères et les scorpions ne quittent pas la ligne. Aucun feu, aucun pillage au port.",
+      "roles": "",
+      "message": {
+        "mission": "Les galères et les nefs à scorpions continuent de tenir le chenal devant le mole des marchands : rien ne sort par l'eau. L'escadre retourne dès maintenant au quai d'aval et y met à terre une seconde fois tout ce qu'elle porte au-delà de deux jours d'équipage. Ces vivres vont aux marins (1) et à la porte de Fer : l'armée de terre n'a plus qu'un jour de rations.",
+        "limite": "Le blocus du chenal ne se dégarnit jamais : les galères et les scorpions ne quittent pas la ligne. Aucun feu, aucun pillage au port.",
+        "imprevu": "Si Vhagar paraît au-dessus du port, l'escadre s'écarte du quai et les scorpions le tirent s'il vole bas. Si une barque ou une nef tente de sortir, les galères la prennent sans faire de mal aux personnes. Si le quai d'aval est menacé, l'escadre rembarque et revient sur la ligne.",
+        "compte_rendu": "À la fin du déchargement : le compte exact des rations mises à terre et à qui elles ont été remises."
+      },
+      "bataille": {
+        "id": "rhaenyra-la-flotte",
+        "nom": "La flotte",
+        "chef": "le capitaine des Escadre de nefs de guerre",
+        "membres": [
+          {
+            "id": "flotte-escadre",
+            "nom": "Escadre de nefs de guerre"
+          },
+          {
+            "id": "flotte-galeres",
+            "nom": "Galères de guerre"
+          },
+          {
+            "id": "flotte-scorpions",
+            "nom": "Nefs à scorpions"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 3969,
+          "y": 1863,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "Le marché de Fer",
+            "id": "marche-fer",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — Le marché de Fer"
+        }
+      },
+      "verbe": {
+        "id": "intimider",
+        "libelle": "Intimider sans brûler",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3592,
+        "y": 1696,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-fer",
+          "nom": "La rue de Fer"
+        },
+        "repere": {
+          "nom": "La place du Puits-de-Fer",
+          "id": "puits-fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rue de Fer — La place du Puits-de-Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "au signal convenu, de jour, sans Vhagar en l'air",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "signal"
+          },
+          {
+            "fait": "aucun-dragon-ennemi-en-vol"
+          }
+        ]
+      },
+      "but": "Passer bas au-dessus de la barricade du Puits-de-Fer, sans un seul jet de flamme, au moment où nos arbalètes tirent et où les hommes d'armes (3) chargent, pour qu'elle cède. La rue est habitée et c'est notre ville : aucun feu.",
+      "condition": "Si des scorpions ou des chasseurs de dragons le prennent à partie, ou si Vhagar paraît, il reprend de la hauteur au-dessus du marché de Fer et couvre nos colonnes. Il ne se pose pas.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "reseau-mysaria",
+        "nom": "Les gens de Mysaria",
+        "type": "reseau",
+        "categorie": "agents",
+        "commandant": "Mysaria, le Ver blanc",
+        "position": {
+          "x": 3320,
+          "y": 1330,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le coude de la Geôle",
+            "id": "coude-geole",
+            "distance_m": 80,
+            "distance_texte": "80 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Crochet — 80 m à l'ouest de : Le coude de la Geôle"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3305,
+        "y": 1229,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 45,
+          "distance_texte": "50 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Le Crochet — Rues de la poterne",
+        "chateau": "rues-poterne"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Sans se montrer, guetter la Poterne de l'ouest, les Rues de la poterne et la grande cour. Il faut savoir si Vhagar est revenu, et voir toute litière, tout convoi ou tout groupe de la famille qui sortirait. Prévenir aussitôt par un des siens si la famille bouge.",
+      "condition": "Si le passage oublié se dégarnit parce que les piquiers et les maçons sont partis vers la barricade, le dire sur l'heure.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

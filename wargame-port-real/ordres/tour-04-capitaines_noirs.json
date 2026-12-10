@@ -4,39 +4,41 @@
   "echelle": "ville",
   "tour": 4,
   "phase": "assaut",
-  "moment": "Premier jour, la nuit — troisième heure de la nuit — une heure",
+  "moment": "Deuxième jour, deuxième heure du jour — une heure",
   "joueur": "capitaines_noirs",
   "joueur_nom": "Les capitaines des Noirs",
   "camp": "noirs",
   "rendu_par": "ia",
-  "rendu_le": "2026-12-08T14:34:44.371Z",
-  "avertissements": [],
+  "rendu_le": "2026-12-08T23:00:30.050Z",
+  "avertissements": [
+    "Route — Hommes d'armes (2), Hommes d'armes (3) : la route vers La rive de la Néra — 200 m au nord-est de : L'aire de bris bute sur La porte de la Gadoue, fermée, et il n'y a pas d'autre chemin à pied : la troupe s'arrêtera devant la porte tant qu'elle ne sera ni ouverte ni forcée."
+  ],
   "signaux": [],
   "plis": [],
   "ordres": [
     {
       "rang": 1,
       "unite": {
-        "id": "n2-hommes-d-armes-1",
+        "id": "fl-hda-1",
         "nom": "Hommes d'armes (1)",
         "type": "hommes-d-armes",
         "categorie": "colonne",
-        "commandant": "",
+        "commandant": "un capitaine de renom",
         "position": {
-          "x": 1637,
-          "y": 352,
+          "x": 3390,
+          "y": 585,
           "dans_les_murs": false,
           "secteur": {
-            "id": "baraques-gue",
-            "nom": "Les baraques du gué"
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
           },
           "repere": {
-            "nom": "La porte du Roi",
-            "distance_m": 406,
-            "distance_texte": "400 m",
-            "direction": "au sud-ouest"
+            "nom": "La porte de la Gadoue",
+            "distance_m": 28,
+            "distance_texte": "30 m",
+            "direction": null
           },
-          "texte": "Les baraques du gué — 400 m au sud-ouest de : La porte du Roi"
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
         }
       },
       "verbe": {
@@ -46,82 +48,82 @@
         "lourd": false
       },
       "lieu": {
-        "x": 1908,
-        "y": 654,
-        "dans_les_murs": true,
+        "x": 3384,
+        "y": 612,
+        "dans_les_murs": false,
         "secteur": {
-          "id": "porte-roi",
-          "nom": "La porte du Roi"
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
         },
         "repere": {
-          "nom": "La porte du Roi",
+          "nom": "La porte de la Gadoue",
           "distance_m": 0,
           "distance_texte": "0 m",
           "direction": null
         },
-        "texte": "La porte du Roi — La porte du Roi"
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
       },
       "cible": null,
       "axe": null,
       "formation": null,
-      "quand": "à l'aube du jour 2",
-      "declencheur": {
-        "tous": [
-          {
-            "fait": "moment",
-            "moment": "aube"
-          }
-        ]
-      },
-      "but": "J'exécute l'ordre de la reine (tour 2) : ouvrir la porte du Roi au bélier, après que le trébuchet l'a battue toute la nuit, puis pousser sans attendre vers les rues de la poterne au pied du Donjon Rouge pour y entrer discrètement et prendre le roi et sa famille vivants.",
-      "condition": "Si une troupe sort contre nous avant l'aube, lui faire face aux baraques du gué sans la poursuivre sous le rempart.",
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine du tour 3 : la Gadoue est murée. On la bat au bélier et on la sape sous les mantelets, et le parapet est tiré sans relâche pour que Caraxès et nos carreaux y fassent baisser la tête. Pendant ce temps, les hommes d'armes (2) et (3) escaladent plus à l'ouest un pan du mur du fleuve que personne ne tient.",
+      "condition": "Si le bélier est repoussé : il se retire, les sapeurs continuent sous les mantelets avec les hommes d'armes (1) et le tir continue. Une litière ou une personne royale qui sort : c'est la cible première, la garde jurée et les coupe-jarrets l'interceptent.",
       "suite": null,
-      "arret": "Pas de feu, pas de pillage, aucune violence contre les habitants. Si la bataille perd le quart de ses hommes (environ 750), cesser l'assaut et se replier à 400 m de la porte, hors de tir. Si l'assaut au bélier est repoussé avec de lourdes pertes à la première heure, se replier hors de tir à la seconde et laisser le trébuchet continuer de battre la porte. Ne pas poursuivre une sortie sous le rempar",
-      "roles": "Hommes d'armes (1) et (2) portent les béliers à la porte. Archers (1) et (2) s'arrêtent à 150 m de la porte et couvrent par le tir le rempart et les tours voisines pour faire baisser la tête aux défenseurs. Levées (1) et (2) suivent à 250 m derrière les béliers, prêtes à relever. Hommes d'armes (3) restent en réserve aux baraques du gué, hors de tir. Le trébuchet continue de bombarder la porte. Se",
+      "arret": "Ni feu, ni pillage, ni violence aux personnes royales. Personne au boyau avant qu'un pied soit dans la ville. Si le boyau est gardé ou découvert : ne pas le forcer, tenir le Culpucier. Le train et les sapeurs ne restent jamais sans escorte. Si un dragon ennemi paraît : à couvert le long des hangars, sans rompre, près des nefs à scorpions.",
+      "roles": "Hommes d'armes (1) : au bélier contre la porte murée, sous les mantelets, et ils gardent les sapeurs. Sapeurs : sapent la porte murée de la Gadoue à côté du bélier, sous les mantelets. Arbalétriers, marins armés (1) et (2) : tirent sur le parapet de la Gadoue, surtout sur les deux cents arbalétriers ennemis à l'ouest de la porte. Marins armés (2) : cent d'entre eux restent avec le train, qu'on ava",
       "bataille": {
-        "id": "rhaenyra-bataille-1",
-        "nom": "Bataille 1",
+        "id": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+        "nom": "L'assaut du port et de la Gadoue",
         "chef": "le capitaine des Hommes d'armes",
         "membres": [
           {
-            "id": "n2-hommes-d-armes-1",
+            "id": "fl-hda-1",
             "nom": "Hommes d'armes (1)"
           },
           {
-            "id": "n2-levees-2",
-            "nom": "Levées (2)"
-          },
-          {
-            "id": "n2-hommes-d-armes-2",
+            "id": "fl-hda-2",
             "nom": "Hommes d'armes (2)"
           },
           {
-            "id": "n2-archers-2",
-            "nom": "Archers (2)"
-          },
-          {
-            "id": "n2-archers-1",
-            "nom": "Archers (1)"
-          },
-          {
-            "id": "n2-hommes-d-armes-3",
+            "id": "fl-hda-3",
             "nom": "Hommes d'armes (3)"
           },
           {
-            "id": "n2-trebuchet-1",
-            "nom": "Trébuchet"
+            "id": "fl-marins-1",
+            "nom": "Marins armés (1)"
           },
           {
-            "id": "n2-train-1",
-            "nom": "Train de bagages"
+            "id": "fl-marins-2",
+            "nom": "Marins armés (2)"
           },
           {
-            "id": "n2-levees-1",
-            "nom": "Levées (1)"
+            "id": "fl-arbal",
+            "nom": "Arbalétriers"
           },
           {
-            "id": "n2-septons-3",
-            "nom": "Septons et prêcheurs (3)"
+            "id": "fl-jures-1",
+            "nom": "Garde jurée (1)"
+          },
+          {
+            "id": "fl-jures-2",
+            "nom": "Garde jurée (2)"
+          },
+          {
+            "id": "fl-cj-1",
+            "nom": "Coupe-jarrets (1)"
+          },
+          {
+            "id": "fl-cj-2",
+            "nom": "Coupe-jarrets (2)"
+          },
+          {
+            "id": "fl-sapeurs",
+            "nom": "Sapeurs (1)"
+          },
+          {
+            "id": "fl-train",
+            "nom": "Train de bagages (1)"
           }
         ],
         "detachees": []
@@ -133,56 +135,56 @@
     {
       "rang": 2,
       "unite": {
-        "id": "n2-train-1",
-        "nom": "Train de bagages",
-        "type": "train",
+        "id": "fl-hda-2",
+        "nom": "Hommes d'armes (2)",
+        "type": "hommes-d-armes",
         "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 1362,
-          "y": 493,
+          "x": 3450,
+          "y": 540,
           "dans_les_murs": false,
           "secteur": {
-            "id": "baraques-gue",
-            "nom": "Les baraques du gué"
+            "id": "port",
+            "nom": "Le port et ses hangars"
           },
           "repere": {
-            "nom": "La porte du Roi",
-            "distance_m": 569,
-            "distance_texte": "550 m",
-            "direction": "à l'ouest"
+            "nom": "La porte de la Gadoue",
+            "distance_m": 98,
+            "distance_texte": "100 m",
+            "direction": "au sud-est"
           },
-          "texte": "Les baraques du gué — 550 m à l'ouest de : La porte du Roi"
+          "texte": "Le port et ses hangars — 100 m au sud-est de : La porte de la Gadoue"
         }
       },
       "verbe": {
-        "id": "se-porter",
-        "libelle": "Se porter à",
+        "id": "assaillir-rempart",
+        "libelle": "Assaillir un rempart",
         "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 1480,
-        "y": 470,
-        "dans_les_murs": false,
+        "x": 2900,
+        "y": 626,
+        "dans_les_murs": true,
         "secteur": {
-          "id": "baraques-gue",
-          "nom": "Les baraques du gué"
+          "id": "rive-nera",
+          "nom": "La rive de la Néra"
         },
         "repere": {
-          "nom": "La porte du Roi",
-          "distance_m": 466,
-          "distance_texte": "450 m",
-          "direction": "au sud-ouest"
+          "nom": "L'aire de bris",
+          "distance_m": 186,
+          "distance_texte": "200 m",
+          "direction": "au nord-est"
         },
-        "texte": "Les baraques du gué — 450 m au sud-ouest de : La porte du Roi"
+        "texte": "La rive de la Néra — 200 m au nord-est de : L'aire de bris"
       },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "J'improvise une exception : rapprocher le train à moins de 250 m des archers et des levées pour qu'ils retrouvent leurs flèches entre deux assauts, en le gardant à plus de 400 m de la porte, hors de tir.",
-      "condition": "Si l'ennemi sort vers les baraques, se replier vers l'ouest derrière les Hommes d'armes (3).",
+      "but": "J'exécute l'ordre de la reine du tour 3 : escalader avec nos échelles un pan du mur du fleuve que personne ne tient, à cinq cents pas à l'ouest de la Gadoue, loin de leurs arbalétriers et des scorpions du Donjon Rouge. Un mur vide se franchit sans combat : on y met le premier pied dans la ville.",
+      "condition": "Ne dresser les échelles que si le pan est vide : s'il est garni d'arbalétriers ou de gens d'armes, ne pas monter, chercher plus à l'ouest jusqu'à mi-chemin de la porte du Roi, et sinon tenir hors de portée. Une fois en haut : tenir le pan, faire passer les hommes d'armes (3), la garde jurée et les coupe-jarrets. À la seconde heure, si rien n'est pris, se tenir hors de portée et ne pas perdre les échelles.",
       "suite": null,
       "arret": "",
       "roles": "",
@@ -194,141 +196,56 @@
     {
       "rang": 3,
       "unite": {
-        "id": "n2-coupe-jarrets-1",
-        "nom": "Coupe-jarrets (1)",
-        "type": "coupe-jarrets",
+        "id": "fl-hda-3",
+        "nom": "Hommes d'armes (3)",
+        "type": "hommes-d-armes",
         "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 1752,
-          "y": 2770,
-          "dans_les_murs": true,
+          "x": 3480,
+          "y": 520,
+          "dans_les_murs": false,
           "secteur": {
-            "id": "porte-vieille",
-            "nom": "La Vieille Porte"
+            "id": "port",
+            "nom": "Le port et ses hangars"
           },
           "repere": {
-            "nom": "La Vieille Porte",
-            "distance_m": 14,
-            "distance_texte": "10 m",
-            "direction": null
+            "nom": "La porte de la Gadoue",
+            "distance_m": 133,
+            "distance_texte": "150 m",
+            "direction": "au sud-est"
           },
-          "texte": "La Vieille Porte — La Vieille Porte"
+          "texte": "Le port et ses hangars — 150 m au sud-est de : La porte de la Gadoue"
         }
       },
       "verbe": {
-        "id": "tenir",
-        "libelle": "Tenir",
+        "id": "assaillir-rempart",
+        "libelle": "Assaillir un rempart",
         "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 1752,
-        "y": 2784,
+        "x": 2900,
+        "y": 626,
         "dans_les_murs": true,
         "secteur": {
-          "id": "porte-vieille",
-          "nom": "La Vieille Porte"
+          "id": "rive-nera",
+          "nom": "La rive de la Néra"
         },
         "repere": {
-          "nom": "La Vieille Porte",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
+          "nom": "L'aire de bris",
+          "distance_m": 186,
+          "distance_texte": "200 m",
+          "direction": "au nord-est"
         },
-        "texte": "La Vieille Porte — La Vieille Porte"
+        "texte": "La rive de la Néra — 200 m au nord-est de : L'aire de bris"
       },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "J'exécute l'ordre reçu : garder la Vieille Porte ouverte jusqu'à l'entrée de la bataille 1, et couvrir les septons pendant qu'ils retournent le quartier contre les Verts.",
-      "condition": "Si la porte est attaquée à la seconde heure, les deux troupes de coupe-jarrets montent au rempart et tiennent ; les septons reculent derrière elles.",
-      "suite": null,
-      "arret": "Ni feu, ni pillage, aucune violence contre les habitants. Si une force verte nettement supérieure vient sur la porte, céder le passage et tenir le haut du rempart avec les deux troupes de coupe-jarrets ; si la destruction menace, redescendre et se replier sur le bois de la Butte avec les septons.",
-      "roles": "Coupe-jarrets (1) tient le passage de la porte, de l'intérieur, et la garde ouverte. Coupe-jarrets (2) tient le haut du rempart et les tours de la Vieille Porte, guetteurs vers la ville et vers le dehors. Septons (2) restent sous la porte, gardés, en réserve pour le prochain quartier.",
-      "bataille": {
-        "id": "rhaenyra-bataille-2",
-        "nom": "Bataille 2",
-        "chef": "le capitaine des Coupe-jarrets",
-        "membres": [
-          {
-            "id": "n2-coupe-jarrets-1",
-            "nom": "Coupe-jarrets (1)"
-          },
-          {
-            "id": "n2-coupe-jarrets-2",
-            "nom": "Coupe-jarrets (2)"
-          },
-          {
-            "id": "n2-septons-1",
-            "nom": "Septons et prêcheurs (1)"
-          },
-          {
-            "id": "n2-septons-2",
-            "nom": "Septons et prêcheurs (2)"
-          }
-        ],
-        "detachees": []
-      },
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 4,
-      "unite": {
-        "id": "n2-septons-1",
-        "nom": "Septons et prêcheurs (1)",
-        "type": "septons",
-        "categorie": "colonne",
-        "commandant": "",
-        "position": {
-          "x": 1760,
-          "y": 2740,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "porte-vieille",
-            "nom": "La Vieille Porte"
-          },
-          "repere": {
-            "nom": "La Vieille Porte",
-            "distance_m": 45,
-            "distance_texte": "40 m",
-            "direction": "au sud"
-          },
-          "texte": "La Vieille Porte — 40 m au sud de : La Vieille Porte"
-        }
-      },
-      "verbe": {
-        "id": "proclamer",
-        "libelle": "Faire une proclamation",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 1812,
-        "y": 2628,
-        "dans_les_murs": true,
-        "secteur": {
-          "id": "porte-vieille",
-          "nom": "La Vieille Porte"
-        },
-        "repere": {
-          "nom": "Le carrefour des Tavernes-Basses",
-          "id": "tavernes-basses",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
-        },
-        "texte": "La Vieille Porte — Le carrefour des Tavernes-Basses"
-      },
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "immédiatement",
-      "but": "J'exécute l'ordre reçu : prêcher au carrefour des Tavernes-Basses pour tourner la colère du quartier de la Vieille Porte contre les Verts, sans violence ni désordre.",
-      "condition": "Si des troupes vertes approchent, cesser et se retirer sous la porte, derrière les coupe-jarrets.",
+      "but": "J'exécute l'ordre de la reine du tour 3 : escalader avec les hommes d'armes (2) le même pan vide du mur du fleuve, à l'ouest de la Gadoue, pour mettre un pied dans la ville et ouvrir le passage à la garde jurée et aux coupe-jarrets.",
+      "condition": "Ne monter que si le pan est vide. Si les (2) tiennent déjà le haut du mur : passer derrière eux et descendre dans la ville, puis marcher vers la porte de la Gadoue pour la dégager par l'intérieur. Si le pan est garni : ne pas monter et se tenir hors de portée avec les (2), échelles gardées.",
       "suite": null,
       "arret": "",
       "roles": "",
@@ -338,28 +255,304 @@
       "porte_ordre": null
     },
     {
-      "rang": 5,
+      "rang": 4,
       "unite": {
-        "id": "n2-eclaireurs-1",
-        "nom": "Éclaireurs à cheval (1)",
-        "type": "eclaireurs",
-        "categorie": "eclaireurs",
+        "id": "fl-amirale",
+        "nom": "Nef amirale",
+        "type": "nef-amirale",
+        "categorie": "navires",
         "commandant": "",
         "position": {
-          "x": 1575,
-          "y": 340,
+          "x": 3700,
+          "y": 250,
           "dans_les_murs": false,
           "secteur": {
-            "id": "baraques-gue",
-            "nom": "Les baraques du gué"
+            "id": "port",
+            "nom": "Le port et ses hangars"
           },
           "repere": {
-            "nom": "La porte du Roi",
-            "distance_m": 458,
-            "distance_texte": "450 m",
-            "direction": "au sud-ouest"
+            "nom": "Le mole au grain",
+            "distance_m": 151,
+            "distance_texte": "150 m",
+            "direction": "au nord-est"
           },
-          "texte": "Les baraques du gué — 450 m au sud-ouest de : La porte du Roi"
+          "texte": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain"
+        }
+      },
+      "verbe": {
+        "id": "bloquer-rade",
+        "libelle": "Bloquer la rade",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3700,
+        "y": 250,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le mole au grain",
+          "distance_m": 151,
+          "distance_texte": "150 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre que la reine m'a donné de vive voix : je garde la Néra et la baie fermées, rien ne sort de Port-Réal par l'eau.",
+      "condition": "Seconde heure : on tient les mêmes places.",
+      "suite": null,
+      "arret": "Aucun feu sur les quais ni sur la ville. Toute la flotte reste hors de portée de la batterie du Donjon Rouge (vers 3523,1067) et des tours. Si un dragon ennemi attaque, les scorpions se groupent sur lui et le reste s'écarte vers l'aval.",
+      "roles": "Les galères tiennent le port en travers, éperons en avant. La nef amirale et les cogues restent derrière elles.",
+      "bataille": {
+        "id": "rhaenyra-l-escadre",
+        "nom": "L'escadre",
+        "chef": "le capitaine des Nef amirale",
+        "membres": [
+          {
+            "id": "fl-amirale",
+            "nom": "Nef amirale"
+          },
+          {
+            "id": "fl-galeres",
+            "nom": "Galères de guerre"
+          },
+          {
+            "id": "fl-cogues",
+            "nom": "Cogues de transport"
+          },
+          {
+            "id": "fl-scorpions",
+            "nom": "Nefs à scorpions"
+          },
+          {
+            "id": "fl-chalands",
+            "nom": "Chalands de débarquement"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "fl-barques",
+            "nom": "Barques de reconnaissance"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "fl-scorpions",
+        "nom": "Nefs à scorpions",
+        "type": "nefs-a-scorpions",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 3700,
+          "y": 250,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole au grain",
+            "distance_m": 151,
+            "distance_texte": "150 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3600,
+        "y": 300,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'amont",
+          "distance_m": 167,
+          "distance_texte": "150 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le port et ses hangars — 150 m au sud-est de : Le quai d'amont"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine. Les deux nefs à scorpions mouillent groupées à moins de 200 m du quai d'amont, où elle est posée, pour la couvrir, elle et l'assaut, contre un dragon.",
+      "condition": "Elles tirent sur tout dragon ennemi qui passe à 350 m. Elles restent hors de portée des arbalétriers de la porte de la Gadoue (vers 3363,625) et de la batterie du Donjon Rouge. Seconde heure : même poste.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "fl-chalands",
+        "nom": "Chalands de débarquement",
+        "type": "chalands",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 3700,
+          "y": 250,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole au grain",
+            "distance_m": 151,
+            "distance_texte": "150 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "Placer une réserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3650,
+        "y": 230,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le mole au grain",
+          "distance_m": 113,
+          "distance_texte": "100 m",
+          "direction": "au nord"
+        },
+        "texte": "Le port et ses hangars — 100 m au nord de : Le mole au grain"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine. Les chalands, vides, se tiennent prêts, à l'abri de tout tir, pour porter sur la berge, le long du mur du fleuve, la troupe de l'assaut dont le capitaine les demandera.",
+      "condition": "Ils ne s'engagent qu'à la demande d'un capitaine de l'assaut, ou pour rembarquer les nôtres au quai d'amont. Ils restent hors de portée des arbalétriers et du Donjon Rouge. Seconde heure : même poste.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "fl-barques",
+        "nom": "Barques de reconnaissance",
+        "type": "barques",
+        "categorie": "barques",
+        "commandant": "",
+        "position": {
+          "x": 2950,
+          "y": 170,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "nera-amont",
+            "nom": "La Néra en amont"
+          },
+          "repere": {
+            "nom": "Les cales du chantier",
+            "distance_m": 34,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "La Néra en amont — Les cales du chantier"
+        }
+      },
+      "verbe": {
+        "id": "surveiller-route",
+        "libelle": "Surveiller le fleuve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2950,
+        "y": 200,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "nera-amont",
+          "nom": "La Néra en amont"
+        },
+        "repere": {
+          "nom": "Les cales du chantier",
+          "distance_m": 60,
+          "distance_texte": "60 m",
+          "direction": "au nord"
+        },
+        "texte": "La Néra en amont — 60 m au nord de : Les cales du chantier"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine. Les barques guettent la Néra en amont, et regardent depuis l'eau le mur du fleuve, pour dire quels pans sont tenus et lesquels sont vides.",
+      "condition": "Elles restent à plus de 300 m de tout tir du mur. Si on leur tire dessus, elles reculent hors de portée et continuent de regarder. Une embarcation qui fuit vers l'amont est signalée sur-le-champ aux galères. Seconde heure : même guet.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "n-archers",
+        "nom": "Archers",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3144,
+          "y": 3400,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-royal",
+            "nom": "Le faubourg royal"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 388,
+            "distance_texte": "400 m",
+            "direction": "au nord"
+          },
+          "texte": "Le faubourg royal — 400 m au nord de : La porte des Dragons"
         }
       },
       "verbe": {
@@ -369,46 +562,277 @@
         "lourd": false
       },
       "lieu": {
-        "x": 650,
-        "y": 1404,
+        "x": 3144,
+        "y": 3420,
         "dans_les_murs": false,
         "secteur": {
-          "id": "faubourg-lion",
-          "nom": "Le faubourg du Lion"
+          "id": "faubourg-royal",
+          "nom": "Le faubourg royal"
         },
         "repere": {
-          "nom": "La porte du Lion",
-          "distance_m": 436,
-          "distance_texte": "450 m",
-          "direction": "à l'ouest"
+          "nom": "La porte des Dragons",
+          "distance_m": 408,
+          "distance_texte": "400 m",
+          "direction": "au nord"
         },
-        "texte": "Le faubourg du Lion — 450 m à l'ouest de : La porte du Lion"
+        "texte": "Le faubourg royal — 400 m au nord de : La porte des Dragons"
       },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "J'exécute la ronde des portes ordonnée par la reine : après la porte du Roi (passage fait), filer hors les murs vers la porte du Lion, en restant à plus de 400 m du rempart, pour guetter toute personne de rang qui fuirait la ville et la ramener vivante au camp de la reine.",
-      "condition": "Mission valable jusqu'à l'aube du jour 3 sans nouvel ordre.",
+      "but": "J'improvise sur ce que j'ai vu : le rempart de la porte des Dragons est bien tenu (quatre cents piquiers, trois cents archers, cent soixante maçons). Mes archers, à deux cents pas d'archers postés sur un mur, paieraient l'échange au double. Ils reculent à quatre cents pas, hors de portée, et restent en vue pour que la garnison se sache menacée.",
+      "condition": "Si une sortie vient : tirer sur elle quand elle sort de portée du mur, puis reculer derrière les piquiers. Si un dragon : à couvert dans les maisons du faubourg.",
       "suite": null,
-      "arret": "Jamais à moins de 350 m d'un mur. Aucune attaque contre une troupe en armes, aucun mal aux personnes royales, aucun pillage des faubourgs. Si un groupe bien escorté sort : le suivre de loin et prévenir aussitôt la reine. Si de la cavalerie sort en nombre : l'éviter et prévenir la bataille 1. Si un dragon descend : se disperser à couvert.",
-      "roles": "Éclaireurs (1) en tête, l'œil sur la porte et les poternes du rempart ; Éclaireurs (2) à 300 m en arrière, côté campagne, prêts à couper la route à un fuyard ou à porter l'alerte. Personne ne tire sur une troupe en armes.",
-      "bataille": {
-        "id": "rhaenyra-bataille-3",
-        "nom": "Bataille 3",
-        "chef": "le capitaine des Éclaireurs à cheval",
-        "membres": [
-          {
-            "id": "n2-eclaireurs-1",
-            "nom": "Éclaireurs à cheval (1)"
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 9,
+      "unite": {
+        "id": "n-piques",
+        "nom": "Piquiers",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3109,
+          "y": 3483,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
           },
-          {
-            "id": "n2-eclaireurs-2",
-            "nom": "Éclaireurs à cheval (2)"
-          }
-        ],
-        "detachees": []
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 472,
+            "distance_texte": "450 m",
+            "direction": "au nord"
+          },
+          "texte": "La plaine du nord — 450 m au nord de : La porte des Dragons"
+        }
       },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3370,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-royal",
+          "nom": "Le faubourg royal"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 358,
+          "distance_texte": "350 m",
+          "direction": "au nord"
+        },
+        "texte": "Le faubourg royal — 350 m au nord de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise : la sape est remise, le mur est trop bien tenu. Les piquiers reculent à trois cent soixante pas de la porte des Dragons, hors du tir des archers du rempart, et se rangent en travers de la route en tête de la colonne, piques devant, pour recevoir toute sortie.",
+      "condition": "Si une sortie vient : la recevoir sur les piques, reculer pas à pas sur les archers, chevaliers sur son flanc, sans poursuivre sous le mur. Si un dragon : à couvert dans les maisons, sans rompre.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 10,
+      "unite": {
+        "id": "n-sapeurs",
+        "nom": "Sapeurs (2)",
+        "type": "sapeurs",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3056,
+          "y": 3419,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 416,
+            "distance_texte": "400 m",
+            "direction": "au nord"
+          },
+          "texte": "La plaine du nord — 400 m au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3056,
+        "y": 3419,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 416,
+          "distance_texte": "400 m",
+          "direction": "au nord"
+        },
+        "texte": "La plaine du nord — 400 m au nord de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise : pas de sape à la porte des Dragons, la lettre de la reine ne la veut que sur un mur mal tenu, et celui-ci a trois cents archers. Les sapeurs restent à couvert au faubourg royal, prêts pour le signal ; on ne jette pas cent hommes rares sous les flèches pour rien.",
+      "condition": "Au signal seulement, ou si le rempart se vide : ils iront saper la porte sous les mantelets des hommes d'armes. Si une sortie : reculer sur le train.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 11,
+      "unite": {
+        "id": "n-eclaireurs",
+        "nom": "Éclaireurs à cheval (1)",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "",
+        "position": {
+          "x": 2956,
+          "y": 4222,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "Hauteborne",
+            "id": "hauteborne",
+            "distance_m": 287,
+            "distance_texte": "300 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "La plaine du nord — 300 m au sud-ouest de : Hauteborne"
+        }
+      },
+      "verbe": {
+        "id": "surveiller-route",
+        "libelle": "Surveiller une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2450,
+        "y": 3500,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La ferme des Clos",
+          "id": "ferme-clos",
+          "distance_m": 663,
+          "distance_texte": "650 m",
+          "direction": "au sud"
+        },
+        "texte": "La plaine du nord — 650 m au sud de : La ferme des Clos"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute : la reine veut la route du nord gardée et le rempart nord compté chaque heure. Les éclaireurs se tiennent entre la porte des Dragons et la Vieille Porte, hors de portée du mur, guettent toute sortie, convoi, cavalier ou litière, et comptent ce qui garnit la Vieille Porte.",
+      "condition": "Un cavalier seul qui sort : le prendre. Une litière ou une personne royale : donner l'alerte aux chevaliers sur-le-champ et la suivre. Une sortie en force : se replier sur les levées ou sur le gros et donner l'alerte.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 12,
+      "unite": {
+        "id": "o-chevaliers-1",
+        "nom": "Chevaliers et lances (2)",
+        "type": "chevaliers",
+        "categorie": "cavalerie",
+        "commandant": "",
+        "position": {
+          "x": 650,
+          "y": 1950,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rose",
+            "nom": "Le faubourg de la Rose"
+          },
+          "repere": {
+            "nom": "La porte des Dieux",
+            "distance_m": 425,
+            "distance_texte": "450 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le faubourg de la Rose — 450 m à l'ouest de : La porte des Dieux"
+        }
+      },
+      "verbe": {
+        "id": "couper-route",
+        "libelle": "Couper une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 650,
+        "y": 1950,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-rose",
+          "nom": "Le faubourg de la Rose"
+        },
+        "repere": {
+          "nom": "La porte des Dieux",
+          "distance_m": 425,
+          "distance_texte": "450 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Le faubourg de la Rose — 450 m à l'ouest de : La porte des Dieux"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : on reste en selle devant la porte des Dieux, hors de portée du mur, et on fond sur toute litière, tout convoi ou cavalier qui en sort pour prendre les personnes vivantes. Gardez l'œil sur des scorpions mobiles qui pourraient paraître sur ce rempart.",
+      "condition": "Scorpions ou arbalétriers vus sur le rempart des Dieux à portée : reculer à 500 m. Sortie en force d'infanterie : reculer en ordre vers le camp, harceler, ne pas se laisser accrocher. Dragon : se disperser. Aucun pillage.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
       "reorganisation": null,
       "transmission": null,
       "porte_ordre": null

@@ -1,6 +1,6 @@
 {
   "_lisez_moi": "Comment le serveur lance l'IA adverse et le MJ quand un tour se termine, et le MJ quand un joueur pose une question. « actif »: false = le serveur n'exécute rien, il écrit seulement etat/tour.json et attend. Marques remplacées dans les arguments : {projet} (ce dossier), {bac} (dossier de travail de l'IA), {session} (identifiant de session du MJ), {reprise} (--session-id au premier appel, --resume ensuite). Le prompt est donné sur l'entrée standard.",
-  "actif": true,
+  "actif": false,
   "ia": {
     "commande": "claude",
     "arguments": [
@@ -127,6 +127,11 @@
       "text"
     ],
     "minutes": 8,
-    "toujours": false
+    "modeles": {
+      "_": "Le modèle de chaque voix de la tribune ; une voix absente garde le modèle par défaut de la commande.",
+      "commentateur": "claude-opus-5-5",
+      "analyste": "claude-opus-5-5"
+    },
+    "toujours": true
   }
 }

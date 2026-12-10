@@ -40,7 +40,7 @@ const LIEUTENANTS = lieutenantsEffectifs(j.partie, lireOuNul('echelles/' + (j.pa
 
 // Les verbes que le moteur sait faire : aller quelque part, ou y rester. Le reste est à l'arbitre.
 const POSTURE = {
-  'se-porter': 'en rangs, arrivée', 'se-replier': 'repliée, en rangs', tenir: 'tient', 'tenir-rempart': 'sur le rempart',
+  'se-porter': 'en rangs, arrivée', 'se-replier': 'repliée, en rangs', 'quitter-la-carte': 'quitte le champ de bataille', tenir: 'tient', 'tenir-rempart': 'sur le rempart',
   renforcer: 'en renfort', 'placer-reserve': 'en réserve', 'bloquer-porte': 'bloque la porte', 'couper-route': 'coupe la route',
   patrouiller: 'en patrouille', 'surveiller-route': 'surveille la route', rester: null,
   // des marches sous un autre nom : le moteur les fait tant qu'aucun ennemi n'est sur le chemin ni à l'arrivée
@@ -67,7 +67,7 @@ const LIBELLES = {};
 })(lireOuNul('echelles/' + (j.partie.echelle || 'ville') + '.json'));
 for (const id of Object.keys(POSTURE)) LIBELLES[plat(id)] ||= id;
 const verbeDuCatalogue = (t) => LIBELLES[plat(t)] || null;
-const MARCHES = new Set(['se-porter', 'se-replier', 'renforcer', 'placer-reserve', 'bloquer-porte', 'couper-route',
+const MARCHES = new Set(['se-porter', 'se-replier', 'quitter-la-carte', 'renforcer', 'placer-reserve', 'bloquer-porte', 'couper-route',
   'reconnaitre', 'avancer-artere', 'contourner', 'mettre-surete', 'engager-reserve', 'relever', 'deplacer-engins', 'escorter']);
 const A_L_ARRIVEE = /^(une fois|d[èe]s|sit[ôo]t|apr[èe]s|[àa])[\s'’].{0,30}(arriv|en place|sur place|parvenu|rendu)/i;
 const sansCondition = (si) => !String(si || '').trim() || (String(si).length <= 60 && A_L_ARRIVEE.test(String(si).trim()));

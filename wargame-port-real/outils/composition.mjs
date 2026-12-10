@@ -37,7 +37,7 @@ import { creerReconnaissance } from './reconnaissance.mjs';
 // Ce qui, dans mise-en-place/v2/, appartient à UNE partie et n'est pas une composition en cours : le fil et la session du
 // conseil de placement de chaque camp (outils/conseil-placement.mjs), les armées mises de côté (« recomposer »).
 // outils/archiver-partie.mjs les range avec la partie ; « ouvrir » met de côté ce qui en resterait.
-export const RESTES_DE_PARTIE = /^(conseil-[\w-]+\.jsonl|conseil-session-[\w-]+\.json|composition-[\w-]+\.ecartee-\d+\.json)$/;
+export const RESTES_DE_PARTIE = /^(conseil-[\w-]+\.jsonl|conseil-session-[\w-]+\.json|composition-[\w-]+\.ecartee-\d+\.json|reglages-partie\.json)$/;
 
 const hasard = (n) => crypto.randomInt(0, n);
 const auSort = (liste) => liste[hasard(liste.length)];
@@ -63,6 +63,13 @@ export function tirerAuHasard(selection, camp, siege) {
   const terre = points.filter((p) => p.sol === 'terre'), eau = points.filter((p) => p.sol === 'eau');
   const terreVoulue = defenseur && terre.some((p) => p.dans_les_murs) ? terre.filter((p) => p.dans_les_murs) : terre;
   const unites = c.liste.filter((e) => e.obligatoire).map((e) => ({ id: e.ref.replace(':', '-'), ref: e.ref, quantite: 1, x: e.depart?.x ?? null, y: e.depart?.y ?? null, a_bord_de: null, attache_a: null, joueur: e.joueur || siege }));
+  // un obligatoire dont la place de départ est refusée (un dragon donné au large : il ne se pose plus sur l'eau) va à terre
+  for (const u of unites) {
+    const e = c.entrees.get(u.ref);
+    if (!e || e.mode !== 'pion' || u.x == null || !refusDePose(e, u.x, u.y, c.zones)) continue;
+    const libres = (e.sol === 'eau' ? eau : terre).filter((p) => !refusDePose(e, p.x, p.y, c.zones));
+    if (libres.length) { const p = auSort(libres); u.x = p.x; u.y = p.y; }
+  }
   const poids = { troupes: 7, engins: 1, soutiens: 1, bateaux: defenseur ? 0.5 : 2, dragons: defenseur ? 0 : 1.5 };
   const choix = c.liste.filter((e) => e.mode === 'pion' && !e.obligatoire).flatMap((e) => Array(Math.round((poids[e.famille] || 0) * 2)).fill(e));
   let n = 0;
@@ -138,7 +145,7 @@ export function creerComposition({ racine, lirePartie, selection, estHumain = ()
 
   // ------------------------------------------------------------------ le camp tenu par l'IA
   function remplirBac(camp, siege) {
-    const c = selection.contexte(camp), bac = path.join(atelier, `bac-composition-${siege}`);
+    const c = selection.contexte(camp), bac = path.join(atelier, `bac-${siege}`);      // le MÊME dossier que ses tours : sa session y est reprise (serveur.mjs, lancerPhaseSouverain)
     fs.rmSync(bac, { recursive: true, force: true });
     fs.mkdirSync(bac, { recursive: true });
     const poser = (nom, objet) => fs.writeFileSync(path.join(bac, nom), typeof objet === 'string' ? objet : JSON.stringify(objet, null, 1) + '\n');

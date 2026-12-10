@@ -1,0 +1,309 @@
+{
+  "format": "wargame-port-real/vol@1",
+  "_lisez_moi": "ARBITRE SEUL. Le vol de reconnaissance tracé par un souverain, calculé par outils/vol.mjs sur la vérité du début du tour. « vus » : ce que le dragon voit, à quelle minute du vol, avec quelle qualité (grossier | estime | precis) — la table n’en reçoit que ce qui est déjà survolé. « tirs » : les batteries qui l’ont à portée ; le moteur les joue au départ du vol (« resultat ») — NE REJOUE AUCUN TIR : lance « node outils/vol.mjs appliquer », qui écrit blessures et place du dragon dans la vérité. « interrompu_a_la_minute » : le vol s’est arrêté là, rien de ce qui suit n’entre dans la vue du camp.",
+  "tour": 32,
+  "camp": "noirs",
+  "dragon": "fumee-des-mers",
+  "dragon_nom": "Fumée-des-Mers",
+  "cavalier": "Addam Velaryon",
+  "ordre": {
+    "points": [
+      [
+        4400,
+        3600
+      ],
+      [
+        3300,
+        1450
+      ],
+      [
+        3650,
+        1600
+      ],
+      [
+        3980,
+        1250
+      ],
+      [
+        3700,
+        900
+      ],
+      [
+        3350,
+        1050
+      ],
+      [
+        4400,
+        3600
+      ]
+    ],
+    "altitudes": [
+      "haut",
+      "haut",
+      "haut",
+      "haut",
+      "haut",
+      "haut"
+    ]
+  },
+  "depart": {
+    "x": 4400,
+    "y": 3600,
+    "secteur": "plaine-nord"
+  },
+  "pose": {
+    "x": 4400,
+    "y": 3600,
+    "secteur": "plaine-nord",
+    "nom": "La plaine du nord"
+  },
+  "longueur_m": 6981,
+  "duree_min": 3.8,
+  "nuit": true,
+  "reglages": {
+    "vitesse_kmh": 110,
+    "vitesse_m_min": 1833,
+    "duree_max_min": 60,
+    "longueur_max_m": 110000,
+    "vue_m": 500,
+    "vue_precise_m": 150,
+    "portee_scorpions_m": 350,
+    "nuit": true,
+    "points_max": 12
+  },
+  "vole_bas": false,
+  "tirs": [],
+  "vus": [
+    {
+      "minute": 0.4,
+      "pion": "syrax",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 4419,
+      "y": 2052,
+      "observation": {
+        "id": "obs-syrax",
+        "pion": "syrax",
+        "pion_type": "dragon",
+        "genre": "dragon",
+        "titre": "Syrax",
+        "estimation": "Dragon monté — La porte de Fer",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 4419,
+        "y": 2052,
+        "secteur": "porte-fer",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.4
+      }
+    },
+    {
+      "minute": 0.8,
+      "pion": "fer-jures",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3791,
+      "y": 1873,
+      "observation": {
+        "id": "obs-fer-jures",
+        "pion": "fer-jures",
+        "pion_type": "garde-juree",
+        "genre": "troupe",
+        "titre": "Garde jurée",
+        "estimation": "Garde jurée — nombre incertain, de nuit — La rue de Fer",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3791,
+        "y": 1873,
+        "secteur": "rue-fer",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.8
+      }
+    },
+    {
+      "minute": 0.9,
+      "pion": "gad-piquiers",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3500,
+      "y": 1500,
+      "observation": {
+        "id": "obs-gad-piquiers",
+        "pion": "gad-piquiers",
+        "pion_type": "piquiers",
+        "genre": "troupe",
+        "titre": "Piquiers",
+        "estimation": "Piquiers — nombre incertain, de nuit — Le Crochet",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3500,
+        "y": 1500,
+        "secteur": "crochet",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.9
+      }
+    },
+    {
+      "minute": 1,
+      "pion": "fer-macons",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3500,
+      "y": 1500,
+      "observation": {
+        "id": "obs-fer-macons",
+        "pion": "fer-macons",
+        "pion_type": "macons",
+        "genre": "troupe",
+        "titre": "Maçons et charpentiers",
+        "estimation": "Maçons et charpentiers — nombre incertain, de nuit — Le Crochet",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3500,
+        "y": 1500,
+        "secteur": "crochet",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1
+      }
+    },
+    {
+      "minute": 1.3,
+      "pion": "dr-garde-maison",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3750,
+      "y": 1250,
+      "observation": {
+        "id": "obs-dr-garde-maison",
+        "pion": "dr-garde-maison",
+        "pion_type": "garde-de-maison",
+        "genre": "troupe",
+        "titre": "Garde de maison",
+        "estimation": "Garde de maison — nombre incertain, de nuit — Le Donjon Rouge",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3750,
+        "y": 1250,
+        "secteur": "donjon-rouge",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1.3
+      }
+    },
+    {
+      "minute": 1.3,
+      "pion": "dr-scorpions-b",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3750,
+      "y": 1250,
+      "observation": {
+        "id": "obs-dr-scorpions-b",
+        "pion": "dr-scorpions-b",
+        "pion_type": "batterie-de-scorpions",
+        "genre": "engin",
+        "titre": "Batterie de scorpions",
+        "estimation": "Batterie de scorpions — Le Donjon Rouge",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3750,
+        "y": 1250,
+        "secteur": "donjon-rouge",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1.3
+      }
+    },
+    {
+      "minute": 1.3,
+      "pion": "dr-train",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3750,
+      "y": 1250,
+      "observation": {
+        "id": "obs-dr-train",
+        "pion": "dr-train",
+        "pion_type": "train",
+        "genre": "troupe",
+        "titre": "Train de bagages",
+        "estimation": "Train de bagages — nombre incertain, de nuit — Le Donjon Rouge",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3750,
+        "y": 1250,
+        "secteur": "donjon-rouge",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 1.3
+      }
+    },
+    {
+      "minute": 2.1,
+      "pion": "gad-scorpions",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3250,
+      "y": 750,
+      "observation": {
+        "id": "obs-gad-scorpions",
+        "pion": "gad-scorpions",
+        "pion_type": "batterie-de-scorpions",
+        "genre": "engin",
+        "titre": "Batterie de scorpions",
+        "estimation": "Batterie de scorpions — La porte de la Gadoue",
+        "source": "vu du ciel par Fumée-des-Mers, de haut",
+        "certitude": "probable",
+        "x": 3250,
+        "y": 750,
+        "secteur": "porte-gadoue",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 2.1
+      }
+    }
+  ],
+  "interrompu_a_la_minute": null,
+  "resultat": {
+    "joue_le": "2026-12-08T19:04:05.002Z",
+    "fin": "pose",
+    "minute": 3.8,
+    "ou": {
+      "x": 4400,
+      "y": 3600,
+      "secteur": "plaine-nord",
+      "nom": "La plaine du nord"
+    },
+    "blessures": 0,
+    "dragon": {
+      "blessures": 0,
+      "taille": 2,
+      "endurance": 4,
+      "endurance_max": 4,
+      "feu": 2,
+      "etat": null,
+      "etat_cavalier": null
+    },
+    "lignes": [],
+    "des": [],
+    "changements": [],
+    "applique_le": null
+  },
+  "siege": "rhaenyra",
+  "monte": false,
+  "route": "donjon",
+  "donne_le": "2026-12-08T19:04:02.420Z",
+  "lance_le": null
+}

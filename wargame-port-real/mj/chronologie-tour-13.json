@@ -1,0 +1,355 @@
+{
+  "tour": 13,
+  "heures": 1,
+  "moment": {
+    "jour": 2,
+    "heure": 15,
+    "heures": 1
+  },
+  "cav": {
+    "voix": 2,
+    "ce_tour": 0,
+    "plus_tard": 2,
+    "pas": 0,
+    "arrives": 1,
+    "recentres": 4,
+    "consignes": 3
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "personne",
+      "par": "arbitre",
+      "secteurs": [
+        "donjon-rouge",
+        "porte-fer"
+      ],
+      "pions": [
+        "p-jaehaera",
+        "p-maelor"
+      ],
+      "motifs": [
+        "la princesse Jaehaera : Fuir la ville",
+        "le prince Maelor : Fuir la ville"
+      ],
+      "asynchrone": true,
+      "verbe": "fuir",
+      "libre": false,
+      "famille": "personnes",
+      "bouge": true,
+      "ennemi_ici": false,
+      "vise": false,
+      "camp": "verts"
+    },
+    {
+      "minute": 0,
+      "type": "personne",
+      "par": "arbitre",
+      "secteurs": [
+        "porte-gadoue",
+        "marche-poissons"
+      ],
+      "pions": [
+        "fl-cj-1",
+        "fl-cj-2"
+      ],
+      "motifs": [
+        "Coupe-jarrets (1) : Saisir une personne",
+        "Coupe-jarrets (2) : Saisir une personne"
+      ],
+      "asynchrone": true,
+      "verbe": "saisir-personne",
+      "libre": false,
+      "famille": "troupes",
+      "bouge": true,
+      "ennemi_ici": false,
+      "vise": false,
+      "camp": "noirs"
+    }
+  ],
+  "faces": [
+    {
+      "minute": 0,
+      "pion": "n-hda",
+      "secteur": "porte-dragons",
+      "avec": [
+        "dra-piques",
+        "dra-archers",
+        "dra-macons"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "n-piques",
+      "secteur": "porte-dragons",
+      "avec": [
+        "dra-piques",
+        "dra-archers",
+        "dra-macons"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dra-piques",
+      "secteur": "porte-dragons",
+      "avec": [
+        "n-hda",
+        "n-piques"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dra-archers",
+      "secteur": "porte-dragons",
+      "avec": [
+        "n-hda",
+        "n-piques"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    }
+  ],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fl-cj-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fl-cj-2",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fl-train",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-amirale",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-galeres",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-cogues",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-chalands",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Surveiller le fleuve, reste où il est",
+      "pion": "fl-barques",
+      "secteur": "nera-amont"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-vieille:escalade » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:porte » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:rue » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-hda-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-hda-2",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-marins-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-marins-2",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-arbal",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-jures-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-sapeurs",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "n-hda",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "n-piques",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n-archers",
+      "secteur": "faubourg-royal"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "o-chevaliers-2",
+      "secteur": "plaine-couchant"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gad-arbaletriers",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gad-scorpions",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-piques",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dra-piques",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dra-archers",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-scorpions-1",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-scorpions-2",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-hommes-1",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-arbaletriers",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "roi-manteaux",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "lion-milice",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 5,
+      "quoi": "arrive",
+      "pion": "fl-train",
+      "secteur": "port",
+      "de": "porte-gadoue"
+    },
+    {
+      "minute": 14,
+      "quoi": "passe",
+      "pion": "dj-jures-2",
+      "secteur": "quartier-mer",
+      "de": "donjon-rouge"
+    },
+    {
+      "minute": 17,
+      "quoi": "arrive",
+      "pion": "dra-macons",
+      "secteur": "rhaenys",
+      "de": "porte-dragons"
+    },
+    {
+      "minute": 32,
+      "quoi": "arrive",
+      "pion": "dj-jures-2",
+      "secteur": "porte-fer",
+      "de": "quartier-mer"
+    }
+  ],
+  "part_validee": 0.9487179487179487
+}

@@ -3,405 +3,510 @@
 _Pour le MJ seul : ce dossier contient les ordres des deux camps. Il ne décide rien._
 
 ## Rhaenyra Targaryen (noirs)
-Celui qui ordonne se trouve à : nera-amont.
+Celui qui ordonne se trouve à : port.
 
-### Ordre 1 — n2-coupe-jarrets-1, n2-coupe-jarrets-2, n2-septons-1, n2-septons-2 : Message au commandant
-- **PAR CAVALIER** (27 min, par faubourg-lion → faubourg-rose → abords-vieille-porte → porte-vieille) : il arrive dans le tour ; l'ordre vaut ce tour, reçu en cours de tour. S'il traverse l'ennemi, juge s'il est pris : `node outils/cavaliers.mjs perdu cav-n-4-9`.
-- **MESSAGE AU COMMANDANT de « Bataille 2 » (le capitaine des Coupe-jarrets)** — ce n'est PAS un ordre aux troupes : ne l'applique pas toi-même et il ne prime sur rien. Le commandant le lira à son prochain tour et écrira lui-même les ordres de sa bataille, qui garde jusque-là ce qu'il a déjà ordonné. Mission : Il n'y a pas de troupes vers vous. Pour l'instant, vous avez le champ libre pour faire monter la colère, et vous pouvez utiliser la discrétion des coupe-jarrets.
+### Ordre 1 — fl-hda-1, fl-hda-2, fl-hda-3, fl-marins-1, fl-marins-2, fl-arbal, fl-jures-1, fl-jures-2, fl-cj-1, fl-cj-2, fl-sapeurs, fl-train : Message au commandant → porte-gadoue (point de l'ordre : x 3384, y 612)
+- **PAR CAVALIER** (0 min, par le même quartier) : il arrive dans le tour ; l'ordre vaut ce tour, reçu en cours de tour. Il a croisé l'ennemi et il est passé — jet du moteur : 2d6 → [2, 5] = 7, il fallait 5+ (passe à 48 m de Arbalétriers (3) (La porte de la Gadoue), qui tire à 150 m : 5+). Si quelque chose que le moteur ne voit pas l'arrête (une embuscade décidée ce tour) : `node outils/cavaliers.mjs perdu cav-n-4-13`.
+- **MESSAGE AU COMMANDANT de « L'assaut du port et de la Gadoue » (le capitaine des Hommes d'armes)** — ce n'est PAS un ordre aux troupes : ne l'applique pas toi-même et il ne prime sur rien. Le commandant le lira à son prochain tour et écrira lui-même les ordres de sa bataille, qui garde jusque-là ce qu'il a déjà ordonné. Mission : Continuez sur la Gadoue, mais avec deux outils à la fois : le bélier sous les mantelets ET, dès maintenant, les sapeurs au pied de la porte, couverts par les mantelets et par le tir des arbalétriers et des marins sur le parapet. Trois heures de sape ouvrent la brèche quoi qu'il reste de la maçonnerie : je la veux pour la fin du tour 6. Caraxès fait baisser la tête au rempart, sans flamme. Si un pan du mur du fleuve est vide, escaladez-le avec les hommes d'armes (2) ou (3) et prenez la Gadoue à revers. Une fois dans la ville : la garde jurée et les coupe-jarrets passent par le Culpucier jusqu'au boyau, puis Maegor, pour prendre vivants le roi et sa famille sans attendre d'être nombreux ; le reste tient la porte, le Culpucier et le marché aux poissons, en ordre. — Limite : À AUCUN PRIX : ni feu, ni pillage, ni violence aux personnes royales — la ville et la famille vivantes valent la couronne. Pas d'échelles contre un pan garni, ni à moins de 350 m des scorpions du Donjon Rouge : des échelles perdues ne reviennent pas. Le train et les sapeurs jamais sans escorte. — Devant l'imprévu : Si les sapeurs sont chassés de la porte : renvoyez-les dès que le tir du parapet faiblit, toujours couverts. Si une sortie vient de la porte ou d'une poterne : hommes d'armes (2) et garde jurée la reçoivent, sans poursuivre sous le mur. Si un dragon ennemi paraît : à couvert le long des hangars, près des nefs à scorpions, sans rompre ; je reprends l'air. Si la berge, hors les murs, mène à un pan vide plus à l'ouest : dites-le-moi, l'escadre vous y portera par les chalands. — Compte rendu attendu : Chaque heure : état de la porte et heures de sape faites, garnison du parapet, pans vides du mur du fleuve, pertes.
 - quand : immédiatement
-- but : Il n'y a pas de troupes vers vous. Pour l'instant, vous avez le champ libre pour faire monter la colère, et vous pouvez utiliser la discrétion des coupe-jarrets.
-- arrêt : aucun de dit — bloquée ou repoussée deux heures de suite au même passage, elle cesse de le relancer (livret, ch. 4)
-- **Coupe-jarrets (1)** (coupe-jarrets) à porte-vieille — 80 hommes, moral 6
-  - commandement : au tour suivant (5 secteurs) — par mer : 6+ sur 2d6, sinon perdu
-- **Coupe-jarrets (2)** (coupe-jarrets) à porte-vieille — 80 hommes, moral 6
-  - commandement : au tour suivant (5 secteurs) — par mer : 6+ sur 2d6, sinon perdu
-- **Septons et prêcheurs (1)** (septons) à porte-vieille — 20 hommes, moral 6
-  - commandement : au tour suivant (5 secteurs) — par mer : 6+ sur 2d6, sinon perdu
-- **Septons et prêcheurs (2)** (septons) à porte-vieille — 20 hommes, moral 6
-  - commandement : au tour suivant (5 secteurs) — par mer : 6+ sur 2d6, sinon perdu
+- but : Continuez sur la Gadoue, mais avec deux outils à la fois : le bélier sous les mantelets ET, dès maintenant, les sapeurs au pied de la porte, couverts par les mantelets et par le tir des arbalétriers et des marins sur le parapet. Trois heures de sape ouvrent la brèche quoi qu'il reste de la maçonnerie : je la veux pour la fin du tour 6. Caraxès fait baisser la tête au rempart, sans flamme. Si un pan du mur du fleuve est vide, escaladez-le avec les hommes d'armes (2) ou (3) et prenez la Gadoue à revers. Une fois dans la ville : la garde jurée et les coupe-jarrets passent par le Culpucier jusqu'au boyau, puis Maegor, pour prendre vivants le roi et sa famille sans attendre d'être nombreux ; le reste tient la porte, le Culpucier et le marché aux poissons, en ordre.
+- condition : Si les sapeurs sont chassés de la porte : renvoyez-les dès que le tir du parapet faiblit, toujours couverts. Si une sortie vient de la porte ou d'une poterne : hommes d'armes (2) et garde jurée la reçoivent, sans poursuivre sous le mur. Si un dragon ennemi paraît : à couvert le long des hangars, près des nefs à scorpions, sans rompre ; je reprends l'air. Si la berge, hors les murs, mène à un pan vide plus à l'ouest : dites-le-moi, l'escadre vous y portera par les chalands.
+- arrêt : À AUCUN PRIX : ni feu, ni pillage, ni violence aux personnes royales — la ville et la famille vivantes valent la couronne. Pas d'échelles contre un pan garni, ni à moins de 350 m des scorpions du Donjon Rouge : des échelles perdues ne reviennent pas. Le train et les sapeurs jamais sans escorte.
+- **Hommes d'armes (1)** (hommes-d-armes) à port — 396 hommes, moral 7
+  - commandement : immédiat (même secteur)
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Hommes d'armes (2)** (hommes-d-armes) à port — 400 hommes, moral 7
+  - commandement : immédiat (même secteur)
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Hommes d'armes (3)** (hommes-d-armes) à port — 400 hommes, moral 7
+  - commandement : immédiat (même secteur)
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Marins armés (1)** (marins-armes) à port — 300 hommes, moral 7
+  - commandement : immédiat (même secteur)
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Marins armés (2)** (marins-armes) à port — 300 hommes, moral 7
+  - commandement : immédiat (même secteur)
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Arbalétriers** (arbaletriers) à port — 200 hommes, moral 6
+  - commandement : immédiat (même secteur)
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Garde jurée (1)** (garde-juree) à port — 100 hommes, moral 10
+  - commandement : immédiat (même secteur)
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Garde jurée (2)** (garde-juree) à port — 100 hommes, moral 10
+  - commandement : immédiat (même secteur)
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Coupe-jarrets (1)** (coupe-jarrets) à port — 80 hommes, moral 6
+  - commandement : immédiat (même secteur)
+  - trajet : port → porte-gadoue — 586 m, environ 25 min ; ARRIVE ce tour, il lui reste 35 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Coupe-jarrets (2)** (coupe-jarrets) à port — 80 hommes, moral 6
+  - commandement : immédiat (même secteur)
+  - trajet : port → porte-gadoue — 586 m, environ 25 min ; ARRIVE ce tour, il lui reste 35 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Sapeurs (1)** (sapeurs) à port — 100 hommes, moral 6
+  - commandement : immédiat (même secteur)
+  - trajet : port → porte-gadoue — 586 m, environ 33 min ; ARRIVE ce tour, il lui reste 27 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Train de bagages (1)** (train) à port — 60 hommes, moral 4
+  - commandement : immédiat (même secteur)
+  - trajet : port → porte-gadoue — 586 m, environ 38 min ; ARRIVE ce tour, il lui reste 22 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+
+### Ordre 2 — fl-amirale, fl-galeres, fl-cogues, fl-scorpions, fl-chalands : Message au commandant → port (point de l'ordre : x 3640, y 300)
+- **À LA VOIX** : la cible est à portée de voix du souverain (150 m), l'ordre vaut tout de suite.
+- **MESSAGE AU COMMANDANT de « L'escadre » (le capitaine des Nef amirale)** — ce n'est PAS un ordre aux troupes : ne l'applique pas toi-même et il ne prime sur rien. Le commandant le lira à son prochain tour et écrira lui-même les ordres de sa bataille, qui garde jusque-là ce qu'il a déjà ordonné. Mission : Gardez la Néra et la baie fermées : rien ne sort de Port-Réal par l'eau. Les deux nefs à scorpions restent à moins de 350 m du quai d'amont, où je suis posée, pour me couvrir et couvrir l'assaut contre un dragon. Tenez les chalands prêts, à l'abri de tout tir, à porter sur la berge, le long du mur du fleuve, une troupe de l'assaut quand son capitaine vous la demandera. Les barques guettent l'amont et regardent le mur du fleuve depuis l'eau. — Limite : Hors de portée des scorpions du Donjon Rouge et des tours. Ni feu sur les quais ni sur la ville. — Devant l'imprévu : Si une nef ou une barque fuit : galères à l'éperon, prenez-la, les personnes vivantes. Si un dragon ennemi attaque : nefs à scorpions groupées sur lui, le reste s'écarte. Si l'assaut doit rembarquer : cogues et chalands au quai d'amont. — Compte rendu attendu : Chaque heure : toute embarcation ennemie vue, et ce que les barques voient du mur du fleuve (pans tenus ou vides).
+- quand : immédiatement
+- but : Gardez la Néra et la baie fermées : rien ne sort de Port-Réal par l'eau. Les deux nefs à scorpions restent à moins de 350 m du quai d'amont, où je suis posée, pour me couvrir et couvrir l'assaut contre un dragon. Tenez les chalands prêts, à l'abri de tout tir, à porter sur la berge, le long du mur du fleuve, une troupe de l'assaut quand son capitaine vous la demandera. Les barques guettent l'amont et regardent le mur du fleuve depuis l'eau.
+- condition : Si une nef ou une barque fuit : galères à l'éperon, prenez-la, les personnes vivantes. Si un dragon ennemi attaque : nefs à scorpions groupées sur lui, le reste s'écarte. Si l'assaut doit rembarquer : cogues et chalands au quai d'amont.
+- arrêt : Hors de portée des scorpions du Donjon Rouge et des tours. Ni feu sur les quais ni sur la ville.
+- **Nef amirale** (nef-amirale) à port — moral 8
+  - commandement : immédiat (même secteur)
+- **Galères de guerre** (galeres) à port — moral 7
+  - commandement : immédiat (même secteur)
+- **Cogues de transport** (cogues) à port — moral 5
+  - commandement : immédiat (même secteur)
+- **Nefs à scorpions** (nefs-a-scorpions) à port — moral 7
+  - commandement : immédiat (même secteur)
+- **Chalands de débarquement** (chalands) à port — moral 5
+  - commandement : immédiat (même secteur)
+
+### Ordre 3 — septons-nord : proclamer → faubourg-royal (point de l'ordre : x 3100, y 3300)
+- **PARTI À CHEVAL, PAS ENCORE ARRIVÉ** (40 min, par quai-royal → faubourg-rosby → faubourg-royal → plaine-nord) : il arrivera au tour 5. **CET ORDRE N'EXISTE PAS ENCORE pour sa cible : ne l'applique pas ce tour.** Sa route ne croise aucun ennemi connu du moteur : pas de jet. S'il est pris plus loin par ce que le moteur ne voit pas : `node outils/cavaliers.mjs perdu cav-n-4-14`.
+- quand : immédiatement
+- but : Prêcher dans le faubourg royal la cause de la reine légitime contre l'usurpateur : faire monter la colère contre les Verts, et rassurer les habitants sur notre ordre (ni feu ni pillage).
+- condition : Rester derrière la colonne du nord, hors de portée du rempart ; se retirer vers le camp si une sortie ennemie paraît.
+- **Septons et prêcheurs (1)** (septons) à plaine-nord — 20 hommes, moral 6
+  - marche la plus rapide par le terrain : 836 m, environ 17 min sans fatigue ni rencontre — campagne ouverte 836 m
+  - commandement : au tour suivant (4 secteurs)
+  - trajet : plaine-nord → faubourg-royal — 1207 m, environ 18 min ; ARRIVE ce tour, il lui reste 42 min
+
+### Ordre 4 — septons-couchant : proclamer → faubourg-rose (point de l'ordre : x 650, y 1950)
+- **PARTI À CHEVAL, PAS ENCORE ARRIVÉ** (34 min, par baraques-gue → faubourg-lion → plaine-couchant) : il arrivera au tour 5. **CET ORDRE N'EXISTE PAS ENCORE pour sa cible : ne l'applique pas ce tour.** Sa route ne croise aucun ennemi connu du moteur : pas de jet. S'il est pris plus loin par ce que le moteur ne voit pas : `node outils/cavaliers.mjs perdu cav-n-4-15`.
+- quand : immédiatement
+- but : Prêcher dans le faubourg de la Rose la cause de la reine légitime contre l'usurpateur : faire monter la colère contre les Verts et garder le faubourg calme envers nous.
+- condition : Rester derrière les lances, hors de portée des scorpions de la porte des Dieux ; se retirer au camp si une sortie paraît.
+- **Septons et prêcheurs (2)** (septons) à plaine-couchant — 20 hommes, moral 6
+  - marche la plus rapide par le terrain : 379 m, environ 7 min sans fatigue ni rencontre — campagne ouverte 323 m, route 57 m
+  - commandement : au tour suivant (3 secteurs)
+  - trajet : plaine-couchant → faubourg-rose — 1275 m, environ 19 min ; ARRIVE ce tour, il lui reste 41 min
 
 ## Ser Otto Hightower (verts)
 Celui qui ordonne se trouve à : donjon-rouge.
 
-### Ordre 1 — dr-garde-a, dr-garde-b, dr-juree, dr-garde-royale-1, dr-garde-royale-2, dr-arbaletriers, dr-scorpions, dr-macons : Message au commandant → marche-poissons (point de l'ordre : x 3456, y 1147)
-- **À LA VOIX** : la cible est dans le secteur du souverain, l'ordre vaut tout de suite.
-- **MESSAGE AU COMMANDANT de « La garnison du Donjon Rouge » (le capitaine des Garde de maison)** — ce n'est PAS un ordre aux troupes : ne l'applique pas toi-même et il ne prime sur rien. Le commandant le lira à son prochain tour et écrira lui-même les ordres de sa bataille, qui garde jusque-là ce qu'il a déjà ordonné. Mission : Tenir le Donjon Rouge, postes inchangés. Réponse à vos deux questions. 1) Escorte : deux chevaliers de la Garde Royale conduisent cette nuit le prince Maelor et la princesse Jaehaera, avec leur nourrice, de Maegor au quai d'amont, en passant par la porte de la Gadoue, où la barque de lord Larys les attend. Les autres chevaliers restent auprès du roi, de la reine Alicent et de la reine Helaena, à Maegor. 2) Chasseurs : ils restent cachés sur la colline de Visenya et ne tirent que sur un dragon posé à portée. — Limite : Personne ne sort combattre hors du château. On ne lève ni la herse ni le pont-levis de Maegor pour un héraut ou un rendu. Les chasseurs ne quittent pas l'enceinte de la ville. — Devant l'imprévu : Si l'escorte trouve le quai ou le fleuve tenu par l'ennemi, elle ramène les enfants à Maegor sans combattre. Si un dragon ennemi survole le château, tout le monde se met sous la pierre et seule la batterie tire. Si l'on trouve un passage inconnu sous le château, on le garde et on le mure avant tout le reste. — Compte rendu attendu : Le départ de l'escorte, puis son retour. Après cela, à chaque alerte.
+### Ordre 1 — dj-garde, dj-jures-1, dj-jures-2, dj-garde-royale, dj-arbaletriers, dj-scorpions-1, dj-scorpions-2, dj-seaux, dj-macons : Message au commandant → porte-gadoue (point de l'ordre : x 3440, y 625)
+- **À LA VOIX** : la cible est à portée de voix du souverain (150 m), l'ordre vaut tout de suite.
+- **MESSAGE AU COMMANDANT de « La garnison du Donjon Rouge » (le capitaine des Garde de maison)** — ce n'est PAS un ordre aux troupes : ne l'applique pas toi-même et il ne prime sur rien. Le commandant le lira à son prochain tour et écrira lui-même les ordres de sa bataille, qui garde jusque-là ce qu'il a déjà ordonné. Mission : Deux corps d'hommes d'armes ennemis, quelque 700 hommes, montent à l'escalade du mur de la Gadoue, à l'est de la porte murée, que seuls 188 arbalétriers tiennent. Détachez sur-le-champ la Garde jurée (2) du Second bout de parapet sur ce mur, au plus près des échelles, pour rejeter quiconque prend pied au parapet. Elle y reste jusqu'à ce que les hommes d'armes (1) de la réserve soient en place au coin des Fours, puis elle rentre au Second bout. Le reste de la garnison tient ses postes : Courtine sud et Tour du sud-est garnies de tireurs, Maegor sous la Garde Royale, mur du boyau gardé, barricade derrière la Voûte achevée. — Limite : Le roi, les enfants et le trésor d'abord : ni la Garde Royale ni la Garde jurée (1) ne quittent Maegor et la Seconde porte, à aucun prix. Aucune sortie hors des murs de la ville. Si le château lui-même est assailli, la Garde jurée (2) rentre aussitôt. — Devant l'imprévu : Si l'ennemi a déjà pris pied sur le mur de la Gadoue à l'arrivée de la Garde jurée : elle le rejette du parapet et tient l'escalier, sans descendre dans les rues du port. Si l'ennemi tourne vers la Courtine sud ou le quai sous le château : la Garde jurée rentre, tireurs sur les porteurs d'échelles. Si un dragon vient : à couvert sous la pierre, les batteries tirent. — Compte rendu attendu : À la fin de l'heure : si le mur de la Gadoue tient, pertes de la Garde jurée et des arbalétriers, où sont les sapeurs et le bélier, ce que fait Syrax.
 - quand : immédiatement
-- but : Tenir le Donjon Rouge, postes inchangés. Réponse à vos deux questions. 1) Escorte : deux chevaliers de la Garde Royale conduisent cette nuit le prince Maelor et la princesse Jaehaera, avec leur nourrice, de Maegor au quai d'amont, en passant par la porte de la Gadoue, où la barque de lord Larys les attend. Les autres chevaliers restent auprès du roi, de la reine Alicent et de la reine Helaena, à Maegor. 2) Chasseurs : ils restent cachés sur la colline de Visenya et ne tirent que sur un dragon posé à portée.
-- condition : Si l'escorte trouve le quai ou le fleuve tenu par l'ennemi, elle ramène les enfants à Maegor sans combattre. Si un dragon ennemi survole le château, tout le monde se met sous la pierre et seule la batterie tire. Si l'on trouve un passage inconnu sous le château, on le garde et on le mure avant tout le reste.
-- arrêt : Personne ne sort combattre hors du château. On ne lève ni la herse ni le pont-levis de Maegor pour un héraut ou un rendu. Les chasseurs ne quittent pas l'enceinte de la ville.
+- but : Deux corps d'hommes d'armes ennemis, quelque 700 hommes, montent à l'escalade du mur de la Gadoue, à l'est de la porte murée, que seuls 188 arbalétriers tiennent. Détachez sur-le-champ la Garde jurée (2) du Second bout de parapet sur ce mur, au plus près des échelles, pour rejeter quiconque prend pied au parapet. Elle y reste jusqu'à ce que les hommes d'armes (1) de la réserve soient en place au coin des Fours, puis elle rentre au Second bout. Le reste de la garnison tient ses postes : Courtine sud et Tour du sud-est garnies de tireurs, Maegor sous la Garde Royale, mur du boyau gardé, barricade derrière la Voûte achevée.
+- condition : Si l'ennemi a déjà pris pied sur le mur de la Gadoue à l'arrivée de la Garde jurée : elle le rejette du parapet et tient l'escalier, sans descendre dans les rues du port. Si l'ennemi tourne vers la Courtine sud ou le quai sous le château : la Garde jurée rentre, tireurs sur les porteurs d'échelles. Si un dragon vient : à couvert sous la pierre, les batteries tirent.
+- arrêt : Le roi, les enfants et le trésor d'abord : ni la Garde Royale ni la Garde jurée (1) ne quittent Maegor et la Seconde porte, à aucun prix. Aucune sortie hors des murs de la ville. Si le château lui-même est assailli, la Garde jurée (2) rentre aussitôt.
 - **Garde de maison (1)** (garde-de-maison) à donjon-rouge — 200 hommes, moral 8
   - commandement : immédiat (même secteur)
-  - trajet : donjon-rouge → marche-poissons — 842 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
-- **Garde de maison (2)** (garde-de-maison) à donjon-rouge — 200 hommes, moral 8
+  - trajet : donjon-rouge → marche-poissons → porte-gadoue — 1525 m, environ 37 min ; ARRIVE ce tour, il lui reste 23 min
+- **Garde jurée (1)** (garde-juree) à donjon-rouge — 100 hommes, moral 10
   - commandement : immédiat (même secteur)
-  - trajet : donjon-rouge → marche-poissons — 842 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
-- **Garde jurée** (garde-juree) à donjon-rouge — 100 hommes, moral 10
+  - trajet : donjon-rouge → marche-poissons → porte-gadoue — 1525 m, environ 37 min ; ARRIVE ce tour, il lui reste 23 min
+- **Garde jurée (2)** (garde-juree) à porte-gadoue — 100 hommes, moral 10
+  - commandement : au tour suivant (2 secteurs)
+- **Garde Royale et escorte** (garde-royale) à donjon-rouge — 30 hommes, moral 10
   - commandement : immédiat (même secteur)
-  - trajet : donjon-rouge → marche-poissons — 842 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
-- **Garde Royale et escorte (1)** (garde-royale) à donjon-rouge — 30 hommes, moral 10
-  - commandement : immédiat (même secteur)
-  - trajet : donjon-rouge → marche-poissons — 842 m, environ 17 min ; ARRIVE ce tour, il lui reste 43 min
-- **Garde Royale et escorte (2)** (garde-royale) à donjon-rouge — 30 hommes, moral 10
-  - commandement : immédiat (même secteur)
-  - trajet : donjon-rouge → marche-poissons — 842 m, environ 17 min ; ARRIVE ce tour, il lui reste 43 min
+  - trajet : donjon-rouge → marche-poissons → porte-gadoue — 1525 m, environ 31 min ; ARRIVE ce tour, il lui reste 29 min
 - **Arbalétriers (1)** (arbaletriers) à donjon-rouge — 200 hommes, moral 6
   - commandement : immédiat (même secteur)
-  - trajet : donjon-rouge → marche-poissons — 842 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
-- **Batterie de scorpions (1)** (batterie-de-scorpions) à donjon-rouge — 20 hommes, moral 6
+  - trajet : donjon-rouge → marche-poissons → porte-gadoue — 1525 m, environ 37 min ; ARRIVE ce tour, il lui reste 23 min
+- **Batterie de scorpions (1)** (batterie-de-scorpions) à donjon-rouge — 24 hommes, moral 6
   - commandement : immédiat (même secteur)
-  - trajet : donjon-rouge → marche-poissons — 842 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
+  - trajet : donjon-rouge → marche-poissons → porte-gadoue — 1525 m, environ 37 min ; ARRIVE ce tour, il lui reste 23 min
+- **Batterie de scorpions (2)** (batterie-de-scorpions) à donjon-rouge — 16 hommes, moral 6
+  - commandement : immédiat (même secteur)
+  - trajet : donjon-rouge → marche-poissons → porte-gadoue — 1525 m, environ 37 min ; ARRIVE ce tour, il lui reste 23 min
+- **Compagnie du guet et des seaux** (guet-et-seaux) à donjon-rouge — 200 hommes, moral 5
+  - commandement : immédiat (même secteur)
+  - trajet : donjon-rouge → marche-poissons → porte-gadoue — 1525 m, environ 26 min ; ARRIVE ce tour, il lui reste 34 min
 - **Maçons et charpentiers (1)** (macons) à donjon-rouge — 150 hommes, moral 5
   - commandement : immédiat (même secteur)
-  - trajet : donjon-rouge → marche-poissons — 842 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
+  - trajet : donjon-rouge → marche-poissons → porte-gadoue — 1525 m, environ 37 min ; ARRIVE ce tour, il lui reste 23 min
 
-### Ordre 2 — gadoue-piques, gadoue-guet, gadoue-arbaletriers, gadoue-macons : Message au commandant → porte-gadoue (point de l'ordre : x 3384, y 612)
-- **PAR CAVALIER** (25 min, par marche-poissons → porte-gadoue) : il arrive dans le tour ; l'ordre vaut ce tour, reçu en cours de tour. S'il traverse l'ennemi, juge s'il est pris : `node outils/cavaliers.mjs perdu cav-v-4-13`.
-- **MESSAGE AU COMMANDANT de « La garde de la porte de la Gadoue » (le capitaine des Piquiers)** — ce n'est PAS un ordre aux troupes : ne l'applique pas toi-même et il ne prime sur rien. Le commandant le lira à son prochain tour et écrira lui-même les ordres de sa bataille, qui garde jusque-là ce qu'il a déjà ordonné. Mission : Tenir la porte de la Gadoue et le front du fleuve. Cette nuit, une escorte de deux chevaliers de la Garde Royale se présentera à votre porte avec deux enfants et un ordre scellé de la Main. Ouvrez-lui la poterne le temps du passage, puis refermez. Couvrez-la de vos carreaux jusqu'au quai d'amont et jusqu'à ce que la barque ait gagné le milieu de la Néra. C'est la seule exception à la règle de la porte close. Votre batterie de scorpions reste à la porte du Roi : elle passe sous les ordres du capitaine de la réserve, qui y tient le front face au trébuchet. — Limite : En dehors de cette escorte, aucune porte ne s'ouvre et personne ne sort des murs. Ne dégarnissez pas la porte pour une alerte ailleurs. — Devant l'imprévu : Si des barques ou des navires ennemis sont devant le quai d'amont : vous n'ouvrez pas, vous renvoyez l'escorte au château et vous me prévenez. Si un dragon ennemi passe : vos hommes se mettent à couvert dans les tours et derrière le parapet. Si la porte est attaquée : vous la tenez derrière votre barricade. — Compte rendu attendu : Dès que l'escorte est passée : si la barque est partie, et ce que l'on voit sur le fleuve. Ensuite, à chaque alerte.
+### Ordre 2 — roi-manteaux : Tenir un rempart → porte-roi (point de l'ordre : x 1908, y 654)
+- **PARTI À CHEVAL, PAS ENCORE ARRIVÉ** (40 min, par crochet → casernes → rue-acier → porte-roi) : il arrivera au tour 5. **CET ORDRE N'EXISTE PAS ENCORE pour sa cible : ne l'applique pas ce tour.** Sa route ne croise aucun ennemi connu du moteur : pas de jet. S'il est pris plus loin par ce que le moteur ne voit pas : `node outils/cavaliers.mjs perdu cav-v-4-15`.
 - quand : immédiatement
-- but : Tenir la porte de la Gadoue et le front du fleuve. Cette nuit, une escorte de deux chevaliers de la Garde Royale se présentera à votre porte avec deux enfants et un ordre scellé de la Main. Ouvrez-lui la poterne le temps du passage, puis refermez. Couvrez-la de vos carreaux jusqu'au quai d'amont et jusqu'à ce que la barque ait gagné le milieu de la Néra. C'est la seule exception à la règle de la porte close. Votre batterie de scorpions reste à la porte du Roi : elle passe sous les ordres du capitaine de la réserve, qui y tient le front face au trébuchet.
-- condition : Si des barques ou des navires ennemis sont devant le quai d'amont : vous n'ouvrez pas, vous renvoyez l'escorte au château et vous me prévenez. Si un dragon ennemi passe : vos hommes se mettent à couvert dans les tours et derrière le parapet. Si la porte est attaquée : vous la tenez derrière votre barricade.
-- arrêt : En dehors de cette escorte, aucune porte ne s'ouvre et personne ne sort des murs. Ne dégarnissez pas la porte pour une alerte ailleurs.
-- **Piquiers (1)** (piquiers) à porte-gadoue — 400 hommes, moral 7
-  - commandement : au tour suivant (2 secteurs)
-- **Manteaux d'or (Guet) (1)** (manteaux-d-or) à porte-gadoue — 300 hommes, moral 6
-  - commandement : au tour suivant (2 secteurs)
-- **Arbalétriers (2)** (arbaletriers) à porte-gadoue — 200 hommes, moral 6
-  - commandement : au tour suivant (2 secteurs)
-- **Maçons et charpentiers (2)** (macons) à porte-gadoue — 150 hommes, moral 5
-  - commandement : au tour suivant (2 secteurs)
-
-### Ordre 3 — reserve-hommes-d-armes : Rattacher Batterie de scorpions (2) à « La réserve de la grande place »
-- **PARTI À CHEVAL, PAS ENCORE ARRIVÉ** (40 min, par crochet → casernes → grande-place → marche-chevaux) : il arrivera au tour 5. **CET ORDRE N'EXISTE PAS ENCORE pour sa cible : ne l'applique pas ce tour.** S'il est pris en route : `node outils/cavaliers.mjs perdu cav-v-4-14`.
-- **RÉORGANISATION** : rattacher Batterie de scorpions (2) (elle quitte « La garde de la porte de la Gadoue ») — à appliquer avec outils/batailles.mjs quand elle prend effet ; cet ordre ne fait rien d'autre
-- but : Rattacher Batterie de scorpions (2) à « La réserve de la grande place »
-- **Hommes d'armes** (hommes-d-armes) à porte-roi — 400 hommes, moral 7
+- but : Monter sur le rempart de la porte du Roi et le tenir, porte close à tous. L'armée débarquée au port peut longer le fleuve vers cette porte : un mur tenu ne se prend qu'à l'échelle.
+- condition : Si l'ennemi marche du port vers la porte : tir sur les porteurs d'échelles et de bélier, et un homme au Donjon Rouge pour me prévenir. Ne quittez pas le mur, aucune sortie.
+- **Manteaux d'or (Guet) (2)** (manteaux-d-or) à porte-roi — 300 hommes, moral 6
   - commandement : au tour suivant (4 secteurs)
 
-### Ordre 4 — vhagar : Rappel de Vhagar → rhaenys (point de l'ordre : x 3264, y 2040)
-- **ARBITRE** : cible introuvable : à toi de dire
-- quand : à la fin de ce tour
-- but : Jouer l'atout « Vhagar rappelé » : que Vhagar et le prince Aemond rejoignent Port-Réal et se posent à la Fosse aux Dragons, sous la garde des batteries, dès que le rappel peut aboutir.
-- condition : Si le rappel ne peut pas aboutir ce tour-ci, il est redonné au tour suivant.
-- **Vhagar** (dragon) à null — endurance 4/4
-
-### Ordre 5 — p-maelor : fuir → rive-sud (point de l'ordre : x 4175, y -1524)
-- **À LA VOIX** : la cible est dans le secteur du souverain, l'ordre vaut tout de suite.
-- quand : de nuit, dès qu'il est prêt et qu'aucun dragon ennemi n'est en vol
-- but : Mettre le prince hors de la ville. Avec sa sœur, sa nourrice et deux chevaliers de la Garde Royale, il va de Maegor à la porte de la Gadoue. Les chevaliers y présentent l'ordre scellé de la Main, et la poterne s'ouvre le temps du passage. Il gagne ensuite le quai d'amont, où l'attend la barque de lord Larys avec ses bateliers et son guide. Il passe la Néra, puis gagne la lisière du Bois-du-Roi au levant, loin de l'armée ennemie massée à l'ouest.
-- condition : Si des barques ou des navires ennemis sont en vue du quai d'amont, ou si le quai n'est plus calme : retour à Maegor, et nouvel essai la nuit suivante.
-- **le prince Maelor** (personne) à donjon-rouge — enfant en bas âge
-  - terrain où il va : **Le Bois-du-Roi, lisière du levant** (bois-du-roi-levant) — sous bois : vu seulement au contact (150 m, observateur au sol), invisible d'un dragon en vol ; marche ÷ 2 hors route ; pas de charge de cavalerie ; tir −2 ; brûle bien
-  - en ligne droite, sa marche coupe **Le Bois-du-Roi, lisière du levant** sur environ 100 m : vitesse ÷ 2 sous bois, sauf à suivre une route
-  - commandement : immédiat (même secteur)
-  - **trajet : aucun chemin praticable pour ce pion**
-
-### Ordre 6 — p-jaehaera : fuir → rive-sud (point de l'ordre : x 4175, y -1524)
-- **À LA VOIX** : la cible est dans le secteur du souverain, l'ordre vaut tout de suite.
-- quand : de nuit, dès qu'elle est prête et qu'aucun dragon ennemi n'est en vol
-- but : Mettre la princesse hors de la ville avec son frère, sous la même escorte et par le même chemin : la poterne de la Gadoue sur l'ordre scellé de la Main, le quai d'amont, la barque de lord Larys, la Néra, puis la lisière du Bois-du-Roi au levant.
-- condition : Si des barques ou des navires ennemis sont en vue du quai d'amont, ou si le quai n'est plus calme : retour à Maegor, et nouvel essai la nuit suivante.
+### Ordre 3 — p-jaehaera : Fuir la ville → plaine-nord (point de l'ordre : x 4680, y 3720)
+- **À LA VOIX** : la cible est à portée de voix du souverain (150 m), l'ordre vaut tout de suite.
+- quand : à la nuit, si aucun dragon ennemi n'est en vol et si le levant est libre
+- but : La princesse sort de nuit par la porte de Fer avec un guide de lord Larys et gagne les Trois-Ormes, par une autre route que son frère, pour que l'ennemi ne prenne pas les deux enfants ensemble.
+- condition : Si des feux, des cavaliers ou un dragon ennemis sont vus au levant, elle rentre à Maegor et attend un autre ordre.
 - **la princesse Jaehaera** (personne) à donjon-rouge — enfant
-  - terrain où il va : **Le Bois-du-Roi, lisière du levant** (bois-du-roi-levant) — sous bois : vu seulement au contact (150 m, observateur au sol), invisible d'un dragon en vol ; marche ÷ 2 hors route ; pas de charge de cavalerie ; tir −2 ; brûle bien
-  - en ligne droite, sa marche coupe **Le Bois-du-Roi, lisière du levant** sur environ 100 m : vitesse ÷ 2 sous bois, sauf à suivre une route
+  - terrain où il va : **Les Trois-Ormes** (trois-ormes) — bourg : abri sous les toits et barricades comme un faubourg ; des habitants (colère) ; point d'eau ; relais de messagers
   - commandement : immédiat (même secteur)
-  - **trajet : aucun chemin praticable pour ce pion**
+  - trajet : donjon-rouge → rue-fer → rhaenys → porte-dragons → faubourg-royal → plaine-nord — 3852 m, environ 104 min ; N'ARRIVE PAS ce tour (il lui manque 44 min)
+
+### Ordre 4 — p-helaena : Se mettre en sûreté → marche-poissons (point de l'ordre : x 3456, y 1147)
+- **À LA VOIX** : la cible est à portée de voix du souverain (150 m), l'ordre vaut tout de suite.
+- quand : immédiatement
+- but : La reine Helaena se tient à Maegor, derrière le pont-levis, sous la Garde Royale, avec le roi.
+- **Helaena Targaryen** (personne) à donjon-rouge — tirage (lié à celui de Dreamfyre)
+  - commandement : immédiat (même secteur)
+  - trajet : donjon-rouge → marche-poissons — 842 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
+
+### Ordre 5 — p-alicent : Se mettre en sûreté → marche-poissons (point de l'ordre : x 3456, y 1147)
+- **À LA VOIX** : la cible est à portée de voix du souverain (150 m), l'ordre vaut tout de suite.
+- quand : immédiatement
+- but : La reine douairière se tient à Maegor, loin de la Courtine sud qui fait face au port.
+- **Alicent Hightower** (personne) à donjon-rouge — valide
+  - commandement : immédiat (même secteur)
+  - trajet : donjon-rouge → marche-poissons — 842 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
 
 ## Les capitaines des Noirs (noirs)
 Celui qui ordonne se trouve à : lieu inconnu (à toi de dire).
 
-### Ordre 1 — n2-hommes-d-armes-1, n2-levees-2, n2-hommes-d-armes-2, n2-archers-2, n2-archers-1, n2-hommes-d-armes-3, n2-trebuchet-1, n2-train-1, n2-levees-1, n2-septons-3 : Assaillir une porte → porte-roi (point de l'ordre : x 1908, y 654)
-- **ORDRE DE BATAILLE « Bataille 1 »**, chef le capitaine des Hommes d'armes : il vaut pour Hommes d'armes (1), Levées (2), Hommes d'armes (2), Archers (2), Archers (1), Hommes d'armes (3), Trébuchet, Train de bagages, Levées (1), Septons et prêcheurs (3)
-- rôles : Hommes d'armes (1) et (2) portent les béliers à la porte. Archers (1) et (2) s'arrêtent à 150 m de la porte et couvrent par le tir le rempart et les tours voisines pour faire baisser la tête aux défenseurs. Levées (1) et (2) suivent à 250 m derrière les béliers, prêtes à relever. Hommes d'armes (3) restent en réserve aux baraques du gué, hors de tir. Le trébuchet continue de bombarder la porte. Se
-- quand : à l'aube du jour 2
-- but : J'exécute l'ordre de la reine (tour 2) : ouvrir la porte du Roi au bélier, après que le trébuchet l'a battue toute la nuit, puis pousser sans attendre vers les rues de la poterne au pied du Donjon Rouge pour y entrer discrètement et prendre le roi et sa famille vivants.
-- condition : Si une troupe sort contre nous avant l'aube, lui faire face aux baraques du gué sans la poursuivre sous le rempart.
-- arrêt : Pas de feu, pas de pillage, aucune violence contre les habitants. Si la bataille perd le quart de ses hommes (environ 750), cesser l'assaut et se replier à 400 m de la porte, hors de tir. Si l'assaut au bélier est repoussé avec de lourdes pertes à la première heure, se replier hors de tir à la seconde et laisser le trébuchet continuer de battre la porte. Ne pas poursuivre une sortie sous le rempar
-- **Hommes d'armes (1)** (hommes-d-armes) à baraques-gue — 400 hommes, moral 7
-  - trajet : baraques-gue → porte-roi — 516 m, environ 27 min ; ARRIVE ce tour, il lui reste 33 min
-  - **obstacle : La porte du Roi est fermée (5 points) : il faut la forcer ou escalader**
-- **Levées (2)** (levees) à baraques-gue — 450 hommes, moral 5
-  - trajet : baraques-gue → porte-roi — 516 m, environ 30 min ; ARRIVE ce tour, il lui reste 30 min
-  - **obstacle : La porte du Roi est fermée (5 points) : il faut la forcer ou escalader**
-- **Hommes d'armes (2)** (hommes-d-armes) à baraques-gue — 400 hommes, moral 7
-  - trajet : baraques-gue → porte-roi — 516 m, environ 27 min ; ARRIVE ce tour, il lui reste 33 min
-  - **obstacle : La porte du Roi est fermée (5 points) : il faut la forcer ou escalader**
-- **Archers (2)** (archers) à baraques-gue — 300 hommes, moral 6
-  - trajet : baraques-gue → porte-roi — 516 m, environ 27 min ; ARRIVE ce tour, il lui reste 33 min
-  - **obstacle : La porte du Roi est fermée (5 points) : il faut la forcer ou escalader**
-- **Archers (1)** (archers) à baraques-gue — 300 hommes, moral 6
-  - trajet : baraques-gue → porte-roi — 516 m, environ 27 min ; ARRIVE ce tour, il lui reste 33 min
-  - **obstacle : La porte du Roi est fermée (5 points) : il faut la forcer ou escalader**
-- **Hommes d'armes (3)** (hommes-d-armes) à baraques-gue — 400 hommes, moral 7
-  - trajet : baraques-gue → porte-roi — 516 m, environ 27 min ; ARRIVE ce tour, il lui reste 33 min
-  - **obstacle : La porte du Roi est fermée (5 points) : il faut la forcer ou escalader**
-- **Trébuchet** (trebuchet) à baraques-gue — 30 hommes, moral 6
-  - trajet : baraques-gue → porte-roi — 516 m, environ 77 min ; N'ARRIVE PAS ce tour (il lui manque 17 min)
-  - **obstacle : La porte du Roi est fermée (5 points) : il faut la forcer ou escalader**
-- **Train de bagages** (train) à baraques-gue — 60 hommes, moral 4
-  - trajet : baraques-gue → porte-roi — 516 m, environ 36 min ; ARRIVE ce tour, il lui reste 24 min
-  - **obstacle : La porte du Roi est fermée (5 points) : il faut la forcer ou escalader**
-- **Levées (1)** (levees) à baraques-gue — 450 hommes, moral 5
-  - trajet : baraques-gue → porte-roi — 516 m, environ 30 min ; ARRIVE ce tour, il lui reste 30 min
-  - **obstacle : La porte du Roi est fermée (5 points) : il faut la forcer ou escalader**
-- **Septons et prêcheurs (3)** (septons) à baraques-gue — 20 hommes, moral 6
-  - trajet : baraques-gue → porte-roi — 516 m, environ 25 min ; ARRIVE ce tour, il lui reste 35 min
-  - **obstacle : La porte du Roi est fermée (5 points) : il faut la forcer ou escalader**
-
-### Ordre 2 — n2-train-1 : Se porter à → baraques-gue (point de l'ordre : x 1480, y 470)
+### Ordre 1 — fl-hda-1, fl-hda-2, fl-hda-3, fl-marins-1, fl-marins-2, fl-arbal, fl-jures-1, fl-jures-2, fl-cj-1, fl-cj-2, fl-sapeurs, fl-train : Assaillir une porte → porte-gadoue (point de l'ordre : x 3384, y 612)
+- **ORDRE DE BATAILLE « L'assaut du port et de la Gadoue »**, chef le capitaine des Hommes d'armes : il vaut pour Hommes d'armes (1), Hommes d'armes (2), Hommes d'armes (3), Marins armés (1), Marins armés (2), Arbalétriers, Garde jurée (1), Garde jurée (2), Coupe-jarrets (1), Coupe-jarrets (2), Sapeurs (1), Train de bagages (1)
+- rôles : Hommes d'armes (1) : au bélier contre la porte murée, sous les mantelets, et ils gardent les sapeurs. Sapeurs : sapent la porte murée de la Gadoue à côté du bélier, sous les mantelets. Arbalétriers, marins armés (1) et (2) : tirent sur le parapet de la Gadoue, surtout sur les deux cents arbalétriers ennemis à l'ouest de la porte. Marins armés (2) : cent d'entre eux restent avec le train, qu'on ava
 - quand : immédiatement
-- but : J'improvise une exception : rapprocher le train à moins de 250 m des archers et des levées pour qu'ils retrouvent leurs flèches entre deux assauts, en le gardant à plus de 400 m de la porte, hors de tir.
-- condition : Si l'ennemi sort vers les baraques, se replier vers l'ouest derrière les Hommes d'armes (3).
-- **Train de bagages** (train) à baraques-gue — 60 hommes, moral 4
+- but : J'exécute l'ordre de la reine du tour 3 : la Gadoue est murée. On la bat au bélier et on la sape sous les mantelets, et le parapet est tiré sans relâche pour que Caraxès et nos carreaux y fassent baisser la tête. Pendant ce temps, les hommes d'armes (2) et (3) escaladent plus à l'ouest un pan du mur du fleuve que personne ne tient.
+- condition : Si le bélier est repoussé : il se retire, les sapeurs continuent sous les mantelets avec les hommes d'armes (1) et le tir continue. Une litière ou une personne royale qui sort : c'est la cible première, la garde jurée et les coupe-jarrets l'interceptent.
+- arrêt : Ni feu, ni pillage, ni violence aux personnes royales. Personne au boyau avant qu'un pied soit dans la ville. Si le boyau est gardé ou découvert : ne pas le forcer, tenir le Culpucier. Le train et les sapeurs ne restent jamais sans escorte. Si un dragon ennemi paraît : à couvert le long des hangars, sans rompre, près des nefs à scorpions.
+- **Hommes d'armes (1)** (hommes-d-armes) à port — 396 hommes, moral 7
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Hommes d'armes (2)** (hommes-d-armes) à port — 400 hommes, moral 7
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Hommes d'armes (3)** (hommes-d-armes) à port — 400 hommes, moral 7
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Marins armés (1)** (marins-armes) à port — 300 hommes, moral 7
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Marins armés (2)** (marins-armes) à port — 300 hommes, moral 7
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Arbalétriers** (arbaletriers) à port — 200 hommes, moral 6
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Garde jurée (1)** (garde-juree) à port — 100 hommes, moral 10
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Garde jurée (2)** (garde-juree) à port — 100 hommes, moral 10
+  - trajet : port → porte-gadoue — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Coupe-jarrets (1)** (coupe-jarrets) à port — 80 hommes, moral 6
+  - trajet : port → porte-gadoue — 586 m, environ 25 min ; ARRIVE ce tour, il lui reste 35 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Coupe-jarrets (2)** (coupe-jarrets) à port — 80 hommes, moral 6
+  - trajet : port → porte-gadoue — 586 m, environ 25 min ; ARRIVE ce tour, il lui reste 35 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Sapeurs (1)** (sapeurs) à port — 100 hommes, moral 6
+  - trajet : port → porte-gadoue — 586 m, environ 33 min ; ARRIVE ce tour, il lui reste 27 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
+- **Train de bagages (1)** (train) à port — 60 hommes, moral 4
+  - trajet : port → porte-gadoue — 586 m, environ 38 min ; ARRIVE ce tour, il lui reste 22 min
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
 
-### Ordre 3 — n2-coupe-jarrets-1, n2-coupe-jarrets-2, n2-septons-1, n2-septons-2 : Tenir → porte-vieille (point de l'ordre : x 1752, y 2784)
-- **ORDRE DE BATAILLE « Bataille 2 »**, chef le capitaine des Coupe-jarrets : il vaut pour Coupe-jarrets (1), Coupe-jarrets (2), Septons et prêcheurs (1), Septons et prêcheurs (2)
-- rôles : Coupe-jarrets (1) tient le passage de la porte, de l'intérieur, et la garde ouverte. Coupe-jarrets (2) tient le haut du rempart et les tours de la Vieille Porte, guetteurs vers la ville et vers le dehors. Septons (2) restent sous la porte, gardés, en réserve pour le prochain quartier.
+### Ordre 2 — fl-hda-2 : Assaillir un rempart → rive-nera (point de l'ordre : x 2900, y 626)
 - quand : immédiatement
-- but : J'exécute l'ordre reçu : garder la Vieille Porte ouverte jusqu'à l'entrée de la bataille 1, et couvrir les septons pendant qu'ils retournent le quartier contre les Verts.
-- condition : Si la porte est attaquée à la seconde heure, les deux troupes de coupe-jarrets montent au rempart et tiennent ; les septons reculent derrière elles.
-- arrêt : Ni feu, ni pillage, aucune violence contre les habitants. Si une force verte nettement supérieure vient sur la porte, céder le passage et tenir le haut du rempart avec les deux troupes de coupe-jarrets ; si la destruction menace, redescendre et se replier sur le bois de la Butte avec les septons.
-- **Coupe-jarrets (1)** (coupe-jarrets) à porte-vieille — 80 hommes, moral 6
-- **Coupe-jarrets (2)** (coupe-jarrets) à porte-vieille — 80 hommes, moral 6
-- **Septons et prêcheurs (1)** (septons) à porte-vieille — 20 hommes, moral 6
-- **Septons et prêcheurs (2)** (septons) à porte-vieille — 20 hommes, moral 6
+- but : J'exécute l'ordre de la reine du tour 3 : escalader avec nos échelles un pan du mur du fleuve que personne ne tient, à cinq cents pas à l'ouest de la Gadoue, loin de leurs arbalétriers et des scorpions du Donjon Rouge. Un mur vide se franchit sans combat : on y met le premier pied dans la ville.
+- condition : Ne dresser les échelles que si le pan est vide : s'il est garni d'arbalétriers ou de gens d'armes, ne pas monter, chercher plus à l'ouest jusqu'à mi-chemin de la porte du Roi, et sinon tenir hors de portée. Une fois en haut : tenir le pan, faire passer les hommes d'armes (3), la garde jurée et les coupe-jarrets. À la seconde heure, si rien n'est pris, se tenir hors de portée et ne pas perdre les échelles.
+- **Hommes d'armes (2)** (hommes-d-armes) à port — 400 hommes, moral 7
+  - trajet : port → porte-gadoue → culpucier → rive-nera — 2196 m, environ 68 min ; N'ARRIVE PAS ce tour (il lui manque 8 min)
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
 
-### Ordre 4 — n2-septons-1 : Faire une proclamation → porte-vieille (point de l'ordre : x 1812, y 2628)
+### Ordre 3 — fl-hda-3 : Assaillir un rempart → rive-nera (point de l'ordre : x 2900, y 626)
 - quand : immédiatement
-- but : J'exécute l'ordre reçu : prêcher au carrefour des Tavernes-Basses pour tourner la colère du quartier de la Vieille Porte contre les Verts, sans violence ni désordre.
-- condition : Si des troupes vertes approchent, cesser et se retirer sous la porte, derrière les coupe-jarrets.
-- **Septons et prêcheurs (1)** (septons) à porte-vieille — 20 hommes, moral 6
+- but : J'exécute l'ordre de la reine du tour 3 : escalader avec les hommes d'armes (2) le même pan vide du mur du fleuve, à l'ouest de la Gadoue, pour mettre un pied dans la ville et ouvrir le passage à la garde jurée et aux coupe-jarrets.
+- condition : Ne monter que si le pan est vide. Si les (2) tiennent déjà le haut du mur : passer derrière eux et descendre dans la ville, puis marcher vers la porte de la Gadoue pour la dégager par l'intérieur. Si le pan est garni : ne pas monter et se tenir hors de portée avec les (2), échelles gardées.
+- **Hommes d'armes (3)** (hommes-d-armes) à port — 400 hommes, moral 7
+  - trajet : port → porte-gadoue → culpucier → rive-nera — 2196 m, environ 68 min ; N'ARRIVE PAS ce tour (il lui manque 8 min)
+  - **obstacle : La porte de la Gadoue est fermée (9 points) : il faut la forcer ou escalader**
 
-### Ordre 5 — n2-eclaireurs-1, n2-eclaireurs-2 : Se porter à → faubourg-lion (point de l'ordre : x 650, y 1404)
-- **ORDRE DE BATAILLE « Bataille 3 »**, chef le capitaine des Éclaireurs à cheval : il vaut pour Éclaireurs à cheval (1), Éclaireurs à cheval (2)
-- rôles : Éclaireurs (1) en tête, l'œil sur la porte et les poternes du rempart ; Éclaireurs (2) à 300 m en arrière, côté campagne, prêts à couper la route à un fuyard ou à porter l'alerte. Personne ne tire sur une troupe en armes.
+### Ordre 4 — fl-amirale, fl-galeres, fl-cogues, fl-scorpions, fl-chalands : Bloquer la rade → port (point de l'ordre : x 3700, y 250)
+- **ORDRE DE BATAILLE « L'escadre »**, chef le capitaine des Nef amirale : il vaut pour Nef amirale, Galères de guerre, Cogues de transport, Nefs à scorpions, Chalands de débarquement ; DÉTACHÉES (par messager seulement) : Barques de reconnaissance
+- rôles : Les galères tiennent le port en travers, éperons en avant. La nef amirale et les cogues restent derrière elles.
 - quand : immédiatement
-- but : J'exécute la ronde des portes ordonnée par la reine : après la porte du Roi (passage fait), filer hors les murs vers la porte du Lion, en restant à plus de 400 m du rempart, pour guetter toute personne de rang qui fuirait la ville et la ramener vivante au camp de la reine.
-- condition : Mission valable jusqu'à l'aube du jour 3 sans nouvel ordre.
-- arrêt : Jamais à moins de 350 m d'un mur. Aucune attaque contre une troupe en armes, aucun mal aux personnes royales, aucun pillage des faubourgs. Si un groupe bien escorté sort : le suivre de loin et prévenir aussitôt la reine. Si de la cavalerie sort en nombre : l'éviter et prévenir la bataille 1. Si un dragon descend : se disperser à couvert.
-- **Éclaireurs à cheval (1)** (eclaireurs) à faubourg-lion — 60 hommes, moral 6
-- **Éclaireurs à cheval (2)** (eclaireurs) à faubourg-lion — 60 hommes, moral 6
+- but : J'exécute l'ordre que la reine m'a donné de vive voix : je garde la Néra et la baie fermées, rien ne sort de Port-Réal par l'eau.
+- condition : Seconde heure : on tient les mêmes places.
+- arrêt : Aucun feu sur les quais ni sur la ville. Toute la flotte reste hors de portée de la batterie du Donjon Rouge (vers 3523,1067) et des tours. Si un dragon ennemi attaque, les scorpions se groupent sur lui et le reste s'écarte vers l'aval.
+- **Nef amirale** (nef-amirale) à port — moral 8
+- **Galères de guerre** (galeres) à port — moral 7
+- **Cogues de transport** (cogues) à port — moral 5
+- **Nefs à scorpions** (nefs-a-scorpions) à port — moral 7
+- **Chalands de débarquement** (chalands) à port — moral 5
+
+### Ordre 5 — fl-scorpions : Tenir → port (point de l'ordre : x 3600, y 300)
+- quand : immédiatement
+- but : J'exécute l'ordre de la reine. Les deux nefs à scorpions mouillent groupées à moins de 200 m du quai d'amont, où elle est posée, pour la couvrir, elle et l'assaut, contre un dragon.
+- condition : Elles tirent sur tout dragon ennemi qui passe à 350 m. Elles restent hors de portée des arbalétriers de la porte de la Gadoue (vers 3363,625) et de la batterie du Donjon Rouge. Seconde heure : même poste.
+- **Nefs à scorpions** (nefs-a-scorpions) à port — moral 7
+
+### Ordre 6 — fl-chalands : Placer une réserve → port (point de l'ordre : x 3650, y 230)
+- quand : immédiatement
+- but : J'exécute l'ordre de la reine. Les chalands, vides, se tiennent prêts, à l'abri de tout tir, pour porter sur la berge, le long du mur du fleuve, la troupe de l'assaut dont le capitaine les demandera.
+- condition : Ils ne s'engagent qu'à la demande d'un capitaine de l'assaut, ou pour rembarquer les nôtres au quai d'amont. Ils restent hors de portée des arbalétriers et du Donjon Rouge. Seconde heure : même poste.
+- **Chalands de débarquement** (chalands) à port — moral 5
+
+### Ordre 7 — fl-barques : Surveiller le fleuve → nera-amont (point de l'ordre : x 2950, y 200)
+- quand : immédiatement
+- but : J'exécute l'ordre de la reine. Les barques guettent la Néra en amont, et regardent depuis l'eau le mur du fleuve, pour dire quels pans sont tenus et lesquels sont vides.
+- condition : Elles restent à plus de 300 m de tout tir du mur. Si on leur tire dessus, elles reculent hors de portée et continuent de regarder. Une embarcation qui fuit vers l'amont est signalée sur-le-champ aux galères. Seconde heure : même guet.
+- **Barques de reconnaissance** (barques) à nera-amont — moral 6
+
+### Ordre 8 — n-archers : Se porter à → faubourg-royal (point de l'ordre : x 3144, y 3420)
+- quand : immédiatement
+- but : J'improvise sur ce que j'ai vu : le rempart de la porte des Dragons est bien tenu (quatre cents piquiers, trois cents archers, cent soixante maçons). Mes archers, à deux cents pas d'archers postés sur un mur, paieraient l'échange au double. Ils reculent à quatre cents pas, hors de portée, et restent en vue pour que la garnison se sache menacée.
+- condition : Si une sortie vient : tirer sur elle quand elle sort de portée du mur, puis reculer derrière les piquiers. Si un dragon : à couvert dans les maisons du faubourg.
+- **Archers** (archers) à faubourg-royal — 300 hommes, moral 6
+
+### Ordre 9 — n-piques : Se porter à → faubourg-royal (point de l'ordre : x 3144, y 3370)
+- quand : immédiatement
+- but : J'improvise : la sape est remise, le mur est trop bien tenu. Les piquiers reculent à trois cent soixante pas de la porte des Dragons, hors du tir des archers du rempart, et se rangent en travers de la route en tête de la colonne, piques devant, pour recevoir toute sortie.
+- condition : Si une sortie vient : la recevoir sur les piques, reculer pas à pas sur les archers, chevaliers sur son flanc, sans poursuivre sous le mur. Si un dragon : à couvert dans les maisons, sans rompre.
+- **Piquiers** (piquiers) à faubourg-royal — 400 hommes, moral 7
+
+### Ordre 10 — n-sapeurs : Tenir → plaine-nord (point de l'ordre : x 3056, y 3419)
+- quand : immédiatement
+- but : J'improvise : pas de sape à la porte des Dragons, la lettre de la reine ne la veut que sur un mur mal tenu, et celui-ci a trois cents archers. Les sapeurs restent à couvert au faubourg royal, prêts pour le signal ; on ne jette pas cent hommes rares sous les flèches pour rien.
+- condition : Au signal seulement, ou si le rempart se vide : ils iront saper la porte sous les mantelets des hommes d'armes. Si une sortie : reculer sur le train.
+- **Sapeurs (2)** (sapeurs) à plaine-nord — 100 hommes, moral 6
+
+### Ordre 11 — n-eclaireurs : Surveiller une route → plaine-nord (point de l'ordre : x 2450, y 3500)
+- quand : immédiatement
+- but : J'exécute : la reine veut la route du nord gardée et le rempart nord compté chaque heure. Les éclaireurs se tiennent entre la porte des Dragons et la Vieille Porte, hors de portée du mur, guettent toute sortie, convoi, cavalier ou litière, et comptent ce qui garnit la Vieille Porte.
+- condition : Un cavalier seul qui sort : le prendre. Une litière ou une personne royale : donner l'alerte aux chevaliers sur-le-champ et la suivre. Une sortie en force : se replier sur les levées ou sur le gros et donner l'alerte.
+- **Éclaireurs à cheval (1)** (eclaireurs) à plaine-nord — 60 hommes, moral 6
+
+### Ordre 12 — o-chevaliers-1 : Couper une route → faubourg-rose (point de l'ordre : x 650, y 1950)
+- quand : immédiatement
+- but : J'exécute l'ordre reçu : on reste en selle devant la porte des Dieux, hors de portée du mur, et on fond sur toute litière, tout convoi ou cavalier qui en sort pour prendre les personnes vivantes. Gardez l'œil sur des scorpions mobiles qui pourraient paraître sur ce rempart.
+- condition : Scorpions ou arbalétriers vus sur le rempart des Dieux à portée : reculer à 500 m. Sortie en force d'infanterie : reculer en ordre vers le camp, harceler, ne pas se laisser accrocher. Dragon : se disperser. Aucun pillage.
+- **Chevaliers et lances (2)** (chevaliers) à faubourg-rose — 200 hommes, moral 8
 
 ## Les capitaines des Verts (verts)
 Celui qui ordonne se trouve à : lieu inconnu (à toi de dire).
 
-### Ordre 1 — fer-piques, fer-arbaletriers, fer-scorpions : Barricader une rue → porte-fer (point de l'ordre : x 4400, y 1992)
-- **ORDRE DE BATAILLE « La garde de la porte de Fer »**, chef le capitaine des Piquiers : il vaut pour Piquiers (2), Arbalétriers (3), Batterie de scorpions (3) ; DÉTACHÉES (par messager seulement) : Manteaux d'or (Guet) (2)
-- rôles : Piquiers (2) : rentrent derrière le vantail, ferment la porte et barricadent la rue côté ville, puis la tiennent (+1 à une porte). Arbalétriers (3) : restent sur le rempart au-dessus de la porte, tirent sur toute troupe cuirassée ou tout bélier qui approche, puis rechargent. Scorpions (3) : restent en batterie sur la tour de la porte de Fer, guettent le ciel, et tirent sur un engin ou un bélier si
+### Ordre 1 — gad-arbaletriers : Tenir un rempart → porte-gadoue (point de l'ordre : x 3363, y 625)
+- **ORDRE DE BATAILLE « La garde de la Gadoue murée »**, chef le capitaine des Arbalétriers : il vaut pour Arbalétriers (3) ; DÉTACHÉES (par messager seulement) : Batterie de scorpions (5)
+- rôles : Arbalétriers : restent sur le parapet où ils sont, à soixante pas à l'ouest de la porte. Premier tir sur les sapeurs au pied de la porte (obs-fl-sapeurs), à chaque volée. Si une échelle se dresse à moins de cent cinquante pas, tirer sur les grimpeurs en tête d'échelle : un homme sur l'échelle ne se couvre pas. Ensuite seulement, les hommes d'armes au contact de la porte. Ne pas tirer sur les marin
 - quand : immédiatement
-- but : J'exécute l'ordre reçu au t3 : piques, arbalètes et scorpions tiennent la porte de Fer et son mur, sans jamais ouvrir ni sortir. Les piquiers, encore au pied extérieur de la porte, rentrent dans les murs et barrent la rue juste derrière le vantail.
-- arrêt : Ne jamais ouvrir la porte ni sortir des murs. Si la porte de Fer est attaquée : la tenir avec ce qu'on a, les piquiers à la barricade, les arbalètes au parapet. Seul un ordre de ser Otto change ce poste.
-- **Piquiers (2)** (piquiers) à porte-fer — 400 hommes, moral 7
-- **Arbalétriers (3)** (arbaletriers) à porte-fer — 200 hommes, moral 6
-- **Batterie de scorpions (3)** (batterie-de-scorpions) à porte-fer — 12 hommes, moral 6
+- but : J'exécute l'ordre de ser Otto : tenir le mur de la Gadoue sur le rempart même. Les sapeurs sont au pied de la porte et deux colonnes escaladent à l'est : chaque carreau sur eux est une heure de sape ou une échelle de moins.
+- arrêt : Aucune sortie, la porte reste murée. Ne pas descendre dans la rue. Seul cas : si les arbalétriers sont au corps à corps sur le parapet et vont être détruits, reculer le long du mur vers l'ouest (3250,615), toujours sur le rempart.
+- **Arbalétriers (3)** (arbaletriers) à porte-gadoue — 188 hommes, moral 6
 
-### Ordre 2 — fer-guet : Tenir un rempart → porte-roi (point de l'ordre : x 1908, y 654)
+### Ordre 2 — gad-scorpions : Déplacer les engins → porte-gadoue (point de l'ordre : x 3250, y 615)
 - quand : immédiatement
-- but : J'exécute l'ordre reçu au t3 : le Guet fait demi-tour et retourne à la porte du Roi, où il tient le rempart et la porte aux côtés de la milice de la porte des Dragons et de la batterie de la Gadoue, face à l'armée et au trébuchet des baraques du gué.
-- condition : Si le trébuchet bat la porte : se tenir au mur, à couvert dans les tours et derrière le parapet, jamais dans la rue en face de la porte. Si la porte cède : tenir la rue derrière en attendant la contre-attaque des hommes d'armes. Ne quitter la porte du Roi que sur ordre de ser Otto ; ne jamais ouvrir ni sortir.
-- **Manteaux d'or (Guet) (2)** (manteaux-d-or) à porte-roi — 300 hommes, moral 6
+- but : J'exécute l'ordre de ser Otto, qui n'a pas encore été suivi : la batterie quitte le marché aux chevaux et vient sur le mur de la Gadoue, à l'ouest de la porte. Syrax est posée au port : un dragon posé à portée de scorpions est une cible qu'on ne retrouve pas deux fois.
+- condition : Marcher par l'intérieur de la ville, jamais par le dehors. Une fois sur le mur : en batterie, d'abord tout dragon à portée (Syrax), sinon les sapeurs à la porte, sinon les chalands et les galères à quai. Si le mur de la Gadoue est pris à l'arrivée, s'arrêter au coin des Fours (3302,949), près de la réserve, et y guetter le ciel.
+- **Batterie de scorpions (5)** (batterie-de-scorpions) à culpucier — 12 hommes, moral 6
+  - trajet : culpucier → porte-gadoue — 651 m, environ 16 min ; ARRIVE ce tour, il lui reste 44 min
 
-### Ordre 3 — gadoue-piques, gadoue-guet, gadoue-arbaletriers, gadoue-macons : Tenir un rempart → porte-gadoue (point de l'ordre : x 3384, y 612)
-- **ORDRE DE BATAILLE « La garde de la porte de la Gadoue »**, chef le capitaine des Piquiers : il vaut pour Piquiers (1), Manteaux d'or (Guet) (1), Arbalétriers (2), Maçons et charpentiers (2) ; DÉTACHÉES (par messager seulement) : Batterie de scorpions (2)
-- rôles : Piquiers : sur le rempart et à la porte même (3384,612), ils ne la quittent pour rien. Arbalétriers : sur le rempart nord, face au quai d'amont et au fleuve ; ils tirent sur toute barque ou troupe ennemie qui approche du quai ou de la porte, un tour sur deux, et retiennent le tir sur les gens du château. Guet : sur le rempart du fleuve entre la porte et le marché aux poissons (3456,900), il guette
+### Ordre 3 — fer-piques, fer-manteaux, fer-macons : Tenir un rempart → porte-fer (point de l'ordre : x 4440, y 1992)
+- **ORDRE DE BATAILLE « La garde de la porte de Fer »**, chef le capitaine des Piquiers : il vaut pour Piquiers (1), Manteaux d'or (Guet) (1), Maçons et charpentiers (2) ; DÉTACHÉES (par messager seulement) : Arbalétriers (2), Batterie de scorpions (3)
+- rôles : Piquiers (1) : à la porte de Fer et à la herse ; eux seuls gardent la porte close. Manteaux d'or (1) : sur le mur qui flanque la porte au sud. Ils guettent la rive et les rues qui viennent du port, et tirent sur toute troupe ennemie qui approche. Maçons (2) : ils achèvent la barricade de la fourche des Courtines, puis restent derrière elle en réserve, prêts à rendre ses points à la porte si elle e
 - quand : immédiatement
-- but : J'exécute l'ordre reçu au tour 2 : tenir la porte de la Gadoue et le front du fleuve sans jamais ouvrir ni sortir, surveiller la Néra en amont et en aval, et tenir le quai d'amont calme et sous nos carreaux pour l'embarquement de nuit.
-- arrêt : Ne jamais ouvrir la porte vers l'extérieur ni sortir des murs ; ne pas dégarnir la porte pour une alerte ailleurs. Repli sur la barricade (3390,700) seulement si la porte cède.
-- **Piquiers (1)** (piquiers) à porte-gadoue — 400 hommes, moral 7
-- **Manteaux d'or (Guet) (1)** (manteaux-d-or) à porte-gadoue — 300 hommes, moral 6
-- **Arbalétriers (2)** (arbaletriers) à porte-gadoue — 200 hommes, moral 6
-- **Maçons et charpentiers (2)** (macons) à porte-gadoue — 150 hommes, moral 5
+- but : J'exécute l'ordre de mon père la Main reçu au tour 1. Nous tenons la porte de Fer et le mur qui la flanque, sur le rempart même. La flotte ennemie a quitté les quais et se tient au large du port : nous guettons la rive et les quais du levant, pour voir où elle jettera ses chalands.
+- condition : Si des chalands débarquent ou si une colonne ennemie arrive sur nous : les manteaux d'or tirent sur les hommes à terre avant qu'ils se forment, les piquiers restent à la porte. Si un dragon frappe : tous à couvert derrière le parapet et la barricade, sans quitter le mur. Si l'on vient parler d'ouvrir la porte contre de l'or : on saisit l'homme et on l'envoie à ser Otto.
+- arrêt : La porte ne s'ouvre à personne, pas même aux nôtres, sans ordre de la main de ser Otto. Aucune sortie.
+- **Piquiers (1)** (piquiers) à porte-fer — 400 hommes, moral 7
+- **Manteaux d'or (Guet) (1)** (manteaux-d-or) à porte-fer — 300 hommes, moral 6
+- **Maçons et charpentiers (2)** (macons) à porte-fer — 150 hommes, moral 5
 
-### Ordre 4 — dragons-guet, dragons-scorpions, dragons-macons : Tenir un rempart → porte-dragons (point de l'ordre : x 3144, y 3012)
-- **ORDRE DE BATAILLE « La garde de la porte des Dragons »**, chef le capitaine des Manteaux d'or (Guet) : il vaut pour Manteaux d'or (Guet) (3), Batterie de scorpions (4), Maçons et charpentiers (3) ; DÉTACHÉES (par messager seulement) : Milice urbaine (1)
-- rôles : Le Guet (3) tient le rempart de part et d'autre de la porte, au contact du mur. Les scorpions (4) restent sur la tour de la porte des Dragons et guettent le ciel. Les maçons (3) finissent et entretiennent la barricade du Dragon-Tombé, puis restent au pied de la porte, prêts à la réparer dès qu'elle est battue. La milice (1) ne bouge pas : elle garde le rempart de la porte du Roi.
+### Ordre 4 — dra-archers : Tirer sur une troupe → porte-dragons (point de l'ordre : x 3110, y 3000)
 - quand : immédiatement
-- but : J'improvise, faute d'ordre d'Otto : tenir le mur et la porte des Dragons pour qu'aucune troupe ne la franchisse, et garder le ciel au-dessus d'elle.
-- arrêt : Si la porte est enfoncée ou si le Guet perd un homme sur trois : repli en ordre sur la barricade du Dragon-Tombé (3084, 2916), les maçons en premier, les scorpions abandonnent leurs engins seulement s'ils vont être pris.
-- **Manteaux d'or (Guet) (3)** (manteaux-d-or) à porte-dragons — 300 hommes, moral 6
-- **Batterie de scorpions (4)** (batterie-de-scorpions) à porte-dragons — 8 hommes, moral 6
+- but : J'exécute l'ordre de Ser Otto, et j'improvise sur la cible : les piquiers ennemis sont montés à cent quarante pas de la porte, à portée de nos arcs. Il serait sage de les saigner avant qu'ils n'arrivent au pied de la porte, qu'ils viennent sans doute couvrir. Le tir reste depuis le rempart.
+- condition : Si des sapeurs, un bélier ou des porteurs d'échelles entrent à portée, le tir passe sur eux, quoi qu'il arrive. Si les piquiers ennemis reculent hors de portée, on cesse et on garde les flèches. Si les archers ennemis nous prennent sous leur tir, on reste à couvert des créneaux entre deux volées, sans quitter le mur. S'il ne reste que quatre volées, on ne tire plus que sur sapeurs, bélier et échelles. Si la porte cède, on se retire derrière la barricade du Dragon-Tombé.
+- **Archers** (archers) à porte-dragons — 300 hommes, moral 6
+
+### Ordre 5 — dra-macons : Barricader une rue → porte-dragons (point de l'ordre : x 3084, y 2916)
+- quand : immédiatement
+- but : J'exécute l'ordre de Ser Otto, que je n'ai pas encore vu suivi : les maçons sont toujours sur le mur. Ils en descendent maintenant et dressent la barricade en travers de la rue, au carrefour du Dragon-Tombé, derrière la porte. Je crains qu'il ne soit bientôt trop tard pour la bâtir à loisir.
+- condition : Barricade faite : ils se postent au pied de la porte, côté ville, pour la réparer dès qu'on la bat ou qu'on la sape. Si la porte cède, ils se retirent derrière la barricade et ne combattent pas.
 - **Maçons et charpentiers (3)** (macons) à porte-dragons — 150 hommes, moral 5
 
-### Ordre 5 — dr-garde-a, dr-garde-b, dr-juree, dr-garde-royale-1, dr-garde-royale-2, dr-arbaletriers, dr-scorpions, dr-macons : Tenir un rempart → donjon-rouge (point de l'ordre : x 3734, y 1241)
-- **ORDRE DE BATAILLE « La garnison du Donjon Rouge »**, chef le capitaine des Garde de maison : il vaut pour Garde de maison (1), Garde de maison (2), Garde jurée, Garde Royale et escorte (1), Garde Royale et escorte (2), Arbalétriers (1), Batterie de scorpions (1), Maçons et charpentiers (1) ; DÉTACHÉES (par messager seulement) : Chasseurs de dragons
-- rôles : Garde de maison (1) : la Voûte de la barbacane, la Herse et la Tour côté barbacane, et ne quitte pas l'entrée. Arbalétriers : la moitié sur la Courtine sud, l'autre moitié sur le Premier bout de mur et le Second bout de parapet ; ils tirent puis rechargent, et seulement sur des troupes qui montent au mur. Batterie de scorpions : sur la Tour du sud-est, elle guette le ciel au-dessus des cours. Gard
+### Ordre 6 — dj-jures-2 : Tenir un rempart → port (point de l'ordre : x 3465, y 615)
 - quand : immédiatement
-- but : J'exécute l'ordre reçu au t3 : tenir le Donjon Rouge, où sont le roi, la famille et le trésor, en garnissant les postes nommés au lieu de rester massés à la Voûte. Les ordres directs de cette feuille (Garde de maison (2), Garde Royale, maçons) priment sur cet ordre de bataille.
-- condition : Si un dragon ennemi survole le château : tous à couvert sous la pierre, seule la batterie tire, personne ne court. Si des ennemis sortent du boyau ou d'une cave : la troupe la plus proche les enferme et les chasse, puis les maçons murent, avant tout le reste.
-- arrêt : Personne ne sort combattre en ville ni hors des murs. On ne lève ni la herse ni le pont pour un héraut, un rendu ou une foule sans l'ordre de ser Otto.
+- but : J'exécute l'ordre dit de vive voix par ser Otto au tour 4. La Garde jurée (2) quitte le Second bout de parapet pour le mur de la Gadoue, à l'est de la porte murée, au plus près des échelles où montent quelque 700 hommes d'armes. Elle épaule les arbalétriers qui y tiennent seuls et rejette du parapet quiconque y prend pied. Elle tient ce mur jusqu'à ce que les hommes d'armes de la réserve soient en place au coin des Fours, puis elle rentre au Second bout de parapet.
+- condition : Si l'ennemi a déjà pris pied sur le mur à son arrivée, elle le rejette du parapet et tient l'escalier, sans descendre dans les rues du port ni sortir hors des murs. Si le château est assailli, ou si l'ennemi tourne vers la Courtine sud ou le quai sous le château, elle rentre aussitôt au Second bout de parapet. Si un dragon vient sur elle, elle se met à couvert sous la pierre du mur.
+- **Garde jurée (2)** (garde-juree) à porte-gadoue — 100 hommes, moral 10
+  - trajet : porte-gadoue → port — 586 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
+
+### Ordre 7 — dj-garde, dj-jures-1, dj-jures-2, dj-garde-royale, dj-arbaletriers, dj-scorpions-1, dj-scorpions-2, dj-seaux, dj-macons : Tenir → marche-poissons (point de l'ordre : x 3523, y 1067)
+- **ORDRE DE BATAILLE « La garnison du Donjon Rouge »**, chef le capitaine des Garde de maison : il vaut pour Garde de maison (1), Garde jurée (1), Garde jurée (2), Garde Royale et escorte, Arbalétriers (1), Batterie de scorpions (1), Batterie de scorpions (2), Compagnie du guet et des seaux, Maçons et charpentiers (1)
+- rôles : Courtine sud : 50 de la Garde de maison et 100 des Arbalétriers (1), avec la batterie (2), qui guette Syrax. Tour du sud-est : 100 arbalétriers et les seaux. Poterne de l'ouest : 100 de la Garde de maison. Escalier du boyau : 50 de la Garde de maison et 50 maçons, nuit et jour. Les 100 autres maçons achèvent la barricade derrière la Voûte. Garde jurée (1) : 90 à la Seconde porte, 10 au passage dér
+- quand : immédiatement
+- but : J'exécute l'ordre de ser Otto du tour 4 : à part la Garde jurée (2), envoyée au mur de la Gadoue, chacun tient son poste. Le roi, les enfants et le trésor d'abord.
+- condition : Si un dragon vient : tous à couvert sous la pierre, les batteries seules tirent, les seaux éteignent.
+- arrêt : Ni la Garde Royale ni la Garde jurée (1) ne quittent Maegor et la Seconde porte. Aucune sortie hors des murs de la ville. On ne dégarnit jamais le mur du boyau ni le Pont-levis de Maegor.
 - **Garde de maison (1)** (garde-de-maison) à donjon-rouge — 200 hommes, moral 8
-- **Garde de maison (2)** (garde-de-maison) à donjon-rouge — 200 hommes, moral 8
-- **Garde jurée** (garde-juree) à donjon-rouge — 100 hommes, moral 10
-- **Garde Royale et escorte (1)** (garde-royale) à donjon-rouge — 30 hommes, moral 10
-- **Garde Royale et escorte (2)** (garde-royale) à donjon-rouge — 30 hommes, moral 10
+  - trajet : donjon-rouge → marche-poissons — 842 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
+- **Garde jurée (1)** (garde-juree) à donjon-rouge — 100 hommes, moral 10
+  - trajet : donjon-rouge → marche-poissons — 842 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
+- **Garde jurée (2)** (garde-juree) à porte-gadoue — 100 hommes, moral 10
+  - trajet : porte-gadoue → marche-poissons — 683 m, environ 16 min ; ARRIVE ce tour, il lui reste 44 min
+- **Garde Royale et escorte** (garde-royale) à donjon-rouge — 30 hommes, moral 10
+  - trajet : donjon-rouge → marche-poissons — 842 m, environ 17 min ; ARRIVE ce tour, il lui reste 43 min
 - **Arbalétriers (1)** (arbaletriers) à donjon-rouge — 200 hommes, moral 6
-- **Batterie de scorpions (1)** (batterie-de-scorpions) à donjon-rouge — 20 hommes, moral 6
+  - trajet : donjon-rouge → marche-poissons — 842 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
+- **Batterie de scorpions (1)** (batterie-de-scorpions) à donjon-rouge — 24 hommes, moral 6
+  - trajet : donjon-rouge → marche-poissons — 842 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
+- **Batterie de scorpions (2)** (batterie-de-scorpions) à donjon-rouge — 16 hommes, moral 6
+  - trajet : donjon-rouge → marche-poissons — 842 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
+- **Compagnie du guet et des seaux** (guet-et-seaux) à donjon-rouge — 200 hommes, moral 5
+  - trajet : donjon-rouge → marche-poissons — 842 m, environ 14 min ; ARRIVE ce tour, il lui reste 46 min
 - **Maçons et charpentiers (1)** (macons) à donjon-rouge — 150 hommes, moral 5
+  - trajet : donjon-rouge → marche-poissons — 842 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
 
-### Ordre 6 — dr-garde-b : Renforcer un poste → donjon-rouge (point de l'ordre : x 3456, y 1293)
+### Ordre 8 — res-hommes-1 : Placer une réserve → marche-poissons (point de l'ordre : x 3302, y 949)
 - quand : immédiatement
-- but : J'exécute l'ordre reçu (garder Ses caves et l'Escalier des caves en permanence, par des hommes sûrs). La troupe est une garde fixe sous la tour de la Main : elle ne quitte pas ce poste, même si l'on se bat au mur.
-- condition : Elle tient Ses caves et met un poste à l'Escalier des caves. Si des ennemis débouchent : elle les y enferme, puis elle les chasse et fait prévenir les maçons pour murer. Elle ne quitte ce poste que sur un ordre de ser Otto ou du capitaine.
-- **Garde de maison (2)** (garde-de-maison) à donjon-rouge — 200 hommes, moral 8
+- but : J'exécute l'ordre d'Otto du t3. Les hommes d'armes du capitaine de renom quittent la porte du Lion pour le coin des Fours, derrière la Gadoue murée, à couvert sous les toits. Ils soutiennent les 200 arbalétriers du mur et rejettent quiconque y monte ou y fait brèche.
+- condition : Si la Gadoue fait brèche : contre-attaquer la tête dans la brèche et barricader la rue derrière. Si l'ennemi tourne le long du fleuve vers la porte du Roi, le suivre par l'intérieur et tenir le mur avec les Manteaux d'or. Ne pas sortir des murs. Si la contre-attaque échoue à la première heure, tenir la barricade derrière la brèche à la seconde. Sous un dragon, dans les maisons.
+- **Hommes d'armes (1)** (hommes-d-armes) à casernes — 400 hommes, moral 7
+  - trajet : casernes → crochet → marche-poissons — 1581 m, environ 38 min ; ARRIVE ce tour, il lui reste 22 min
 
-### Ordre 7 — dr-garde-royale-1 : Renforcer un poste → marche-poissons (point de l'ordre : x 3456, y 1147)
+### Ordre 9 — res-garde : Placer une réserve → marche-chevaux (point de l'ordre : x 1350, y 1700)
 - quand : immédiatement
-- but : J'exécute l'ordre reçu : la Garde Royale ne quitte pas la personne du roi. Elle se tient dans Maegor auprès du roi et de la reine.
-- condition : Si la garde du pont de Maegor ou de ses abords est menacée, elle tient le Pont-levis de Maegor et ne s'en éloigne pas.
-- **Garde Royale et escorte (1)** (garde-royale) à donjon-rouge — 30 hommes, moral 10
-  - trajet : donjon-rouge → marche-poissons — 842 m, environ 17 min ; ARRIVE ce tour, il lui reste 43 min
-
-### Ordre 8 — dr-garde-royale-2 : Renforcer un poste → marche-poissons (point de l'ordre : x 3456, y 1147)
-- quand : immédiatement
-- but : J'exécute l'ordre reçu au t3 : deux chevaliers de cette escorte se tiennent prêts dans Maegor, dès maintenant, à escorter de nuit le prince et la princesse jusqu'au quai d'amont quand ser Otto les fera partir ; les autres restent auprès des enfants.
-- condition : Ils ne sortent du château avec les enfants que sur l'ordre de ser Otto. Ils ne vont jamais au mur.
-- **Garde Royale et escorte (2)** (garde-royale) à donjon-rouge — 30 hommes, moral 10
-  - trajet : donjon-rouge → marche-poissons — 842 m, environ 17 min ; ARRIVE ce tour, il lui reste 43 min
-
-### Ordre 9 — dr-macons : Barricader une rue → donjon-rouge (point de l'ordre : x 3587, y 1194)
-- quand : dès que Le boyau est muré
-- but : J'exécute l'ordre reçu au t3 : murer Le boyau à l'Escalier du boyau d'abord, ensuite seulement la barricade devant la Seconde porte. Après celle-ci, ils dressent la barricade dans Les cours derrière la Voûte.
-- condition : Si Le boyau n'est pas encore muré, ils l'achèvent avant de bouger. Si des ennemis sortent d'un passage, ils vont murer ce débouché avant toute autre chose, à couvert de la troupe de garde.
-- **Maçons et charpentiers (1)** (macons) à donjon-rouge — 150 hommes, moral 5
-
-### Ordre 10 — reserve-hommes-d-armes, reserve-scorpions : Placer une réserve → porte-roi (point de l'ordre : x 2043, y 769)
-- **ORDRE DE BATAILLE « La réserve de la grande place »**, chef le capitaine des Hommes d'armes : il vaut pour Hommes d'armes, Batterie de scorpions mobile ; DÉTACHÉES (par messager seulement) : Compagnie du guet et des seaux, Milice urbaine (2)
-- rôles : Hommes d'armes : réserve à la fourche du Pain, en ordre, hors de la vue du dehors et sous les toits. Ils ne montent pas au mur et ne sortent pas. La batterie mobile suit son ordre propre (rempart de la porte du Roi).
-- quand : immédiatement
-- but : J'exécute l'ordre reçu au tour 4 : les hommes d'armes se postent en réserve à la fourche du Pain, derrière la porte du Roi, prêts à contre-attaquer si elle cède ou est battue en brèche, puis à barricader la rue derrière.
-- arrêt : Ne jamais sortir des murs, même contre le trébuchet. Ne pas monter au rempart. Si un dragon les brûle à découvert : se mettre à couvert sous les toits ou contre le mur.
-- **Hommes d'armes** (hommes-d-armes) à porte-roi — 400 hommes, moral 7
-- **Batterie de scorpions mobile** (scorpions-mobiles) à visenya — 8 hommes, moral 6
-  - trajet : visenya → porte-roi — 725 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
-
-### Ordre 11 — reserve-scorpions : Déplacer les engins → porte-roi (point de l'ordre : x 1908, y 670)
-- quand : immédiatement
-- but : J'exécute l'ordre reçu au tour 4 : la batterie monte sur le rempart à la porte du Roi (tours de la porte du Roi), à moins de 350 m du trébuchet ennemi des baraques du gué, puis tire sur lui pour le briser avant qu'il batte la porte.
-- condition : Une fois en place sur le rempart : tirer sur le trébuchet chaque heure tant qu'il est à portée (tirer sur une colonne, cible : le trébuchet). Si un dragon vient sur la batterie : tirer sur lui s'il est à portée, sinon servants à couvert contre le mur. Ne jamais sortir des murs.
-- **Batterie de scorpions mobile** (scorpions-mobiles) à visenya — 8 hommes, moral 6
-  - trajet : visenya → porte-roi — 725 m, environ 29 min ; ARRIVE ce tour, il lui reste 31 min
-
-### Ordre 12 — reserve-seaux : Reconnaître → porte-vieille (point de l'ordre : x 1752, y 2770)
-- quand : immédiatement
-- but : J'exécute l'ordre reçu au tour 4 : une patrouille du guet va voir, côté ville, si le mur de la Vieille Porte est attaqué ou dégarni, puis rentre à la grande place. Les seaux et non la milice, pour ne pas dégarnir le rempart des Dieux.
-- condition : Rester dans les murs. Si un feu prend en ville en chemin ou à la grande place : abandonner la reconnaissance et y courir éteindre le feu. Si l'ennemi est au mur ou dans la porte : ne pas combattre, se replier vers la grande place et le faire savoir.
-- **Compagnie du guet et des seaux** (guet-et-seaux) à grande-place — 200 hommes, moral 5
-  - trajet : grande-place → porte-vieille — 1156 m, environ 20 min ; ARRIVE ce tour, il lui reste 40 min
+- but : J'exécute l'ordre d'Otto, à ma façon : restée seule au couchant avec la batterie, la garde de maison se met entre les deux portes, à couvert au marché aux chevaux. De là, elle tient dans l'heure celle des deux que les chevaliers attaqueraient.
+- condition : Si les chevaliers attaquent la porte du Lion ou celle des Dieux, y courir et tenir la barricade derrière la porte. Ne pas sortir des murs. Sous un dragon, dans les maisons, pas en masse sur la place.
+- **Garde de maison (2)** (garde-de-maison) à marche-chevaux — 200 hommes, moral 8
 
 ## Rencontres probables
 
-### porte-vieille
-- noirs : Coupe-jarrets (1) (80) ; Coupe-jarrets (2) (80) ; Septons et prêcheurs (1) (20) ; Septons et prêcheurs (2) (20)
-- verts : Compagnie du guet et des seaux (200) arrivant par rue
-- passage « rue » : 140 engagés par camp et par tour → `node outils/resoudre.mjs combat --attaquants … --defenseurs … --passage rue --secteur porte-vieille`
-- secteur : feu 0, colère 1 contre les verts
+### port
+- noirs : Syrax ; Nef amirale ; Galères de guerre ; Cogues de transport ; Nefs à scorpions ; Chalands de débarquement ; Hommes d'armes (1) (396) ; Hommes d'armes (2) (400) ; Hommes d'armes (3) (400) ; Marins armés (1) (300) ; Marins armés (2) (300) ; Arbalétriers (200) ; Garde jurée (1) (100) ; Garde jurée (2) (100) ; Coupe-jarrets (1) (80) ; Coupe-jarrets (2) (80) ; Sapeurs (1) (100) ; Train de bagages (1) (60)
+- verts : Garde jurée (2) (100) arrivant par porte
+- passage « porte » : 120 engagés par camp et par tour → `node outils/resoudre.mjs combat --attaquants … --defenseurs … --passage porte --secteur port`
 
 ## Cavaliers des noirs
-Le souverain (rhaenyra) est à baraques-gue ; 4 cavalier(s) à sa main au début du tour, 3 après les départs. Ses commandants ne savent que ce que leur bataille voit ; lui ne sait d'une bataille que le dernier rapport arrivé (`node outils/vues.mjs` s'en charge).
-Aucun ordre parti aux tours précédents n'arrive ce tour.
+Le souverain (rhaenyra) est à port ; 6 cavalier(s) à sa main au début du tour, 3 après les départs. Ses commandants ne savent que ce que leur bataille voit ; lui ne sait d'une bataille que le dernier rapport arrivé (`node outils/vues.mjs` s'en charge).
+**ORDRES ARRIVÉS PAR CAVALIER CE TOUR — à appliquer comme des ordres de ce tour, ils priment sur ceux du commandant :**
+- parti au tour 3, pour la bataille rhaenyra-l-assaut-du-port-et-de-la-gadoue : MESSAGE AU COMMANDANT — MISSION : La Gadoue est murée : ne vous y usez pas seuls. Cette heure, battez-la au bélier sous les mantelets, arbalétriers et marins tirant sur le parapet ; Caraxès viendra y faire baisser la tête aux arbalétriers, sans flamme. En même temps, cherchez sur le mur du fleuve, entre la Gadoue et la porte du Roi, un pan que personne ne tient, et escaladez-le avec les échelles des hommes d'armes (2) et (3) : un mur vide se franchit sans combat. Dès qu'un pied est dans la ville, la garde jurée et les coupe-jarrets passent derrière, traversent le Culpucier jusqu'au boyau (3358, 1137) et vont droit à Maegor prendre vivants le roi et sa famille, par cinquantaines, sans attendre. Le reste tient le pan pris, dégage la Gadoue par l'intérieur et occupe en ordre le Culpucier et le marché aux poissons. Je me pose au port, derrière vous. — LIMITE : À AUCUN PRIX : ni feu, ni pillage, ni violence aux personnes royales : la ville et la famille vivantes valent la couronne. Pas d'échelles contre un pan garni d'arbalétriers ou à moins de 350 m des scorpions du Donjon Rouge : des échelles perdues ne reviennent pas. Le train et les sapeurs jamais sans escorte. Le boyau seulement une fois un pied dans la ville. — DEVANT L'IMPRÉVU : Si le bélier est repoussé : sapeurs à la porte sous les mantelets, tir continu sur le parapet. Si tout le mur du fleuve est garni : tenez le quai hors de portée, sapez, et dites-moi où il est le plus mince. Si le boyau est gardé ou découvert : ne le forcez pas, tenez le Culpucier et prévenez-moi. Si un dragon ennemi paraît : à couvert le long des hangars, sans rompre, près des nefs à scorpions. Une litière ou une personne royale qui sort : c'est la cible première. — COMPTE RENDU ATTENDU : À la fin de cette heure : état de la porte, pans du mur tenus ou vides, où sont les échelles, pertes, et si quelqu'un est dans la ville ou au boyau. — (MESSAGE : à ne pas appliquer toi-même, le commandant en décidera à son prochain tour)
+- parti au tour 3, pour caraxes : Intimider sans brûler — La porte de la Gadoue — 100 m au sud-ouest de : La place des Entrepôts ; but : Passes basses SANS FLAMME sur le rempart de la Gadoue et ses arbalétriers, pour que le bélier, les sapeurs et les échelles travaillent s…
 
 ## Cavaliers des verts
-Le souverain (otto) est à donjon-rouge ; 2 cavalier(s) à sa main au début du tour, 0 après les départs. Ses commandants ne savent que ce que leur bataille voit ; lui ne sait d'une bataille que le dernier rapport arrivé (`node outils/vues.mjs` s'en charge).
+Le souverain (otto) est à donjon-rouge ; 1 cavalier(s) à sa main au début du tour, 0 après les départs. Ses commandants ne savent que ce que leur bataille voit ; lui ne sait d'une bataille que le dernier rapport arrivé (`node outils/vues.mjs` s'en charge).
 **ORDRES ARRIVÉS PAR CAVALIER CE TOUR — à appliquer comme des ordres de ce tour, ils priment sur ceux du commandant :**
-- parti au tour 3, pour la bataille otto-la-reserve-de-la-grande-place : MESSAGE AU COMMANDANT — MISSION : L'ennemi a rangé son armée et monte un trébuchet aux baraques du gué, à environ 340 m de la porte du Roi ; le montage a commencé à la tombée du jour et sera fini vers la minuit. Votre réserve porte désormais son effort sur la porte du Roi. La batterie mobile monte sur le rempart près de la porte du Roi, à moins de 350 m de l'engin, et tire sur le trébuchet pour le briser avant qu'il batte la porte. Les hommes d'armes se postent en réserve derrière la porte du Roi, vers la fourche du Pain, prêts à contre-attaquer si elle cède. La milice reste au mur de la porte des Dieux, les seaux à la grande place. Les cloches ont sonné d'abord vers la Vieille Porte : faites voir par une patrouille de la milice ou des seaux si un mur y est attaqué ou dégarni. — LIMITE : Ne pas sortir des murs, même contre le trébuchet. Ne pas engager les hommes d'armes sur le mur ni en rase campagne : ils sont la seule réserve de l'ouest. — DEVANT L'IMPRÉVU : Si la Vieille Porte ou un mur du couchant est attaqué et mal tenu : les hommes d'armes y vont d'abord, la porte du Roi a déjà du monde au mur. Si un dragon vient sur la batterie : elle tire si elle peut toucher, sinon ses servants se mettent à couvert. Si un feu prend : les seaux y vont aussitôt. — COMPTE RENDU ATTENDU : Dès que la batterie a tiré : l'état du trébuchet. Ce qu'on a trouvé à la Vieille Porte. Puis à chaque attaque. — (MESSAGE : à ne pas appliquer toi-même, le commandant en décidera à son prochain tour)
+- parti au tour 3, pour la bataille otto-la-reserve-de-la-rue-de-fer : MESSAGE AU COMMANDANT — MISSION : Une armée de 2 300 hommes, avec des sapeurs, a débarqué au port devant la Gadoue murée, que ne tiennent que 200 arbalétriers. Portez les hommes d'armes (1), ceux du capitaine de renom, de la porte du Lion au coin des Fours, derrière la Gadoue, à couvert sous les toits, dans l'heure. Ils soutiennent le mur de la Gadoue, et rejettent quiconque monterait ou ferait brèche. La garde de maison (2) reste derrière les portes du couchant avec la batterie mobile. Les hommes d'armes (2) restent au Puits-des-Dragons pour la porte des Dragons. Le train reste rue de Fer. — LIMITE : Ne sortez pas des murs. Gardez toujours une troupe en main au couchant. Le train ne s'approche ni de la Gadoue ni d'une porte menacée. — DEVANT L'IMPRÉVU : Si la Gadoue fait brèche : contre-attaquez la tête dans la brèche et faites barricader la rue derrière. Si l'ennemi tourne le long du fleuve vers la porte du Roi : suivez-le par l'intérieur et tenez le mur avec les Manteaux d'or qui y sont. Si les chevaliers du couchant attaquent une porte : la garde de maison y tient la barricade. — COMPTE RENDU ATTENDU : Quand les hommes d'armes (1) sont en place derrière la Gadoue, et ce qu'ils voient du port. — (MESSAGE : à ne pas appliquer toi-même, le commandant en décidera à son prochain tour)
 
 ## Atouts actifs
 
 _Arbitre seul. Un atout ne se dit à l'adversaire que lorsqu'il joue : `node outils/atouts.mjs reveler <id>`. Quand il a servi : `node outils/atouts.mjs servir <id>` (ou `eteindre`)._
 
 ### Noirs (attaquant)
-- **Porte fêlée** `noirs-porte-felee` — cible : La porte du Roi — SECRET pour l'adversaire
+- **Porte fêlée** `noirs-porte-felee` — cible : La porte de la Gadoue — SECRET pour l'adversaire
   - Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.
-- **Espions dans la place** `noirs-espions-dans-la-place` — cible : Le Donjon Rouge — SECRET pour l'adversaire
-  - À chaque tour, le camp qui a l'atout apprend le poste et l'effectif exacts d'un pion adverse présent dans ce secteur, tiré au sort (outils/atouts-info.mjs le fait et l'inscrit dans la vue). Rien si le secteur est vide. L'atout s'éteint si le secteur brûle au niveau 2 ou si le contre-espionnage adverse prend les espions.
-- **Poterne oubliée** `noirs-poterne-oubliee` — cible : Rues de la poterne — SECRET pour l'adversaire
-  - Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.
-  - secret de l'arbitre — tiré au sort : passage
 
 ### Verts (defenseur)
+- **Porte murée** `verts-porte-muree` — cible : La porte de la Gadoue — connu de l'adversaire depuis le tour 2
+  - Cette porte commence à 16 points et porte `muree: true`. Elle ne s'ouvre plus : ni sortie du défenseur, ni réseau, ni porte achetée. On ne la passe qu'en la détruisant. L'attaquant le voit dès qu'une de ses troupes ou un de ses éclaireurs est à vue de la porte.
 - **Contre-espionnage** `verts-contre-espionnage` — SECRET pour l'adversaire
   - Tout jet du réseau adverse où il risque d'être découvert se fait à −2. À la mise en place, outils/atouts.mjs a jeté 1d6 en secret : sur 5 ou 6, une des intelligences achetées par l'adversaire, tirée au sort, a échoué. Son effet de départ n'a pas été appliqué et le registre la porte « déjouée » ; l'adversaire la croit en place et ne l'apprend qu'en s'en servant.
-  - secret de l'arbitre — dejouer : 1d6 → 2
-- **Vhagar rappelé** `verts-vhagar-rappele` — 1 usage(s) restant(s) — SECRET pour l'adversaire
-  - Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.
-  - secret de l'arbitre — tour : 2d6 + 3 → 9
+  - secret de l'arbitre — dejouer : 1d6 → 1
+- **Cloches d'alarme** `verts-cloches-d-alarme` — 1 usage(s) restant(s) — SECRET pour l'adversaire
+  - Au premier assaut donné de nuit contre un rempart, une porte ou un quai, l'attaquant n'a aucun bonus de surprise (pas de +2 au combat, pas de −2 aux batteries surprises) et l'alarme du château est donnée aussitôt. Servi après ce premier assaut de nuit.
 
-Servis ou éteints : Cloches d'alarme (Verts, tour 2).
+Servis ou éteints : Poterne oubliée (Noirs, tour 2) ; Brume sur la baie (Noirs, tour 2).
 
 ## Où sont les pions (début du tour)
 _Tout ce qu'il faut pour `poser` ou `ranger` sans chercher dans `etat/verite.json` : n'y va que pour un champ qui n'est pas ici._
 
-**Ceux qui ont reçu un ordre ce tour (41)**
+**Ceux qui ont reçu un ordre ce tour (47)**
 
 | pion | camp | secteur | x | y | posture | état | à bord de | bataille |
 |---|---|---|---|---|---|---|---|---|
-| n2-hommes-d-armes-1 | noirs | baraques-gue | 1637 | 352 | en rangs, arrivée | — | — | rhaenyra-bataille-1 |
-| n2-eclaireurs-1 | noirs | faubourg-lion | 705 | 1404 | en rangs, arrivée | — | — | rhaenyra-bataille-3 |
-| n2-eclaireurs-2 | noirs | faubourg-lion | 650 | 1404 | en rangs, arrivée | — | — | rhaenyra-bataille-3 |
-| n2-hommes-d-armes-2 | noirs | baraques-gue | 1649 | 496 | en rangs, arrivée | — | — | rhaenyra-bataille-1 |
-| n2-archers-1 | noirs | baraques-gue | 1600 | 420 | en rangs, arrivée | — | — | rhaenyra-bataille-1 |
-| n2-levees-1 | noirs | baraques-gue | 1565 | 503 | en rangs, arrivée | — | — | rhaenyra-bataille-1 |
-| n2-coupe-jarrets-1 | noirs | porte-vieille | 1752 | 2770 | tient la Vieille Porte ouverte, de l'intérieur | — | — | rhaenyra-bataille-2 |
-| n2-coupe-jarrets-2 | noirs | porte-vieille | 1665 | 2746 | sur le rempart, près de la Vieille Porte | — | — | rhaenyra-bataille-2 |
-| n2-train-1 | noirs | baraques-gue | 1480 | 470 | en rangs, arrivée | — | — | rhaenyra-bataille-1 |
-| n2-archers-2 | noirs | baraques-gue | 1601 | 465 | en rangs, arrivée | — | — | rhaenyra-bataille-1 |
-| n2-trebuchet-1 | noirs | baraques-gue | 1679 | 402 | monte le trébuchet | — | — | rhaenyra-bataille-1 |
-| n2-levees-2 | noirs | baraques-gue | 1512 | 439 | en rangs, arrivée | — | — | rhaenyra-bataille-1 |
-| n2-hommes-d-armes-3 | noirs | baraques-gue | 1450 | 450 | en réserve | — | — | rhaenyra-bataille-1 |
-| n2-septons-1 | noirs | porte-vieille | 1760 | 2740 | fait une proclamation | — | — | rhaenyra-bataille-2 |
-| n2-septons-2 | noirs | porte-vieille | 1740 | 2740 | entrés derrière les coupe-jarrets, sous leur garde | — | — | rhaenyra-bataille-2 |
-| n2-septons-3 | noirs | baraques-gue | 1421 | 485 | en rangs, arrivée | — | — | rhaenyra-bataille-1 |
-| vhagar | verts | — | — | — | absent | — | — | — |
-| p-jaehaera | verts | donjon-rouge | 3450 | 1148 | à Maegor, attend la nuit | enfant | — | — |
-| p-maelor | verts | donjon-rouge | 3450 | 1144 | à Maegor, attend la nuit | enfant en bas âge | — | — |
-| dr-garde-a | verts | donjon-rouge | 3734 | 1241 | sur le rempart | — | — | otto-la-garnison-du-donjon-rouge |
-| dr-garde-b | verts | donjon-rouge | 3456 | 1293 | en renfort | — | — | otto-la-garnison-du-donjon-rouge |
-| dr-juree | verts | donjon-rouge | 3734 | 1241 | sur le rempart | — | — | otto-la-garnison-du-donjon-rouge |
-| dr-garde-royale-1 | verts | donjon-rouge | 3456 | 1147 | en renfort | — | — | otto-la-garnison-du-donjon-rouge |
-| dr-garde-royale-2 | verts | donjon-rouge | 3456 | 1147 | en renfort | — | — | otto-la-garnison-du-donjon-rouge |
-| dr-arbaletriers | verts | donjon-rouge | 3734 | 1241 | sur le rempart | — | — | otto-la-garnison-du-donjon-rouge |
-| dr-scorpions | verts | donjon-rouge | 3734 | 1241 | sur le rempart | — | — | otto-la-garnison-du-donjon-rouge |
-| dr-macons | verts | donjon-rouge | 3392 | 1231 | en garnison | — | — | otto-la-garnison-du-donjon-rouge |
-| gadoue-piques | verts | porte-gadoue | 3414 | 640 | sur le rempart | — | — | otto-la-garde-de-la-porte-de-la-gadoue |
-| gadoue-guet | verts | porte-gadoue | 3384 | 780 | sur le rempart | — | — | otto-la-garde-de-la-porte-de-la-gadoue |
-| gadoue-arbaletriers | verts | porte-gadoue | 3384 | 710 | sur le rempart | — | — | otto-la-garde-de-la-porte-de-la-gadoue |
-| gadoue-macons | verts | porte-gadoue | 3499 | 640 | sur le rempart | — | — | otto-la-garde-de-la-porte-de-la-gadoue |
-| fer-piques | verts | porte-fer | 4473 | 1992 | sur le rempart | — | — | otto-la-garde-de-la-porte-de-fer |
-| fer-guet | verts | porte-roi | 1908 | 654 | sur le rempart | — | — | otto-la-garde-de-la-porte-de-fer |
-| fer-arbaletriers | verts | porte-fer | 4415 | 2062 | sur le rempart | — | — | otto-la-garde-de-la-porte-de-fer |
-| fer-scorpions | verts | porte-fer | 4402 | 2015 | en batterie sur la tour de la porte de Fer, guette le ciel | — | — | otto-la-garde-de-la-porte-de-fer |
-| dragons-guet | verts | porte-dragons | 3159 | 2825 | sur le rempart | — | — | otto-la-garde-de-la-porte-des-dragons |
-| dragons-scorpions | verts | porte-dragons | 3143 | 2967 | sur le rempart | — | — | otto-la-garde-de-la-porte-des-dragons |
-| dragons-macons | verts | porte-dragons | 3144 | 3012 | sur le rempart | — | — | otto-la-garde-de-la-porte-des-dragons |
-| reserve-hommes-d-armes | verts | porte-roi | 2043 | 769 | en réserve | — | — | otto-la-reserve-de-la-grande-place |
-| reserve-scorpions | verts | visenya | 1800 | 1330 | en marche | — | — | otto-la-reserve-de-la-grande-place |
-| reserve-seaux | verts | grande-place | 2200 | 1800 | en marche | — | — | otto-la-reserve-de-la-grande-place |
+| septons-nord | noirs | plaine-nord | 2800 | 4000 | au camp | — | — | — |
+| septons-couchant | noirs | plaine-couchant | 400 | 2200 | au camp | — | — | — |
+| fl-amirale | noirs | port | 3700 | 250 | bloque la rade | — | — | rhaenyra-l-escadre |
+| fl-galeres | noirs | port | 3700 | 250 | bloque la rade | — | — | rhaenyra-l-escadre |
+| fl-cogues | noirs | port | 3700 | 250 | bloque la rade | — | — | rhaenyra-l-escadre |
+| fl-scorpions | noirs | port | 3600 | 300 | bloque la rade | — | — | rhaenyra-l-escadre |
+| fl-chalands | noirs | port | 3700 | 250 | bloque la rade | — | — | rhaenyra-l-escadre |
+| fl-barques | noirs | nera-amont | 2950 | 200 | surveille la route | — | — | rhaenyra-l-escadre |
+| fl-hda-1 | noirs | port | 3390 | 585 | au bélier contre la porte murée de la Gadoue, sous les mantelets | — | — | rhaenyra-l-assaut-du-port-et-de-la-gadoue |
+| fl-hda-2 | noirs | port | 3450 | 540 | en soutien derrière les hommes d'armes (1), échelles portées | — | — | rhaenyra-l-assaut-du-port-et-de-la-gadoue |
+| fl-hda-3 | noirs | port | 3480 | 520 | en escorte des sapeurs, échelles portées | — | — | rhaenyra-l-assaut-du-port-et-de-la-gadoue |
+| fl-marins-1 | noirs | port | 3400 | 510 | tirent sur le parapet de la Gadoue | — | — | rhaenyra-l-assaut-du-port-et-de-la-gadoue |
+| fl-marins-2 | noirs | port | 3470 | 480 | tirent sur le parapet de la Gadoue, prêts à suivre | — | — | rhaenyra-l-assaut-du-port-et-de-la-gadoue |
+| fl-arbal | noirs | port | 3430 | 500 | tirent sur le parapet de la Gadoue | — | — | rhaenyra-l-assaut-du-port-et-de-la-gadoue |
+| fl-jures-1 | noirs | port | 3608 | 313 | débarqués, en réserve au quai d'amont | — | — | rhaenyra-l-assaut-du-port-et-de-la-gadoue |
+| fl-jures-2 | noirs | port | 3511 | 304 | débarqués, en réserve au quai d'amont | — | — | rhaenyra-l-assaut-du-port-et-de-la-gadoue |
+| fl-cj-1 | noirs | port | 3452 | 304 | débarqués des chalands sur la grève, en réserve, discrets | — | — | rhaenyra-l-assaut-du-port-et-de-la-gadoue |
+| fl-cj-2 | noirs | port | 3734 | 329 | débarqués des chalands sur la grève, en réserve, discrets | — | — | rhaenyra-l-assaut-du-port-et-de-la-gadoue |
+| fl-sapeurs | noirs | port | 3420 | 560 | sous les mantelets derrière les hommes d'armes (1), prêts à prendre la porte | — | — | rhaenyra-l-assaut-du-port-et-de-la-gadoue |
+| fl-train | noirs | port | 3652 | 317 | déchargé au quai d'amont, sous escorte | — | — | rhaenyra-l-assaut-du-port-et-de-la-gadoue |
+| n-piques | noirs | faubourg-royal | 3144 | 3370 | bloque la porte | — | — | rhaenyra-la-colonne-du-nord |
+| n-archers | noirs | faubourg-royal | 3144 | 3420 | couvre par le tir | — | — | rhaenyra-la-colonne-du-nord |
+| n-sapeurs | noirs | plaine-nord | 3056 | 3419 | tient | — | — | rhaenyra-la-colonne-du-nord |
+| n-eclaireurs | noirs | plaine-nord | 2450 | 3500 | surveille la route | — | — | rhaenyra-la-colonne-du-nord |
+| o-chevaliers-1 | noirs | faubourg-rose | 650 | 1950 | coupe la route | — | — | rhaenyra-la-garde-des-routes-du-couchant |
+| p-alicent | verts | donjon-rouge | 3440 | 1250 | — | valide | — | — |
+| p-helaena | verts | donjon-rouge | 3440 | 1250 | — | tirage (lié à celui de Dreamfyre) | — | — |
+| p-jaehaera | verts | donjon-rouge | 3440 | 1250 | — | enfant | — | — |
+| dj-garde | verts | donjon-rouge | 3379 | 1230 | en garnison | — | — | otto-la-garnison-du-donjon-rouge |
+| dj-jures-1 | verts | donjon-rouge | 3587 | 1194 | en garnison | — | — | otto-la-garnison-du-donjon-rouge |
+| dj-jures-2 | verts | porte-gadoue | 3330 | 730 | en marche | — | — | otto-la-garnison-du-donjon-rouge |
+| dj-garde-royale | verts | donjon-rouge | 3456 | 1147 | en garnison | — | — | otto-la-garnison-du-donjon-rouge |
+| dj-arbaletriers | verts | donjon-rouge | 3523 | 1067 | en garnison | — | — | otto-la-garnison-du-donjon-rouge |
+| dj-scorpions-1 | verts | donjon-rouge | 3734 | 1241 | en batterie | — | — | otto-la-garnison-du-donjon-rouge |
+| dj-scorpions-2 | verts | donjon-rouge | 3524 | 1112 | en batterie sur la courtine sud, garde le ciel au-dessus de Maegor | — | — | otto-la-garnison-du-donjon-rouge |
+| dj-seaux | verts | donjon-rouge | 3674 | 1175 | en garnison | — | — | otto-la-garnison-du-donjon-rouge |
+| dj-macons | verts | donjon-rouge | 3666 | 1241 | en garnison | — | — | otto-la-garnison-du-donjon-rouge |
+| fer-piques | verts | porte-fer | 4450 | 1992 | sur le rempart | — | — | otto-la-garde-de-la-porte-de-fer |
+| fer-manteaux | verts | porte-fer | 4420 | 2062 | sur le rempart | — | — | otto-la-garde-de-la-porte-de-fer |
+| fer-macons | verts | porte-fer | 4250 | 1989 | sur le rempart | — | — | otto-la-garde-de-la-porte-de-fer |
+| dra-archers | verts | porte-dragons | 3110 | 3000 | sur le rempart | — | — | otto-la-garde-de-la-porte-des-dragons |
+| dra-macons | verts | porte-dragons | 3259 | 3012 | sur le rempart | — | — | otto-la-garde-de-la-porte-des-dragons |
+| gad-arbaletriers | verts | porte-gadoue | 3363 | 625 | sur le rempart | — | — | otto-la-garde-de-la-gadoue-muree |
+| gad-scorpions | verts | culpucier | 2840 | 1040 | en marche | — | — | otto-la-garde-de-la-gadoue-muree |
+| res-hommes-1 | verts | casernes | 2808 | 1440 | en marche | — | — | otto-la-reserve-de-la-rue-de-fer |
+| res-garde | verts | marche-chevaux | 1350 | 1700 | en réserve | — | — | otto-la-reserve-de-la-rue-de-fer |
+| roi-manteaux | verts | porte-roi | 2000 | 800 | en garnison | — | — | — |
 
-**Les autres (24)**
+**Les autres (33)**
 
 | pion | camp | secteur | x | y | posture | état | à bord de | bataille |
 |---|---|---|---|---|---|---|---|---|
 | reseau-mysaria | noirs | culpucier | 2900 | 1000 | caché | — | — | — |
-| syrax | noirs | nera-amont | 2299 | -335 | posé près de la bataille 1, la reine en selle | — | — | — |
-| caraxes | noirs | plaine-couchant | -693 | 1017 | posé | — | — | — |
-| voleur-de-moutons | noirs | baie | 6560 | 860 | en vol au-dessus de l'escadre, garde | — | — | — |
-| n2-escadre-1 | noirs | baie | 6588 | 809 | en panne | — | — | — |
-| n2-chevaliers-1 | noirs | plaine-nord | 3201 | 4325 | au camp | — | — | — |
-| n2-eclaireurs-3 | noirs | plaine-nord | 3177 | 4553 | au camp | — | — | — |
-| n2-eclaireurs-4 | noirs | abords-vieille-porte | 1680 | 2950 | en reconnaissance | — | — | — |
-| n2-barques-1 | noirs | nera-amont | 2412 | -105 | à la rame | — | — | — |
+| syrax | noirs | port | 3639 | 255 | posé au quai d'amont près des nefs à scorpions, la reine auprès ; reprend l'air si un dragon ennemi paraît ou une troupe à moins de 800 m | — | — | — |
+| caraxes | noirs | plaine-nord | 3100 | 4900 | posé | — | — | — |
+| fumee-des-mers | noirs | rive-sud | 4200 | -1400 | posé, au repos sur la rive sud | — | — | — |
+| n-hda | noirs | faubourg-royal | 3143 | 3355 | bloque la porte | — | — | rhaenyra-la-colonne-du-nord |
+| n-levees | noirs | abords-vieille-porte | 1750 | 3200 | bloque la porte | — | — | rhaenyra-la-colonne-du-nord |
+| n-train | noirs | faubourg-royal | 3079 | 3338 | bloque la porte | — | — | rhaenyra-la-colonne-du-nord |
+| n-chevaliers | noirs | faubourg-royal | 3145 | 3445 | bloque la porte | — | — | rhaenyra-la-colonne-du-nord |
+| o-chevaliers-2 | noirs | plaine-couchant | 620 | 1500 | coupe la route | — | — | rhaenyra-la-garde-des-routes-du-couchant |
+| o-mercenaires | noirs | plaine-couchant | 400 | 2000 | au camp | — | — | rhaenyra-la-garde-des-routes-du-couchant |
+| o-eclaireurs-1 | noirs | plaine-couchant | -300 | 1050 | surveille la route | — | — | rhaenyra-la-garde-des-routes-du-couchant |
+| o-eclaireurs-2 | noirs | plaine-couchant | -400 | 2150 | surveille la route | — | — | rhaenyra-la-garde-des-routes-du-couchant |
+| vhagar | verts | — | — | — | absent | — | — | — |
 | dreamfyre | verts | rhaenys | 3264 | 2040 | posé, à la chaîne | — | — | — |
 | shrykos | verts | rhaenys | 3263 | 1995 | à la chaîne | — | — | — |
 | morghul | verts | rhaenys | 3265 | 2085 | à la chaîne | — | — | — |
-| p-aegon | verts | donjon-rouge | 3456 | 1150 | alité à Maegor, sous la Garde Royale | alité, brûlé, ne marche pas seul | — | — |
-| p-alicent | verts | donjon-rouge | 3460 | 1147 | à Maegor, auprès du roi | valide | — | — |
+| p-aegon | verts | donjon-rouge | 3456 | 1147 | à Maegor, derrière le pont-levis, sous la Garde Royale | alité, brûlé, ne marche pas seul | — | — |
 | p-otto | verts | donjon-rouge | 3450 | 1230 | — | valide ; Main du roi, il commande la défense | — | — |
-| p-helaena | verts | donjon-rouge | 3452 | 1145 | à Maegor, près de ses enfants | tirage (lié à celui de Dreamfyre) | — | — |
-| p-larys | verts | donjon-rouge | 3456 | 1293 | fouille les caves et passages | valide ; connaît les passages du château | — | — |
+| p-maelor | verts | donjon-rouge | 3440 | 1250 | — | enfant en bas âge | — | — |
+| p-larys | verts | donjon-rouge | 3430 | 1220 | — | valide ; connaît les passages du château | — | — |
 | p-tyland | verts | donjon-rouge | 3430 | 1220 | — | valide ; maître des finances, sait où est l'or | — | — |
-| p-orwyle | verts | donjon-rouge | 3455 | 1228 | — | valide ; tient la roukerie et les corbeaux | — | — |
-| p-tresor | verts | donjon-rouge | 3458 | 1143 | dans les caves de Maegor, sous la garde de ser Tyland | tirage : part déjà sortie de la ville | — | — |
-| dr-chasseurs | verts | visenya | 1800 | 1330 | en garnison | — | — | otto-la-garnison-du-donjon-rouge |
-| gadoue-scorpions | verts | porte-roi | 1880 | 780 | guette le ciel | — | — | otto-la-garde-de-la-porte-de-la-gadoue |
-| dragons-milice | verts | porte-roi | 1930 | 820 | sur le rempart | — | — | otto-la-garde-de-la-porte-des-dragons |
-| reserve-milice | verts | porte-dieux | 1095 | 1920 | sur le rempart | — | — | otto-la-reserve-de-la-grande-place |
+| p-orwyle | verts | donjon-rouge | 3420 | 1235 | — | valide ; tient la roukerie et les corbeaux | — | — |
+| p-tresor | verts | donjon-rouge | 3430 | 1215 | — | tirage : part déjà sortie de la ville | — | — |
+| fer-arbaletriers | verts | porte-lion | 1100 | 1420 | couvre par le tir | — | — | otto-la-garde-de-la-porte-de-fer |
+| fer-scorpions | verts | porte-lion | 1099 | 1350 | guette le ciel | — | — | otto-la-garde-de-la-porte-de-fer |
+| dra-piques | verts | porte-dragons | 3174 | 3012 | sur le rempart | — | — | otto-la-garde-de-la-porte-des-dragons |
+| dra-scorpions | verts | porte-dieux | 1250 | 1950 | en batterie | — | — | otto-la-garde-de-la-porte-des-dragons |
+| res-hommes-2 | verts | quartiers-nord | 2700 | 2310 | en réserve | — | — | otto-la-reserve-de-la-rue-de-fer |
+| res-scorpions-mobiles | verts | porte-lion | 1250 | 1650 | en batterie | — | — | otto-la-reserve-de-la-rue-de-fer |
+| res-train | verts | rue-fer | 3800 | 1600 | en garnison | — | — | otto-la-reserve-de-la-rue-de-fer |
+| lion-milice | verts | porte-lion | 1200 | 1400 | en garnison | — | — | — |
+| dieux-milice | verts | porte-dieux | 1200 | 2000 | en garnison | — | — | — |
+| vieille-milice | verts | porte-vieille | 1800 | 2600 | en garnison | — | — | — |

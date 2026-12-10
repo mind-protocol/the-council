@@ -1,0 +1,2257 @@
+{
+  "_lisez_moi": "Ce que le camp des Noirs voit et sait. forces : les pions du camp, recopiés de la vérité. observations : ce que le camp croit savoir de l'autre (certitude : confirmé | probable | douteux | rumeur ; x, y null = sans lieu). RECALCULÉ à chaque tour par outils/vues.mjs ; une observation portant \"mj\": true appartient au MJ et n'est jamais recalculée.",
+  "camp": "noirs",
+  "tour": 13,
+  "situation": "Aube. L'armée de la reine a pris ses positions pendant la nuit, hors de portée des murs. La ville est fermée ; personne ne sait encore ce que l'autre a rassemblé.",
+  "soutiens": [
+    {
+      "type": "messagers",
+      "nom": "Messagers montés",
+      "quantite": 1,
+      "capacite": "Deux cavaliers de plus à la main du souverain (camp qui commande par cavaliers) ; sinon deux ordres par tour sans délai.",
+      "joueur": "rhaenyra"
+    },
+    {
+      "type": "commandant",
+      "nom": "Commandant de bataille",
+      "quantite": 1,
+      "capacite": "Un commandant de bataille de plus. Un camp qui commande par cavaliers range ses troupes en deux batailles sans rien payer ; chaque commandant acheté lui en permet une de plus (les troupes en trop rejoignent la bataille la plus proche).",
+      "joueur": "rhaenyra"
+    }
+  ],
+  "forces": [
+    {
+      "id": "reseau-mysaria",
+      "nom": "Les gens de Mysaria",
+      "type": "reseau",
+      "joueur": "rhaenyra",
+      "chef": "Mysaria, le Ver blanc",
+      "notes": "Position donnée pour l'arbitre seulement. Jamais posé sur la carte des Verts.",
+      "x": 2900,
+      "y": 1000,
+      "secteur": "culpucier",
+      "lieu": "dans la ville, autour de Culpucier",
+      "posture": "caché",
+      "a_bord_de": null
+    },
+    {
+      "id": "syrax",
+      "nom": "Syrax",
+      "type": "dragon",
+      "joueur": "rhaenyra",
+      "cavalier": "Rhaenyra Targaryen",
+      "taille": 3,
+      "feu": 3,
+      "endurance": 1,
+      "experience": 1,
+      "blessures": 0,
+      "notes": "Grande et bien nourrie, jamais menée au combat. La reine est dessus : sa perte finit la partie.",
+      "endurance_max": 3,
+      "secteur": "baraques-gue",
+      "lieu": "Les baraques du gué — 300 m au sud-ouest de : La porte du Roi",
+      "posture": "posée, épuisée, la reine en selle",
+      "a_bord_de": null,
+      "repos_tours": 0,
+      "x": 1481,
+      "y": 375
+    },
+    {
+      "id": "caraxes",
+      "nom": "Caraxès",
+      "type": "dragon",
+      "joueur": "rhaenyra",
+      "cavalier": "Daemon Targaryen",
+      "taille": 3,
+      "feu": 4,
+      "endurance": 2,
+      "experience": 5,
+      "blessures": 0,
+      "notes": "Le Ver de sang : maigre, vif, rompu à la guerre. Le meilleur couple cavalier-dragon du plateau.",
+      "endurance_max": 4,
+      "secteur": "baraques-gue",
+      "lieu": "Les baraques du gué — 300 m au sud-ouest de : La porte du Roi",
+      "posture": "posé près de Syrax",
+      "a_bord_de": null,
+      "repos_tours": 0,
+      "x": 1520,
+      "y": 330
+    },
+    {
+      "id": "voleur-de-moutons",
+      "nom": "Voleur-de-Moutons",
+      "type": "dragon",
+      "joueur": "rhaenyra",
+      "cavalier": "Orties",
+      "taille": 3,
+      "feu": 3,
+      "endurance": 3,
+      "experience": 2,
+      "blessures": 0,
+      "notes": "Dragon sauvage, laid et hargneux, qui n'obéit qu'à elle. Semence : loyauté tirée en secret.",
+      "endurance_max": 3,
+      "secteur": "baie",
+      "lieu": "La plaine du couchant — 250 m à l'est de : La saulaie du Gué",
+      "posture": "en vol au-dessus de l'escadre, garde",
+      "a_bord_de": null,
+      "repos_tours": 0,
+      "x": 6560,
+      "y": 860
+    },
+    {
+      "id": "n2-hommes-d-armes-1",
+      "nom": "Hommes d'armes (1)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 324,
+      "equipements": [
+        "bélier"
+      ],
+      "effectif_depart": 400,
+      "secteur": "porte-roi",
+      "lieu": "en marche vers La porte du Roi — La porte du Roi",
+      "posture": "tiennent la voûte de la porte du Roi, côté ville",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "morts": 40,
+      "test_voisin_au_tour": 8,
+      "x": 1943,
+      "y": 657
+    },
+    {
+      "id": "n2-eclaireurs-1",
+      "nom": "Éclaireurs à cheval (1)",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "x": 1605,
+      "y": 550,
+      "secteur": "baraques-gue",
+      "lieu": "Les baraques du gué — 500 m au sud-ouest de : La porte du Roi",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "aile"
+      }
+    },
+    {
+      "id": "n2-eclaireurs-2",
+      "nom": "Éclaireurs à cheval (2)",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "x": 1550,
+      "y": 550,
+      "secteur": "baraques-gue",
+      "lieu": "Les baraques du gué — 500 m au sud-ouest de : La porte du Roi",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "aile"
+      }
+    },
+    {
+      "id": "n2-hommes-d-armes-2",
+      "nom": "Hommes d'armes (2)",
+      "morts": 40,
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 330,
+      "equipements": [
+        "bélier"
+      ],
+      "effectif_depart": 400,
+      "secteur": "porte-roi",
+      "lieu": "en marche vers La porte du Roi — La porte du Roi",
+      "posture": "éteignent les derniers foyers du quartier",
+      "a_bord_de": null,
+      "moral": 3,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "revenus": 10,
+      "x": 1975,
+      "y": 800
+    },
+    {
+      "id": "n2-archers-1",
+      "nom": "Archers (1)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 297,
+      "effectif_depart": 300,
+      "secteur": "porte-roi",
+      "lieu": "en marche vers La porte du Roi — La porte du Roi",
+      "posture": "couvrent le carrefour des Cruches depuis la porte",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "test_voisin_au_tour": 8,
+      "morts": 2,
+      "revenus": 1,
+      "x": 1930,
+      "y": 705
+    },
+    {
+      "id": "n2-levees-1",
+      "nom": "Levées (1)",
+      "type": "levees",
+      "joueur": "rhaenyra",
+      "effectif": 450,
+      "effectif_depart": 450,
+      "secteur": "porte-roi",
+      "lieu": "en marche vers La porte du Roi — La porte du Roi",
+      "posture": "éteignent les derniers foyers du quartier",
+      "a_bord_de": null,
+      "moral": 3,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "test_voisin_au_tour": 8,
+      "x": 1901,
+      "y": 825
+    },
+    {
+      "id": "n2-coupe-jarrets-1",
+      "nom": "Coupe-jarrets (1)",
+      "type": "coupe-jarrets",
+      "joueur": "rhaenyra",
+      "effectif": 80,
+      "equipements": [
+        "échelles"
+      ],
+      "notes": "Discrets ; de nuit, invisibles tant qu'ils n'ont pas frappé. Mêlée 5 quand ils frappent par surprise.",
+      "effectif_depart": 80,
+      "secteur": "quartiers-nord",
+      "lieu": "Les quartiers du nord — 450 m à l'est de : Le carrefour des Tavernes-Basses",
+      "posture": "fait une proclamation",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "x": 2300,
+      "y": 2690,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      },
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "n2-coupe-jarrets-2",
+      "nom": "Coupe-jarrets (2)",
+      "type": "coupe-jarrets",
+      "joueur": "rhaenyra",
+      "effectif": 80,
+      "equipements": [
+        "échelles"
+      ],
+      "notes": "Discrets ; de nuit, invisibles tant qu'ils n'ont pas frappé. Mêlée 5 quand ils frappent par surprise.",
+      "effectif_depart": 80,
+      "secteur": "quartiers-nord",
+      "lieu": "Les quartiers du nord — 450 m à l'est de : Le carrefour des Tavernes-Basses",
+      "posture": "fait une proclamation",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "x": 2232,
+      "y": 2673,
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "n2-train-1",
+      "nom": "Train de bagages",
+      "type": "train",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "x": 1519,
+      "y": 492,
+      "secteur": "baraques-gue",
+      "lieu": "en marche vers La porte du Roi — La porte du Roi",
+      "posture": "en marche",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "rations": 13948
+    },
+    {
+      "id": "n2-archers-2",
+      "nom": "Archers (2)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 300,
+      "effectif_depart": 300,
+      "secteur": "porte-roi",
+      "lieu": "en marche vers La porte du Roi — La porte du Roi",
+      "posture": "couvrent le rempart de la porte du Roi",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "test_voisin_au_tour": 8,
+      "x": 1880,
+      "y": 700
+    },
+    {
+      "id": "n2-trebuchet-1",
+      "nom": "Trébuchet",
+      "type": "trebuchet",
+      "joueur": "rhaenyra",
+      "engins": 1,
+      "notes": "Se monte en trois heures là où il est, puis tire une fois par heure de 100 à 450 m : sur une batterie de scorpions (9+ : un engin détruit), sur une porte fermée (8+ : 1d6 points ; à zéro, une brèche), ou sur un quartier (7+ : pots à feu). De nuit ou dans la fumée : −2. Déplacé, il est à remonter.",
+      "x": 1679,
+      "y": 402,
+      "secteur": "baraques-gue",
+      "lieu": "en marche vers La porte du Roi — La porte du Roi",
+      "posture": "en batterie aux baraques, a cessé le tir",
+      "a_bord_de": null,
+      "effectif": 30,
+      "effectif_depart": 30,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "monte_a": "baraques-gue|1679|402",
+      "monte": 3
+    },
+    {
+      "id": "n2-levees-2",
+      "nom": "Levées (2)",
+      "type": "levees",
+      "joueur": "rhaenyra",
+      "effectif": 450,
+      "effectif_depart": 450,
+      "x": 1600,
+      "y": 470,
+      "secteur": "baraques-gue",
+      "lieu": "en marche vers La porte du Roi — La porte du Roi",
+      "posture": "gardent le train aux baraques du gué",
+      "a_bord_de": null,
+      "moral": 3,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "test_voisin_au_tour": 8
+    },
+    {
+      "id": "n2-hommes-d-armes-3",
+      "nom": "Hommes d'armes (3)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "chef": "un capitaine de renom",
+      "capitaine_de_renom": true,
+      "effectif": 391,
+      "effectif_depart": 400,
+      "secteur": "porte-roi",
+      "lieu": "en marche vers La porte du Roi — La porte du Roi",
+      "posture": "tiennent le carrefour des Cruches, face à la rue d'Acier",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "morts": 5,
+      "x": 1906,
+      "y": 768
+    },
+    {
+      "id": "n2-septons-1",
+      "nom": "Septons et prêcheurs (1)",
+      "type": "septons",
+      "joueur": "rhaenyra",
+      "effectif": 20,
+      "notes": "Font monter ou descendre la colère de leur quartier de 1d3 par tour, au choix de leur camp.",
+      "effectif_depart": 20,
+      "secteur": "quartiers-nord",
+      "lieu": "Les quartiers du nord — 450 m à l'est de : Le carrefour des Tavernes-Basses",
+      "posture": "fait une proclamation",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 2278,
+      "y": 2740,
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "n2-septons-2",
+      "nom": "Septons et prêcheurs (2)",
+      "type": "septons",
+      "joueur": "rhaenyra",
+      "effectif": 20,
+      "notes": "Font monter ou descendre la colère de leur quartier de 1d3 par tour, au choix de leur camp.",
+      "effectif_depart": 20,
+      "secteur": "quartiers-nord",
+      "lieu": "Les quartiers du nord — 450 m à l'est de : Le carrefour des Tavernes-Basses",
+      "posture": "fait une proclamation",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 2273,
+      "y": 2620,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "nouvelles_du_tour": 13
+    },
+    {
+      "id": "n2-escadre-1",
+      "nom": "Escadre de nefs de guerre",
+      "type": "escadre",
+      "joueur": "rhaenyra",
+      "nefs": 10,
+      "x": 4972,
+      "y": 1152,
+      "secteur": "baie",
+      "lieu": "La baie de la Néra — 400 m au nord-est de : Le mole royal",
+      "posture": "en panne",
+      "a_bord_de": null,
+      "moral": 7,
+      "nefs_depart": 10
+    },
+    {
+      "id": "n2-chevaliers-1",
+      "nom": "Chevaliers et lances",
+      "type": "chevaliers",
+      "joueur": "rhaenyra",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 650,
+      "y": 1700,
+      "secteur": "plaine-couchant",
+      "lieu": "La plaine du couchant — 500 m au sud-ouest de : La porte des Dieux",
+      "posture": "coupe la route",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre"
+    },
+    {
+      "id": "n2-eclaireurs-3",
+      "nom": "Éclaireurs à cheval (3)",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "x": 4662,
+      "y": 2708,
+      "secteur": "plaine-nord",
+      "lieu": "La plaine du nord — 650 m au sud de : La métairie de la Saline",
+      "posture": "au camp",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "n2-eclaireurs-4",
+      "nom": "Éclaireurs à cheval (4)",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "x": 1680,
+      "y": 2950,
+      "secteur": "abords-vieille-porte",
+      "lieu": "Les abords de la Vieille Porte — 200 m au nord-ouest de : La Vieille Porte",
+      "posture": "en reconnaissance",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "n2-barques-1",
+      "nom": "Barques de reconnaissance",
+      "type": "barques",
+      "joueur": "rhaenyra",
+      "nefs": 6,
+      "x": 3248,
+      "y": 79,
+      "secteur": "nera-amont",
+      "lieu": "La Néra en amont — 350 m à l'est de : Les cales du chantier",
+      "posture": "à la rame",
+      "a_bord_de": null,
+      "moral": 6,
+      "nefs_depart": 6
+    },
+    {
+      "id": "n2-septons-3",
+      "nom": "Septons et prêcheurs (3)",
+      "type": "septons",
+      "joueur": "rhaenyra",
+      "effectif": 20,
+      "notes": "Font monter ou descendre la colère de leur quartier de 1d3 par tour, au choix de leur camp.",
+      "effectif_depart": 20,
+      "secteur": "porte-roi",
+      "lieu": "La porte du Roi — 40 m au sud-ouest de : Le carrefour des Cruches",
+      "posture": "prêchent derrière les hommes d'armes",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 1846,
+      "y": 777
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-vhagar",
+      "pion": "vhagar",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Vhagar",
+      "estimation": "Dragon monté — Le Donjon Rouge — posé dans la grande cour du Donjon Rouge, Aemond en selle",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 10,
+      "certitude": "douteux",
+      "x": 3589,
+      "y": 1146,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-dreamfyre",
+      "pion": "dreamfyre",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Dreamfyre",
+      "estimation": "Dragon monté — La Fosse aux Dragons — posé, à la chaîne",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 114,
+      "certitude": "confirmé",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys"
+    },
+    {
+      "id": "obs-shrykos",
+      "pion": "shrykos",
+      "pion_type": "dragon-enchaine",
+      "genre": "dragon",
+      "titre": "Shrykos",
+      "estimation": "Dragon sans cavalier, à la chaîne — La Fosse aux Dragons — à la chaîne",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 114,
+      "certitude": "confirmé",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys"
+    },
+    {
+      "id": "obs-morghul",
+      "pion": "morghul",
+      "pion_type": "dragon-enchaine",
+      "genre": "dragon",
+      "titre": "Morghul",
+      "estimation": "Dragon sans cavalier, à la chaîne — La Fosse aux Dragons — à la chaîne",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 114,
+      "certitude": "confirmé",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys"
+    },
+    {
+      "id": "obs-p-aegon",
+      "pion": "p-aegon",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Aegon II Targaryen",
+      "estimation": "Personne clé — Le Donjon Rouge, appartements royaux",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 114,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-alicent",
+      "pion": "p-alicent",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Alicent Hightower",
+      "estimation": "Personne clé — Le Donjon Rouge",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 114,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-otto",
+      "pion": "p-otto",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "ser Otto Hightower",
+      "estimation": "Personne clé — Le Donjon Rouge, tour de la Main",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 114,
+      "certitude": "confirmé",
+      "x": 3450,
+      "y": 1230,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-helaena",
+      "pion": "p-helaena",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Helaena Targaryen",
+      "estimation": "Personne clé — Le Donjon Rouge, appartements royaux",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 114,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-jaehaera",
+      "pion": "p-jaehaera",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "la princesse Jaehaera",
+      "estimation": "Personne clé — Le Donjon Rouge, appartements royaux",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 114,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-maelor",
+      "pion": "p-maelor",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "le prince Maelor",
+      "estimation": "Personne clé — Le Donjon Rouge, appartements royaux",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 114,
+      "certitude": "confirmé",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-larys",
+      "pion": "p-larys",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "lord Larys Fort",
+      "estimation": "Personne clé : on sait qu'il existe, ni où ni combien",
+      "source": "bruits de la ville",
+      "age": "8 jours",
+      "age_heures": 186,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-p-tyland",
+      "pion": "p-tyland",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "ser Tyland Lannister",
+      "estimation": "Personne clé — Le Donjon Rouge",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 114,
+      "certitude": "confirmé",
+      "x": 3430,
+      "y": 1220,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-orwyle",
+      "pion": "p-orwyle",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "le Grand Mestre Orwyle",
+      "estimation": "Personne clé — Le Donjon Rouge, roukerie",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 114,
+      "certitude": "confirmé",
+      "x": 3420,
+      "y": 1235,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-tresor",
+      "pion": "p-tresor",
+      "pion_type": "tresor",
+      "genre": "lieu",
+      "titre": "Le trésor royal",
+      "estimation": "Trésor : on sait qu'il existe, ni où ni combien",
+      "source": "bruits de la ville",
+      "age": "8 jours",
+      "age_heures": 186,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dr-garde-a",
+      "pion": "dr-garde-a",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (1)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "1 jour",
+      "age_heures": 26,
+      "vu_au_tour": 3,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dr-garde-b",
+      "pion": "dr-garde-b",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (2)",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "14 heures",
+      "age_heures": 14,
+      "vu_au_tour": 6,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dr-juree",
+      "pion": "dr-juree",
+      "pion_type": "garde-juree",
+      "genre": "troupe",
+      "titre": "Garde jurée",
+      "estimation": "Garde jurée : perdu de vue",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "18 heures",
+      "age_heures": 18,
+      "vu_au_tour": 5,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dr-garde-royale-1",
+      "pion": "dr-garde-royale-1",
+      "pion_type": "garde-royale",
+      "genre": "troupe",
+      "titre": "Garde Royale et escorte (1)",
+      "estimation": "Garde Royale et escorte — environ 30 hommes — Le Donjon Rouge — en renfort",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 13,
+      "certitude": "confirmé",
+      "x": 3456,
+      "y": 1147,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-dr-garde-royale-2",
+      "pion": "dr-garde-royale-2",
+      "pion_type": "garde-royale",
+      "genre": "troupe",
+      "titre": "Garde Royale et escorte (2)",
+      "estimation": "Garde Royale et escorte : perdu de vue",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "22 heures",
+      "age_heures": 22,
+      "vu_au_tour": 4,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dr-arbaletriers",
+      "pion": "dr-arbaletriers",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers (1)",
+      "estimation": "Arbalétriers : perdu de vue",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "10 heures",
+      "age_heures": 10,
+      "vu_au_tour": 8,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dr-scorpions",
+      "pion": "dr-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions (1)",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "8 heures",
+      "age_heures": 8,
+      "vu_au_tour": 9,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dr-macons",
+      "pion": "dr-macons",
+      "pion_type": "macons",
+      "genre": "troupe",
+      "titre": "Maçons et charpentiers (1)",
+      "estimation": "Maçons et charpentiers — environ 150 hommes — Le Donjon Rouge — en garnison",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "4 heures",
+      "age_heures": 4,
+      "vu_au_tour": 11,
+      "certitude": "douteux",
+      "x": 3599,
+      "y": 1213,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-dr-chasseurs",
+      "pion": "dr-chasseurs",
+      "pion_type": "chasseurs-de-dragons",
+      "genre": "troupe",
+      "titre": "Chasseurs de dragons",
+      "estimation": "Chasseurs de dragons — environ 60 hommes — Le Donjon Rouge — en rangs, arrivée",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 3589,
+      "y": 1146,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-gadoue-piques",
+      "pion": "gadoue-piques",
+      "pion_type": "piquiers",
+      "genre": "troupe",
+      "titre": "Piquiers",
+      "estimation": "Piquiers — environ 400 hommes — La rive de la Néra — en marche",
+      "source": "vu par : Barques de reconnaissance",
+      "age": "4 heures",
+      "age_heures": 4,
+      "vu_au_tour": 11,
+      "certitude": "douteux",
+      "x": 2500,
+      "y": 660,
+      "secteur": "rive-nera"
+    },
+    {
+      "id": "obs-gadoue-guet",
+      "pion": "gadoue-guet",
+      "pion_type": "manteaux-d-or",
+      "genre": "troupe",
+      "titre": "Manteaux d'or (Guet)",
+      "estimation": "Manteaux d'or (Guet) — environ 300 hommes — La porte de la Gadoue — sur le rempart",
+      "source": "vu par : Barques de reconnaissance",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 13,
+      "certitude": "probable",
+      "x": 3384,
+      "y": 780,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "id": "obs-gadoue-arbaletriers",
+      "pion": "gadoue-arbaletriers",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers",
+      "estimation": "Arbalétriers — environ 200 hommes — La porte de la Gadoue — sur le rempart",
+      "source": "vu par : Barques de reconnaissance",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 13,
+      "certitude": "probable",
+      "x": 3384,
+      "y": 710,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "id": "obs-gadoue-scorpions",
+      "pion": "gadoue-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions — 3 engins — La rue d'Acier — servants repliés derrière la barricade des Trempes, engins abandonnés hors d'usage",
+      "source": "vu par : Éclaireurs à cheval (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 13,
+      "certitude": "probable",
+      "x": 2141,
+      "y": 1278,
+      "secteur": "rue-acier"
+    },
+    {
+      "id": "obs-gadoue-macons",
+      "pion": "gadoue-macons",
+      "pion_type": "macons",
+      "genre": "troupe",
+      "titre": "Maçons et charpentiers (2)",
+      "estimation": "Maçons et charpentiers — environ 140 hommes — La rue d'Acier — barricadent le carrefour des Trempes",
+      "source": "vu par : Éclaireurs à cheval (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 13,
+      "certitude": "probable",
+      "x": 2024,
+      "y": 1260,
+      "secteur": "rue-acier"
+    },
+    {
+      "id": "obs-fer-piques",
+      "pion": "fer-piques",
+      "pion_type": "piquiers",
+      "genre": "troupe",
+      "titre": "Piquiers",
+      "estimation": "Piquiers — environ 400 hommes — La porte de Fer — sur le rempart",
+      "source": "vu par : Éclaireurs à cheval (3)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 13,
+      "certitude": "probable",
+      "x": 4473,
+      "y": 1992,
+      "secteur": "porte-fer"
+    },
+    {
+      "id": "obs-fer-guet",
+      "pion": "fer-guet",
+      "pion_type": "manteaux-d-or",
+      "genre": "troupe",
+      "titre": "Manteaux d'or (Guet) (2)",
+      "estimation": "Manteaux d'or (Guet) — environ 240 hommes — La rue d'Acier — en déroute, chassé de la porte du Roi par le feu des dragons",
+      "source": "au contact : rapport sûr",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 10,
+      "certitude": "douteux",
+      "x": 2201,
+      "y": 1408,
+      "secteur": "rue-acier"
+    },
+    {
+      "id": "obs-fer-arbaletriers",
+      "pion": "fer-arbaletriers",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers",
+      "estimation": "Arbalétriers — environ 200 hommes — La porte de Fer — sur le rempart",
+      "source": "vu par : Éclaireurs à cheval (3)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 13,
+      "certitude": "probable",
+      "x": 4415,
+      "y": 2062,
+      "secteur": "porte-fer"
+    },
+    {
+      "id": "obs-fer-scorpions",
+      "pion": "fer-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions — 3 engins — La porte de Fer — sur le rempart",
+      "source": "vu par : Éclaireurs à cheval (3)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 4425,
+      "y": 1992,
+      "secteur": "porte-fer"
+    },
+    {
+      "id": "obs-dragons-guet",
+      "pion": "dragons-guet",
+      "pion_type": "manteaux-d-or",
+      "genre": "troupe",
+      "titre": "Manteaux d'or (Guet)",
+      "estimation": "Manteaux d'or (Guet) : perdu de vue",
+      "source": "vu du ciel par Caraxès, de haut, à la 3ᵉ minute du vol",
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.2,
+      "vu_au_tour": 3,
+      "age_heures": 27.96,
+      "age": "1 jour"
+    },
+    {
+      "id": "obs-dragons-milice",
+      "pion": "dragons-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine : on sait qu'il existe, ni où ni combien",
+      "source": "bruits",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 10,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dragons-scorpions",
+      "pion": "dragons-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "vu du ciel par Caraxès, de haut, à la 2ᵉ minute du vol",
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 1.6,
+      "vu_au_tour": 2,
+      "age_heures": 41.97,
+      "age": "1 jour"
+    },
+    {
+      "id": "obs-reserve-hommes-d-armes",
+      "pion": "reserve-hommes-d-armes",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "rapport de le capitaine des Coupe-jarrets (tour 8)",
+      "age": "10 heures",
+      "age_heures": 10,
+      "vu_au_tour": 8,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-reserve-scorpions",
+      "pion": "reserve-scorpions",
+      "pion_type": "scorpions-mobiles",
+      "genre": "engin",
+      "titre": "Batterie de scorpions mobile",
+      "estimation": "Batterie de scorpions mobile : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 9)",
+      "age": "8 heures",
+      "age_heures": 8,
+      "vu_au_tour": 9,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-reserve-seaux",
+      "pion": "reserve-seaux",
+      "pion_type": "guet-et-seaux",
+      "genre": "troupe",
+      "titre": "Compagnie du guet et des seaux",
+      "estimation": "Compagnie du guet et des seaux : perdu de vue",
+      "source": "rapport de le capitaine des Coupe-jarrets (tour 8)",
+      "age": "10 heures",
+      "age_heures": 10,
+      "vu_au_tour": 8,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-reserve-milice",
+      "pion": "reserve-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine — environ 400 hommes — La porte des Dieux — sur le rempart",
+      "source": "rapport de le capitaine des Éclaireurs à cheval (tour 12)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 12,
+      "certitude": "probable",
+      "x": 1095,
+      "y": 1920,
+      "secteur": "porte-dieux"
+    },
+    {
+      "id": "obs-reco-n2-espion-1",
+      "genre": "troupe",
+      "titre": "Rapport d'espion : Scorpions et chasseurs de dragons",
+      "estimation": "Rien de tel dans leur armée.",
+      "source": "votre espion",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": null,
+      "certitude": "probable",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "mj": true
+    }
+  ],
+  "atouts": {
+    "camp": "noirs",
+    "role": "attaquant",
+    "compte": {
+      "role": "attaquant",
+      "budget": 297,
+      "plafond": 30,
+      "atouts": 29,
+      "handicaps": 0,
+      "points_rendus": 0,
+      "reste_pour_l_armee": 268
+    },
+    "atouts": [
+      {
+        "id": "noirs-porte-felee",
+        "atout": "porte-felee",
+        "nom": "Porte fêlée",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "role": "attaquant",
+        "prix": 10,
+        "quantite": 1,
+        "etat": "actif",
+        "usages_restants": null,
+        "duree": {
+          "permanent": true
+        },
+        "choix": {
+          "porte": "La porte du Roi"
+        },
+        "cibles": [
+          {
+            "genre": "porte",
+            "id": "La porte du Roi",
+            "nom": "La porte du Roi",
+            "x": 1908,
+            "y": 654,
+            "servi": false,
+            "revele": true
+          }
+        ],
+        "connu": "jeu",
+        "revele": true,
+        "revele_au_tour": 8,
+        "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+        "marque": {
+          "icone": "porte-felee",
+          "cible": "porte",
+          "vue_par": [
+            "acheteur"
+          ]
+        }
+      },
+      {
+        "id": "noirs-espions-dans-la-place",
+        "atout": "espions-dans-la-place",
+        "nom": "Espions dans la place",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "role": "attaquant",
+        "prix": 7,
+        "quantite": 1,
+        "etat": "actif",
+        "usages_restants": null,
+        "duree": {
+          "permanent": true
+        },
+        "choix": {
+          "secteur": "donjon-rouge"
+        },
+        "cibles": [
+          {
+            "genre": "lieu",
+            "sorte": "secteur",
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge",
+            "x": 3640,
+            "y": 1220,
+            "servi": false,
+            "revele": false
+          }
+        ],
+        "connu": "jamais",
+        "revele": false,
+        "revele_au_tour": null,
+        "regle": "À chaque tour, le camp qui a l'atout apprend le poste et l'effectif exacts d'un pion adverse présent dans ce secteur, tiré au sort (outils/atouts-info.mjs le fait et l'inscrit dans la vue). Rien si le secteur est vide. L'atout s'éteint si le secteur brûle au niveau 2 ou si le contre-espionnage adverse prend les espions.",
+        "marque": {
+          "icone": "espions-dans-la-place",
+          "cible": "lieu",
+          "vue_par": [
+            "acheteur"
+          ]
+        }
+      },
+      {
+        "id": "noirs-poterne-oubliee",
+        "atout": "poterne-oubliee",
+        "nom": "Poterne oubliée",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "role": "attaquant",
+        "prix": 12,
+        "quantite": 1,
+        "etat": "actif",
+        "usages_restants": null,
+        "duree": {
+          "permanent": true
+        },
+        "choix": {
+          "passage": "rues-poterne"
+        },
+        "cibles": [
+          {
+            "genre": "lieu",
+            "sorte": "chateau",
+            "id": "rues-poterne",
+            "nom": "Rues de la poterne",
+            "x": 3305,
+            "y": 1229,
+            "servi": false,
+            "revele": false
+          }
+        ],
+        "connu": "jeu",
+        "revele": false,
+        "revele_au_tour": null,
+        "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+        "marque": {
+          "icone": "poterne-oubliee",
+          "cible": "lieu",
+          "vue_par": [
+            "acheteur"
+          ]
+        }
+      }
+    ],
+    "adverses": [
+      {
+        "id": "verts-cloches-d-alarme",
+        "atout": "cloches-d-alarme",
+        "nom": "Cloches d'alarme",
+        "famille": "preparatifs",
+        "camp": "verts",
+        "etat": "servi",
+        "regle": "Au premier assaut donné de nuit contre un rempart, une porte ou un quai, l'attaquant n'a aucun bonus de surprise (pas de +2 au combat, pas de −2 aux batteries surprises) et l'alarme du château est donnée aussitôt. Servi après ce premier assaut de nuit.",
+        "revele_au_tour": 2,
+        "marque": {
+          "icone": "cloches-d-alarme",
+          "cible": "camp",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "cibles": []
+      }
+    ],
+    "marques": [
+      {
+        "atout": "porte-felee",
+        "entree": "noirs-porte-felee",
+        "nom": "Porte fêlée",
+        "icone": "porte-felee",
+        "camp": "noirs",
+        "a_soi": true,
+        "etat": "actif",
+        "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "porte",
+          "id": "La porte du Roi",
+          "nom": "La porte du Roi",
+          "x": 1908,
+          "y": 654,
+          "servi": false,
+          "revele": true
+        }
+      },
+      {
+        "atout": "espions-dans-la-place",
+        "entree": "noirs-espions-dans-la-place",
+        "nom": "Espions dans la place",
+        "icone": "espions-dans-la-place",
+        "camp": "noirs",
+        "a_soi": true,
+        "etat": "actif",
+        "regle": "À chaque tour, le camp qui a l'atout apprend le poste et l'effectif exacts d'un pion adverse présent dans ce secteur, tiré au sort (outils/atouts-info.mjs le fait et l'inscrit dans la vue). Rien si le secteur est vide. L'atout s'éteint si le secteur brûle au niveau 2 ou si le contre-espionnage adverse prend les espions.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "lieu",
+          "sorte": "secteur",
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220,
+          "servi": false,
+          "revele": false
+        }
+      },
+      {
+        "atout": "poterne-oubliee",
+        "entree": "noirs-poterne-oubliee",
+        "nom": "Poterne oubliée",
+        "icone": "poterne-oubliee",
+        "camp": "noirs",
+        "a_soi": true,
+        "etat": "actif",
+        "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "lieu",
+          "sorte": "chateau",
+          "id": "rues-poterne",
+          "nom": "Rues de la poterne",
+          "x": 3305,
+          "y": 1229,
+          "servi": false,
+          "revele": false
+        }
+      },
+      {
+        "atout": "cloches-d-alarme",
+        "entree": "verts-cloches-d-alarme",
+        "nom": "Cloches d'alarme",
+        "icone": "cloches-d-alarme",
+        "camp": "verts",
+        "a_soi": false,
+        "etat": "servi",
+        "regle": "Au premier assaut donné de nuit contre un rempart, une porte ou un quai, l'attaquant n'a aucun bonus de surprise (pas de +2 au combat, pas de −2 aux batteries surprises) et l'alarme du château est donnée aussitôt. Servi après ce premier assaut de nuit.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "camp"
+        }
+      }
+    ]
+  },
+  "chefs": {},
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "boyau",
+        "nom": "Le boyau",
+        "genre": "passage",
+        "x": 3358,
+        "y": 1137
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  },
+  "vivres": {
+    "_": "Vos vivres. Une ration nourrit un homme un jour ; le compte se fait à chaque aube. Une troupe qui ne mange pas perd du moral.",
+    "besoin_par_jour": 3232,
+    "dans_l_enceinte": 0,
+    "hors_de_l_enceinte": 3232,
+    "reserve_du_donjon": null,
+    "enceinte_coupee": null,
+    "quartiers_tenus": 2,
+    "part_gratuite_par_jour": 450,
+    "magasins": 0,
+    "rations_des_trains": 13948,
+    "jours_dans_l_enceinte": null,
+    "jours_hors_de_l_enceinte": 5,
+    "affamees": []
+  },
+  "cavaliers": {
+    "total": 4,
+    "libres": 4,
+    "en_course": [],
+    "bulles": false,
+    "en_reconnaissance": false,
+    "rapports": [
+      {
+        "id": "bulle-voix-rhaenyra-bataille-1-10",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 10,
+        "parti_au_tour": 10,
+        "heure_depart": null,
+        "bataille": "rhaenyra-bataille-1",
+        "bataille_nom": "Bataille 1",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "qui": "le capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "baraques-gue",
+          "nom": "Les baraques du gué",
+          "x": 1481,
+          "y": 375
+        },
+        "arrive_a": {
+          "secteur": "baraques-gue",
+          "nom": "Les baraques du gué",
+          "x": 1481,
+          "y": 375
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Reçu, j'exécute. La porte du Roi est enfoncée ; mes hommes d'armes de tête sont dans la voûte, au corps à corps avec le Guet, à peu près trois cents de chaque côté. Ils ont perdu un homme sur six depuis le début, mais tiennent bon. Derrière la porte, mes septons voient deux batteries de scorpions (trois engins à la grande place, deux plus près de la porte), quatre cents miliciens et cent cinquante maçons sur le rempart. Le second corps d'hommes d'armes, brûlé par Vhagar, se rallie au train avec les levées et le second corps d'archers, tous ébranlés. La réserve est intacte à 150 m de la porte. Pertes de la bataille : environ un homme sur vingt.",
+          "intention": "Les hommes d'armes de tête chassent le Guet de la porte, la réserve juste derrière pour les relever s'ils plient ; les archers battent le rempart, le trébuchet la batterie de la grande place. Porte tenue, on pousse jusqu'au carrefour des Cruches, puis vers la poterne.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Assaillir une porte — J'exécute l'ordre de la reine (tour 2, précisé au tour 5) : la porte du Roi est enfoncée, il faut maintenant chasser le Guet du passage et tenir la porte pour pousser vers les rue…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-rap-n-9-22",
+        "course": "rap-n-9-22",
+        "remis_au_tour": 10,
+        "parti_au_tour": 9,
+        "heure_depart": "Premier jour, la nuit — neuvième heure de la nuit",
+        "bataille": "rhaenyra-bataille-3",
+        "bataille_nom": "Bataille 3",
+        "commandant_nom": "le capitaine des Éclaireurs à cheval",
+        "arrive_a": {
+          "secteur": "baraques-gue",
+          "nom": "Les baraques du gué",
+          "x": 1481,
+          "y": 375
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Éclaireurs à cheval",
+        "vient_de": {
+          "secteur": "plaine-nord",
+          "nom": "La plaine du nord",
+          "x": 3150,
+          "y": 4400
+        },
+        "commandant": {
+          "texte": "Reçu, j'exécute la ronde. Les deux troupes d'éclaireurs sont passées à la porte des Dragons, à 500 m du mur, au complet, fraîches. Rien n'est sorti de la ville, rien vu de l'ennemi hors des murs.",
+          "intention": "Je reprends la ronde vers l'ouest : Vieille Porte, porte des Dieux, porte du Lion, puis porte du Roi d'ici quatre tours.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Se porter à — J'exécute l'ordre reçu au tour 2 : ronde des portes hors les murs, retour vers l'ouest. Étape suivante : la Vieille Porte, à 450 m au nord du mur, pour y guetter toute personne de rang qu…"
+          ]
+        },
+        "releve": "2 troupes, 120 hommes — La plaine du nord ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-voix-rhaenyra-bataille-1-11",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 11,
+        "parti_au_tour": 11,
+        "heure_depart": null,
+        "bataille": "rhaenyra-bataille-1",
+        "bataille_nom": "Bataille 1",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "qui": "le capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "baraques-gue",
+          "nom": "Les baraques du gué",
+          "x": 1481,
+          "y": 375
+        },
+        "arrive_a": {
+          "secteur": "baraques-gue",
+          "nom": "Les baraques du gué",
+          "x": 1481,
+          "y": 375
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Majesté, nous tenons toujours la voûte de la porte du Roi avec les hommes d'armes (1), un peu plus de trois cents, en ordre. La rue derrière la porte flambe : on ne passe pas encore. La batterie de scorpions est toujours à la grande place ; de la milice et des maçons étaient sur le rempart il y a deux heures. Les hommes d'armes (3) sont intacts, en réserve à 150 m. Hommes d'armes (2), levées et archers (2) restent ébranlés après le feu de Vhagar ; je les rallie au train. Pertes de la bataille depuis le début : environ un homme sur dix-sept.",
+          "intention": "Garder la porte, laisser tomber le feu, battre la batterie au trébuchet ; puis pousser vers les Cruches et les rues de la poterne dès que la rue est praticable.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — J'exécute l'ordre de la reine (porte du Roi, puis rues de la poterne) : garder la voûte de la porte du Roi que nous avons prise, sans entrer dans la rue qui brûle derrière (pas de feu à nous re…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-rap-n-10-23",
+        "course": "rap-n-10-23",
+        "remis_au_tour": 11,
+        "parti_au_tour": 10,
+        "heure_depart": "Premier jour, la nuit — dixième heure de la nuit",
+        "bataille": "rhaenyra-bataille-2",
+        "bataille_nom": "Bataille 2",
+        "commandant_nom": "le capitaine des Coupe-jarrets",
+        "arrive_a": {
+          "secteur": "baraques-gue",
+          "nom": "Les baraques du gué",
+          "x": 1481,
+          "y": 375
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Coupe-jarrets",
+        "vient_de": {
+          "secteur": "quartiers-nord",
+          "nom": "Les quartiers du nord",
+          "x": 2450,
+          "y": 2600
+        },
+        "commandant": {
+          "texte": "Ordre reçu, je l'exécute. La bataille est entière aux quartiers du nord, vers le carrefour des Tavernes-Basses, côté est : 160 coupe-jarrets et 40 septons. Aucune perte, les hommes sont frais. Les septons prêchent contre les Verts depuis le tour dernier. Pas un Vert n'est en vue chez nous. À la Vieille Porte, nous avons vu au tour 8 environ 400 hommes d'armes et 200 hommes du guet. Ils barricadaient la porte et distribuaient du grain.",
+          "intention": "Je reste aux quartiers du nord et je continue à prêcher. Je me replie par le mur nord si une forte troupe verte vient.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Faire une proclamation — J'exécute l'ordre reçu au T4 : tourner contre les Verts la colère des quartiers du nord. Les septons prêchent contre les Verts, de place en place, sans bruit d'armes. Si la pro…"
+          ]
+        },
+        "releve": "4 troupes, 200 hommes — Les quartiers du nord ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-10-24",
+        "course": "rap-n-10-24",
+        "remis_au_tour": 11,
+        "parti_au_tour": 10,
+        "heure_depart": "Premier jour, la nuit — dixième heure de la nuit",
+        "bataille": "rhaenyra-bataille-3",
+        "bataille_nom": "Bataille 3",
+        "commandant_nom": "le capitaine des Éclaireurs à cheval",
+        "arrive_a": {
+          "secteur": "baraques-gue",
+          "nom": "Les baraques du gué",
+          "x": 1481,
+          "y": 375
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Éclaireurs à cheval",
+        "vient_de": {
+          "secteur": "abords-vieille-porte",
+          "nom": "Les abords de la Vieille Porte",
+          "x": 1680,
+          "y": 2950
+        },
+        "commandant": {
+          "texte": "Ordre du tour 2 toujours en main, je l'exécute. Arrivés aux abords de la Vieille Porte, à 450 m du mur. Au complet, chevaux frais, flèches pleines. Rien vu sortir, ni personne de rang, ni troupe, depuis la porte des Dragons jusqu'ici.",
+          "intention": "Je reprends la ronde en sens inverse : porte des Dieux, puis porte du Lion, puis porte du Roi, toujours à 400 m des murs.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Se porter à — J'exécute l'ordre reçu au tour 2 (ronde des portes, chemin inverse) : passer devant la porte des Dieux à 400 m au moins du mur, l'œil sur toute personne de rang ou groupe escorté qui fuir…"
+          ]
+        },
+        "releve": "2 troupes, 120 hommes — Les abords de la Vieille Porte ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-voix-rhaenyra-bataille-1-12",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 12,
+        "parti_au_tour": 12,
+        "heure_depart": null,
+        "bataille": "rhaenyra-bataille-1",
+        "bataille_nom": "Bataille 1",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "qui": "le capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "baraques-gue",
+          "nom": "Les baraques du gué",
+          "x": 1481,
+          "y": 375
+        },
+        "arrive_a": {
+          "secteur": "baraques-gue",
+          "nom": "Les baraques du gué",
+          "x": 1481,
+          "y": 375
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Reçu de vive voix, j'exécute. Porte du Roi tenue : Hommes d'armes (1), environ 320, à la porte ; Hommes d'armes (3), environ 390, frais, en réserve tout près ; Archers (1) en ordre. Hommes d'armes (2), les deux levées et Archers (2) sont ébranlés et se refont au train. Devant nous, la batterie de la grande place est vue ; le Guet, la milice et la batterie mobile n'ont pas été revus depuis quatre heures. Pertes cumulées : environ un homme sur vingt.",
+          "intention": "Hommes d'armes (1) éteignent le feu derrière la porte, Hommes d'armes (3) tiennent la voûte et les couvrent, le trébuchet cesse de tirer ; les septons passent la porte et prêchent pour faire baisser la colère. La poussée vers les Cruches et la poterne attend que le feu soit éteint.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Éteindre un feu — J'exécute l'ordre de la reine reçu de vive voix : éteindre le feu du quartier de la porte du Roi, pour sauver la ville et retourner les habitants contre les Verts. Pas de poussée vers…",
+            "n2-septons-3 Se porter à — J'exécute l'ordre de la reine : les septons passent la porte derrière les hommes d'armes et prêchent dans le quartier de la porte du Roi pour faire BAISSER la colère contre nous (capacité des…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-rap-n-11-25",
+        "course": "rap-n-11-25",
+        "remis_au_tour": 12,
+        "parti_au_tour": 11,
+        "heure_depart": "Deuxième jour, l'aube — première heure du jour",
+        "bataille": "rhaenyra-bataille-3",
+        "bataille_nom": "Bataille 3",
+        "commandant_nom": "le capitaine des Éclaireurs à cheval",
+        "arrive_a": {
+          "secteur": "baraques-gue",
+          "nom": "Les baraques du gué",
+          "x": 1481,
+          "y": 375
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Éclaireurs à cheval",
+        "vient_de": {
+          "secteur": "faubourg-rose",
+          "nom": "Le faubourg de la Rose",
+          "x": 850,
+          "y": 1950
+        },
+        "commandant": {
+          "texte": "Reçu l'ordre de ronde, je l'exécute. Nous sommes devant la porte des Dieux, à 400 m du mur, au complet : cent vingt chevaux, frais, flèches pleines. Sur le rempart de la porte des Dieux, environ quatre cents miliciens, probablement de la milice de la ville. Personne n'est sorti, je n'ai vu aucune personne de rang.",
+          "intention": "Je poursuis la ronde vers la porte du Lion, puis vers la porte du Roi.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Se porter à — J'exécute l'ordre reçu au tour 2 : la ronde des portes hors les murs continue, de la porte des Dieux à la porte du Lion. Le but est de voir et d'intercepter toute personne de rang qui fui…"
+          ]
+        },
+        "releve": "2 troupes, 120 hommes — Le faubourg de la Rose ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-12-26",
+        "course": "rap-n-12-26",
+        "remis_au_tour": 12,
+        "parti_au_tour": 12,
+        "heure_depart": "Deuxième jour, septième heure du jour",
+        "bataille": "rhaenyra-bataille-2",
+        "bataille_nom": "Bataille 2",
+        "commandant_nom": "le capitaine des Coupe-jarrets",
+        "arrive_a": {
+          "secteur": "baraques-gue",
+          "nom": "Les baraques du gué",
+          "x": 1481,
+          "y": 375
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Coupe-jarrets",
+        "vient_de": {
+          "secteur": "quartiers-nord",
+          "nom": "Les quartiers du nord",
+          "x": 2450,
+          "y": 2600
+        },
+        "commandant": {
+          "texte": "Ordre du T4 bien reçu, je l'exécute. La bataille est entière aux quartiers du nord, près de la place des Trois-Seaux à l'ouest. Je n'ai aucune perte et mes hommes sont frais. Les septons prêchent contre les Verts. Je ne vois aucun Vert dans le quartier. Au T8, nous avons vu à la Vieille Porte environ 400 hommes d'armes et 200 du guet, qui barricadaient la porte et distribuaient du grain. Je ne les ai pas revus depuis.",
+          "intention": "Nous continuons de prêcher dans les quartiers du nord et nous les tenons sans combat. Si une forte troupe verte vient, nous repassons le mur nord.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Faire une proclamation — J'exécute l'ordre reçu au T4 : tourner contre les Verts la colère des quartiers du nord, que nous tenons seuls et en ordre depuis deux tours. Pas de feu, pas de pillage, aucune…"
+          ],
+          "ecrit_au_tour": 12
+        },
+        "releve": "4 troupes, 200 hommes — Les quartiers du nord ; aucun ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-12-27",
+        "course": "rap-n-12-27",
+        "remis_au_tour": 13,
+        "parti_au_tour": 12,
+        "heure_depart": "Deuxième jour, septième heure du jour",
+        "bataille": "rhaenyra-bataille-3",
+        "bataille_nom": "Bataille 3",
+        "commandant_nom": "le capitaine des Éclaireurs à cheval",
+        "arrive_a": {
+          "secteur": "baraques-gue",
+          "nom": "Les baraques du gué",
+          "x": 1481,
+          "y": 375
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Éclaireurs à cheval",
+        "vient_de": {
+          "secteur": "faubourg-lion",
+          "nom": "Le faubourg du Lion",
+          "x": 880,
+          "y": 1400
+        },
+        "commandant": {
+          "texte": "Reçu, j'exécute la ronde. Passés au faubourg du Lion, au complet, chevaux frais, douze flèches par homme. Personne n'est sorti. Toujours environ 400 miliciens sur le rempart de la porte des Dieux, immobiles.",
+          "intention": "Je file devant la porte du Roi, aux baraques du gué, puis je reprends la ronde vers le Lion.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Se porter à — J'exécute l'ordre reçu (ronde des portes) : étape devant la porte du Roi, aux baraques du gué, hors les murs et à plus de 350 m du rempart, pour guetter toute personne de rang qui fuirait…"
+          ]
+        },
+        "releve": "2 troupes, 120 hommes — Le faubourg du Lion ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-13-30",
+        "course": "rap-n-13-30",
+        "remis_au_tour": 13,
+        "parti_au_tour": 13,
+        "heure_depart": "Deuxième jour, dixième heure du jour",
+        "bataille": "rhaenyra-bataille-1",
+        "bataille_nom": "Bataille 1",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "baraques-gue",
+          "nom": "Les baraques du gué",
+          "x": 1481,
+          "y": 375
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "porte-roi",
+          "nom": "La porte du Roi",
+          "x": 1930,
+          "y": 820
+        },
+        "commandant": {
+          "texte": "Reçu, Majesté : j'éteins le feu et mes septons prêchent. Aucune perte nouvelle à ma connaissance ; environ 160 hommes perdus depuis le début. Hommes d'armes (1) et (3) frais et solides ; Hommes d'armes (2), les deux levées et Archers (2) ébranlés mais en ordre, ils portent l'eau en arrière. Trébuchet monté, il ne tire plus. Ennemi : une batterie de scorpions vue il y a deux heures sur la grande place (au sud de la porte) ; guet, milice et une batterie mobile vus il y a six heures, peut-être partis.",
+          "intention": "Toute la bataille aux seaux vers le point que vous avez désigné, Hommes d'armes (3) tenant la voûte. Feu éteint, je tiens les rues entre la porte et les Cruches en ordre, puis je reprends la marche vers les rues de la poterne.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Éteindre un feu — J'exécute l'ordre de la reine reçu de vive voix : éteindre le feu du quartier de la porte du Roi, au point qu'elle a désigné, pour sauver la ville et retourner la colère du quartier c…",
+            "n2-septons-3 Se porter à — J'exécute l'ordre de la reine : les septons entrent derrière la voûte, au milieu des habitants qui voient nos hommes porter l'eau, et prêchent pour faire baisser la colère contre nous et la to…"
+          ],
+          "ecrit_au_tour": 13
+        },
+        "releve": "10 troupes, 2652 hommes — La porte du Roi, Les baraques du gué ; 1 ennemi en vue"
+      },
+      {
+        "id": "bulle-rap-n-13-31",
+        "course": "rap-n-13-31",
+        "remis_au_tour": 13,
+        "parti_au_tour": 13,
+        "heure_depart": "Deuxième jour, dixième heure du jour",
+        "bataille": "rhaenyra-bataille-2",
+        "bataille_nom": "Bataille 2",
+        "commandant_nom": "le capitaine des Coupe-jarrets",
+        "arrive_a": {
+          "secteur": "baraques-gue",
+          "nom": "Les baraques du gué",
+          "x": 1481,
+          "y": 375
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Coupe-jarrets",
+        "vient_de": {
+          "secteur": "quartiers-nord",
+          "nom": "Les quartiers du nord",
+          "x": 2450,
+          "y": 2600
+        },
+        "commandant": {
+          "texte": "Rien de nouveau depuis le dernier rapport. La bataille est réunie aux quartiers du nord, à environ 450 m à l'est du carrefour des Tavernes-Basses. Personne n'est tombé. Les hommes sont frais et en bon ordre. Aucun Vert n'est en vue. Les dernières troupes vertes vues l'ont été à la Vieille Porte, il y a huit heures, et nous les avons perdues de vue.",
+          "intention": "Les septons continuent de prêcher contre les Verts, et les coupe-jarrets les gardent. Si le quartier est gagné, nous passerons au prochain quartier du nord, sans dépasser la colline de Rhaenys.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Faire une proclamation — J'exécute l'ordre reçu au T4 : tourner contre les Verts la colère des quartiers du nord, que nous tenons seuls, sans feu, sans pillage et sans violence contre les habitants."
+          ],
+          "ecrit_au_tour": 13
+        },
+        "releve": "4 troupes, 200 hommes — Les quartiers du nord ; aucun ennemi en vue"
+      }
+    ],
+    "attendus": {
+      "les_miens": [
+        {
+          "id": "cav-n-13-28",
+          "genre": "retour",
+          "vers": "n2-coupe-jarrets-1",
+          "bataille": "rhaenyra-bataille-2",
+          "ordre": "Se porter à — Le Crochet — Rues de la poterne ; but : De nuit et sans être vus, gagner les rues de la poterne et franchir le passage oublié du château, cinquante par cinquante, pour aller droit à Maegor saisir le roi Aegon et sa famille vi…",
+          "parti_au_tour": 13,
+          "arrivee_prevue_au_tour": 13,
+          "attendu_au_tour": 14,
+          "silence_tours": 0,
+          "etat": "en route"
+        },
+        {
+          "id": "cav-n-13-29",
+          "genre": "retour",
+          "vers": "n2-chevaliers-1",
+          "bataille": null,
+          "ordre": "Couper une route — La plaine du couchant — 500 m au sud-ouest de : La porte des Dieux ; but : Fermer les sorties de l'ouest (porte des Dieux, porte du Lion) et la route du couchant à toute litière, train ou personne de rang qui fuirait la …",
+          "parti_au_tour": 13,
+          "arrivee_prevue_au_tour": 13,
+          "attendu_au_tour": 14,
+          "silence_tours": 0,
+          "etat": "en route"
+        }
+      ],
+      "des_batailles": [
+        {
+          "bataille": "rhaenyra-bataille-1",
+          "nom": "Bataille 1",
+          "commandant": "le capitaine des Hommes d'armes",
+          "dernier_rapport_au_tour": 13,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        },
+        {
+          "bataille": "rhaenyra-bataille-2",
+          "nom": "Bataille 2",
+          "commandant": "le capitaine des Coupe-jarrets",
+          "dernier_rapport_au_tour": 13,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        },
+        {
+          "bataille": "rhaenyra-bataille-3",
+          "nom": "Bataille 3",
+          "commandant": "le capitaine des Éclaireurs à cheval",
+          "dernier_rapport_au_tour": 13,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        }
+      ]
+    },
+    "batailles": [
+      {
+        "id": "rhaenyra-bataille-1",
+        "nom": "Bataille 1",
+        "chef": "le capitaine des Hommes d'armes",
+        "rapport_du_tour": 13,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "rhaenyra-bataille-2",
+        "nom": "Bataille 2",
+        "chef": "le capitaine des Coupe-jarrets",
+        "rapport_du_tour": 13,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "rhaenyra-bataille-3",
+        "nom": "Bataille 3",
+        "chef": "le capitaine des Éclaireurs à cheval",
+        "rapport_du_tour": 13,
+        "cavalier_en_route": false
+      }
+    ]
+  },
+  "messagers": [
+    {
+      "id": "cav-n-13-28",
+      "porteur": "cavalier",
+      "nom": "Cavalier du souverain",
+      "vers": "n2-coupe-jarrets-1",
+      "ordre": "Se porter à — Le Crochet — Rues de la poterne ; but : De nuit et sans être vus, gagner les rues de la poterne et franchir le passage oublié du château, cinquante par cinquante, pour aller droit à Maegor saisir le roi Aegon et sa famille vi…",
+      "x": 1481,
+      "y": 375,
+      "depart": "au tour 13",
+      "arrivee_prevue": "arrivé",
+      "etat": "arrivé",
+      "trajet": [
+        [
+          1694,
+          480
+        ],
+        [
+          1930,
+          820
+        ],
+        [
+          2200,
+          1380
+        ],
+        [
+          2376,
+          1824
+        ],
+        [
+          2450,
+          2600
+        ]
+      ]
+    },
+    {
+      "id": "cav-n-13-29",
+      "porteur": "cavalier",
+      "nom": "Cavalier du souverain",
+      "vers": "n2-chevaliers-1",
+      "ordre": "Couper une route — La plaine du couchant — 500 m au sud-ouest de : La porte des Dieux ; but : Fermer les sorties de l'ouest (porte des Dieux, porte du Lion) et la route du couchant à toute litière, train ou personne de rang qui fuirait la …",
+      "x": 1481,
+      "y": 375,
+      "depart": "au tour 13",
+      "arrivee_prevue": "arrivé",
+      "etat": "arrivé",
+      "trajet": [
+        [
+          1694,
+          480
+        ],
+        [
+          880,
+          1400
+        ],
+        [
+          850,
+          1950
+        ],
+        [
+          1680,
+          2950
+        ],
+        [
+          3150,
+          4400
+        ]
+      ]
+    }
+  ],
+  "peuple": {
+    "_": "La colère des quartiers où vous avez des troupes ou que vous tenez : 0 à 6, et le camp qu'elle vise. 4–5 : troubles ; 6 : émeute. « tenu » : vous y êtes seuls, vous pouvez y distribuer du grain, proclamer, pendre vos pillards.",
+    "quartiers": [
+      {
+        "id": "porte-roi",
+        "nom": "La porte du Roi",
+        "colere": 5,
+        "contre": "noirs",
+        "etat": "troubles",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "quartiers-nord",
+        "nom": "Les quartiers du nord",
+        "colere": 6,
+        "contre": "verts",
+        "etat": "émeute",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "abords-vieille-porte",
+        "nom": "Les abords de la Vieille Porte",
+        "colere": 1,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "faubourg-rose",
+        "nom": "Le faubourg de la Rose",
+        "colere": 0,
+        "contre": null,
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "baraques-gue",
+        "nom": "Les baraques du gué",
+        "colere": 6,
+        "contre": "verts",
+        "etat": "émeute",
+        "tenu": true,
+        "pillards_a_pendre": false
+      }
+    ]
+  }
+}

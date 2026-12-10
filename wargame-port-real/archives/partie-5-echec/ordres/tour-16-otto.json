@@ -1,0 +1,373 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 16,
+  "phase": "assaut",
+  "moment": "Quatrième jour, l'aube — première heure du jour — une heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T18:05:48.022Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "dr-garde-maison",
+        "nom": "Garde de maison",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3736,
+          "y": 1331,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 93,
+            "distance_texte": "90 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le Donjon Rouge — 90 m au nord-ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3459,
+        "y": 1201,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 35,
+          "distance_texte": "40 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Le roi, les reines et les enfants sont hors de la ville. Le trésor et ser Tyland n'ont pas pu passer cette nuit : ils attendent à Maegor, derrière le Pont-levis de Maegor. La barque de lord Larys reprend dans deux heures. La Garde Royale les mène alors par le Passage dérobé de Maegor jusqu'à l'eau, même de jour, puis revient tenir le Passage dérobé et le Pont-levis de Maegor. Le reste ne bouge pas : Garde de maison à la Voûte de la barbacane, à la Herse, à la Salle des assommoirs, à Ses caves et à la Tour du sud-est ; Garde jurée à demeure à l'Escalier du boyau ; arbalétriers à demeure à la Poterne de l'ouest, qui battent les Rues de la poterne ; maçons au murage de la Porte ferrée. La batterie (2) reste à la Voûte et garde le ciel au-dessus de La grande cour, où Vhagar se tient. Le château doit tenir jusqu'à l'arrivée de l'ost du roi, qu'on annonce à un jour ou un jour et demi.",
+      "condition": "Si un ennemi est vu sur le fleuve ou à l'amont, ou un dragon ennemi au-dessus de la rive, le trésor reste à Maegor, pont-levis levé, et on retente à la barque suivante. Si les coupe-jarrets attaquent la Poterne ou sortent des Rues de la poterne : la Garde jurée et les arbalétriers les arrêtent sur place, sans les poursuivre dans les maisons. Si les nôtres de la rue de Fer refluent jusqu'au Crochet, ouvrez-leur seulement la Porte de la tour de la Main. Si un dragon ennemi plonge sur La grande cour, la batterie (2) tire sur lui avant tout.",
+      "suite": null,
+      "arret": "Aucune sortie. On n'ouvre la Poterne de l'ouest, la Voûte et la Herse à personne, ni héraut, ni rendu, ni homme qui se dit des nôtres. La Garde Royale ne passe pas le fleuve avec le trésor. Le trésor ne passe jamais par le Crochet.",
+      "roles": "",
+      "message": {
+        "mission": "Le roi, les reines et les enfants sont hors de la ville. Le trésor et ser Tyland n'ont pas pu passer cette nuit : ils attendent à Maegor, derrière le Pont-levis de Maegor. La barque de lord Larys reprend dans deux heures. La Garde Royale les mène alors par le Passage dérobé de Maegor jusqu'à l'eau, même de jour, puis revient tenir le Passage dérobé et le Pont-levis de Maegor. Le reste ne bouge pas : Garde de maison à la Voûte de la barbacane, à la Herse, à la Salle des assommoirs, à Ses caves et à la Tour du sud-est ; Garde jurée à demeure à l'Escalier du boyau ; arbalétriers à demeure à la Poterne de l'ouest, qui battent les Rues de la poterne ; maçons au murage de la Porte ferrée. La batterie (2) reste à la Voûte et garde le ciel au-dessus de La grande cour, où Vhagar se tient. Le château doit tenir jusqu'à l'arrivée de l'ost du roi, qu'on annonce à un jour ou un jour et demi.",
+        "limite": "Aucune sortie. On n'ouvre la Poterne de l'ouest, la Voûte et la Herse à personne, ni héraut, ni rendu, ni homme qui se dit des nôtres. La Garde Royale ne passe pas le fleuve avec le trésor. Le trésor ne passe jamais par le Crochet.",
+        "imprevu": "Si un ennemi est vu sur le fleuve ou à l'amont, ou un dragon ennemi au-dessus de la rive, le trésor reste à Maegor, pont-levis levé, et on retente à la barque suivante. Si les coupe-jarrets attaquent la Poterne ou sortent des Rues de la poterne : la Garde jurée et les arbalétriers les arrêtent sur place, sans les poursuivre dans les maisons. Si les nôtres de la rue de Fer refluent jusqu'au Crochet, ouvrez-leur seulement la Porte de la tour de la Main. Si un dragon ennemi plonge sur La grande cour, la batterie (2) tire sur lui avant tout.",
+        "compte_rendu": "Dites-moi dès que le trésor est à la barque, ou qu'il a renoncé et pourquoi. Puis à chaque heure : l'état du murage, la Poterne, les coupe-jarrets, et tout dragon vu."
+      },
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dr-garde-maison",
+            "nom": "Garde de maison"
+          },
+          {
+            "id": "dr-garde-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "dr-garde-juree",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "dr-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dr-scorpions-b",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "dr-train",
+            "nom": "Train de bagages"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "dr-scorpions-a",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dr-macons",
+            "nom": "Maçons et charpentiers (1)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "p-tresor",
+        "nom": "Le trésor royal",
+        "type": "tresor",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3456,
+          "y": 1147,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "au sud"
+          },
+          "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "fuir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2146,
+        "y": -1672,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "L'essart du Bac",
+          "id": "essart-bac",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — L'essart du Bac"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la prochaine barque de lord Larys, dans deux heures, de jour comme de nuit",
+      "but": "Le trésor rejoint le roi à l'essart du Bac par le Passage dérobé de Maegor et la barque de lord Larys, par le même chemin que le roi, escorté par la Garde Royale jusqu'à l'eau. Si le château tombe, l'or du roi ne doit pas tomber avec lui.",
+      "condition": "Si l'amont ou le fleuve est gardé, ou si un dragon ennemi est en vue au-dessus de la rive, le trésor reste à Maegor derrière le pont-levis et retente à la barque suivante. Jamais par le Crochet.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "p-tyland",
+        "nom": "ser Tyland Lannister",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3430,
+          "y": 1220,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 4,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "fuir",
+        "libelle": "fuir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2146,
+        "y": -1672,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "rive-sud",
+          "nom": "La rive sud de la Néra"
+        },
+        "repere": {
+          "nom": "L'essart du Bac",
+          "id": "essart-bac",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rive sud de la Néra — L'essart du Bac"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "avec le trésor, dans la même barque",
+      "but": "Ser Tyland accompagne le trésor jusqu'à l'essart du Bac et le garde pour le roi : il ne doit pas être pris avec les clés de l'or.",
+      "condition": "Si le trésor ne part pas, ser Tyland reste à Maegor avec lui.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "p-larys",
+        "nom": "lord Larys Fort",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3455,
+          "y": 1228,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 23,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "rester",
+        "libelle": "rester",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3455,
+        "y": 1228,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 23,
+          "distance_texte": "20 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Salle du Trône",
+        "chateau": "salle-trone"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Lord Larys reste au château. Ses bateliers reprennent la barque dans deux heures pour le trésor, puis rentrent. Ses chuchoteurs cherchent tout autre passage, cave ou poterne que l'ennemi connaîtrait mieux que nous autour du Crochet et des Rues de la poterne, et me disent ce que la colonne de la rue de Fer prépare.",
+      "condition": "S'il apprend qu'on guette l'amont ou le fleuve, il retient la barque et me le fait savoir.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "vhagar",
+        "nom": "Vhagar",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Aemond Targaryen",
+        "position": {
+          "x": 3589,
+          "y": 1146,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 175,
+            "distance_texte": "200 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Donjon Rouge — 200 m au sud-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "placer-reserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3589,
+        "y": 1146,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 175,
+          "distance_texte": "200 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le Donjon Rouge — La grande cour",
+        "chateau": "grande-cour"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Vhagar se tient en réserve dans La grande cour, sous les scorpions de la Voûte : sa seule présence retient Caraxès et l'assaut de la rue de Fer. Le temps joue pour nous, l'ost du roi est à un jour ; je ne risque pas mon seul dragon monté dans un duel.",
+      "condition": "Si Caraxès descend brûler la barricade du Puits-de-Fer ou celle de la rue de Fer, ou si la colonne fraîche (hommes d'armes et marins) monte à l'assaut du Puits-de-Fer, Vhagar fait une seule passe brève pour intimider la colonne qui attaque, sans brûler les maisons, puis rentre aussitôt dans La grande cour. Si deux dragons ennemis ou plus sont en l'air ensemble, il ne sort pas. Il ne poursuit jamais un dragon hors de portée de nos batteries.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

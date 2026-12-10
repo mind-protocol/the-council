@@ -15,7 +15,7 @@
 // Ce module ne lit ni la vérité ni l'autre camp : seulement la vue du camp, que le serveur lui passe.
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { reglages, actif, souverainsDe, chevauchee, pied, volTrace } from './cavaliers.mjs';
+import { reglages, actif, souverainsDe, chevauchee, pied, volTrace, aPorteeDeVoix, porteeDeVoix } from './cavaliers.mjs';
 
 // Un nom dit par le chef des armées, ramené à l'essentiel : sans accents, sans casse, sans article ni ponctuation.
 const norme = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/^(la|le|les|l) /, '');
@@ -72,18 +72,32 @@ export function creerMessages(d) {
       if (!moi?.secteur || !cible?.secteur) return { moyen: 'inconnu', texte: 'trajet inconnu' };
       // le commandant écrit ses ordres à l'ouverture d'un tour : une lettre remise au tour N agit au tour N + 1
       const T = partie.echelles[ech].tour;
-      if ((cible.id === moi.id || cible.secteur === moi.secteur) && c.cfg.commandants?.reaction_immediate === true) return { moyen: 'voix', minutes: 0, tours: 0, agit_au_tour: T, texte: 'de vive voix : le commandant refait ses ordres aussitôt, ils changent dès ce tour' };
-      if (cible.id === moi.id || cible.secteur === moi.secteur) return { moyen: 'voix', minutes: 0, tours: 0, agit_au_tour: T + 1, texte: `de vive voix : le commandant donnera ses ordres au tour ${T + 1}` };
+      const aLaVoix = aPorteeDeVoix(moi, cible, porteeDeVoix(c.cfg));      // 150 m du souverain, et non plus « même quartier »
+      if (aLaVoix && c.cfg.commandants?.reaction_immediate === true) return { moyen: 'voix', minutes: 0, tours: 0, agit_au_tour: T, texte: 'de vive voix : le commandant refait ses ordres aussitôt, ils changent dès ce tour' };
+      if (aLaVoix) return { moyen: 'voix', minutes: 0, tours: 0, agit_au_tour: T + 1, texte: `de vive voix : le commandant donnera ses ordres au tour ${T + 1}` };
       const carte = d.lireJson(c.cfg.fichiers.secteurs);
-      const r = chevauchee(carte, { portes: {}, secteurs: {} }, camp, pied(carte, moi), cible.secteur, R);
+      // LA ROUTE ET SON RISQUE, D'APRÈS LA VUE DU CAMP : les quartiers où il voit l'ennemi (observation placée, de moins de
+      // trois heures, hors dragons, personnes et navires), seul ou parmi les siens. Le cavalier les évite si le détour reste
+      // sous le double ; l'arbitre, lui, compte sur la vérité.
+      const eux = new Set((vue.observations || []).filter((o) => o.secteur && o.x != null && !o.entendu && (o.age_heures ?? 0) <= 3 && !/dragon|personne|navire|nef|galere|barque|reseau/i.test(`${o.genre || ''} ${o.pion_type || ''}`)).map((o) => o.secteur));
+      const siens = new Set((vue.forces || []).filter((f) => f.secteur && !f.a_bord_de).map((f) => f.secteur));
+      const ennemis = { seul: new Set([...eux].filter((s) => !siens.has(s))), dispute: new Set([...eux].filter((s) => siens.has(s))) };
+      const r = chevauchee(carte, { portes: {}, secteurs: {} }, camp, pied(carte, moi), cible.secteur, R, { jusqua: cible, ennemis });
       if (!r) return { moyen: 'aucun', texte: 'aucun chemin à cheval : ce message ne peut pas partir' };
+      const nomS = (id) => carte.secteurs.find((s) => s.id === id)?.nom || id, k = r.risques || { seul: 0, dispute: 0 };
+      const risque = !k.seul && !k.dispute ? "sûre d'après ce que tu vois" : [k.seul ? `${k.seul} quartier(s) que l'ennemi tient seul (le cavalier passe sur 7+)` : '', k.dispute ? `${k.dispute} quartier(s) disputé(s) (5+)` : ''].filter(Boolean).join(', ');
+      const route = `${(r.par || []).length > 1 ? 'par ' + r.par.slice(0, -1).map(nomS).join(', ') : 'directe'}, ${r.minutes} min, ${risque}${r.detour ? ` — détour pris pour éviter l'ennemi (le plus court : ${r.detour.direct_min} min, à travers ${r.detour.direct.seul + r.detour.direct.dispute} quartier(s) où il est)` : ''}`;
       // la durée d'un tour, comptée comme l'arbitre la compte (outils/preparer.mjs)
       const P = partie.echelles[ech], A = c.cfg.phases?.assaut || {};
       const heures = Number(P.duree_tour_heures) || (T >= (A.duree_des_le_tour || 1) ? Number(A.duree_tour_heures) || 1 : 1), dureeMin = P.phase === 'assaut' ? 60 * heures : 720;
       const tours = Math.round(r.minutes / dureeMin);
       // une lettre qui atteint le commandant au cours d'un tour est déjà dans les ordres qu'il écrit pour ce tour (outils/vues.mjs)
       const agit = T + Math.max(1, tours);
-      return { moyen: 'cavalier', minutes: r.minutes, tours, agit_au_tour: agit, texte: `par cavalier, environ ${r.minutes} min si la route est libre : le commandant en tiendra compte dans ses ordres du tour ${agit}` };
+      // la distance à vol d'oiseau et la portée de voix : le souverain doit voir ce que lui coûte de se tenir loin
+      const voix = porteeDeVoix(c.cfg), loin = [moi.x, moi.y, cible.x, cible.y].every(Number.isFinite) ? Math.round(Math.hypot(moi.x - cible.x, moi.y - cible.y) / 10) * 10 : null;
+      const ou = loin != null ? `le commandant est à ${loin} m du souverain, hors de voix (${voix} m)` : `le commandant est hors de voix (${voix} m)`;
+      return { moyen: 'cavalier', minutes: r.minutes, tours, agit_au_tour: agit, distance_m: loin, voix_m: voix, duree_tour_min: dureeMin, route, risques: k,
+        texte: `par cavalier : ${ou} ; environ ${r.minutes} min si la route est libre (${route}), la lettre jouera au tour ${agit}. À moins de ${voix} m, la voix suffit et il refait ses ordres sans attendre le cavalier` };
     } catch { return { moyen: 'inconnu', texte: 'trajet inconnu' }; }
   }
 
@@ -313,7 +327,7 @@ ${suite}`, 1500) } : net;
   };
   const texteCavaliers = (c, camp, vue) => {
     const cav = vue?.cavaliers || d.cavaliersAuDepart(c.cfg, camp);
-    return cav ? `\nCAVALIERS : ${cav.libres} libre(s) sur ${cav.total} auprès de ton souverain${(cav.en_course || []).length ? ` ; en course : ${cav.en_course.map((x) => `vers ${x.vers}, de retour au tour ${x.retour_prevu ?? '?'}`).join(' ; ')}` : ''}. Un message à un commandant qui n'est pas dans le secteur de ton souverain prend un cavalier.\n` : '';
+    return cav ? `\nCAVALIERS : ${cav.libres} libre(s) sur ${cav.total} auprès de ton souverain${(cav.en_course || []).length ? ` ; en course : ${cav.en_course.map((x) => `vers ${x.vers}, ${x.etat || 'de retour au tour ' + (x.retour_prevu ?? '?')}`).join(' ; ')}` : ''}. Un message à un commandant qui n'est pas dans le secteur de ton souverain prend un cavalier.\n` : '';
   };
   const FORMAT_PLAN = 'FORMAT D\'UN PLAN (champ `plans` de ta réponse ; deux plans réellement différents, trois si la situation l\'offre, `id` « A », « B », « C » ; un seul si ton chef dicte le sien) : `{ "id": "A", "nom": "trois mots", "idee": "une phrase : comment on gagne", "effort": "quelle bataille porte l\'effort", "batailles": [ { "bataille": "<id>", "verbe": "ce qu\'elle fait, en clair", "lieu": <lieu>, "but": "…", "suite": { "verbe": "ce qu\'elle fait ensuite", "lieu": <lieu>, "si": "condition de passage" }, "arret": "ce qui l\'arrête" } ], "directs": [ { "unite": "<pion hors bataille>", "verbe": "…", "lieu": <lieu>, "but": "…" } ], "refus": "ce qu\'on s\'interdit", "hypotheses": "ce qu\'on suppose de l\'ennemi pour que ce plan marche", "cavaliers": "combien de messages, combien de cavaliers, quand le dernier commandant sera prévenu", "prix": "ce que ce plan coûte ou risque" }`. Chaque bataille y a son rôle (attaquer, fixer, couvrir, tenir, réserve) ; deux maillons au plus ; `arret` toujours. Ne détaille jamais les troupes d\'une bataille. Quand tu proposes des plans, ton texte ne les décrit pas : il dit lequel tu prendrais et pourquoi, en deux phrases.\n';
   const FORMAT_MESSAGE = 'FORMAT D\'UN MESSAGE (champ `messages` de ta réponse, un par bataille) : `{ "id": "court", "bataille": "<id>", "lieu": <lieu de la mission, facultatif>, "mission": "ce qu\'on attend de la bataille, où, pour quand, et à quoi cela sert", "limite": "la ligne à ne pas franchir", "imprevu": "la conduite à tenir si cela tourne autrement : deux ou trois cas", "compte_rendu": "ce que tu veux savoir en retour, et quand" }`. Tu écris à un commandant, pas à des troupes : ne lui dis pas comment ranger ses hommes. Le message sera lu à l\'arrivée du cavalier : il doit rester vrai une heure ou trois plus tard.\n';
@@ -340,14 +354,18 @@ Ton texte fait trois phrases au plus : combien de messages, lesquels passent à 
 
   // ------------------------------------------------------------------ ce qu'on dit au commandant qui reçoit
   /** Un ordre reçu, tel que le commandant le lit : un message a ses quatre parties, en entier. */
-  function ligneRecue(o, tourVue) {
-    const tete = o.en_cours_de_tour ? `- le cavalier de ton souverain, parti au tour ${o.parti_au_tour}, t'atteint au début de l'heure qui s'ouvre : tes ordres de ce tour en tiennent compte` : `- reçu au tour ${o.recu_au_tour} (${o.par === 'voix' ? 'de vive voix' : 'par cavalier, parti au tour ' + o.parti_au_tour})`;
+  // Ce que le porteur dit des autres batailles (outils/cavaliers.mjs, nouvellesDesAutres) : daté, et déjà vieux.
+  const texteNouvelles = (nv) => !Array.isArray(nv) || !nv.length ? '' : "\n    CE QUE LE PORTEUR T'APPREND DES AUTRES BATAILLES (ce qu'on savait auprès de ton souverain à son départ : c'est déjà vieux quand tu le lis, et rien ne dit qu'elles ont fait depuis ce qu'on leur a écrit) :"
+    + nv.map((n) => `\n    - « ${n.bataille} »${n.chef ? ` (${n.chef})` : ''}${n.ou ? ` : vers ${n.ou}` : ''}${n.hommes ? `, environ ${n.hommes} hommes` : ''}${n.su_au_tour != null ? `, d'après ses nouvelles du tour ${n.su_au_tour}` : ''}${n.mission ? ` ; mission écrite au tour ${n.mission_au_tour} : « ${n.mission} »` : ''}`).join('');
+  function ligneRecue(o, tourVue, avecNouvelles = true) {
+    const tete = o.arrive_min > 0 ? `- le cavalier de ton souverain, parti ce tour, t'atteint à la minute ${o.arrive_min} de l'heure qui s'ouvre : tes ordres de ce tour partent à cette minute` : o.en_cours_de_tour ? `- le cavalier de ton souverain, parti au tour ${o.parti_au_tour}, t'atteint au début de l'heure qui s'ouvre : tes ordres de ce tour en tiennent compte` : `- reçu au tour ${o.recu_au_tour} (${o.par === 'voix' ? 'de vive voix' : 'par cavalier, parti au tour ' + o.parti_au_tour})`;
     const m = o.ordre?.message;
-    if (!m?.mission) return `${tete} : ${o.texte}`;
+    const nv = avecNouvelles ? texteNouvelles(o.nouvelles || o.ordre?.nouvelles || m?.nouvelles) : '';
+    if (!m?.mission) return `${tete} : ${o.texte}${nv}`;
     const neuf = tourVue != null && o.recu_au_tour >= tourVue && !o.deja_lu;      // deja_lu : annoncée à la vue d'avant, quand son cavalier était en chemin
-    return `${tete}${neuf ? ' — CE MESSAGE VIENT D\'ARRIVER : il te réveille, relis-le en entier avant d\'écrire' : ''} — MESSAGE DE TON SOUVERAIN :\n    ${texteDuMessage(m, '\n    ')}`;
+    return `${tete}${neuf ? ' — CE MESSAGE VIENT D\'ARRIVER : il te réveille, relis-le en entier avant d\'écrire' : ''} — MESSAGE DE TON SOUVERAIN :\n    ${texteDuMessage(m, '\n    ')}${nv}`;
   }
-  const CONSIGNE_COMMANDANT = "- Quand ce que tu as reçu est un MESSAGE (mission, limite, imprévu, compte rendu) : c'est toi, et toi seul, qui décides des ordres de tes troupes pour remplir la MISSION — qui tire, qui monte, qui reste en réserve. Ne franchis jamais la LIMITE. Devant un cas prévu par « DEVANT L'IMPRÉVU », fais ce qui est écrit ; devant un cas que personne n'a prévu, sers la mission au mieux. Le COMPTE RENDU ATTENDU te dit ce que ton souverain guette : tes rapports partent seuls par ton cavalier, veille seulement à ce que tes troupes soient là où il pourra le constater.";
+  const CONSIGNE_COMMANDANT = "- Quand ce que tu as reçu est un MESSAGE (mission, limite, imprévu, compte rendu) : c'est toi, et toi seul, qui décides des ordres de tes troupes pour remplir la MISSION — qui tire, qui monte, qui reste en réserve. La LIMITE est la règle : respecte-la d'ordinaire. Tu peux la franchir de ton propre chef dans deux cas seulement — une occasion décisive qui ne se représentera pas, ou ta bataille à sauver — et tu l'écris alors dans ton rapport. Devant un cas prévu par « DEVANT L'IMPRÉVU », fais d'abord ce qui est écrit ; si ce qui est écrit ne répond plus à ce que tu vois, fais ce que ton souverain aurait voulu, et dis-le. Devant un cas que personne n'a prévu, sers la mission au mieux. Le COMPTE RENDU ATTENDU te dit ce que ton souverain guette : tes rapports partent seuls par ton cavalier, veille seulement à ce que tes troupes soient là où il pourra le constater.";
 
   return { rel, parCavaliers, pourSiege, enReconnaissance, REFUS_RECO, refusDeRendre, apresReponse, acheminement, nettoyer, nettoyerHypothese, nettoyerReponses, repondreDemande, derniereHypothese, scelles, avec, champMessage, finAuto, pourEtat, sceller, consignePlan, consigneRediger, consigneOuverture, ligneRecue, CONSIGNE_COMMANDANT };
 }

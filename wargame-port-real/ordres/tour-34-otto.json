@@ -1,0 +1,201 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 34,
+  "phase": "assaut",
+  "moment": "Troisième jour, la nuit — quatrième heure de la nuit — une heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-09T18:25:51.990Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [
+    {
+      "texte": "Princesse, votre seconde lettre ne change rien à la première réponse. Le pont de la barbacane ne s'abaisse pas devant des hérauts, ni avant midi ni après. Le roi Aegon garde son château, sa famille et sa couronne. Le marché aux poissons vous a coûté cette nuit plus d'hommes qu'il ne vaut, et chaque rue que vous prenez au pied de ces murs vous coûtera de même. Si vous cherchez la paix, faites d'abord sortir vos troupes de la ville ; Sa Grâce entendra ensuite un envoyé, à visage découvert. Ser Otto Hightower, Main du roi."
+    }
+  ],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "gad-arbaletriers",
+        "nom": "Arbalétriers (3)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3305,
+          "y": 1299,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 98,
+            "distance_texte": "100 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le Crochet — 100 m au nord-ouest de : La place des Officiers"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3202,
+        "y": 1122,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le carrefour des Fours-Bas",
+          "id": "fours-bas",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le marché aux poissons — Le carrefour des Fours-Bas"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "On entend cette nuit des pioches et des charpentes au carrefour des Fours-Bas, à moins de deux cents pas de vous : l'ennemi y bâtit une barricade ou des engins (bélier, mantelets, échelles) pour la Poterne ou la Courtine sud. Votre batterie (5) a les hommes d'armes et les jurés ennemis à portée : qu'elle tire sans relâche sur les Fours-Bas et le coin des Fours, en visant d'abord ceux qui travaillent le bois. Les arbalétriers tirent sur tout ce qui s'approche des Rues de la poterne à moins de cent cinquante pas. Vous restez aux Rues de la poterne avec les hommes d'armes.",
+      "condition": "Si un bélier ou une tour s'avance vers la Poterne : tout votre tir sur ses servants. Si l'on vous assaille en force : tenez sous la Courtine sud avec les hommes d'armes ; la Poterne ne s'ouvre qu'à rue libre. Si vos carreaux tombent sous trois tours : dites-le-moi.",
+      "suite": null,
+      "arret": "Personne ne sort des Rues de la poterne pour aller détruire les engins : on les tue au trait. La batterie ne reste pas exposée si l'on monte sur elle.",
+      "roles": "",
+      "message": {
+        "mission": "On entend cette nuit des pioches et des charpentes au carrefour des Fours-Bas, à moins de deux cents pas de vous : l'ennemi y bâtit une barricade ou des engins (bélier, mantelets, échelles) pour la Poterne ou la Courtine sud. Votre batterie (5) a les hommes d'armes et les jurés ennemis à portée : qu'elle tire sans relâche sur les Fours-Bas et le coin des Fours, en visant d'abord ceux qui travaillent le bois. Les arbalétriers tirent sur tout ce qui s'approche des Rues de la poterne à moins de cent cinquante pas. Vous restez aux Rues de la poterne avec les hommes d'armes.",
+        "limite": "Personne ne sort des Rues de la poterne pour aller détruire les engins : on les tue au trait. La batterie ne reste pas exposée si l'on monte sur elle.",
+        "imprevu": "Si un bélier ou une tour s'avance vers la Poterne : tout votre tir sur ses servants. Si l'on vous assaille en force : tenez sous la Courtine sud avec les hommes d'armes ; la Poterne ne s'ouvre qu'à rue libre. Si vos carreaux tombent sous trois tours : dites-le-moi.",
+        "compte_rendu": "À chaque heure : ce qui se bâtit aux Fours-Bas, ce que vos traits ont fait, vos carreaux."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-gadoue-muree",
+        "nom": "La garde de la Gadoue murée",
+        "chef": "le capitaine des Arbalétriers",
+        "membres": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (3)"
+          },
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (5)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "dj-garde",
+        "nom": "Garde de maison (1)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3456,
+          "y": 1293,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 73,
+            "distance_texte": "70 m",
+            "direction": "au nord"
+          },
+          "texte": "Le Donjon Rouge — 70 m au nord de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "L'ennemi bâtit cette nuit des engins au carrefour des Fours-Bas, face à la Poterne de l'ouest. Que les maçons, sans quitter le mur du boyau plus d'une moitié à la fois, renforcent la Poterne de l'ouest par derrière : poutres, pierres, terre, de quoi qu'elle tienne contre un bélier. La batterie (2) tire sur l'ennemi du coin des Fours et des Fours-Bas, qu'elle a à portée. Le reste tient ses postes de nuit. Le roi et les enfants restent à Maegor.",
+      "condition": "Si un bélier frappe la Poterne : les arbalétriers et la Garde de maison tirent depuis le mur au-dessus, et les maçons réparent. Si nos hommes des Rues de la poterne doivent rentrer à rue libre, ouvrez-leur avant que le bélier ne soit là, puis murez. Cloches d'alarme au premier assaut.",
+      "suite": null,
+      "arret": "À AUCUN PRIX la Poterne de l'ouest ne s'ouvre avec l'ennemi au contact. La Garde Royale ne quitte pas Maegor. Aucune sortie.",
+      "roles": "",
+      "message": {
+        "mission": "L'ennemi bâtit cette nuit des engins au carrefour des Fours-Bas, face à la Poterne de l'ouest. Que les maçons, sans quitter le mur du boyau plus d'une moitié à la fois, renforcent la Poterne de l'ouest par derrière : poutres, pierres, terre, de quoi qu'elle tienne contre un bélier. La batterie (2) tire sur l'ennemi du coin des Fours et des Fours-Bas, qu'elle a à portée. Le reste tient ses postes de nuit. Le roi et les enfants restent à Maegor.",
+        "limite": "À AUCUN PRIX la Poterne de l'ouest ne s'ouvre avec l'ennemi au contact. La Garde Royale ne quitte pas Maegor. Aucune sortie.",
+        "imprevu": "Si un bélier frappe la Poterne : les arbalétriers et la Garde de maison tirent depuis le mur au-dessus, et les maçons réparent. Si nos hommes des Rues de la poterne doivent rentrer à rue libre, ouvrez-leur avant que le bélier ne soit là, puis murez. Cloches d'alarme au premier assaut.",
+        "compte_rendu": "À la fin de l'heure, à la voix : l'état de la Poterne, ce qu'on voit aux Fours-Bas."
+      },
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dj-garde",
+            "nom": "Garde de maison (1)"
+          },
+          {
+            "id": "dj-jures-1",
+            "nom": "Garde jurée (1)"
+          },
+          {
+            "id": "dj-jures-2",
+            "nom": "Garde jurée (2)"
+          },
+          {
+            "id": "dj-garde-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "dj-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dj-scorpions-1",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dj-scorpions-2",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "dj-seaux",
+            "nom": "Compagnie du guet et des seaux"
+          },
+          {
+            "id": "dj-macons",
+            "nom": "Maçons et charpentiers (1)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

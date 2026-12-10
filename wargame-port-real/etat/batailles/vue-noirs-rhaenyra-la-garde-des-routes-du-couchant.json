@@ -1,0 +1,511 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Chevaliers et lances, qui commande « La garde des routes du couchant » pour les noirs : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "noirs",
+  "tour": 53,
+  "bataille": {
+    "id": "rhaenyra-la-garde-des-routes-du-couchant",
+    "nom": "La garde des routes du couchant",
+    "chef": "le capitaine des Chevaliers et lances",
+    "avec": "o-chevaliers-1",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "o-chevaliers-1",
+      "nom": "Chevaliers et lances (2)",
+      "type": "chevaliers",
+      "joueur": "rhaenyra",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 650,
+      "y": 1850,
+      "secteur": "faubourg-rose",
+      "lieu": "Le faubourg de la Rose — 450 m à l'ouest de : La porte des Dieux",
+      "posture": "coupe la route",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre"
+    },
+    {
+      "id": "o-chevaliers-2",
+      "nom": "Chevaliers et lances (3)",
+      "type": "chevaliers",
+      "joueur": "rhaenyra",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 1350,
+      "y": 820,
+      "secteur": "baraques-gue",
+      "lieu": "Les baraques du gué — 600 m à l'ouest de : La porte du Roi",
+      "posture": "coupe la route",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre"
+    },
+    {
+      "id": "o-mercenaires",
+      "nom": "Mercenaires",
+      "type": "mercenaires",
+      "joueur": "rhaenyra",
+      "effectif": 300,
+      "notes": "Test de fidélité à chaque revers (déroute voisine, chef tué, solde menacée) : raté, ils cessent le combat et attendent l'offre. Rachetables par l'adversaire avec de l'or : celui qui met le trésor sur la table les retourne.",
+      "effectif_depart": 300,
+      "x": 400,
+      "y": 2000,
+      "secteur": "plaine-couchant",
+      "lieu": "La plaine du couchant — 550 m au sud-est de : La ferme des Rosiers",
+      "posture": "au camp",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 53
+      }
+    },
+    {
+      "id": "o-eclaireurs-1",
+      "nom": "Éclaireurs à cheval (2)",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "x": 750,
+      "y": 1450,
+      "secteur": "faubourg-lion",
+      "lieu": "Le faubourg du Lion — 350 m à l'ouest de : La porte du Lion",
+      "posture": "en reconnaissance",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "o-eclaireurs-2",
+      "nom": "Éclaireurs à cheval (3)",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "x": -900,
+      "y": 800,
+      "secteur": "plaine-couchant",
+      "lieu": "La plaine du couchant — 200 m au nord-est de : Vieux-Gué",
+      "posture": "surveille la route",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-fer-arbaletriers",
+      "pion": "fer-arbaletriers",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers",
+      "estimation": "Arbalétriers : perdu de vue",
+      "source": "vu par : Chevaliers et lances (3)",
+      "age": "4 jours",
+      "age_heures": 102,
+      "vu_au_tour": 2,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-scorpions",
+      "pion": "fer-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "vu par : Éclaireurs à cheval (2)",
+      "age": "5 jours",
+      "age_heures": 114,
+      "vu_au_tour": 1,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dra-scorpions",
+      "pion": "dra-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions — 4 engins — La porte des Dieux — en batterie",
+      "source": "vu par : Éclaireurs à cheval (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 53,
+      "certitude": "probable",
+      "x": 1250,
+      "y": 1950,
+      "secteur": "porte-dieux"
+    },
+    {
+      "id": "obs-res-garde",
+      "pion": "res-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison — environ 200 hommes — La porte du Roi — sur le rempart",
+      "source": "vu par : Éclaireurs à cheval (2)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 52,
+      "certitude": "probable",
+      "x": 1817,
+      "y": 679,
+      "secteur": "porte-roi"
+    },
+    {
+      "id": "obs-res-scorpions-mobiles",
+      "pion": "res-scorpions-mobiles",
+      "pion_type": "scorpions-mobiles",
+      "genre": "engin",
+      "titre": "Batterie de scorpions mobile",
+      "estimation": "Batterie de scorpions mobile — 2 engins — La porte du Lion — en batterie",
+      "source": "vu par : Éclaireurs à cheval (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 53,
+      "certitude": "probable",
+      "x": 1250,
+      "y": 1650,
+      "secteur": "porte-lion"
+    },
+    {
+      "id": "obs-roi-manteaux",
+      "pion": "roi-manteaux",
+      "pion_type": "manteaux-d-or",
+      "genre": "troupe",
+      "titre": "Manteaux d'or (Guet)",
+      "estimation": "Manteaux d'or (Guet) : perdu de vue",
+      "source": "vu par : Éclaireurs à cheval (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 43,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-lion-milice",
+      "pion": "lion-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "vu par : Éclaireurs à cheval (2)",
+      "age": "22 heures",
+      "age_heures": 22,
+      "vu_au_tour": 42,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dieux-milice",
+      "pion": "dieux-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "vu par : Chevaliers et lances (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 43,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "portes": [
+    {
+      "porte": "La porte des Dieux",
+      "quartier": "La porte des Dieux",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 53,
+      "source": "vu par : Chevaliers et lances (2)",
+      "age": "à l'instant"
+    },
+    {
+      "porte": "La porte du Lion",
+      "quartier": "La porte du Lion",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 53,
+      "source": "vu par : Éclaireurs à cheval (2)",
+      "age": "à l'instant"
+    },
+    {
+      "porte": "La porte du Roi",
+      "quartier": "La porte du Roi",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 53,
+      "source": "vu par : Chevaliers et lances (3)",
+      "age": "à l'instant"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 18,
+      "parti_au_tour": 17,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : Otto a retiré la milice et les scorpions des portes des Dieux et du Lion, et sa garde de maison a été vue de nuit à la porte du Roi, sur le fleuve. Je crains une sortie du roi par la porte du Roi, puis le long de la Néra vers l'amont, Vieux-Gué et le gué. Gardez en priorité la sortie de la porte du Roi et la route de la rive vers Vieux-Gué : une troupe de lances en travers, hors de portée du mur, les éclaireurs en avant. Gardez les autres routes avec ce qui reste. Tout ce qui sort est arrêté, et les personnes royales sont prises vivantes. — LIMITE : Ni feu ni pillage. Pas d'approche à moins de 200 pas d'un rempart, pas d'entrée dans la ville. Ne vous laissez pas tirer loin des routes par une feinte : c'est la sortie du roi qui compte, pas une troupe qui fuit. — DEVANT L'IMPRÉVU : Si une troupe forte sort escortant une litière ou des chariots : suivez-la, harcelez-la, barrez-lui la route du gué, et prévenez-moi aussitôt ; un dragon viendra. Si une porte du couchant est trouvée ouverte et vide de défenseurs : dites-le-moi, n'y entrez pas sans ordre. Si un dragon ennemi paraît : dispersez-vous à couvert. — COMPTE RENDU ATTENDU : Dès que vos lances sont devant la porte du Roi : ce qu'elles y voient. Puis à chaque heure : les portes du couchant, qui les tient encore, ce qui bouge sur les routes.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "o-chevaliers-1",
+          "nom": "Chevaliers et lances (2)",
+          "type": "chevaliers",
+          "categorie": "cavalerie",
+          "commandant": "",
+          "position": {
+            "x": 650,
+            "y": 1950,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "faubourg-rose",
+              "nom": "Le faubourg de la Rose"
+            },
+            "repere": {
+              "nom": "La porte des Dieux",
+              "distance_m": 425,
+              "distance_texte": "450 m",
+              "direction": "à l'ouest"
+            },
+            "texte": "Le faubourg de la Rose — 450 m à l'ouest de : La porte des Dieux"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Fait nouveau : Otto a retiré la milice et les scorpions des portes des Dieux et du Lion, et sa garde de maison a été vue de nuit à la porte du Roi, sur le fleuve. Je crains une sortie du roi par la porte du Roi, puis le long de la Néra vers l'amont, Vieux-Gué et le gué. Gardez en priorité la sortie de la porte du Roi et la route de la rive vers Vieux-Gué : une troupe de lances en travers, hors de portée du mur, les éclaireurs en avant. Gardez les autres routes avec ce qui reste. Tout ce qui sort est arrêté, et les personnes royales sont prises vivantes.",
+        "condition": "Si une troupe forte sort escortant une litière ou des chariots : suivez-la, harcelez-la, barrez-lui la route du gué, et prévenez-moi aussitôt ; un dragon viendra. Si une porte du couchant est trouvée ouverte et vide de défenseurs : dites-le-moi, n'y entrez pas sans ordre. Si un dragon ennemi paraît : dispersez-vous à couvert.",
+        "suite": null,
+        "arret": "Ni feu ni pillage. Pas d'approche à moins de 200 pas d'un rempart, pas d'entrée dans la ville. Ne vous laissez pas tirer loin des routes par une feinte : c'est la sortie du roi qui compte, pas une troupe qui fuit.",
+        "roles": "",
+        "message": {
+          "mission": "Fait nouveau : Otto a retiré la milice et les scorpions des portes des Dieux et du Lion, et sa garde de maison a été vue de nuit à la porte du Roi, sur le fleuve. Je crains une sortie du roi par la porte du Roi, puis le long de la Néra vers l'amont, Vieux-Gué et le gué. Gardez en priorité la sortie de la porte du Roi et la route de la rive vers Vieux-Gué : une troupe de lances en travers, hors de portée du mur, les éclaireurs en avant. Gardez les autres routes avec ce qui reste. Tout ce qui sort est arrêté, et les personnes royales sont prises vivantes.",
+          "limite": "Ni feu ni pillage. Pas d'approche à moins de 200 pas d'un rempart, pas d'entrée dans la ville. Ne vous laissez pas tirer loin des routes par une feinte : c'est la sortie du roi qui compte, pas une troupe qui fuit.",
+          "imprevu": "Si une troupe forte sort escortant une litière ou des chariots : suivez-la, harcelez-la, barrez-lui la route du gué, et prévenez-moi aussitôt ; un dragon viendra. Si une porte du couchant est trouvée ouverte et vide de défenseurs : dites-le-moi, n'y entrez pas sans ordre. Si un dragon ennemi paraît : dispersez-vous à couvert.",
+          "compte_rendu": "Dès que vos lances sont devant la porte du Roi : ce qu'elles y voient. Puis à chaque heure : les portes du couchant, qui les tient encore, ce qui bouge sur les routes."
+        },
+        "bataille": {
+          "id": "rhaenyra-la-garde-des-routes-du-couchant",
+          "nom": "La garde des routes du couchant",
+          "chef": "le capitaine des Chevaliers et lances",
+          "membres": [
+            {
+              "id": "o-chevaliers-1",
+              "nom": "Chevaliers et lances (2)"
+            },
+            {
+              "id": "o-mercenaires",
+              "nom": "Mercenaires"
+            },
+            {
+              "id": "o-eclaireurs-1",
+              "nom": "Éclaireurs à cheval (2)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "o-chevaliers-2",
+              "nom": "Chevaliers et lances (3)"
+            },
+            {
+              "id": "o-eclaireurs-2",
+              "nom": "Éclaireurs à cheval (3)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "L'escadre",
+          "chef": "le capitaine des Nef amirale",
+          "su_au_tour": 16,
+          "ou": "Le port et ses hangars",
+          "mission": "Gardez la Néra et la baie fermées : rien ne sort de Port-Réal par l'eau. Les deux nefs à scorpions restent à moins de 350 m du quai d'amont, où je suis posée, pour me couvrir et couvrir l'assaut contre un dragon. Tenez …",
+          "mission_au_tour": 4
+        },
+        {
+          "bataille": "L'assaut du port et de la Gadoue",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 16,
+          "ou": "La porte de la Gadoue",
+          "hommes": 2450,
+          "mission": "Fait nouveau : l'escadre a vu le rempart du marché aux poissons se vider. Les arbalétriers du mur et la batterie de trois scorpions ont disparu de sa vue, sans doute repliés vers le Donjon. Otto replie aussi ses gardes …",
+          "mission_au_tour": 17
+        },
+        {
+          "bataille": "La colonne du nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 14,
+          "ou": "La porte des Dragons",
+          "hommes": 1910,
+          "mission": "Réponse à votre demande : n'emportez pas la barricade du Dragon-Tombé. Vos hommes d'armes et vos piquiers restent où ils sont, dans la ville, à fixer la garnison des Dragons sans s'user ; les levées gardent la Vieille P…",
+          "mission_au_tour": 14
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 20,
+      "parti_au_tour": 19,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Réponse à votre demande : restez un rideau, ne tentez pas les portes du couchant. Votre dernier dispositif est le bon : les lances (3) en travers de la route de la rive devant la porte du Roi, les éclaireurs (2) l'œil sur la porte, les éclaireurs (3) au gué de Vieux-Gué, les lances (2) entre le Lion et les Dieux. Fumée-des-Mers garde de haut la porte du Roi et la rive : elle se pose sur la rive sud, en face. Ce qui compte, c'est que le roi et les siens ne sortent pas de la ville par l'ouest ni par le fleuve vers l'amont. — LIMITE : Ni feu ni pillage. Pas d'approche à moins de 200 pas d'un rempart, pas d'entrée dans la ville sans ordre de moi. Les mercenaires restent au camp, sous la main. — DEVANT L'IMPRÉVU : Si une porte du couchant s'ouvre d'elle-même et que des habitants vous appellent : envoyez-moi un cavalier, n'entrez pas. Si une troupe sort escortant une litière ou des chariots : barrez-lui la route, harcelez-la, prévenez-moi aussitôt, et faites signe à Fumée-des-Mers. Si un dragon ennemi paraît : dispersez-vous à couvert. — COMPTE RENDU ATTENDU : À chaque heure : la porte du Roi, qui la garde (manteaux d'or, garde de maison), les portes du couchant, ce qui bouge sur la rive et au gué. À l'aube surtout : ce que vous voyez au grand jour sur le mur de l'ouest.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "o-chevaliers-1",
+          "nom": "Chevaliers et lances (2)",
+          "type": "chevaliers",
+          "categorie": "cavalerie",
+          "commandant": "",
+          "position": {
+            "x": 650,
+            "y": 1950,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "faubourg-rose",
+              "nom": "Le faubourg de la Rose"
+            },
+            "repere": {
+              "nom": "La porte des Dieux",
+              "distance_m": 425,
+              "distance_texte": "450 m",
+              "direction": "à l'ouest"
+            },
+            "texte": "Le faubourg de la Rose — 450 m à l'ouest de : La porte des Dieux"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Réponse à votre demande : restez un rideau, ne tentez pas les portes du couchant. Votre dernier dispositif est le bon : les lances (3) en travers de la route de la rive devant la porte du Roi, les éclaireurs (2) l'œil sur la porte, les éclaireurs (3) au gué de Vieux-Gué, les lances (2) entre le Lion et les Dieux. Fumée-des-Mers garde de haut la porte du Roi et la rive : elle se pose sur la rive sud, en face. Ce qui compte, c'est que le roi et les siens ne sortent pas de la ville par l'ouest ni par le fleuve vers l'amont.",
+        "condition": "Si une porte du couchant s'ouvre d'elle-même et que des habitants vous appellent : envoyez-moi un cavalier, n'entrez pas. Si une troupe sort escortant une litière ou des chariots : barrez-lui la route, harcelez-la, prévenez-moi aussitôt, et faites signe à Fumée-des-Mers. Si un dragon ennemi paraît : dispersez-vous à couvert.",
+        "suite": null,
+        "arret": "Ni feu ni pillage. Pas d'approche à moins de 200 pas d'un rempart, pas d'entrée dans la ville sans ordre de moi. Les mercenaires restent au camp, sous la main.",
+        "roles": "",
+        "message": {
+          "mission": "Réponse à votre demande : restez un rideau, ne tentez pas les portes du couchant. Votre dernier dispositif est le bon : les lances (3) en travers de la route de la rive devant la porte du Roi, les éclaireurs (2) l'œil sur la porte, les éclaireurs (3) au gué de Vieux-Gué, les lances (2) entre le Lion et les Dieux. Fumée-des-Mers garde de haut la porte du Roi et la rive : elle se pose sur la rive sud, en face. Ce qui compte, c'est que le roi et les siens ne sortent pas de la ville par l'ouest ni par le fleuve vers l'amont.",
+          "limite": "Ni feu ni pillage. Pas d'approche à moins de 200 pas d'un rempart, pas d'entrée dans la ville sans ordre de moi. Les mercenaires restent au camp, sous la main.",
+          "imprevu": "Si une porte du couchant s'ouvre d'elle-même et que des habitants vous appellent : envoyez-moi un cavalier, n'entrez pas. Si une troupe sort escortant une litière ou des chariots : barrez-lui la route, harcelez-la, prévenez-moi aussitôt, et faites signe à Fumée-des-Mers. Si un dragon ennemi paraît : dispersez-vous à couvert.",
+          "compte_rendu": "À chaque heure : la porte du Roi, qui la garde (manteaux d'or, garde de maison), les portes du couchant, ce qui bouge sur la rive et au gué. À l'aube surtout : ce que vous voyez au grand jour sur le mur de l'ouest."
+        },
+        "bataille": {
+          "id": "rhaenyra-la-garde-des-routes-du-couchant",
+          "nom": "La garde des routes du couchant",
+          "chef": "le capitaine des Chevaliers et lances",
+          "membres": [
+            {
+              "id": "o-chevaliers-1",
+              "nom": "Chevaliers et lances (2)"
+            },
+            {
+              "id": "o-mercenaires",
+              "nom": "Mercenaires"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "o-chevaliers-2",
+              "nom": "Chevaliers et lances (3)"
+            },
+            {
+              "id": "o-eclaireurs-1",
+              "nom": "Éclaireurs à cheval (2)"
+            },
+            {
+              "id": "o-eclaireurs-2",
+              "nom": "Éclaireurs à cheval (3)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "L'escadre",
+          "chef": "le capitaine des Nef amirale",
+          "su_au_tour": 18,
+          "ou": "Le port et ses hangars",
+          "mission": "Gardez la Néra et la baie fermées : rien ne sort de Port-Réal par l'eau. Les deux nefs à scorpions restent à moins de 350 m du quai d'amont, où je suis posée, pour me couvrir et couvrir l'assaut contre un dragon. Tenez …",
+          "mission_au_tour": 4
+        },
+        {
+          "bataille": "L'assaut du port et de la Gadoue",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 18,
+          "ou": "La porte de la Gadoue",
+          "hommes": 2450,
+          "mission": "Fait nouveau : l'escadre a vu le rempart du marché aux poissons se vider. Les arbalétriers du mur et la batterie de trois scorpions ont disparu de sa vue, sans doute repliés vers le Donjon. Otto replie aussi ses gardes …",
+          "mission_au_tour": 17
+        },
+        {
+          "bataille": "La colonne du nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 16,
+          "ou": "La porte des Dragons",
+          "hommes": 1910,
+          "mission": "Réponse à votre demande : n'emportez pas la barricade du Dragon-Tombé. Vos hommes d'armes et vos piquiers restent où ils sont, dans la ville, à fixer la garnison des Dragons sans s'user ; les levées gardent la Vieille P…",
+          "mission_au_tour": 14
+        }
+      ]
+    }
+  ],
+  "souverain": {
+    "nom": "Rhaenyra Targaryen",
+    "dernier_lieu_connu": "Le port et ses hangars"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 53
+  }
+}

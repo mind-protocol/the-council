@@ -1,0 +1,81 @@
+{
+  "_lisez_moi": "La partie, PUBLIQUE : mode, échelle active, tour et phase de chaque échelle, sièges. Le MJ avance echelles.<echelle>.tour / phase / moment à la fin de chaque résolution ; les pages se rechargent seules. mode : versus (tous les sièges sont tenus par des humains) | ia (les sièges « tenu_par: ia » sont joués par l'IA, lancée avant le MJ). phase de la ville : approche | assaut.",
+  "id": "prise-de-port-real",
+  "nom": "La prise de Port-Réal",
+  "variante": "Le complot des manteaux d'or a été découvert et purgé : les portes ne s'ouvriront pas seules.",
+  "mode": "ia",
+  "echelle": "ville",
+  "echelles": {
+    "ville": {
+      "phase": "assaut",
+      "tour": 14,
+      "moment": "Deuxième jour, dixième heure du jour — une heure",
+      "duree_tour_heures": 1,
+      "fin": {
+        "tour": 13,
+        "vainqueur": "verts",
+        "issue": "Échec",
+        "points": 0,
+        "raison": "retraite générale de Rhaenyra Targaryen"
+      }
+    },
+    "theatre": {
+      "phase": "campagne",
+      "tour": 1,
+      "moment": "Avant le départ"
+    }
+  },
+  "sieges": {
+    "rhaenyra": {
+      "nom": "Rhaenyra Targaryen",
+      "role": "La reine, la flotte Velaryon et les dragons de Peyredragon",
+      "camp": "noirs",
+      "couleur": "#a3182b",
+      "tenu_par": "humain",
+      "chef": {
+        "pion": "syrax"
+      }
+    },
+    "otto": {
+      "nom": "Ser Otto Hightower",
+      "role": "La Main du roi : le Guet, le Donjon Rouge, toute la défense",
+      "camp": "verts",
+      "couleur": "#2f6b45",
+      "tenu_par": "ia",
+      "chef": {
+        "x": 3450,
+        "y": 1230,
+        "lieu": "la tour de la Main, au Donjon Rouge"
+      }
+    },
+    "capitaines_noirs": {
+      "nom": "Les capitaines des Noirs",
+      "role": "Les commandants de bataille du camp, joués par l'IA : chacun ne sait que ce que sa bataille voit",
+      "camp": "noirs",
+      "couleur": "#6b5a4a",
+      "tenu_par": "ia",
+      "etat_major": "rhaenyra",
+      "pose_par": "commandants",
+      "pose_au_tour": 1
+    },
+    "capitaines_verts": {
+      "nom": "Les capitaines des Verts",
+      "role": "Les commandants de bataille du camp, joués par l'IA : chacun ne sait que ce que sa bataille voit",
+      "camp": "verts",
+      "couleur": "#6b5a4a",
+      "tenu_par": "ia",
+      "etat_major": "otto",
+      "pose_par": "commandants",
+      "pose_au_tour": 1
+    }
+  },
+  "composition": {
+    "ouverte": false,
+    "veille": false,
+    "installee_le": "2026-12-08T14:03:08.365Z"
+  },
+  "auto": {
+    "jusqu": 13,
+    "depuis": "2026-12-08T15:57:31.645Z"
+  }
+}

@@ -1,0 +1,389 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 18,
+  "phase": "assaut",
+  "moment": "Quatrième jour, troisième heure du jour — une heure",
+  "joueur": "capitaines_noirs",
+  "joueur_nom": "Les capitaines des Noirs",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T18:10:05.459Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "fer-hda-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 4440,
+          "y": 1992,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "couvrir",
+        "libelle": "Couvrir par le tir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3592,
+        "y": 1696,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-fer",
+          "nom": "La rue de Fer"
+        },
+        "repere": {
+          "nom": "La place du Puits-de-Fer",
+          "id": "puits-fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rue de Fer — La place du Puits-de-Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "au signal de la reine (bannière et trompe)",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "signal"
+          }
+        ]
+      },
+      "but": "J'exécute l'ordre reçu au tour 14 : au signal, mes arbalétriers tirent sur la barricade du Puits-de-Fer avec ceux du port pour ouvrir la voie à leurs hommes d'armes (3), et mon flanc sud empêche la barricade du sud de tomber sur eux. Jusqu'au signal, on tient en ordre le marché de Fer, le Petit-Septuaire et la porte de Fer, et on recomplète les carreaux.",
+      "condition": "Si la barricade du sud sort contre le flanc : arbalétriers et jurés la tiennent au tir et au fer, les mercenaires la rejettent, sans la poursuivre. Si Vhagar paraît : tout le monde à couvert dans les maisons et sur le rempart de la porte de Fer, plus d'assaut cette heure-là. Si une litière, un convoi ou des cavaliers passent : les arrêter sans mal aux personnes. Si le port abandonne l'assaut : on tient le Septuaire, le marché et la porte.",
+      "suite": null,
+      "arret": "Aucun feu, aucun pillage, aucun mal aux habitants. Pas d'assaut contre la barricade du sud. Ne pas dépasser le Puits-de-Fer, ni le carrefour des Cuisines de jour. Ne jamais dégarnir la porte de Fer ni le marché de Fer.",
+      "roles": "Arbalétriers (1) : jusqu'au signal, restent au Petit-Septuaire sans tirer, à portée du train (1), pour recompléter leurs carreaux ; au signal, tirent sur la barricade du Puits-de-Fer. Hommes d'armes (2) et garde jurée : face à la barricade du sud (vers 3625,1996), la fixent sans l'assaillir. Mercenaires : en réserve au marché de Fer ; au signal, en seconde ligne derrière les hommes d'armes (3) du ",
+      "bataille": {
+        "id": "rhaenyra-la-colonne-de-fer",
+        "nom": "La colonne de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "fer-hda-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "fer-merc",
+            "nom": "Mercenaires"
+          },
+          {
+            "id": "fer-sapeurs",
+            "nom": "Sapeurs"
+          },
+          {
+            "id": "fer-train-1",
+            "nom": "Train de bagages (1)"
+          },
+          {
+            "id": "fer-train-2",
+            "nom": "Train de bagages (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "fer-hda-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "fer-arb",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "fer-jures",
+            "nom": "Garde jurée"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "flotte-escadre",
+        "nom": "Escadre de nefs de guerre",
+        "type": "escadre",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 5450,
+          "y": -151,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 1110,
+            "distance_texte": "1,1 km",
+            "direction": "au sud-est"
+          },
+          "texte": "L'embouchure de la Néra — 1,1 km au sud-est de : Le quai aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "bloquer-rade",
+        "libelle": "Bloquer la rade",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4700,
+        "y": -30,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "embouchure",
+          "nom": "L'embouchure de la Néra"
+        },
+        "repere": {
+          "nom": "Le mole des marchands",
+          "distance_m": 509,
+          "distance_texte": "500 m",
+          "direction": "au sud-est"
+        },
+        "texte": "L'embouchure de la Néra — 500 m au sud-est de : Le mole des marchands"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine (tour 16). Le second déchargement est fini : l'escadre n'a plus rien à mettre à terre au-delà de deux jours d'équipage. Elle revient donc sur la ligne. Rien ne doit sortir du port par l'eau, et la flotte reste prête à tirer si Vhagar passe bas.",
+      "condition": "Si Vhagar attaque la flotte : les nefs se dispersent, ne restent pas groupées, et les scorpions tirent. Si le quai d'aval est menacé alors qu'une nef y est encore : elle rembarque et reprend le large.",
+      "suite": null,
+      "arret": "Le blocus ne se dégarnit jamais. Personne ne remonte la Néra au-delà du quai d'aval ni ne s'approche à moins de 350 m de la porte de la Gadoue. Aucun feu sur la ville, aucun pillage, aucun combat à terre.",
+      "roles": "Les galères tiennent le travers du chenal devant le mole des marchands et prennent à l'éperon et à l'abordage toute nef ou barque qui tente de sortir, sans faire de mal aux personnes à bord. Les nefs à scorpions restent en batterie sur la ligne : elles tirent sur Vhagar s'il vole bas au-dessus du port ou de la flotte, et sur rien d'autre. L'escadre rejoint la ligne en réserve, un peu au large derr",
+      "bataille": {
+        "id": "rhaenyra-la-flotte",
+        "nom": "La flotte",
+        "chef": "le capitaine des Escadre de nefs de guerre",
+        "membres": [
+          {
+            "id": "flotte-escadre",
+            "nom": "Escadre de nefs de guerre"
+          },
+          {
+            "id": "flotte-galeres",
+            "nom": "Galères de guerre"
+          },
+          {
+            "id": "flotte-scorpions",
+            "nom": "Nefs à scorpions"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "couchant-chev-1",
+        "nom": "Chevaliers et lances (1)",
+        "type": "chevaliers",
+        "categorie": "cavalerie",
+        "commandant": "",
+        "position": {
+          "x": 568,
+          "y": 1650,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "La porte du Lion",
+            "distance_m": 573,
+            "distance_texte": "550 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "La plaine du couchant — 550 m au nord-ouest de : La porte du Lion"
+        }
+      },
+      "verbe": {
+        "id": "couper-route",
+        "libelle": "Couper une route",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 568,
+        "y": 1650,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-couchant",
+          "nom": "La plaine du couchant"
+        },
+        "repere": {
+          "nom": "La porte du Lion",
+          "distance_m": 573,
+          "distance_texte": "550 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "La plaine du couchant — 550 m au nord-ouest de : La porte du Lion"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu de la reine (tours 1 et 7) : fermer les routes de l'ouest au sortir des portes du Lion et des Dieux et surveiller la porte du Roi et la route de la Néra, pour qu'aucun membre de la famille royale ne fuie vers l'ouest ou le sud.",
+      "condition": "",
+      "suite": null,
+      "arret": "Jamais à moins de 450 m des murs, aucune porte assaillie, ne pas entrer dans la ville, aucun feu ni pillage. Troupe ennemie plus forte : repli vers la futaie de la Crête (-470,1700), contact gardé par les éclaireurs. Dragon ennemi au-dessus : dispersion dans les bois.",
+      "roles": "Chevaliers (1) coupent la route à 570 m des portes du Lion et des Dieux, hors portée des scorpions. Chevaliers (2) en réserve à (473,1650), prêts à poursuivre. Éclaireurs à (1250,550) surveillent la porte du Roi et la route de la Néra vers le Vieux-Gué, jour et nuit, et préviennent aussitôt.",
+      "bataille": {
+        "id": "rhaenyra-la-garde-du-couchant",
+        "nom": "La garde du couchant",
+        "chef": "le capitaine des Chevaliers et lances",
+        "membres": [
+          {
+            "id": "couchant-chev-1",
+            "nom": "Chevaliers et lances (1)"
+          },
+          {
+            "id": "couchant-chev-2",
+            "nom": "Chevaliers et lances (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "couchant-eclaireurs",
+            "nom": "Éclaireurs à cheval"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "port-hda",
+        "nom": "Hommes d'armes (3)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3790,
+          "y": 1805,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rue-fer",
+            "nom": "La rue de Fer"
+          },
+          "repere": {
+            "nom": "La place du Petit-Septuaire",
+            "id": "petit-septuaire",
+            "distance_m": 59,
+            "distance_texte": "60 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "La rue de Fer — 60 m au sud-ouest de : La place du Petit-Septuaire"
+        }
+      },
+      "verbe": {
+        "id": "avancer-artere",
+        "libelle": "Avancer par une artère",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3592,
+        "y": 1696,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-fer",
+          "nom": "La rue de Fer"
+        },
+        "repere": {
+          "nom": "La place du Puits-de-Fer",
+          "id": "puits-fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La rue de Fer — La place du Puits-de-Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "au signal de la reine (bannière et trompe), et seulement si aucun dragon ennemi n'est en vol",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "signal"
+          },
+          {
+            "fait": "aucun-dragon-ennemi-en-vol"
+          }
+        ]
+      },
+      "but": "J'exécute l'ordre de la reine du tour 14 : second et dernier assaut sur la barricade du Puits-de-Fer, au signal seulement. Prendre la place et la tenir en ordre pour ouvrir la route du Crochet et couper le château de la rue de Fer.",
+      "condition": "En attendant le signal : hommes d'armes (3) au repos à couvert des maisons, à portée d'arbalète de la barricade, sans engager. Si les Verts abandonnent la barricade avant le signal : occuper la place en ordre sans poursuivre.",
+      "suite": null,
+      "arret": "Pas d'assaut avant le signal. Si Vhagar paraît : tout le monde à couvert dans les maisons, pas d'assaut cette heure-là. Si la première heure de la charge se brise : rompre et fixer à 150 m. Aucun feu, aucun pillage, aucun mal aux habitants ni à la famille royale ; ne jamais dégarnir le marché de Fer ; n'approcher ni la barbacane ni les murs du Donjon Rouge.",
+      "roles": "Arbalétriers (2) : une volée sur la barricade (arbalétriers verts et hommes d'armes derrière les piques) au signal, avec ceux de la colonne de Fer, puis couvrent la charge. Hommes d'armes (3) : chargent dans le même temps, au passage bas de Caraxès, bélier et mantelets en tête pour ouvrir la barricade. Marins armés (2) : suivent en soutien à 50 m, gardent le flanc sud face à la barricade de la rue",
+      "bataille": {
+        "id": "rhaenyra-le-debarquement-du-port",
+        "nom": "Le débarquement du port",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "port-hda",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "port-marins-2",
+            "nom": "Marins armés (2)"
+          },
+          {
+            "id": "port-arb",
+            "nom": "Arbalétriers (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "port-marins-1",
+            "nom": "Marins armés (1)"
+          },
+          {
+            "id": "port-coupe",
+            "nom": "Coupe-jarrets"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

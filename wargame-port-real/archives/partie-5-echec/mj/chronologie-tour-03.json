@@ -1,0 +1,550 @@
+{
+  "tour": 3,
+  "heures": 12,
+  "moment": {
+    "jour": 2,
+    "heure": 1,
+    "heures": 12
+  },
+  "cav": {
+    "voix": 7,
+    "ce_tour": 4,
+    "plus_tard": 1,
+    "pas": 0,
+    "arrives": 0,
+    "recentres": 3
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "dragon",
+      "par": "moteur",
+      "secteurs": [
+        "faubourg-rosby"
+      ],
+      "pions": [
+        "caraxes"
+      ],
+      "motifs": [
+        "Caraxès : supprimer-defense"
+      ],
+      "dragon": "caraxes",
+      "verbe": "supprimer-defense",
+      "cible": null,
+      "vise": "faubourg-rosby",
+      "attend": false
+    },
+    {
+      "minute": 0,
+      "type": "dragon",
+      "par": "moteur",
+      "secteurs": [
+        "porte-fer"
+      ],
+      "pions": [
+        "fumee-des-mers"
+      ],
+      "motifs": [
+        "Fumée-des-Mers : intimider"
+      ],
+      "dragon": "fumee-des-mers",
+      "verbe": "intimider",
+      "cible": null,
+      "vise": "porte-fer",
+      "attend": false
+    },
+    {
+      "minute": 0,
+      "type": "personne",
+      "par": "arbitre",
+      "secteurs": [
+        "donjon-rouge"
+      ],
+      "pions": [
+        "p-larys"
+      ],
+      "motifs": [
+        "lord Larys Fort : Préparer la sortie secrète et fouiller les passages"
+      ],
+      "asynchrone": true,
+      "verbe": "autre",
+      "libre": true,
+      "famille": "personnes",
+      "bouge": false,
+      "ennemi_ici": false,
+      "vise": false,
+      "camp": "verts"
+    },
+    {
+      "minute": 0,
+      "type": "navire",
+      "par": "moteur",
+      "secteurs": [
+        "port"
+      ],
+      "pions": [
+        "flotte-escadre",
+        "flotte-galeres",
+        "flotte-scorpions"
+      ],
+      "motifs": [
+        "Escadre de nefs de guerre : Débarquer",
+        "Galères de guerre : Débarquer",
+        "Nefs à scorpions : Débarquer"
+      ]
+    },
+    {
+      "minute": 0,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "porte-gadoue"
+      ],
+      "pions": [
+        "gad-scorpions"
+      ],
+      "motifs": [
+        "Batterie de scorpions (3) : Tirer sur une colonne — « dès que la tête de la flotte ennemie entre à portée en remon »"
+      ],
+      "asynchrone": true
+    },
+    {
+      "minute": 0,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "porte-fer"
+      ],
+      "pions": [
+        "fer-macons"
+      ],
+      "motifs": [
+        "Fumée-des-Mers agit sur ce quartier dès la minute 0, et l'ordre de Maçons et charpentiers (3) parle des dragons (« Si un dragon vient, à couvert sous les toits. ») : la clause joue-t-elle (repli, mise à couvert) ? Elle ne joue qu'APRÈS cette passe : les pertes de ce feu-ci sont subies d'abord"
+      ],
+      "asynchrone": true,
+      "clause": true,
+      "apres_passe": true,
+      "feu": false
+    },
+    {
+      "minute": 26,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "porte-fer"
+      ],
+      "pions": [
+        "fer-hda-1",
+        "fer-hommes-d-armes",
+        "fer-arbaletriers",
+        "fer-macons",
+        "fer-hda-2",
+        "fer-arb"
+      ],
+      "motifs": [
+        "Hommes d'armes (1) : Assaillir une porte — ordre d'assaut (assaillir-porte), ennemi en état",
+        "Hommes d'armes (2) : Assaillir une porte — ordre d'assaut (assaillir-porte), ennemi en état",
+        "Arbalétriers (1) : Assaillir une porte — ordre d'assaut (assaillir-porte), ennemi en état"
+      ],
+      "attaquants": [
+        "fer-hda-1",
+        "fer-hda-2",
+        "fer-arb"
+      ],
+      "defenseurs": [
+        "fer-hommes-d-armes",
+        "fer-arbaletriers",
+        "fer-macons"
+      ],
+      "verbe": "assaillir-porte"
+    },
+    {
+      "minute": 26,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "porte-fer"
+      ],
+      "pions": [
+        "fer-arbaletriers",
+        "fer-hda-1"
+      ],
+      "motifs": [
+        "Arbalétriers (3) riposte sur Hommes d'armes (1)"
+      ],
+      "tireur": "fer-arbaletriers",
+      "cible": "fer-hda-1",
+      "riposte": true
+    },
+    {
+      "minute": 28,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "porte-fer"
+      ],
+      "pions": [
+        "fer-sapeurs",
+        "fer-hommes-d-armes",
+        "fer-arbaletriers",
+        "fer-macons"
+      ],
+      "motifs": [
+        "Sapeurs : Assaillir une porte — ordre d'assaut (assaillir-porte), ennemi en état"
+      ],
+      "attaquants": [
+        "fer-sapeurs"
+      ],
+      "defenseurs": [
+        "fer-hommes-d-armes",
+        "fer-arbaletriers",
+        "fer-macons"
+      ],
+      "verbe": "assaillir-porte"
+    }
+  ],
+  "faces": [],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fer-train-1",
+      "secteur": "faubourg-rosby"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fer-train-2",
+      "secteur": "faubourg-rosby"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fer-merc",
+      "secteur": "faubourg-rosby"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fer-jures",
+      "secteur": "faubourg-rosby"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fer-macons",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "drg-macons",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "dr-garde-juree",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "dragon : couvrir — personne à rencontrer là : rien à calculer",
+      "pion": "syrax",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "attend : attend la nuit",
+      "pion": "p-maelor",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "attend : attend la nuit",
+      "pion": "p-jaehaera",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "couchant-chev-1",
+      "secteur": "plaine-couchant"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "couchant-chev-2",
+      "secteur": "plaine-couchant"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "couchant-eclaireurs",
+      "secteur": "plaine-couchant"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "port-hda",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "port-marins-1",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "port-marins-2",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "port-arb",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "port-coupe",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-hommes-d-armes",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-arbaletriers",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-scorpions",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-macons",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gad-piquiers",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gad-arbaletriers",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gad-macons",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "drg-manteaux",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "drg-arbaletriers",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "drg-scorpions",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "drg-macons",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dr-garde-maison",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dr-garde-royale",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dr-scorpions-b",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dr-train",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dr-garde-juree",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-hommes-d-armes",
+      "secteur": "grande-place"
+    },
+    {
+      "minute": 15,
+      "quoi": "passe",
+      "pion": "dr-macons",
+      "secteur": "marche-chevaux",
+      "de": "porte-lion"
+    },
+    {
+      "minute": 26,
+      "quoi": "arrive",
+      "pion": "fer-hda-1",
+      "secteur": "porte-fer",
+      "de": "faubourg-rosby",
+      "contact": true
+    },
+    {
+      "minute": 26,
+      "quoi": "arrive",
+      "pion": "fer-hda-2",
+      "secteur": "porte-fer",
+      "de": "faubourg-rosby",
+      "contact": true
+    },
+    {
+      "minute": 26,
+      "quoi": "arrive",
+      "pion": "fer-arb",
+      "secteur": "porte-fer",
+      "de": "faubourg-rosby",
+      "contact": true
+    },
+    {
+      "minute": 28,
+      "quoi": "arrive",
+      "pion": "fer-sapeurs",
+      "secteur": "porte-fer",
+      "de": "faubourg-rosby",
+      "contact": true
+    },
+    {
+      "minute": 35,
+      "quoi": "passe",
+      "pion": "dr-macons",
+      "secteur": "grande-place",
+      "de": "marche-chevaux"
+    },
+    {
+      "minute": 39,
+      "quoi": "passe",
+      "pion": "fer-merc",
+      "secteur": "faubourg-royal",
+      "de": "faubourg-rosby"
+    },
+    {
+      "minute": 39,
+      "quoi": "passe",
+      "pion": "fer-jures",
+      "secteur": "faubourg-royal",
+      "de": "faubourg-rosby"
+    },
+    {
+      "minute": 48,
+      "quoi": "passe",
+      "pion": "septons-1",
+      "secteur": "faubourg-royal",
+      "de": "plaine-nord"
+    },
+    {
+      "minute": 53,
+      "quoi": "passe",
+      "pion": "dr-macons",
+      "secteur": "casernes",
+      "de": "grande-place"
+    },
+    {
+      "minute": 57,
+      "quoi": "arrive",
+      "pion": "fer-merc",
+      "secteur": "plaine-nord",
+      "de": "faubourg-royal"
+    },
+    {
+      "minute": 57,
+      "quoi": "arrive",
+      "pion": "fer-jures",
+      "secteur": "plaine-nord",
+      "de": "faubourg-royal"
+    },
+    {
+      "minute": 62,
+      "quoi": "passe",
+      "pion": "fer-train-1",
+      "secteur": "faubourg-royal",
+      "de": "faubourg-rosby"
+    },
+    {
+      "minute": 62,
+      "quoi": "passe",
+      "pion": "fer-train-2",
+      "secteur": "faubourg-royal",
+      "de": "faubourg-rosby"
+    },
+    {
+      "minute": 74,
+      "quoi": "arrive",
+      "pion": "dr-macons",
+      "secteur": "crochet",
+      "de": "casernes"
+    },
+    {
+      "minute": 75,
+      "quoi": "arrive",
+      "pion": "septons-1",
+      "secteur": "faubourg-rosby",
+      "de": "faubourg-royal"
+    },
+    {
+      "minute": 91,
+      "quoi": "arrive",
+      "pion": "fer-train-1",
+      "secteur": "plaine-nord",
+      "de": "faubourg-royal"
+    },
+    {
+      "minute": 91,
+      "quoi": "arrive",
+      "pion": "fer-train-2",
+      "secteur": "plaine-nord",
+      "de": "faubourg-royal"
+    }
+  ],
+  "part_validee": 0.9491525423728814
+}

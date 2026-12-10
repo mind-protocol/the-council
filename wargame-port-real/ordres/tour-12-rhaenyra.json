@@ -1,133 +1,276 @@
 {
-  "format": "wargame-port-real/ordres@1",
-  "partie": "prise-de-port-real",
-  "echelle": "ville",
-  "tour": 12,
-  "phase": "assaut",
-  "moment": "Deuxième jour, l'aube — première heure du jour — accalmie de six heures",
-  "joueur": "rhaenyra",
-  "joueur_nom": "Rhaenyra Targaryen",
-  "camp": "noirs",
-  "rendu_par": "humain",
-  "rendu_le": "2026-12-08T15:14:07.500Z",
-  "avertissements": [],
-  "signaux": [],
-  "plis": [],
-  "ordres": [
-    {
-      "rang": 1,
-      "unite": {
-        "id": "n2-hommes-d-armes-1",
-        "nom": "Hommes d'armes (1)",
-        "type": "hommes-d-armes",
-        "categorie": "colonne",
-        "commandant": "",
-        "position": {
-          "x": 1900,
-          "y": 650,
-          "dans_les_murs": false,
-          "secteur": {
-            "id": "porte-roi",
-            "nom": "La porte du Roi"
-          },
-          "repere": {
-            "nom": "La porte du Roi",
-            "distance_m": 9,
-            "distance_texte": "10 m",
-            "direction": null
-          },
-          "texte": "La porte du Roi — La porte du Roi"
-        }
-      },
-      "verbe": {
-        "id": "autre",
-        "libelle": "Message au commandant",
-        "libre": true,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 1930,
-        "y": 820,
-        "dans_les_murs": true,
-        "secteur": {
-          "id": "porte-roi",
-          "nom": "La porte du Roi"
-        },
-        "repere": {
-          "nom": "Le carrefour des Cruches",
-          "id": "carrefour-cruches",
-          "distance_m": 89,
-          "distance_texte": "90 m",
-          "direction": "au nord"
-        },
-        "texte": "La porte du Roi — 90 m au nord de : Le carrefour des Cruches"
-      },
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "immédiatement",
-      "but": "Éteignez le feu, et faites baisser la colère avec les septons.",
-      "condition": "",
-      "suite": null,
-      "arret": "",
-      "roles": "",
-      "message": {
-        "mission": "Éteignez le feu, et faites baisser la colère avec les septons.",
-        "limite": "",
-        "imprevu": "",
-        "compte_rendu": ""
-      },
-      "bataille": {
-        "id": "rhaenyra-bataille-1",
-        "nom": "Bataille 1",
-        "chef": "le capitaine des Hommes d'armes",
-        "membres": [
-          {
-            "id": "n2-hommes-d-armes-1",
-            "nom": "Hommes d'armes (1)"
-          },
-          {
-            "id": "n2-levees-2",
-            "nom": "Levées (2)"
-          },
-          {
-            "id": "n2-hommes-d-armes-2",
-            "nom": "Hommes d'armes (2)"
-          },
-          {
-            "id": "n2-archers-2",
-            "nom": "Archers (2)"
-          },
-          {
-            "id": "n2-archers-1",
-            "nom": "Archers (1)"
-          },
-          {
-            "id": "n2-hommes-d-armes-3",
-            "nom": "Hommes d'armes (3)"
-          },
-          {
-            "id": "n2-trebuchet-1",
-            "nom": "Trébuchet"
-          },
-          {
-            "id": "n2-train-1",
-            "nom": "Train de bagages"
-          },
-          {
-            "id": "n2-levees-1",
-            "nom": "Levées (1)"
-          },
-          {
-            "id": "n2-septons-3",
-            "nom": "Septons et prêcheurs (3)"
-          }
-        ],
-        "detachees": []
-      },
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
+ "format": "wargame-port-real/ordres@1",
+ "partie": "prise-de-port-real",
+ "echelle": "ville",
+ "tour": 12,
+ "phase": "assaut",
+ "moment": "Deuxième jour, quatorzième heure du jour — une heure",
+ "joueur": "rhaenyra",
+ "joueur_nom": "Rhaenyra Targaryen",
+ "camp": "noirs",
+ "rendu_par": "ia",
+ "rendu_le": "2026-12-09T00:29:24.713Z",
+ "avertissements": [],
+ "signaux": [],
+ "plis": [],
+ "ordres": [
+  {
+   "rang": 1,
+   "unite": {
+    "id": "fl-hda-1",
+    "nom": "Hommes d'armes (1)",
+    "type": "hommes-d-armes",
+    "categorie": "colonne",
+    "commandant": "un capitaine de renom",
+    "position": {
+     "x": 3360,
+     "y": 670,
+     "dans_les_murs": true,
+     "secteur": {
+      "id": "porte-gadoue",
+      "nom": "La porte de la Gadoue"
+     },
+     "repere": {
+      "nom": "La place des Entrepôts",
+      "id": "place-entrepots",
+      "distance_m": 26,
+      "distance_texte": "30 m",
+      "direction": null
+     },
+     "texte": "La porte de la Gadoue — La place des Entrepôts"
     }
-  ]
+   },
+   "verbe": {
+    "id": "autre",
+    "libelle": "Message au commandant",
+    "libre": true,
+    "lourd": false
+   },
+   "lieu": {
+    "x": 3358,
+    "y": 1137,
+    "dans_les_murs": true,
+    "secteur": {
+     "id": "marche-poissons",
+     "nom": "Le marché aux poissons"
+    },
+    "repere": {
+     "nom": "La place des Officiers",
+     "id": "place-officiers",
+     "distance_m": 75,
+     "distance_texte": "70 m",
+     "direction": "au sud"
+    },
+    "texte": "Le marché aux poissons — 70 m au sud de : La place des Officiers"
+   },
+   "cible": null,
+   "axe": null,
+   "formation": null,
+   "quand": "immédiatement",
+   "but": "C'est le crépuscule : la nuit tombe dans cette heure, et je donne le signal maintenant. Les coupe-jarrets partent tout de suite, par cinquantaines, sans être vus, jusqu'au boyau (3358,1137), puis droit à Maegor. Ils ne doivent pas attendre d'être cent : ce qui est passé va droit au roi et aux siens, pour les prendre vivants avant que les cloches sonnent. Le reste de la bataille se montre en ordre à la place des Entrepôts, sans attaquer, pour tenir sur vous les yeux du marché aux poissons. Au même moment, la colonne du nord frappe la porte des Dragons pour attirer leurs réserves loin du château. Le grain continue tant que la Gadoue n'est pas à 2.",
+   "condition": "Si le boyau ou son escalier sont gardés, ou si le chemin passe à découvert sous leurs arbalétriers : ne forcez pas, attendez la nuit noire à l'heure suivante et dites-le-moi. Si l'ennemi sort du marché aux poissons contre la place : recevez-le en ordre et du haut du mur, sans poursuivre. Si une litière, un convoi ou une personne royale sort : c'est la cible première, à prendre vivante, et prévenez-moi aussitôt.",
+   "suite": null,
+   "arret": "À AUCUN PRIX : ni feu, ni pillage, ni coup porté aux habitants ni aux personnes royales, car la ville et la famille vivantes font la couronne. Le gros de la bataille ne passe pas la place des Entrepôts. Le train et les sapeurs ne restent jamais sans escorte.",
+   "roles": "",
+   "message": {
+    "mission": "C'est le crépuscule : la nuit tombe dans cette heure, et je donne le signal maintenant. Les coupe-jarrets partent tout de suite, par cinquantaines, sans être vus, jusqu'au boyau (3358,1137), puis droit à Maegor. Ils ne doivent pas attendre d'être cent : ce qui est passé va droit au roi et aux siens, pour les prendre vivants avant que les cloches sonnent. Le reste de la bataille se montre en ordre à la place des Entrepôts, sans attaquer, pour tenir sur vous les yeux du marché aux poissons. Au même moment, la colonne du nord frappe la porte des Dragons pour attirer leurs réserves loin du château. Le grain continue tant que la Gadoue n'est pas à 2.",
+    "limite": "À AUCUN PRIX : ni feu, ni pillage, ni coup porté aux habitants ni aux personnes royales, car la ville et la famille vivantes font la couronne. Le gros de la bataille ne passe pas la place des Entrepôts. Le train et les sapeurs ne restent jamais sans escorte.",
+    "imprevu": "Si le boyau ou son escalier sont gardés, ou si le chemin passe à découvert sous leurs arbalétriers : ne forcez pas, attendez la nuit noire à l'heure suivante et dites-le-moi. Si l'ennemi sort du marché aux poissons contre la place : recevez-le en ordre et du haut du mur, sans poursuivre. Si une litière, un convoi ou une personne royale sort : c'est la cible première, à prendre vivante, et prévenez-moi aussitôt.",
+    "compte_rendu": "À la fin de l'heure : combien de coupe-jarrets sont passés par le boyau et où ils sont ; ce qu'ils ont vu dans Maegor ; l'ennemi au marché aux poissons ; la colère de la Gadoue ; vos pertes."
+   },
+   "bataille": {
+    "id": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+    "nom": "L'assaut du port et de la Gadoue",
+    "chef": "le capitaine des Hommes d'armes",
+    "membres": [
+     {
+      "id": "fl-hda-1",
+      "nom": "Hommes d'armes (1)"
+     },
+     {
+      "id": "fl-hda-2",
+      "nom": "Hommes d'armes (2)"
+     },
+     {
+      "id": "fl-marins-1",
+      "nom": "Marins armés (1)"
+     },
+     {
+      "id": "fl-marins-2",
+      "nom": "Marins armés (2)"
+     },
+     {
+      "id": "fl-arbal",
+      "nom": "Arbalétriers"
+     },
+     {
+      "id": "fl-jures-1",
+      "nom": "Garde jurée (1)"
+     },
+     {
+      "id": "fl-cj-1",
+      "nom": "Coupe-jarrets (1)"
+     },
+     {
+      "id": "fl-cj-2",
+      "nom": "Coupe-jarrets (2)"
+     },
+     {
+      "id": "fl-sapeurs",
+      "nom": "Sapeurs (1)"
+     },
+     {
+      "id": "fl-train",
+      "nom": "Train de bagages (1)"
+     }
+    ],
+    "detachees": [
+     {
+      "id": "fl-hda-3",
+      "nom": "Hommes d'armes (3)"
+     },
+     {
+      "id": "fl-jures-2",
+      "nom": "Garde jurée (2)"
+     }
+    ]
+   },
+   "reorganisation": null,
+   "transmission": null,
+   "porte_ordre": null
+  },
+  {
+   "rang": 2,
+   "unite": {
+    "id": "caraxes",
+    "nom": "Caraxès",
+    "type": "dragon",
+    "categorie": "dragon",
+    "commandant": "Daemon Targaryen",
+    "position": {
+     "x": 3600,
+     "y": 300,
+     "dans_les_murs": false,
+     "secteur": {
+      "id": "port",
+      "nom": "Le port et ses hangars"
+     },
+     "repere": {
+      "nom": "Le quai d'amont",
+      "distance_m": 167,
+      "distance_texte": "150 m",
+      "direction": "au sud-est"
+     },
+     "texte": "Le port et ses hangars — 150 m au sud-est de : Le quai d'amont"
+    }
+   },
+   "verbe": {
+    "id": "couvrir",
+    "libelle": "couvrir",
+    "libre": false,
+    "lourd": false
+   },
+   "lieu": {
+    "x": 2793,
+    "y": 2663,
+    "dans_les_murs": true,
+    "secteur": {
+     "id": "porte-dragons",
+     "nom": "La porte des Dragons"
+    },
+    "repere": {
+     "nom": "Le carrefour de l'Auberge-Grise",
+     "id": "auberge-grise",
+     "distance_m": 0,
+     "distance_texte": "0 m",
+     "direction": null
+    },
+    "texte": "La porte des Dragons — Le carrefour de l'Auberge-Grise"
+   },
+   "cible": null,
+   "axe": null,
+   "formation": null,
+   "quand": "immédiatement",
+   "but": "Couvrir de haut la colonne du nord qui marche, au signal, de la Vieille Porte vers la porte des Dragons par l'intérieur : la garder d'un dragon ennemi et faire lever les yeux de la ville vers le nord pendant que le coup se porte ailleurs. Ni flamme ni passe basse au-dessus des rues.",
+   "condition": "Si Vhagar paraît : ne pas l'engager seul, revenir vers Syrax et les nefs à scorpions au quai d'amont. À la fin de l'heure, se poser à la Vieille Porte, derrière nos levées, si aucun dragon ennemi n'est en vol ; sinon rentrer au quai d'amont.",
+   "suite": null,
+   "arret": "",
+   "roles": "",
+   "bataille": null,
+   "reorganisation": null,
+   "transmission": null,
+   "porte_ordre": null
+  },
+  {
+   "rang": 3,
+   "unite": {
+    "id": "septons-nord",
+    "nom": "Septons et prêcheurs (1)",
+    "type": "septons",
+    "categorie": "colonne",
+    "commandant": "",
+    "position": {
+     "x": 1829,
+     "y": 2702,
+     "dans_les_murs": true,
+     "secteur": {
+      "id": "porte-vieille",
+      "nom": "La Vieille Porte"
+     },
+     "repere": {
+      "nom": "Le carrefour des Tavernes-Basses",
+      "id": "tavernes-basses",
+      "distance_m": 76,
+      "distance_texte": "80 m",
+      "direction": "au nord"
+     },
+     "texte": "La Vieille Porte — 80 m au nord de : Le carrefour des Tavernes-Basses"
+    }
+   },
+   "verbe": {
+    "id": "proclamer",
+    "libelle": "proclamer",
+    "libre": false,
+    "lourd": false
+   },
+   "lieu": {
+    "x": 1829,
+    "y": 2702,
+    "dans_les_murs": true,
+    "secteur": {
+     "id": "porte-vieille",
+     "nom": "La Vieille Porte"
+    },
+    "repere": {
+     "nom": "Le carrefour des Tavernes-Basses",
+     "id": "tavernes-basses",
+     "distance_m": 76,
+     "distance_texte": "80 m",
+     "direction": "au nord"
+    },
+    "texte": "La Vieille Porte — 80 m au nord de : Le carrefour des Tavernes-Basses"
+   },
+   "cible": null,
+   "axe": null,
+   "formation": null,
+   "quand": "immédiatement",
+   "but": "Continuer d'apaiser la Vieille Porte et de tourner la colère contre les Verts, pendant que la colonne en sort : le quartier doit rester calme derrière elle.",
+   "condition": "Si un combat entre dans le quartier : se retirer derrière les levées, à la porte.",
+   "suite": null,
+   "arret": "",
+   "roles": "",
+   "bataille": null,
+   "reorganisation": null,
+   "transmission": null,
+   "porte_ordre": null
+  }
+ ],
+ "vols": [
+  {
+   "dragon": "fumee-des-mers",
+   "route": "ouest-ville",
+   "altitude": "haut",
+   "suite": "vol de reconnaissance tracé pour l'IA : etat/vols/tour-12-fumee-des-mers.json (Fumée-des-Mers, route « ouest-ville », 9736 m, 5.3 min)"
+  }
+ ]
 }

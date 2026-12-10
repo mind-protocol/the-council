@@ -98,7 +98,8 @@ export function creerFilmPage(d) {
       const de = [a.x, a.y], vers = [o.x, o.y], l = dist(de, vers);
       if (l > 25) marches.push({ id: o.id, de, vers, pts: [de, vers], l, obs: true });
     }
-    for (const m of e.messagers || []) if (Array.isArray(m.trajet) && m.trajet.length > 1) cavaliers.push({ pts: m.trajet });
+    const duTour = (m) => !d.photo || (m.parti_au_tour <= tourDe(e) - 1 && m.arrive_au_tour >= tourDe(e) - 1);      // la tribune a tous les cavaliers de la partie
+    for (const m of e.messagers || []) if (Array.isArray(m.trajet) && m.trajet.length > 1 && duTour(m)) cavaliers.push({ pts: m.trajet });
     // les cavaliers rentrés à la fin du tour d'avant (ils sont remis au tour qui vient de se jouer, pas à celui qui s'ouvre) :
     // le cavalier d'un commandant vient de sa bataille ; le vôtre a porté l'ordre puis est revenu (aller et retour)
     const joue = tourDe(e) - 1;
@@ -197,7 +198,8 @@ export function creerFilmPage(d) {
   async function jouer({ discret = false } = {}) {
     fermer();
     let r = null;
-    try { r = await d.lire(d.api('film')); } catch { /* serveur pas encore à jour */ }
+    // la tribune n'a pas de photo sur le serveur : la page donne elle-même les places d'avant (d.photo, page/table.js)
+    try { r = d.photo ? await d.photo() : await d.lire(d.api('film')); } catch { /* serveur pas encore à jour */ }
     if (!r?.avant) { if (!discret) d.avis?.("Pas encore de film pour ce tour : la photo du tour d'avant n'a pas été prise. Il y en aura un au tour prochain."); return false; }
     const s = scenario(r.avant, r.engages);
     if (!s.marches.length && !s.pertes.length && !s.nouveaux.length && !s.cavaliers.length && !s.combats.length) { if (!discret) d.avis?.("Rien n'a bougé sur la carte depuis le tour d'avant."); return false; }

@@ -1,0 +1,522 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 41,
+  "phase": "assaut",
+  "moment": "Cinquième jour, septième et huitième heures du jour — accalmie de deux heures",
+  "joueur": "capitaines_verts",
+  "joueur_nom": "Les capitaines des Verts",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T19:46:57.720Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "fer-hommes-d-armes",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3500,
+          "y": 1590,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le carrefour des Cuisines",
+            "id": "carrefour-cuisines",
+            "distance_m": 19,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — Le carrefour des Cuisines"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3488,
+        "y": 1576,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le carrefour des Cuisines",
+          "id": "carrefour-cuisines",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le Crochet — Le carrefour des Cuisines"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre du t38, le signal est donné (t40) : je tiens seul la barricade du carrefour des Cuisines, qui est la porte de retour des Piquiers et le chemin du château. Personne ne sort derrière eux.",
+      "condition": "Seconde heure : si la barricade est enfoncée ou tournée, repli en ordre sur le Coude de la Geôle. Les arbalétriers partent les premiers, les hommes d'armes couvrent.",
+      "suite": null,
+      "arret": "Ne pas descendre la rue de Fer. Ne pas attaquer la garde jurée. Ne pas sortir derrière les Piquiers. Ne pas laisser couper le chemin du Coude de la Geôle.",
+      "roles": "Les hommes d'armes tiennent la barricade de front. Les arbalétriers sont derrière, en ligne de tir. Ils tirent une volée sur les mercenaires s'ils viennent à portée des Cuisines. Sinon, ils gardent leurs 9 carreaux pour toute troupe qui monte sur la barricade, et jamais sur une foule seule. Ils couvrent les Piquiers qui rentrent s'ils sont suivis de près.",
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-de-fer",
+        "nom": "La garde de la porte de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "fer-hommes-d-armes",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "fer-arbaletriers",
+            "nom": "Arbalétriers (3)"
+          },
+          {
+            "id": "fer-macons",
+            "nom": "Maçons et charpentiers (3)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "fer-scorpions",
+            "nom": "Batterie de scorpions (4)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "fer-macons",
+        "nom": "Maçons et charpentiers (3)",
+        "type": "macons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3526,
+          "y": 1553,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le carrefour des Cuisines",
+            "id": "carrefour-cuisines",
+            "distance_m": 45,
+            "distance_texte": "40 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Crochet — 40 m au sud-est de : Le carrefour des Cuisines"
+        }
+      },
+      "verbe": {
+        "id": "se-replier",
+        "libelle": "Se replier",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3396,
+        "y": 1356,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le coude de la Geôle",
+          "id": "coude-geole",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le Crochet — Le coude de la Geôle"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute les ordres du t29 et du t34 : les maçons, en déroute, rallient au Coude de la Geôle, derrière nous et loin du contact, pour s'y remettre. Le repos sur place n'a pas suffi à les rallier.",
+      "condition": "Une fois ralliés au Coude, et sans ennemi au contact : y dresser la barricade de repli en travers de la rue, côté Cuisines, sans gêner l'Escalier du boyau.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "gad-piquiers",
+        "nom": "Piquiers",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3841,
+          "y": 1242,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 49,
+            "distance_texte": "50 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Donjon Rouge — 50 m au sud-est de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "se-replier",
+        "libelle": "Se replier",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3488,
+        "y": 1576,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le carrefour des Cuisines",
+          "id": "carrefour-cuisines",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le Crochet — Le carrefour des Cuisines"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre d'Otto du t37 : la sortie au signal est faite (les arbalétriers ennemis devant la barbacane sont enfoncés), l'heure de combat est écoulée, et Caraxès est sur nous à découvert. Les Piquiers rentrent derrière la barricade des Cuisines pour la tenir avec les hommes d'armes, à l'abri, avant que le dragon ne les brûle en rase rue.",
+      "condition": "Si la route des Cuisines est coupée, se replier directement sur le Coude de la Geôle.",
+      "suite": null,
+      "arret": "Aucune poursuite, ni vers la rue de Fer au-delà du Puits-de-Fer, ni contre la garde jurée. Si l'on est accroché pendant le repli, on ne rompt pas : on recule pied à pied et on ne s'arrête pas pour combattre hors de la barricade.",
+      "roles": "Piquiers : repli en ordre, piques basses en arrière-garde, pas à pas, sans courir ; ils reprennent la barricade des Cuisines à l'arrivée. Arbalétriers, scorpions et maçons restent à la Gadoue sur leurs ordres du t39 : la porte reste close, elle ne s'ouvre qu'aux chevaliers de l'ost reconnus et jamais avec l'ennemi en vue ; scorpions prêts à tirer sur Caraxès s'il passe à portée de la Gadoue.",
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-de-la-gadoue",
+        "nom": "La garde de la porte de la Gadoue",
+        "chef": "le capitaine des Piquiers",
+        "membres": [
+          {
+            "id": "gad-piquiers",
+            "nom": "Piquiers"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (2)"
+          },
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (3)"
+          },
+          {
+            "id": "gad-macons",
+            "nom": "Maçons et charpentiers (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "drg-manteaux",
+        "nom": "Manteaux d'or (Guet)",
+        "type": "manteaux-d-or",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3176,
+          "y": 2870,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "Le carrefour du Dragon-Tombé",
+            "id": "dragon-tombe",
+            "distance_m": 103,
+            "distance_texte": "100 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La porte des Dragons — 100 m au sud-est de : Le carrefour du Dragon-Tombé"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3176,
+        "y": 2870,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "Le carrefour du Dragon-Tombé",
+          "id": "dragon-tombe",
+          "distance_m": 103,
+          "distance_texte": "100 m",
+          "direction": "au sud-est"
+        },
+        "texte": "La porte des Dragons — 100 m au sud-est de : Le carrefour du Dragon-Tombé"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre d'Otto (parti au t26) : tenir la porte des Dragons et son mur, porte fermée, sans sortie. Je frappe du haut du mur tout ce qui approche de la porte. Le signal du t40 ne me donne aucun ordre de sortie, faute d'une lettre de sa main.",
+      "condition": "Pendant la seconde heure, si la porte cède ou que le mur est perdu, tout le monde se replie sur la barricade à deux faces et la tient.",
+      "suite": null,
+      "arret": "La porte reste fermée pour tous, hérauts, rendus et bannières vertes compris, et personne ne sort sans une lettre de la main d'Otto. Si l'ennemi décroche, on ne le suit pas.",
+      "roles": "Le Guet tient le mur et la voûte de la porte. Les arbalétriers sont au rempart : ils tirent d'abord sur tout bélier, toute sape ou toute échelle à portée, puis sur l'ennemi que l'ost du roi accrocherait devant la porte. La batterie de scorpions guette le ciel depuis la tour de la porte et tire sur un dragon qui passe à portée, jamais au-delà. Les maçons restent à la porte et à la barricade à deux ",
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-des-dragons",
+        "nom": "La garde de la porte des Dragons",
+        "chef": "le capitaine des Manteaux d'or (Guet)",
+        "membres": [
+          {
+            "id": "drg-manteaux",
+            "nom": "Manteaux d'or (Guet)"
+          },
+          {
+            "id": "drg-arbaletriers",
+            "nom": "Arbalétriers (4)"
+          },
+          {
+            "id": "drg-scorpions",
+            "nom": "Batterie de scorpions (5)"
+          },
+          {
+            "id": "drg-macons",
+            "nom": "Maçons et charpentiers (4)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "dr-garde-maison",
+        "nom": "Garde de maison",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3674,
+          "y": 1241,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le sommet d'Aegon",
+            "distance_m": 148,
+            "distance_texte": "150 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'ouest de : Le sommet d'Aegon"
+        }
+      },
+      "verbe": {
+        "id": "tirer-colonne",
+        "libelle": "Tirer sur une troupe",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3674,
+        "y": 1241,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 148,
+          "distance_texte": "150 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Le Donjon Rouge — Herse",
+        "chateau": "herse"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute les ordres des t39 et t40, avec une priorité que j'ai dû fixer moi-même : environ 90 sapeurs creusent la Herse depuis une heure, et en trois heures ils ouvrent une brèche. Je mets d'abord tout le tir sur eux pour casser la sape, et je bats aussi Devant la barbacane comme le demande le signal déjà donné, sans que personne ne sorte. La Herse ne se lève pour personne.",
+      "condition": "",
+      "suite": null,
+      "arret": "Si la Herse cède ou qu'une brèche s'ouvre : repli sur la barricade des Cours en tirant sur la Voûte, puis sur la Seconde porte, les Portes de la salle du Trône et Maegor. Les arbalétriers prennent alors le boyau en plus de la Poterne. Si un dragon se pose ou descend bas sur la cour, ceux qui tirent visent le dragon d'abord, et ceux qui ne sont pas sur le rempart se mettent à couvert dans la Tour d",
+      "roles": "Garde de maison : les 68 de la Herse et les 20 du Premier bout de mur tirent sur les sapeurs au pied de la Herse. Les 20 du Second bout de parapet tirent sur la Tour côté barbacane, prise par l'ennemi, et sur ce qui en sort. La Tour du sud-est, la Courtine sud et les Caves de la Main gardent leurs postes. Arbalétriers : les 96 de la Herse tirent sur les sapeurs (leurs carreaux passent les mantelet",
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dr-garde-maison",
+            "nom": "Garde de maison"
+          },
+          {
+            "id": "dr-garde-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "dr-garde-juree",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "dr-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dr-scorpions-b",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "dr-macons",
+            "nom": "Maçons et charpentiers (1)"
+          },
+          {
+            "id": "dr-train",
+            "nom": "Train de bagages"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "dr-scorpions-a",
+            "nom": "Batterie de scorpions (1)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "res-hommes-d-armes",
+        "nom": "Hommes d'armes (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3287,
+          "y": 2180,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rhaenys",
+            "nom": "La colline de Rhaenys"
+          },
+          "repere": {
+            "nom": "La Fosse aux Dragons",
+            "distance_m": 142,
+            "distance_texte": "150 m",
+            "direction": "au nord"
+          },
+          "texte": "La colline de Rhaenys — 150 m au nord de : La Fosse aux Dragons"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3270,
+        "y": 2070,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rhaenys",
+          "nom": "La colline de Rhaenys"
+        },
+        "repere": {
+          "nom": "La Fosse aux Dragons",
+          "distance_m": 31,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "La colline de Rhaenys — La Fosse aux Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu au tour 25 : couvrir la Fosse aux Dragons jusqu'à l'arrivée de l'ost, sans perte inutile. Les hommes d'armes tiennent à couvert devant l'entrée de la Fosse, sans jamais s'en laisser couper. Le signal donné au tour 40 ne m'a apporté aucun ordre nouveau : je ne change rien.",
+      "condition": "Seconde heure : si la première a tourné mal (contact, foule, pertes lourdes), toute la bataille est repliée dans la Fosse, et les chasseurs restent sous couvert.",
+      "suite": null,
+      "arret": "Aucune sortie et aucune poursuite, même si l'ennemi recule. Si une foule se lève, ou si l'ennemi nous presse ou se glisse entre nous et le Puits-de-Fer, ou si nous perdons plus d'un homme sur cinq dans l'heure : repli en ordre dans l'enceinte de la Fosse, et on la tient. On ne charge jamais des habitants.",
+      "roles": "Les hommes d'armes tiennent l'entrée de la Fosse, en ligne et à couvert. Les chasseurs de dragons restent cachés au bord de la Fosse et ne se montrent que pour frapper un dragon ennemi posé à 150 m ou moins. La batterie mobile, détachée, garde son ordre de guetter le ciel de la Fosse.",
+      "bataille": {
+        "id": "otto-la-reserve-de-la-rue-de-fer",
+        "nom": "La réserve de la rue de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "res-hommes-d-armes",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "res-chasseurs",
+            "nom": "Chasseurs de dragons"
+          },
+          {
+            "id": "res-scorpions-mobiles",
+            "nom": "Batterie de scorpions mobile"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

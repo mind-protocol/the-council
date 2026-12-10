@@ -1,7 +1,7 @@
 {
  "_lisez_moi": "SECRET. La reconnaissance d'avant la bataille (outils/reconnaissance.mjs) : les prises, les décisions et les rapports des DEUX camps. Ne se montre à personne en entier.",
  "etape": "close",
- "depuis": "2026-12-08T14:01:09.584Z",
+ "depuis": "2026-12-08T21:55:11.294Z",
  "camps": {
   "noirs": {
    "prises": [],
@@ -9,18 +9,31 @@
    "rapport": {
     "eclaireurs": [
      {
-      "id": "n2-eclaireurs-avances-1",
+      "id": "n2-eclaireurs-avances-r1",
       "nom": "Éclaireurs 1",
-      "x": 2068,
-      "y": 846,
-      "lieu": "La porte du Roi — 80 m à l'ouest de : La place des Brasseurs",
+      "x": 3900,
+      "y": 400,
+      "lieu": "Le port et ses hangars — 200 m au sud-ouest de : Le bureau du maître de port",
       "rentre": true,
-      "vus": []
+      "vus": [
+       {
+        "pion": "dj-scorpions-2",
+        "ref": "batterie-de-scorpions",
+        "type": "batterie-de-scorpions",
+        "genre": "engin",
+        "nom": "Batterie de scorpions",
+        "detail": "4 engins",
+        "x": 4000,
+        "y": 800,
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — 200 m au nord de : Le bureau du maître de port"
+       }
+      ]
      }
     ],
     "espions": [
      {
-      "id": "n2-espion-1",
+      "id": "n2-espion-r3",
       "nom": "Espion 1",
       "sujet": "contre-dragons",
       "sujet_nom": "Scorpions et chasseurs de dragons",
@@ -36,100 +49,100 @@
     "max": 8,
     "origine": {
      "dragon-syrax": [
-      -554,
-      664
+      200,
+      1600
      ],
      "dragon-caraxes": [
-      -693,
-      1017
+      3100,
+      4900
      ],
-     "n2-dragon-voleur-de-moutons-1": [
-      -702,
-      405
+     "dragon-fumee": [
+      4200,
+      -1400
      ],
-     "n2-hommes-d-armes-1": [
-      640,
-      487
+     "septons-nord": [
+      2800,
+      4000
      ],
-     "n2-eclaireurs-1": [
-      -706,
-      2660
-     ],
-     "n2-eclaireurs-2": [
-      -464,
-      3004
-     ],
-     "n2-hommes-d-armes-2": [
-      491,
-      698
-     ],
-     "n2-archers-1": [
-      211,
-      722
-     ],
-     "n2-levees-1": [
-      501,
-      553
-     ],
-     "n2-coupe-jarrets-1": [
-      1424,
-      3384
-     ],
-     "n2-coupe-jarrets-2": [
-      1147,
-      3311
-     ],
-     "n2-train-1": [
-      323,
-      483
-     ],
-     "n2-archers-2": [
-      91,
-      1022
-     ],
-     "n2-trebuchet-1": [
-      47,
-      536
-     ],
-     "n2-levees-2": [
+     "septons-couchant": [
       400,
-      680
+      2200
      ],
-     "n2-hommes-d-armes-3": [
-      -39,
-      680
+     "fl-amirale": [
+      5000,
+      200
      ],
-     "n2-septons-1": [
-      1136,
-      3596
+     "fl-galeres": [
+      5000,
+      400
      ],
-     "n2-septons-2": [
-      1348,
-      3861
+     "fl-cogues": [
+      5000,
+      0
      ],
-     "n2-escadre-1": [
-      4972,
-      1152
+     "fl-scorpions": [
+      5000,
+      600
      ],
-     "n2-chevaliers-1": [
-      4433,
-      3310
+     "fl-chalands": [
+      5000,
+      -200
      ],
-     "n2-eclaireurs-3": [
-      4662,
-      2708
+     "fl-barques": [
+      5000,
+      -400
      ],
-     "n2-eclaireurs-4": [
-      3397,
-      3500
+     "n-hda": [
+      3200,
+      3600
      ],
-     "n2-barques-1": [
-      3248,
-      79
+     "n-piques": [
+      3000,
+      3600
      ],
-     "n2-septons-3": [
-      -142,
-      398
+     "n-archers": [
+      3400,
+      3600
+     ],
+     "n-levees": [
+      3200,
+      3800
+     ],
+     "n-sapeurs": [
+      3000,
+      3800
+     ],
+     "n-train": [
+      3200,
+      4000
+     ],
+     "n-chevaliers": [
+      3400,
+      3800
+     ],
+     "n-eclaireurs": [
+      2800,
+      3600
+     ],
+     "o-chevaliers-1": [
+      400,
+      1800
+     ],
+     "o-chevaliers-2": [
+      400,
+      1600
+     ],
+     "o-mercenaires": [
+      400,
+      2000
+     ],
+     "o-eclaireurs-1": [
+      400,
+      1400
+     ],
+     "o-eclaireurs-2": [
+      200,
+      2200
      ]
     },
     "deplaces": [],
@@ -141,7 +154,7 @@
     {
      "id": "prise-1",
      "genre": "espion",
-     "_piece": "n2-espion-1",
+     "_piece": "n2-espion-r3",
      "sujet": "contre-dragons",
      "sujet_nom": "Scorpions et chasseurs de dragons",
      "par": "v2-chasseur-d-espions-r3",
@@ -149,14 +162,8 @@
       {
        "ref": "batterie-de-scorpions",
        "nom": "Batterie de scorpions",
-       "nombre": 4,
-       "detail": "5 engins + 3 engins + 3 engins + 2 engins"
-      },
-      {
-       "ref": "chasseurs-de-dragons",
-       "nom": "Chasseurs de dragons",
-       "nombre": 1,
-       "detail": "60 hommes"
+       "nombre": 5,
+       "detail": "6 engins + 4 engins + 4 engins + 4 engins + 3 engins"
       },
       {
        "ref": "scorpions-mobiles",
@@ -177,94 +184,70 @@
      {
       "id": "v2-eclaireurs-avances-r1",
       "nom": "Éclaireurs 1",
-      "x": 0,
-      "y": 1500,
-      "lieu": "La plaine du couchant — 500 m au sud-est de : La futaie de la Crête",
+      "x": -100,
+      "y": 1700,
+      "lieu": "La plaine du couchant — 350 m à l'est de : La futaie de la Crête",
       "rentre": true,
       "vus": [
        {
-        "pion": "dragon-caraxes",
-        "ref": "dragon:caraxes",
+        "pion": "dragon-syrax",
+        "ref": "dragon:syrax",
         "type": "dragon",
         "genre": "dragon",
-        "nom": "Caraxès",
+        "nom": "Syrax",
         "detail": "taille 3",
-        "x": -693,
-        "y": 1017,
+        "x": 200,
+        "y": 1600,
         "secteur": "plaine-couchant",
-        "lieu": "La plaine du couchant — 400 m au sud-est de : La Croix-du-Lion"
+        "lieu": "La plaine du couchant — 700 m à l'est de : La futaie de la Crête"
        },
        {
-        "pion": "n2-hommes-d-armes-2",
-        "ref": "hommes-d-armes",
-        "type": "hommes-d-armes",
+        "pion": "septons-couchant",
+        "ref": "septons",
+        "type": "septons",
         "genre": "troupe",
-        "nom": "Hommes d'armes",
-        "detail": "400 hommes",
-        "x": 491,
-        "y": 698,
-        "secteur": "plaine-couchant",
-        "lieu": "La plaine du couchant — 200 m au sud-ouest de : Le moulin du Gué"
-       },
-       {
-        "pion": "n2-archers-1",
-        "ref": "archers",
-        "type": "archers",
-        "genre": "troupe",
-        "nom": "Archers",
-        "detail": "300 hommes",
-        "x": 211,
-        "y": 722,
-        "secteur": "plaine-couchant",
-        "lieu": "La plaine du couchant — 350 m au sud-est de : La bergerie du Lion"
-       },
-       {
-        "pion": "n2-archers-2",
-        "ref": "archers",
-        "type": "archers",
-        "genre": "troupe",
-        "nom": "Archers",
-        "detail": "300 hommes",
-        "x": 91,
-        "y": 1022,
-        "secteur": "plaine-couchant",
-        "lieu": "La plaine du couchant — 250 m au nord-est de : La bergerie du Lion"
-       },
-       {
-        "pion": "n2-trebuchet-1",
-        "ref": "trebuchet",
-        "type": "trebuchet",
-        "genre": "engin",
-        "nom": "Trébuchet",
-        "detail": "",
-        "x": 47,
-        "y": 536,
-        "secteur": "plaine-couchant",
-        "lieu": "La plaine du couchant — 400 m au sud-est de : La bergerie du Lion"
-       },
-       {
-        "pion": "n2-levees-2",
-        "ref": "levees",
-        "type": "levees",
-        "genre": "troupe",
-        "nom": "Levées",
-        "detail": "450 hommes",
+        "nom": "Septons et prêcheurs",
+        "detail": "20 hommes",
         "x": 400,
-        "y": 680,
+        "y": 2200,
         "secteur": "plaine-couchant",
-        "lieu": "La plaine du couchant — 300 m au sud-ouest de : Le moulin du Gué"
+        "lieu": "La plaine du couchant — 450 m à l'est de : La ferme des Rosiers"
        },
        {
-        "pion": "n2-hommes-d-armes-3",
-        "ref": "hommes-d-armes",
-        "type": "hommes-d-armes",
+        "pion": "o-chevaliers-1",
+        "ref": "chevaliers",
+        "type": "chevaliers",
         "genre": "troupe",
-        "nom": "Hommes d'armes",
-        "detail": "400 hommes",
-        "x": -39,
-        "y": 680,
+        "nom": "Chevaliers et lances",
+        "detail": "200 hommes",
+        "x": 400,
+        "y": 1800,
         "secteur": "plaine-couchant",
-        "lieu": "La plaine du couchant — 200 m au sud de : La bergerie du Lion"
+        "lieu": "La plaine du couchant — 700 m à l'ouest de : La porte des Dieux"
+       },
+       {
+        "pion": "o-chevaliers-2",
+        "ref": "chevaliers",
+        "type": "chevaliers",
+        "genre": "troupe",
+        "nom": "Chevaliers et lances",
+        "detail": "200 hommes",
+        "x": 400,
+        "y": 1600,
+        "secteur": "plaine-couchant",
+        "lieu": "La plaine du couchant — 700 m à l'ouest de : La porte du Lion"
+       },
+       {
+        "pion": "o-mercenaires",
+        "ref": "mercenaires",
+        "type": "mercenaires",
+        "genre": "troupe",
+        "nom": "Mercenaires",
+        "detail": "300 hommes",
+        "x": 400,
+        "y": 2000,
+        "secteur": "plaine-couchant",
+        "lieu": "La plaine du couchant — 550 m au sud-est de : La ferme des Rosiers"
        }
       ]
      }
@@ -272,127 +255,140 @@
     "espions": []
    },
    "redeploiement": {
-    "max": 9,
+    "max": 10,
     "origine": {
-     "dr-garde-a": [
-      3800,
-      1200
-     ],
-     "dr-garde-b": [
-      3600,
-      1200
-     ],
-     "dr-juree": [
-      3800,
-      1400
-     ],
-     "dr-garde-royale-1": [
-      4000,
-      1200
-     ],
-     "dr-garde-royale-2": [
-      3600,
-      1400
-     ],
-     "dr-arbaletriers": [
+     "dj-garde": [
       3400,
       1200
      ],
-     "dr-scorpions": [
+     "dj-jures-1": [
+      3600,
+      1200
+     ],
+     "dj-jures-2": [
+      3800,
+      1400
+     ],
+     "dj-garde-royale": [
+      3600,
+      1400
+     ],
+     "dj-arbaletriers": [
       4000,
       1000
      ],
-     "dr-macons": [
+     "dj-scorpions-1": [
+      3800,
+      1200
+     ],
+     "dj-scorpions-2": [
+      4000,
+      800
+     ],
+     "dj-seaux": [
       3800,
       1000
      ],
-     "dr-chasseurs": [
+     "dj-macons": [
       4000,
-      800
-     ],
-     "gadoue-piques": [
-      3400,
-      800
-     ],
-     "gadoue-guet": [
-      3200,
-      700
-     ],
-     "gadoue-arbaletriers": [
-      3200,
-      800
-     ],
-     "gadoue-scorpions": [
-      3200,
-      600
-     ],
-     "gadoue-macons": [
-      3000,
-      600
+      1200
      ],
      "fer-piques": [
       4400,
-      2000
-     ],
-     "fer-guet": [
-      4200,
       2000
      ],
      "fer-arbaletriers": [
       4400,
       1800
      ],
+     "fer-manteaux": [
+      4200,
+      2000
+     ],
      "fer-scorpions": [
       4200,
-      2400
+      1800
      ],
-     "dragons-guet": [
+     "fer-macons": [
+      4200,
+      2200
+     ],
+     "dra-piques": [
       3200,
       3000
      ],
-     "dragons-milice": [
-      3000,
-      2800
-     ],
-     "dragons-scorpions": [
+     "dra-archers": [
       3000,
       3000
      ],
-     "dragons-macons": [
+     "dra-scorpions": [
       3200,
       2800
      ],
-     "reserve-hommes-d-armes": [
-      2400,
+     "dra-macons": [
+      3000,
+      2800
+     ],
+     "gad-arbaletriers": [
+      3200,
+      600
+     ],
+     "gad-scorpions": [
+      3200,
+      800
+     ],
+     "res-hommes-1": [
+      3600,
       1800
      ],
-     "reserve-scorpions": [
-      2400,
+     "res-hommes-2": [
+      3600,
       2000
      ],
-     "reserve-seaux": [
-      2200,
+     "res-garde": [
+      3800,
       1800
      ],
-     "reserve-milice": [
-      2200,
+     "res-scorpions-mobiles": [
+      3400,
       2000
+     ],
+     "res-train": [
+      3800,
+      1600
+     ],
+     "roi-manteaux": [
+      2000,
+      800
+     ],
+     "lion-milice": [
+      1200,
+      1400
+     ],
+     "dieux-milice": [
+      1200,
+      2000
+     ],
+     "vieille-milice": [
+      1800,
+      2600
      ]
     },
     "deplaces": [
-     "reserve-hommes-d-armes",
-     "fer-piques",
+     "res-scorpions-mobiles",
+     "fer-scorpions",
+     "dra-scorpions",
+     "gad-scorpions",
+     "res-hommes-1",
+     "res-hommes-2",
+     "res-garde",
      "fer-arbaletriers",
-     "reserve-scorpions",
-     "dr-chasseurs",
-     "dragons-milice",
-     "fer-guet",
-     "gadoue-scorpions",
-     "reserve-milice"
+     "dra-archers",
+     "dj-scorpions-2"
     ],
     "pret": true
    }
   }
  },
- "close_le": "2026-12-08T14:03:08.216Z"
+ "close_le": "2026-12-08T21:56:25.466Z"
 }

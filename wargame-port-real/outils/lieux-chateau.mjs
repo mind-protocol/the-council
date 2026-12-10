@@ -77,6 +77,29 @@ export function doitTenirPoste(p, enceintes, types = null) {
  * une tour du mur) : sans cela un défenseur mis sur son rempart serait compté dehors. L'autre camp n'est jamais ramené
  * dedans. Rend le nombre de troupes postées.
  */
+// À DÉCOUVERT SOUS UN DRAGON : une troupe postée dans un lieu « dehors » du plan (le pied d'un mur, le devant de la
+// barbacane) n'a pas de toit, même si son secteur est « dans les murs ». Le feu de dragon la prend à découvert
+// (outils/resoudre.mjs, dragon ; outils/horloge-resout.mjs, voler). Rend le lieu, ou null.
+export function posteDehors(plan, p) {
+  if (!plan || !p) return null;
+  for (const x of Array.isArray(p.postes) ? p.postes : []) { const l = (plan.lieux || []).find((q) => q.id === x.lieu); if (l?.genre === 'dehors') return l; }
+  return null;
+}
+// DANS UN FOUR : une troupe postée dans un passage voûté (genre « passage ») ou sous la voûte d'une porte qui ne ferme
+// plus (enfoncée, ouverte, en brèche) est prise en enfilade par la flamme : la voûte ne l'abrite pas, elle la cuit. Une
+// porte encore fermée protège ceux qui sont derrière : ce n'est pas un four. « abri_du_feu »: true sur un lieu l'exclut
+// (un coude, une chicane). Le feu de dragon y compte FOUR_PCT % par point de feu. Rend le lieu, ou null.
+export const FOUR_PCT = 6;
+export function posteFour(plan, p) {
+  if (!plan || !p) return null;
+  for (const x of Array.isArray(p.postes) ? p.postes : []) {
+    const l = (plan.lieux || []).find((q) => q.id === x.lieu);
+    if (!l || l.abri_du_feu) continue;
+    if (l.genre === 'passage') return l;
+    if (l.genre === 'porte' && (l.breche || /enfonc|ouvert|br[èe]che/i.test(String(l.etat || '')))) return l;
+  }
+  return null;
+}
 export const PAS_UN_POSTE_DE_DEPART = ['dehors', 'escalier', 'echelle'];      // on ne campe pas dans un escalier : ce sont des passages
 export function posterALInstallation(pions, plan, enceintes, { types = null, tenuPar = {}, rayon = RAYON_LIEU_M } = {}) {
   if (!plan || !enceintes?.length) return 0;

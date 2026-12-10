@@ -35,7 +35,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ficheDe, familleDe, plat } from './horloge-rencontres.mjs';
-import { lireReglages as reglagesRemparts } from './remparts.mjs';
+import { lireReglages as reglagesRemparts, surRempart } from './remparts.mjs';
 let _RR; const RR = () => (_RR ||= reglagesRemparts());      // l escalade : malus et front (echelles/ville.json → remparts)
 
 const ICI = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -52,7 +52,8 @@ export const TABLE = [
   [[8, 8, 'P'], [6, 10, 'P'], [5, 12, 'P+'], [4, 15, 'P+'], [3, 18, 'E'], [2, 20, 'E']],
   [[6, 10, 'P'], [5, 12, 'P+'], [4, 15, 'P+'], [3, 18, 'E'], [2, 20, 'E'], [2, 25, 'E']],
 ];
-export const FACTEUR_PERTES = 2, PLANCHER_MALUS = -4;
+export const FACTEUR_PERTES = 2.88, PLANCHER_MALUS = -4;      // 2,88 depuis le 10 décembre (2,4 le 8, 2 avant), comme outils/resoudre.mjs      // 2,4 depuis le 8 décembre (létalité +20 %), comme outils/resoudre.mjs
+const dixieme = (x) => Math.round(x * 10) / 10;
 export const ligneTable = (t) => (t <= 2 ? 0 : t <= 4 ? 1 : t <= 6 ? 2 : t === 7 ? 3 : t <= 9 ? 4 : t <= 11 ? 5 : 6);
 export const MANCHES_PAR_HEURE = 4, MINUTES_PAR_MANCHE = 15, QUARTS_POUR_PRENDRE = 12;
 
@@ -125,9 +126,9 @@ export function calculer(types, att, def, e) {
 }
 // La ligne lue pour un total donné : [pertes att %, pertes déf %, effet], pertes déjà doublées.
 export function lireTable(colonne, total) {
-  if (colonne < 0) return [20 * FACTEUR_PERTES, 2 * FACTEUR_PERTES, 'R'];
+  if (colonne < 0) return [dixieme(20 * FACTEUR_PERTES), dixieme(2 * FACTEUR_PERTES), 'R'];
   const [pa, pd, effet] = TABLE[ligneTable(total)][colonne];
-  return [pa * FACTEUR_PERTES, pd * FACTEUR_PERTES, effet];
+  return [dixieme(pa * FACTEUR_PERTES), dixieme(pd * FACTEUR_PERTES), effet];
 }
 // La chance de chaque effet sur un jet, dans cette colonne avec ce modificateur.
 export function chancesDesEffets(colonne, mod) {
@@ -271,9 +272,13 @@ export function entreesParDefaut({ verite, carte, types, attaquants, defenseurs,
   else if (verbe === 'assaillir-porte') { passage = 'porte'; pourquoi.passage = 'ordre d\'assaillir une porte'; }
   else if (lien && PASSAGE_DU_LIEN[lien.par]) { passage = PASSAGE_DU_LIEN[lien.par]; pourquoi.passage = `l'assaillant arrive par ${lien.par}`; }
   else { passage = PASSAGE_DU_QUARTIER[S.nature] || 'rue'; pourquoi.passage = `combat dans le quartier (${S.nature || 'nature inconnue'}) : son passage ordinaire`; }
+  // DÉJÀ SUR LE MUR : une troupe qui tient le parapet n'a plus d'échelle à dresser, même si son ordre dit encore « assaillir
+  // le rempart ». Elle se bat sur le chemin de ronde, étroit comme une ruelle : ni malus d'escalade, ni demi-heure à dresser.
+  if (passage === 'escalade' && att.length && att.every((p) => surRempart(p, { types, R: RR() }))) { passage = 'ruelle'; pourquoi.passage = 'l\'assaillant est déjà sur le rempart : plus d\'échelle, on se bat sur le chemin de ronde'; }
   if (passage === 'escalade' && !att.some((p) => (p.equipements || []).includes('échelles'))) { passage = PASSAGE_DU_QUARTIER[S.nature] || 'rue'; pourquoi.passage = 'pas d\'échelles : pas d\'escalade, le passage ordinaire du quartier'; }
   // la barricade : enregistrée dans la vérité pour ce quartier, ou dite dans la posture ou le lieu du défenseur
-  const enregistree = Object.keys(verite.barricades || {}).find((k) => plat(k).includes(plat(secteur)) || plat(k).includes(plat(S.nom)));
+  // une barricade seulement commencée ne compte pas ; celle qui a un quartier écrit (outils/resoudre.mjs, barricader) compte dans ce quartier
+  const enregistree = Object.keys(verite.barricades || {}).find((k) => verite.barricades[k]?.etat !== 'commencee' && (verite.barricades[k]?.secteur === secteur || plat(k).includes(plat(secteur)) || plat(k).includes(plat(S.nom))));
   const dite = def.find((p) => /barricad/.test(plat(`${p.posture} ${p.lieu}`)));
   const barricade = passage !== 'escalade' && (enregistree ? true : dite ? 'origine' : false);
   if (barricade) pourquoi.barricade = enregistree ? `barricade enregistrée : ${enregistree}` : `le défenseur ${dite.nom} est dit barricadé`;

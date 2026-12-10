@@ -1,7 +1,7 @@
-# Tour 10 — aux Verts (neuvième heure de la nuit, premier jour)
+Deuxième jour, de la huitième à la onzième heure. Trois heures sans combat.
 
-**À l'ouest**, depuis les tours du Donjon Rouge, on a vu deux dragons piquer sur la porte du Roi au début de l'heure. Le quartier de la porte flambe maintenant tout entier, et la lueur éclaire le ciel jusqu'au château.
+La Garde jurée (2) a ouvert la Voûte au train de la réserve, qui est entré au Donjon Rouge. Les arbalétriers du château s'y sont réapprovisionnés en carreaux.
 
-**Vhagar** est venu se poser dans la grande cour du Donjon Rouge, comme vous l'aviez ordonné. Le prince Aemond est à portée de votre voix.
+Devant la barbacane, les manteaux d'or ont barricadé les rues qui montent du fleuve. La batterie de la Gadoue s'est repliée derrière la barricade du coin des Fours pour garder le ciel.
 
-Votre lettre est partie pour la porte de la Gadoue. Ce qu'il advient du Guet et de la milice de la porte du Roi vous viendra par vos cavaliers.
+De la courtine sud, on voit l'ennemi distribuer encore du grain aux habitants de la Gadoue.

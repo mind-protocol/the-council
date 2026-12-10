@@ -1,0 +1,401 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 14,
+  "phase": "assaut",
+  "moment": "Deuxième jour, dixième heure du jour — une heure",
+  "joueur": "capitaines_noirs",
+  "joueur_nom": "Les capitaines des Noirs",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T16:01:32.516Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "n2-hommes-d-armes-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1943,
+          "y": 657,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-roi",
+            "nom": "La porte du Roi"
+          },
+          "repere": {
+            "nom": "La porte du Roi",
+            "distance_m": 35,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "La porte du Roi — La porte du Roi"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1944,
+        "y": 732,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-roi",
+          "nom": "La porte du Roi"
+        },
+        "repere": {
+          "nom": "Le carrefour des Cruches",
+          "id": "carrefour-cruches",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte du Roi — Le carrefour des Cruches"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre du tour 13, déjà presque rempli : nous sommes aux Cruches et personne n'a revu la batterie de la grande place depuis quatre heures. Il reste à tenir la porte et les Cruches, en ordre et sans combat, pour que la porte soit entièrement à nous et que le quartier se calme sous notre garde. Pas de feu, pas de pillage.",
+      "condition": "Si la batterie reparaît à la grande place ou aux Cruches, Hommes d'armes (3) l'attaquent, appuyés par Archers (1). Si une troupe ennemie en nombre débouche de la rue d'Acier, on tient le carrefour sans la poursuivre.",
+      "suite": {
+        "verbe": "tenir",
+        "lieu": {
+          "x": 1944,
+          "y": 732,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-roi",
+            "nom": "La porte du Roi"
+          },
+          "repere": {
+            "nom": "Le carrefour des Cruches",
+            "id": "carrefour-cruches",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte du Roi — Le carrefour des Cruches"
+        },
+        "si": "Une fois le feu éteint et sans ennemi dans le quartier, continuer de tenir la porte et les Cruches en ordre. On ne marche vers les rues de la poterne que si le souverain le commande."
+      },
+      "arret": "Si Vhagar paraît au-dessus de la porte, si la bataille perd un homme sur cinq ou si deux assauts de suite échouent : tout le monde se replie sous la voûte de la porte du Roi et la tient, rien de plus.",
+      "roles": "Hommes d'armes (3), frais, tiennent le carrefour des Cruches face à la rue d'Acier, et une file fouille la grande place (1929, 775) : s'ils y trouvent la batterie, ils la prennent tout de suite. Hommes d'armes (1) tiennent la voûte de la porte du Roi. Archers (1) couvrent les Cruches et Archers (2) le rempart de la porte ; ils ne tirent que sur un ennemi qui vient au contact. Hommes d'armes (2) et",
+      "bataille": {
+        "id": "rhaenyra-bataille-1",
+        "nom": "Bataille 1",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "n2-hommes-d-armes-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "n2-hommes-d-armes-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "n2-archers-2",
+            "nom": "Archers (2)"
+          },
+          {
+            "id": "n2-archers-1",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "n2-hommes-d-armes-3",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "n2-levees-1",
+            "nom": "Levées (1)"
+          },
+          {
+            "id": "n2-septons-3",
+            "nom": "Septons et prêcheurs (3)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "n2-levees-2",
+            "nom": "Levées (2)"
+          },
+          {
+            "id": "n2-trebuchet-1",
+            "nom": "Trébuchet"
+          },
+          {
+            "id": "n2-train-1",
+            "nom": "Train de bagages"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n2-coupe-jarrets-1",
+        "nom": "Coupe-jarrets (1)",
+        "type": "coupe-jarrets",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 2300,
+          "y": 2690,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "quartiers-nord",
+            "nom": "Les quartiers du nord"
+          },
+          "repere": {
+            "nom": "La place des Trois-Seaux",
+            "id": "trois-seaux",
+            "distance_m": 463,
+            "distance_texte": "450 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Les quartiers du nord — 450 m au nord-ouest de : La place des Trois-Seaux"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3305,
+        "y": 1229,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 45,
+          "distance_texte": "50 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Le Crochet — Rues de la poterne",
+        "chateau": "rues-poterne"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la tombée de la nuit",
+      "declencheur": {
+        "tous": [
+          {
+            "fait": "nuit"
+          }
+        ]
+      },
+      "but": "J'exécute l'ordre reçu au tour 13. De nuit et sans être vus, les deux troupes de coupe-jarrets gagnent les rues de la poterne par les ruelles. Elles franchissent le passage oublié du château cinquante par cinquante et vont droit à Maegor. Là, elles saisissent vivants le roi Aegon et sa famille avant que l'alarme soit donnée.",
+      "condition": "",
+      "suite": {
+        "verbe": "saisir-personne",
+        "lieu": {
+          "x": 3456,
+          "y": 1147,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "au sud"
+          },
+          "texte": "Le marché aux poissons — Maegor",
+          "chateau": "maegor"
+        },
+        "si": "Si le passage est franchi sans alarme : saisir le roi, ou à défaut la reine Alicent, Helaena et les enfants. Puis les ramener par le passage vers la porte du Roi."
+      },
+      "arret": "Si une troupe verte nombreuse nous voit avant le passage, se cacher dans les ruelles et ne rien tenter. Si l'alarme sonne au château avant notre arrivée, ne pas entrer, tenir cachés les rues de la poterne et envoyer un rapport. Ne tuer aucun membre de la famille royale. Ni feu, ni pillage, ni violence contre les habitants.",
+      "roles": "Coupe-jarrets (1) marche en tête et passe le premier. Coupe-jarrets (2) le suit à cent pas et tient la sortie du passage pour le retour. Ce qui est passé frappe aussitôt, sans attendre d'être au complet. Septons (1) et (2) ne bougent pas : ils restent aux quartiers du nord et continuent de prêcher contre les Verts.",
+      "bataille": {
+        "id": "rhaenyra-bataille-2",
+        "nom": "Bataille 2",
+        "chef": "le capitaine des Coupe-jarrets",
+        "membres": [
+          {
+            "id": "n2-coupe-jarrets-1",
+            "nom": "Coupe-jarrets (1)"
+          },
+          {
+            "id": "n2-coupe-jarrets-2",
+            "nom": "Coupe-jarrets (2)"
+          },
+          {
+            "id": "n2-septons-1",
+            "nom": "Septons et prêcheurs (1)"
+          },
+          {
+            "id": "n2-septons-2",
+            "nom": "Septons et prêcheurs (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n2-septons-1",
+        "nom": "Septons et prêcheurs (1)",
+        "type": "septons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 2278,
+          "y": 2740,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "quartiers-nord",
+            "nom": "Les quartiers du nord"
+          },
+          "repere": {
+            "nom": "Le carrefour des Tavernes-Basses",
+            "id": "tavernes-basses",
+            "distance_m": 479,
+            "distance_texte": "500 m",
+            "direction": "à l'est"
+          },
+          "texte": "Les quartiers du nord — 500 m à l'est de : Le carrefour des Tavernes-Basses"
+        }
+      },
+      "verbe": {
+        "id": "proclamer",
+        "libelle": "Faire une proclamation",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2278,
+        "y": 2740,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "quartiers-nord",
+          "nom": "Les quartiers du nord"
+        },
+        "repere": {
+          "nom": "Le carrefour des Tavernes-Basses",
+          "id": "tavernes-basses",
+          "distance_m": 479,
+          "distance_texte": "500 m",
+          "direction": "à l'est"
+        },
+        "texte": "Les quartiers du nord — 500 m à l'est de : Le carrefour des Tavernes-Basses"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre du tour 13 : les septons restent aux quartiers du nord et y prêchent contre les Verts, pendant que les coupe-jarrets partent vers le château.",
+      "condition": "Si une troupe verte forte vient sur eux, les septons se retirent vers le mur nord sans résister.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "n2-eclaireurs-1",
+        "nom": "Éclaireurs à cheval (1)",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "",
+        "position": {
+          "x": 1605,
+          "y": 550,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baraques-gue",
+            "nom": "Les baraques du gué"
+          },
+          "repere": {
+            "nom": "La porte du Roi",
+            "distance_m": 320,
+            "distance_texte": "300 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Les baraques du gué — 300 m à l'ouest de : La porte du Roi"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 650,
+        "y": 1404,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-lion",
+          "nom": "Le faubourg du Lion"
+        },
+        "repere": {
+          "nom": "La porte du Lion",
+          "distance_m": 436,
+          "distance_texte": "450 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Le faubourg du Lion — 450 m à l'ouest de : La porte du Lion"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de la reine (ronde des portes) : étape suivante, la porte du Lion, vue de loin, pour intercepter toute personne de rang qui fuirait la ville et la ramener vivante au camp de la reine.",
+      "condition": "Groupe bien escorté qui sort : le suivre de loin et prévenir la reine. Cavalerie en nombre : l'éviter et prévenir la bataille 1. Dragon qui descend : se disperser à couvert.",
+      "suite": null,
+      "arret": "Ne jamais passer à moins de 350 m d'un mur ; n'attaquer aucune troupe en armes ; aucun mal aux personnes royales ; aucun pillage des faubourgs.",
+      "roles": "Éclaireurs (1) en tête, au large du rempart ; Éclaireurs (2) suivent à 200 m, l'œil sur les portes du Roi puis du Lion. Jamais à moins de 350 m d'un mur : s'écarter vers le couchant si la route s'en approche.",
+      "bataille": {
+        "id": "rhaenyra-bataille-3",
+        "nom": "Bataille 3",
+        "chef": "le capitaine des Éclaireurs à cheval",
+        "membres": [
+          {
+            "id": "n2-eclaireurs-1",
+            "nom": "Éclaireurs à cheval (1)"
+          },
+          {
+            "id": "n2-eclaireurs-2",
+            "nom": "Éclaireurs à cheval (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

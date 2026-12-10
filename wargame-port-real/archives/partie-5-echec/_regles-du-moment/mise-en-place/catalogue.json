@@ -1,0 +1,138 @@
+{
+  "_lisez_moi": "Le barème de la seconde partie (page/selection.html, outils/selection-serveur.mjs). Engendré par outils/roster-v2.mjs, sauf `budget` qui se règle ici à la main et que le script reprend s'il existe. Les prix des types sont dans donnees/types-pions.json. Rien ici ne décrit l'armée choisie par un camp : elle est dans mise-en-place/v2/composition-<camp>.json.",
+  "budget_pct": {
+    "noirs": 85,
+    "verts": 90
+  },
+  "prix": {
+    "_": "troupe : effectif/100 × (mêlée + tir/2 + qualité)/2, arrondi, 1 au moins ; +1 par engin porté. dragon : 4 × taille². escadre : 1 par nef. barques : 2. batterie : 4 par engin.",
+    "dragon_par_taille_carree": 4,
+    "escadre_par_nef": 1,
+    "barques": 2,
+    "batterie_par_engin": 4,
+    "engin_porte": 1
+  },
+  "obligatoires": [
+    "syrax",
+    "caraxes"
+  ],
+  "renforts": {
+    "noirs": [
+      {
+        "type": "hommes-d-armes",
+        "nom": "Hommes d'armes de renfort",
+        "effectif": 400
+      },
+      {
+        "type": "archers",
+        "nom": "Archers de renfort",
+        "effectif": 300
+      },
+      {
+        "type": "levees",
+        "nom": "Levées de renfort",
+        "effectif": 450
+      },
+      {
+        "type": "eclaireurs",
+        "nom": "Éclaireurs de renfort",
+        "effectif": 60
+      }
+    ]
+  },
+  "verts": {
+    "_": "Composition tirée à l'aveugle, jamais affichée : parmi ces types, on retire des pions au hasard jusqu'à tenir le budget, puis on bat leurs postes de départ entre eux. Les autres pions verts ne bougent pas.",
+    "types_mobiles": [
+      "manteaux-d-or",
+      "milice-urbaine",
+      "garde-de-maison"
+    ]
+  },
+  "veille": {
+    "moment": "La veille de l'assaut, à la nuit tombée",
+    "situation_noirs": "Veille de l'assaut. L'armée est en place autour de Port-Réal, là où la reine l'a voulue ; la ville ne sait pas d'où viendra le coup."
+  },
+  "budget": {
+    "_": "en points. Les deux camps partent du même total ; le défenseur paie ses murs et son donjon (« fortifications », retirées de son budget par outils/selection-serveur.mjs). Verts : 297 − 74 = 223, soit 25 % de moins que les Noirs.",
+    "noirs": 297,
+    "verts": 297,
+    "fortifications": { "_": "ce que valent les murs de la ville et le Donjon Rouge, que le défenseur reçoit sans les acheter", "verts": 74 }
+  },
+  "roles": {
+    "attaquant": "noirs",
+    "defenseur": "verts"
+  },
+  "dragons": {
+    "_": "Un dragon est unique. `obligatoire` : le chef du siège le monte, on ne peut pas le laisser. Prix : 4 × taille².",
+    "noirs": [
+      {
+        "id": "syrax",
+        "nom": "Syrax",
+        "taille": 3,
+        "cavalier": "Rhaenyra Targaryen",
+        "joueur": "rhaenyra",
+        "prix": 36,
+        "obligatoire": true,
+        "depart": {
+          "x": 6800,
+          "y": 900
+        }
+      },
+      {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "taille": 3,
+        "cavalier": "Daemon Targaryen",
+        "joueur": "daemon",
+        "prix": 36,
+        "obligatoire": true,
+        "depart": {
+          "x": 3100,
+          "y": 4900
+        }
+      },
+      {
+        "id": "vermithor",
+        "nom": "Vermithor",
+        "taille": 4,
+        "cavalier": "Hugh le Marteau",
+        "joueur": "rhaenyra",
+        "prix": 64,
+        "obligatoire": false
+      },
+      {
+        "id": "aile-d-argent",
+        "nom": "Aile-d'Argent",
+        "taille": 4,
+        "cavalier": "Ulf le Blanc",
+        "joueur": "rhaenyra",
+        "prix": 64,
+        "obligatoire": false
+      },
+      {
+        "id": "fumee-des-mers",
+        "nom": "Fumée-des-Mers",
+        "taille": 2,
+        "cavalier": "Addam Velaryon",
+        "joueur": "rhaenyra",
+        "prix": 16,
+        "obligatoire": false
+      },
+      {
+        "id": "voleur-de-moutons",
+        "nom": "Voleur-de-Moutons",
+        "taille": 3,
+        "cavalier": "Orties",
+        "joueur": "daemon",
+        "prix": 36,
+        "obligatoire": false
+      }
+    ],
+    "verts": []
+  },
+  "atouts": {
+    "_": "Otages, porte fêlée, espions… À venir : la page leur garde un onglet, vide pour le moment.",
+    "noirs": [],
+    "verts": []
+  }
+}

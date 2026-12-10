@@ -216,7 +216,9 @@ export function pointLieu(plan, l) {
 
 export const MOTIF_BRIQUES = '<pattern id="briques-chateau" width="10" height="8" patternUnits="userSpaceOnUse"><rect width="10" height="8" class="brique-fond"/><path class="brique" d="M0 0H10M0 4H10M0 8H10M5 0V4M0 4V8M10 4V8"/></pattern>';
 
-export function poserChateau({ carte, svg, d, Z = 1, seuil = 0, seuilNoms = 0.6 }) {      // seuil 0 : le donjon se voit de loin, à tout zoom
+// `bouton` : { id, texte, titre, touche } — le bouton qui y mène (par défaut celui du Donjon Rouge, touche C). Le vieux
+// septuaire (donnees/septuaire.json) passe par ici avec le sien.
+export function poserChateau({ carte, svg, d, Z = 1, seuil = 0, seuilNoms = 0.6, bouton: B = null }) {      // seuil 0 : le donjon se voit de loin, à tout zoom
   const plan = d?.plan;
   if (!plan?.monde || !plan.lieux?.length) return null;
   const [ox, oy] = plan.monde.origine, s = plan.monde.echelle;
@@ -277,7 +279,8 @@ export function poserChateau({ carte, svg, d, Z = 1, seuil = 0, seuilNoms = 0.6 
   carte.on('vue', suivre); suivre(carte.vue);
   const outils = document.getElementById('outils-carte');
   if (outils && cadre) {
-    const bouton = Object.assign(document.createElement('button'), { type: 'button', id: 'bouton-chateau', textContent: '🏰 Château', title: 'Zoomer sur le Donjon Rouge : ses murs, ses tours, ses escaliers, et qui s\'y tient (touche C)' });
+    const B2 = B || { id: 'bouton-chateau', texte: '🏰 Château', titre: 'Zoomer sur le Donjon Rouge : ses murs, ses tours, ses escaliers, et qui s\'y tient (touche C)', touche: 'c' };
+    const bouton = Object.assign(document.createElement('button'), { type: 'button', id: B2.id, textContent: B2.texte, title: B2.titre });
     const groupe = Object.assign(document.createElement('div'), { className: 'groupe' });
     groupe.append(bouton); outils.append(groupe);
     // Un plan à plusieurs niveaux (plan.niveaux) : un second bouton passe d'un niveau au suivant (surface, intérieurs, sous-sol). Le style fait le reste (style.css).
@@ -296,7 +299,7 @@ export function poserChateau({ carte, svg, d, Z = 1, seuil = 0, seuilNoms = 0.6 
     bouton.addEventListener('click', aller);
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
-      if (e.key === 'c' || e.key === 'C') aller();
+      if (e.key.toLowerCase() === B2.touche) aller();
     });
   }
   // En cours de tour, les détachements ont bougé, une porte a cédé : qui tient chaque lieu se reteinte, chaque lieu

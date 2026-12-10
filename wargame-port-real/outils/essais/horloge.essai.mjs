@@ -167,8 +167,10 @@ essai('1. fuir vers un lieu que nul chemin à pied n\'atteint (au-delà de l\'ea
   const ct = { secteurs: [{ id: 'a' }, { id: 'b' }, { id: 'c' }], liens: [{ de: 'a', vers: 'b', par: 'rue', distance_m: 200, denivele_m: 0 }, { de: 'b', vers: 'c', par: 'eau', distance_m: 300, denivele_m: 0 }] };
   const pt = Object.keys(types.personnes).find((k) => !k.startsWith('_'));
   const verite = () => ({ pions: [{ id: 'enfant', nom: 'enfant', camp: 'verts', type: pt, secteur: 'a' }], portes: { g: { nom: 'g', dedans: 'a', dehors: 'b', etat: 'ouverte', points: 5 } } });
-  const fuir = (plus) => avancer({ verite: verite(), carte: ct, types, ordres: [{ siege: 's', o: { unite: { id: 'enfant' }, verbe: { id: 'fuir', libelle: 'fuir' }, quand: 'immédiatement', ...plus } }], horizon: 60, moment: { jour: 1, heure: 3 }, tour: 2 });
+  const fuir = (plus, tour = 5) => avancer({ verite: verite(), carte: ct, types, ordres: [{ siege: 's', o: { unite: { id: 'enfant' }, verbe: { id: 'fuir', libelle: 'fuir' }, quand: 'immédiatement', ...plus } }], horizon: 60, moment: { jour: 1, heure: 3 }, tour });
   assert.ok(fuir({}).evenements.some((e) => /sortie libre/.test(e.quoi)), 'sans lieu nommé : la sortie à pied est libre');
+  // fuir n'attend plus l'alarme, mais les préparatifs prennent deux tours depuis le début de la bataille (outils/alarme.mjs)
+  { const tot = fuir({}, 2); assert.ok(!tot.evenements.some((e) => /sortie libre/.test(e.quoi)), 'au tour 2, personne n\'est prêt'); assert.match(tot.refus[0]?.raison || '', /pas prêt à fuir avant le tour 3/); }
   const r = fuir({ lieu: { secteur: { id: 'c' } } });
   assert.ok(!r.evenements.some((e) => /sortie libre/.test(e.quoi)));
   const q = r.tickets.filter((t) => t.type === 'personne');

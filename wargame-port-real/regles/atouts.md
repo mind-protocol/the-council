@@ -18,7 +18,7 @@ Un handicap est un atout à prix négatif : il rend des points à l'armée.
 2. **30 points d'atouts au plus** par camp, quel que soit le budget (`plafond_points` du catalogue). Repère : 400 hommes d'armes valent 14 points.
 3. **Deux handicaps au plus** par camp. Les points rendus vont à l'armée ; ils ne comptent pas dans le plafond des atouts et ne le relèvent pas.
 4. **Le secret.** Un atout ne se révèle à l'adversaire que lorsqu'il joue. Chaque fiche dit quand : dès le départ, en jouant, ou jamais. L'arbitre le marque par `node outils/atouts.mjs reveler <id>` ; la table ne montre alors à l'adversaire que le nom, la cible et la règle, jamais les tirages.
-5. **L'ordre d'application.** Le défenseur d'abord, l'attaquant ensuite : une porte murée (16 points) puis fêlée tombe à 8.
+5. **L'ordre d'application.** Le défenseur d'abord, l'attaquant ensuite : une porte murée (16 points) puis fêlée tombe à 11 — la fêlure n'entame que le bois (5 au lieu de 10), pas les 6 points du mur.
 6. **Les cibles qu'on ne connaît pas se tirent au sort.** Un atout qui vise un pion adverse que l'acheteur ne peut pas désigner (une bande du guet, un otage de maison) reçoit sa cible d'un tirage secret à la mise en place.
 7. **Une tranche de colère vaut 2 points.**
 8. **Les durées en tours** se comptent depuis le premier tour joué de la partie (`premier_tour` du registre).
@@ -116,7 +116,7 @@ Un atout **déjoué** par le contre-espionnage porte `secret.dejoue` : il ne jou
 - **Dure** : toute la partie.
 - **Secret** : l'adversaire l'apprend quand l'atout joue (l'arbitre lance `reveler`).
 - **Marque** : `pions/atouts/porte-felee.svg`, sur la porte ; vue par son camp.
-- **Règle** : Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.
+- **Règle** : Cette porte commence à la moitié des points qu'elle a à la mise en place, arrondie au-dessus : 5 pour une porte ordinaire de 10, davantage si le défenseur l'a renforcée : le sabotage n'entame que le bois, et une porte murée (16 points) garde ses 6 points de mur, soit 11, et reste murée. Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.
 
 #### Porte achetée — 16 points
 
@@ -160,7 +160,7 @@ Un atout **déjoué** par le contre-espionnage porte `secret.dejoue` : il ne jou
 - **Dure** : toute la partie.
 - **Secret** : l'adversaire l'apprend quand l'atout joue (l'arbitre lance `reveler`).
 - **Marque** : `pions/atouts/poterne-oubliee.svg`, sur le lieu ; vue par son camp.
-- **Règle** : Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.
+- **Règle** : Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il le trouve en fouillant : une troupe passe le tour entier à fouiller un lieu sans rien faire d'autre, et le moteur jette (`node outils/resoudre.mjs fouille --pion <troupe> --lieu <lieu> [--avec <personne>]`) — trouvé sur 9+ (2d6) si le passage est à 150 m au plus du lieu fouillé, +1 à 50 hommes, +2 à 150, +1 si un maître-espion mène la fouille, +1 par tour déjà passé à fouiller ce lieu ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.
 
 #### Feu aux greniers — 7 points
 
@@ -195,7 +195,7 @@ Un atout **déjoué** par le contre-espionnage porte `secret.dejoue` : il ne jou
 - **Dure** : toute la partie.
 - **Secret** : l'adversaire l'apprend quand l'atout joue (l'arbitre lance `reveler`).
 - **Marque** : `pions/atouts/porte-muree.svg`, sur la porte ; vue par son camp.
-- **Règle** : Cette porte commence à 16 points et porte `muree: true`. Elle ne s'ouvre plus : ni sortie du défenseur, ni réseau, ni porte achetée. On ne la passe qu'en la détruisant. L'attaquant le voit dès qu'une de ses troupes ou un de ses éclaireurs est à vue de la porte.
+- **Règle** : Cette porte commence à 16 points et porte `muree: true`. Elle ne s'ouvre plus : ni sortie du défenseur, ni réseau, ni porte achetée. On ne la passe qu'en la détruisant, et c'est de la maçonnerie : le bélier n'y fait que 1d3 + 1 par heure (1d3 sous le tir du rempart) au lieu de 1d6 + 2, les haches n'y font rien ; la sape, le trébuchet et le feu d'un dragon gardent leur effet. L'attaquant le voit dès qu'une de ses troupes ou un de ses éclaireurs est à vue de la porte.
 
 #### Chausse-trapes et chaînes de rue — 4 points
 
@@ -216,7 +216,7 @@ Un atout **déjoué** par le contre-espionnage porte `secret.dejoue` : il ne jou
 - **Dure** : toute la partie.
 - **Secret** : l'adversaire ne l'apprend jamais par la règle : seulement s'il le déduit ou si un prisonnier parle.
 - **Marque** : `pions/atouts/larys-a-l-oeuvre.svg`, dans le bandeau du camp (pas de place sur la carte) ; vue par son camp.
-- **Règle** : Tant que lord Larys est libre et dans la ville, le défenseur reçoit à chaque tour un renseignement vrai : le poste et l'effectif exacts d'un pion adverse tiré au sort parmi ceux qui sont dans les murs ou à moins de 500 m (outils/atouts-info.mjs). Avant le premier tour, il sait où se tient un agent du réseau adverse (déjà dans sa vue). L'atout s'éteint si Larys est pris, tué ou sorti de la ville.
+- **Règle** : Tant que lord Larys est libre et dans la ville, le défenseur reçoit à chaque tour un renseignement vrai : le poste et l'effectif exacts d'un pion adverse tiré au sort parmi ceux qui sont dans les murs ou à moins de 625 m (outils/atouts-info.mjs). Avant le premier tour, il sait où se tient un agent du réseau adverse (déjà dans sa vue). L'atout s'éteint si Larys est pris, tué ou sorti de la ville.
 
 #### Contre-espionnage — 7 points
 

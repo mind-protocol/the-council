@@ -1,8 +1,15 @@
-# Récit du tour 08 (MJ) — septième heure de la nuit, jour 1
+# Récit du tour 08 — deuxième jour, sixième heure (arbitre seul)
 
-- **Minute 25, Vhagar** (ordre arrivé par cavalier) pique sur les baraques du gué. HORLOGE FAUSSE : l'horloge n'a mis que le feu au secteur ; j'applique la table du livret (troupe à découvert) aux hommes d'armes (2), second bélier : feu 5 × 4 % = −80, dont 40 morts (reste 320). Moral à −3 : EN DÉROUTE. Contagion : archers (1) et (2), levées (1) et (2) ébranlés, reculés ; hommes d'armes (1), au bélier, tiennent. Vhagar rentre à la Fosse (endurance 3/4), indemne.
-- **Syrax** : condition de la reine (« si un dragon ennemi paraît, prendre l'air et se replier vers Caraxès ») → elle quitte la bataille 1 et se pose près de Caraxès, dans la plaine du couchant.
-- **Porte du Roi** : le rempart tire sur les hommes d'armes (1) : batterie mobile −14, batterie (2) −14, milice −5 (reste 353) ; moral tenu. Le bélier frappe : la **porte du Roi est enfoncée** en fin d'heure. Porte fêlée révélée aux Verts. Le trébuchet est monté, mais ne tire pas encore.
-- **Baraques du gué** : feu 2 après le jet de fin de tour ; je juge que les troupes, en terrain ouvert devant la porte, s'écartent des baraquements sans perte. Archers ravitaillés au train.
-- **Vieille Porte** : les Verts distribuent du grain (colère 5 → 4). Les coupe-jarrets (2) et les septons (1) dressent leurs échelles sur un mur vide à l'ouest de la porte et sont sur le mur en fin d'heure, sans être vus.
-- Les éclaireurs (1) et (2) arrivent au faubourg de Rosby.
+**Gadoue.**
+- Les arbalétriers noirs tirent sur la Garde jurée (2) : 3 %, 3 hommes.
+- Combat de rue à 0 h 16 (horloge, deux manches, non tranché). Les Hommes d'armes (1) perdent 12 hommes. La Garde jurée (2) et les Arbalétriers (1) en perdent une quinzaine, puis reculent au marché aux poissons.
+- Le tir des Arbalétriers (1), qui rechargeaient, est annulé : 12 hommes rendus aux Hommes d'armes (1), qui sont à 385.
+- La colère du quartier contre les Noirs atteint l'émeute : une foule se lève (à mener au contact au tour 9).
+
+**Vieille Porte.**
+- Les Levées reprennent l'assaut du logis : dé 11, percée.
+  - Levées : −13, dont 7 morts, il en reste 387.
+  - Milice (3) : −50, dont 25 morts, il en reste 301. Test de moral : 12, déroute.
+- Les Levées ouvrent la Vieille Porte de l'intérieur, et les Hommes d'armes (4) entrent tenir la porte et son quartier. Les Piquiers sont aux abords.
+
+**Château.** La Garde Royale et les Manteaux d'or (1) rentrent au Donjon Rouge.

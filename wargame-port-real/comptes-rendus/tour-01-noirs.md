@@ -1,9 +1,9 @@
-# Tour 01 — aux Noirs (de l'aube à la treizième heure du premier jour)
+Premier jour, de l'aube à la treizième heure. Journée sans combat.
 
-**Au camp du couchant**, vos deux lettres ont été remises de vive voix au capitaine des hommes d'armes (bataille 1) et au capitaine des éclaireurs à cheval (bataille 3) : ils les liront et donneront leurs ordres au prochain tour. Jusque-là, les troupes du camp sont restées où elles étaient.
+Syrax s'est posée dans la plaine du couchant, au milieu des chevaliers et des mercenaires ; elle s'est reposée tout le jour. Fumée-des-Mers, qui tournait au-dessus de la rive sud, s'y est posée lui aussi : ser Addam ne l'a pas gardé douze heures en l'air sans ordre.
 
-**Deux cavaliers** sont partis dans la matinée : l'un vers le capitaine des coupe-jarrets (bataille 2) dans la plaine du nord, l'autre vers les éclaireurs à cheval (4) devant la Vieille Porte. Aucun n'est encore revenu, et aucun rapport ne vous est parvenu.
+Vos quatre lettres sont parties à cheval vers les commandants de l'escadre, de l'assaut du port, de la colonne du nord et de la garde des routes du couchant ; ils les liront avant de donner leurs prochains ordres. Jusque-là leurs batailles sont restées où elles étaient.
 
-**Voleur-de-Moutons** a pris l'air au matin et s'est éloigné par le sud, haut, vers la baie ; on l'a vu tourner au-dessus de l'escadre.
+L'ordre aux gens de Mysaria n'est pas parti : aucun cavalier ne passe de la plaine du couchant au Culpucier, les portes sont closes et l'eau coupe le reste.
 
-Tous vos ordres sont partis. De la ville, rien de neuf vu du camp : les murs sont loin.
+De votre camp, on voit les remparts du couchant garnis, la porte du Lion et la porte des Dieux fermées ; rien n'est sorti de la ville par l'ouest. Une brume épaisse couvre toujours la baie et la Néra.

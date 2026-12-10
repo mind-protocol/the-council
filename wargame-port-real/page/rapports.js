@@ -104,7 +104,7 @@ export function creerRapportsPage(d) {
       + (b.attendait_depuis_tour != null ? ` · vous attendait au quartier général depuis la fin du tour ${esc(b.attendait_depuis_tour)}` : '') + '</span>';
     const ordre = b.genre === 'retour' ? `<span class="depart">Ordre porté : ${esc(b.ordre || '?')}</span>` : '';
     const introuvable = b.genre === 'retour' && !b.trouve ? '<span class="alerte">Il n\'a pas trouvé le commandant : l\'ordre n\'est pas remis.</span>' : '';
-    const avant = (b.ecrit_avant_ordre || []).map((o) => `<span class="avant">Écrit avant de recevoir votre ordre parti au tour ${esc(o.parti_au_tour)} (« ${esc(o.ordre || '')} »).</span>`).join('');
+    const avant = (b.lettre_en_main ? `<span class="avant">${esc(b.lettre_en_main.texte)}</span>` : '') + (b.ecrit_avant_ordre || []).map((o) => `<span class="avant">Écrit avant de recevoir votre ordre parti au tour ${esc(o.parti_au_tour)} (« ${esc(o.ordre || '')} »).</span>`).join('');
     const voixCmd = c
       ? `<span class="voix commandant"><b class="titre">Ce que ${esc(nom)} lui a confié${c.ecrit_au_tour != null ? ` — écrit au début du tour ${esc(c.ecrit_au_tour)}` : ''}</b>${c.texte ? `« ${esc(c.texte)} »` : ''}`
         + (c.intention ? `<span class="plus"><b>Son intention :</b> ${esc(c.intention)}</span>` : '') + (c.demande ? `<span class="plus"><b>Il demande :</b> ${esc(c.demande)}</span>` : '') + (c.ordres?.length ? `<span class="plus"><b>Ses ordres à sa bataille :</b> ${c.ordres.map(esc).join(' · ')}</span>` : '') + '</span>'

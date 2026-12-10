@@ -50,6 +50,15 @@ button:focus-visible, [tabindex]:focus-visible, summary:focus-visible { outline:
 .jauge span { display: block; height: 100%; width: 0; background: #e0b84a; border-radius: 3px; transition: width .2s; }
 #budget.plein .jauge span { background: #ff7b6b; }
 .etat-sauvegarde { width: 190px; font-size: 12px; opacity: .8; text-align: right; }
+.reglages-accueil { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: end; margin: 14px 0 18px; }
+.reglages-accueil label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.reglages-accueil select { font: inherit; padding: 6px 8px; border-radius: 6px; }
+.reglages-accueil .note { flex-basis: 100%; margin: 0; font-size: 13px; opacity: .75; }
+.reglages-partie { display: flex; gap: 12px; font-size: 12px; }
+.reglages-partie label { display: flex; flex-direction: column; gap: 2px; opacity: .9; }
+.reglages-partie select { font: inherit; padding: 2px 4px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .1); color: inherit; }
+.reglages-partie select option { color: #222; }
+.reglages-partie select:disabled { opacity: .55; }
 .etat-sauvegarde.erreur { color: #ffb0a6; opacity: 1; }
 
 /* ---------------------------------------------------------------- catalogue */
@@ -192,3 +201,19 @@ body.fige #carte [data-prise], body.fige #cartes .carte-type { pointer-events: n
 #onglet-atouts { flex: 1; min-height: 0; overflow-y: auto; padding: 8px; background: #1f232a; color: #e8e2d0; }
 #onglet-atouts[hidden] { display: none; }
 #onglet-atouts .vide { color: #a9a391; }
+
+/* ---------------------------------------------------------------- le spectateur (page/selection.js, tribune) */
+#spectateur { display: block; width: 100%; margin: 18px 0 8px; padding: 10px 14px; text-align: left; font: inherit; color: inherit; background: #f4efe0; border: 1px dashed var(--encre-douce); border-left: 6px solid #7a6a3a; border-radius: 6px; cursor: pointer; }
+#spectateur:hover { border-style: solid; }
+#spectateur:disabled { opacity: .6; cursor: progress; }
+#spectateur span { display: block; color: var(--encre-douce); font-size: 13px; }
+#tribune-attente h2 { font-family: Georgia, serif; margin: 18px 0 4px; }
+#tribune-attente ol { list-style: none; padding: 0; margin: 14px 0; }
+#tribune-attente li { padding: 8px 12px 8px 34px; margin: 6px 0; background: #fffdf6; border: 1px solid var(--filet); border-radius: 6px; position: relative; }
+#tribune-attente li::before { content: '○'; position: absolute; left: 12px; color: var(--encre-douce); }
+#tribune-attente li.fait::before { content: '✓'; color: #2f6b45; }
+#tribune-attente li.en-cours { border-color: #7a6a3a; }
+#tribune-attente li.en-cours::before { content: '…'; color: #7a6a3a; font-weight: bold; }
+#tribune-attente li.erreur { border-color: #a3182b; color: #a3182b; }
+#tribune-attente li.erreur::before { content: '✕'; color: #a3182b; }
+#tribune-attente .depuis { color: var(--encre-douce); font-size: 13px; }

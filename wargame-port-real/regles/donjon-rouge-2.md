@@ -101,8 +101,14 @@ l'arbitre le note. Deux troupes ennemies peuvent la tenir chacune par un bout.
 |---|---|---|
 | Grande porte (vantaux de bronze et herse) | bélier couvert | 1/2 ; 1/3 sous les traits de la barbacane (au prorata si les traits cessent en cours de passe) |
 | Poterne | haches | 1 ; 1/2 si l'on tire d'en haut |
+| Grande porte | sapeurs, au pied des vantaux | 1/3 ; 1/4 sous les traits de la barbacane |
+| Poterne | sapeurs | 1/2 ; 1/3 si l'on tire d'en haut |
+| Courtine, depuis la place de la barbacane ou la ruelle de la poterne | sapeurs | 1/4 ; 1/6 sous les traits : une brèche de front 6 |
+| Porte ou mur où la sape est permise | sapeurs | 1d3 + 1 par heure, brèche à la troisième heure ; **rien** tant qu'on leur tire dessus d'en haut et qu'ils n'ont pas de mantelets |
 | Grille de l'égout, grille de la mosaïque | leviers, sans bruit | dix minutes (`deplacer --retard 10`) |
 | Pont-levis de Maegor | — | ne s'enfonce pas : escalade, faim ou parole (§ 3) |
+
+**La sape au château se compte en points, comme le bélier.** La règle du livret (brèche après trois heures, quels que soient les points) vaut pour les portes de la ville, pas ici : la roche et le bronze du Donjon se paient au tableau. Une passe où les sapeurs sont attaqués, ou chassés par le feu d'un dragon, ne compte pas : ils cessent. Sans mantelets, ils prennent le tir d'en haut à +2 (livret, chapitre 8). Ce que la sape fait tomber est **en brèche** : la herse n'y fait plus rien, et les maçons ne la referment pas. L'arbitre tient le compte avec `node outils/chateau.mjs battre <lieu> <fraction> [--sape]`, qui vaut aussi pour le bélier et les haches.
 
 **Qui tient la barbacane tient la herse** : s'il la lève, le bélier gagne 1/2 d'un coup ; s'il la tient baissée, la
 grande porte ne s'ouvre pas de l'intérieur. Herse levée, qui tient le passage derrière les vantaux les ouvre en cinq

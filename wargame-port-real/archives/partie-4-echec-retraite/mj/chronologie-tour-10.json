@@ -1,0 +1,489 @@
+{
+  "tour": 10,
+  "heures": 1,
+  "moment": {
+    "jour": 1,
+    "heure": 23,
+    "heures": 1
+  },
+  "cav": {
+    "voix": 2,
+    "ce_tour": 2,
+    "plus_tard": 0,
+    "pas": 0,
+    "arrives": 0,
+    "recentres": 3
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "dragon",
+      "par": "moteur",
+      "secteurs": [
+        "porte-roi"
+      ],
+      "pions": [
+        "syrax"
+      ],
+      "motifs": [
+        "Syrax : Brûler un point"
+      ],
+      "dragon": "syrax",
+      "verbe": "bruler-point",
+      "cible": null,
+      "vise": "porte-roi",
+      "attend": false
+    },
+    {
+      "minute": 0,
+      "type": "dragon",
+      "par": "moteur",
+      "secteurs": [
+        "porte-roi"
+      ],
+      "pions": [
+        "caraxes"
+      ],
+      "motifs": [
+        "Caraxès : Brûler un point"
+      ],
+      "dragon": "caraxes",
+      "verbe": "bruler-point",
+      "cible": null,
+      "vise": "porte-roi",
+      "attend": false
+    },
+    {
+      "minute": 0,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "porte-roi"
+      ],
+      "pions": [
+        "gadoue-scorpions",
+        "dragons-milice",
+        "reserve-hommes-d-armes"
+      ],
+      "motifs": [
+        "Syrax porte le feu sur ce quartier dès la minute 0, et l'ordre de Batterie de scorpions (2), Milice urbaine (1), Hommes d'armes parle des dragons (« Si un dragon ennemi passe sur la colonne en route : s'arrêter et tirer s'il est à portée, sinon servants à couvert. » ; « Sous un dragon, rester à couvert sur le rempart. »…) : la clause joue-t-elle (repli, mise à couvert) ? Elle ne joue qu'APRÈS cette passe : les pertes de ce feu-ci sont subies d'abord",
+        "Caraxès porte le feu sur ce quartier dès la minute 0, et l'ordre de Batterie de scorpions (2), Milice urbaine (1), Hommes d'armes parle des dragons (« Si un dragon ennemi passe sur la colonne en route : s'arrêter et tirer s'il est à portée, sinon servants à couvert. » ; « Sous un dragon, rester à couvert sur le rempart. »…) : la clause joue-t-elle (repli, mise à couvert) ? Elle ne joue qu'APRÈS cette passe : les pertes de ce feu-ci sont subies d'abord"
+      ],
+      "asynchrone": true,
+      "clause": true,
+      "apres_passe": true,
+      "feu": false
+    },
+    {
+      "minute": 27,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "porte-roi"
+      ],
+      "pions": [
+        "n2-hommes-d-armes-1",
+        "gadoue-macons",
+        "fer-guet",
+        "dragons-milice",
+        "n2-archers-1",
+        "n2-hommes-d-armes-3"
+      ],
+      "motifs": [
+        "Hommes d'armes (1) : Assaillir une porte — ordre d'assaut (assaillir-porte), ennemi en état",
+        "Archers (1) : Assaillir une porte — ordre d'assaut (assaillir-porte), ennemi en état",
+        "Hommes d'armes (3) : Assaillir une porte — ordre d'assaut (assaillir-porte), ennemi en état"
+      ],
+      "attaquants": [
+        "n2-hommes-d-armes-1",
+        "n2-archers-1",
+        "n2-hommes-d-armes-3"
+      ],
+      "defenseurs": [
+        "gadoue-macons",
+        "fer-guet",
+        "dragons-milice"
+      ],
+      "verbe": "assaillir-porte"
+    },
+    {
+      "minute": 27,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "porte-roi"
+      ],
+      "pions": [
+        "fer-guet",
+        "n2-hommes-d-armes-1"
+      ],
+      "motifs": [
+        "Manteaux d'or (Guet) (2) riposte sur Hommes d'armes (1)"
+      ],
+      "tireur": "fer-guet",
+      "cible": "n2-hommes-d-armes-1",
+      "riposte": true
+    },
+    {
+      "minute": 27,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "porte-roi"
+      ],
+      "pions": [
+        "dragons-milice",
+        "n2-hommes-d-armes-1"
+      ],
+      "motifs": [
+        "Milice urbaine (1) riposte sur Hommes d'armes (1)"
+      ],
+      "tireur": "dragons-milice",
+      "cible": "n2-hommes-d-armes-1",
+      "riposte": true
+    },
+    {
+      "minute": 36,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "porte-roi"
+      ],
+      "pions": [
+        "n2-train-1",
+        "gadoue-macons",
+        "fer-guet",
+        "dragons-milice"
+      ],
+      "motifs": [
+        "Train de bagages : Assaillir une porte — ordre d'assaut (assaillir-porte), ennemi en état"
+      ],
+      "attaquants": [
+        "n2-train-1"
+      ],
+      "defenseurs": [
+        "gadoue-macons",
+        "fer-guet",
+        "dragons-milice"
+      ],
+      "verbe": "assaillir-porte"
+    }
+  ],
+  "faces": [
+    {
+      "minute": 27,
+      "pion": "n2-hommes-d-armes-2",
+      "secteur": "porte-roi",
+      "avec": [],
+      "raison": "ébranlée : elle n'attaque pas"
+    },
+    {
+      "minute": 27,
+      "pion": "n2-archers-2",
+      "secteur": "porte-roi",
+      "avec": [],
+      "raison": "ébranlée : elle n'attaque pas"
+    },
+    {
+      "minute": 30,
+      "pion": "n2-levees-2",
+      "secteur": "porte-roi",
+      "avec": [],
+      "raison": "ébranlée : elle n'attaque pas"
+    },
+    {
+      "minute": 30,
+      "pion": "n2-levees-1",
+      "secteur": "porte-roi",
+      "avec": [],
+      "raison": "ébranlée : elle n'attaque pas"
+    },
+    {
+      "minute": 58,
+      "pion": "reserve-hommes-d-armes",
+      "secteur": "porte-roi",
+      "avec": [
+        "n2-hommes-d-armes-1",
+        "n2-hommes-d-armes-2",
+        "n2-archers-1",
+        "n2-levees-1",
+        "n2-train-1",
+        "n2-archers-2",
+        "n2-levees-2",
+        "n2-hommes-d-armes-3"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    }
+  ],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "dragons-macons",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "reserve-seaux",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-roi:porte » : l'assaillant n'est plus là",
+      "pion": null,
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-coupe-jarrets-1",
+      "secteur": "quartiers-nord"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-piques",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-arbaletriers",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-scorpions",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-guet",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gadoue-piques",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gadoue-guet",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gadoue-arbaletriers",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gadoue-macons",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-guet",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-scorpions",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-macons",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-milice",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dr-macons",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dr-scorpions",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dr-garde-b",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "reserve-seaux",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "reserve-scorpions",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 14,
+      "quoi": "arrive",
+      "pion": "n2-eclaireurs-1",
+      "secteur": "abords-vieille-porte",
+      "de": "plaine-nord"
+    },
+    {
+      "minute": 14,
+      "quoi": "arrive",
+      "pion": "n2-eclaireurs-2",
+      "secteur": "abords-vieille-porte",
+      "de": "plaine-nord"
+    },
+    {
+      "minute": 25,
+      "quoi": "dragon : Se poser",
+      "pion": "vhagar",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 27,
+      "quoi": "arrive",
+      "pion": "n2-hommes-d-armes-1",
+      "secteur": "porte-roi",
+      "de": "baraques-gue",
+      "contact": true
+    },
+    {
+      "minute": 27,
+      "quoi": "arrive",
+      "pion": "n2-hommes-d-armes-2",
+      "secteur": "porte-roi",
+      "de": "baraques-gue",
+      "contact": true
+    },
+    {
+      "minute": 27,
+      "quoi": "face à face",
+      "pion": "n2-hommes-d-armes-2",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 27,
+      "quoi": "arrive",
+      "pion": "n2-archers-2",
+      "secteur": "porte-roi",
+      "de": "baraques-gue",
+      "contact": true
+    },
+    {
+      "minute": 27,
+      "quoi": "face à face",
+      "pion": "n2-archers-2",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 27,
+      "quoi": "arrive",
+      "pion": "n2-archers-1",
+      "secteur": "porte-roi",
+      "de": "baraques-gue",
+      "contact": true
+    },
+    {
+      "minute": 27,
+      "quoi": "arrive",
+      "pion": "n2-hommes-d-armes-3",
+      "secteur": "porte-roi",
+      "de": "baraques-gue",
+      "contact": true
+    },
+    {
+      "minute": 28,
+      "quoi": "passe",
+      "pion": "reserve-hommes-d-armes",
+      "secteur": "grande-place",
+      "de": "porte-vieille"
+    },
+    {
+      "minute": 30,
+      "quoi": "arrive",
+      "pion": "n2-levees-2",
+      "secteur": "porte-roi",
+      "de": "baraques-gue",
+      "contact": true
+    },
+    {
+      "minute": 30,
+      "quoi": "face à face",
+      "pion": "n2-levees-2",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 30,
+      "quoi": "arrive",
+      "pion": "n2-levees-1",
+      "secteur": "porte-roi",
+      "de": "baraques-gue",
+      "contact": true
+    },
+    {
+      "minute": 30,
+      "quoi": "face à face",
+      "pion": "n2-levees-1",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 36,
+      "quoi": "arrive",
+      "pion": "n2-train-1",
+      "secteur": "porte-roi",
+      "de": "baraques-gue",
+      "contact": true
+    },
+    {
+      "minute": 41,
+      "quoi": "passe",
+      "pion": "reserve-hommes-d-armes",
+      "secteur": "rue-acier",
+      "de": "grande-place"
+    },
+    {
+      "minute": 58,
+      "quoi": "arrive",
+      "pion": "reserve-hommes-d-armes",
+      "secteur": "porte-roi",
+      "de": "rue-acier",
+      "contact": true
+    },
+    {
+      "minute": 58,
+      "quoi": "face à face",
+      "pion": "reserve-hommes-d-armes",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 60,
+      "quoi": "fin d'heure : le quartier brûle (niveau 2) — elle en sort, ou perd 10 %",
+      "pion": "n2-trebuchet-1",
+      "secteur": "baraques-gue"
+    }
+  ],
+  "part_validee": 0.953125
+}

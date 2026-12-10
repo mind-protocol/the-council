@@ -66,6 +66,8 @@ avec plus de prudence encore.
   couvrir une colonne, porter un ordre. Reconnaître, intimider, se déplacer, se poser sont légers.
 - Chaque action lourde **l'entame**. Un dragon n'en a que quelques-unes dans le ventre ; à bout, il doit se poser
   et se reposer deux heures. Un grand dragon tient plus longtemps qu'un jeune.
+- **Tenir l'air l'entame aussi** : quatre heures de vol lui coûtent autant qu'une action lourde. Un dragon gardé
+  en réserve dans le ciel s'use ; il faut choisir quand il se pose, et où il sera à l'abri pendant qu'il récupère.
 - **Les scorpions sont la seule arme qui le blesse.** Toute batterie à moins de 350 m tire sur un dragon qui agit
   **bas** : brûler, faire taire une défense, intimider, se poser. Elle ne peut rien contre un dragon qui vole
   **haut** (reconnaître, chasser).

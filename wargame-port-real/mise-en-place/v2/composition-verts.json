@@ -2,26 +2,29 @@
  "_lisez_moi": "La composition des verts pour la seconde partie, choisie et placée dans page/selection.html. Écrit par outils/selection-serveur.mjs à chaque changement. SECRET : ne se montre jamais à l'autre camp.",
  "camp": "verts",
  "role": "defenseur",
- "budget": 206,
- "cout": 206,
+ "budget": 255,
+ "cout": 255,
  "reste": 0,
- "maj": "2026-12-08T14:01:50.654Z",
+ "maj": "2026-12-08T21:55:50.132Z",
  "par": "otto",
  "achats": [
   {
-   "atout": "vhagar-rappele"
-  },
-  {
-   "atout": "contre-espionnage"
+   "atout": "porte-muree",
+   "choix": {
+    "porte": "La porte de la Gadoue"
+   }
   },
   {
    "atout": "cloches-d-alarme"
   },
   {
+   "atout": "contre-espionnage"
+  },
+  {
    "atout": "chef-retenu-ailleurs"
   }
  ],
- "reserve_atouts": 17,
+ "reserve_atouts": 6,
  "batailles": [
   {
    "id": "otto-la-garnison-du-donjon-rouge",
@@ -29,34 +32,18 @@
    "siege": "otto",
    "chef": {
     "nom": "le capitaine des Garde de maison",
-    "pion": "dr-garde-a"
+    "pion": "dj-garde"
    },
    "membres": [
-    "dr-garde-a",
-    "dr-garde-b",
-    "dr-juree",
-    "dr-garde-royale-1",
-    "dr-garde-royale-2",
-    "dr-arbaletriers",
-    "dr-scorpions",
-    "dr-macons",
-    "dr-chasseurs"
-   ]
-  },
-  {
-   "id": "otto-la-garde-de-la-porte-de-la-gadoue",
-   "nom": "La garde de la porte de la Gadoue",
-   "siege": "otto",
-   "chef": {
-    "nom": "le capitaine des Piquiers",
-    "pion": "gadoue-piques"
-   },
-   "membres": [
-    "gadoue-piques",
-    "gadoue-guet",
-    "gadoue-arbaletriers",
-    "gadoue-scorpions",
-    "gadoue-macons"
+    "dj-garde",
+    "dj-jures-1",
+    "dj-jures-2",
+    "dj-garde-royale",
+    "dj-arbaletriers",
+    "dj-scorpions-1",
+    "dj-scorpions-2",
+    "dj-seaux",
+    "dj-macons"
    ]
   },
   {
@@ -69,9 +56,10 @@
    },
    "membres": [
     "fer-piques",
-    "fer-guet",
     "fer-arbaletriers",
-    "fer-scorpions"
+    "fer-manteaux",
+    "fer-scorpions",
+    "fer-macons"
    ]
   },
   {
@@ -79,35 +67,49 @@
    "nom": "La garde de la porte des Dragons",
    "siege": "otto",
    "chef": {
-    "nom": "le capitaine des Manteaux d'or (Guet)",
-    "pion": "dragons-guet"
+    "nom": "le capitaine des Piquiers",
+    "pion": "dra-piques"
    },
    "membres": [
-    "dragons-guet",
-    "dragons-milice",
-    "dragons-scorpions",
-    "dragons-macons"
+    "dra-piques",
+    "dra-archers",
+    "dra-scorpions",
+    "dra-macons"
    ]
   },
   {
-   "id": "otto-la-reserve-de-la-grande-place",
-   "nom": "La réserve de la grande place",
+   "id": "otto-la-garde-de-la-gadoue-muree",
+   "nom": "La garde de la Gadoue murée",
+   "siege": "otto",
+   "chef": {
+    "nom": "le capitaine des Arbalétriers",
+    "pion": "gad-arbaletriers"
+   },
+   "membres": [
+    "gad-arbaletriers",
+    "gad-scorpions"
+   ]
+  },
+  {
+   "id": "otto-la-reserve-de-la-rue-de-fer",
+   "nom": "La réserve de la rue de Fer",
    "siege": "otto",
    "chef": {
     "nom": "le capitaine des Hommes d'armes",
-    "pion": "reserve-hommes-d-armes"
+    "pion": "res-hommes-1"
    },
    "membres": [
-    "reserve-hommes-d-armes",
-    "reserve-scorpions",
-    "reserve-seaux",
-    "reserve-milice"
+    "res-hommes-1",
+    "res-hommes-2",
+    "res-garde",
+    "res-scorpions-mobiles",
+    "res-train"
    ]
   }
  ],
  "unites": [
   {
-   "id": "dr-garde-a",
+   "id": "dj-garde",
    "ref": "garde-de-maison",
    "type": "garde-de-maison",
    "famille": "troupes",
@@ -115,27 +117,27 @@
    "joueur": "otto",
    "effectif": 200,
    "prix": 9,
-   "x": 3800,
+   "x": 3400,
    "y": 1200,
    "secteur": "donjon-rouge",
-   "lieu": "Le Donjon Rouge — 90 m au sud de : Le sommet d'Aegon"
+   "lieu": "Le Donjon Rouge — 40 m au sud-ouest de : Le Donjon Rouge"
   },
   {
-   "id": "dr-garde-b",
-   "ref": "garde-de-maison",
-   "type": "garde-de-maison",
+   "id": "dj-jures-1",
+   "ref": "garde-juree",
+   "type": "garde-juree",
    "famille": "troupes",
-   "nom": "Garde de maison",
+   "nom": "Garde jurée",
    "joueur": "otto",
-   "effectif": 200,
-   "prix": 9,
+   "effectif": 100,
+   "prix": 7,
    "x": 3600,
    "y": 1200,
    "secteur": "donjon-rouge",
    "lieu": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
   },
   {
-   "id": "dr-juree",
+   "id": "dj-jures-2",
    "ref": "garde-juree",
    "type": "garde-juree",
    "famille": "troupes",
@@ -149,21 +151,7 @@
    "lieu": "Le Donjon Rouge — 100 m au nord de : Le sommet d'Aegon"
   },
   {
-   "id": "dr-garde-royale-1",
-   "ref": "garde-royale",
-   "type": "garde-royale",
-   "famille": "troupes",
-   "nom": "Garde Royale et escorte",
-   "joueur": "otto",
-   "effectif": 30,
-   "prix": 2,
-   "x": 4000,
-   "y": 1200,
-   "secteur": "donjon-rouge",
-   "lieu": "Le Donjon Rouge — 200 m au sud-est de : Le sommet d'Aegon"
-  },
-  {
-   "id": "dr-garde-royale-2",
+   "id": "dj-garde-royale",
    "ref": "garde-royale",
    "type": "garde-royale",
    "famille": "troupes",
@@ -177,7 +165,7 @@
    "lieu": "Le Donjon Rouge — 200 m à l'est de : Le coude de la Geôle"
   },
   {
-   "id": "dr-arbaletriers",
+   "id": "dj-arbaletriers",
    "ref": "arbaletriers",
    "type": "arbaletriers",
    "famille": "troupes",
@@ -185,116 +173,59 @@
    "joueur": "otto",
    "effectif": 200,
    "prix": 8,
-   "x": 3400,
-   "y": 1200,
-   "secteur": "donjon-rouge",
-   "lieu": "Le Donjon Rouge — 40 m au sud-ouest de : Le Donjon Rouge"
-  },
-  {
-   "id": "dr-scorpions",
-   "ref": "batterie-de-scorpions",
-   "type": "batterie-de-scorpions",
-   "famille": "engins",
-   "nom": "Batterie de scorpions",
-   "joueur": "otto",
-   "quantite": 5,
-   "unite": "engin",
-   "effectif": 20,
-   "prix": 15,
    "x": 4000,
    "y": 1000,
    "secteur": "donjon-rouge",
    "lieu": "Le Donjon Rouge — 350 m au sud-est de : Le sommet d'Aegon"
   },
   {
-   "id": "dr-macons",
-   "ref": "macons",
-   "type": "macons",
-   "famille": "troupes",
-   "nom": "Maçons et charpentiers",
+   "id": "dj-scorpions-1",
+   "ref": "batterie-de-scorpions",
+   "type": "batterie-de-scorpions",
+   "famille": "engins",
+   "nom": "Batterie de scorpions",
    "joueur": "otto",
-   "effectif": 150,
-   "prix": 4,
+   "quantite": 6,
+   "unite": "engin",
+   "effectif": 24,
+   "prix": 18,
+   "x": 3800,
+   "y": 1200,
+   "secteur": "donjon-rouge",
+   "lieu": "Le Donjon Rouge — 90 m au sud de : Le sommet d'Aegon"
+  },
+  {
+   "id": "dj-scorpions-2",
+   "ref": "batterie-de-scorpions",
+   "type": "batterie-de-scorpions",
+   "famille": "engins",
+   "nom": "Batterie de scorpions",
+   "joueur": "otto",
+   "quantite": 4,
+   "unite": "engin",
+   "effectif": 16,
+   "prix": 12,
+   "x": 1600,
+   "y": 1500,
+   "secteur": "marche-chevaux",
+   "lieu": "Le marché aux chevaux — 200 m au nord-ouest de : Le sommet de Visenya"
+  },
+  {
+   "id": "dj-seaux",
+   "ref": "guet-et-seaux",
+   "type": "guet-et-seaux",
+   "famille": "troupes",
+   "nom": "Compagnie du guet et des seaux",
+   "joueur": "otto",
+   "effectif": 200,
+   "prix": 5,
    "x": 3800,
    "y": 1000,
    "secteur": "donjon-rouge",
    "lieu": "Le Donjon Rouge — 300 m au sud de : Le sommet d'Aegon"
   },
   {
-   "id": "dr-chasseurs",
-   "ref": "chasseurs-de-dragons",
-   "type": "chasseurs-de-dragons",
-   "famille": "troupes",
-   "nom": "Chasseurs de dragons",
-   "joueur": "otto",
-   "effectif": 60,
-   "prix": 6,
-   "discret": true,
-   "x": 1800,
-   "y": 1330,
-   "secteur": "visenya",
-   "lieu": "La colline de Visenya — 90 m au sud de : Le sommet de Visenya"
-  },
-  {
-   "id": "gadoue-piques",
-   "ref": "piquiers",
-   "type": "piquiers",
-   "famille": "troupes",
-   "nom": "Piquiers",
-   "joueur": "otto",
-   "effectif": 400,
-   "prix": 12,
-   "x": 3400,
-   "y": 800,
-   "secteur": "porte-gadoue",
-   "lieu": "La porte de la Gadoue — Le carrefour des Marées"
-  },
-  {
-   "id": "gadoue-guet",
-   "ref": "manteaux-d-or",
-   "type": "manteaux-d-or",
-   "famille": "troupes",
-   "nom": "Manteaux d'or (Guet)",
-   "joueur": "otto",
-   "effectif": 300,
-   "prix": 11,
-   "x": 3200,
-   "y": 700,
-   "secteur": "porte-gadoue",
-   "lieu": "La porte de la Gadoue — 150 m à l'ouest de : La place des Entrepôts"
-  },
-  {
-   "id": "gadoue-arbaletriers",
-   "ref": "arbaletriers",
-   "type": "arbaletriers",
-   "famille": "troupes",
-   "nom": "Arbalétriers",
-   "joueur": "otto",
-   "effectif": 200,
-   "prix": 8,
-   "x": 3200,
-   "y": 800,
-   "secteur": "porte-gadoue",
-   "lieu": "La porte de la Gadoue — 200 m au nord-ouest de : La place des Entrepôts"
-  },
-  {
-   "id": "gadoue-scorpions",
-   "ref": "batterie-de-scorpions",
-   "type": "batterie-de-scorpions",
-   "famille": "engins",
-   "nom": "Batterie de scorpions",
-   "joueur": "otto",
-   "quantite": 3,
-   "unite": "engin",
-   "effectif": 12,
-   "prix": 9,
-   "x": 1880,
-   "y": 780,
-   "secteur": "porte-roi",
-   "lieu": "La porte du Roi — 80 m au nord-ouest de : Le carrefour des Cruches"
-  },
-  {
-   "id": "gadoue-macons",
+   "id": "dj-macons",
    "ref": "macons",
    "type": "macons",
    "famille": "troupes",
@@ -302,10 +233,10 @@
    "joueur": "otto",
    "effectif": 150,
    "prix": 4,
-   "x": 3000,
-   "y": 600,
-   "secteur": "porte-gadoue",
-   "lieu": "La porte de la Gadoue — 250 m au nord-est de : L'aire de bris"
+   "x": 4000,
+   "y": 1200,
+   "secteur": "donjon-rouge",
+   "lieu": "Le Donjon Rouge — 200 m au sud-est de : Le sommet d'Aegon"
   },
   {
    "id": "fer-piques",
@@ -316,24 +247,10 @@
    "joueur": "otto",
    "effectif": 400,
    "prix": 12,
-   "x": 1250,
-   "y": 1300,
-   "secteur": "porte-lion",
-   "lieu": "La porte du Lion — 200 m au sud-est de : La porte du Lion"
-  },
-  {
-   "id": "fer-guet",
-   "ref": "manteaux-d-or",
-   "type": "manteaux-d-or",
-   "famille": "troupes",
-   "nom": "Manteaux d'or (Guet)",
-   "joueur": "otto",
-   "effectif": 300,
-   "prix": 11,
-   "x": 1980,
-   "y": 880,
-   "secteur": "porte-roi",
-   "lieu": "La porte du Roi — 150 m au nord-ouest de : La fourche du Pain"
+   "x": 4400,
+   "y": 2000,
+   "secteur": "porte-fer",
+   "lieu": "La porte de Fer — 40 m à l'ouest de : La porte de Fer"
   },
   {
    "id": "fer-arbaletriers",
@@ -345,12 +262,128 @@
    "effectif": 200,
    "prix": 8,
    "x": 1300,
-   "y": 1500,
+   "y": 1550,
    "secteur": "porte-lion",
    "lieu": "La porte du Lion — 250 m au nord-est de : La porte du Lion"
   },
   {
+   "id": "fer-manteaux",
+   "ref": "manteaux-d-or",
+   "type": "manteaux-d-or",
+   "famille": "troupes",
+   "nom": "Manteaux d'or (Guet)",
+   "joueur": "otto",
+   "effectif": 300,
+   "prix": 11,
+   "x": 4200,
+   "y": 2000,
+   "secteur": "porte-fer",
+   "lieu": "La porte de Fer — 40 m au nord-ouest de : Le carrefour des Dix-Tavernes"
+  },
+  {
    "id": "fer-scorpions",
+   "ref": "batterie-de-scorpions",
+   "type": "batterie-de-scorpions",
+   "famille": "engins",
+   "nom": "Batterie de scorpions",
+   "joueur": "otto",
+   "quantite": 4,
+   "unite": "engin",
+   "effectif": 16,
+   "prix": 12,
+   "x": 1250,
+   "y": 1400,
+   "secteur": "porte-lion",
+   "lieu": "La porte du Lion — 150 m à l'est de : La porte du Lion"
+  },
+  {
+   "id": "fer-macons",
+   "ref": "macons",
+   "type": "macons",
+   "famille": "troupes",
+   "nom": "Maçons et charpentiers",
+   "joueur": "otto",
+   "effectif": 150,
+   "prix": 4,
+   "x": 4200,
+   "y": 2200,
+   "secteur": "porte-fer",
+   "lieu": "La porte de Fer — 250 m au nord de : Le carrefour des Dix-Tavernes"
+  },
+  {
+   "id": "dra-piques",
+   "ref": "piquiers",
+   "type": "piquiers",
+   "famille": "troupes",
+   "nom": "Piquiers",
+   "joueur": "otto",
+   "effectif": 400,
+   "prix": 12,
+   "x": 3200,
+   "y": 3000,
+   "secteur": "porte-dragons",
+   "lieu": "La porte des Dragons — 60 m à l'est de : La porte des Dragons"
+  },
+  {
+   "id": "dra-archers",
+   "ref": "archers",
+   "type": "archers",
+   "famille": "troupes",
+   "nom": "Archers",
+   "joueur": "otto",
+   "effectif": 300,
+   "prix": 11,
+   "x": 1300,
+   "y": 2100,
+   "secteur": "porte-dieux",
+   "lieu": "La porte des Dieux — 200 m au nord de : Le carrefour des Maréchaux"
+  },
+  {
+   "id": "dra-scorpions",
+   "ref": "batterie-de-scorpions",
+   "type": "batterie-de-scorpions",
+   "famille": "engins",
+   "nom": "Batterie de scorpions",
+   "joueur": "otto",
+   "quantite": 4,
+   "unite": "engin",
+   "effectif": 16,
+   "prix": 12,
+   "x": 1250,
+   "y": 1950,
+   "secteur": "porte-dieux",
+   "lieu": "La porte des Dieux — 90 m au nord-est de : Le carrefour des Harnais"
+  },
+  {
+   "id": "dra-macons",
+   "ref": "macons",
+   "type": "macons",
+   "famille": "troupes",
+   "nom": "Maçons et charpentiers",
+   "joueur": "otto",
+   "effectif": 150,
+   "prix": 4,
+   "x": 3000,
+   "y": 2800,
+   "secteur": "porte-dragons",
+   "lieu": "La porte des Dragons — 70 m au sud-est de : Le carrefour des Neuf-Tavernes"
+  },
+  {
+   "id": "gad-arbaletriers",
+   "ref": "arbaletriers",
+   "type": "arbaletriers",
+   "famille": "troupes",
+   "nom": "Arbalétriers",
+   "joueur": "otto",
+   "effectif": 200,
+   "prix": 8,
+   "x": 3200,
+   "y": 600,
+   "secteur": "porte-gadoue",
+   "lieu": "La porte de la Gadoue — 150 m au sud-ouest de : La place des Entrepôts"
+  },
+  {
+   "id": "gad-scorpions",
    "ref": "batterie-de-scorpions",
    "type": "batterie-de-scorpions",
    "famille": "engins",
@@ -360,71 +393,13 @@
    "unite": "engin",
    "effectif": 12,
    "prix": 9,
-   "x": 4200,
-   "y": 2400,
-   "secteur": "porte-fer",
-   "lieu": "La porte de Fer — 450 m au nord de : Le carrefour des Dix-Tavernes"
+   "x": 1450,
+   "y": 1800,
+   "secteur": "marche-chevaux",
+   "lieu": "Le marché aux chevaux — Le marché aux chevaux"
   },
   {
-   "id": "dragons-guet",
-   "ref": "manteaux-d-or",
-   "type": "manteaux-d-or",
-   "famille": "troupes",
-   "nom": "Manteaux d'or (Guet)",
-   "joueur": "otto",
-   "effectif": 300,
-   "prix": 11,
-   "x": 3200,
-   "y": 3000,
-   "secteur": "porte-dragons",
-   "lieu": "La porte des Dragons — 60 m à l'est de : La porte des Dragons"
-  },
-  {
-   "id": "dragons-milice",
-   "ref": "milice-urbaine",
-   "type": "milice-urbaine",
-   "famille": "troupes",
-   "nom": "Milice urbaine",
-   "joueur": "otto",
-   "effectif": 400,
-   "prix": 5,
-   "x": 1930,
-   "y": 820,
-   "secteur": "porte-roi",
-   "lieu": "La porte du Roi — 90 m au nord de : Le carrefour des Cruches"
-  },
-  {
-   "id": "dragons-scorpions",
-   "ref": "batterie-de-scorpions",
-   "type": "batterie-de-scorpions",
-   "famille": "engins",
-   "nom": "Batterie de scorpions",
-   "joueur": "otto",
-   "quantite": 2,
-   "unite": "engin",
-   "effectif": 8,
-   "prix": 6,
-   "x": 3000,
-   "y": 3000,
-   "secteur": "porte-dragons",
-   "lieu": "La porte des Dragons — 100 m au nord-ouest de : Le carrefour du Dragon-Tombé"
-  },
-  {
-   "id": "dragons-macons",
-   "ref": "macons",
-   "type": "macons",
-   "famille": "troupes",
-   "nom": "Maçons et charpentiers",
-   "joueur": "otto",
-   "effectif": 150,
-   "prix": 4,
-   "x": 3200,
-   "y": 2800,
-   "secteur": "porte-dragons",
-   "lieu": "La porte des Dragons — 150 m au sud-est de : Le carrefour du Dragon-Tombé"
-  },
-  {
-   "id": "reserve-hommes-d-armes",
+   "id": "res-hommes-1",
    "ref": "hommes-d-armes",
    "type": "hommes-d-armes",
    "famille": "troupes",
@@ -432,13 +407,52 @@
    "joueur": "otto",
    "effectif": 400,
    "prix": 14,
-   "x": 1280,
-   "y": 1400,
+   "x": 1350,
+   "y": 1450,
    "secteur": "porte-lion",
-   "lieu": "La porte du Lion — 200 m à l'est de : La porte du Lion"
+   "lieu": "La porte du Lion — 250 m à l'est de : La porte du Lion"
   },
   {
-   "id": "reserve-scorpions",
+   "id": "res-hommes-2",
+   "ref": "hommes-d-armes",
+   "type": "hommes-d-armes",
+   "famille": "troupes",
+   "nom": "Hommes d'armes",
+   "joueur": "otto",
+   "effectif": 400,
+   "prix": 14,
+   "x": 1350,
+   "y": 1950,
+   "secteur": "porte-dieux",
+   "lieu": "La porte des Dieux — 70 m au nord de : Le carrefour des Maréchaux"
+  },
+  {
+   "id": "res-garde",
+   "ref": "garde-de-maison",
+   "type": "garde-de-maison",
+   "famille": "troupes",
+   "nom": "Garde de maison",
+   "joueur": "otto",
+   "effectif": 200,
+   "prix": 9,
+   "x": 1400,
+   "y": 1700,
+   "secteur": "marche-chevaux",
+   "lieu": "Le marché aux chevaux — 100 m au sud de : Le marché aux chevaux"
+  },
+  {
+   "id": "res-capitaine",
+   "ref": "capitaine-de-renom",
+   "type": "capitaine-de-renom",
+   "famille": "soutiens",
+   "nom": "Capitaine de renom",
+   "joueur": "otto",
+   "prix": 4,
+   "lieu": "avec : Hommes d'armes",
+   "attache_a": "res-hommes-1"
+  },
+  {
+   "id": "res-scorpions-mobiles",
    "ref": "scorpions-mobiles",
    "type": "scorpions-mobiles",
    "famille": "engins",
@@ -448,27 +462,41 @@
    "unite": "engin",
    "effectif": 8,
    "prix": 8,
-   "x": 1350,
-   "y": 1350,
+   "x": 1250,
+   "y": 1650,
    "secteur": "porte-lion",
-   "lieu": "La porte du Lion — 250 m à l'est de : La porte du Lion"
+   "lieu": "La porte du Lion — 250 m au sud de : Le carrefour des Maréchaux"
   },
   {
-   "id": "reserve-seaux",
-   "ref": "guet-et-seaux",
-   "type": "guet-et-seaux",
+   "id": "res-train",
+   "ref": "train",
+   "type": "train",
    "famille": "troupes",
-   "nom": "Compagnie du guet et des seaux",
+   "nom": "Train de bagages",
    "joueur": "otto",
-   "effectif": 200,
-   "prix": 5,
-   "x": 2200,
-   "y": 1800,
-   "secteur": "grande-place",
-   "lieu": "La grande place — La place du Pain-Noir"
+   "effectif": 60,
+   "prix": 3,
+   "x": 3800,
+   "y": 1600,
+   "secteur": "rue-fer",
+   "lieu": "La rue de Fer — 250 m au sud-est de : La place du Puits-de-Fer"
   },
   {
-   "id": "reserve-milice",
+   "id": "roi-manteaux",
+   "ref": "manteaux-d-or",
+   "type": "manteaux-d-or",
+   "famille": "troupes",
+   "nom": "Manteaux d'or (Guet)",
+   "joueur": "otto",
+   "effectif": 300,
+   "prix": 11,
+   "x": 2000,
+   "y": 800,
+   "secteur": "porte-roi",
+   "lieu": "La porte du Roi — 50 m au nord-ouest de : La fourche du Pain"
+  },
+  {
+   "id": "lion-milice",
    "ref": "milice-urbaine",
    "type": "milice-urbaine",
    "famille": "troupes",
@@ -476,10 +504,38 @@
    "joueur": "otto",
    "effectif": 400,
    "prix": 5,
-   "x": 1270,
+   "x": 1200,
+   "y": 1400,
+   "secteur": "porte-lion",
+   "lieu": "La porte du Lion — 100 m à l'est de : La porte du Lion"
+  },
+  {
+   "id": "dieux-milice",
+   "ref": "milice-urbaine",
+   "type": "milice-urbaine",
+   "famille": "troupes",
+   "nom": "Milice urbaine",
+   "joueur": "otto",
+   "effectif": 400,
+   "prix": 5,
+   "x": 1200,
    "y": 2000,
    "secteur": "porte-dieux",
-   "lieu": "La porte des Dieux — 150 m au nord-ouest de : Le carrefour des Maréchaux"
+   "lieu": "La porte des Dieux — 100 m au nord de : Le carrefour des Harnais"
+  },
+  {
+   "id": "vieille-milice",
+   "ref": "milice-urbaine",
+   "type": "milice-urbaine",
+   "famille": "troupes",
+   "nom": "Milice urbaine",
+   "joueur": "otto",
+   "effectif": 400,
+   "prix": 5,
+   "x": 1800,
+   "y": 2600,
+   "secteur": "porte-vieille",
+   "lieu": "La Vieille Porte — Le carrefour des Tavernes-Basses"
   },
   {
    "id": "v2-eclaireurs-avances-r1",
@@ -490,10 +546,10 @@
    "joueur": "otto",
    "prix": 0,
    "reco": "eclaireur",
-   "x": 0,
-   "y": 1500,
+   "x": -100,
+   "y": 1700,
    "secteur": "plaine-couchant",
-   "lieu": "La plaine du couchant — 500 m au sud-est de : La futaie de la Crête"
+   "lieu": "La plaine du couchant — 350 m à l'est de : La futaie de la Crête"
   },
   {
    "id": "v2-piquets-r2",
@@ -504,10 +560,10 @@
    "joueur": "otto",
    "prix": 0,
    "reco": "piquet",
-   "x": 900,
-   "y": 1660,
-   "secteur": "faubourg-rose",
-   "lieu": "Le faubourg de la Rose — 300 m au sud-ouest de : La porte des Dieux"
+   "x": 1150,
+   "y": 1700,
+   "secteur": "porte-lion",
+   "lieu": "La porte du Lion — 200 m au sud de : Le carrefour des Harnais"
   },
   {
    "id": "v2-chasseur-d-espions-r3",
@@ -522,14 +578,14 @@
   }
  ],
  "par_ia": true,
- "plan_ia": "Le Donjon Rouge est l'objectif : je le tiens avec une garnison d'élite (gardes de maison, garde jurée, Garde Royale, arbalétriers) sous cinq scorpions, et je tiens à part les deux portes qui y mènent le plus vite, la Gadoue (côté port et flotte) et la porte de Fer. Chaque porte tenue a des piquiers, des arbalétriers, des scorpions sur la tour et des maçons pour barricader et réparer derrière. La porte des Dragons est gardée par le Guet et la milice. Une réserve mobile à la grande place, avec une batterie de scorpions roulante et la compagnie des seaux, se porte sur la porte du couchant attaquée ou retombe sur le château. Vhagar, rappelé d'avance, ne frappe qu'en piqués brefs contre la flotte, les dragons posés et les colonnes, puis revient sous les batteries ; le contre-espionnage et les cloches visent ses agents et ses coups de nuit.",
+ "plan_ia": "Tenir le Donjon Rouge, seul objectif de l'attaquant, sous un parapluie de scorpions qui fait payer chaque dragon qui descend (chaque dragon perdu coûte cher aux Noirs). Les trois portes qui mènent au château sont tenues en force : la porte de Fer et la porte des Dragons par des piquiers, des tireurs, des scorpions et des maçons ; la Gadoue, face au port, est murée et couverte au tir. Une réserve mobile, avec un capitaine de renom et des scorpions roulants, se tient rue de Fer, au carrefour du château et des deux portes, pour contre-attaquer là où l'on perce. Les portes de l'ouest, loin du but, n'ont que des guetteurs : qui entre par là traverse toute la ville sous les yeux de la réserve, et les cloches et le contre-espionnage brisent les coups de nuit et les portes ouvertes par traîtrise.",
  "scellee": true,
- "scellee_le": "2026-12-08T13:34:55.430Z",
+ "scellee_le": "2026-12-08T21:54:29.091Z",
  "scellee_par": "otto",
  "reco_prete": true,
  "consignes_prises": {
   "eclaireur": "fausses-troupes",
   "espion": "fausse-reponse"
  },
- "redeployee_le": "2026-12-08T14:02:33.025Z"
+ "redeployee_le": "2026-12-08T21:56:25.454Z"
 }

@@ -1,0 +1,601 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 47,
+  "phase": "assaut",
+  "moment": "Quatrième jour, treizième heure du jour — accalmie de deux heures",
+  "joueur": "capitaines_verts",
+  "joueur_nom": "Les capitaines des Verts",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-10T13:20:54.485Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "gad-arbaletriers",
+        "nom": "Arbalétriers (3)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3305,
+          "y": 1299,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 98,
+            "distance_texte": "100 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le Crochet — 100 m au nord-ouest de : La place des Officiers"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3305,
+        "y": 1229,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 45,
+          "distance_texte": "50 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Le Crochet — Rues de la poterne",
+        "chateau": "rues-poterne"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto : rester aux Rues de la poterne avec les hommes d'armes. La nuit tombe dans deux heures et Caraxès rôde au port : l'ennemi frappera peut-être au crépuscule. Garde devant, sur les flancs et au ciel.",
+      "condition": "",
+      "suite": null,
+      "arret": "Ne pas s'avancer vers le coin des Fours ni vers le marché aux poissons. Les tireurs ne partent jamais seuls.",
+      "roles": "Arbalétriers (3) : au créneau des maisons, face au marché aux poissons, au coin des Fours et aux Fours-Bas ; une vingtaine en guet sur les ruelles de l'ouest et vers la place des Officiers. Tirer à moins de cent cinquante pas sur ce qui monte, les cuirassés d'abord ; sur les servants de tout engin qui s'avance vers la Poterne. Si un dragon brûle ou passe bas : à couvert dans les maisons, puis reprendre la ligne. Batterie (5) : sous son ordre propre.",
+      "bataille": {
+        "id": "otto-la-garde-de-la-gadoue-muree",
+        "nom": "La garde de la Gadoue murée",
+        "chef": "le capitaine des Arbalétriers",
+        "membres": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (3)"
+          },
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (5)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "gad-scorpions",
+        "nom": "Batterie de scorpions (5)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3305,
+          "y": 1229,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 45,
+            "distance_texte": "50 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le Crochet — 50 m au nord-ouest de : La place des Officiers"
+        }
+      },
+      "verbe": {
+        "id": "guetter-ciel",
+        "libelle": "Guetter le ciel",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3306,
+        "y": 1274,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 75,
+          "distance_texte": "80 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Le Crochet — 80 m au nord-ouest de : La place des Officiers"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto : la batterie garde d'abord le ciel. Caraxès est entendu au port : ses deux derniers tours de traits sont pour lui ou pour le premier dragon qui passe bas.",
+      "condition": "Un dragon passe bas : tout sur lui. Sinon, ne tirer que sur les servants d'un engin qui s'avance vers la Poterne. Si deux dragons frappent ensemble, ou si elle perd la moitié de ses servants, ou si l'ennemi monte sur elle : rentrer au château par la Poterne de l'ouest, si la rue est libre, et se poster sur la Courtine sud. Un engin qu'on ne peut pas sauver est mis hors d'usage.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "fer-piques",
+        "nom": "Piquiers (1)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4440,
+          "y": 1992,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4440,
+        "y": 1992,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de mon père la Main du tour 17. Caraxès a quitté le faubourg de Rosby pour le port, mais les éclaireurs et les chevaliers restent devant nous, et la nuit tombe dans deux heures. Les Piquiers tiennent la porte de Fer sur le mur même ; à la tombée du jour, ils doublent le guet et allument des feux au pied de la porte, pour voir venir les échelles ou les chalands dans l'ombre.",
+      "condition": "Si l'ennemi assaille la porte ou le mur, ils tiennent le mur et la herse, et les maçons réparent. Si la porte cède, ils tiennent la barricade des Courtines face à la porte. Si l'on nous tourne par le rempart du levant, ils se replient en ordre par la rue de Fer sur Devant la barbacane, jamais vers l'ouest. Si un dragon brûle, ils s'abritent sous la pierre, puis reprennent la ligne.",
+      "suite": null,
+      "arret": "La porte de Fer ne s'ouvre à personne. Aucune sortie ni descente vers les quais.",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "dra-piques",
+        "nom": "Piquiers (2)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3272,
+          "y": 2150,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "fosse-dragons",
+            "nom": "La Fosse aux Dragons"
+          },
+          "repere": {
+            "nom": "La porte de la Fosse",
+            "distance_m": 35,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "La Fosse aux Dragons — La porte de la Fosse"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3274,
+        "y": 2185,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rhaenys",
+          "nom": "La colline de Rhaenys"
+        },
+        "repere": {
+          "nom": "La porte de la Fosse",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La colline de Rhaenys — La porte de la Fosse"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la lettre de Ser Otto reçue ce tour. Les piquiers tiennent la porte de la Fosse cette nuit à tout prix, piques basses contre le bélier : derrière elle, Shrykos et Morghul sont enchaînés, et pas une troupe ennemie ne doit entrer. Les hommes d'armes de la réserve viennent à nous par la rue de Fer.",
+      "condition": "Si la porte cède, ils tiennent l'entrée de la Fosse en barricade, derrière la porte, jusqu'à l'arrivée des hommes d'armes de la réserve. Ils ne lèvent jamais l'arme sur la foule et ne frappent que des soldats ennemis. Si un dragon frappe leurs rangs, ils se mettent à couvert contre les murs de la Fosse, puis reprennent la porte. Ils se replient sur la rue de Fer seulement s'ils sont débordés par plus de mille hommes, en dernier recours, et toujours en laissant les dragons enchaînés.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 27
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "dra-archers",
+        "nom": "Archers",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3250,
+          "y": 2080,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "fosse-dragons",
+            "nom": "La Fosse aux Dragons"
+          },
+          "repere": {
+            "nom": "La Fosse aux Dragons",
+            "id": "fosse-dragons",
+            "distance_m": 36,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "La Fosse aux Dragons — La Fosse aux Dragons"
+        }
+      },
+      "verbe": {
+        "id": "tirer-colonne",
+        "libelle": "Tirer sur une troupe",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3250,
+        "y": 2080,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "fosse-dragons",
+          "nom": "La Fosse aux Dragons"
+        },
+        "repere": {
+          "nom": "La Fosse aux Dragons",
+          "id": "fosse-dragons",
+          "distance_m": 36,
+          "distance_texte": "40 m",
+          "direction": null
+        },
+        "texte": "La Fosse aux Dragons — La Fosse aux Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la lettre de Ser Otto : les archers tirent d'abord, depuis les galeries de la Fosse, sur ceux qui servent le bélier contre la porte de la Fosse. Je crois que ce sont leurs hommes d'armes. Pris à découvert sous le bélier, ils paient chaque coup ; nos dernières volées ne sauraient mieux servir.",
+      "condition": "Ils tirent d'abord sur les servants du bélier, puis sur ce qui se masse devant la porte, jamais sur la foule. Si la porte cède, ils tirent sur ceux qui passent l'entrée. Si un dragon frappe les galeries, ils se mettent à couvert sous la pierre, puis reprennent le tir. Ils se replient sur la rue de Fer seulement avec les piquiers, en dernier recours.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 27
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "dra-macons",
+        "nom": "Maçons et charpentiers (3)",
+        "type": "macons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3309,
+          "y": 2092,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "fosse-dragons",
+            "nom": "La Fosse aux Dragons"
+          },
+          "repere": {
+            "nom": "La Fosse aux Dragons",
+            "id": "fosse-dragons",
+            "distance_m": 43,
+            "distance_texte": "40 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La Fosse aux Dragons — 40 m au sud-est de : La Fosse aux Dragons"
+        }
+      },
+      "verbe": {
+        "id": "renforcer",
+        "libelle": "Renforcer un poste",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3274,
+        "y": 2185,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rhaenys",
+          "nom": "La colline de Rhaenys"
+        },
+        "repere": {
+          "nom": "La porte de la Fosse",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La colline de Rhaenys — La porte de la Fosse"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la lettre de Ser Otto. Les maçons, derrière la porte de la Fosse, l'étayent et la réparent après chaque coup du bélier. Une porte qui tient la nuit nous gagne l'arrivée de la réserve.",
+      "condition": "Ils travaillent derrière la porte et derrière les piquiers, et ne combattent pas. Si la porte cède, ils dressent aussitôt une barricade en travers de l'entrée de la Fosse, derrière les piquiers. Si l'on se replie, ils partent les premiers vers la rue de Fer.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 27
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "dj-scorpions-2",
+        "nom": "Batterie de scorpions (2)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3523,
+          "y": 1067,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 180,
+            "distance_texte": "200 m",
+            "direction": "au nord"
+          },
+          "texte": "Le marché aux poissons — 200 m au nord de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "guetter-ciel",
+        "libelle": "Guetter le ciel",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3523,
+        "y": 1067,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 180,
+          "distance_texte": "200 m",
+          "direction": "au nord"
+        },
+        "texte": "Le marché aux poissons — Courtine sud",
+        "chateau": "courtine-sud"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise sur les ordres de ser Otto. Caraxès a reparu au-dessus du port, près de Syrax, et le crépuscule vient : c'est l'heure d'un coup de dragon sur la Courtine sud. La batterie (2) y garde le ciel au nord, la face tournée vers le port, et la batterie (1) le garde depuis la Voûte.",
+      "condition": "Un dragon qui passe bas avant tout ; les servants se mettent à couvert entre deux tirs. Ensuite seulement, ceux qui portent des échelles ou un bélier au pied de la courtine. Pas de tir de loin sur les troupes du marché aux poissons ; jamais sur les nôtres.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "res-hommes-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3354,
+          "y": 1305,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le coude de la Geôle",
+            "id": "coude-geole",
+            "distance_m": 66,
+            "distance_texte": "70 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Crochet — 70 m au sud-ouest de : Le coude de la Geôle"
+        }
+      },
+      "verbe": {
+        "id": "contre-attaquer",
+        "libelle": "Contre-attaquer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3264,
+        "y": 2040,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "fosse-dragons",
+          "nom": "La Fosse aux Dragons"
+        },
+        "repere": {
+          "nom": "La Fosse aux Dragons",
+          "id": "fosse-dragons",
+          "distance_m": 70,
+          "distance_texte": "70 m",
+          "direction": "au sud"
+        },
+        "texte": "La Fosse aux Dragons — 70 m au sud de : La Fosse aux Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre d'Otto du t47 : les hommes d'armes du capitaine de renom quittent les Rues de la poterne, montent par la rue de Fer et la colline de Rhaenys jusqu'à la porte de la Fosse aux Dragons, tombent sur ceux qui servent le bélier et le brisent. Deux dragons du roi sont enchaînés là : la porte ne doit pas tomber.",
+      "condition": "Si la porte de la Fosse tient sans eux à leur arrivée, se poster devant en réserve. Pas de poursuite au-delà de la colline de Rhaenys, ni dans le noir. Jamais de charge sur la foule en émeute de la porte des Dragons. Sous un dragon, à couvert sous la pierre.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 15
+    },
+    {
+      "rang": 9,
+      "unite": {
+        "id": "res-hommes-2",
+        "nom": "Hommes d'armes (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3252,
+          "y": 1263,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 108,
+            "distance_texte": "100 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le Crochet — 100 m au nord-ouest de : La place des Officiers"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3305,
+        "y": 1229,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 45,
+          "distance_texte": "50 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Le Crochet — Rues de la poterne",
+        "chateau": "rues-poterne"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre d'Otto du t47 : les (1) partent pour la Fosse, les hommes d'armes (2) gardent seuls les Rues de la poterne avec les arbalétriers et la batterie (5). J'annule leur repos : tous debout, torches et guetteurs vers le coin des Fours et la bouche du boyau.",
+      "condition": "Les Rues de la poterne ne se vident pas. Si l'ennemi les assaille en force, se replier sous la Courtine sud ; la Poterne ne s'ouvre qu'à rue libre. Rien vers le marché aux poissons, pas de poursuite dans le noir. Sous un dragon, à couvert. Cloches au château : chacun à son poste.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 15
+    }
+  ]
+}

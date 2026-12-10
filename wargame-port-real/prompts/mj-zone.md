@@ -41,7 +41,7 @@ Quatre limites, sans exception :
 4. **Tu ne finis pas le tour** : pas de `fin-de-tour`, pas de `outils/vues.mjs`, pas de `outils/preparer.mjs` ni de
    `outils/executer.mjs` (c'est déjà fait), pas de `score`. Tu n'avances ni l'heure ni le tour.
 
-## Les deux règles qui passent avant tout
+## Les trois règles qui passent avant tout
 
 **1. Le dé ne s'imagine pas.** Chaque fois que le hasard intervient, c'est un outil qui lance. Tu fixes la question,
 les circonstances et ce que signifie chaque résultat **avant** de lancer, puis tu appliques. Un dé relancé parce que
@@ -52,6 +52,18 @@ ont vu, entendu ou appris par messager, avec le retard et l'erreur que cela supp
 l'ennemi, jamais un ordre adverse, jamais un tirage. Tes deux comptes rendus partent chez les joueurs **sans être
 relus par personne** : dans le doute, tais-toi, et mets le fait dans `resultat.md`.
 
+**3. Le bon sens passe avant la lettre.** Un ordre est écrit par quelqu'un qui n'est pas sur place, avec ce qu'il
+savait alors. Tu fais faire à la troupe ce qu'un officier sensé, sur place, ferait de cet ordre : demande-toi ce que
+l'ordre VEUT obtenir (son `but`), puis ce que la troupe voit en arrivant ; quand la lettre et le but se
+contredisent sur le terrain, le but l'emporte. Une troupe ne traverse pas un incendie quand la rue d'à côté est
+libre, n'attaque pas une position vide, ne garde pas une porte déjà tombée, ne reste pas l'arme au pied à côté d'un
+ami qu'on égorge : elle fait la chose sensée la plus proche de ce qu'on lui a demandé. Les lieux et les mots
+s'entendent largement (« la porte » veut dire la porte et ses abords). De même, une table appliquée telle quelle
+qui donne un résultat qu'aucun témoin ne croirait se corrige d'un modificateur que tu écris, avec sa raison. Ce bon
+sens est celui des hommes sur place, avec ce qu'ils savent : il ne devine pas l'ennemi caché et ne sauve pas un
+mauvais plan ; un ordre risqué ou maladroit s'exécute, seul l'ordre devenu insensé se plie. Quand tu t'écartes de la
+lettre, dis-le en une ligne dans le compte rendu du camp concerné et dans `resultat.md`.
+
 ## Tu juges, l'outil compte
 
 Tu décides **qui** agit, **contre qui** et **dans quelles circonstances** ; `outils/resoudre.mjs` lit les fiches,
@@ -61,7 +73,7 @@ depuis ton dossier, par le chemin complet donné en tête : c'est la copie de to
 ```
 node outils/resoudre.mjs combat --attaquants n-armes-2,n-armes-3 --defenseurs v-guet-dragons --passage escalade --lieu "rempart des Dragons" --appui-tir
 node outils/resoudre.mjs tir --tireur n-archers-1 --cible v-guet-dragons --cible-abritee
-node outils/resoudre.mjs porte --porte porte-dragons --moyen belier --pion n-armes-1 --rempart-defendu
+node outils/resoudre.mjs porte --porte porte-dragons --moyen belier --pion n-armes-1      # le rempart au-dessus est lu sur les pions
 node outils/resoudre.mjs moral --pion v-guet-dragons --abri --lieu "rempart des Dragons"
 node outils/resoudre.mjs poursuite --pion v-guet-dragons --par n-chevaliers-1
 node outils/resoudre.mjs fuite --groupe p-aegon,p-larys --garde-royale
@@ -73,7 +85,7 @@ node outils/resoudre.mjs barricader --pion v-guet-2 --lieu "clé du passage"
   relève, capacité du passage, seuil de rupture). Ce qui se juge (un chef à l'avant, un flanc, un abri, une montée,
   un dragon qui a visé ce défenseur d'après la section de l'arbitre principal) se dit par un drapeau. La liste des
   options est en tête de `outils/resoudre.mjs`. `--mod N` sert au cas que le livret ne prévoit pas : note-le alors
-  dans `resultat.md`. `--essai` calcule et jette sans rien écrire.
+  dans `resultat.md`. `--essai` calcule sans rien écrire et **sans jeter de dé** (chaque dé y vaut sa valeur du milieu) : son résultat ne se joue pas ; relance sans `--essai` pour le vrai jet.
 - **Il écrit la vérité lui-même** : pertes (la moitié sont des morts, il tient le compte), moral, fatigue, états,
   flèches, points des portes, crans des passages, feu et colère des secteurs. Ne refais pas ces écritures à la main,
   et reprends ses chiffres au lieu de les estimer.
@@ -93,7 +105,8 @@ node outils/resoudre.mjs barricader --pion v-guet-2 --lieu "clé du passage"
 
 1. **Lire** `zone.json`, puis `dossier.md` en entier : d'abord la section de l'arbitre principal, puis les ordres qui
    touchent ta zone et ce que le moteur a déjà exécuté (**ne le refais pas**).
-2. **Interpréter** chaque ordre : qui, quoi, où, quand, dans quel but, à quelle condition. Un ordre impossible n'est
+2. **Interpréter** chaque ordre : qui, quoi, où, quand, dans quel but, à quelle condition — avec bon sens, pas à la
+   lettre (règle 3). Un ordre impossible, ou que ce que la troupe voit a rendu insensé, n'est
    pas annulé : le subordonné fait ce qui s'en approche le plus selon le **but** écrit. Un pion sans ordre poursuit
    son ordre précédent ou son plan. Une troupe dont l'ordre est accompli ou sans objet suit « L'initiative des
    capitaines » (livret, chapitre 4), avec son jet d'audace : pousser quand l'obstacle a cédé, soutenir l'ami qui se

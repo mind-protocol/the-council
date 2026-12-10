@@ -4,12 +4,12 @@
   "echelle": "ville",
   "tour": 10,
   "phase": "assaut",
-  "moment": "Premier jour, la nuit — neuvième heure de la nuit — une heure",
+  "moment": "Deuxième jour, huitième heure du jour — accalmie de trois heures",
   "joueur": "otto",
   "joueur_nom": "Ser Otto Hightower",
   "camp": "verts",
   "rendu_par": "ia",
-  "rendu_le": "2026-12-08T15:03:17.811Z",
+  "rendu_le": "2026-12-09T00:20:58.150Z",
   "avertissements": [],
   "signaux": [],
   "plis": [],
@@ -17,26 +17,27 @@
     {
       "rang": 1,
       "unite": {
-        "id": "gadoue-piques",
-        "nom": "Piquiers (1)",
-        "type": "piquiers",
+        "id": "dj-garde",
+        "nom": "Garde de maison (1)",
+        "type": "garde-de-maison",
         "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 3414,
-          "y": 640,
+          "x": 3379,
+          "y": 1230,
           "dans_les_murs": true,
           "secteur": {
-            "id": "porte-gadoue",
-            "nom": "La porte de la Gadoue"
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
           },
           "repere": {
-            "nom": "La porte de la Gadoue",
-            "distance_m": 41,
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 38,
             "distance_texte": "40 m",
-            "direction": "au nord-est"
+            "direction": null
           },
-          "texte": "La porte de la Gadoue — 40 m au nord-est de : La porte de la Gadoue"
+          "texte": "Le Donjon Rouge — La place des Officiers"
         }
       },
       "verbe": {
@@ -46,61 +47,79 @@
         "lourd": false
       },
       "lieu": {
-        "x": 2043,
-        "y": 769,
+        "x": 3589,
+        "y": 1259,
         "dans_les_murs": true,
         "secteur": {
-          "id": "porte-roi",
-          "nom": "La porte du Roi"
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
         },
         "repere": {
-          "nom": "La fourche du Pain",
-          "id": "fourche-pain",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
+          "nom": "Le Donjon Rouge",
+          "distance_m": 161,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
         },
-        "texte": "La porte du Roi — La fourche du Pain"
+        "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
       },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "Fait nouveau : la porte du Roi est enfoncée, et l'ennemi se bat sous sa voûte. Le Guet (2), la milice (1) et vos maçons, qui barricadent la fourche du Pain, y tiennent seuls la rue jusqu'à l'arrivée de la réserve des hommes d'armes. Envoyez-y tout de suite vos Piquiers (1), par l'intérieur de la ville, à la fourche du Pain. Ils doivent tenir la rue derrière la barricade : c'est le verrou de la route de la grande place et du château. Une fois sur place, ils se règlent sur le capitaine des Hommes d'armes, qui commande à la porte du Roi. Le Guet (1) et les arbalétriers (2) gardent la Gadoue close et le mur du fleuve, derrière la barricade déjà dressée.",
-      "condition": "Si des barques ou une troupe ennemie se montrent devant la Gadoue avant le départ des piquiers : ils restent, vous tenez, et vous me prévenez. Si la fourche du Pain est déjà perdue quand ils arrivent : ils barrent la rue plus en arrière, devant la grande place, avec ce qui reflue, sans se faire tourner. Si un dragon ennemi passe : à couvert, et on laisse tirer les batteries.",
+      "but": "Tenir le château, chacun à son poste : Poterne de l'ouest, Courtine sud, Second bout de parapet, Seconde porte, Voûte de la barbacane, mur de l'Escalier du boyau (nuit et jour), Tour du sud-est, Maegor. Le train de bagages de la réserve (6000 rations, des carreaux et des flèches) rentre de la rue de Fer : recevez-le aux Cours, en ouvrant la Voûte de la barbacane quand il s'y présente et qu'aucun ennemi n'est en vue. Les Arbalétriers (1) restent sur la Courtine sud et se refont près du train, carreaux et moral. Gardez l'œil à l'est : 700 marins et des jurés ont quitté le port, peut-être vers le sommet d'Aegon, le quai royal ou la barbacane.",
+      "condition": "Si les Manteaux d'or que vous voyez Devant la barbacane sont repoussés : ouvrez la Voûte pour les recueillir si l'ennemi n'est pas sur leurs talons, sinon qu'ils se replient vers la porte de Fer. Si l'ennemi paraît en nombre au Pied des échelles ou au sommet d'Aegon : la Garde jurée (2) et les gardes du Second bout tiennent le mur, les scorpions tirent sur ceux qui dressent les échelles. Si nos hommes du coin des Fours refluent vers les Rues de la poterne : ouvrez la Poterne pour eux seulement si aucun ennemi n'est à 150 m. Si un dragon passe : à couvert sous la pierre, les batteries tirent.",
       "suite": null,
-      "arret": "Seuls les piquiers partent. La porte de la Gadoue reste close, et personne ne sort des murs. À la porte du Roi, les piquiers tiennent la rue : ils ne sortent pas par la voûte pour poursuivre.",
+      "arret": "La Garde Royale ne quitte jamais Maegor ni le roi. Aucune sortie du château. La Poterne et la Voûte ne s'ouvrent jamais avec l'ennemi au contact ou à moins de 150 m.",
       "roles": "",
       "message": {
-        "mission": "Fait nouveau : la porte du Roi est enfoncée, et l'ennemi se bat sous sa voûte. Le Guet (2), la milice (1) et vos maçons, qui barricadent la fourche du Pain, y tiennent seuls la rue jusqu'à l'arrivée de la réserve des hommes d'armes. Envoyez-y tout de suite vos Piquiers (1), par l'intérieur de la ville, à la fourche du Pain. Ils doivent tenir la rue derrière la barricade : c'est le verrou de la route de la grande place et du château. Une fois sur place, ils se règlent sur le capitaine des Hommes d'armes, qui commande à la porte du Roi. Le Guet (1) et les arbalétriers (2) gardent la Gadoue close et le mur du fleuve, derrière la barricade déjà dressée.",
-        "limite": "Seuls les piquiers partent. La porte de la Gadoue reste close, et personne ne sort des murs. À la porte du Roi, les piquiers tiennent la rue : ils ne sortent pas par la voûte pour poursuivre.",
-        "imprevu": "Si des barques ou une troupe ennemie se montrent devant la Gadoue avant le départ des piquiers : ils restent, vous tenez, et vous me prévenez. Si la fourche du Pain est déjà perdue quand ils arrivent : ils barrent la rue plus en arrière, devant la grande place, avec ce qui reflue, sans se faire tourner. Si un dragon ennemi passe : à couvert, et on laisse tirer les batteries.",
-        "compte_rendu": "Dites-moi l'heure de départ des piquiers. Puis, dès leur arrivée, ce qu'ils trouvent à la fourche du Pain. Et ce que l'on voit sur la Néra, à chaque alerte."
+        "mission": "Tenir le château, chacun à son poste : Poterne de l'ouest, Courtine sud, Second bout de parapet, Seconde porte, Voûte de la barbacane, mur de l'Escalier du boyau (nuit et jour), Tour du sud-est, Maegor. Le train de bagages de la réserve (6000 rations, des carreaux et des flèches) rentre de la rue de Fer : recevez-le aux Cours, en ouvrant la Voûte de la barbacane quand il s'y présente et qu'aucun ennemi n'est en vue. Les Arbalétriers (1) restent sur la Courtine sud et se refont près du train, carreaux et moral. Gardez l'œil à l'est : 700 marins et des jurés ont quitté le port, peut-être vers le sommet d'Aegon, le quai royal ou la barbacane.",
+        "limite": "La Garde Royale ne quitte jamais Maegor ni le roi. Aucune sortie du château. La Poterne et la Voûte ne s'ouvrent jamais avec l'ennemi au contact ou à moins de 150 m.",
+        "imprevu": "Si les Manteaux d'or que vous voyez Devant la barbacane sont repoussés : ouvrez la Voûte pour les recueillir si l'ennemi n'est pas sur leurs talons, sinon qu'ils se replient vers la porte de Fer. Si l'ennemi paraît en nombre au Pied des échelles ou au sommet d'Aegon : la Garde jurée (2) et les gardes du Second bout tiennent le mur, les scorpions tirent sur ceux qui dressent les échelles. Si nos hommes du coin des Fours refluent vers les Rues de la poterne : ouvrez la Poterne pour eux seulement si aucun ennemi n'est à 150 m. Si un dragon passe : à couvert sous la pierre, les batteries tirent.",
+        "compte_rendu": "À chaque heure : l'heure d'entrée du train, ce que vous voyez à l'est et au port (marins, jurés, Syrax, Caraxès), l'état des Arbalétriers (1), vos pertes."
       },
       "bataille": {
-        "id": "otto-la-garde-de-la-porte-de-la-gadoue",
-        "nom": "La garde de la porte de la Gadoue",
-        "chef": "le capitaine des Piquiers",
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
         "membres": [
           {
-            "id": "gadoue-piques",
-            "nom": "Piquiers (1)"
+            "id": "dj-garde",
+            "nom": "Garde de maison (1)"
           },
           {
-            "id": "gadoue-guet",
-            "nom": "Manteaux d'or (Guet) (1)"
+            "id": "dj-jures-1",
+            "nom": "Garde jurée (1)"
           },
           {
-            "id": "gadoue-arbaletriers",
-            "nom": "Arbalétriers (2)"
+            "id": "dj-jures-2",
+            "nom": "Garde jurée (2)"
+          },
+          {
+            "id": "dj-garde-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "dj-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dj-scorpions-1",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dj-scorpions-2",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "dj-seaux",
+            "nom": "Compagnie du guet et des seaux"
+          },
+          {
+            "id": "dj-macons",
+            "nom": "Maçons et charpentiers (1)"
           }
         ],
-        "detachees": [
-          {
-            "id": "gadoue-macons",
-            "nom": "Maçons et charpentiers (2)"
-          }
-        ]
+        "detachees": []
       },
       "reorganisation": null,
       "transmission": null,
@@ -109,61 +128,180 @@
     {
       "rang": 2,
       "unite": {
-        "id": "vhagar",
-        "nom": "Vhagar",
-        "type": "dragon",
-        "categorie": "dragon",
-        "commandant": "Aemond Targaryen",
+        "id": "res-hommes-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
         "position": {
-          "x": 3310,
-          "y": 2060,
+          "x": 3260,
+          "y": 1010,
           "dans_les_murs": true,
           "secteur": {
-            "id": "rhaenys",
-            "nom": "La colline de Rhaenys"
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
           },
           "repere": {
-            "nom": "La Fosse aux Dragons",
-            "distance_m": 50,
-            "distance_texte": "50 m",
-            "direction": "au nord-est"
+            "nom": "Le coin des Fours",
+            "id": "coin-fours",
+            "distance_m": 74,
+            "distance_texte": "70 m",
+            "direction": "au nord-ouest"
           },
-          "texte": "La colline de Rhaenys — 50 m au nord-est de : La Fosse aux Dragons"
+          "texte": "Le marché aux poissons — 70 m au nord-ouest de : Le coin des Fours"
         }
       },
       "verbe": {
-        "id": "se-poser",
-        "libelle": "Se poser",
-        "libre": false,
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
         "lourd": false
       },
       "lieu": {
-        "x": 3589,
-        "y": 1146,
+        "x": 3302,
+        "y": 949,
         "dans_les_murs": true,
         "secteur": {
-          "id": "donjon-rouge",
-          "nom": "Le Donjon Rouge"
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
         },
         "repere": {
-          "nom": "Le Donjon Rouge",
-          "distance_m": 175,
-          "distance_texte": "200 m",
-          "direction": "au sud-est"
+          "nom": "Le coin des Fours",
+          "id": "coin-fours",
+          "distance_m": 1,
+          "distance_texte": "0 m",
+          "direction": null
         },
-        "texte": "Le Donjon Rouge — La grande cour",
-        "chateau": "grande-cour"
+        "texte": "Le marché aux poissons — Le coin des Fours"
       },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "Ramener Vhagar dans la grande cour du Donjon Rouge, sous les batteries du château et à portée de ma voix. Ainsi, mes ordres lui parviennent sans cavalier, et il peut frapper à l'aube, dès que les deux dragons ennemis se seront posés ou éloignés.",
-      "condition": "Ne pas engager Syrax ni Caraxès : s'ils approchent, rester posé sous la pierre et laisser tirer les scorpions. Si la grande cour est impraticable, se poser dans les cours.",
+      "but": "Tenir la barricade du coin des Fours avec les hommes d'armes (2) devant et les (1) juste derrière : elle ferme au roi la route de la Gadoue et du marché aux poissons. Les Arbalétriers (3) et la Batterie (5), qui sont à côté de vous, n'ont personne pour le corps à corps : couvrez-les, ils tirent pour vous. Le train de bagages quitte la rue de Fer dès maintenant et rentre au château par Devant la barbacane jusqu'aux Cours, où la garnison le reçoit : 700 marins ont disparu du port vers l'est, la rue de Fer n'est plus sûre. La garde de maison (2) reste derrière la porte du Roi, la batterie mobile au couchant.",
+      "condition": "Si plus de huit cents ennemis assaillent la barricade, ou si elle est tournée par le marché aux poissons ou le Crochet : repli en ordre, avec les arbalétriers, sur les Rues de la poterne, sous les scorpions du château. Si des marins ou des jurés paraissent dans la rue de Fer ou au sommet d'Aegon avant que le train soit rentré : il rentre par le plus court sous les murs, et les hommes d'armes (1) le couvrent. Si un dragon brûle la barricade : à couvert sous la pierre, puis reprenez-la.",
       "suite": null,
-      "arret": "",
+      "arret": "Ne descendez ni vers la porte de la Gadoue ni dans les rues du port : on tient la barricade, on n'attaque pas la brèche. Tout repli se fait sur les Rues de la poterne et le château, jamais vers l'ouest de la ville.",
       "roles": "",
-      "bataille": null,
+      "message": {
+        "mission": "Tenir la barricade du coin des Fours avec les hommes d'armes (2) devant et les (1) juste derrière : elle ferme au roi la route de la Gadoue et du marché aux poissons. Les Arbalétriers (3) et la Batterie (5), qui sont à côté de vous, n'ont personne pour le corps à corps : couvrez-les, ils tirent pour vous. Le train de bagages quitte la rue de Fer dès maintenant et rentre au château par Devant la barbacane jusqu'aux Cours, où la garnison le reçoit : 700 marins ont disparu du port vers l'est, la rue de Fer n'est plus sûre. La garde de maison (2) reste derrière la porte du Roi, la batterie mobile au couchant.",
+        "limite": "Ne descendez ni vers la porte de la Gadoue ni dans les rues du port : on tient la barricade, on n'attaque pas la brèche. Tout repli se fait sur les Rues de la poterne et le château, jamais vers l'ouest de la ville.",
+        "imprevu": "Si plus de huit cents ennemis assaillent la barricade, ou si elle est tournée par le marché aux poissons ou le Crochet : repli en ordre, avec les arbalétriers, sur les Rues de la poterne, sous les scorpions du château. Si des marins ou des jurés paraissent dans la rue de Fer ou au sommet d'Aegon avant que le train soit rentré : il rentre par le plus court sous les murs, et les hommes d'armes (1) le couvrent. Si un dragon brûle la barricade : à couvert sous la pierre, puis reprenez-la.",
+        "compte_rendu": "À chaque heure : ce qui bouge à la Gadoue et au port, l'état de la barricade, vos pertes, l'heure où le train est entré au château."
+      },
+      "bataille": {
+        "id": "otto-la-reserve-de-la-rue-de-fer",
+        "nom": "La réserve de la rue de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "res-hommes-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "res-hommes-2",
+            "nom": "Hommes d'armes (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "res-garde",
+            "nom": "Garde de maison (2)"
+          },
+          {
+            "id": "res-scorpions-mobiles",
+            "nom": "Batterie de scorpions mobile"
+          },
+          {
+            "id": "res-train",
+            "nom": "Train de bagages"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "gad-arbaletriers",
+        "nom": "Arbalétriers (3)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3330,
+          "y": 1019,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le coin des Fours",
+            "id": "coin-fours",
+            "distance_m": 75,
+            "distance_texte": "70 m",
+            "direction": "au nord"
+          },
+          "texte": "Le marché aux poissons — 70 m au nord de : Le coin des Fours"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3302,
+        "y": 949,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le coin des Fours",
+          "id": "coin-fours",
+          "distance_m": 1,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le marché aux poissons — Le coin des Fours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Vous n'êtes pas seuls : les hommes d'armes (2), quatre cents, tiennent la barricade du coin des Fours avec vous, et les hommes d'armes (1), quatre cents, sont juste derrière en réserve. Ils sont de la réserve, et leur capitaine a ordre de vous couvrir. Vos arbalétriers tirent depuis la barricade sur tout ce qui descend de la Gadoue. La batterie (5) se met derrière la barricade et garde le ciel contre Syrax et Caraxès, posés au port. Chaque heure que l'ennemi passe à la Gadoue est une heure gagnée pour le roi.",
+      "condition": "Si la barricade est assaillie par plus de huit cents hommes, ou tournée : repli avec les hommes d'armes sur les Rues de la poterne, puis la Poterne de l'ouest. Si les dragons du port s'envolent : la batterie tire sur eux avant tout. Si vos carreaux tombent sous quatre tours : le train sera aux Cours du château ; envoyez-y vos arbalétriers par moitié, à un moment calme.",
+      "suite": null,
+      "arret": "Ne descendez ni vers la porte ni vers le port. La batterie ne reste pas en avant de la barricade dès que l'ennemi bouge vers elle.",
+      "roles": "",
+      "message": {
+        "mission": "Vous n'êtes pas seuls : les hommes d'armes (2), quatre cents, tiennent la barricade du coin des Fours avec vous, et les hommes d'armes (1), quatre cents, sont juste derrière en réserve. Ils sont de la réserve, et leur capitaine a ordre de vous couvrir. Vos arbalétriers tirent depuis la barricade sur tout ce qui descend de la Gadoue. La batterie (5) se met derrière la barricade et garde le ciel contre Syrax et Caraxès, posés au port. Chaque heure que l'ennemi passe à la Gadoue est une heure gagnée pour le roi.",
+        "limite": "Ne descendez ni vers la porte ni vers le port. La batterie ne reste pas en avant de la barricade dès que l'ennemi bouge vers elle.",
+        "imprevu": "Si la barricade est assaillie par plus de huit cents hommes, ou tournée : repli avec les hommes d'armes sur les Rues de la poterne, puis la Poterne de l'ouest. Si les dragons du port s'envolent : la batterie tire sur eux avant tout. Si vos carreaux tombent sous quatre tours : le train sera aux Cours du château ; envoyez-y vos arbalétriers par moitié, à un moment calme.",
+        "compte_rendu": "À chaque heure : l'ennemi à la Gadoue et au port, Syrax et Caraxès, vos carreaux et vos pertes."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-gadoue-muree",
+        "nom": "La garde de la Gadoue murée",
+        "chef": "le capitaine des Arbalétriers",
+        "membres": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (3)"
+          },
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (5)"
+          }
+        ],
+        "detachees": []
+      },
       "reorganisation": null,
       "transmission": null,
       "porte_ordre": null

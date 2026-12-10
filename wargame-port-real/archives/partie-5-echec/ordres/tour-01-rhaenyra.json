@@ -1,0 +1,469 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 1,
+  "phase": "approche",
+  "moment": "Premier jour, l'aube",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T16:42:21.658Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [
+    {
+      "texte": "Rhaenyra Targaryen, reine des Sept Couronnes, à ser Otto Hightower. Mes armées et mes dragons sont devant la ville. Ouvrez les portes avant demain à l'aube : la ville sera épargnée, ses gens et leurs biens respectés, la garnison libre de déposer les armes. La reine douairière Alicent et les enfants de mon père seront gardés avec l'honneur dû à leur sang. Sans réponse, je prendrai la ville."
+    }
+  ],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "fer-hda-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 4600,
+          "y": 2800,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La métairie de la Saline",
+            "id": "metairie-saline",
+            "distance_m": 537,
+            "distance_texte": "550 m",
+            "direction": "au sud"
+          },
+          "texte": "La plaine du nord — 550 m au sud de : La métairie de la Saline"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4650,
+        "y": 2450,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-rosby",
+          "nom": "Le faubourg de Rosby"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 504,
+          "distance_texte": "500 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le faubourg de Rosby — 500 m au nord-est de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Porter la colonne devant la porte de Fer, hors de portée des scorpions du rempart (au moins 450 m), d'ici la fin de ce jour. Y préparer bélier, mantelets et échelles, et faire reconnaître la porte et le rempart du levant de part et d'autre. Je tiens de bonne source que la porte de Fer est faible : c'est elle que nous forcerons. Puis attendre LE SIGNAL : au signal, assaillir la porte de Fer au bélier sous mantelets, arbalétriers faisant baisser la tête au rempart, et tenir la porte ouverte pour la suite. Le but est d'entrer dans la ville entière, sans feu ni pillage.",
+      "condition": "Si l'ennemi sort de la porte contre vous : recevoir la sortie en ordre, la repousser jusqu'au fossé sans la poursuivre sous les murs. Si la porte de Fer s'ouvre ou est abandonnée avant le signal : la saisir aussitôt et me le faire savoir. Si un dragon ennemi paraît : mettre les hommes à couvert (mantelets, maisons des faubourgs), éloigner les trains, ne pas fuir en plaine ; Caraxès vous couvre.",
+      "suite": null,
+      "arret": "Pas d'assaut avant le signal. Aucun feu, aucun pillage, aucune réquisition dans les faubourgs. Les trains restent en arrière, gardés, à plus de 800 m des murs. Les mercenaires ne sont pas placés en tête.",
+      "roles": "",
+      "message": {
+        "mission": "Porter la colonne devant la porte de Fer, hors de portée des scorpions du rempart (au moins 450 m), d'ici la fin de ce jour. Y préparer bélier, mantelets et échelles, et faire reconnaître la porte et le rempart du levant de part et d'autre. Je tiens de bonne source que la porte de Fer est faible : c'est elle que nous forcerons. Puis attendre LE SIGNAL : au signal, assaillir la porte de Fer au bélier sous mantelets, arbalétriers faisant baisser la tête au rempart, et tenir la porte ouverte pour la suite. Le but est d'entrer dans la ville entière, sans feu ni pillage.",
+        "limite": "Pas d'assaut avant le signal. Aucun feu, aucun pillage, aucune réquisition dans les faubourgs. Les trains restent en arrière, gardés, à plus de 800 m des murs. Les mercenaires ne sont pas placés en tête.",
+        "imprevu": "Si l'ennemi sort de la porte contre vous : recevoir la sortie en ordre, la repousser jusqu'au fossé sans la poursuivre sous les murs. Si la porte de Fer s'ouvre ou est abandonnée avant le signal : la saisir aussitôt et me le faire savoir. Si un dragon ennemi paraît : mettre les hommes à couvert (mantelets, maisons des faubourgs), éloigner les trains, ne pas fuir en plaine ; Caraxès vous couvre.",
+        "compte_rendu": "Dès que vous êtes en place : la garnison vue au rempart et à la porte de Fer (combien, quelles armes, où sont les scorpions), l'état de la porte, et l'heure à laquelle vous serez prêts à l'assaut."
+      },
+      "bataille": {
+        "id": "rhaenyra-la-colonne-de-fer",
+        "nom": "La colonne de Fer",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "fer-hda-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "fer-hda-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "fer-merc",
+            "nom": "Mercenaires"
+          },
+          {
+            "id": "fer-arb",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "fer-jures",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "fer-sapeurs",
+            "nom": "Sapeurs"
+          },
+          {
+            "id": "fer-train-1",
+            "nom": "Train de bagages (1)"
+          },
+          {
+            "id": "fer-train-2",
+            "nom": "Train de bagages (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "couchant-chev-1",
+        "nom": "Chevaliers et lances (1)",
+        "type": "chevaliers",
+        "categorie": "cavalerie",
+        "commandant": "",
+        "position": {
+          "x": 200,
+          "y": 1600,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "La futaie de la Crête",
+            "id": "futaie-crete",
+            "distance_m": 677,
+            "distance_texte": "700 m",
+            "direction": "à l'est"
+          },
+          "texte": "La plaine du couchant — 700 m à l'est de : La futaie de la Crête"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 300,
+        "y": 1650,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-couchant",
+          "nom": "La plaine du couchant"
+        },
+        "repere": {
+          "nom": "La ferme des Rosiers",
+          "id": "ferme-rosiers",
+          "distance_m": 757,
+          "distance_texte": "750 m",
+          "direction": "au sud-est"
+        },
+        "texte": "La plaine du couchant — 750 m au sud-est de : La ferme des Rosiers"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Tenir la plaine du couchant et fermer les routes qui sortent de la ville par l'ouest : porte des Dieux et porte du Lion, et au-delà les routes de la Rose (Pas-de-la-Rose), de la Croix-du-Lion et du Vieux-Gué. Les éclaireurs surveillent les deux portes et la rive du fleuve en amont, jour et nuit. Personne ne doit sortir de la ville par l'ouest sans que je le sache : une litière, un convoi, une troupe montée, une barque. Vous servez à empêcher le roi et sa famille de fuir vers l'ouest et le sud.",
+      "condition": "Si une litière, un convoi ou un groupe de cavaliers sort par l'ouest : le poursuivre et l'arrêter, même s'il paraît sans escorte, et le tenir sans faire de mal aux personnes ; m'envoyer un cavalier sur-le-champ. Si une troupe ennemie plus forte sort contre vous : vous replier vers la futaie de la Crête en gardant le contact par les éclaireurs. Si un dragon ennemi paraît au-dessus de vous : se disperser dans les bois et me prévenir.",
+      "suite": null,
+      "arret": "Ne pas s'approcher des murs à moins de 450 m, ne pas assaillir de porte. Ne pas entrer dans la ville. Aucun feu, aucun pillage des fermes et des bourgs.",
+      "roles": "",
+      "message": {
+        "mission": "Tenir la plaine du couchant et fermer les routes qui sortent de la ville par l'ouest : porte des Dieux et porte du Lion, et au-delà les routes de la Rose (Pas-de-la-Rose), de la Croix-du-Lion et du Vieux-Gué. Les éclaireurs surveillent les deux portes et la rive du fleuve en amont, jour et nuit. Personne ne doit sortir de la ville par l'ouest sans que je le sache : une litière, un convoi, une troupe montée, une barque. Vous servez à empêcher le roi et sa famille de fuir vers l'ouest et le sud.",
+        "limite": "Ne pas s'approcher des murs à moins de 450 m, ne pas assaillir de porte. Ne pas entrer dans la ville. Aucun feu, aucun pillage des fermes et des bourgs.",
+        "imprevu": "Si une litière, un convoi ou un groupe de cavaliers sort par l'ouest : le poursuivre et l'arrêter, même s'il paraît sans escorte, et le tenir sans faire de mal aux personnes ; m'envoyer un cavalier sur-le-champ. Si une troupe ennemie plus forte sort contre vous : vous replier vers la futaie de la Crête en gardant le contact par les éclaireurs. Si un dragon ennemi paraît au-dessus de vous : se disperser dans les bois et me prévenir.",
+        "compte_rendu": "Ce soir : ce que vos éclaireurs ont vu aux portes des Dieux et du Lion (garnison, scorpions, portes ouvertes ou fermées, mouvements), puis un rapport à chaque demi-journée, et tout de suite si quelqu'un sort."
+      },
+      "bataille": {
+        "id": "rhaenyra-la-garde-du-couchant",
+        "nom": "La garde du couchant",
+        "chef": "le capitaine des Chevaliers et lances",
+        "membres": [
+          {
+            "id": "couchant-chev-1",
+            "nom": "Chevaliers et lances (1)"
+          },
+          {
+            "id": "couchant-chev-2",
+            "nom": "Chevaliers et lances (2)"
+          },
+          {
+            "id": "couchant-eclaireurs",
+            "nom": "Éclaireurs à cheval"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "reseau-mysaria",
+        "nom": "Les gens de Mysaria",
+        "type": "reseau",
+        "categorie": "agents",
+        "commandant": "Mysaria, le Ver blanc",
+        "position": {
+          "x": 2900,
+          "y": 1000,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "culpucier",
+            "nom": "Le Culpucier"
+          },
+          "repere": {
+            "nom": "La fourche des Meuniers",
+            "id": "fourche-meuniers",
+            "distance_m": 256,
+            "distance_texte": "250 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le Culpucier — 250 m au sud-ouest de : La fourche des Meuniers"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3305,
+        "y": 1229,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 45,
+          "distance_texte": "50 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Le Crochet — Rues de la poterne",
+        "chateau": "rues-poterne"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "Sans se découvrir, vérifier que les rues de la poterne et le passage qui y mène sont toujours libres et ignorés du château ; savoir qui garde la Poterne de l'ouest, où se tiennent le roi, sa famille, Larys Fort et le trésor, et quelles troupes tiennent la porte de Fer.",
+      "condition": "Si les agents se sentent suivis ou voient le Guet fouiller le quartier, se disperser et ne pas approcher le passage.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 3100,
+          "y": 4900,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La Haye-le-Roi",
+            "id": "haye-le-roi",
+            "distance_m": 234,
+            "distance_texte": "250 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "La plaine du nord — 250 m au sud-ouest de : La Haye-le-Roi"
+        }
+      },
+      "verbe": {
+        "id": "couvrir",
+        "libelle": "Couvrir une colonne",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4650,
+        "y": 2700,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La métairie de la Saline",
+          "id": "metairie-saline",
+          "distance_m": 648,
+          "distance_texte": "650 m",
+          "direction": "au sud"
+        },
+        "texte": "La plaine du nord — 650 m au sud de : La métairie de la Saline"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "Couvrir la colonne de Fer pendant sa marche et sur ses positions devant la porte de Fer, pour qu'aucun dragon ennemi ne la brûle ; se tenir hors de portée des scorpions du rempart.",
+      "condition": "Ne pas engager Vhagar seul : s'il paraît, se tenir entre lui et la colonne et attendre Syrax ou Fumée-des-Mers. Aucun feu sur la ville.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "syrax",
+        "nom": "Syrax",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Rhaenyra Targaryen",
+        "position": {
+          "x": 4800,
+          "y": 3400,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "Les Trois-Ormes",
+            "id": "trois-ormes",
+            "distance_m": 342,
+            "distance_texte": "350 m",
+            "direction": "au sud"
+          },
+          "texte": "La plaine du nord — 350 m au sud de : Les Trois-Ormes"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 5350,
+        "y": 250,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "embouchure",
+          "nom": "L'embouchure de la Néra"
+        },
+        "repere": {
+          "nom": "Le quai aux poissons",
+          "distance_m": 799,
+          "distance_texte": "800 m",
+          "direction": "au sud-est"
+        },
+        "texte": "L'embouchure de la Néra — 800 m au sud-est de : Le quai aux poissons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "La reine rejoint la flotte à l'embouchure pour donner de vive voix ses ordres au capitaine des nefs et au débarquement, qu'aucun cavalier ne peut atteindre ; rester hors de portée des scorpions du port.",
+      "condition": "Si des scorpions ou un dragon ennemi menacent au-dessus de l'eau, s'éloigner vers le large et revenir à la plaine du nord.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "septons-1",
+        "nom": "Septons et prêcheurs",
+        "type": "septons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4600,
+          "y": 3400,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-nord",
+            "nom": "La plaine du nord"
+          },
+          "repere": {
+            "nom": "La métairie de la Saline",
+            "id": "metairie-saline",
+            "distance_m": 190,
+            "distance_texte": "200 m",
+            "direction": "au nord-est"
+          },
+          "texte": "La plaine du nord — 200 m au nord-est de : La métairie de la Saline"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4600,
+        "y": 3400,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "plaine-nord",
+          "nom": "La plaine du nord"
+        },
+        "repere": {
+          "nom": "La métairie de la Saline",
+          "id": "metairie-saline",
+          "distance_m": 190,
+          "distance_texte": "200 m",
+          "direction": "au nord-est"
+        },
+        "texte": "La plaine du nord — 200 m au nord-est de : La métairie de la Saline"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès le début du tour",
+      "but": "Rester au camp, à l'abri, jusqu'à ce qu'un quartier de la ville soit à nous ; ils y prêcheront alors pour la reine.",
+      "condition": "Si le camp est menacé, suivre les trains en arrière.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

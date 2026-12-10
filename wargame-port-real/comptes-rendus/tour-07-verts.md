@@ -1,7 +1,9 @@
-# Tour 07 — aux Verts (sixième heure de la nuit, premier jour)
+Deuxième jour, cinquième heure.
 
-**Votre ordre à Vhagar n'est pas parti** : vous n'aviez plus un cavalier sous la main pour le porter à la Fosse aux Dragons. Vhagar et le prince Aemond y sont toujours posés.
+De la courtine sud, on voit nos arbalétriers, repliés à l'est de la porte de la Gadoue, tirer sur l'ennemi qui tient le parapet ouest ; il plie mais reste sur le mur.
 
-**Les gens de lord Larys** ont couru le quartier de la Vieille Porte avec leurs rumeurs. On les a écoutés sans les croire : la colère n'est pas retombée.
+En fin d'heure, des hommes d'armes ennemis passent la brèche de la Gadoue, que personne ne gardait. Ils sont dans la ville, à l'entrée de la place des Entrepôts.
 
-Vos lettres pour la réserve et pour la porte de la Gadoue sont en route. Du Donjon Rouge, dans la nuit, vous ne voyez rien des portes de l'ouest : ce qui s'y passe ne vous viendra que par vos cavaliers.
+Au nord-ouest, le bruit du combat ne cesse pas à la Vieille Porte.
+
+Les cloches sonnent toujours. La garnison du château a repris ses postes ; la Garde Royale est à Maegor avec le roi.

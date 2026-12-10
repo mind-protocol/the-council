@@ -1,43 +1,39 @@
 ## Le tour 09 joué par événements — 1 h
 
-LE TEMPS S'EST ARRÊTÉ (3) — à toi de répondre, dans l'ordre :
-  ✘ 0 h 00 — dragon (rencontre) : Syrax : Couvrir une colonne — Syrax
-  ✘ 0 h 00 — dragon (rencontre) : Caraxès : Couvrir une colonne — Caraxès
-  ✘ 0 h 00 — combat (combat hors ordinaire) : Hommes d'armes : Contre-attaquer — ordre d'assaut (contre-attaquer), ennemi en état — Hommes d'armes, Coupe-jarrets (2)
+LE TEMPS S'EST ARRÊTÉ (0) — à toi de répondre, dans l'ordre :
+  (jamais)
 
-QUESTIONS QUI N'ARRÊTENT PAS LE TEMPS (1) — seules leurs troupes attendent :
-  ? 0 h 25 — declenchement : Vhagar porte le feu sur ce quartier dès la minute 25, et l'ordre de Trébuchet parle des dragons (« Si Vhagar revient sur la porte, HdA 1 se mettent à couvert sous la voûte et dans les maisons du passage plutôt que de refluer en rase campagne ; ») : la clause joue-t-elle (repli, mise à couvert) ? Elle ne joue qu'APRÈS cette passe : les pertes de ce feu-ci sont subies d'abord — Trébuchet
+QUESTIONS QUI N'ARRÊTENT PAS LE TEMPS (0) — seules leurs troupes attendent :
+  (aucune)
 
-RÉGLÉ PAR L'HORLOGE (4) — c'est fait dans la vérité, ne le refais pas :
-  ✔ 0 h 25 — dragon
-  ✔ 0 h 27 — tir : Manteaux d'or (Guet) (2) sur Hommes d'armes (1)
-  ✔ 0 h 27 — tir : Milice urbaine (1) sur Hommes d'armes (1)
-  ✔ 0 h 27 — combat
+RÉGLÉ PAR L'HORLOGE (0) — c'est fait dans la vérité, ne le refais pas :
+  (rien)
 
-MARCHES FAITES (3) :
-  → 0 h 25 — Éclaireurs à cheval (1) : faubourg-rosby → plaine-nord
-  → 0 h 25 — Éclaireurs à cheval (2) : faubourg-rosby → plaine-nord
-  → 0 h 25 — Septons et prêcheurs (3) : baraques-gue → porte-roi
+MARCHES FAITES (9) :
+  → 0 h 24 — Septons et prêcheurs (1) : faubourg-royal → abords-vieille-porte
+  → 0 h 45 — Hommes d'armes (3) : porte-gadoue → port
+  → 0 h 59 — Marins armés (2) : port → porte-gadoue
+  → 0 h 16 — Arbalétriers : port → porte-gadoue
+  → 0 h 51 — Coupe-jarrets (1) : port → porte-gadoue
+  → 0 h 51 — Coupe-jarrets (2) : port → porte-gadoue
+  → 0 h 39 — Train de bagages (2) : faubourg-royal → abords-vieille-porte
+  → 0 h 29 — Garde jurée (2) : marche-poissons → donjon-rouge
+  → 0 h 09 — Milice urbaine (2) : porte-dieux → rempart-couchant
 
-ENCORE EN MARCHE (0) — l'horloge poursuivra sans ordre nouveau :
+ENCORE EN MARCHE (3) — l'horloge poursuivra sans ordre nouveau :
+  … Sapeurs (1) : vers La porte de la Gadoue — La place des Entrepôts, parvenue à port
+  … Piquiers : vers La Vieille Porte — 60 m au sud de : La Vieille Porte, parvenue à abords-vieille-porte
+  … Milice urbaine (2) : vers La Vieille Porte — Le carrefour des Tavernes-Basses, parvenue à rempart-couchant
 
-TENUES POSÉES PAR L'HORLOGE — c'est fait dans la vérité, ne le refais pas : 7 troupe(s) placée(s) au point de leur ordre, 5 posture(s) écrite(s), 1 bataille(s) rangée(s), 2 troupe(s) postée(s) à un lieu du château.
+TENUES POSÉES PAR L'HORLOGE — c'est fait dans la vérité, ne le refais pas : 14 troupe(s) placée(s) au point de leur ordre, 9 posture(s) écrite(s), 0 bataille(s) rangée(s), 3 troupe(s) postée(s) à un lieu du château.
 
-ORDRES QUE L'HORLOGE N'A PAS EXÉCUTÉS — à toi (17) :
-  ✋ Hommes d'armes (1) : ordre non exécuté par l'horloge (Assaillir une porte) : verbe que le suivi ne sait pas poser
-  ✋ Levées (2) : ordre non exécuté par l'horloge (Assaillir une porte) : verbe que le suivi ne sait pas poser
-  ✋ Archers (2) : ordre non exécuté par l'horloge (Assaillir une porte) : verbe que le suivi ne sait pas poser
-  ✋ Archers (1) : ordre non exécuté par l'horloge (Assaillir une porte) : verbe que le suivi ne sait pas poser
-  ✋ Hommes d'armes (3) : ordre non exécuté par l'horloge (Assaillir une porte) : verbe que le suivi ne sait pas poser
-  ✋ Trébuchet : ordre non exécuté par l'horloge (Assaillir une porte) : verbe que le suivi ne sait pas poser
-  ✋ Train de bagages : ordre non exécuté par l'horloge (Assaillir une porte) : verbe que le suivi ne sait pas poser
-  ✋ Levées (1) : ordre non exécuté par l'horloge (Assaillir une porte) : verbe que le suivi ne sait pas poser
-  ✋ Septons et prêcheurs (3) : ordre non exécuté par l'horloge (Assaillir une porte) : verbe que le suivi ne sait pas poser
-  ✋ Maçons et charpentiers (2) : ordre non exécuté par l'horloge (Barricader une rue) : verbe que le suivi ne sait pas poser
-  ✋ Maçons et charpentiers (3) : ordre non exécuté par l'horloge (Barricader une rue) : verbe que le suivi ne sait pas poser
-  ✋ Milice urbaine (1) : ordre non exécuté par l'horloge (Tirer sur une troupe) : verbe que le suivi ne sait pas poser
-  ✋ Maçons et charpentiers (1) : ordre non exécuté par l'horloge (Barricader une rue) : verbe que le suivi ne sait pas poser
-  ✋ Batterie de scorpions (1) : ordre non exécuté par l'horloge (Déplacer les engins) : cette troupe ne marche pas de quartier en quartier
-  ✋ Compagnie du guet et des seaux : grain distribué : refusé — ce camp ne tient pas ce quartier seul : l'ennemi y est, ou il est à l'autre
-  ✋ Batterie de scorpions mobile : ordre non exécuté par l'horloge (Tirer sur une colonne) : verbe que le suivi ne sait pas poser
-  ✋ Hommes d'armes : ordre non exécuté par l'horloge (Contre-attaquer) : verbe que le suivi ne sait pas poser
+ORDRES QUE L'HORLOGE N'A PAS EXÉCUTÉS — à toi (6) :
+  ✋ Nef amirale : ordre « Bloquer la rade » (Le port et ses hangars — 150 m au nord-est de : Le mole au grain) : l'horloge ne déplace pas un navire — fais-le toi-même
+  ✋ Galères de guerre : ordre « Bloquer la rade » (Le port et ses hangars — 150 m au nord-est de : Le mole au grain) : l'horloge ne déplace pas un navire — fais-le toi-même
+  ✋ Cogues de transport : ordre « Bloquer la rade » (Le port et ses hangars — 150 m au nord-est de : Le mole au grain) : l'horloge ne déplace pas un navire — fais-le toi-même
+  ✋ Chalands de débarquement : ordre « Bloquer la rade » (Le port et ses hangars — 150 m au nord-est de : Le mole au grain) : l'horloge ne déplace pas un navire — fais-le toi-même
+  ✋ Barques de reconnaissance : ordre « Surveiller le fleuve » (La Néra en amont — 60 m au nord de : Les cales du chantier) : l'horloge ne déplace pas un navire — fais-le toi-même
+  ✋ Batterie de scorpions (5) : ordre non exécuté par l'horloge (Tirer sur une colonne) : verbe que le suivi ne sait pas poser
+
+GESTES POUR LE PEUPLE FAITS PAR L'HORLOGE (1) — c'est fait dans la vérité (rations données, colère changée, moral testé) ; ne le refais pas, dis-le au camp qui l'a ordonné, et à l'autre s'il voit le quartier :
+  🍞 Marins armés (2) à porte-gadoue : 300 rations distribuées par les noirs ; colère du quartier 6 → 5 contre les noirs

@@ -25,7 +25,8 @@ const lireOuNul = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); 
 
 // escalade_mod : le malus de l assaillant à l échelle ; escalade_front : hommes engagés par troupe à échelles ; dresser_min : minutes
 // pour dresser les échelles avant la mêlée ; echelles_perdues : un assaut repoussé laisse ses échelles au pied du mur
-export const REGLAGES = { actif: true, rayon_m: 30, tour_m: 40, escalade_mod: -3, escalade_front: 100, dresser_min: 30, echelles_perdues: true };
+// exposes_max : sur un rempart, une troupe est en file sur le chemin de ronde — un tir n'en prend que ce nombre d'hommes au plus
+export const REGLAGES = { actif: true, rayon_m: 30, tour_m: 40, escalade_mod: -3, escalade_front: 100, dresser_min: 30, echelles_perdues: true, exposes_max: 200 };
 export const GENRES_DE_MUR = ['mur', 'tour', 'porte'];
 const FAMILLES = ['troupes', 'defenses', 'engins', 'soutiens'];      // ce qui peut tenir un mur
 const HORS = /déroute|rendu|détruit|abattu/;
@@ -54,6 +55,36 @@ const planDuChateau = () => { if (_plan === undefined) _plan = lireOuNul(path.jo
 const auSegment = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)) : 0; return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
 /** La distance d'un point au tracé du mur (anneau fermé), en mètres. */
 export function distanceAuMur(x, y, anneau) { let d = Infinity; for (let i = 0; i < anneau.length; i++) d = Math.min(d, auSegment(x, y, anneau[i], anneau[(i + 1) % anneau.length])); return d; }
+/**
+ * Le pied du mur au plus près d'un point : { mur: [x, y] (sur le tracé), dehors: [x, y] (à `recul` m, hors la ville),
+ * dedans: [x, y] (à 10 m, côté ville), ecart (m du point donné au tracé) }. Sert à l'escalade d'un pan de mur.
+ */
+export function piedDuMur(x, y, { mur = murDeLaVille(), recul = 25 } = {}) {
+  if (!mur || !Number.isFinite(x) || !Number.isFinite(y)) return null;
+  const A = mur.anneau; let mieux = null;
+  for (let i = 0; i < A.length; i++) {
+    const a = A[i], b = A[(i + 1) % A.length], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
+    const t = l2 ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)) : 0, mx = a[0] + t * dx, my = a[1] + t * dy, d = Math.hypot(x - mx, y - my);
+    if (!mieux || d < mieux.d) mieux = { d, mx, my, nx: l2 ? -dy / Math.sqrt(l2) : 0, ny: l2 ? dx / Math.sqrt(l2) : 0 };
+  }
+  let { mx, my, nx, ny } = mieux;
+  if (dansLesMurs(mx + nx * 15, my + ny * 15, A)) { nx = -nx; ny = -ny; }      // la normale doit sortir de la ville
+  const r = (v) => Math.round(v);
+  return { mur: [r(mx), r(my)], dehors: [r(mx + nx * recul), r(my + ny * recul)], dedans: [r(mx - nx * 10), r(my - ny * 10)], ecart: Math.round(mieux.d) };
+}
+/**
+ * LE BÉLIER ET LA SAPE À LA MÊME PORTE, DANS LA MÊME HEURE : on ne retient que le meilleur des deux dés. `P` : la porte
+ * (etat/verite.json → portes) ; `cle` : le tour et l'heure (« 4|h2 ») ; `moyen` : 'belier' ou 'sape' ; `n` : ce que ce coup
+ * retirerait seul. Rend ce qu'il retire vraiment : n, moins ce que l'autre moyen a déjà retiré dans l'heure (jamais négatif).
+ * Les autres moyens (haches, dragon, trébuchet) ne sont pas concernés.
+ */
+export function coupRetenu(P, cle, moyen, n) {
+  if (!P || (moyen !== 'belier' && moyen !== 'sape')) return n;
+  if (P.coups_heure?.cle !== cle) P.coups_heure = { cle };
+  const autre = Number(P.coups_heure[moyen === 'belier' ? 'sape' : 'belier']) || 0;
+  P.coups_heure[moyen] = Math.max(Number(P.coups_heure[moyen]) || 0, n);
+  return Math.max(0, n - autre);
+}
 /** Le point est-il du côté de la ville ? */
 export function dansLesMurs(x, y, anneau) {
   let dedans = false;

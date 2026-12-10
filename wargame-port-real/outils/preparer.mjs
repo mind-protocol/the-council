@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { RACINE, arguments_, nombre, charger, fiche, voisins, secteurCarte, lireOuNul, ecrire } from './moteur.mjs';
-import { courrierDuTour, sortDeLOrdre } from './cavaliers.mjs';
+import { courrierDuTour, sortDeLOrdre, consignerPassages, textePassage } from './cavaliers.mjs';
 import { lieutenantsEffectifs } from './sieges.mjs';
 import { blocDossier } from './rapports.mjs';
 import { creerTerrain } from '../page/geo.js';
@@ -135,7 +135,7 @@ dire('');
 dire('_Pour le MJ seul : ce dossier contient les ordres des deux camps. Il ne décide rien._');
 // Le commandement par cavaliers : quels ordres du souverain passent à la voix, partent à cheval, ou ne partent pas.
 const COURRIER = tour === j.tour ? courrierDuTour(j.verite, { partie: j.partie, echelle: lireOuNul('echelles/ville.json') || {}, carte: j.carte, batailles: lireOuNul('etat/batailles.json'), feuille: (s) => lireOuNul(`ordres/tour-${deux}-${s}.json`), dureeMin: DUREE }, tour) : {};
-if (Object.keys(COURRIER).length) ecrire('etat/verite.json', j.verite);
+if (Object.keys(COURRIER).length) { try { consignerPassages(RACINE, j.verite, tour); } catch { /* le journal attendra */ } ecrire('etat/verite.json', j.verite); }
 const arrivees = {}; // secteur → [{pion, camp, par}]
 const bouge = new Set();
 let feuilles = 0;
@@ -156,9 +156,10 @@ for (const siege of Object.keys(sieges)) {
     const dest = o.lieu?.secteur?.id || o.ou?.secteur || null;
     dire(''); dire(`### Ordre ${i + 1} — ${ids.join(', ') || '?'} : ${o.verbe?.libelle || o.verbe?.id || o.quoi || '?'}${dest ? ' → ' + dest : ''}${o.lieu?.x != null && o.lieu?.y != null ? ` (point de l'ordre : x ${Math.round(o.lieu.x)}, y ${Math.round(o.lieu.y)})` : ''}`);
     { const sort = sortDeLOrdre(COURRIER, j.partie, siege, i + 1);
-      if (sort?.moyen === 'voix') dire("- **À LA VOIX** : la cible est dans le secteur du souverain, l'ordre vaut tout de suite.");
-      else if (sort?.moyen === 'cavalier' && sort.arrive <= tour) dire(`- **PAR CAVALIER** (${sort.minutes} min, par ${sort.par.join(' → ') || 'le même quartier'}) : il arrive dans le tour ; l'ordre vaut ce tour, reçu en cours de tour. S'il traverse l'ennemi, juge s'il est pris : \`node outils/cavaliers.mjs perdu ${sort.course}\`.`);
-      else if (sort?.moyen === 'cavalier') dire(`- **PARTI À CHEVAL, PAS ENCORE ARRIVÉ** (${sort.minutes} min, par ${sort.par.join(' → ')}) : il arrivera au tour ${sort.arrive}. **CET ORDRE N'EXISTE PAS ENCORE pour sa cible : ne l'applique pas ce tour.** S'il est pris en route : \`node outils/cavaliers.mjs perdu ${sort.course}\`.`);
+      if (sort?.moyen === 'cavalier' && sort.passage && !sort.passage.passe) dire(`- **CAVALIER PRIS OU TUÉ EN ROUTE** (${sort.minutes} min, par ${sort.par.join(' → ') || 'le même quartier'}) — ${textePassage(sort.passage)}. **CET ORDRE N'ARRIVE PAS : ne l'applique pas.** Son camp le croit en route : ne le lui dis pas. Dis à l'autre camp, s'il y a de quoi, qu'on a pris ou abattu un cavalier (et ce qu'il portait, si le pli a pu être lu). Déjà noté perdu (\`${sort.course}\`).`);
+      else if (sort?.moyen === 'voix') dire("- **À LA VOIX** : la cible est à portée de voix du souverain (150 m), l'ordre vaut tout de suite.");
+      else if (sort?.moyen === 'cavalier' && sort.arrive <= tour) dire(`- **PAR CAVALIER** (${sort.minutes} min, par ${sort.par.join(' → ') || 'le même quartier'}) : il arrive dans le tour ; l'ordre vaut ce tour, reçu en cours de tour. ${sort.passage ? `Il a croisé l'ennemi et il est passé — ${textePassage(sort.passage)}.` : "Sa route ne croise aucun ennemi connu du moteur : pas de jet."} Si quelque chose que le moteur ne voit pas l'arrête (une embuscade décidée ce tour) : \`node outils/cavaliers.mjs perdu ${sort.course}\`.`);
+      else if (sort?.moyen === 'cavalier') dire(`- **PARTI À CHEVAL, PAS ENCORE ARRIVÉ** (${sort.minutes} min, par ${sort.par.join(' → ')}) : il arrivera au tour ${sort.arrive}. **CET ORDRE N'EXISTE PAS ENCORE pour sa cible : ne l'applique pas ce tour.** ${sort.passage ? `Il a croisé l'ennemi et il est passé — ${textePassage(sort.passage)}.` : "Sa route ne croise aucun ennemi connu du moteur : pas de jet."} S'il est pris plus loin par ce que le moteur ne voit pas : \`node outils/cavaliers.mjs perdu ${sort.course}\`.`);
       else if (sort?.moyen === 'aucun') dire(`- **N'EST PAS PARTI** : ${sort.note}. Ne l'applique pas ; dis-le au souverain dans son compte rendu.`);
       else if (sort) dire(`- **${sort.moyen.toUpperCase()}** : ${sort.note || ''}`);
       if (sort?.moyen === 'cavalier' && sort.note) dire(`- **${sort.note}.**`); }
@@ -202,7 +203,7 @@ for (const siege of Object.keys(sieges)) {
       if (ici && p.secteur) {
         const n = sauts(ici, p.secteur);
         const mer = secteurCarte(j, p.secteur)?.nature === 'eau' || secteurCarte(j, ici)?.nature === 'eau';
-        dire(`  - commandement : ${n === 0 ? 'immédiat (même secteur)' : n === 1 ? 'ce tour, à mi-tour (secteur voisin)' : `au tour suivant (${n} secteurs)`}${n > 1 && mer ? ' — par mer : 6+ sur 2d6, sinon perdu' : ''}${fp.famille === 'dragons' && n > 0 ? ' ; ou porté par un dragon (son action légère)' : ''}`);
+        dire(`  - commandement : ${n === 0 ? 'immédiat (même secteur)' : n === 1 ? 'ce tour, à mi-tour (secteur voisin)' : `au tour suivant (${n} secteurs)`}${n > 1 && mer && !COURRIER[p.camp] ? ' — par mer : 6+ sur 2d6, sinon perdu' : ''}${fp.famille === 'dragons' && n > 0 ? ' ; ou porté par un dragon (son action légère)' : ''}`);
       }
       // trajet
       if (dest && secteurCarte(j, dest) && p.secteur && dest !== p.secteur) {

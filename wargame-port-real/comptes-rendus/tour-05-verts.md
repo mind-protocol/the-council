@@ -1,9 +1,11 @@
-# Tour 05 — aux Verts (quatrième heure de la nuit, premier jour)
+Deuxième jour, troisième heure.
 
-**Lord Larys** a fait parler ses gens de la ville : les coupe-jarrets ne sont pas passés par-dessous. À la première heure de la nuit, ils ont dressé des échelles contre le rempart vide, près de la Vieille Porte, et ils ont ouvert la porte de l'intérieur. On n'a trouvé aucun autre passage sous le château.
+De la courtine sud, on a vu Caraxès refaire une passe basse, sans feu, au-dessus du mur de la Gadoue, puis retourner se poser au port.
 
-**L'escorte** de la Garde Royale s'est rendue jusqu'à la porte de la Gadoue, mais elle n'était pas encore prête à emmener les enfants. Elle est revenue à Maegor, où elle se tient prête pour le prochain essai.
+La porte de la Gadoue est tombée. Toute l'heure, l'ennemi a battu et sapé la maçonnerie sous ses mantelets. Nos arbalétriers en ont abattu plusieurs au pied de la porte, mais à la fin de l'heure la maçonnerie s'est effondrée : il y a une brèche. On sait désormais que cette porte était plus faible qu'elle ne paraissait.
 
-**Au château**, la batterie est montée sur la Tour du sud-est.
+Vers la fin de l'heure aussi, deux troupes d'hommes d'armes ennemis ont escaladé le mur du fleuve, à quelque cinq cents pas à l'ouest de la Gadoue, là où personne ne le tenait. Elles sont sur le rempart.
 
-Tous vos ordres sont partis : vos cavaliers sont en route vers la réserve et vers la porte des Dragons, et vous n'en avez plus un seul sous la main.
+Les cloches du château ont sonné l'alarme.
+
+Cent arbalétriers du château sont sur le mur de la Gadoue, à l'ouest de la porte. Les maçons ont commencé la barricade du coin des Fours, mais elle n'est pas finie. Orwyle a lâché un troisième corbeau, qui reste sans réponse.

@@ -1,0 +1,622 @@
+{
+  "tour": 12,
+  "heures": 1,
+  "moment": {
+    "jour": 3,
+    "heure": 19,
+    "heures": 1
+  },
+  "cav": {
+    "voix": 6,
+    "ce_tour": 7,
+    "plus_tard": 0,
+    "pas": 0,
+    "arrives": 0,
+    "recentres": 1
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "personne",
+      "par": "arbitre",
+      "secteurs": [
+        "donjon-rouge",
+        "rive-sud"
+      ],
+      "pions": [
+        "p-aegon",
+        "p-helaena",
+        "p-alicent"
+      ],
+      "motifs": [
+        "Aegon II Targaryen : fuir",
+        "Helaena Targaryen : fuir",
+        "Alicent Hightower : fuir"
+      ],
+      "asynchrone": true,
+      "verbe": "fuir",
+      "libre": false,
+      "famille": "personnes",
+      "bouge": true,
+      "ennemi_ici": false,
+      "vise": false,
+      "camp": "verts",
+      "chemin": "aucun chemin à pied vers le lieu de la fuite : il faut une barque"
+    },
+    {
+      "minute": 0,
+      "type": "navire",
+      "par": "moteur",
+      "secteurs": [
+        "port"
+      ],
+      "pions": [
+        "flotte-escadre"
+      ],
+      "motifs": [
+        "Escadre de nefs de guerre : Débarquer"
+      ]
+    },
+    {
+      "minute": 20,
+      "type": "dragon",
+      "par": "moteur",
+      "secteurs": [
+        "crochet"
+      ],
+      "pions": [
+        "caraxes"
+      ],
+      "motifs": [
+        "Caraxès : intimider"
+      ],
+      "dragon": "caraxes",
+      "verbe": "intimider",
+      "cible": null,
+      "vise": "crochet",
+      "attend": true
+    }
+  ],
+  "faces": [
+    {
+      "minute": 0,
+      "pion": "fer-sapeurs",
+      "secteur": "rue-fer",
+      "avec": [
+        "fer-hommes-d-armes",
+        "fer-arbaletriers",
+        "res-hommes-d-armes",
+        "res-chasseurs"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "port-hda",
+      "secteur": "rue-fer",
+      "avec": [
+        "fer-hommes-d-armes",
+        "fer-arbaletriers",
+        "res-hommes-d-armes",
+        "res-chasseurs"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "port-marins-2",
+      "secteur": "rue-fer",
+      "avec": [
+        "fer-hommes-d-armes",
+        "fer-arbaletriers",
+        "res-hommes-d-armes",
+        "res-chasseurs"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "port-arb",
+      "secteur": "rue-fer",
+      "avec": [
+        "fer-hommes-d-armes",
+        "fer-arbaletriers",
+        "res-hommes-d-armes",
+        "res-chasseurs"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "port-coupe",
+      "secteur": "crochet",
+      "avec": [
+        "dr-macons",
+        "gad-piquiers"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "fer-hommes-d-armes",
+      "secteur": "rue-fer",
+      "avec": [
+        "fer-hda-2",
+        "fer-arb",
+        "fer-jures",
+        "fer-sapeurs",
+        "port-hda",
+        "port-marins-2",
+        "port-arb"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "fer-arbaletriers",
+      "secteur": "rue-fer",
+      "avec": [
+        "fer-hda-2",
+        "fer-arb",
+        "fer-jures",
+        "fer-sapeurs",
+        "port-hda",
+        "port-marins-2",
+        "port-arb"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "gad-piquiers",
+      "secteur": "crochet",
+      "avec": [
+        "port-coupe"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "res-hommes-d-armes",
+      "secteur": "rue-fer",
+      "avec": [
+        "fer-hda-2",
+        "fer-arb",
+        "fer-jures",
+        "fer-sapeurs",
+        "port-hda",
+        "port-marins-2",
+        "port-arb"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "res-chasseurs",
+      "secteur": "rue-fer",
+      "avec": [
+        "fer-hda-2",
+        "fer-arb",
+        "fer-jures",
+        "fer-sapeurs",
+        "port-hda",
+        "port-marins-2",
+        "port-arb"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "fer-hda-2",
+      "secteur": "rue-fer",
+      "avec": [
+        "fer-hommes-d-armes",
+        "fer-arbaletriers",
+        "res-hommes-d-armes",
+        "res-chasseurs"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "fer-arb",
+      "secteur": "rue-fer",
+      "avec": [
+        "fer-hommes-d-armes",
+        "fer-arbaletriers",
+        "res-hommes-d-armes",
+        "res-chasseurs"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "fer-jures",
+      "secteur": "rue-fer",
+      "avec": [
+        "fer-hommes-d-armes",
+        "fer-arbaletriers",
+        "res-hommes-d-armes",
+        "res-chasseurs"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "dr-macons",
+      "secteur": "crochet",
+      "avec": [
+        "port-coupe"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 29,
+      "pion": "fer-merc",
+      "secteur": "rue-fer",
+      "avec": [
+        "fer-hommes-d-armes",
+        "fer-arbaletriers",
+        "res-hommes-d-armes",
+        "res-chasseurs"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 48,
+      "pion": "fer-train-1",
+      "secteur": "rue-fer",
+      "avec": [
+        "fer-hommes-d-armes",
+        "fer-arbaletriers",
+        "res-hommes-d-armes",
+        "res-chasseurs"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    }
+  ],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fer-hda-1",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fer-train-2",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "flotte-escadre",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "port-coupe",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fer-macons",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "drg-macons",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "dr-garde-juree",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "dr-arbaletriers",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "res-chasseurs",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "attend : à l'heure où nos hommes d'armes chargent",
+      "pion": "caraxes",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "attend : dès que la barque peut repasser",
+      "pion": "p-aegon",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "attend : dès que la barque peut repasser",
+      "pion": "p-helaena",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "attend : avec le roi",
+      "pion": "p-alicent",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "personne : rester, loin de tout ennemi",
+      "pion": "p-otto",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "flotte-galeres",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "flotte-scorpions",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "refus : la troupe est en déroute, elle n'obéit pas",
+      "pion": "fer-macons",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « La rue de Fer, au nord du Puits-de-Fer » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "arrive",
+      "pion": "fer-sapeurs",
+      "secteur": "rue-fer",
+      "de": "porte-fer",
+      "contact": true
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fer-sapeurs",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-hda-1",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-train-2",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "couchant-chev-1",
+      "secteur": "plaine-couchant"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "couchant-chev-2",
+      "secteur": "plaine-couchant"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "port-hda",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "port-marins-2",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "port-arb",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "arrive",
+      "pion": "port-coupe",
+      "secteur": "crochet",
+      "de": "rue-fer",
+      "contact": true
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "port-coupe",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fer-hommes-d-armes",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fer-arbaletriers",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "gad-piquiers",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "drg-manteaux",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "drg-arbaletriers",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "drg-scorpions",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "drg-macons",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dr-garde-maison",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dr-garde-royale",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dr-scorpions-b",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dr-train",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dr-garde-juree",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dr-arbaletriers",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "res-hommes-d-armes",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "res-chasseurs",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fer-hda-2",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fer-arb",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fer-jures",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "dr-macons",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 22,
+      "quoi": "passe",
+      "pion": "port-marins-1",
+      "secteur": "quai-royal",
+      "de": "port"
+    },
+    {
+      "minute": 29,
+      "quoi": "arrive",
+      "pion": "fer-merc",
+      "secteur": "rue-fer",
+      "de": "porte-fer",
+      "contact": true
+    },
+    {
+      "minute": 29,
+      "quoi": "face à face",
+      "pion": "fer-merc",
+      "secteur": "rue-fer"
+    },
+    {
+      "minute": 38,
+      "quoi": "passe",
+      "pion": "port-marins-1",
+      "secteur": "faubourg-rosby",
+      "de": "quai-royal"
+    },
+    {
+      "minute": 44,
+      "quoi": "arrive",
+      "pion": "septons-1",
+      "secteur": "rue-fer",
+      "de": "porte-fer"
+    },
+    {
+      "minute": 48,
+      "quoi": "arrive",
+      "pion": "fer-train-1",
+      "secteur": "rue-fer",
+      "de": "porte-fer",
+      "contact": true
+    },
+    {
+      "minute": 48,
+      "quoi": "face à face",
+      "pion": "fer-train-1",
+      "secteur": "rue-fer"
+    }
+  ],
+  "part_validee": 0.9491525423728814
+}

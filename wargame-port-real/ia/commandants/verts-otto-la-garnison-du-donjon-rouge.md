@@ -1,22 +1,23 @@
-# Carnet — capitaine de la garnison du Donjon Rouge (Verts)
+# Carnet — Ser Rickard Thorne, garnison du Donjon Rouge (verts)
 
-## Mon plan (tour 13)
-- La mission vient d'Otto, ordre du t12 (accalmie de 6 h) : murer le boyau d'abord, puis la Seconde porte. GM1 garnit le Premier bout et la Tour du sud-est, sans vider la Voûte ni la Herse. GR2 tient la Poterne et l'Escalier du boyau, et la jurée la Porte ferrée. GR1 reste dans Maegor. La batterie guette le ciel depuis la Tour côté barbacane.
-- Au t13, quatre ordres directs : maçons `barricader` au boyau, puis la Seconde porte (en suite) ; GR2 `tenir` à la poterne (20 à la poterne, 10 à l'escalier du boyau) ; GM1 `tenir-rempart` à la voûte (100 voûte/herse, 50 premier-bout, 50 tour-sud-est) ; GM2 `tenir-rempart` au mur-nord, avec 40 détachés à Ses caves et à l'Escalier des caves.
-- Limites : personne ne sort ; aucun mur côté ville ne reste vide ; on ne dégarnit ni Maegor ni la Porte ferrée.
-- Ce qui me ferait changer : l'ennemi dans une cave ou à la poterne (GM2 descend), un dragon (tous à couvert, la batterie tire, GR1 descend le roi dans les caves de Maegor), la réserve de la ville qui reflue (ouvrir la Seconde porte).
+## Tour 53 (jour 5, 1re heure ; nuit au tour 60)
+**LEÇONS CAPITALES** :
+- Pas d'ordre de bataille. Ordres directs seulement. Ne pas donner d'ordre à dj-garde (4 postes de 50, qui se défont).
+- UN ORDRE PORTE TOUTE LA TROUPE : ne jamais compter sur un partage.
+- Verbes de « defense » : SEULEMENT pour les batteries de scorpions. Arbalétriers = verbes de colonne (tirer-colonne, tenir-rempart, couvrir).
+- VÉRIFIER `fleches` AVANT TOUT ORDRE DE TIR. Une batterie vide se refait en 2 h aux Cours, près du train (12 traits).
+- Limite d'ordres en assaut : 4.
+- Lieux : Cours 3589,1259 ; Tour du sud-est 3673,1130 ; Courtine sud 3523,1067 ; Voûte 3734,1241 ; Escalier du boyau 3393,1276 ; Poterne 3379,1230 ; passage dérobé 3459,1201 ; Maegor 3456,1147 ; Seconde porte 3587,1194.
+- Arbalètes : portée 150 m ; scorpions : 350 m.
 
-## L'ennemi
-- Voleur-de-Moutons au-dessus de l'escadre, dans la baie (~6560, 860), vu au t12 : probable.
-- 10 nefs en panne à (4972, 1152), près du quai royal : probable. Un débarquement est possible.
-- Otto pense que le coup de main viendra par l'ouest et par-dessous (poterne, caves).
-
-## J'attends
-- Le boyau est-il muré ? Au t12, les maçons étaient toujours à (3599, 1213) avec `occupe_au_tour` 4 : mon ordre de barricader n'avait apparemment pas porté. S'ils n'ont toujours pas bougé au t14, le dire à Otto en toutes lettres et essayer un autre verbe (`renforcer` au boyau).
-- Le partage de GM1 et de GM2 (passé par `roles`) a-t-il été appliqué ? Vérifier les `postes` dans la vue.
-- La réponse d'Otto sur les chasseurs : grande cour ou Visenya. Son ordre du t12 dit Visenya, alors qu'ils étaient déjà arrivés dans la grande cour sur son ordre du t11. En attendant, je les laisse dans la grande cour.
-
-## Ce que je n'ai pas fait
-- Aucun ordre à la jurée, à GR1, aux arbalétriers, à la batterie ni aux chasseurs : ils sont à leur poste.
-- La litière et la route d'évacuation du roi ne sont toujours pas préparées (leçon de la partie précédente). Le dire à Otto quand il y aura une place.
-- Le trésor n'est pas gardé par une troupe désignée.
+1. **Plan** :
+   - jour : batteries au ciel ;
+   - arbalétriers (134, fatigue 1, 8 volées) à couvert sur la courtine ;
+   - postes tenus ; roi et enfants à Maegor.
+   - J'ai demandé des carreaux à Otto.
+2. **Munitions** : batterie (1) 12 traits, batterie (2) 9 ; arbalétriers 8 volées.
+3. **L'ennemi** :
+   - Caraxès et Syrax au port, Fumée-des-Mers sur la Néra en amont (tour 52) : danger de dragon de jour ;
+   - hommes d'armes (1) et (3) au marché aux poissons, à 250-280 m ;
+   - les arbalétriers ennemis ont pu tirer cette nuit (nos 38 pertes) sans que nous les voyions.
+4. **J'attends** : un ordre d'Otto pour le jour ; les dragons.
