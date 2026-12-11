@@ -1,11 +1,7 @@
-Deuxième jour, deuxième heure.
+# Tour 04 — Verts
 
-De la courtine sud, on a vu Caraxès, le dragon rouge sombre, descendre du nord. Il a fait des passes basses au-dessus du mur de la Gadoue, sans feu, puis s'est posé au port près de Syrax. La batterie de la courtine sud n'était pas à portée.
+Depuis le Donjon Rouge, Otto voit la Garde jurée établir sa présence au Mur du nord. Les cloches d’alarme sonnent vers la porte des Dragons ; elles ne suffisent pas à constater depuis le Donjon ce qui s’y est ouvert.
 
-À la Gadoue, l'ennemi bat la porte murée et la creuse sous des mantelets : les coups s'entendent jusqu'ici. Des hommes d'armes ennemis ont aussi longé le pied du mur du fleuve vers l'ouest, avec des échelles.
+À l’aube, on annonce l’avant-garde du roi à **deux jours et demi ou trois jours de marche** ; cette nouvelle demeure incertaine.
 
-La Garde jurée (2) a quitté le second bout de parapet pour le mur de la Gadoue, comme vous l'avez ordonné.
-
-La reine Helaena et la reine Alicent sont à Maegor, avec le roi, derrière le pont-levis.
-
-Votre ordre aux manteaux d'or de la porte du Roi est parti à cheval : il arrivera à l'heure prochaine.
+Les rapports particuliers de vos commandants arrivent par leurs cavaliers. Aucun ordre du souverain n’a été retenu au départ.

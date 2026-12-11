@@ -1,11 +1,9 @@
-Deuxième jour, deuxième heure. Vous êtes posée au quai d'amont.
+# Tour 04 — Noirs
 
-Caraxès est arrivé du nord et a fait des passes basses sans flamme sur le rempart de la Gadoue. Aucun trait n'est monté vers lui. Il s'est ensuite posé au port, près de vous.
+Syrax reste posé près de votre quartier général. La troisième aube se lève ; les cloches d’alarme portent du côté des Dragons, sans vous donner à elles seules l’état de la porte.
 
-De votre place, vous voyez la porte de la Gadoue. Le bélier et les sapeurs travaillent ensemble sous les mantelets, et la maçonnerie s'effrite sous leurs coups. Le parapet a peu tiré cette heure. Vos marins ont tiré en retour, sans effet visible.
+On annonce l’avant-garde du roi à **deux jours et demi ou trois jours de marche** ; la nouvelle reste incertaine.
 
-Plus à l'ouest, deux troupes d'hommes d'armes ont longé le pied du mur du fleuve et dressé leurs échelles contre un pan où vous ne voyez personne.
+Caraxès n’a pas reçu la confirmation nécessaire pour sa passe coordonnée : il reste posé. Aucun ordre de frappe n’a été exécuté.
 
-Sur le mur, à l'est de la porte, une nouvelle troupe ennemie s'est montrée, en armures.
-
-Vos ordres aux prêcheurs du nord et du couchant sont partis à cheval : ils arriveront à l'heure prochaine.
+Les nouvelles détaillées des batailles vous viennent des cavaliers, non de ce compte rendu.

@@ -1,0 +1,1351 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Garde de maison, qui commande « La garnison du Donjon Rouge » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 68,
+  "bataille": {
+    "id": "otto-la-garnison-du-donjon-rouge",
+    "nom": "La garnison du Donjon Rouge",
+    "chef": "le capitaine des Garde de maison",
+    "avec": "dj-garde",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "dj-garde",
+      "nom": "Garde de maison (1)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 3456,
+      "y": 1293,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Ses caves",
+      "posture": "en reconnaissance",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "poterne",
+          "effectif": 50
+        },
+        {
+          "lieu": "second-bout",
+          "effectif": 50
+        },
+        {
+          "lieu": "courtine-sud",
+          "effectif": 50
+        },
+        {
+          "lieu": "caves-main",
+          "effectif": 50
+        }
+      ],
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "sur_rempart": true
+    },
+    {
+      "id": "dj-jures-1",
+      "nom": "Garde jurée (1)",
+      "type": "garde-juree",
+      "joueur": "otto",
+      "effectif": 100,
+      "notes": "Ne teste jamais le moral, ne se rend pas : elle tient ou elle meurt sur place.",
+      "effectif_depart": 100,
+      "x": 3587,
+      "y": 1194,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Seconde porte",
+      "posture": "en renfort",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "seconde-porte",
+          "effectif": 100
+        }
+      ],
+      "moral": 10,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "sur_rempart": true
+    },
+    {
+      "id": "dj-jures-2",
+      "nom": "Garde jurée (2)",
+      "type": "garde-juree",
+      "joueur": "otto",
+      "effectif": 76,
+      "notes": "Ne teste jamais le moral, ne se rend pas : elle tient ou elle meurt sur place.",
+      "effectif_depart": 100,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Crochet — Escalier du boyau",
+      "posture": "tient",
+      "a_bord_de": null,
+      "moral": 10,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "morts": 18,
+      "revenus": 6,
+      "x": 3393,
+      "y": 1276,
+      "point_pose": {
+        "x": 3362,
+        "y": 1274,
+        "secteur": "crochet"
+      },
+      "postes": [
+        {
+          "lieu": "escalier-boyau",
+          "effectif": 76
+        }
+      ],
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "dj-garde-royale",
+      "nom": "Garde Royale et escorte",
+      "type": "garde-royale",
+      "joueur": "otto",
+      "effectif": 30,
+      "effectif_depart": 30,
+      "x": 3456,
+      "y": 1147,
+      "secteur": "donjon-rouge",
+      "lieu": "Le marché aux poissons — Maegor",
+      "posture": "tient",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "maegor",
+          "effectif": 30
+        }
+      ],
+      "moral": 10,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "dj-arbaletriers",
+      "nom": "Arbalétriers (1)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 143,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le marché aux poissons — Courtine sud",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "a_tire_au_tour": 25,
+      "x": 3523,
+      "y": 1067,
+      "morts": 40,
+      "combat_arbitre_au_tour": 6,
+      "revenus": 18,
+      "a_tire_heures": 1,
+      "remise_au_tour": 29,
+      "postes": [
+        {
+          "lieu": "courtine-sud",
+          "effectif": 134,
+          "vu": true
+        }
+      ],
+      "sur_rempart": true,
+      "formation": {
+        "id": "ligne",
+        "rang": "tir"
+      }
+    },
+    {
+      "id": "dj-scorpions-1",
+      "nom": "Batterie de scorpions (1)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 6,
+      "x": 3734,
+      "y": 1241,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Voûte de la barbacane",
+      "posture": "guette le ciel",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "voute",
+          "effectif": 24
+        }
+      ],
+      "sur_rempart": true,
+      "effectif": 24,
+      "effectif_depart": 24,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "dj-scorpions-2",
+      "nom": "Batterie de scorpions (2)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 4,
+      "secteur": "donjon-rouge",
+      "lieu": "Le marché aux poissons — Courtine sud",
+      "posture": "guette le ciel",
+      "a_bord_de": null,
+      "effectif": 16,
+      "effectif_depart": 16,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "postes": [
+        {
+          "lieu": "courtine-sud",
+          "effectif": 16,
+          "vu": true
+        }
+      ],
+      "x": 3524,
+      "y": 1112,
+      "a_tire_au_tour": 38,
+      "a_tire_heures": 1,
+      "point_pose": {
+        "x": 3589,
+        "y": 1259,
+        "secteur": "donjon-rouge"
+      },
+      "sur_rempart": true
+    },
+    {
+      "id": "dj-seaux",
+      "nom": "Compagnie du guet et des seaux",
+      "type": "guet-et-seaux",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Baisse le feu de son secteur d'un niveau par tour ; un feu de niveau 3 ne cède que sur 8 ou plus (2d6).",
+      "effectif_depart": 200,
+      "x": 3673,
+      "y": 1130,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Tour du sud-est",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "tour-sud-est",
+          "effectif": 100
+        },
+        {
+          "lieu": "voute",
+          "effectif": 50
+        },
+        {
+          "lieu": "herse",
+          "effectif": 50
+        }
+      ],
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "sur_rempart": true,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      }
+    },
+    {
+      "id": "dj-macons",
+      "nom": "Maçons et charpentiers (1)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 150,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "x": 3379,
+      "y": 1230,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Poterne de l'ouest",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "poterne",
+          "effectif": 75
+        },
+        {
+          "lieu": "escalier-boyau",
+          "effectif": 75
+        }
+      ],
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 50,
+      "sur_rempart": true,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté — Le port et ses hangars — posé",
+      "source": "vu par : Arbalétriers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3639,
+      "y": 255,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté — Le port et ses hangars — posé",
+      "source": "vu par : Arbalétriers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3600,
+      "y": 300,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fumee-des-mers",
+      "pion": "fumee-des-mers",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Fumée-des-Mers",
+      "estimation": "Dragon monté — Le port et ses hangars — en vol",
+      "source": "vu par : Garde de maison (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3581,
+      "y": 345,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-amirale",
+      "pion": "fl-amirale",
+      "pion_type": "nef-amirale",
+      "genre": "navires",
+      "titre": "Nef amirale",
+      "estimation": "Nef amirale — 1 nefs — Le port et ses hangars",
+      "source": "vu par : Garde de maison (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-galeres",
+      "pion": "fl-galeres",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre — 8 nefs — Le port et ses hangars",
+      "source": "vu par : Garde de maison (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-cogues",
+      "pion": "fl-cogues",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport — 6 nefs — Le port et ses hangars",
+      "source": "vu par : Garde de maison (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-scorpions",
+      "pion": "fl-scorpions",
+      "pion_type": "nefs-a-scorpions",
+      "genre": "navires",
+      "titre": "Nefs à scorpions",
+      "estimation": "Nefs à scorpions — 2 nefs — Le port et ses hangars",
+      "source": "vu par : Garde de maison (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3589,
+      "y": 272,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-chalands",
+      "pion": "fl-chalands",
+      "pion_type": "chalands",
+      "genre": "navires",
+      "titre": "Chalands de débarquement",
+      "estimation": "Chalands de débarquement — 10 nefs — Le port et ses hangars",
+      "source": "vu par : Garde de maison (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-hda-1",
+      "pion": "fl-hda-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (1)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "vu par : Garde de maison (1)",
+      "age": "1 jour",
+      "age_heures": 26,
+      "vu_au_tour": 55,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fl-hda-2",
+      "pion": "fl-hda-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (2)",
+      "estimation": "Hommes d'armes : n'est plus là où on l'avait vu (Le marché aux poissons) — parti on ne sait où",
+      "source": "lieu revu vide par Arbalétriers (1) au tour 51",
+      "age": "1 jour",
+      "age_heures": 36,
+      "vu_au_tour": 50,
+      "certitude": "rumeur",
+      "vu_en_marche": true,
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 51
+    },
+    {
+      "id": "obs-fl-hda-3",
+      "pion": "fl-hda-3",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (3)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Arbalétriers (1)",
+      "age": "1 jour",
+      "age_heures": 30,
+      "vu_au_tour": 53,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fl-marins-1",
+      "pion": "fl-marins-1",
+      "pion_type": "marins-armes",
+      "genre": "troupe",
+      "titre": "Marins armés (1)",
+      "estimation": "Marins armés : n'est plus là où on l'avait vu (Le marché aux poissons) — parti on ne sait où",
+      "source": "lieu revu vide par Arbalétriers (1) au tour 51",
+      "age": "1 jour",
+      "age_heures": 36,
+      "vu_au_tour": 50,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 51
+    },
+    {
+      "id": "obs-fl-marins-2",
+      "pion": "fl-marins-2",
+      "pion_type": "marins-armes",
+      "genre": "troupe",
+      "titre": "Marins armés (2)",
+      "estimation": "Marins armés : n'est plus là où on l'avait vu (Le marché aux poissons) — parti on ne sait où",
+      "source": "lieu revu vide par Arbalétriers (1) au tour 35",
+      "age": "3 jours",
+      "age_heures": 68,
+      "vu_au_tour": 34,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 35
+    },
+    {
+      "id": "obs-fl-arbal",
+      "pion": "fl-arbal",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers",
+      "estimation": "Arbalétriers : n'est plus là où on l'avait vu (Le marché aux poissons) — parti on ne sait où",
+      "source": "lieu revu vide par Arbalétriers (1) au tour 50",
+      "age": "1 jour",
+      "age_heures": 38,
+      "vu_au_tour": 49,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 50
+    },
+    {
+      "id": "obs-fl-jures-1",
+      "pion": "fl-jures-1",
+      "pion_type": "garde-juree",
+      "genre": "troupe",
+      "titre": "Garde jurée (1)",
+      "estimation": "Garde jurée : perdu de vue",
+      "source": "vu par : Arbalétriers (1)",
+      "age": "4 jours",
+      "age_heures": 86,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fl-jures-2",
+      "pion": "fl-jures-2",
+      "pion_type": "garde-juree",
+      "genre": "troupe",
+      "titre": "Garde jurée (2)",
+      "estimation": "Garde jurée : n'est plus là où on l'avait vu (Le marché aux poissons) — parti on ne sait où",
+      "source": "lieu revu vide par Arbalétriers (1) au tour 50",
+      "age": "1 jour",
+      "age_heures": 38,
+      "vu_au_tour": 49,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 50
+    },
+    {
+      "id": "obs-fl-cj-1",
+      "pion": "fl-cj-1",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets (1)",
+      "estimation": "Coupe-jarrets — peut-être 50 hommes — Le marché aux poissons — en marche",
+      "source": "vu par : Garde de maison (1)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 67,
+      "certitude": "probable",
+      "x": 3383,
+      "y": 1142,
+      "secteur": "marche-poissons"
+    },
+    {
+      "id": "obs-fl-cj-2",
+      "pion": "fl-cj-2",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets (2)",
+      "estimation": "Coupe-jarrets : perdu de vue",
+      "source": "au contact : Garde Royale et escorte",
+      "age": "12 heures",
+      "age_heures": 12,
+      "vu_au_tour": 62,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fl-sapeurs",
+      "pion": "fl-sapeurs",
+      "pion_type": "sapeurs",
+      "genre": "troupe",
+      "titre": "Sapeurs (1)",
+      "estimation": "Sapeurs : n'est plus là où on l'avait vu (Le marché aux poissons) — parti on ne sait où",
+      "source": "lieu revu vide par Arbalétriers (1) au tour 50",
+      "age": "1 jour",
+      "age_heures": 38,
+      "vu_au_tour": 49,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 50
+    },
+    {
+      "id": "obs-fl-train",
+      "pion": "fl-train",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages",
+      "estimation": "Train de bagages : n'est plus là où on l'avait vu (Le port et ses hangars) — parti on ne sait où",
+      "source": "lieu revu vide par Arbalétriers (1) au tour 24",
+      "age": "4 jours",
+      "age_heures": 90,
+      "vu_au_tour": 23,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 24
+    }
+  ],
+  "portes": [
+    {
+      "porte": "La porte de la Gadoue",
+      "quartier": "La porte de la Gadoue",
+      "etat": "brèche",
+      "on_passe": true,
+      "dit": "la sape y a ouvert une brèche : on passe (tombée au tour 5)",
+      "vu_au_tour": 7,
+      "source": "vu par : Garde jurée (2)",
+      "age": "5 jours"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 64,
+      "parti_au_tour": 64,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Le contrôle de Ses caves demandé au tour 63 n'a produit aucune observation : notre troupe la plus proche est encore à soixante mètres. Changez l'exécution : faites réellement entrer un groupe armé dans Ses caves (3456,1293), par l'Escalier des caves, et inspecter sur place les accès, traces et verrous pendant la première heure. La garde nominalement affectée à ce lieu doit y être physiquement présente, non représentée par un poste sur la feuille. La seconde heure, gardez les débouchés contrôlés et rapportez le résultat. Cette inspection locale ne commande aucune reconnaissance extérieure au marché aux poissons. — LIMITE : Le déplacement nécessaire à cette inspection est autorisé, contrairement à une lecture qui interdirait tout mouvement entre postes. Conservez toutefois la garde de Maegor, de la Poterne barrée et du boyau muré ; ne rassemblez pas toute la garnison dans les caves. Aucun passage muré ne doit être percé, aucune porte extérieure ouverte. — DEVANT L'IMPRÉVU : Si un verrou empêche d'atteindre Ses caves, postez-vous au verrou et rapportez son emplacement exact et la clé manquante, sans annoncer la visite accomplie. Si un intrus est découvert, contenez-le depuis les accès gardés sans poursuite dans un passage inconnu. Si un assaut véritable exige d'interrompre le contrôle, gardez l'entrée et défendez le château ; dites explicitement quelle partie n'a pas été inspectée. — COMPTE RENDU ATTENDU : À chaque heure : hommes réellement entrés ou restés au seuil, heure d'arrivée, pièces et accès vus, traces ou absence de traces, verrou bloquant éventuel. Le silence entendu depuis le dessus n'est pas un compte rendu de visite.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "dj-garde",
+          "nom": "Garde de maison (1)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3469,
+            "y": 1233,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "donjon-rouge",
+              "nom": "Le Donjon Rouge"
+            },
+            "repere": {
+              "nom": "Le Donjon Rouge",
+              "distance_m": 38,
+              "distance_texte": "40 m",
+              "direction": null
+            },
+            "texte": "Le Donjon Rouge — Le Donjon Rouge"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3456,
+          "y": 1293,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 73,
+            "distance_texte": "70 m",
+            "direction": "au nord"
+          },
+          "texte": "Le Donjon Rouge — 70 m au nord de : Le Donjon Rouge"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Le contrôle de Ses caves demandé au tour 63 n'a produit aucune observation : notre troupe la plus proche est encore à soixante mètres. Changez l'exécution : faites réellement entrer un groupe armé dans Ses caves (3456,1293), par l'Escalier des caves, et inspecter sur place les accès, traces et verrous pendant la première heure. La garde nominalement affectée à ce lieu doit y être physiquement présente, non représentée par un poste sur la feuille. La seconde heure, gardez les débouchés contrôlés et rapportez le résultat. Cette inspection locale ne commande aucune reconnaissance extérieure au marché aux poissons.",
+        "condition": "Si un verrou empêche d'atteindre Ses caves, postez-vous au verrou et rapportez son emplacement exact et la clé manquante, sans annoncer la visite accomplie. Si un intrus est découvert, contenez-le depuis les accès gardés sans poursuite dans un passage inconnu. Si un assaut véritable exige d'interrompre le contrôle, gardez l'entrée et défendez le château ; dites explicitement quelle partie n'a pas été inspectée.",
+        "suite": null,
+        "arret": "Le déplacement nécessaire à cette inspection est autorisé, contrairement à une lecture qui interdirait tout mouvement entre postes. Conservez toutefois la garde de Maegor, de la Poterne barrée et du boyau muré ; ne rassemblez pas toute la garnison dans les caves. Aucun passage muré ne doit être percé, aucune porte extérieure ouverte.",
+        "roles": "",
+        "message": {
+          "mission": "Le contrôle de Ses caves demandé au tour 63 n'a produit aucune observation : notre troupe la plus proche est encore à soixante mètres. Changez l'exécution : faites réellement entrer un groupe armé dans Ses caves (3456,1293), par l'Escalier des caves, et inspecter sur place les accès, traces et verrous pendant la première heure. La garde nominalement affectée à ce lieu doit y être physiquement présente, non représentée par un poste sur la feuille. La seconde heure, gardez les débouchés contrôlés et rapportez le résultat. Cette inspection locale ne commande aucune reconnaissance extérieure au marché aux poissons.",
+          "limite": "Le déplacement nécessaire à cette inspection est autorisé, contrairement à une lecture qui interdirait tout mouvement entre postes. Conservez toutefois la garde de Maegor, de la Poterne barrée et du boyau muré ; ne rassemblez pas toute la garnison dans les caves. Aucun passage muré ne doit être percé, aucune porte extérieure ouverte.",
+          "imprevu": "Si un verrou empêche d'atteindre Ses caves, postez-vous au verrou et rapportez son emplacement exact et la clé manquante, sans annoncer la visite accomplie. Si un intrus est découvert, contenez-le depuis les accès gardés sans poursuite dans un passage inconnu. Si un assaut véritable exige d'interrompre le contrôle, gardez l'entrée et défendez le château ; dites explicitement quelle partie n'a pas été inspectée.",
+          "compte_rendu": "À chaque heure : hommes réellement entrés ou restés au seuil, heure d'arrivée, pièces et accès vus, traces ou absence de traces, verrou bloquant éventuel. Le silence entendu depuis le dessus n'est pas un compte rendu de visite."
+        },
+        "bataille": {
+          "id": "otto-la-garnison-du-donjon-rouge",
+          "nom": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "membres": [
+            {
+              "id": "dj-garde",
+              "nom": "Garde de maison (1)"
+            },
+            {
+              "id": "dj-jures-1",
+              "nom": "Garde jurée (1)"
+            },
+            {
+              "id": "dj-jures-2",
+              "nom": "Garde jurée (2)"
+            },
+            {
+              "id": "dj-garde-royale",
+              "nom": "Garde Royale et escorte"
+            },
+            {
+              "id": "dj-arbaletriers",
+              "nom": "Arbalétriers (1)"
+            },
+            {
+              "id": "dj-scorpions-1",
+              "nom": "Batterie de scorpions (1)"
+            },
+            {
+              "id": "dj-scorpions-2",
+              "nom": "Batterie de scorpions (2)"
+            },
+            {
+              "id": "dj-seaux",
+              "nom": "Compagnie du guet et des seaux"
+            },
+            {
+              "id": "dj-macons",
+              "nom": "Maçons et charpentiers (1)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garde de la porte de Fer",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 63,
+          "ou": "La porte de Fer",
+          "hommes": 1070,
+          "mission": "La barricade des Courtines préparée, affectez votre capacité de secours disponible à la colline de Rhaenys, où la colère reste à deux contre nous. La sortie des secours de la Fosse est bloquée par une foule : approchez …",
+          "mission_au_tour": 57
+        },
+        {
+          "bataille": "La garde de la porte des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 63,
+          "ou": "La Fosse aux Dragons",
+          "hommes": 800,
+          "mission": "La Fosse est désormais à quatre de colère contre les Noirs, mais le secours n'a pas apaisé le quartier des Dragons. Les maçons venus de Fer ont aussi rebroussé chemin devant une foule hostile à Rhaenys. Cessez les distr…",
+          "mission_au_tour": 58
+        },
+        {
+          "bataille": "La garde de la Gadoue murée",
+          "chef": "le capitaine des Arbalétriers",
+          "su_au_tour": 63,
+          "ou": "Le Crochet",
+          "hommes": 150,
+          "mission": "Vos arbalétriers sont signalés ralliés mais ébranlés : rassemblez-les au Crochet et remettez-les en ordre à couvert, sans les lancer à l'attaque. La priorité est désormais de refaire les traits de votre batterie à la Co…",
+          "mission_au_tour": 54
+        },
+        {
+          "bataille": "La réserve de la rue de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 63,
+          "ou": "Le Crochet",
+          "hommes": 890,
+          "mission": "La Garde Royale a décelé au tour 62 environ quatre-vingts coupe-jarrets au pied du Donjon côté Crochet ; ils ont décroché vers le marché aux poissons, dernière position aux Fours-Bas (3202,1122). Ne tenez donc plus le m…",
+          "mission_au_tour": 63
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 65,
+      "parti_au_tour": 65,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La Garde de maison est désormais réellement dans Ses caves : gardez ce débouché et recueillez son inspection, sans y ramener les autres postes. Nouveau fait T64 : environ cent coupe-jarrets en marche à (3383,1142), au marché aux poissons. Depuis la Courtine sud, interdisez leur approche par le tir dès identification actuelle ; la batterie (2) les avait à 144 m. Maintenez Maegor, la Poterne de l'ouest, l'Escalier du boyau, la Seconde porte, la Voûte de la barbacane et la Herse gardés. — LIMITE : Aucune sortie vers le marché, aucun tir aveugle ou contre des habitants ; le roi garde son escorte. N'ouvrez ni le boyau muré ni la Poterne barrée. J'autorise ce tour 300 rations pour le secours de Fer à Rhaenys et 300 pour celui de Gadoue au Crochet, sans autre dépense civile ; facilitez leur délivrance contrôlée. — DEVANT L'IMPRÉVU : Si la cible a disparu, cessez le tir et gardez les dessous ; la seconde heure ne devient pas une poursuite. Si un dragon descend, préservez la défense du ciel et les hommes sous la pierre. Si une intrusion apparaît dans les caves, contenez-la de l'intérieur en maintenant la garde du roi. Les porteurs de grain sont contrôlés, aucune porte extérieure ne reste ouverte à les attendre. — COMPTE RENDU ATTENDU : Rapport réel de Ses caves : traces, verrous, débouchés et présence ennemie ou non. À chaque heure, contact retrouvé ou perdu, tirs effectués, munitions. Confirmez les rations délivrées et la réserve restante, pas seulement l'autorisation.",
+      "ordre": {
+        "rang": 3,
+        "unite": {
+          "id": "dj-garde",
+          "nom": "Garde de maison (1)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3456,
+            "y": 1293,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "donjon-rouge",
+              "nom": "Le Donjon Rouge"
+            },
+            "repere": {
+              "nom": "Le Donjon Rouge",
+              "distance_m": 73,
+              "distance_texte": "70 m",
+              "direction": "au nord"
+            },
+            "texte": "Le Donjon Rouge — 70 m au nord de : Le Donjon Rouge"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La Garde de maison est désormais réellement dans Ses caves : gardez ce débouché et recueillez son inspection, sans y ramener les autres postes. Nouveau fait T64 : environ cent coupe-jarrets en marche à (3383,1142), au marché aux poissons. Depuis la Courtine sud, interdisez leur approche par le tir dès identification actuelle ; la batterie (2) les avait à 144 m. Maintenez Maegor, la Poterne de l'ouest, l'Escalier du boyau, la Seconde porte, la Voûte de la barbacane et la Herse gardés.",
+        "condition": "Si la cible a disparu, cessez le tir et gardez les dessous ; la seconde heure ne devient pas une poursuite. Si un dragon descend, préservez la défense du ciel et les hommes sous la pierre. Si une intrusion apparaît dans les caves, contenez-la de l'intérieur en maintenant la garde du roi. Les porteurs de grain sont contrôlés, aucune porte extérieure ne reste ouverte à les attendre.",
+        "suite": null,
+        "arret": "Aucune sortie vers le marché, aucun tir aveugle ou contre des habitants ; le roi garde son escorte. N'ouvrez ni le boyau muré ni la Poterne barrée. J'autorise ce tour 300 rations pour le secours de Fer à Rhaenys et 300 pour celui de Gadoue au Crochet, sans autre dépense civile ; facilitez leur délivrance contrôlée.",
+        "roles": "",
+        "message": {
+          "mission": "La Garde de maison est désormais réellement dans Ses caves : gardez ce débouché et recueillez son inspection, sans y ramener les autres postes. Nouveau fait T64 : environ cent coupe-jarrets en marche à (3383,1142), au marché aux poissons. Depuis la Courtine sud, interdisez leur approche par le tir dès identification actuelle ; la batterie (2) les avait à 144 m. Maintenez Maegor, la Poterne de l'ouest, l'Escalier du boyau, la Seconde porte, la Voûte de la barbacane et la Herse gardés.",
+          "limite": "Aucune sortie vers le marché, aucun tir aveugle ou contre des habitants ; le roi garde son escorte. N'ouvrez ni le boyau muré ni la Poterne barrée. J'autorise ce tour 300 rations pour le secours de Fer à Rhaenys et 300 pour celui de Gadoue au Crochet, sans autre dépense civile ; facilitez leur délivrance contrôlée.",
+          "imprevu": "Si la cible a disparu, cessez le tir et gardez les dessous ; la seconde heure ne devient pas une poursuite. Si un dragon descend, préservez la défense du ciel et les hommes sous la pierre. Si une intrusion apparaît dans les caves, contenez-la de l'intérieur en maintenant la garde du roi. Les porteurs de grain sont contrôlés, aucune porte extérieure ne reste ouverte à les attendre.",
+          "compte_rendu": "Rapport réel de Ses caves : traces, verrous, débouchés et présence ennemie ou non. À chaque heure, contact retrouvé ou perdu, tirs effectués, munitions. Confirmez les rations délivrées et la réserve restante, pas seulement l'autorisation."
+        },
+        "bataille": {
+          "id": "otto-la-garnison-du-donjon-rouge",
+          "nom": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "membres": [
+            {
+              "id": "dj-garde",
+              "nom": "Garde de maison (1)"
+            },
+            {
+              "id": "dj-jures-1",
+              "nom": "Garde jurée (1)"
+            },
+            {
+              "id": "dj-jures-2",
+              "nom": "Garde jurée (2)"
+            },
+            {
+              "id": "dj-garde-royale",
+              "nom": "Garde Royale et escorte"
+            },
+            {
+              "id": "dj-arbaletriers",
+              "nom": "Arbalétriers (1)"
+            },
+            {
+              "id": "dj-scorpions-1",
+              "nom": "Batterie de scorpions (1)"
+            },
+            {
+              "id": "dj-scorpions-2",
+              "nom": "Batterie de scorpions (2)"
+            },
+            {
+              "id": "dj-seaux",
+              "nom": "Compagnie du guet et des seaux"
+            },
+            {
+              "id": "dj-macons",
+              "nom": "Maçons et charpentiers (1)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garde de la porte de Fer",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 64,
+          "ou": "La porte de Fer",
+          "hommes": 1070,
+          "mission": "Rhaenys vient de monter à trois de colère contre nous. Remplacez l'attente de la barricade par un secours réel à la colline de Rhaenys, par la rue de Fer, dès réception. Faites-y une distribution de 300 rations, prélevé…",
+          "mission_au_tour": 65
+        },
+        {
+          "bataille": "La garde de la porte des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 64,
+          "ou": "La Fosse aux Dragons",
+          "hommes": 800,
+          "mission": "La Fosse est désormais à quatre de colère contre les Noirs, mais le secours n'a pas apaisé le quartier des Dragons. Les maçons venus de Fer ont aussi rebroussé chemin devant une foule hostile à Rhaenys. Cessez les distr…",
+          "mission_au_tour": 58
+        },
+        {
+          "bataille": "La garde de la Gadoue murée",
+          "chef": "le capitaine des Arbalétriers",
+          "su_au_tour": 64,
+          "ou": "Le Crochet",
+          "hommes": 150,
+          "mission": "Au tour 64, la Garde de maison a vu environ cent coupe-jarrets en marche au marché aux poissons (3383,1142). Votre batterie les avait à 189 m : interdisez par le tir leurs approches du château s'ils sont retrouvés et id…",
+          "mission_au_tour": 65
+        },
+        {
+          "bataille": "La réserve de la rue de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 64,
+          "ou": "Le Crochet",
+          "hommes": 890,
+          "mission": "La Garde Royale a décelé au tour 62 environ quatre-vingts coupe-jarrets au pied du Donjon côté Crochet ; ils ont décroché vers le marché aux poissons, dernière position aux Fours-Bas (3202,1122). Ne tenez donc plus le m…",
+          "mission_au_tour": 63
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 66,
+      "parti_au_tour": 66,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Le contact des coupe-jarrets (1) n'est plus seulement celui du tour 64 : la Garde de maison les a revus au tour 65 à (3383,1142), environ cent en marche. Faites transmettre cette observation au poste de tir de la Courtine sud et retrouver visuellement la troupe pour la battre ; la batterie (2) la donne à 144 m. Gardez les autres accès et la famille à Maegor. Conservez la garde de Ses caves et obtenez son constat d'inspection. — LIMITE : Pas de sortie au marché, pas de poursuite, pas de tir sur habitants ni sur une position devenue vide. Gardez une batterie disponible contre les dragons : la descente repoussée à la Voûte peut recommencer. Aucune nouvelle autorisation de grain : seule la dépense de Fer encore en cours, plafonnée à 300 rations, reste à exécuter. — DEVANT L'IMPRÉVU : Si les observateurs ne retrouvent pas la cible ou si elle est masquée, cessez le tir et signalez précisément le masque ou le dernier mouvement ; ne déplacez pas les défenseurs hors des murs. Si un dragon descend, donnez priorité à la défense du ciel. La seconde heure conserve les mêmes limites et la garde des dessous ; aucun tir continu sans cible visible. — COMPTE RENDU ATTENDU : Après chaque heure : cible retrouvée ou perdue, masque éventuel, tirs et traits restants. Rapport de Ses caves attendu sur les accès et verrous effectivement inspectés. Le Crochet a reçu ses 300 rations : ne les délivrez pas une seconde fois.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "dj-garde",
+          "nom": "Garde de maison (1)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3456,
+            "y": 1293,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "donjon-rouge",
+              "nom": "Le Donjon Rouge"
+            },
+            "repere": {
+              "nom": "Le Donjon Rouge",
+              "distance_m": 73,
+              "distance_texte": "70 m",
+              "direction": "au nord"
+            },
+            "texte": "Le Donjon Rouge — 70 m au nord de : Le Donjon Rouge"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Le contact des coupe-jarrets (1) n'est plus seulement celui du tour 64 : la Garde de maison les a revus au tour 65 à (3383,1142), environ cent en marche. Faites transmettre cette observation au poste de tir de la Courtine sud et retrouver visuellement la troupe pour la battre ; la batterie (2) la donne à 144 m. Gardez les autres accès et la famille à Maegor. Conservez la garde de Ses caves et obtenez son constat d'inspection.",
+        "condition": "Si les observateurs ne retrouvent pas la cible ou si elle est masquée, cessez le tir et signalez précisément le masque ou le dernier mouvement ; ne déplacez pas les défenseurs hors des murs. Si un dragon descend, donnez priorité à la défense du ciel. La seconde heure conserve les mêmes limites et la garde des dessous ; aucun tir continu sans cible visible.",
+        "suite": null,
+        "arret": "Pas de sortie au marché, pas de poursuite, pas de tir sur habitants ni sur une position devenue vide. Gardez une batterie disponible contre les dragons : la descente repoussée à la Voûte peut recommencer. Aucune nouvelle autorisation de grain : seule la dépense de Fer encore en cours, plafonnée à 300 rations, reste à exécuter.",
+        "roles": "",
+        "message": {
+          "mission": "Le contact des coupe-jarrets (1) n'est plus seulement celui du tour 64 : la Garde de maison les a revus au tour 65 à (3383,1142), environ cent en marche. Faites transmettre cette observation au poste de tir de la Courtine sud et retrouver visuellement la troupe pour la battre ; la batterie (2) la donne à 144 m. Gardez les autres accès et la famille à Maegor. Conservez la garde de Ses caves et obtenez son constat d'inspection.",
+          "limite": "Pas de sortie au marché, pas de poursuite, pas de tir sur habitants ni sur une position devenue vide. Gardez une batterie disponible contre les dragons : la descente repoussée à la Voûte peut recommencer. Aucune nouvelle autorisation de grain : seule la dépense de Fer encore en cours, plafonnée à 300 rations, reste à exécuter.",
+          "imprevu": "Si les observateurs ne retrouvent pas la cible ou si elle est masquée, cessez le tir et signalez précisément le masque ou le dernier mouvement ; ne déplacez pas les défenseurs hors des murs. Si un dragon descend, donnez priorité à la défense du ciel. La seconde heure conserve les mêmes limites et la garde des dessous ; aucun tir continu sans cible visible.",
+          "compte_rendu": "Après chaque heure : cible retrouvée ou perdue, masque éventuel, tirs et traits restants. Rapport de Ses caves attendu sur les accès et verrous effectivement inspectés. Le Crochet a reçu ses 300 rations : ne les délivrez pas une seconde fois."
+        },
+        "bataille": {
+          "id": "otto-la-garnison-du-donjon-rouge",
+          "nom": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "membres": [
+            {
+              "id": "dj-garde",
+              "nom": "Garde de maison (1)"
+            },
+            {
+              "id": "dj-jures-1",
+              "nom": "Garde jurée (1)"
+            },
+            {
+              "id": "dj-jures-2",
+              "nom": "Garde jurée (2)"
+            },
+            {
+              "id": "dj-garde-royale",
+              "nom": "Garde Royale et escorte"
+            },
+            {
+              "id": "dj-arbaletriers",
+              "nom": "Arbalétriers (1)"
+            },
+            {
+              "id": "dj-scorpions-1",
+              "nom": "Batterie de scorpions (1)"
+            },
+            {
+              "id": "dj-scorpions-2",
+              "nom": "Batterie de scorpions (2)"
+            },
+            {
+              "id": "dj-seaux",
+              "nom": "Compagnie du guet et des seaux"
+            },
+            {
+              "id": "dj-macons",
+              "nom": "Maçons et charpentiers (1)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garde de la porte de Fer",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 65,
+          "ou": "La porte de Fer",
+          "hommes": 1070,
+          "mission": "Rhaenys vient de monter à trois de colère contre nous. Remplacez l'attente de la barricade par un secours réel à la colline de Rhaenys, par la rue de Fer, dès réception. Faites-y une distribution de 300 rations, prélevé…",
+          "mission_au_tour": 65
+        },
+        {
+          "bataille": "La garde de la porte des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 65,
+          "ou": "La Fosse aux Dragons",
+          "hommes": 800,
+          "mission": "La Fosse est désormais à quatre de colère contre les Noirs, mais le secours n'a pas apaisé le quartier des Dragons. Les maçons venus de Fer ont aussi rebroussé chemin devant une foule hostile à Rhaenys. Cessez les distr…",
+          "mission_au_tour": 58
+        },
+        {
+          "bataille": "La garde de la Gadoue murée",
+          "chef": "le capitaine des Arbalétriers",
+          "su_au_tour": 65,
+          "ou": "Le Crochet",
+          "hommes": 150,
+          "mission": "Au tour 64, la Garde de maison a vu environ cent coupe-jarrets en marche au marché aux poissons (3383,1142). Votre batterie les avait à 189 m : interdisez par le tir leurs approches du château s'ils sont retrouvés et id…",
+          "mission_au_tour": 65
+        },
+        {
+          "bataille": "La réserve de la rue de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 65,
+          "ou": "Le Crochet",
+          "hommes": 890,
+          "mission": "La Garde Royale a décelé au tour 62 environ quatre-vingts coupe-jarrets au pied du Donjon côté Crochet ; ils ont décroché vers le marché aux poissons, dernière position aux Fours-Bas (3202,1122). Ne tenez donc plus le m…",
+          "mission_au_tour": 63
+        }
+      ]
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "inutile : ton souverain est dans ton quartier, tu lui parles de vive voix",
+    "part": true,
+    "de_vive_voix": true,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": -1
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas. Un lieu qui porte `etat` (enfoncé, muré, en brèche, battu) a été vu ainsi au tour `etat_vu_au_tour` par une de tes troupes postée là ou à 150 m.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241,
+        "etat": "fermee",
+        "etat_vu_au_tour": 68
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241,
+        "etat": "herse",
+        "etat_vu_au_tour": 68
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230,
+        "etat": "barree",
+        "etat_vu_au_tour": 68
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276,
+        "etat": "muré : on ne passe pas",
+        "etat_vu_au_tour": 68
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  }
+}

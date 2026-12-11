@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La prise de Port-Réal — ranger ses batailles</title>
+<title>La prise de Port-Réal — organiser ses colonnes</title>
 <style>
   :root { color-scheme: dark; }
   body { margin: 0; background: #1d2027; color: #e9e3d2; font: 15px/1.45 Georgia, 'Times New Roman', serif; }
@@ -40,7 +40,7 @@
 </head>
 <body>
 <header>
-  <h1>Ranger ses batailles</h1>
+  <h1>Organiser ses colonnes</h1>
   <p id="regle"></p>
   <p><a id="retour" href="/">← Retour</a></p>
   <span id="etat" aria-live="polite"></span>
@@ -67,7 +67,7 @@ async function charger() {
   batailles = d.batailles.map((b) => ({ nom: b.nom, chef: b.chef?.pion, membres: b.membres.filter((m) => troupe(m)) })).filter((b) => b.membres.length);
   $('retour').href = (d.phase === 'preparation' ? '/page/selection.html' : '/') + `?joueur=${encodeURIComponent(siege)}`;
   $('retour').textContent = d.phase === 'preparation' ? '← Retour à la composition' : '← Retour à la table';
-  $('regle').textContent = `${d.siege.nom} — ${d.limite} bataille${d.limite > 1 ? 's' : ''} au plus. Une bataille reçoit un seul ordre pour toutes ses troupes ; une troupe hors bataille se commande seule.`;
+  $('regle').textContent = `${d.siege.nom} — ${d.limite} colonnes au plus. Chaque colonne rassemble les troupes d'un commandant et reçoit ses ordres ; une troupe sans colonne se commande seule.`;
   document.body.classList.toggle('fige', !d.modifiable);
   $('avis').hidden = d.modifiable; $('avis').textContent = d.raison || '';
   dessiner();
@@ -75,19 +75,19 @@ async function charger() {
 
 function dessiner() {
   const libres = d.troupes.filter((t) => !rangees().has(t.id)), fige = !d.modifiable;
-  const choix = (id, ou) => fige ? '' : `<select data-deplacer="${esc(id)}" aria-label="Ranger ${esc(troupe(id).nom)}"><option value="">Déplacer vers…</option>${batailles.map((b, i) => (i === ou ? '' : `<option value="${i}">${esc(b.nom)}</option>`)).join('')}${batailles.length < d.limite ? '<option value="nouvelle">Une nouvelle bataille</option>' : ''}${ou === -1 ? '' : '<option value="-1">Hors bataille</option>'}</select>`;
-  const ligne = (id, ou, chef) => { const t = troupe(id); return `<li draggable="${!fige}" data-id="${esc(id)}" class="${chef ? 'est-chef' : ''}"><span>${esc(t.nom)}${chef ? ' — chef' : ''}</span><span class="eff">${t.effectif ? t.effectif + ' h.' : t.quantite ? '× ' + t.quantite : ''}</span><small>${esc(t.lieu)}</small>${choix(id, ou)}</li>`; };
-  const colonnes = batailles.map((b, i) => `<section data-col="${i}"><h2><input data-nom="${i}" value="${esc(b.nom)}" maxlength="40" aria-label="Nom de la bataille" ${fige ? 'disabled' : ''}><span class="total">${b.membres.length} tr., ${effectif(b.membres)} h.</span>${fige ? '' : `<button type="button" class="discret retirer" data-dissoudre="${i}" title="Dissoudre cette bataille">✕</button>`}</h2>
-    <label class="chef">Chef avec <select data-chef="${i}" ${fige ? 'disabled' : ''}>${b.membres.map((m) => `<option value="${esc(m)}" ${m === b.chef ? 'selected' : ''}>${esc(troupe(m).nom)}</option>`).join('')}</select></label>
+  const choix = (id, ou) => fige ? '' : `<select data-deplacer="${esc(id)}" aria-label="Ranger ${esc(troupe(id).nom)}"><option value="">Déplacer vers…</option>${batailles.map((b, i) => (i === ou ? '' : `<option value="${i}">${esc(b.nom)}</option>`)).join('')}${batailles.length < d.limite ? '<option value="nouvelle">Une nouvelle colonne</option>' : ''}${ou === -1 ? '' : '<option value="-1">Sans colonne</option>'}</select>`;
+  const ligne = (id, ou, chef) => { const t = troupe(id); return `<li draggable="${!fige}" data-id="${esc(id)}" class="${chef ? 'est-chef' : ''}"><span>${esc(t.nom)}${chef ? ' — troupe auprès du commandant' : ''}</span><span class="eff">${t.effectif ? t.effectif + ' h.' : t.quantite ? '× ' + t.quantite : ''}</span><small>${esc(t.lieu)}</small>${choix(id, ou)}</li>`; };
+  const colonnes = batailles.map((b, i) => `<section data-col="${i}"><h2><input data-nom="${i}" value="${esc(b.nom)}" maxlength="40" aria-label="Nom de la colonne" ${fige ? 'disabled' : ''}><span class="total">${b.membres.length} tr., ${effectif(b.membres)} h.</span>${fige ? '' : `<button type="button" class="discret retirer" data-dissoudre="${i}" title="Dissoudre cette colonne">✕</button>`}</h2>
+    <label class="chef">Commandant avec <select data-chef="${i}" ${fige ? 'disabled' : ''}>${b.membres.map((m) => `<option value="${esc(m)}" ${m === b.chef ? 'selected' : ''}>${esc(troupe(m).nom)}</option>`).join('')}</select></label>
     <ul>${b.membres.map((m) => ligne(m, i, m === b.chef)).join('')}</ul></section>`);
-  colonnes.push(`<section class="libres" data-col="-1"><h2>Hors bataille <span class="total">${libres.length} tr.</span></h2><ul>${libres.map((t) => ligne(t.id, -1, false)).join('') || '<li class="vide" style="cursor:default;background:none;border:0">Toutes vos troupes sont rangées.</li>'}</ul></section>`);
-  if (!fige && batailles.length < d.limite) colonnes.push('<button type="button" id="ajouter">+ Une bataille</button>');
+  colonnes.push(`<section class="libres" data-col="-1"><h2>Sans colonne <span class="total">${libres.length} tr.</span></h2><ul>${libres.map((t) => ligne(t.id, -1, false)).join('') || '<li class="vide" style="cursor:default;background:none;border:0">Toutes vos troupes sont sous un commandant.</li>'}</ul></section>`);
+  if (!fige && batailles.length < d.limite) colonnes.push('<button type="button" id="ajouter">+ Une colonne</button>');
   $('colonnes').innerHTML = colonnes.join('');
 }
 
 function deplacer(id, vers) {
   for (const b of batailles) { b.membres = b.membres.filter((m) => m !== id); if (b.chef === id) b.chef = [...b.membres].sort((x, y) => (troupe(y).effectif || 0) - (troupe(x).effectif || 0))[0]; }
-  if (vers === 'nouvelle') { if (batailles.filter((b) => b.membres.length).length < d.limite) batailles.push({ nom: `Bataille ${batailles.length + 1}`, chef: id, membres: [id] }); }
+  if (vers === 'nouvelle') { if (batailles.filter((b) => b.membres.length).length < d.limite) batailles.push({ nom: `Colonne ${batailles.length + 1}`, chef: id, membres: [id] }); }
   else if (vers >= 0 && batailles[vers]) { batailles[vers].membres.push(id); batailles[vers].chef ||= id; }
   batailles = batailles.filter((b) => b.membres.length);
   dessiner(); sauver();
@@ -110,11 +110,11 @@ C.addEventListener('change', (ev) => {
   const t = ev.target;
   if (t.dataset.deplacer) { const v = t.value; if (v !== '') deplacer(t.dataset.deplacer, v === 'nouvelle' ? v : Number(v)); }
   else if (t.dataset.chef) { batailles[Number(t.dataset.chef)].chef = t.value; dessiner(); sauver(); }
-  else if (t.dataset.nom) { batailles[Number(t.dataset.nom)].nom = t.value.trim() || `Bataille ${Number(t.dataset.nom) + 1}`; dessiner(); sauver(); }
+  else if (t.dataset.nom) { batailles[Number(t.dataset.nom)].nom = t.value.trim() || `Colonne ${Number(t.dataset.nom) + 1}`; dessiner(); sauver(); }
 });
 C.addEventListener('click', (ev) => {
   const t = ev.target;
-  if (t.id === 'ajouter') { const libre = d.troupes.find((x) => !rangees().has(x.id)); if (libre) deplacer(libre.id, 'nouvelle'); else dire("Aucune troupe hors bataille : déplacez-en une vers « Une nouvelle bataille ».", true); }
+  if (t.id === 'ajouter') { const libre = d.troupes.find((x) => !rangees().has(x.id)); if (libre) deplacer(libre.id, 'nouvelle'); else dire("Aucune troupe sans colonne : retirez-en une de sa colonne avant d'en former une nouvelle.", true); }
   else if (t.dataset.dissoudre) { batailles.splice(Number(t.dataset.dissoudre), 1); dessiner(); sauver(); }
 });
 // glisser-déposer d'une colonne à l'autre

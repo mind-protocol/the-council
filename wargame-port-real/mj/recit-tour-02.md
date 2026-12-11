@@ -1,0 +1,4 @@
+## Tour 02
+La rencontre navale au port ne mettait en présence que des bâtiments noirs : les galères ont observé depuis l'eau libre, sans accoster. La batterie des Dragons a tiré sur la colonne noire au départ de l'heure : 14 hommes touchés ; quatre blessés légers ont ensuite repris leur rang. Les troupes du nord ont gagné la plaine. Caraxès a accompli sa reconnaissance haute, sans tir reçu, puis s'est posé aux baraques du gué. La batterie du Donjon a été portée à la tour du sud-est.
+Le quai d'amont n'a pas été déclaré sûr par cette seule observation navale ; les hommes embarqués, les sapeurs, les coupe-jarrets et le train restent à bord. L'ordre des hommes d'armes embarqués en réserve dit explicitement de ne pas débarquer. Aucun assaut de la Gadoue n'est amorcé.
+À l'aube, l'ost reste une rumeur : on dit 2 ou 4 jours de marche, rien de sûr. Aucun combat de mêlée.

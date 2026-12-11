@@ -133,7 +133,7 @@ export function verifierSol(j) {
 }
 export function conclure(j, commande, { ecrireVerite = true } = {}) {
   if (ecrireVerite) { verifierSol(j); ecrire('etat/verite.json', j.verite); }
-  ajouter('mj/calculs.jsonl', { quand: new Date().toISOString(), tour: j.tour, commande, lignes: j.lignes, des: j.des, changements: j.changements, suite: j.suite });
+  ajouter('mj/calculs.jsonl', { quand: new Date().toISOString(), tour: j.tour, commande, lignes: j.lignes, des: j.des, changements: j.changements, suite: j.suite, ...(Array.isArray(j.pionsPosesCollectivement) ? { pions_poses_collectivement: j.pionsPosesCollectivement } : {}) });
   const sortie = [...j.lignes];
   if (j.changements.length) sortie.push('', ESSAI ? 'CHANGERAIT (essai, rien d\'écrit) :' : 'ÉCRIT DANS LA VÉRITÉ :', ...j.changements.map((c) => '  · ' + c));
   if (j.suite.length) sortie.push('', 'À FAIRE ENSUITE :', ...j.suite.map((c) => '  → ' + c));

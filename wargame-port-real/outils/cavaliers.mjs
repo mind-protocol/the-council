@@ -406,7 +406,7 @@ export function courrierDuTour(verite, ctx, tour) {
       s.courses.push(course);
       // dessiné sur la carte de son camp par la voie des messagers (outils/vues.mjs)
       const centre = (id_) => ctx.carte.secteurs.find((x) => x.id === id_)?.centre;
-      (verite.messagers ||= []).push({ id, camp, siege, porteur: 'cavalier', nom: 'Cavalier du souverain', vers: cible.id, ordre: course.texte, parti_au_tour: tour, arrive_au_tour: course.arrive, sort: 'en route', x: moi.x ?? centre(moi.secteur)?.[0], y: moi.y ?? centre(moi.secteur)?.[1], trajet: [r.ou, ...ch.par].map(centre).filter(Boolean) });
+      (verite.messagers ||= []).push({ id, camp, siege, porteur: 'cavalier', nom: 'Cavalier du souverain', vers: cible.id, ordre: course.texte, parti_au_tour: tour, arrive_au_tour: course.arrive, minutes: ch.minutes, depart_horloge: verite.horloge ? { ...verite.horloge } : null, sort: 'en route', x: moi.x ?? centre(moi.secteur)?.[0], y: moi.y ?? centre(moi.secteur)?.[1], trajet: [r.ou, ...ch.par].map(centre).filter(Boolean) });
       if (course.perdu) { const m = verite.messagers[verite.messagers.length - 1]; if (m) m.sort = 'perdu'; }
       r.ordres.push({ ...base, moyen: 'cavalier', course: id, minutes: ch.minutes, arrive: course.arrive, par: ch.par, ...(course.passage ? { passage: course.passage } : {}) });
     });

@@ -9,7 +9,7 @@
   "joueur_nom": "Ser Otto Hightower",
   "camp": "verts",
   "rendu_par": "ia",
-  "rendu_le": "2026-12-08T22:03:56.267Z",
+  "rendu_le": "2026-12-10T19:46:58.572Z",
   "avertissements": [],
   "signaux": [],
   "plis": [],
@@ -17,27 +17,27 @@
     {
       "rang": 1,
       "unite": {
-        "id": "dj-garde",
+        "id": "donjon-garde",
         "nom": "Garde de maison (1)",
         "type": "garde-de-maison",
         "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 3379,
-          "y": 1230,
+          "x": 3679,
+          "y": 1469,
           "dans_les_murs": true,
           "secteur": {
             "id": "donjon-rouge",
             "nom": "Le Donjon Rouge"
           },
           "repere": {
-            "nom": "La place des Officiers",
-            "id": "place-officiers",
-            "distance_m": 38,
-            "distance_texte": "40 m",
-            "direction": null
+            "nom": "Le carrefour des Cuisines",
+            "id": "carrefour-cuisines",
+            "distance_m": 219,
+            "distance_texte": "200 m",
+            "direction": "au sud-est"
           },
-          "texte": "Le Donjon Rouge — La place des Officiers"
+          "texte": "Le Donjon Rouge — 200 m au sud-est de : Le carrefour des Cuisines"
         }
       },
       "verbe": {
@@ -46,81 +46,65 @@
         "libre": true,
         "lourd": false
       },
-      "lieu": {
-        "x": 3456,
-        "y": 1293,
-        "dans_les_murs": true,
-        "secteur": {
-          "id": "donjon-rouge",
-          "nom": "Le Donjon Rouge"
-        },
-        "repere": {
-          "nom": "Le Donjon Rouge",
-          "distance_m": 73,
-          "distance_texte": "70 m",
-          "direction": "au nord"
-        },
-        "texte": "Le Donjon Rouge — 70 m au nord de : Le Donjon Rouge"
-      },
+      "lieu": null,
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "Tenir le Donjon Rouge : le roi, sa famille et l'or y sont. Les postes restent ceux d'hier (Garde jurée à la Seconde porte et au Second bout de parapet, arbalétriers et seaux à la Tour du sud-est, scorpions à la Voûte de la barbacane, Garde Royale à Maegor). NOUVEAU : dès maintenant, les Maçons et charpentiers (1) vont avec lord Larys dans Ses caves, à l'Escalier du boyau, à la Porte ferrée et au Passage dérobé de Maegor : murez ou barricadez tout débouché souterrain qu'on ne garde pas, sauf le seul passage que lord Larys réserve à la famille royale, que vous gardez avec dix hommes sûrs. Ensuite, barricade derrière la Voûte de la barbacane.",
-      "condition": "Si un dragon ennemi survole le château : tout le monde sous la pierre, les scorpions seuls tirent. Si l'on trouve un passage inconnu ou des hommes dans les caves : on tue ou on prend, on mure aussitôt, on me prévient. Si une porte de la ville tombe : fermez la Voûte, tenez la barbacane, ne descendez pas en ville.",
+      "but": "Ma lettre précédente n'a pas trouvé de cavalier : voici la priorité avant la nuit, dans deux heures. Protéger la famille à Maegor avec son escorte ; tenir Poterne de l'ouest, Herse, Voûte de la barbacane, Courtine sud et Mur du nord par des postes réels. Garder une réserve dans Les cours et y abriter le train. Placer les scorpions sur Tour du sud-est ou Tour côté barbacane. Faire inspecter physiquement Ses caves et Escalier des caves, puis Escalier du boyau et Porte ferrée ; vérifier les amis présents avant de condamner les débouchés extérieurs. Larys a reçu mission de guider. Autoriser les déplacements intérieurs nécessaires : les anciens noms de postes ne suffisent pas si les hommes ne sont pas sur place. Répartir vos moyens sans concentrer toute la garnison sur un seul lieu.",
+      "condition": "Si une inspection bute sur une porte ou un accès inconnu, garder l'obstacle et rapporter précisément, sans annoncer les dessous sûrs. Si attaque, interrompre les travaux exposés et repousser seulement l'intrusion locale ; brèche : isoler le passage intérieur et préserver Maegor. Si feu, employer les seaux sous protection. Deuxième heure : confirmer escorte et postes réellement occupés ; les dix heures de nuit suivantes, veille alternée, portes closes, surveillance des échelles et dessous, travaux intérieurs sûrs seulement. Aucun mouvement de nuit vers une alerte non identifiée.",
       "suite": null,
-      "arret": "Aucune sortie hors du château sans mon ordre. Le Pont-levis de Maegor ne s'ouvre qu'à moi, à la Garde Royale ou à lord Larys. On n'écoute ni héraut, ni rendu, ni parlementaire : on les retient et on me les amène.",
+      "arret": "Le roi et sa famille ne doivent à aucun prix être laissés sans garde pour inspecter les caves. Ne pas sortir au marché, ni ouvrir une issue extérieure pour reconnaître. Pas de poursuite, pillage ou feu volontaire. Garder au moins la moitié des traits contre les dragons ; recharger par rotations au train pendant les accalmies. La réserve ne part pas au port sur une rumeur.",
       "roles": "",
       "message": {
-        "mission": "Tenir le Donjon Rouge : le roi, sa famille et l'or y sont. Les postes restent ceux d'hier (Garde jurée à la Seconde porte et au Second bout de parapet, arbalétriers et seaux à la Tour du sud-est, scorpions à la Voûte de la barbacane, Garde Royale à Maegor). NOUVEAU : dès maintenant, les Maçons et charpentiers (1) vont avec lord Larys dans Ses caves, à l'Escalier du boyau, à la Porte ferrée et au Passage dérobé de Maegor : murez ou barricadez tout débouché souterrain qu'on ne garde pas, sauf le seul passage que lord Larys réserve à la famille royale, que vous gardez avec dix hommes sûrs. Ensuite, barricade derrière la Voûte de la barbacane.",
-        "limite": "Aucune sortie hors du château sans mon ordre. Le Pont-levis de Maegor ne s'ouvre qu'à moi, à la Garde Royale ou à lord Larys. On n'écoute ni héraut, ni rendu, ni parlementaire : on les retient et on me les amène.",
-        "imprevu": "Si un dragon ennemi survole le château : tout le monde sous la pierre, les scorpions seuls tirent. Si l'on trouve un passage inconnu ou des hommes dans les caves : on tue ou on prend, on mure aussitôt, on me prévient. Si une porte de la ville tombe : fermez la Voûte, tenez la barbacane, ne descendez pas en ville.",
-        "compte_rendu": "Ce que les maçons ont muré et où, et tout passage nouveau trouvé, avant la nuit."
+        "mission": "Ma lettre précédente n'a pas trouvé de cavalier : voici la priorité avant la nuit, dans deux heures. Protéger la famille à Maegor avec son escorte ; tenir Poterne de l'ouest, Herse, Voûte de la barbacane, Courtine sud et Mur du nord par des postes réels. Garder une réserve dans Les cours et y abriter le train. Placer les scorpions sur Tour du sud-est ou Tour côté barbacane. Faire inspecter physiquement Ses caves et Escalier des caves, puis Escalier du boyau et Porte ferrée ; vérifier les amis présents avant de condamner les débouchés extérieurs. Larys a reçu mission de guider. Autoriser les déplacements intérieurs nécessaires : les anciens noms de postes ne suffisent pas si les hommes ne sont pas sur place. Répartir vos moyens sans concentrer toute la garnison sur un seul lieu.",
+        "limite": "Le roi et sa famille ne doivent à aucun prix être laissés sans garde pour inspecter les caves. Ne pas sortir au marché, ni ouvrir une issue extérieure pour reconnaître. Pas de poursuite, pillage ou feu volontaire. Garder au moins la moitié des traits contre les dragons ; recharger par rotations au train pendant les accalmies. La réserve ne part pas au port sur une rumeur.",
+        "imprevu": "Si une inspection bute sur une porte ou un accès inconnu, garder l'obstacle et rapporter précisément, sans annoncer les dessous sûrs. Si attaque, interrompre les travaux exposés et repousser seulement l'intrusion locale ; brèche : isoler le passage intérieur et préserver Maegor. Si feu, employer les seaux sous protection. Deuxième heure : confirmer escorte et postes réellement occupés ; les dix heures de nuit suivantes, veille alternée, portes closes, surveillance des échelles et dessous, travaux intérieurs sûrs seulement. Aucun mouvement de nuit vers une alerte non identifiée.",
+        "compte_rendu": "Accusé de réception immédiat ; avant la nuit puis à l'aube : escorte auprès du roi, positions effectives des murs et du train, inspection accomplie ou obstacle, issues fermées, munitions. Distinguer travaux ordonnés et terminés."
       },
       "bataille": {
-        "id": "otto-la-garnison-du-donjon-rouge",
-        "nom": "La garnison du Donjon Rouge",
+        "id": "otto-le-donjon-et-sa-reserve",
+        "nom": "Le Donjon et sa réserve",
         "chef": "le capitaine des Garde de maison",
         "membres": [
           {
-            "id": "dj-garde",
+            "id": "donjon-garde",
             "nom": "Garde de maison (1)"
           },
           {
-            "id": "dj-jures-1",
-            "nom": "Garde jurée (1)"
+            "id": "donjon-jures",
+            "nom": "Garde jurée"
           },
           {
-            "id": "dj-jures-2",
-            "nom": "Garde jurée (2)"
-          },
-          {
-            "id": "dj-garde-royale",
+            "id": "escorte-royale",
             "nom": "Garde Royale et escorte"
           },
           {
-            "id": "dj-arbaletriers",
+            "id": "donjon-arbaletes",
             "nom": "Arbalétriers (1)"
           },
           {
-            "id": "dj-scorpions-1",
+            "id": "donjon-scorpions",
             "nom": "Batterie de scorpions (1)"
           },
           {
-            "id": "dj-seaux",
+            "id": "donjon-macons",
+            "nom": "Maçons et charpentiers (1)"
+          },
+          {
+            "id": "donjon-seaux",
             "nom": "Compagnie du guet et des seaux"
           },
           {
-            "id": "dj-macons",
-            "nom": "Maçons et charpentiers (1)"
+            "id": "donjon-train",
+            "nom": "Train de bagages (1)"
+          },
+          {
+            "id": "reserve-cuirassee",
+            "nom": "Hommes d'armes"
           }
         ],
-        "detachees": [
-          {
-            "id": "dj-scorpions-2",
-            "nom": "Batterie de scorpions (2)"
-          }
-        ]
+        "detachees": []
       },
       "reorganisation": null,
       "transmission": null,
@@ -129,90 +113,60 @@
     {
       "rang": 2,
       "unite": {
-        "id": "dra-piques",
-        "nom": "Piquiers (2)",
-        "type": "piquiers",
+        "id": "roi-milice",
+        "nom": "Milice urbaine (3)",
+        "type": "milice-urbaine",
         "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 3200,
-          "y": 3000,
+          "x": 1908,
+          "y": 670,
           "dans_les_murs": true,
           "secteur": {
-            "id": "porte-dragons",
-            "nom": "La porte des Dragons"
+            "id": "porte-roi",
+            "nom": "La porte du Roi"
           },
           "repere": {
-            "nom": "La porte des Dragons",
-            "distance_m": 57,
-            "distance_texte": "60 m",
-            "direction": "à l'est"
+            "nom": "La porte du Roi",
+            "distance_m": 16,
+            "distance_texte": "20 m",
+            "direction": null
           },
-          "texte": "La porte des Dragons — 60 m à l'est de : La porte des Dragons"
+          "texte": "La porte du Roi — La porte du Roi"
         }
       },
       "verbe": {
-        "id": "autre",
-        "libelle": "Message au commandant",
-        "libre": true,
+        "id": "tenir-rempart",
+        "libelle": "tenir-rempart",
+        "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 3144,
-        "y": 3012,
-        "dans_les_murs": false,
+        "x": 1908,
+        "y": 670,
+        "dans_les_murs": true,
         "secteur": {
-          "id": "porte-dragons",
-          "nom": "La porte des Dragons"
+          "id": "porte-roi",
+          "nom": "La porte du Roi"
         },
         "repere": {
-          "nom": "La porte des Dragons",
-          "distance_m": 0,
-          "distance_texte": "0 m",
+          "nom": "La porte du Roi",
+          "distance_m": 16,
+          "distance_texte": "20 m",
           "direction": null
         },
-        "texte": "La porte des Dragons — La porte des Dragons"
+        "texte": "La porte du Roi — La porte du Roi"
       },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "L'ennemi est devant vous : environ 1 500 fantassins (hommes d'armes, piquiers, 300 archers, levées) dans la plaine du nord, à six cents pas de la porte des Dragons. Tenez la porte et le mur qui la flanque, sur le rempart même, pas dans la rue. Ramenez vos Archers de la porte des Dieux sur le rempart de la porte des Dragons, dans l'heure. Les maçons dressent une barricade derrière la porte et réparent la porte si on la bat. La batterie de scorpions (4) reste à la porte des Dieux et y garde le ciel contre Syrax.",
-      "condition": "S'ils approchent avec bélier ou échelles : archers sur ceux qui portent le bélier et les échelles, piquiers au mur. Si un dragon frappe le rempart : à couvert dans les tours, ne quittez pas le mur. Si la porte cède : tenez la barricade et prévenez la réserve de la rue de Fer et moi.",
+      "but": "Tenir le rempart de la porte du Roi et son battant fermé ; surveiller les pans voisins pour empêcher une escalade qui contournerait la porte. Maintenir une petite réserve locale et une veille alternée pendant toute la nuit ; prévenir le Donjon dès un contact identifié.",
+      "condition": "Aucune sortie ni poursuite ; ne pas ouvrir sur un héraut ou une troupe non authentifiée. Tir seulement sur assaillants identifiés dans la portée et la visibilité réelles, jamais sur les habitants. Si dragon, rester derrière la pierre. Deuxième heure : confirmer les postes ; dès la troisième, veille de nuit et repos alternés. Porte forcée : défendre la rue derrière sans rester sur un pan tourné ; si enveloppé, repli groupé par rue intérieure libre, pas de charge aveugle.",
       "suite": null,
-      "arret": "La porte ne s'ouvre à personne, pas même aux nôtres, sans ordre de ma main. Aucune sortie.",
+      "arret": "",
       "roles": "",
-      "message": {
-        "mission": "L'ennemi est devant vous : environ 1 500 fantassins (hommes d'armes, piquiers, 300 archers, levées) dans la plaine du nord, à six cents pas de la porte des Dragons. Tenez la porte et le mur qui la flanque, sur le rempart même, pas dans la rue. Ramenez vos Archers de la porte des Dieux sur le rempart de la porte des Dragons, dans l'heure. Les maçons dressent une barricade derrière la porte et réparent la porte si on la bat. La batterie de scorpions (4) reste à la porte des Dieux et y garde le ciel contre Syrax.",
-        "limite": "La porte ne s'ouvre à personne, pas même aux nôtres, sans ordre de ma main. Aucune sortie.",
-        "imprevu": "S'ils approchent avec bélier ou échelles : archers sur ceux qui portent le bélier et les échelles, piquiers au mur. Si un dragon frappe le rempart : à couvert dans les tours, ne quittez pas le mur. Si la porte cède : tenez la barricade et prévenez la réserve de la rue de Fer et moi.",
-        "compte_rendu": "Ce que fait l'ennemi du nord (bélier, échelles, mouvements), dès qu'il bouge, et quand vos archers sont en place."
-      },
-      "bataille": {
-        "id": "otto-la-garde-de-la-porte-des-dragons",
-        "nom": "La garde de la porte des Dragons",
-        "chef": "le capitaine des Piquiers",
-        "membres": [
-          {
-            "id": "dra-piques",
-            "nom": "Piquiers (2)"
-          },
-          {
-            "id": "dra-macons",
-            "nom": "Maçons et charpentiers (3)"
-          }
-        ],
-        "detachees": [
-          {
-            "id": "dra-archers",
-            "nom": "Archers"
-          },
-          {
-            "id": "dra-scorpions",
-            "nom": "Batterie de scorpions (4)"
-          }
-        ]
-      },
+      "bataille": null,
       "reorganisation": null,
       "transmission": null,
       "porte_ordre": null
@@ -220,14 +174,14 @@
     {
       "rang": 3,
       "unite": {
-        "id": "res-hommes-1",
-        "nom": "Hommes d'armes (1)",
-        "type": "hommes-d-armes",
+        "id": "lion-milice",
+        "nom": "Milice urbaine (1)",
+        "type": "milice-urbaine",
         "categorie": "colonne",
-        "commandant": "un capitaine de renom",
+        "commandant": "",
         "position": {
-          "x": 1350,
-          "y": 1450,
+          "x": 1100,
+          "y": 1404,
           "dans_les_murs": true,
           "secteur": {
             "id": "porte-lion",
@@ -235,80 +189,45 @@
           },
           "repere": {
             "nom": "La porte du Lion",
-            "distance_m": 268,
-            "distance_texte": "250 m",
-            "direction": "à l'est"
+            "distance_m": 14,
+            "distance_texte": "10 m",
+            "direction": null
           },
-          "texte": "La porte du Lion — 250 m à l'est de : La porte du Lion"
+          "texte": "La porte du Lion — La porte du Lion"
         }
       },
       "verbe": {
-        "id": "autre",
-        "libelle": "Message au commandant",
-        "libre": true,
+        "id": "tenir-rempart",
+        "libelle": "tenir-rempart",
+        "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 2700,
-        "y": 2310,
+        "x": 1100,
+        "y": 1404,
         "dans_les_murs": true,
         "secteur": {
-          "id": "quartiers-nord",
-          "nom": "Les quartiers du nord"
+          "id": "porte-lion",
+          "nom": "La porte du Lion"
         },
         "repere": {
-          "nom": "La place du Puits-des-Dragons",
-          "id": "puits-dragons",
-          "distance_m": 0,
-          "distance_texte": "0 m",
+          "nom": "La porte du Lion",
+          "distance_m": 14,
+          "distance_texte": "10 m",
           "direction": null
         },
-        "texte": "Les quartiers du nord — La place du Puits-des-Dragons"
+        "texte": "La porte du Lion — La porte du Lion"
       },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "L'ennemi s'est aussi montré au nord : environ 1 500 fantassins devant la porte des Dragons. Gardez au couchant une troupe d'hommes d'armes et la garde de maison, comme convenu ; portez l'autre troupe d'hommes d'armes à la place du Puits-des-Dragons, à couvert sous les toits, prête à appuyer la porte des Dragons ou à revenir au couchant. Le train reste dans la rue de Fer.",
-      "condition": "Si la porte des Dragons est assaillie : la troupe du Puits-des-Dragons la soutient sur la barricade. Si une porte du couchant cède : contre-attaquez la tête de l'ennemi et barricadez. Si un dragon brûle vos rangs : dans les maisons, pas en masse sur les places.",
+      "but": "Tenir le rempart de la porte du Lion et son battant fermé ; surveiller les pans voisins pour empêcher une escalade qui contournerait la porte. Maintenir une petite réserve locale et une veille alternée pendant toute la nuit ; prévenir le Donjon dès un contact identifié.",
+      "condition": "Aucune sortie ni poursuite ; ne pas ouvrir sur un héraut ou une troupe non authentifiée. Tir seulement sur assaillants identifiés dans la portée et la visibilité réelles, jamais sur les habitants. Si dragon, rester derrière la pierre. Deuxième heure : confirmer les postes ; dès la troisième, veille de nuit et repos alternés. Porte forcée : défendre la rue derrière sans rester sur un pan tourné ; si enveloppé, repli groupé par rue intérieure libre, pas de charge aveugle.",
       "suite": null,
-      "arret": "Ne sortez pas des murs. Gardez toujours une troupe en main. Le train ne doit jamais approcher d'une porte menacée.",
+      "arret": "",
       "roles": "",
-      "message": {
-        "mission": "L'ennemi s'est aussi montré au nord : environ 1 500 fantassins devant la porte des Dragons. Gardez au couchant une troupe d'hommes d'armes et la garde de maison, comme convenu ; portez l'autre troupe d'hommes d'armes à la place du Puits-des-Dragons, à couvert sous les toits, prête à appuyer la porte des Dragons ou à revenir au couchant. Le train reste dans la rue de Fer.",
-        "limite": "Ne sortez pas des murs. Gardez toujours une troupe en main. Le train ne doit jamais approcher d'une porte menacée.",
-        "imprevu": "Si la porte des Dragons est assaillie : la troupe du Puits-des-Dragons la soutient sur la barricade. Si une porte du couchant cède : contre-attaquez la tête de l'ennemi et barricadez. Si un dragon brûle vos rangs : dans les maisons, pas en masse sur les places.",
-        "compte_rendu": "Où sont vos troupes ce soir, et ce que vous voyez de l'ennemi au couchant et au nord."
-      },
-      "bataille": {
-        "id": "otto-la-reserve-de-la-rue-de-fer",
-        "nom": "La réserve de la rue de Fer",
-        "chef": "le capitaine des Hommes d'armes",
-        "membres": [
-          {
-            "id": "res-hommes-1",
-            "nom": "Hommes d'armes (1)"
-          },
-          {
-            "id": "res-garde",
-            "nom": "Garde de maison (2)"
-          },
-          {
-            "id": "res-scorpions-mobiles",
-            "nom": "Batterie de scorpions mobile"
-          }
-        ],
-        "detachees": [
-          {
-            "id": "res-hommes-2",
-            "nom": "Hommes d'armes (2)"
-          },
-          {
-            "id": "res-train",
-            "nom": "Train de bagages"
-          }
-        ]
-      },
+      "bataille": null,
       "reorganisation": null,
       "transmission": null,
       "porte_ordre": null
@@ -316,209 +235,56 @@
     {
       "rang": 4,
       "unite": {
-        "id": "p-larys",
-        "nom": "lord Larys Fort",
-        "type": "personne",
-        "categorie": "personne",
+        "id": "dieux-milice",
+        "nom": "Milice urbaine (2)",
+        "type": "milice-urbaine",
+        "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 3430,
-          "y": 1220,
+          "x": 1090,
+          "y": 1920,
           "dans_les_murs": true,
           "secteur": {
-            "id": "donjon-rouge",
-            "nom": "Le Donjon Rouge"
+            "id": "porte-dieux",
+            "nom": "La porte des Dieux"
           },
           "repere": {
-            "nom": "Le Donjon Rouge",
-            "distance_m": 4,
-            "distance_texte": "0 m",
+            "nom": "La porte des Dieux",
+            "distance_m": 16,
+            "distance_texte": "20 m",
             "direction": null
           },
-          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+          "texte": "La porte des Dieux — La porte des Dieux"
         }
       },
       "verbe": {
-        "id": "autre",
-        "libelle": "Préparer la sortie secrète des enfants",
+        "id": "tenir-rempart",
+        "libelle": "tenir-rempart",
         "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 3459,
-        "y": 1201,
+        "x": 1090,
+        "y": 1920,
         "dans_les_murs": true,
         "secteur": {
-          "id": "donjon-rouge",
-          "nom": "Le Donjon Rouge"
+          "id": "porte-dieux",
+          "nom": "La porte des Dieux"
         },
         "repere": {
-          "nom": "Le Donjon Rouge",
-          "distance_m": 35,
-          "distance_texte": "40 m",
+          "nom": "La porte des Dieux",
+          "distance_m": 16,
+          "distance_texte": "20 m",
           "direction": null
         },
-        "texte": "Le Donjon Rouge — Le passage dérobé de Maegor",
-        "chateau": "passage-maegor"
+        "texte": "La porte des Dieux — La porte des Dieux"
       },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "Lord Larys conduit les maçons de la garnison pour murer les souterrains que l'on ne garde pas, et prépare dès cet après-midi deux sorties secrètes pour la nuit : une barque sûre au quai d'amont avec un batelier pour le prince Maelor, et un guide par le levant pour la princesse Jaehaera. Il reste lui-même au château : on aura besoin de lui pour le roi.",
-      "condition": "S'il trouve un passage inconnu ou des hommes dans les caves, il le fait garder et murer, et me prévient avant tout le reste.",
-      "suite": null,
-      "arret": "",
-      "roles": "",
-      "bataille": null,
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 5,
-      "unite": {
-        "id": "p-maelor",
-        "nom": "le prince Maelor",
-        "type": "personne",
-        "categorie": "personne",
-        "commandant": "",
-        "position": {
-          "x": 3440,
-          "y": 1250,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "donjon-rouge",
-            "nom": "Le Donjon Rouge"
-          },
-          "repere": {
-            "nom": "Le Donjon Rouge",
-            "distance_m": 27,
-            "distance_texte": "30 m",
-            "direction": null
-          },
-          "texte": "Le Donjon Rouge — Le Donjon Rouge"
-        }
-      },
-      "verbe": {
-        "id": "fuir",
-        "libelle": "Fuir la ville",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 2560,
-        "y": -1480,
-        "dans_les_murs": false,
-        "secteur": {
-          "id": "rive-sud",
-          "nom": "La rive sud de la Néra"
-        },
-        "repere": {
-          "nom": "Le Bac-du-Roi",
-          "id": "bac-du-roi",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
-        },
-        "texte": "La rive sud de la Néra — Le Bac-du-Roi"
-      },
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "à la nuit, si aucun dragon ennemi n'est en vol",
-      "declencheur": {
-        "tous": [
-          {
-            "fait": "nuit"
-          },
-          {
-            "fait": "aucun-dragon-ennemi-en-vol"
-          },
-          {
-            "fait": "aucun-ennemi-dans",
-            "secteur": "rive-nera"
-          }
-        ]
-      },
-      "but": "L'ennemi tient la plaine du nord : la route de la Haye-le-Roi est fermée. Le prince Maelor sort de nuit par les passages de lord Larys, passe la Néra en barque depuis le quai d'amont, en amont de la flotte, jusqu'au Bac-du-Roi, puis s'enfonce vers le sud, loin de l'eau.",
-      "condition": "Si des navires ou un dragon ennemis sont vus sur le fleuve, il rentre à Maegor et attend la nuit suivante.",
-      "suite": null,
-      "arret": "",
-      "roles": "",
-      "bataille": null,
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 6,
-      "unite": {
-        "id": "p-jaehaera",
-        "nom": "la princesse Jaehaera",
-        "type": "personne",
-        "categorie": "personne",
-        "commandant": "",
-        "position": {
-          "x": 3440,
-          "y": 1250,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "donjon-rouge",
-            "nom": "Le Donjon Rouge"
-          },
-          "repere": {
-            "nom": "Le Donjon Rouge",
-            "distance_m": 27,
-            "distance_texte": "30 m",
-            "direction": null
-          },
-          "texte": "Le Donjon Rouge — Le Donjon Rouge"
-        }
-      },
-      "verbe": {
-        "id": "fuir",
-        "libelle": "Fuir la ville",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 4680,
-        "y": 3720,
-        "dans_les_murs": false,
-        "secteur": {
-          "id": "plaine-nord",
-          "nom": "La plaine du nord"
-        },
-        "repere": {
-          "nom": "Les Trois-Ormes",
-          "id": "trois-ormes",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
-        },
-        "texte": "La plaine du nord — Les Trois-Ormes"
-      },
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "à la nuit, si aucun dragon ennemi n'est en vol",
-      "declencheur": {
-        "tous": [
-          {
-            "fait": "nuit"
-          },
-          {
-            "fait": "aucun-dragon-ennemi-en-vol"
-          },
-          {
-            "fait": "aucun-ennemi-dans",
-            "secteur": "porte-fer"
-          }
-        ]
-      },
-      "but": "La princesse Jaehaera sort de nuit par une autre route que son frère : par le levant, en longeant le rempart loin à l'est de l'armée vue dans la plaine du nord, jusqu'aux Trois-Ormes, pour que l'ennemi ne puisse prendre les deux enfants ensemble.",
-      "condition": "Si des feux ou des troupes ennemies sont vus à l'est de la plaine du nord, elle rentre à Maegor et attend un autre ordre.",
+      "but": "Tenir le rempart de la porte des Dieux et son battant fermé ; surveiller les pans voisins pour empêcher une escalade qui contournerait la porte. Maintenir une petite réserve locale et une veille alternée pendant toute la nuit ; prévenir le Donjon dès un contact identifié.",
+      "condition": "Aucune sortie ni poursuite ; ne pas ouvrir sur un héraut ou une troupe non authentifiée. Tir seulement sur assaillants identifiés dans la portée et la visibilité réelles, jamais sur les habitants. Si dragon, rester derrière la pierre. Deuxième heure : confirmer les postes ; dès la troisième, veille de nuit et repos alternés. Porte forcée : défendre la rue derrière sans rester sur un pan tourné ; si enveloppé, repli groupé par rue intérieure libre, pas de charge aveugle.",
       "suite": null,
       "arret": "",
       "roles": "",

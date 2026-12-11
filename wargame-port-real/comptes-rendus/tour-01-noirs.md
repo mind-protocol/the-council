@@ -1,9 +1,9 @@
-Premier jour, de l'aube à la treizième heure. Journée sans combat.
+# Tour 01 — Noirs
 
-Syrax s'est posée dans la plaine du couchant, au milieu des chevaliers et des mercenaires ; elle s'est reposée tout le jour. Fumée-des-Mers, qui tournait au-dessus de la rive sud, s'y est posée lui aussi : ser Addam ne l'a pas gardé douze heures en l'air sans ordre.
+Syrax s'est posé au repos après avoir épuisé son endurance en vol ; il ne peut pas reprendre l'air immédiatement.
 
-Vos quatre lettres sont parties à cheval vers les commandants de l'escadre, de l'assaut du port, de la colonne du nord et de la garde des routes du couchant ; ils les liront avant de donner leurs prochains ordres. Jusque-là leurs batailles sont restées où elles étaient.
+Le jour est à sa treizième heure. Aucun combat ni incendie n'est signalé à votre quartier général.
 
-L'ordre aux gens de Mysaria n'est pas parti : aucun cavalier ne passe de la plaine du couchant au Culpucier, les portes sont closes et l'eau coupe le reste.
+Les dépêches des commandants arrivées par cavalier portent leurs propres nouvelles datées ; les mouvements hors de votre vue directe ne sont pas confirmés ici.
 
-De votre camp, on voit les remparts du couchant garnis, la porte du Lion et la porte des Dieux fermées ; rien n'est sorti de la ville par l'ouest. Une brume épaisse couvre toujours la baie et la Néra.
+Aucun de vos messages n'est resté sans cavalier ce tour.

@@ -1,0 +1,986 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 65,
+  "phase": "assaut",
+  "moment": "Sixième jour, l'aube — première heure du jour — accalmie de deux heures",
+  "joueur": "capitaines_verts",
+  "joueur_nom": "Les capitaines des Verts",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-10T17:01:21.400Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "gad-arbaletriers",
+        "nom": "Arbalétriers (3)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3432,
+          "y": 1402,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le coude de la Geôle",
+            "id": "coude-geole",
+            "distance_m": 58,
+            "distance_texte": "60 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Crochet — 60 m au nord-est de : Le coude de la Geôle"
+        }
+      },
+      "verbe": {
+        "id": "distribuer-grain",
+        "libelle": "Distribuer du grain",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3432,
+        "y": 1402,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le coude de la Geôle",
+          "id": "coude-geole",
+          "distance_m": 58,
+          "distance_texte": "60 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le Crochet — 60 m au nord-est de : Le coude de la Geôle"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à réception du message, minute 15 ; une fois seulement",
+      "but": "J'exécute l'ordre d'Otto : distribuez au Crochet jusqu'à 300 rations, depuis les réserves du camp effectivement accessibles, pour apaiser le quartier. Les arbalétriers restent sur place à couvert ; n'allez pas au marché. Si aucune réserve n'est disponible, ne prélevez rien et signalez l'obstacle.",
+      "condition": "Interrompre immédiatement si le Crochet est attaqué ; défendre à couvert. Aucune seconde dépense.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 15
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "gad-scorpions",
+        "nom": "Batterie de scorpions (5)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3572,
+          "y": 1143,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 162,
+            "distance_texte": "150 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Donjon Rouge — 150 m au sud-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3523,
+        "y": 1067,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 180,
+          "distance_texte": "200 m",
+          "direction": "au nord"
+        },
+        "texte": "Le marché aux poissons — Courtine sud",
+        "chateau": "courtine-sud"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à réception du message, minute 15",
+      "but": "J'exécute l'ordre d'Otto : restez à la Courtine sud, sans déplacement. Les coupe-jarrets ont été vus au tour 64 à portée (189 m), mais je n'ai pas de confirmation fraîche qu'ils soient encore visibles et identifiés : ne tirez pas sur leur ancienne position. Si vous les retrouvez et les identifiez, tirez pour interdire leur approche, sans poursuite ; gardez une capacité de tir contre tout dragon bas, prioritaire s'il menace directement.",
+      "condition": "Aucun tir sur habitants ni position ancienne. Pas de poursuite. Si le Crochet est attaqué, les arbalétriers interrompent le secours et tiennent à couvert.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 15
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "fer-macons",
+        "nom": "Maçons et charpentiers (2)",
+        "type": "macons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4410,
+          "y": 2068,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 82,
+            "distance_texte": "80 m",
+            "direction": "au nord"
+          },
+          "texte": "La porte de Fer — 80 m au nord de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3550,
+        "y": 1850,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-fer",
+          "nom": "La rue de Fer"
+        },
+        "repere": {
+          "nom": "La place du Puits-de-Fer",
+          "id": "puits-fer",
+          "distance_m": 160,
+          "distance_texte": "150 m",
+          "direction": "au nord"
+        },
+        "texte": "La rue de Fer — 150 m au nord de : La place du Puits-de-Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "dès réception du message, à la minute 26 ; poursuivre durant la seconde heure si la première ne suffit pas",
+      "but": "J'exécute l'ordre reçu : je mène les maçons par la rue de Fer vers Rhaenys, sans dégarnir Fer ni Devant la barbacane. En chemin, si la route est menacée, je suspends et reviens sans combattre ; une fois dans une partie calme tenue seule par nous, distribuer 300 rations au plus, puis regagner la protection par la rue de Fer.",
+      "condition": "Si la route ou le quartier est menacé, revenir sans combattre ; ne pas aller à la Fosse ni à la porte des Dragons. Ne pas dépasser 300 rations ; si elles ne sont pas accessibles, signaler le blocage sans prétendre les avoir distribuées.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 26
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "fer-piques",
+        "nom": "Piquiers (1)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4440,
+          "y": 1992,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4440,
+        "y": 1992,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement à réception",
+      "but": "J'exécute la limite reçue : maintenir la défense de Fer pendant que les maçons portent le secours, et ne pas ouvrir la porte aux coureurs du roi sans identification et examen des abords.",
+      "condition": "",
+      "suite": null,
+      "arret": "Ne dégarnir ni la porte de Fer ni Devant la barbacane ; la porte reste fermée sans identification vérifiée.",
+      "roles": "Piquiers et arbalétriers tiennent le rempart ; scorpions gardent le ciel et le mur ; Manteaux d'or demeurent à Devant la barbacane ; les maçons seuls partent au secours.",
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-de-fer",
+        "nom": "La garde de la porte de Fer",
+        "chef": "le capitaine des Piquiers",
+        "membres": [
+          {
+            "id": "fer-piques",
+            "nom": "Piquiers (1)"
+          },
+          {
+            "id": "fer-arbaletriers",
+            "nom": "Arbalétriers (2)"
+          },
+          {
+            "id": "fer-scorpions",
+            "nom": "Batterie de scorpions (3)"
+          },
+          {
+            "id": "fer-macons",
+            "nom": "Maçons et charpentiers (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "fer-manteaux",
+            "nom": "Manteaux d'or (Guet) (1)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 26
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "dra-piques",
+        "nom": "Piquiers (2)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3271,
+          "y": 2105,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "fosse-dragons",
+            "nom": "La Fosse aux Dragons"
+          },
+          "repere": {
+            "nom": "La Fosse aux Dragons",
+            "id": "fosse-dragons",
+            "distance_m": 5,
+            "distance_texte": "10 m",
+            "direction": null
+          },
+          "texte": "La Fosse aux Dragons — La Fosse aux Dragons"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3272,
+        "y": 2150,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "fosse-dragons",
+          "nom": "La Fosse aux Dragons"
+        },
+        "repere": {
+          "nom": "La porte de la Fosse",
+          "distance_m": 35,
+          "distance_texte": "40 m",
+          "direction": null
+        },
+        "texte": "La Fosse aux Dragons — La porte de la Fosse"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la limite reçue : tenir la porte de la Fosse sans sortie ni combat contre les habitants ; elle est toujours fermée et intacte.",
+      "condition": "Ne poursuivre personne ; repousser seulement une attaque armée directe.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "dra-archers",
+        "nom": "Archers",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3272,
+          "y": 2150,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "fosse-dragons",
+            "nom": "La Fosse aux Dragons"
+          },
+          "repere": {
+            "nom": "La porte de la Fosse",
+            "distance_m": 35,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "La Fosse aux Dragons — La porte de la Fosse"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3272,
+        "y": 2150,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "fosse-dragons",
+          "nom": "La Fosse aux Dragons"
+        },
+        "repere": {
+          "nom": "La porte de la Fosse",
+          "distance_m": 35,
+          "distance_texte": "40 m",
+          "direction": null
+        },
+        "texte": "La Fosse aux Dragons — La porte de la Fosse"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : demeurer au rempart et garder la porte, sans tirer sur la foule. Je conserve mes six traits pour une menace armée.",
+      "condition": "Tirer uniquement sur des soldats ennemis qui menacent la porte, jamais sur les habitants.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "dra-scorpions",
+        "nom": "Batterie de scorpions (4)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 1250,
+          "y": 1950,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dieux",
+            "nom": "La porte des Dieux"
+          },
+          "repere": {
+            "nom": "Le carrefour des Harnais",
+            "id": "carrefour-harnais",
+            "distance_m": 93,
+            "distance_texte": "90 m",
+            "direction": "au nord-est"
+          },
+          "texte": "La porte des Dieux — 90 m au nord-est de : Le carrefour des Harnais"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1250,
+        "y": 1950,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dieux",
+          "nom": "La porte des Dieux"
+        },
+        "repere": {
+          "nom": "Le carrefour des Harnais",
+          "id": "carrefour-harnais",
+          "distance_m": 93,
+          "distance_texte": "90 m",
+          "direction": "au nord-est"
+        },
+        "texte": "La porte des Dieux — 90 m au nord-est de : Le carrefour des Harnais"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise avec prudence : maintenir la batterie en état à la porte des Dieux. Les navires noirs visibles au port ne sont pas une cible de cette batterie depuis sa position.",
+      "condition": "Ne pas tirer sans cible ennemie identifiée et à portée.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "dra-macons",
+        "nom": "Maçons et charpentiers (3)",
+        "type": "macons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3303,
+          "y": 2062,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "fosse-dragons",
+            "nom": "La Fosse aux Dragons"
+          },
+          "repere": {
+            "nom": "La Fosse aux Dragons",
+            "id": "fosse-dragons",
+            "distance_m": 58,
+            "distance_texte": "60 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La Fosse aux Dragons — 60 m au sud-est de : La Fosse aux Dragons"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3303,
+        "y": 2062,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "fosse-dragons",
+          "nom": "La Fosse aux Dragons"
+        },
+        "repere": {
+          "nom": "La Fosse aux Dragons",
+          "id": "fosse-dragons",
+          "distance_m": 58,
+          "distance_texte": "60 m",
+          "direction": "au sud-est"
+        },
+        "texte": "La Fosse aux Dragons — 60 m au sud-est de : La Fosse aux Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la reconnaissance demandée depuis l'abri : observer la foule, les foyers et les accès autour de la Fosse, sans distribution ni dépense de grain.",
+      "condition": "Ne pas sortir dans la foule ni approcher flammes ou soldats.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 9,
+      "unite": {
+        "id": "dj-garde",
+        "nom": "Garde de maison (1)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3456,
+          "y": 1293,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 73,
+            "distance_texte": "70 m",
+            "direction": "au nord"
+          },
+          "texte": "Le Donjon Rouge — 70 m au nord de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1293,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 73,
+          "distance_texte": "70 m",
+          "direction": "au nord"
+        },
+        "texte": "Le Donjon Rouge — Ses caves",
+        "chateau": "caves-main"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : la Garde de maison est physiquement dans Ses caves. Vérifier et consigner sur place les accès, traces, verrous et débouchés, puis tenir l'entrée ; ne pas annoncer un résultat qui ne figure pas dans le constat.",
+      "condition": "Si un intrus apparaît, le contenir depuis les accès gardés sans poursuite dans un passage inconnu ; si un verrou bloque l'inspection, rester au seuil et en rapporter l'emplacement exact.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 10,
+      "unite": {
+        "id": "dj-scorpions-2",
+        "nom": "Batterie de scorpions (2)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3524,
+          "y": 1112,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 145,
+            "distance_texte": "150 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Donjon Rouge — 150 m au sud-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "guetter-ciel",
+        "libelle": "Guetter le ciel",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3523,
+        "y": 1067,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 180,
+          "distance_texte": "200 m",
+          "direction": "au nord"
+        },
+        "texte": "Le marché aux poissons — Courtine sud",
+        "chateau": "courtine-sud"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : maintenir la surveillance depuis la Courtine sud. Les coupe-jarrets ont été vus au tour 64, pas identifiés à l'instant ; ne pas tirer sur une position ancienne.",
+      "condition": "Dès qu'un groupe hostile est de nouveau identifié et exposé à portée, tirer pour interdire son approche ; si la cible n'est pas retrouvée, conserver les traits et la veille.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 11,
+      "unite": {
+        "id": "dj-garde-royale",
+        "nom": "Garde Royale et escorte",
+        "type": "garde-royale",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3456,
+          "y": 1147,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 81,
+            "distance_texte": "80 m",
+            "direction": "au sud"
+          },
+          "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : garder le roi et les enfants à Maegor, ainsi que le Pont-levis. Ne pas poursuivre les coupe-jarrets ni ouvrir le passage dérobé.",
+      "condition": "Si une intrusion apparaît dans les caves ou un débouché, maintenir la garde du roi et contenir depuis les accès gardés, sans s'engager dans un passage inconnu.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 12,
+      "unite": {
+        "id": "res-hommes-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3331,
+          "y": 1369,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le coude de la Geôle",
+            "id": "coude-geole",
+            "distance_m": 66,
+            "distance_texte": "70 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le Crochet — 70 m à l'ouest de : Le coude de la Geôle"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3305,
+        "y": 1229,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 45,
+          "distance_texte": "50 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Le Crochet — Rues de la poterne",
+        "chateau": "rues-poterne"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la mission reçue : tenir la ligne des Rues de la poterne et empêcher le retour vers le pied du château. Les coupe-jarrets (1), peut-être cent, ont été vus à 3383,1142 en marche vers le marché aux poissons ; je ne descends pas les poursuivre.",
+      "condition": "S'ils reviennent à portée de la ligne, les repousser sous la courtine et rester en liaison avec le château ; ne pas frapper d'habitants et ne pas suivre l'ennemi au marché.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 13,
+      "unite": {
+        "id": "res-hommes-2",
+        "nom": "Hommes d'armes (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3419,
+          "y": 1369,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le coude de la Geôle",
+            "id": "coude-geole",
+            "distance_m": 26,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — Le coude de la Geôle"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3419,
+        "y": 1369,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le coude de la Geôle",
+          "id": "coude-geole",
+          "distance_m": 26,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "Le Crochet — Le coude de la Geôle"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la mission reçue : maintenir les 245 hommes en réserve au coude de la Geôle pour couvrir la ligne et son repli. La menace est signalée en marche, mais aucun besoin de déplacer toute la bataille vers elle.",
+      "condition": "N'engagez la réserve que si la ligne est réellement assaillie ou doit se replier ; ne poursuivez jamais vers les Fours-Bas ou le marché.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 14,
+      "unite": {
+        "id": "res-garde",
+        "nom": "Garde de maison (2)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3530,
+          "y": 1391,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le coude de la Geôle",
+            "id": "coude-geole",
+            "distance_m": 138,
+            "distance_texte": "150 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Crochet — 150 m à l'est de : Le coude de la Geôle"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3530,
+        "y": 1391,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le coude de la Geôle",
+          "id": "coude-geole",
+          "distance_m": 138,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Crochet — Mur du nord",
+        "chateau": "mur-nord"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : tenir le Mur du nord et veiller aux accès. Les coupe-jarrets vus par les hommes d'armes (1) sont à 289 m, hors de portée de tir de la garde ; je ne la dépouille pas du rempart pour une marche incertaine.",
+      "condition": "Si une infiltration ou une échelle est observée au mur, défendre l'accès et faire donner l'alerte ; autrement rester à ce poste.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 15,
+      "unite": {
+        "id": "res-train",
+        "nom": "Train de bagages",
+        "type": "train",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3589,
+          "y": 1259,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 161,
+            "distance_texte": "150 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3589,
+        "y": 1259,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 161,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — Les cours",
+        "chateau": "cours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : le train vide demeure abrité dans Les cours, avec zéro ration. Aucun grain ne peut être distribué.",
+      "condition": "Ne sortez pas des cours et ne vous exposez pas.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

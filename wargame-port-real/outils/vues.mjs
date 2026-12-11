@@ -659,13 +659,27 @@ function messagersDe(camp, anciens) {
     if (!arrive && retard > R.messager_oublie_tours) continue;              // sans nouvelles depuis trop longtemps
     const etat = arrive ? 'arrivé' : retard > 0 ? 'sans nouvelles' : 'en route';
     const perdu = !arrive && !['en route', 'retardé'].includes(m.sort || 'en route');
+    let x = perdu && a ? a.x : m.x ?? a?.x ?? null, y = perdu && a ? a.y : m.y ?? a?.y ?? null;
+    // La position vient de l'horloge du monde et du temps de chevauchée inscrit au départ.
+    // Aucune interpolation côté navigateur : les vues de tous les camps lisent la même unité au même endroit.
+    const route = m.trajet || a?.trajet, depart = m.depart_horloge;
+    if (!perdu && arrive && Array.isArray(route) && route.length > 1) { x = route.at(-1)[0]; y = route.at(-1)[1]; }
+    if (!perdu && etat === 'en route' && Number(m.minutes) > 0 && depart && Array.isArray(route) && route.length > 1 && verite.horloge) {
+      const debut = Number(depart.jour || 0) * 1440 + Number(depart.heure || 0) * 60 + Number(depart.minute || 0);
+      const maintenant = Number(verite.horloge.jour || 0) * 1440 + Number(verite.horloge.heure || 0) * 60 + Number(verite.horloge.minute || 0);
+      const f = Math.max(0, Math.min(1, (maintenant - debut) / Number(m.minutes)));
+      const longueurs = route.slice(1).map((q, i) => Math.hypot(q[0] - route[i][0], q[1] - route[i][1]));
+      let reste = f * longueurs.reduce((n, v) => n + v, 0), i = 0;
+      for (; i < longueurs.length - 1 && reste > longueurs[i]; i++) reste -= longueurs[i];
+      const t = longueurs[i] ? Math.min(1, reste / longueurs[i]) : 0;
+      x = route[i][0] + (route[i + 1][0] - route[i][0]) * t; y = route[i][1] + (route[i + 1][1] - route[i][1]) * t;
+    }
     liste.push({
       id: m.id, porteur: m.porteur || 'cavalier', nom: m.nom || 'Messager', vers: m.vers, ordre: m.ordre,
-      // un messager perdu reste dessiné là où le camp l'a vu pour la dernière fois, pas là où il est tombé
-      x: perdu && a ? a.x : m.x ?? a?.x ?? null, y: perdu && a ? a.y : m.y ?? a?.y ?? null,
+      x, y, progression: !perdu && etat === 'en route' && Number(m.minutes) > 0 && depart && verite.horloge ? Math.max(0, Math.min(100, Math.round(((Number(verite.horloge.jour || 0) * 1440 + Number(verite.horloge.heure || 0) * 60 + Number(verite.horloge.minute || 0)) - (Number(depart.jour || 0) * 1440 + Number(depart.heure || 0) * 60 + Number(depart.minute || 0))) / Number(m.minutes) * 100))) : null,
       depart: a?.depart || m.depart || `au tour ${m.parti_au_tour ?? '?'}`,
       arrivee_prevue: etat === 'arrivé' ? 'arrivé' : etat === 'sans nouvelles' ? `attendu depuis ${retard} tour${retard > 1 ? 's' : ''}` : (m.arrivee_prevue || `au tour ${prevu}`),
-      etat, ...(m.trajet || a?.trajet ? { trajet: m.trajet || a.trajet } : {}),
+      etat, ...(route ? { trajet: route } : {}),
     });
   }
   return liste;

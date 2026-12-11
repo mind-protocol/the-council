@@ -29,7 +29,7 @@ Les coordonnées sont en mètres ; y croît vers le nord.
 
 1. **Lis la carte avant le catalogue.** Par où peut-on entrer dans la ville : quelles portes, quels quais, quelle
    muraille basse ? Où un dragon fait-il le plus de mal ? Où se joue la victoire ?
-2. **Fais un plan en trois phrases**, puis achète pour ce plan. Une armée sans plan est une liste de courses.
+2. **Écris un plan détaillé de six à dix phrases et un calendrier de campagne**, puis achète et place pour ce plan. Une armée sans plan est une liste de courses.
 3. **Tu ne connais pas l'armée d'en face** : compose contre plusieurs attaques possibles, pas contre une seule, et
    garde une réserve mobile.
 4. **Les capacités valent leur prix quand elles servent ton plan** — des piquiers à une porte, des arbalétriers sur
@@ -67,29 +67,50 @@ En plus des unités, tu peux acheter des **atouts** : des situations de départ,
   et ses points sont perdus.
 - Si le compte des atouts est faux (plafond dépassé, budget dépassé), **tous** tes atouts sont écartés.
 
-## Les batailles (obligatoires : elles se rangent maintenant, pas au premier tour)
+## Les colonnes de commandants (champ interne `batailles`, obligatoire)
 
-Pendant la partie tu ne commandes pas chaque troupe : tu écris à des **commandants de bataille**, qui mènent chacun
-plusieurs troupes et décident sur place. Tu ranges donc tes troupes en batailles **dès la composition**.
+Organise l'armée **par commandant** : une colonne est un groupe de troupes confié à un commandant, qui décide sur place.
+Tu poses les unités sous leur commandant dès la composition. Le moteur garde le nom historique `batailles` dans ses
+fichiers et dans la feuille JSON ; dans ton raisonnement et tes textes, parle de colonnes.
 
-- Une bataille : un `nom` (40 caractères au plus), un `chef` (l'`id` de la troupe avec laquelle se tient son commandant,
-  prise parmi ses membres ; choisis la plus solide) et ses `membres` (les `id` de tes unités).
-- **Combien :** cinq batailles au plus, sans rien payer, commandants achetés ou non. Un « commandant de bataille »
-  acheté n'en donne pas de supplémentaire. Une bataille de trop fait refuser la feuille.
+- Une colonne est techniquement un objet `{ "nom": "…", "chef": "ID d'une troupe", "membres": ["ID de troupe", …] }`.
+  Le `chef` est la troupe auprès de laquelle se tient le commandant, pas le personnage nommé : choisis la troupe la plus
+  solide et place-la avec le reste du groupe.
+- **Commence par les commandants nommés.** Lis `commandants-nommes.json`. Choisis ceux dont la manière et les affinités
+  servent le plan, puis forme une colonne adaptée à chacun. Après installation, la table affecte automatiquement les
+  personnages selon le nom tactique de la colonne et leurs affinités. Pour choisir exactement un personnage, inclus son
+  nom complet, son nom sans titre ou son identifiant dans le nom de la colonne, puis ajoute la mission : « Criston Cole —
+  cavalerie », « Colonne de Lord Corlys Velaryon — flotte ». Sans mention explicite, le moteur choisit le meilleur accord
+  d'affinités. L'affectation reste visible et modifiable dans l'interface.
+- **Combien :** au plus `{{batailles_gratuites}}` colonnes gratuites, puis une par commandant acheté, sans dépasser `{{batailles_max}}`. Une colonne au-delà du plafond réel fait refuser la feuille. Ne laisse pas une formation utile sans commandement pour respecter une ancienne limite fixe.
 - **Qui s'y range :** toute troupe posée sur la carte ou embarquée — infanterie, cavalerie, tireurs, défenses, engins,
   navires. **Jamais** les dragons, les personnes, le trésor, les réseaux ni les soutiens : ceux-là, tu les commandes en
   personne. Un matériel attaché à une troupe (`attache_a`) suit sa troupe : ne le liste pas à part s'il n'a pas de place
   à lui sur la carte.
-- Une troupe n'est que dans **une** bataille. Range-les toutes, ou presque : une troupe hors bataille te coûte un de tes
+- Une troupe n'est que dans **une** colonne. Range-les toutes, ou presque : une troupe hors colonne te coûte un de tes
   rares ordres directs à chaque tour.
 - **Toutes dans le secteur du chef.** Une troupe n'est « en ligne » que si elle est posée dans le **même secteur** que
   la troupe de son chef (une troupe embarquée compte pour le secteur de sa nef). Posée dans un autre secteur, même à
-  cinquante mètres, elle commence **détachée** : les ordres de la bataille ne lui arrivent que par messager, avec son
+  cinquante mètres, elle commence **détachée** : les ordres de la colonne ne lui arrivent que par messager, avec son
   délai. Vérifie le secteur de chaque point de pose : une limite de secteur peut passer au milieu d'un groupe serré.
-  La feuille est refusée tant qu'une bataille est ainsi coupée.
-- **Une bataille, une mission, un lieu.** Mets ensemble ce qui combattra ensemble et se trouve au même endroit : la
-  garde d'une porte, la garnison du château, la colonne d'assaut, la flotte, la réserve. Des troupes posées loin les
-  unes des autres font une mauvaise bataille : son commandant ne mène bien que ce qu'il a sous la main.
+  La feuille est refusée tant qu'une colonne est ainsi coupée.
+- **Une colonne, une mission, un lieu.** Mets ensemble les unités qui obéiront au même commandant, combattront ensemble
+  et se trouvent au même endroit : la garde d'une porte, la garnison du château, l'assaut, la flotte, la réserve. Ne
+  sépare pas les unités d'un commandant entre plusieurs colonnes ; ne regroupe pas sous un même commandant des forces
+  dispersées ou chargées de missions incompatibles.
+
+## Le calendrier de campagne (obligatoire)
+
+Prévois les premières 24 heures de la bataille, même si les ordres détaillés viendront plus tard. Le calendrier
+commence à H+0, première heure de l'engagement ; il ne prétend pas que les troupes agissent avant le début de la
+partie. Donne quatre blocs successifs de six heures (H+0, H+6, H+12, H+18), chacun avec un but et des actions
+concrètes. Indique les conditions qui feraient changer la suite et le repli prévu. Fais apparaître l'effort principal,
+le rôle des colonnes, les commandants, la réserve et la réponse aux menaces majeures. Distingue les faits connus,
+les hypothèses et ce qui dépendra des premières nouvelles. Le calendrier est une prévision, pas une feuille d'ordres.
+- **Les commandants nommés.** Lis `commandants-nommes.json` et répartis les missions selon leurs aptitudes ; le nom de
+  chaque colonne doit faire correspondre clairement le rôle (Donjon/garnison, porte/Guet, flotte/escadre, cavalerie,
+  assaut/réserve) à l'affinité du commandant attendu. Évite les noms génériques et les rôles identiques qui brouillent
+  l'affectation automatique.
 
 ## Ce que tu rends
 
@@ -97,7 +118,13 @@ plusieurs troupes et décident sur place. Tu ranges donc tes troupes en bataille
 
 ```json
 {
-  "plan": "Ton plan, en trois ou quatre phrases : ce que tu veux tenir ou prendre, et comment.",
+  "plan": "Ton plan détaillé, en six à dix phrases : objectif et condition de victoire ; effort principal et axe ; rôle de chaque colonne ; troupes, commandants et moyens affectés ; séquence et calendrier ; réserve ; déclencheur qui te ferait changer de plan ; repli ; risques acceptés. Distingue ce qui est certain de ce qui dépend d'une hypothèse.",
+  "calendrier": [
+    { "dans_h": 0, "but": "but des six premières heures", "actions": "actions principales", "si": "condition qui change la suite", "repli": "solution de rechange" },
+    { "dans_h": 6, "but": "but des six heures suivantes", "actions": "actions prévues", "si": "", "repli": "" },
+    { "dans_h": 12, "but": "but des six heures suivantes", "actions": "actions prévues", "si": "", "repli": "" },
+    { "dans_h": 18, "but": "but des six heures suivantes", "actions": "actions prévues", "si": "", "repli": "" }
+  ],
   "unites": [
     { "id": "porte-du-roi-piques", "ref": "piquiers", "x": 1200, "y": 800 },
     { "id": "galeres-1", "ref": "galeres", "quantite": 6, "x": 5200, "y": 400 },
@@ -108,7 +135,7 @@ plusieurs troupes et décident sur place. Tu ranges donc tes troupes en bataille
     { "atout": "or-des-banquiers", "quantite": 2 }
   ],
   "batailles": [
-    { "nom": "La garde de la porte du Roi", "chef": "porte-du-roi-piques", "membres": ["porte-du-roi-piques", "porte-du-roi-archers"] }
+    { "nom": "Colonne de garde — porte du Roi", "chef": "porte-du-roi-piques", "membres": ["porte-du-roi-piques", "porte-du-roi-archers"] }
   ]
 }
 ```
@@ -116,7 +143,8 @@ plusieurs troupes et décident sur place. Tu ranges donc tes troupes en bataille
 - `id` : un nom court à toi, sans espace, différent pour chaque unité.
 - `ref` : celui du catalogue, tel quel.
 - `atouts` : facultatif ; `atout` = l'`id` dans `atouts.json`, `choix` selon ce que l'atout demande.
-- `batailles` : **obligatoire**, voir « Les batailles » ci-dessous.
+- `batailles` : **obligatoire**, liste technique des colonnes ; voir « Les colonnes de commandants » ci-dessus.
+- `calendrier` : **obligatoire**, quatre blocs successifs de six heures à partir de H+0, voir « Le calendrier de campagne ».
 - Avant de finir, **refais l'addition des prix** (unités **et** atouts) et vérifie chaque `x`, `y` contre `points-de-pose.json`.
 
 Si ta feuille est refusée, on te la rend avec la liste de ses erreurs et tu la corriges ; trois tentatives en tout,

@@ -3,211 +3,58 @@
   "partie": "prise-de-port-real",
   "pouces": [
     {
-      "quand": "2026-12-08T22:01:35.644Z",
+      "quand": "2026-12-11T12:32:48.091Z",
+      "passage": 1,
+      "tour": 5,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "⚔️ **500 attaquants contre 750 défenseurs**, mais seulement 120 engagés de chaque côté : voilà pourquoi la masse ne suffit pas aux Dragons. La reconstitution avec `horloge-combat.mjs`, fonctions `entreesParDefaut` et `calculer`, donne un rapport de mêlée de 43",
+      "le": "2026-12-11T12:33:59.863Z"
+    },
+    {
+      "quand": "2026-12-11T12:32:48.091Z",
+      "passage": 4,
+      "tour": 5,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — tactique : préserver la cible explicite.** Dans `serveur.mjs`, fonction `composerFeuille`, normaliser aussi `{ \"observation\": \"obs-…\" }` vers le format canonique `{ \"genre\": \"observation\", \"id\": \"obs-…\" }`, après vérification dans la vue du d",
+      "le": "2026-12-11T12:34:54.934Z"
+    },
+    {
+      "quand": "2026-12-11T12:33:46.370Z",
+      "passage": 2,
+      "tour": 6,
+      "moment": "question",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — réalisme et tactique : empêcher la barricade arrière de protéger automatiquement la porte.** Dans `outils/horloge-combat.mjs`, fonction `entreesParDefaut`, pour un combat de passage `porte`, n'accorder le −2 de barricade que si l'ouvrage est ",
+      "le": "2026-12-11T12:35:58.436Z"
+    },
+    {
+      "quand": "2026-12-11T12:50:49.201Z",
       "passage": 0,
-      "tour": 1,
-      "moment": "avant",
+      "tour": 6,
+      "moment": "apres",
       "avis": "haut",
-      "extrait": "Bonsoir à tous, et bienvenue en tribune pour la cinquième prise de Port-Réal ! La reine n'a pas traîné : pas de sommation, pas de journée d'encerclement, tout son poids part par l'eau, 2 460 hommes à bord pour le quai d'amont et la porte de la Gadoue.",
-      "le": "2026-12-08T22:02:49.022Z"
+      "extrait": "📜 **Le dossier disponible ne confirme pas une clôture du tour 6.** `mj/calculs.jsonl` contient un seul calcul du tour 6, sans `fin-de-tour` ; les comptes rendus annoncés sont absents, et `etat/verite.json` reste au jour 3, deuxième heure. Je peux donc analyse",
+      "le": "2026-12-11T12:51:19.271Z"
     },
     {
-      "quand": "2026-12-09T17:44:34.556Z",
-      "passage": 1,
-      "tour": 26,
-      "moment": "avant",
-      "avis": "haut",
-      "extrait": "Après l'échec, la reine pose le vrai problème tactique de la partie 🎯. *« Le Donjon est trop bien battu par les scorpions de la courtine sud. Pas de nouvel assaut tant que ces batteries ne sont pas tues. »* Ses pistes : *« un feu précis d'un dragon sur une ba",
-      "le": "2026-12-09T17:46:22.500Z"
-    },
-    {
-      "quand": "2026-12-09T17:57:00.651Z",
+      "quand": "2026-12-11T12:50:49.201Z",
       "passage": 3,
-      "tour": 27,
+      "tour": 6,
       "moment": "apres",
       "avis": "haut",
-      "extrait": "**Ma suggestion (fiabilité, donc réalisme)** : qu'un ordre d'arrêt donné à la bataille arrête ses troupes pour le moteur 📜. Dans `horloge-rencontres.mjs`, `repriseDuCombat` et la reprise des tirs : ne compter comme *libre* qu'une troupe dont la bataille n'a r",
-      "le": "2026-12-09T17:58:39.358Z"
+      "extrait": "🔧 **Suggestion — réalisme et tactique : reconnaître les assaillants restés au contact extérieur.** Dans `outils/horloge.mjs`, fonction `avancer`, compléter la sélection de reprise par les identifiants de `c.attaquants` encore au débouché extérieur du passage,",
+      "le": "2026-12-11T12:52:08.375Z"
     },
     {
-      "quand": "2026-12-09T18:01:23.839Z",
-      "passage": 1,
-      "tour": 28,
-      "moment": "apres",
-      "avis": "haut",
-      "extrait": "L'arbitre a bien jugé la suite, et le brouillard joue enfin à plein 📜. *« La lettre est lue et portée à Otto, comme le serait tout pli saisi. »* Son compte rendu lui donne tout : cesser le duel d'archers, fixer la barricade sans l'attaquer, et *« occuper, ave",
-      "le": "2026-12-09T18:02:23.620Z"
-    },
-    {
-      "quand": "2026-12-09T18:10:45.368Z",
-      "passage": 1,
-      "tour": 31,
-      "moment": "avant",
-      "avis": "haut",
-      "extrait": "La reine a deviné la perte de sa lettre au silence, et elle renvoie 📜. Carnet : *« Nord (lettre du T31, elle remplace celle du T28, toujours en route) »*. Trois tours *en route* pour un trajet d'une demi-heure : l'état de la lettre lui a suffi pour douter. C'",
-      "le": "2026-12-09T18:13:26.572Z"
-    },
-    {
-      "quand": "2026-12-09T18:17:11.745Z",
-      "passage": 4,
-      "tour": 31,
-      "moment": "apres",
-      "avis": "haut",
-      "extrait": "**Ma suggestion (réalisme et tactique)** : écrire la règle de la troupe tournée 🔥. Dans `resoudre.mjs`, une commande `repli --pion X --lieu Y` pour une troupe prise de face et de flanc : 2d6, +1 de nuit, +1 si une troupe amie en ordre est à 200 m, −1 si ébran",
-      "le": "2026-12-09T18:19:04.501Z"
-    },
-    {
-      "quand": "2026-12-09T18:22:13.822Z",
-      "passage": 4,
-      "tour": 32,
-      "moment": "apres",
-      "avis": "haut",
-      "extrait": "**Ma suggestion (fiabilité, d'abord)** : qu'un arrêt du temps ne remette jamais la vérité à zéro 🔥. Dans `horloge-tour.mjs`, là où l'horloge s'arrête sur une question puis reprend : écrire dans `verite.json` tout ce qui a été joué jusqu'à la minute d'arrêt av",
-      "le": "2026-12-09T18:24:04.061Z"
-    },
-    {
-      "quand": "2026-12-09T18:28:24.384Z",
-      "passage": 4,
-      "tour": 34,
-      "moment": "apres",
-      "avis": "haut",
-      "extrait": "**Ma suggestion (tactique et réalisme)** : qu'être visé depuis un autre quartier ne défasse pas la tenue d'un quartier 🔥. Dans `resoudre.mjs`, `meleDuTour` : pour une commande `tir`, ne compter comme mêlée la cible que si le tireur est dans le même secteur ; ",
-      "le": "2026-12-09T18:31:06.727Z"
-    },
-    {
-      "quand": "2026-12-09T18:52:35.865Z",
+      "quand": "2026-12-11T12:51:34.128Z",
       "passage": 3,
-      "tour": 40,
-      "moment": "avant",
-      "avis": "haut",
-      "extrait": "**Ma suggestion (tactique)** : signaler aux joueurs les troupes à court de traits 🔥. Dans `vues.mjs`, à la tête de la vue du souverain et dans la situation de chaque commandant : une ligne *« À court : Batterie de scorpions (5), 2 tours de traits ; train le p",
-      "le": "2026-12-09T18:59:25.604Z"
-    },
-    {
-      "quand": "2026-12-10T12:39:55.682Z",
-      "passage": 3,
-      "tour": 42,
-      "moment": "avant",
-      "avis": "haut",
-      "extrait": "Score à **+12**, échec, aucun fait caché ⏳. À regarder : les détachements qui entrent au Culpucier et dans les quartiers du nord, ce qui les y attend, et la somme de colère après le grain. **Ma suggestion (réalisme et tactique)** : un quartier ne reste compté ",
-      "le": "2026-12-10T12:43:00.764Z"
-    },
-    {
-      "quand": "2026-12-10T12:48:30.190Z",
-      "passage": 4,
-      "tour": 43,
-      "moment": "avant",
-      "avis": "haut",
-      "extrait": "**Ma suggestion (réalisme et tactique)** : aligner le seuil des septons sur celui de l'émeute 🔥. Dans `resoudre.mjs`, fonction `precher` : remplacer `(s.colere || 0) >= 5` par `>= 6`. Ici les septons noirs pouvaient faire monter la Vieille Porte à l'émeute co",
-      "le": "2026-12-10T12:50:46.538Z"
-    },
-    {
-      "quand": "2026-12-10T12:49:45.491Z",
-      "passage": 4,
-      "tour": 43,
+      "tour": 6,
       "moment": "apres",
       "avis": "haut",
-      "extrait": "**Ma suggestion (tactique et réalisme)** : donner un prix à la reine 🔥. Dans `score` (`resoudre.mjs`), à côté de `--daemon-perdu` : **Rhaenyra tuée ou prise : −10**, appliqué avant la fin de partie que sa perte déclenche, et le dire dans la consigne des deux ",
-      "le": "2026-12-10T12:52:08.197Z"
-    },
-    {
-      "quand": "2026-12-10T13:07:17.719Z",
-      "passage": 2,
-      "tour": 44,
-      "moment": "apres",
-      "avis": "haut",
-      "extrait": "**Ma suggestion (réalisme et tactique)**, celle du tour 39, qui devient nécessaire 🔥 : dans l'horloge, à la ligne *« RALLIEMENT »*, tester une troupe en déroute contre son moral **de départ** −2, une troupe ébranlée contre son moral de départ, et la rendre ra",
-      "le": "2026-12-10T13:08:02.122Z"
-    },
-    {
-      "quand": "2026-12-10T13:12:21.786Z",
-      "passage": 2,
-      "tour": 45,
-      "moment": "apres",
-      "avis": "haut",
-      "extrait": "Otto a brûlé sa propre ville et soulevé un quartier contre lui 🏰. Colère 6 à la porte des Dragons : *émeute contre les Verts*. Une foule de 500 doit attaquer la troupe verte la plus proche, et c'est sa garnison du Dragon-Tombé, 300 piquiers et des archers que",
-      "le": "2026-12-10T13:13:18.550Z"
-    },
-    {
-      "quand": "2026-12-10T13:12:21.786Z",
-      "passage": 4,
-      "tour": 45,
-      "moment": "apres",
-      "avis": "haut",
-      "extrait": "En une phrase : la porte des Dragons brûle par le feu vert, le compte doit le savoir.",
-      "le": "2026-12-10T13:14:03.686Z"
-    },
-    {
-      "quand": "2026-12-10T13:14:25.357Z",
-      "passage": 3,
-      "tour": 46,
-      "moment": "avant",
-      "avis": "haut",
-      "extrait": "**Ma suggestion (réalisme et tactique)** : un dragon sans cavalier n'obéit pas aux lettres 🔥. Dans `horloge.mjs`, là où l'ordre d'un dragon est appliqué : si son cavalier n'est pas en selle, refuser tout ordre sauf *se poser*, donné **à la voix** depuis son a",
-      "le": "2026-12-10T13:16:51.948Z"
-    },
-    {
-      "quand": "2026-12-10T13:17:15.816Z",
-      "passage": 3,
-      "tour": 47,
-      "moment": "question",
-      "avis": "haut",
-      "extrait": "En une phrase : sabrer la foule doit se savoir dans toute la ville.",
-      "le": "2026-12-10T13:18:57.491Z"
-    },
-    {
-      "quand": "2026-12-10T13:23:48.270Z",
-      "passage": 2,
-      "tour": 47,
-      "moment": "question",
-      "avis": "haut",
-      "extrait": "**Ma suggestion (réalisme et tactique)** : une règle du dragon libre dans le moteur, à la place des jugements du journal 🎯. Dans l'horloge, au début de chaque heure, pour un dragon hors de chaîne sans cavalier en selle, 2d6 : **2–4**, il attaque la troupe la ",
-      "le": "2026-12-10T13:24:22.436Z"
-    },
-    {
-      "quand": "2026-12-10T13:25:24.674Z",
-      "passage": 3,
-      "tour": 47,
-      "moment": "apres",
-      "avis": "haut",
-      "extrait": "**Ma suggestion (réalisme et tactique)** : dire contre qui une foule est levée 🎯. Dans `vues.mjs`, pour un pion du camp `peuple`, ajouter à l'observation de chaque camp *« foule levée contre les Verts »* (ou *contre vous*), tiré de `contre` du quartier qui l'",
-      "le": "2026-12-10T13:27:27.269Z"
-    },
-    {
-      "quand": "2026-12-10T13:31:42.360Z",
-      "passage": 2,
-      "tour": 49,
-      "moment": "question",
-      "avis": "haut",
-      "extrait": "**Ma suggestion (fiabilité, et réalisme par ricochet)** : un pion n'a de `postes` que s'il est dans le château, et seulement sur un lieu du plan 🎯. Dans `chateau.mjs` (la commande qui poste) : refuser un lieu absent de `plan-donjon-2.mjs`, et pour un lieu de ",
-      "le": "2026-12-10T13:33:03.043Z"
-    },
-    {
-      "quand": "2026-12-10T13:48:49.074Z",
-      "passage": 3,
-      "tour": 51,
-      "moment": "avant",
-      "avis": "haut",
-      "extrait": "**Ma suggestion (tactique)** : une colère payée en pas fins plutôt qu'en marches 🔥. Dans `score`, remplacer `2 * Math.floor(somme / 10)` par **`Math.floor(somme / 5)`**, et de même pour la colère contre les Noirs. Même pente, mêmes totaux à 30 : 6 points. Mai",
-      "le": "2026-12-10T13:50:41.720Z"
-    },
-    {
-      "quand": "2026-12-10T13:54:11.238Z",
-      "passage": 1,
-      "tour": 52,
-      "moment": "avant",
-      "avis": "haut",
-      "extrait": "Une des deux proclamations risque d'être refusée par le calendrier 📜. Dans `peuple.mjs`, `proclamer` n'en admet **qu'une par quartier, par camp et par jour** (`proclamations_par_jour: 1`). À la Vieille Porte, la reine a déjà essuyé ce refus le quatrième jour ",
-      "le": "2026-12-10T13:55:09.245Z"
-    },
-    {
-      "quand": "2026-12-10T13:54:11.238Z",
-      "passage": 3,
-      "tour": 52,
-      "moment": "avant",
-      "avis": "haut",
-      "extrait": "**Ma suggestion (réalisme et tactique)** : remplacer le cavalier perdu du souverain comme celui d'une bataille 🐎. Dans `cavaliers.mjs`, fonction `stock`, compter une course perdue comme occupée seulement pendant trois tours : `(c.perdu ? c.part + 3 > tour : c",
-      "le": "2026-12-10T13:55:59.991Z"
+      "extrait": "⏳ **Proposition — réalisme** : ajouter dans `prompts/conseiller.md`, pour le chef des armées noir : *« Quand tu annonces des lettres envoyées, distingue leur délai de trajet du premier moment où le destinataire pourra modifier ses ordres ; si ce moment est inc",
+      "le": "2026-12-11T12:54:32.055Z"
     }
   ]
 }

@@ -33,9 +33,47 @@ function cle() {
     if (ligne.startsWith('IDEOGRAM_API_KEY=')) return ligne.slice('IDEOGRAM_API_KEY='.length).trim().replace(/^["']|["']$/g, '');
   throw new Error('IDEOGRAM_API_KEY introuvable dans ../.env');
 }
+function dossierDuChroniqueur() {
+  const fichiers = [
+    'partie.json',
+    ...fs.readdirSync(path.join(PARTIE, 'comptes-rendus')).filter((n) => /^tour-\d+-(noirs|verts)\.md$/.test(n)).sort().map((n) => path.join('comptes-rendus', n)),
+    'mj/journal.md',
+  ];
+  return fichiers.map((nom) => {
+    const fichier = path.join(PARTIE, nom);
+    return `\n\n===== SOURCE : ${nom} =====\n${fs.readFileSync(fichier, 'utf8')}`;
+  }).join('');
+}
 function chroniqueur() {
   return new Promise((ok, ko) => {
     const prompt = fs.readFileSync(path.join(RACINE, 'prompts', 'palmares.md'), 'utf8');
+    const sources = dossierDuChroniqueur();
+    let lanceur = {};
+    try { lanceur = JSON.parse(fs.readFileSync(path.join(RACINE, 'lanceur.json'), 'utf8')); } catch { /* réglage par défaut */ }
+    const fournisseur = lanceur.fournisseur === 'codex' ? 'codex' : 'claude';
+    const options = lanceur.codex || {};
+    if (fournisseur === 'codex') {
+      const modele = options.modele || 'gpt-6-astra';
+      const sortieTemp = path.join(os.tmpdir(), `palmares-${process.pid}-${Date.now()}.txt`);
+      const args = ['exec', '--ignore-user-config', '--json', '--sandbox', options.sandbox || 'read-only', '--config', 'approval_policy="never"', '--skip-git-repo-check', '--model', modele];
+      if (options.effort) args.push('--config', `model_reasoning_effort=${JSON.stringify(options.effort)}`);
+      args.push('--output-last-message', sortieTemp, '-');
+      const p = spawn(options.commande || 'codex', args, { cwd: PARTIE, windowsHide: true });
+      let err = '';
+      const garde = setTimeout(() => { p.kill(); ko(new Error('le chroniqueur a dépassé 20 minutes')); }, 20 * 60000);
+      p.stderr.on('data', (d) => { err += d.toString(); });
+      p.on('error', (e) => { clearTimeout(garde); try { fs.rmSync(sortieTemp, { force: true }); } catch { /* rien */ } ko(e); });
+      p.on('close', (code) => {
+        clearTimeout(garde);
+        let texte = '';
+        try { texte = fs.readFileSync(sortieTemp, 'utf8'); } catch { /* la sortie explique l'échec */ }
+        try { fs.rmSync(sortieTemp, { force: true }); } catch { /* rien */ }
+        if (code === 0) ok(texte);
+        else ko(new Error(`Codex chroniqueur : code ${code} ${(err || texte || 'aucun détail fourni').trim().slice(-1000)}`));
+      });
+      p.stdin.end(`${prompt}\n\nLes sources requises sont copiées ci-dessous dans le même ordre que la liste ci-dessus. Tu n'as pas besoin d'ouvrir de fichiers ni d'exécuter de commandes.\nRÈGLE DE SORTIE : l'exemple ci-dessus est un schéma, pas le contenu à recopier. Rends exactement cinq moments distincts, tous appuyés sur ces sources, et un objet conforme au schéma. N'omets aucun champ.\n${sources}`);
+      return;
+    }
     const args = ['-p', '--model', 'claude-fable-5-2', '--tools', 'Read,Glob,Grep', '--allowedTools', 'Read(./**)', 'Glob', 'Grep', '--strict-mcp-config', '--setting-sources', '', '--output-format', 'text'];
     const win = process.platform === 'win32';
     // sous Windows la commande passe par l'invite : chaque argument est mis entre guillemets (un argument vide disparaîtrait)
@@ -44,9 +82,9 @@ function chroniqueur() {
     const garde = setTimeout(() => { p.kill(); ko(new Error('le chroniqueur a dépassé 20 minutes')); }, 20 * 60000);
     p.stdout.on('data', (d) => { sortie += d; });
     p.stderr.on('data', (d) => { err += d; });
-    p.on('error', ko);
-    p.on('close', (code) => { clearTimeout(garde); code === 0 ? ok(sortie) : ko(new Error(`chroniqueur : code ${code} ${err.slice(0, 300)}`)); });
-    p.stdin.end(prompt);
+    p.on('error', (e) => { clearTimeout(garde); ko(e); });
+    p.on('close', (code) => { clearTimeout(garde); code === 0 ? ok(sortie) : ko(new Error(`Claude chroniqueur : code ${code} ${(err || sortie || 'aucun détail fourni').trim().slice(-1000)}`)); });
+    p.stdin.end(`${prompt}\n\nLes sources requises sont copiées ci-dessous dans le même ordre que la liste ci-dessus. Tu n'as pas besoin d'ouvrir de fichiers.\nRÈGLE DE SORTIE : l'exemple ci-dessus est un schéma, pas le contenu à recopier. Rends exactement cinq moments distincts, tous appuyés sur ces sources, et un objet conforme au schéma. N'omets aucun champ.\n${sources}`);
   });
 }
 function lireObjet(sortie) {
@@ -165,14 +203,16 @@ function page(P) {
 `;
 }
 
+async function main() {
 fs.mkdirSync(SORTIE, { recursive: true });
 const fichier = path.join(SORTIE, 'palmares.json');
 let P;
 if ((process.argv.includes('--images') || process.argv.includes('--pdf')) && fs.existsSync(fichier)) P = JSON.parse(fs.readFileSync(fichier, 'utf8'));
 else {
   console.log(`  le chroniqueur relit la partie (${path.relative(RACINE, PARTIE) || '.'}) …`);
-  P = lireObjet(await chroniqueur());
-  if (!Array.isArray(P.moments) || P.moments.length < 3) throw new Error('palmarès sans moments');
+  const texte = await chroniqueur();
+  P = lireObjet(texte);
+  if (!Array.isArray(P.moments) || P.moments.length !== 5) throw new Error(`palmarès incomplet (${Array.isArray(P.moments) ? P.moments.length : 'moments absents'}) : ${JSON.stringify(P).slice(0, 1200)}`);
   fs.writeFileSync(fichier, JSON.stringify(P, null, 2) + '\n');
   console.log(`  palmarès écrit : ${P.moments.length} moments`);
 }
@@ -208,3 +248,6 @@ if (!process.argv.includes('--sans-pdf')) {
     console.log(`  PDF : ${pdf} ; copie dans ${copie}`);
   } catch (e) { console.error(`  PDF non écrit : ${e.message}`); }
 }
+}
+
+main().catch((e) => { console.error(e?.message || String(e)); process.exitCode = 1; });

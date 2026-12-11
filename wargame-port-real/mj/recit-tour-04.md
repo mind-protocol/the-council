@@ -1,17 +1,9 @@
-# Récit du tour 04 — deuxième jour, deuxième heure (arbitre seul)
+# Tour 04 — récit intégral
 
-**Le ciel.** L'ordre de Caraxès arrive par cavalier. Daemon vole de la plaine du nord jusqu'au mur de la Gadoue et l'intimide sans flamme. Aucune batterie n'est à moins de 350 m, et aucune troupe de qualité 1 n'est là : personne ne teste son moral. La colère monte de 1 à la Gadoue contre les Noirs (2 désormais). Caraxès se pose au port, près de la reine.
+Au port, les galères noires reconnaissent le quai d’aval depuis l’eau libre. L’escadre amie les couvre ; il n’y a ni rencontre ennemie ni débarquement. Les coupe-jarrets restent à bord du bâtiment qui couvre le quai d’aval, et la réserve de l’embouchure reste embarquée conformément à son ordre.
 
-**La Gadoue.**
-- Les Arbalétriers (3) rechargent : ils ne tirent pas.
-- Les Marins (1) et (2) tirent sur le parapet : sans effet.
-- Le bélier des Hommes d'armes (1) frappe la maçonnerie (1d3 = 3) : 9 → 6.
-- Les Sapeurs (1) travaillent sous les mantelets des Hommes d'armes (1) (1d3 + 1 = 2) : 6 → 4. Une heure de sape sur trois.
-- La Garde jurée (2) arrive sur le mur à l'est de la porte. Elle est à couvert pendant les passes du dragon et n'a aucune perte.
+À la porte des Dragons, les sapeurs noirs travaillent sous mantelets, couverts par les hommes d’armes. La sape, poursuivie selon le compte de l’horloge, ouvre une brèche ; les troupes noires se mettent au pied de la porte, sans franchissement ni combat résolu ce tour. Les arbalétriers verts prennent réellement leur poste sur le rempart ; les septons gagnent l’abri du quartier. Les maçons verts restent à leur barricade du Dragon-Tombé : l’assaut et le travail ennemi rendent leur reconnaissance secondaire de la Fosse sans objet.
 
-**L'escalade de l'ouest.** Les Hommes d'armes (2) et (3) longent la berge au pied du mur du fleuve jusqu'à x ≈ 2900. Le pan y est vide (l'arbalète la plus proche est à 460 m). Les échelles sont dressées vers la fin de l'heure, et les premiers hommes atteignent le parapet.
+À la Gadoue, les maçons verts achèvent un obstacle dans la rue derrière la porte. La porte reste close et entamée ; aucune passe de Caraxès n’a lieu, faute de confirmation du moment utile et d’identification actuelle de la batterie. À la Vieille Porte, les arbalétriers gagnent le mur et les septons se mettent à couvert près des Tavernes-Basses. Au Donjon, la Garde jurée atteint le Mur du nord.
 
-**Ailleurs.**
-- Au nord, les piquiers et les archers noirs reculent hors de portée de la porte des Dragons : pas de tir.
-- La Batterie de scorpions (5) et les Hommes d'armes (1) verts sont en chemin vers la Gadoue.
-- Helaena et Alicent passent à Maegor.
+L’aube du troisième jour arrive. Les deux camps entendent que l’avant-garde du roi serait à deux jours et demi ou trois jours de marche. Le faubourg royal, tenu en ordre par les Noirs, leur est plus favorable.

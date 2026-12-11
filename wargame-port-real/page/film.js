@@ -69,14 +69,11 @@ export function creerFilmPage(d) {
   }
 
   /** Ce qui a changé entre la photo et maintenant. */
-  /** Le chemin d'une troupe, par les rues si le calcul en trouve un raisonnable ; sinon la ligne droite. */
+  /** Le chemin d'une troupe par le réseau ; la ligne droite ne sert qu'en l'absence de chemin calculable. */
   function chemin(f, de, vers) {
     try {
       const pts = d.tracer?.(f, de, vers);
-      if (Array.isArray(pts) && pts.length > 1) {
-        let l = 0; for (let i = 1; i < pts.length; i++) l += dist(pts[i - 1], pts[i]);
-        if (l <= 3 * dist(de, vers) + 200) return [de, ...pts.slice(1, -1), vers];
-      }
+      if (Array.isArray(pts) && pts.length > 1) return [de, ...pts.slice(1, -1), vers];
     } catch { /* pas de chemin : tout droit */ }
     return [de, vers];
   }
@@ -99,7 +96,7 @@ export function creerFilmPage(d) {
       if (l > 25) marches.push({ id: o.id, de, vers, pts: [de, vers], l, obs: true });
     }
     const duTour = (m) => !d.photo || (m.parti_au_tour <= tourDe(e) - 1 && m.arrive_au_tour >= tourDe(e) - 1);      // la tribune a tous les cavaliers de la partie
-    for (const m of e.messagers || []) if (Array.isArray(m.trajet) && m.trajet.length > 1 && duTour(m)) cavaliers.push({ pts: m.trajet });
+    for (const m of e.messagers || []) if (Array.isArray(m.trajet) && m.trajet.length > 1 && duTour(m)) cavaliers.push({ pts: m.trajet, porteur: m.porteur, camp: m.camp || e.camp });
     // les cavaliers rentrés à la fin du tour d'avant (ils sont remis au tour qui vient de se jouer, pas à celui qui s'ouvre) :
     // le cavalier d'un commandant vient de sa bataille ; le vôtre a porté l'ordre puis est revenu (aller et retour)
     const joue = tourDe(e) - 1;
@@ -107,7 +104,7 @@ export function creerFilmPage(d) {
       if (![joue, joue + 1].includes(r.remis_au_tour) || r.vient_de?.x == null || r.arrive_a?.x == null) continue;
       const loin = [r.vient_de.x, r.vient_de.y], ici = [r.arrive_a.x, r.arrive_a.y];
       if (dist(loin, ici) < 40) continue;      // de vive voix : personne n'a chevauché
-      cavaliers.push(r.genre === 'retour' ? { pts: [ici, loin, ici], aller: true } : { pts: [loin, ici], retour: true });
+      cavaliers.push(r.genre === 'retour' ? { pts: [ici, loin, ici], aller: true, porteur: 'cavalier', camp: e.camp } : { pts: [loin, ici], retour: true, porteur: 'cavalier', camp: e.camp });
     }
     const lmax = Math.max(1, ...marches.map((m) => m.l));
     for (const m of marches) { m.t0 = 0.04; m.t1 = 0.04 + 0.78 * Math.max(0.35, m.l / lmax); }
@@ -135,7 +132,8 @@ export function creerFilmPage(d) {
     }
     for (const c of S.cavaliers) {
       c.trace = ligne('cavalier');
-      c.marque = carte.marque(carte.gDessus, c.pts[0][0], c.pts[0][1]); c.marque.el.setAttribute('class', 'film-cavalier'); c.marque.el.innerHTML = '<text>🐎</text>';
+      c.marque = carte.marque(carte.gDessus, c.pts[0][0], c.pts[0][1]); c.marque.el.setAttribute('class', 'film-cavalier');
+      c.marque.el.innerHTML = c.porteur && c.porteur !== 'cavalier' ? `<text>${({ barque: '🛶', dragon: '🐉', coureur: '🏃' })[c.porteur] || '✉️'}</text>` : `<rect x="-14" y="-14" width="28" height="28" rx="6" fill="#fffdf6" stroke="#1f4a7a" stroke-width="1.5"/><image href="/pions/${c.camp || 'noirs'}/eclaireurs.svg" x="-13" y="-13" width="26" height="26"/>`;
       S.marques.push(c.marque);
     }
     for (const c of S.combats) { c.marque = carte.marque(carte.gDessus, c.x, c.y); c.marque.el.setAttribute('class', 'film-combat'); c.marque.el.innerHTML = `<title>${c.melee ? 'On se bat au corps à corps' : 'On se tire dessus'}</title><circle r="15"/><text>${c.melee ? '⚔️' : '🏹'}</text>`; c.marque.el.style.display = 'none'; S.marques.push(c.marque); }

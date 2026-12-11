@@ -65,6 +65,18 @@ def i_garde_juree(I, A, F):
             + rond(32, 30, 2.6, F))
 
 
+def i_lances_royales(I, A, F):
+    # deux lances croisées derrière l'écu couronné de la garde royale
+    return (trait("M6 59 L48 6 M58 59 L16 6", I, 3.2)
+            + plein("M48 4 L44 13 L51 11 Z", A)
+            + plein("M16 4 L13 11 L20 13 Z", A)
+            + plein("M43 12 L55 15 L47 23 Z", A)
+            + plein("M21 12 L9 15 L17 23 Z", I)
+            + plein("M22 27 H42 V38 Q42 52 32 58 Q22 52 22 38 Z", I)
+            + trait("M26 31 H38 V38 Q38 47 32 51 Q26 47 26 38 Z", A, 1.8)
+            + plein("M24 24 L24 18 L28 21 L32 16 L36 21 L40 18 L40 24 Z", A))
+
+
 def i_piquiers(I, A, F):
     # la haie de piques, toutes penchées du même côté
     s = ""
@@ -349,6 +361,7 @@ def i_nef_amirale(I, A, F):
 NOUVEAUX = [
     ("mercenaires", "Mercenaires", i_mercenaires, "carre", None),
     ("garde-juree", "Garde jurée", i_garde_juree, "carre", None),
+    ("lances-royales", "Lances royales", i_lances_royales, "carre", None),
     ("piquiers", "Piquiers", i_piquiers, "carre", None),
     ("arbaletriers", "Arbalétriers", i_arbaletriers, "carre", None),
     ("coupe-jarrets", "Coupe-jarrets", i_coupe_jarrets, "carre", None),
@@ -408,6 +421,12 @@ def main():
             rel = f"v2/{camp}/{ident}.svg"
             ecrire(os.path.join(ICI, rel), pion(camp, nom, fn(c["encre"], c["bord"], c["fond2"]), forme))
             index.append({"id": f"{camp}:{ident}", "camp": camp, "famille": fam, "type": ident, "nom": nom, "fichier": rel, "v2": True, "hors_roster": True})
+    # L'archive v1 ne contient pas forcément les ajouts v2 plus récents : conserver l'index courant,
+    # remplacer en place les pions qu'on régénère, puis ajouter les nouveaux.
+    actuels = json.load(open(os.path.join(ICI, "index.json"), encoding="utf-8"))
+    regeneres = {p["id"]: p for p in index if p.get("v2")}
+    index = [regeneres.pop(p["id"], p) for p in actuels.get("pions", [])]
+    index.extend(regeneres.values())
     # tout type achetable doit avoir une icône dans chacun de ses camps
     manque = []
     for ident, (fam, t) in fiche.items():

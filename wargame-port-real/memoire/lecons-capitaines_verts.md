@@ -123,3 +123,62 @@ Bons coups :
 ## Ce qui peut changer
 - **Tient à la personne (vaudra encore)** : il s'enflamme au début et s'use ensuite, il délègue à la fin, il commande à distance, il pense au roi et aux dragons d'abord, il néglige la logistique, les souterrains, le feu et la foule, et il aime la ruse spectaculaire (trêve, envol secret). Le portrait d'attaquant d'avant (patient puis brutal, double menace) dit comment il pense l'ennemi : il anticipe mal chez l'autre ce qu'il ferait lui-même.
 - **Tenait à la situation** : l'IA noire et sa feinte sur la Gadoue, le boyau précis, Vhagar seul contre trois dragons, la route de la porte des Dieux, le barème (colère épargnée deux fois par secteur pour le défenseur, Dreamfyre +3). Au t1, je relis les règles et le plan avant d'appliquer ces consignes.
+
+
+## Partie « La prise de Port-Réal », close au tour 67 (2026-12-10) — Victoire de la défense : échec des Noirs
+
+**La partie en dix lignes**
+1. T1–2 : les Noirs concentrent leur débarquement sur la Gadoue ; nous murons le boyau et organisons les postes du Donjon.
+2. T5–8 : la Gadoue tombe, le rempart voisin est escaladé, puis la Vieille Porte est perdue ; notre défense se resserre.
+3. T12–15 : barricades et boyau muré arrêtent les pénétrations ; la tentative de sortie des enfants échoue et retourne l’opinion contre nous.
+4. T17–23 : nous prenons des ennemis perdus de vue pour des ennemis partis ; ils avancent au marché aux poissons.
+5. T24–25 : le coin des Fours tient ; deux batteries font rompre Caraxès, mais nos capitaines coordonnent mal leur décrochage.
+6. T31–32 : l’attaque nocturne à revers encercle nos hommes aux Fours ; leur dégagement sauve la troupe, avec une aide importante des lacunes du moteur.
+7. T42–44 : le compte rendu du score réveille les deux camps : les Noirs garnissent les quartiers, nous distribuons du grain.
+8. T45–47 : Dreamfyre manque Syrax et incendie notre ville ; la Fosse est sauvée par le retrait du bélier noir et nos réparations.
+9. T49–65 : la défense du Crochet résiste ; prêches, incendies et émeutes rapportent davantage aux Noirs que leurs assauts, sans leur donner le Donjon.
+10. T67 : **victoire verte, échec des Noirs, arrêt de la table** ; leurs 19 points font −3 relève, +4 portes, +6 quartiers, −1 colère contre eux, +13 colère contre nous.
+
+**Portrait de l’adversaire : ce que les actes permettent de retenir**
+- Précaution d’attribution : la demande annonce un adversaire humain, mais `partie.json` marque les sièges comme IA et la tribune décrit leurs décisions ainsi. Ces habitudes sont établies pour le commandement noir observé ; leur attribution personnelle à l’humain reste incertaine.
+- **Ouverture concentrée, menaces secondaires économiques.** T1 : environ 2 460 hommes par eau sur la Gadoue ; le couchant fixe nos forces avec un rideau auquel il interdit l’assaut. Ne pas donner à chaque menace visible la même importance.
+- **Il cherche les passages délaissés.** T5 : escalade du mur vide à l’ouest de la Gadoue ; T13 : infiltration par le boyau ; T31 : revers par le rempart ; T61–67 : reconnaissance du Mur du nord.
+- **Son tempo alterne coup préparé et longue consolidation.** Après les prises initiales, il attend ; après l’échec T24–25, il prépare le coup nocturne T31. Une accalmie peut être une préparation, mais elle peut aussi durer faute d’information.
+- **Une défense attestée le retient fortement.** T19 : reconnaissance rentrée devant une barricade encore tenue ; T67 : 200 gardes au nord font appliquer l’interdiction d’attaquer cent défenseurs ou davantage.
+- **Il garde des réserves mais bride leur exploitation.** T19 : refus des portes offertes au couchant ; T65–67 : réserve aux échelles maintenue tant que l’accès n’est pas reconnu favorable. Il attend volontiers une occasion presque garantie.
+- **Ses dragons servent surtout à voir et à interdire.** Passes sans feu T4–6, surveillance des sorties T15–20, reconnaissances hautes répétées. Après Caraxès repoussé T24, il exige de neutraliser les batteries avant une nouvelle passe basse.
+- **Il apprend lorsqu’un échec lui est clairement expliqué.** T43 : il rejoint le nord sur Syrax après plusieurs lettres perdues ; T45 : sa clause d’envol sauve la reine ; T65–66 : reconnaissance basse interrompue, puis recherche haute des secours.
+- **Sa flotte tient le blocus dans la durée.** Elle ferme les issues maritimes et soutient le débarquement ; ce n’est pas la preuve du débarquement oriental que nous avons imaginé. T64, ses barques abandonnent une reconnaissance déclarée impossible.
+- **Il négocie avec un gage exigé.** T21 et T33 : reddition contre garanties, ouverture demandée ; T27 : il identifie notre temporisation et choisit le silence. La vieille ruse de la trêve ne le surprendra plus facilement.
+- **Il sait changer de moyen pour gagner.** T42 : occupation des quartiers ; T55–66 : septons déplacés et prêches ; vers T60 : reddition de notre milice obtenue par héraut. Sa parole est aussi une arme politique.
+- **Il transforme parfois une intention en fait acquis.** T4 : sape du nord imaginée en cours ; T29 : lettre capturée tenue pour arrivée. Mais plusieurs occasions manquées viennent du moteur : T48, l’assaut devient une marche ; T63, la passe basse est supprimée par l’arbitrage.
+- **Hypothèse utile :** il préfère préserver un acquis et attendre une faiblesse reconnue plutôt que forcer une défense incertaine. Cela explique mieux cette partie qu’une fatigue personnelle, que les dossiers ne permettent pas d’établir.
+
+**Mes erreurs et mes bons coups de capitaine**
+- T7 : deux commandements donnent aux mêmes hommes d’armes des missions opposées. T25 : mes tireurs et engins décrochent tandis que les hommes d’armes restent. L’expression « avec eux » ne synchronise rien.
+- T31 : notre carnet croit les Fours abandonnés, mais une troupe y tient encore et se fait tourner. Mon devoir est de rapporter la position exécutée, surtout quand elle contredit le plan.
+- T14–19 : nous poursuivons des coupe-jarrets déjà partis et interprétons la disparition des observations comme une évacuation. La tribune révèle aussi des observations indues : la carte n’était pas une preuve suffisante.
+- T21 : nous renonçons à reprendre un rempart intérieur faute d’échelles ; il fallait examiner son escalier et son accès côté ville. Nous avons inventé une impossibilité.
+- T34–40 : les tirs répétés épuisent la couverture antidragon. Même une réserve de traits écrite dans l’ordre n’a pas suffi : il fallait contrôler le stock réel et l’arrêt effectif.
+- Les postes nommés ne garantissaient pas leur traduction correcte : T52, des arbalétriers du mur sont combattus comme s’ils étaient dans la rue ; au nord, un nom de poste non reconnu masque nos gardes.
+- Le coup de Dreamfyre T45 appartient à Otto ; ma leçon est de lui signaler le risque et de préparer ses conséquences. Une dragonne sans cavalière n’est pas une frappe précise, et nos porteurs n’ont ensuite plus accès aux quartiers soulevés.
+- **Bons coups confirmés :** boyau effectivement muré et gardé, Maegor conservé, défense en profondeur, réparations de la Fosse T47, batteries faisant rompre Caraxès T24 puis Fumée-des-Mers T65.
+- **Succès à ne pas embellir :** le sauvetage T32 bénéficie de l’absence d’état d’encerclement ; l’alarme T62 vient d’une détection contestable à travers les murs. Ne compte pas les reproduire.
+- **Correction politique majeure :** T58, nous subissons l’attaque de la foule ; T64, le moteur diffuse pourtant une « charge » verte et augmente fortement la colère. Interdire la poursuite ne protégeait pas de cette pénalité.
+
+**Pour la prochaine fois**
+1. À chaque relève, nomme un responsable unique, le passage, l’heure et le signal de décrochage ; rapporte séparément « ordonné », « commencé », « arrivé » et « encore sur place ».
+2. Vérifie les postes reconnus par le plan, les détachements, les accès et les champs de tir. Fais constater les travaux terminés ; une posture ou une phrase ne vaut ni mur construit ni matériel livré.
+3. Devant un ennemi disparu, garde l’hypothèse « non revu » et lance une reconnaissance locale protégée. Ne déplace pas toute la réserve sur une absence d’icône ou un bruit de charpente.
+4. Il connaît notre immobilité : prépare une contre-attaque courte contre un détachement ou un train réellement isolé, avec retour fixé et réserve conservée. Propose-la à Otto avec trajet et conditions ; ne promets pas une capture.
+5. Exploite son besoin de reconnaissance : garde mobile derrière les secteurs menacés, changement de poste après un survol, relève discrète avant son attaque. Ne lui offre pas durablement le même mur faible et le même horaire.
+6. Réserve explicitement les munitions antidragon et vérifie leur consommation ; organise recharge et soins par rotations, avec arrivée puis durée réelle au train. Une batterie muette ne dissuade que tant qu’il l’ignore.
+7. Alerte tôt sur les quartiers politiquement menacés et les septons protégés. Prépare grain, porteurs et routes avant l’émeute ; distingue défense contre une foule et charge, puis vérifie l’effet arbitré.
+8. Recalcule les enjeux après chaque changement de règles : seuil, plafonds, garnisons requises, relève, colère. Demande une clarification factuelle des divergences ; ne bâtis jamais une journée sur « le temps travaille pour nous » sans compte.
+
+**Ce qui se confirme, ce qui change**
+- Les leçons anciennes sur les dessous, les barricades et les transmissions se confirment ; elles exigent désormais une preuve d’exécution et une coordination entre capitaines.
+- Le portrait antérieur d’Otto concernait notre chef : ne le transpose pas à l’adversaire. Cette partie ne prouve ni son épuisement humain ni un goût personnel pour les coups spectaculaires.
+- À tester chez la personne retrouvée : prudence devant l’incertitude, recherche des accès faibles, négociation contre gage, adaptation aux gains politiques. Ce sont des tendances observées, pas des certitudes psychologiques.
+- Dépendaient de cette situation : nombre de dragons, Vhagar absent, deux cavaliers verts, lieux précis et seuils numériques. Le barème et plusieurs mécanismes ont changé pendant la partie.
+- La victoire est acquise, mais étroite et arrêtée par la table : le Donjon a tenu tandis que la ville se retournait contre nous. La prochaine défense doit protéger les deux.

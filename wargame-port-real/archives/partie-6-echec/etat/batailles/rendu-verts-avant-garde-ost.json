@@ -1,0 +1,52 @@
+{
+  "tour": 68,
+  "dernier": "69fe094c9fb94b0ec6b5e3ba25f581d1a289063e",
+  "a_message": false,
+  "rendus": {
+    "69fe094c9fb94b0ec6b5e3ba25f581d1a289063e": {
+      "ordres": [
+        {
+          "unite": "v-ost-lances",
+          "verbe": {
+            "id": "reconnaitre",
+            "libelle": "Reconnaître",
+            "libre": false
+          },
+          "lieu": {
+            "x": -57,
+            "y": 2318,
+            "repere": "ferme-rosiers"
+          },
+          "quand": "dès le début du tour",
+          "but": "Je poursuis la mission reçue : les lances avancent en soutien vers le faubourg de la Rose, sans entrer dans ses ruelles. Elles ne chargeront que si la reconnaissance confirme un corps isolé en terrain ouvert et aucun dragon descendant.",
+          "condition": "Si ennemi supérieur ou soutenu, dragon bas, ou itinéraire vers les ruelles : rompre et gagner le couvert de la futaie avec retraite vers la plaine du couchant; ne pas poursuivre."
+        },
+        {
+          "unite": "v-ost-eclaireurs",
+          "verbe": {
+            "id": "reconnaitre",
+            "libelle": "Reconnaître",
+            "libre": false
+          },
+          "lieu": {
+            "x": -57,
+            "y": 2318,
+            "repere": "ferme-rosiers"
+          },
+          "quand": "dès le début du tour",
+          "but": "Je poursuis la mission reçue : les éclaireurs reconnaissent le faubourg de la Rose et ses abords afin de vérifier la position et les appuis du corps signalé, sans dépasser le faubourg.",
+          "condition": "Si dragon approche bas ou ennemi supérieur/soutenu apparaît, donner l'alerte et se replier au couvert de la futaie; ne pas entrer en ville ni dans les ruelles."
+        }
+      ],
+      "rapport": {
+        "texte": "Reçu et exécuté : nous avons gagné la futaie de la Crête. Les 800 lances sont à (-331,1700), les 120 éclaireurs à (-470,1700); tous sont en ordre et frais, les éclaireurs ont douze flèches. Pas de pertes connues. Aucune troupe ennemie ni aucun dragon n'est observé par notre bataille; les 250 chevaliers signalés à (650,1850) ne sont pas confirmés. Le faubourg et les chemins vers le Lion ou les Dieux restent à reconnaître.",
+        "intention": "Je poursuis la reconnaissance du faubourg de la Rose avec les éclaireurs en tête et les lances en soutien à couvert. Je n'engagerai les lances qu'après confirmation d'un corps isolé en terrain ouvert et sans dragon descendant; sinon nous garderons la futaie et notre retraite vers l'ouest.",
+        "demande": "",
+        "ordres": [
+          "v-ost-lances Reconnaître — Je poursuis la mission reçue : les lances avancent en soutien vers le faubourg de la Rose, sans entrer dans ses ruelles. Elles ne chargeront que si la reconnaissance confirme un corps isolé en terrain ouvert et aucun dragon descendant.",
+          "v-ost-eclaireurs Reconnaître — Je poursuis la mission reçue : les éclaireurs reconnaissent le faubourg de la Rose et ses abords afin de vérifier la position et les appuis du corps signalé, sans dépasser le faubourg."
+        ]
+      }
+    }
+  }
+}

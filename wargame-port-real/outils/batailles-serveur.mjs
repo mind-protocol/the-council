@@ -43,20 +43,31 @@ export function creerBataillesServeur({ racine, lirePartie, selection, preparati
     if (preparation()) {
       const f = lireOuNul(...selection.relComposition(camp).split('/'));
       const unites = f?.unites || [];
+      const entrees = selection.contexte(camp).entrees;
       const troupes = unites.filter((u) => (u.x != null || u.a_bord_de) && !u.reco && u.type !== 'dragon' && !/dragon/.test(u.famille || '') && !HORS.has(u.type))
         // le secteur d'une troupe embarquée ou attachée est celui de ce qui la porte (livret : « en ligne ou détachée »)
-        .map((u) => ({ id: u.id, nom: u.nom, effectif: u.effectif ?? null, quantite: u.quantite ?? null, lieu: u.lieu || '', joueur: u.joueur, secteur: u.secteur || unites.find((h) => h.id === (u.a_bord_de || u.attache_a))?.secteur || null, x: u.x ?? unites.find((h) => h.id === (u.a_bord_de || u.attache_a))?.x ?? null, y: u.y ?? unites.find((h) => h.id === (u.a_bord_de || u.attache_a))?.y ?? null }));
+        .map((u) => { const e = entrees.get(u.ref); return { id: u.id, ref: u.ref, dessin: e?.dessin || null, nom: u.nom || e?.nom || u.ref, effectif: u.effectif ?? null, quantite: u.quantite ?? null, lieu: u.lieu || '', joueur: u.joueur, secteur: u.secteur || unites.find((h) => h.id === (u.a_bord_de || u.attache_a))?.secteur || null, x: u.x ?? unites.find((h) => h.id === (u.a_bord_de || u.attache_a))?.x ?? null, y: u.y ?? unites.find((h) => h.id === (u.a_bord_de || u.attache_a))?.y ?? null }; });
+      // Les anciennes colonnes de préparation n'avaient pas toujours d'identifiant.
+      // Sans lui, l'API des commandants ne peut pas rattacher durablement le choix du joueur.
+      if (f && !f.scellee && Array.isArray(f.batailles) && f.batailles.some((b) => !b.id)) {
+        const normalisees = verifier(camp, siege, f.batailles, { phase: 'preparation', troupes, batailles: f.batailles, limite: Infinity });
+        if (!normalisees.erreur) { f.batailles = normalisees.batailles; ecrire(selection.relComposition(camp), f, 1); }
+      }
       const commandants = unites.filter((u) => u.ref === 'commandant').reduce((n, u) => n + (Number(u.quantite) || 1), 0);
-      const raison = !f ? "Composez d'abord votre armée." : f.scellee ? 'Votre armée est scellée : les batailles ne changent plus avant le premier tour.' : lieutenant ? "C'est votre chef qui range les batailles." : null;
+      const raison = !f ? "Composez d'abord votre armée." : f.scellee ? 'Votre armée est scellée : les colonnes ne changent plus avant le premier tour.' : lieutenant ? "C'est votre chef qui range les colonnes." : null;
       return { phase: 'preparation', troupes, batailles: f?.batailles || [], limite: limite(camp, commandants), raison };
     }
     const vue = lireOuNul('etat', `vue-${camp}.json`);
-    const troupes = (vue?.forces || []).filter((p) => !HORS.has(p.type)).map((p) => ({ id: p.id, nom: p.nom, effectif: p.effectif ?? null, lieu: p.lieu || p.secteur || '', joueur: p.joueur, chef: p.chef, secteur: p.secteur || null, x: p.x ?? null, y: p.y ?? null }));
+    const entrees = selection.contexte(camp).entrees;
+    const troupes = (vue?.forces || []).filter((p) => !HORS.has(p.type)).map((p) => {
+      const e = entrees.get(p.ref || p.type);
+      return { id: p.id, ref: p.ref || p.type, dessin: p.dessin || e?.dessin || null, nom: p.nom || e?.nom || p.type, effectif: p.effectif ?? null, lieu: p.lieu || p.secteur || '', joueur: p.joueur, chef: p.chef, secteur: p.secteur || null, x: p.x ?? null, y: p.y ?? null };
+    });
     const commandants = (vue?.soutiens || []).filter((x) => x.type === 'commandant').reduce((n, x) => n + (Number(x.quantite) || 1), 0);
     let raison = null;
     try {
       const t = tour(), partie = lirePartie();
-      if (lieutenant) raison = "C'est votre chef qui range les batailles.";
+      if (lieutenant) raison = "C'est votre chef qui range les colonnes.";
       else if (!vue) raison = "La partie n'est pas installée.";
       else if ((partie.echelles?.ville?.tour ?? 1) !== 1 || t.etape !== 'ordres' || t.en_cours?.quoi === 'mj') raison = 'La partie est engagée : réorganiser une bataille est maintenant un ordre de votre feuille.';
       else if (t.rendues?.[siege]) raison = 'Votre feuille du premier tour est rendue : les batailles ne changent plus librement.';
@@ -65,26 +76,27 @@ export function creerBataillesServeur({ racine, lirePartie, selection, preparati
   }
 
   function verifier(camp, siege, recues, L) {
-    if (!Array.isArray(recues) || recues.length > 12) return { erreur: 'Batailles illisibles.' };
+    if (!Array.isArray(recues) || recues.length > 12) return { erreur: 'Colonnes illisibles.' };
     const parId = new Map(L.troupes.map((t) => [t.id, t])), prises = new Set(), ids = new Set(), sortie = [];
     const anciennes = L.batailles;
     for (const b of recues) {
       const membres = [...new Set((Array.isArray(b?.membres) ? b.membres : []).map(String))];
       if (!membres.length) continue;
-      const nom = String(b.nom ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 40) || `Bataille ${sortie.length + 1}`;
+      const nom = String(b.nom ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 40) || `Colonne ${sortie.length + 1}`;
       for (const m of membres) {
-        if (!parId.has(m)) return { erreur: `${nom} : « ${m} » n'est pas une troupe de votre camp qui se range en bataille.` };
-        if (prises.has(m)) return { erreur: `${parId.get(m).nom} est dans deux batailles.` };
+        if (!parId.has(m)) return { erreur: `${nom} : « ${m} » n'est pas une troupe de votre camp à ranger dans une colonne.` };
+        if (prises.has(m)) return { erreur: `${parId.get(m).nom} est dans deux colonnes.` };
         prises.add(m);
       }
       const chef = membres.includes(String(b.chef)) ? String(b.chef) : [...membres].sort((x, y) => (parId.get(y).effectif || 0) - (parId.get(x).effectif || 0))[0];
       // une bataille qui garde son chef garde son identifiant : les ordres déjà écrits pour elle tiennent
-      let id = anciennes.find((a) => a.chef?.pion === chef && !ids.has(a.id))?.id || slug(`${parId.get(chef).joueur || siege}-${nom}`) || `bataille-${sortie.length + 1}`;
+      let id = (typeof b?.id === 'string' && anciennes.some((a) => a.id === b.id) && !ids.has(b.id) ? b.id : null)
+        || anciennes.find((a) => a.chef?.pion === chef && !ids.has(a.id))?.id || slug(`${parId.get(chef).joueur || siege}-${nom}`) || `bataille-${sortie.length + 1}`;
       for (let n = 2; ids.has(id); n++) id = `${id.replace(/-\d+$/, '')}-${n}`;
       ids.add(id);
       sortie.push({ id, nom, siege: parId.get(chef).joueur || siege, chef: { nom: nomChef(parId.get(chef)), pion: chef }, membres });
     }
-    if (sortie.length > L.limite) return { erreur: `${sortie.length} batailles : vous pouvez en former ${L.limite} au plus.` };
+    if (sortie.length > L.limite) return { erreur: `${sortie.length} colonnes : vous pouvez en former ${L.limite} au plus.` };
     return { batailles: sortie };
   }
 
@@ -126,9 +138,9 @@ export function creerBataillesServeur({ racine, lirePartie, selection, preparati
     return true;
   }
   /**
-   * Les batailles qu'un siège tenu par l'IA range dans sa feuille de composition : [{ nom, chef: <id>, membres: [<id>…] }].
+   * Les colonnes qu'un siège tenu par l'IA range dans sa feuille (champ interne `batailles`) : [{ nom, chef: <id>, membres: [<id>…] }].
    * Même vérification et même fichier que pour un humain (la composition du camp, pas encore scellée).
-   * Rend { erreur } ou { batailles: n, limite, hors: nombre de troupes laissées hors bataille }.
+   * Rend { erreur } ou { batailles: n, limite, hors: nombre de troupes laissées hors colonne }.
    */
   function rangerPourIA(camp, siege, recues) {
     const L = lecture(camp, siege);

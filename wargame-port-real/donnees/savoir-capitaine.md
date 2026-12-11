@@ -123,9 +123,11 @@ avec plus de prudence encore.
 
 ## Le temps qui presse
 
-- **L'ost du roi marche vers la ville.** À chaque aube, des nouvelles en arrivent, justes à une demi-journée près :
-  son avant-garde paraît entre le quatrième et le septième jour, ses gens de pied un jour après. On peut la retarder
-  (ponts coupés, cavalerie sur sa route). Quand elle entre sur la carte, le siège change de sens.
+- **L'ost du roi marche vers la ville.** À chaque aube, des nouvelles en arrivent ; de loin, elles restent vagues,
+  puis se resserrent à une demi-journée près. Le jour et la demi-journée annoncés sont le premier créneau où
+  l'avant-garde peut paraître, pas une heure garantie : elle peut encore tarder. Ses gens de pied suivent ensuite.
+  On peut la retarder (ponts coupés, cavalerie sur sa route). Quand elle
+  entre sur la carte, le siège change de sens.
 - **Le temps qu'il fait.** La chaleur ralentit la marche et fatigue plus vite ceux qui marchent ou se battent ; la pluie ralentit, raccourcit la vue, gêne le tir et éteint les feux ; le brouillard cache tout au-delà de cent cinquante mètres et gêne le tir. Personne ne sait combien de temps cela dure.
 - **Le vent.** Il tourne. Un voilier file vent de travers ou portant, se traîne en louvoyant contre le vent, et ne bouge qu'à la rame par calme plat ; les galères s'en moquent. Le feu court sous le vent.
 - **Le train de bagages.** Chaque armée a un ou deux trains (chariots de flèches et de charpie, lents, sans défense).

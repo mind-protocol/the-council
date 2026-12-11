@@ -1,0 +1,552 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 63,
+  "phase": "assaut",
+  "moment": "Cinquième jour, la nuit — septième heure de la nuit — accalmie de deux heures",
+  "joueur": "capitaines_noirs",
+  "joueur_nom": "Les capitaines des Noirs",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-10T16:46:03.613Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "fl-amirale",
+        "nom": "Nef amirale",
+        "type": "nef-amirale",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 3700,
+          "y": 250,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole au grain",
+            "distance_m": 151,
+            "distance_texte": "150 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain"
+        }
+      },
+      "verbe": {
+        "id": "bloquer-rade",
+        "libelle": "Bloquer la rade",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3700,
+        "y": 250,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le mole au grain",
+          "distance_m": 151,
+          "distance_texte": "150 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : maintenir le blocus sans approcher les batteries. La Nef amirale, les galères, les cogues et les chalands restent à leur mouillage ; aucune manœuvre de débarquement.",
+      "condition": "",
+      "suite": null,
+      "arret": "Toute apparition d'une force ennemie en mesure d'engager la flotte : garder les transports en arrière et rendre compte.",
+      "roles": "Nef amirale et galères tiennent la rade ; cogues et chalands restent au mouillage, hors de l'observation et des coups.",
+      "bataille": {
+        "id": "rhaenyra-l-escadre",
+        "nom": "L'escadre",
+        "chef": "le capitaine des Nef amirale",
+        "membres": [
+          {
+            "id": "fl-amirale",
+            "nom": "Nef amirale"
+          },
+          {
+            "id": "fl-galeres",
+            "nom": "Galères de guerre"
+          },
+          {
+            "id": "fl-cogues",
+            "nom": "Cogues de transport"
+          },
+          {
+            "id": "fl-scorpions",
+            "nom": "Nefs à scorpions"
+          },
+          {
+            "id": "fl-chalands",
+            "nom": "Chalands de débarquement"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "fl-barques",
+            "nom": "Barques de reconnaissance"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "fl-scorpions",
+        "nom": "Nefs à scorpions",
+        "type": "nefs-a-scorpions",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 3589,
+          "y": 272,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole au grain",
+            "distance_m": 156,
+            "distance_texte": "150 m",
+            "direction": "au nord"
+          },
+          "texte": "Le port et ses hangars — 150 m au nord de : Le mole au grain"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3600,
+        "y": 300,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'amont",
+          "distance_m": 167,
+          "distance_texte": "150 m",
+          "direction": "au sud-est"
+        },
+        "texte": "Le port et ses hangars — 150 m au sud-est de : Le quai d'amont"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Exception nécessaire à l'ordre de blocus : garder les deux nefs à scorpions auprès de la reine, sans tirer ni se rapprocher des défenses.",
+      "condition": "Ne pas quitter ce mouillage sans ordre de la reine ou menace directe contre elle.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "fl-barques",
+        "nom": "Barques de reconnaissance",
+        "type": "barques",
+        "categorie": "barques",
+        "commandant": "",
+        "position": {
+          "x": 3320,
+          "y": 280,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "nera-amont",
+            "nom": "La Néra en amont"
+          },
+          "repere": {
+            "nom": "Le quai d'amont",
+            "distance_m": 171,
+            "distance_texte": "150 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "La Néra en amont — 150 m au sud-ouest de : Le quai d'amont"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3890,
+        "y": 1370,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 113,
+          "distance_texte": "100 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le Donjon Rouge — 100 m au nord-est de : Le sommet d'Aegon"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la reconnaissance demandée, sans débarquer. Depuis le large oriental, observer à distance le Pied des échelles, le Premier bout de mur et le Second bout de parapet, en distinguant chaque pan vu de celui qui reste masqué ; relever défenseurs, engins et possibilités d'accoster. Ne pas s'approcher à moins de 350 m d'une batterie identifiée.",
+      "condition": "Si un tireur se révèle ou si une batterie identifiée impose de franchir la limite des 350 m, rompre l'observation et se replier au mouillage. Si une fuite se présente, intercepter seulement sur l'eau, sans poursuite sous les murs. À la seconde heure, rentrer au mouillage et rendre compte, même si les défenses restent indistinctes.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "n-hda",
+        "nom": "Hommes d'armes (4)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 2832,
+          "y": 1848,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "guilde",
+            "nom": "La Guilde des Alchimistes"
+          },
+          "repere": {
+            "nom": "La Guilde des Alchimistes",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La Guilde des Alchimistes — La Guilde des Alchimistes"
+        }
+      },
+      "verbe": {
+        "id": "eteindre-feu",
+        "libelle": "Éteindre un feu",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 2705,
+        "y": 2466,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "quartiers-nord",
+          "nom": "Les quartiers du nord"
+        },
+        "repere": {
+          "nom": "La place des Trois-Seaux",
+          "id": "trois-seaux",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Les quartiers du nord — La place des Trois-Seaux"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la mission reçue au tour 58 : reprendre l'extinction et les coupures de propagation depuis les Trois-Seaux. Les piquiers utilisent seaux et haches depuis la lisière sûre, sans entrer dans un foyer ni se laisser encercler ; les hommes d'armes tiennent la Guilde et gardent le dépôt, sans frapper la foule en émeute. À la seconde heure, poursuivre l'extinction si le feu menace encore ; sinon surveiller les braises et garder une voie de retrait.",
+      "condition": "",
+      "suite": null,
+      "arret": "Si les flammes encerclent les piquiers, repli en ordre à la lisière sûre et extinction de là. Ne pas entrer dans le foyer de la porte des Dragons ni laisser le dépôt sans garde.",
+      "roles": "Les piquiers éteignent et coupent les départs de feu aux Trois-Seaux ; les hommes d'armes restent en ordre à la Guilde, gardant le dépôt effectivement et en comptant les rations présentes. Toutes les autres garnisons demeurent en ordre à leur poste ; aucun tir, charge, poursuite ou pillage contre les foules.",
+      "bataille": {
+        "id": "rhaenyra-la-colonne-du-nord",
+        "nom": "La colonne du nord",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "n-hda",
+            "nom": "Hommes d'armes (4)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "n-piques",
+            "nom": "Piquiers"
+          },
+          {
+            "id": "n-archers",
+            "nom": "Archers"
+          },
+          {
+            "id": "n-levees",
+            "nom": "Levées"
+          },
+          {
+            "id": "n-sapeurs",
+            "nom": "Sapeurs (2)"
+          },
+          {
+            "id": "n-train",
+            "nom": "Train de bagages (2)"
+          },
+          {
+            "id": "n-chevaliers",
+            "nom": "Chevaliers et lances (1)"
+          },
+          {
+            "id": "n-eclaireurs",
+            "nom": "Éclaireurs à cheval (1)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "o-eclaireurs-1",
+        "nom": "Éclaireurs à cheval (2)",
+        "type": "eclaireurs",
+        "categorie": "eclaireurs",
+        "commandant": "",
+        "position": {
+          "x": 1350,
+          "y": 760,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "baraques-gue",
+            "nom": "Les baraques du gué"
+          },
+          "repere": {
+            "nom": "La porte du Roi",
+            "distance_m": 568,
+            "distance_texte": "550 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Les baraques du gué — 550 m à l'ouest de : La porte du Roi"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1934,
+        "y": 2168,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-vieille",
+          "nom": "La Vieille Porte"
+        },
+        "repere": {
+          "nom": "Le carrefour des Six-Fours",
+          "id": "carrefour-six-fours",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La Vieille Porte — Le carrefour des Six-Fours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la minute 30, à réception du message",
+      "but": "J'exécute le nouvel ordre : passez par la Vieille Porte, signalée ouverte au dernier constat, puis reconnaissez le chemin vers les Six-Fours et le Puits-de-la-Vieille-Rue. La nuit est noire : ne dépassez pas le dernier point que vous pouvez identifier sûrement ; ne chargez personne.",
+      "condition": "Si le passage est contesté ou qu'une troupe barre la route, contourner sans combat ; si le noir empêche de reconnaître le terrain, halte au dernier point sûr et observez jusqu'au jour. À la seconde heure, poursuivez seulement le chemin vérifié.",
+      "suite": null,
+      "arret": "Aucun combat, aucune poursuite, aucun tir sur la foule ; ne franchissez ni la porte du Lion ni celle des Dieux.",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 30
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "o-mercenaires",
+        "nom": "Mercenaires",
+        "type": "mercenaires",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1921,
+          "y": 2336,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rempart-couchant",
+            "nom": "Le rempart du couchant"
+          },
+          "repere": {
+            "nom": "Le carrefour des Auberges",
+            "id": "carrefour-auberges",
+            "distance_m": 1,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le rempart du couchant — Le carrefour des Auberges"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1921,
+        "y": 2336,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rempart-couchant",
+          "nom": "Le rempart du couchant"
+        },
+        "repere": {
+          "nom": "Le carrefour des Auberges",
+          "id": "carrefour-auberges",
+          "distance_m": 1,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le rempart du couchant — Le carrefour des Auberges"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : restez en appui aux Auberges pendant que les éclaireurs vérifient le passage. N'avancez vers la Vieille Porte ou le septuaire qu'après constat que le chemin est paisible et libre.",
+      "condition": "Si un ennemi organisé approche, tenez votre position sans engager la foule ; ne vous dispersez pas.",
+      "suite": null,
+      "arret": "Aucun combat improvisé, aucun tir sur la foule et aucun pillage.",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 30
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "o-chevaliers-1",
+        "nom": "Chevaliers et lances (2)",
+        "type": "chevaliers",
+        "categorie": "cavalerie",
+        "commandant": "",
+        "position": {
+          "x": 650,
+          "y": 1850,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-rose",
+            "nom": "Le faubourg de la Rose"
+          },
+          "repere": {
+            "nom": "La porte des Dieux",
+            "distance_m": 430,
+            "distance_texte": "450 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le faubourg de la Rose — 450 m à l'ouest de : La porte des Dieux"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 650,
+        "y": 1850,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-rose",
+          "nom": "Le faubourg de la Rose"
+        },
+        "repere": {
+          "nom": "La porte des Dieux",
+          "distance_m": 430,
+          "distance_texte": "450 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "Le faubourg de la Rose — 450 m à l'ouest de : La porte des Dieux"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "",
+      "but": "J'exécute le blocus : les lances maintiennent leurs positions actuelles sans marche vers la porte des Dieux, fermée ; les éclaireurs d'interception gardent leurs routes.",
+      "condition": "",
+      "suite": null,
+      "arret": "Ne pas attaquer de porte fermée ni abandonner le blocus.",
+      "roles": "Les Chevaliers et lances (2) tiennent le faubourg de la Rose, à l'ouest des Dieux ; les Chevaliers et lances (3) demeurent aux baraques du Gué. Les éclaireurs gardent leurs axes respectifs.",
+      "bataille": {
+        "id": "rhaenyra-la-garde-des-routes-du-couchant",
+        "nom": "La garde des routes du couchant",
+        "chef": "le capitaine des Chevaliers et lances",
+        "membres": [
+          {
+            "id": "o-chevaliers-1",
+            "nom": "Chevaliers et lances (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "o-chevaliers-2",
+            "nom": "Chevaliers et lances (3)"
+          },
+          {
+            "id": "o-mercenaires",
+            "nom": "Mercenaires"
+          },
+          {
+            "id": "o-eclaireurs-1",
+            "nom": "Éclaireurs à cheval (2)"
+          },
+          {
+            "id": "o-eclaireurs-2",
+            "nom": "Éclaireurs à cheval (3)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 30
+    }
+  ]
+}

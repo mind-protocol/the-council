@@ -1,112 +1,46 @@
 {
   "retouches": [
     {
-      "camp": "verts",
-      "pion": "n-archers",
+      "camp": "noirs",
+      "pion": "donjon-garde",
+      "voir": "oui",
+      "jusqu_au_tour": 1,
+      "source": "noirs-espions-dans-la-place",
+      "raison": "espions dans la place (donjon-rouge) — tour 1"
+    },
+    {
+      "camp": "noirs",
+      "pion": "reserve-cuirassee",
       "voir": "oui",
       "jusqu_au_tour": 2,
-      "raison": "camp de la colonne du nord à 600 m de la porte des Dragons, de jour, douze heures sous les yeux du rempart"
+      "source": "noirs-espions-dans-la-place",
+      "raison": "espions dans la place (donjon-rouge) — tour 2"
     },
     {
       "camp": "noirs",
-      "pion": "vieille-milice",
+      "pion": "donjon-macons",
       "voir": "oui",
-      "jusqu_au_tour": 7,
-      "raison": "au corps à corps à l'escalier et au logis de la Vieille Porte"
-    },
-    {
-      "camp": "verts",
-      "pion": "n-levees",
-      "voir": "oui",
-      "jusqu_au_tour": 8,
-      "raison": "la Vieille Porte est prise et ouverte sous les yeux des fuyards de la milice"
+      "jusqu_au_tour": 3,
+      "source": "noirs-espions-dans-la-place",
+      "raison": "espions dans la place (donjon-rouge) — tour 3"
     },
     {
       "camp": "noirs",
-      "pion": "dra-piques",
+      "pion": "donjon-jures",
       "voir": "oui",
-      "jusqu_au_tour": 11,
-      "raison": "vus par les éclaireurs au carrefour de l'Auberge-Grise, derrière la barricade du Dragon-Tombé"
+      "jusqu_au_tour": 4,
+      "source": "noirs-espions-dans-la-place",
+      "raison": "espions dans la place (donjon-rouge) — tour 4"
     },
     {
       "camp": "noirs",
-      "pion": "dra-archers",
+      "pion": "donjon-train",
       "voir": "oui",
-      "jusqu_au_tour": 11,
-      "raison": "vus par les éclaireurs au carrefour de l'Auberge-Grise, derrière la barricade du Dragon-Tombé"
-    },
-    {
-      "camp": "noirs",
-      "pion": "dra-macons",
-      "voir": "oui",
-      "jusqu_au_tour": 11,
-      "raison": "vus par les éclaireurs au carrefour de l'Auberge-Grise, derrière la barricade du Dragon-Tombé"
-    },
-    {
-      "camp": "verts",
-      "pion": "n-hda",
-      "voir": "oui",
-      "jusqu_au_tour": 13,
-      "raison": "colonne de 400 arrivée de jour (crépuscule) en vue de la barricade du Dragon-Tombé, à 250 m, et restée là"
-    },
-    {
-      "camp": "verts",
-      "pion": "n-piques",
-      "voir": "vague",
-      "jusqu_au_tour": 13,
-      "raison": "une seconde colonne, piques hautes, derrière la première à l'Auberge-Grise, vue au crépuscule"
-    },
-    {
-      "camp": "verts",
-      "pion": "caraxes",
-      "voir": "vague",
-      "jusqu_au_tour": 16,
-      "raison": "un dragon a tourné haut dans la nuit au-dessus de la porte de Fer, entendu et entrevu par les piquiers du rempart, puis descendu vers le levant"
-    },
-    {
-      "camp": "noirs",
-      "pion": "res-hommes-1",
-      "voir": "oui",
-      "jusqu_au_tour": 18,
-      "raison": "reconnaissance de nuit des coupe-jarrets (1) : troupe en armes à torches à la bouche du boyau"
-    },
-    {
-      "camp": "noirs",
-      "pion": "gad-arbaletriers",
-      "voir": "vague",
-      "jusqu_au_tour": 18,
-      "raison": "reconnaissance de nuit : arbalètes derrière la barricade du coin des Fours"
-    },
-    {
-      "camp": "noirs",
-      "pion": "res-hommes-2",
-      "voir": "oui",
-      "jusqu_au_tour": 37,
-      "raison": "300 hommes à torches levées à 150 m de la Garde jurée (2) et des Hommes d'armes (3)"
-    },
-    {
-      "camp": "verts",
-      "pion": "fumee-des-mers",
-      "voir": "oui",
-      "jusqu_au_tour": 43,
-      "raison": "vu en vol haut au-dessus de la ville au grand jour, puis posé sur la Néra en amont"
-    },
-    {
-      "camp": "verts",
-      "pion": "syrax",
-      "voir": "oui",
-      "jusqu_au_tour": 44,
-      "raison": "vu en vol au grand jour au-dessus de la ville, puis posé à 350 m de la barricade du Dragon-Tombé"
-    },
-    {
-      "camp": "noirs",
-      "pion": "dreamfyre",
-      "voir": "oui",
-      "jusqu_au_tour": 46,
-      "raison": "lâchée de la Fosse au grand jour, a brûlé le quartier de la porte des Dragons sous les yeux de la colonne du nord, puis s'est éloignée au nord-est"
+      "jusqu_au_tour": 5,
+      "source": "noirs-espions-dans-la-place",
+      "raison": "espions dans la place (donjon-rouge) — tour 5"
     }
   ],
-  "_lisez_moi": "MJ SEUL. Réglages et retouches de la vision ; lu et tenu par outils/vues.mjs. « retouches » : [{camp: noirs|verts, pion: id, voir: oui|vague|non, jusqu_au_tour: N (facultatif), raison}]. « facteurs » : l'erreur d'estimation tirée une fois par camp et par pion, pour qu'un effectif vu de loin ne change pas à chaque tour ; ne pas les montrer.",
   "reglages": {
     "_": "Portées en mètres, délais en heures de jeu. Le MJ peut les changer ; le script les relit à chaque lancement.",
     "a_vue_m": 500,
@@ -139,55 +73,16 @@
     "dragon_entendu_m": 1000,
     "espacement_m": 45
   },
-  "facteurs": {
-    "noirs": {
-      "gad-arbaletriers": 0.94,
-      "dra-piques": 0.76,
-      "dra-macons": 1.17,
-      "fer-arbaletriers": 1.28,
-      "dj-jures-2": 1.17,
-      "res-hommes-1": 0.95,
-      "dj-arbaletriers": 0.9,
-      "dra-archers": 1.26,
-      "dieux-milice": 0.97,
-      "res-hommes-2": 1.24,
-      "dj-garde": 1.23,
-      "dj-seaux": 0.86,
-      "res-garde": 1.23
-    },
-    "verts": {
-      "fl-hda-1": 1.07,
-      "fl-hda-2": 0.89,
-      "fl-hda-3": 0.91,
-      "fl-marins-1": 0.95,
-      "fl-marins-2": 1.25,
-      "fl-arbal": 1.09,
-      "fl-jures-1": 1.13,
-      "fl-jures-2": 1.25,
-      "fl-sapeurs": 1.23,
-      "fl-train": 1.17,
-      "o-chevaliers-1": 1.2,
-      "o-chevaliers-2": 1.1,
-      "o-mercenaires": 0.79,
-      "n-hda": 1.18,
-      "n-piques": 1.06,
-      "n-archers": 0.97,
-      "n-levees": 1.18,
-      "n-sapeurs": 0.92,
-      "n-train": 0.88,
-      "n-chevaliers": 0.72,
-      "septons-nord": 1.29,
-      "septons-couchant": 1.17,
-      "fl-cj-1": 1.02,
-      "fl-cj-2": 1.03,
-      "n-eclaireurs": 1.08
-    }
-  },
   "reglages_base": {
     "_": "Portées en mètres, délais en heures de jeu. Le MJ peut les changer ; le script les relit à chaque lancement.",
     "a_vue_m": 500,
     "voisin_m": 1000,
+    "rempart_vue_m": 1000,
     "discret_m": 250,
+    "nuit_discret_m": 150,
+    "cache_m": 50,
+    "fantome_pietine_m": 50,
+    "sous_terre_m": 15,
     "dragon_en_vol_m": 1500,
     "visible_de_loin_m": 3000,
     "erreur_estimation": 0.3,
@@ -209,5 +104,20 @@
     "messager_oublie_tours": 12,
     "dragon_entendu_m": 1000,
     "espacement_m": 45
+  },
+  "_lisez_moi": "MJ SEUL. Réglages et retouches de la vision ; lu et tenu par outils/vues.mjs. « retouches » : [{camp: noirs|verts, pion: id, voir: oui|vague|non, jusqu_au_tour: N (facultatif), raison}]. « facteurs » : l'erreur d'estimation tirée une fois par camp et par pion, pour qu'un effectif vu de loin ne change pas à chaque tour ; ne pas les montrer.",
+  "facteurs": {
+    "noirs": {
+      "gadoue-archers": 1.12,
+      "dragons-macons": 1.2,
+      "dragons-arbaletes": 0.78
+    },
+    "verts": {
+      "n2-hommes-d-armes-5": 1.21,
+      "n2-hommes-d-armes-6": 0.96,
+      "n2-archers-2": 1.15,
+      "n2-sapeurs-2": 1.1,
+      "n2-train-2": 1.1
+    }
   }
 }

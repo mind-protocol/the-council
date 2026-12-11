@@ -1,211 +1,303 @@
 {
- "format": "wargame-port-real/ordres@1",
- "partie": "prise-de-port-real",
- "echelle": "ville",
- "tour": 5,
- "phase": "assaut",
- "moment": "Deuxième jour, troisième heure du jour — une heure",
- "joueur": "rhaenyra",
- "joueur_nom": "Rhaenyra Targaryen",
- "camp": "noirs",
- "rendu_par": "ia",
- "rendu_le": "2026-12-08T23:20:33.942Z",
- "avertissements": [
-  "Route — Hommes d'armes (1), Hommes d'armes (2), Hommes d'armes (3) et 9 autre(s) : la route vers La porte de la Gadoue — La porte de la Gadoue bute sur La porte de la Gadoue, fermée, et il n'y a pas d'autre chemin à pied : la troupe s'arrêtera devant la porte tant qu'elle ne sera ni ouverte ni forcée."
- ],
- "signaux": [],
- "plis": [],
- "ordres": [
-  {
-   "rang": 1,
-   "unite": {
-    "id": "fl-hda-1",
-    "nom": "Hommes d'armes (1)",
-    "type": "hommes-d-armes",
-    "categorie": "colonne",
-    "commandant": "un capitaine de renom",
-    "position": {
-     "x": 3390,
-     "y": 585,
-     "dans_les_murs": false,
-     "secteur": {
-      "id": "porte-gadoue",
-      "nom": "La porte de la Gadoue"
-     },
-     "repere": {
-      "nom": "La porte de la Gadoue",
-      "distance_m": 28,
-      "distance_texte": "30 m",
-      "direction": null
-     },
-     "texte": "La porte de la Gadoue — La porte de la Gadoue"
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 5,
+  "phase": "assaut",
+  "moment": "Troisième jour, l'aube — première heure du jour — une heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-11T12:17:42.688Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 955,
+          "y": 362,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "Le moulin du Gué",
+            "id": "moulin-gue",
+            "distance_m": 614,
+            "distance_texte": "600 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La plaine du couchant — 600 m au sud-est de : Le moulin du Gué"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3384,
+        "y": 612,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 2442,
+        "duree_h": 0.02,
+        "distance_texte": "2,4 km",
+        "duree_texte": "1 min",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 955,
+          "y": 362,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "Le moulin du Gué",
+            "id": "moulin-gue",
+            "distance_m": 614,
+            "distance_texte": "600 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La plaine du couchant — 600 m au sud-est de : Le moulin du Gué"
+        },
+        "arrivee": {
+          "x": 3384,
+          "y": 612,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [955, 362], [3384, 612]
+        ]
+      },
+      "formation": null,
+      "quand": "Dès réception de l’ordre.",
+      "but": "Reconnaître de haut la porte et ses approches maritimes : rechercher la batterie précédemment signalée, situer les défenseurs visibles et observer les navires au contact des quais ainsi que tout débarquement effectivement en cours. Distinguer ce qui est vu de ce qui reste masqué, puis rapporter à la reine.",
+      "condition": "Rester haut, sans attaque, intimidation ni descente pour vérifier un point masqué. Ne pas prendre l’absence d’engins visibles pour la preuve d’un accès sûr. Si un dragon ennemi approche, rompre la reconnaissance et revenir sans rechercher le combat. Revenir se poser au point de départ après le relevé.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "sous la main du chef : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n2-galeres-1",
+        "nom": "Galères de guerre",
+        "type": "galeres",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 4088,
+          "y": 357,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'aval",
+            "distance_m": 152,
+            "distance_texte": "150 m",
+            "direction": "au sud"
+          },
+          "texte": "Le port et ses hangars — 150 m au sud de : Le quai d'aval"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Lord Corlys, rapprochez directement votre compte de transport de celui de Darklyn pour permettre le débarquement déjà ordonné. Vos deux rapports, écrits hier à la treizième heure, ne concordent pas : vous ne signalez aucun passager dans les cogues, tandis que Darklyn déclare sa bataille encore embarquée. Il vous demande d’amener les navires au quai praticable ; vous ne confirmez encore aucun accès sûr. Faites-lui connaître votre constat réel, les navires disponibles et l’accès retenu, sans attendre un nouvel arbitrage de la reine sur ces modalités.",
+      "condition": "Si le débarquement a déjà eu lieu à réception, confirmez-le à Darklyn et poursuivez le ravitaillement plutôt que de recommencer les préparatifs. Si les comptes divergent encore, établissez ensemble où se trouvent réellement les hommes et les navires qui les portent. Si aucun accès reconnu n’est utilisable, indiquez l’obstacle précis et maintenez les transports hors du feu observé.",
+      "suite": null,
+      "arret": "Cette lettre ne désigne aucun quai comme sûr et ne garantit aucun appui aérien. Préservez les transports et la voie d’évacuation conformément à votre mission.",
+      "roles": "",
+      "message": {
+        "mission": "Lord Corlys, rapprochez directement votre compte de transport de celui de Darklyn pour permettre le débarquement déjà ordonné. Vos deux rapports, écrits hier à la treizième heure, ne concordent pas : vous ne signalez aucun passager dans les cogues, tandis que Darklyn déclare sa bataille encore embarquée. Il vous demande d’amener les navires au quai praticable ; vous ne confirmez encore aucun accès sûr. Faites-lui connaître votre constat réel, les navires disponibles et l’accès retenu, sans attendre un nouvel arbitrage de la reine sur ces modalités.",
+        "limite": "Cette lettre ne désigne aucun quai comme sûr et ne garantit aucun appui aérien. Préservez les transports et la voie d’évacuation conformément à votre mission.",
+        "imprevu": "Si le débarquement a déjà eu lieu à réception, confirmez-le à Darklyn et poursuivez le ravitaillement plutôt que de recommencer les préparatifs. Si les comptes divergent encore, établissez ensemble où se trouvent réellement les hommes et les navires qui les portent. Si aucun accès reconnu n’est utilisable, indiquez l’obstacle précis et maintenez les transports hors du feu observé.",
+        "compte_rendu": "Dès la liaison établie, rapportez le compte commun : ce qui reste embarqué, ce qui a débarqué et l’accès effectivement utilisable. Signalez immédiatement tout obstacle nécessitant une nouvelle décision royale."
+      },
+      "bataille": {
+        "id": "rhaenyra-flotte",
+        "nom": "Flotte",
+        "chef": "le capitaine des Galères de guerre",
+        "membres": [
+          {
+            "id": "n2-escadre-1",
+            "nom": "Escadre de nefs de guerre (1)"
+          },
+          {
+            "id": "n2-escadre-2",
+            "nom": "Escadre de nefs de guerre (2)"
+          },
+          {
+            "id": "n2-cogues-1",
+            "nom": "Cogues de transport (1)"
+          },
+          {
+            "id": "n2-cogues-2",
+            "nom": "Cogues de transport (2)"
+          },
+          {
+            "id": "n2-galeres-1",
+            "nom": "Galères de guerre"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n2-hommes-d-armes-2",
+        "nom": "Hommes d'armes (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3674,
+          "y": 120,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole au grain",
+            "distance_m": 50,
+            "distance_texte": "50 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le port et ses hangars — 50 m à l'est de : Le mole au grain"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Ser Steffon, voici le compte de Corlys écrit hier à la treizième heure : aucun passager ne lui est signalé dans ses cogues et aucun débarquement sûr n’est confirmé. Votre rapport de la même heure vous donne encore embarqué et demande l’acheminement des navires. Rapprochez directement vos comptes avec lui et établissez l’accès réel pour poursuivre votre mission de débarquement puis de prise de la Gadoue. Corlys reçoit la même demande de liaison ; vous restez maîtres de l’exécution dans vos commandements respectifs.",
+      "condition": "Si vous avez déjà débarqué à réception, transmettez votre position réelle à Corlys et poursuivez votre mission sans revenir en arrière. Si vous êtes encore embarqué, faites établir avec lui le transport et l’accès effectivement disponibles. Si cet accès reste interdit, précisez ce qui vous arrête ; si seul l’appui aérien manque, annoncez l’obstacle identifié et votre disponibilité réelle pour l’exploiter.",
+      "suite": null,
+      "arret": "L’absence de tir sur votre position ne prouve pas qu’un quai soit sûr. Ne comptez pas sur une passe aérienne non coordonnée ; la reconnaissance proposée ne vaut ni suppression de la batterie ni signal d’assaut.",
+      "roles": "",
+      "message": {
+        "mission": "Ser Steffon, voici le compte de Corlys écrit hier à la treizième heure : aucun passager ne lui est signalé dans ses cogues et aucun débarquement sûr n’est confirmé. Votre rapport de la même heure vous donne encore embarqué et demande l’acheminement des navires. Rapprochez directement vos comptes avec lui et établissez l’accès réel pour poursuivre votre mission de débarquement puis de prise de la Gadoue. Corlys reçoit la même demande de liaison ; vous restez maîtres de l’exécution dans vos commandements respectifs.",
+        "limite": "L’absence de tir sur votre position ne prouve pas qu’un quai soit sûr. Ne comptez pas sur une passe aérienne non coordonnée ; la reconnaissance proposée ne vaut ni suppression de la batterie ni signal d’assaut.",
+        "imprevu": "Si vous avez déjà débarqué à réception, transmettez votre position réelle à Corlys et poursuivez votre mission sans revenir en arrière. Si vous êtes encore embarqué, faites établir avec lui le transport et l’accès effectivement disponibles. Si cet accès reste interdit, précisez ce qui vous arrête ; si seul l’appui aérien manque, annoncez l’obstacle identifié et votre disponibilité réelle pour l’exploiter.",
+        "compte_rendu": "Rapportez dès accord avec Corlys ce qui est à terre, ce qui demeure embarqué et ce qui bloque encore. Confirmez à Daemon et à la reine votre disponibilité avant toute demande de passe coordonnée."
+      },
+      "bataille": {
+        "id": "rhaenyra-barbacane",
+        "nom": "Barbacane",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "n2-marins-armes-1",
+            "nom": "Marins armés"
+          },
+          {
+            "id": "n2-hommes-d-armes-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "n2-archers-1",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "n2-hommes-d-armes-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "n2-hommes-d-armes-3",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "n2-sapeurs-1",
+            "nom": "Sapeurs (1)"
+          },
+          {
+            "id": "n2-train-1",
+            "nom": "Train de bagages (1)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
     }
-   },
-   "verbe": {
-    "id": "autre",
-    "libelle": "Message au commandant",
-    "libre": true,
-    "lourd": false
-   },
-   "lieu": {
-    "x": 3384,
-    "y": 612,
-    "dans_les_murs": false,
-    "secteur": {
-     "id": "porte-gadoue",
-     "nom": "La porte de la Gadoue"
-    },
-    "repere": {
-     "nom": "La porte de la Gadoue",
-     "distance_m": 0,
-     "distance_texte": "0 m",
-     "direction": null
-    },
-    "texte": "La porte de la Gadoue — La porte de la Gadoue"
-   },
-   "cible": null,
-   "axe": null,
-   "formation": null,
-   "quand": "immédiatement",
-   "but": "Vos échelles tiennent un pan du mur : c'est l'effort de la journée, exploitez-le dans l'heure. Montez les hommes d'armes (3) derrière les (2), tenez le chemin de ronde des deux côtés jusqu'à la tour la plus proche, puis longez le mur pour prendre à revers le parapet de la Gadoue et ses arbalétriers. Le bélier et la sape continuent au pied de la porte : la Gadoue doit tomber des deux côtés à la fois. Caraxès fait baisser la tête, sans flamme, à la troupe en armures vue sur le mur à l'est de la porte. La garde jurée reste au pied des échelles, prête à monter tenir le pan si l'ennemi veut le reprendre. Les coupe-jarrets attendent la nuit pour le boyau.",
-   "condition": "Les gens de Mysaria ont vu venir par le Culpucier, vers vous, environ quatre cents hommes d'armes partis des casernes et une batterie de trois scorpions. Recevez-les du haut du mur et au pied des échelles, la garde jurée en renfort, sans les poursuivre dans les rues. Si les scorpions se mettent en batterie près de vous : arbalétriers et marins sur leurs servants. Si le pan est repris et les échelles renversées : ne remontez pas contre un mur garni, tout sur la sape et le tir. Si un dragon ennemi paraît : à couvert le long des hangars, près des nefs à scorpions, sans rompre.",
-   "suite": null,
-   "arret": "À AUCUN PRIX : ni feu, ni pillage, ni violence aux personnes royales, car la ville et la famille vivantes valent la couronne. Ne descendez pas dans les rues de la ville avant que la Gadoue soit à nous : on tient le haut du mur et le pied intérieur des échelles. Pas de nouvelles échelles contre un pan garni. Le train et les sapeurs jamais sans escorte.",
-   "roles": "",
-   "message": {
-    "mission": "Vos échelles tiennent un pan du mur : c'est l'effort de la journée, exploitez-le dans l'heure. Montez les hommes d'armes (3) derrière les (2), tenez le chemin de ronde des deux côtés jusqu'à la tour la plus proche, puis longez le mur pour prendre à revers le parapet de la Gadoue et ses arbalétriers. Le bélier et la sape continuent au pied de la porte : la Gadoue doit tomber des deux côtés à la fois. Caraxès fait baisser la tête, sans flamme, à la troupe en armures vue sur le mur à l'est de la porte. La garde jurée reste au pied des échelles, prête à monter tenir le pan si l'ennemi veut le reprendre. Les coupe-jarrets attendent la nuit pour le boyau.",
-    "limite": "À AUCUN PRIX : ni feu, ni pillage, ni violence aux personnes royales, car la ville et la famille vivantes valent la couronne. Ne descendez pas dans les rues de la ville avant que la Gadoue soit à nous : on tient le haut du mur et le pied intérieur des échelles. Pas de nouvelles échelles contre un pan garni. Le train et les sapeurs jamais sans escorte.",
-    "imprevu": "Les gens de Mysaria ont vu venir par le Culpucier, vers vous, environ quatre cents hommes d'armes partis des casernes et une batterie de trois scorpions. Recevez-les du haut du mur et au pied des échelles, la garde jurée en renfort, sans les poursuivre dans les rues. Si les scorpions se mettent en batterie près de vous : arbalétriers et marins sur leurs servants. Si le pan est repris et les échelles renversées : ne remontez pas contre un mur garni, tout sur la sape et le tir. Si un dragon ennemi paraît : à couvert le long des hangars, près des nefs à scorpions, sans rompre.",
-    "compte_rendu": "À la fin de l'heure : combien d'hommes sur le mur et où, état de la porte et heures de sape faites, la colonne ennemie des casernes (vue ou non), pertes."
-   },
-   "bataille": {
-    "id": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
-    "nom": "L'assaut du port et de la Gadoue",
-    "chef": "le capitaine des Hommes d'armes",
-    "membres": [
-     {
-      "id": "fl-hda-1",
-      "nom": "Hommes d'armes (1)"
-     },
-     {
-      "id": "fl-hda-2",
-      "nom": "Hommes d'armes (2)"
-     },
-     {
-      "id": "fl-hda-3",
-      "nom": "Hommes d'armes (3)"
-     },
-     {
-      "id": "fl-marins-1",
-      "nom": "Marins armés (1)"
-     },
-     {
-      "id": "fl-marins-2",
-      "nom": "Marins armés (2)"
-     },
-     {
-      "id": "fl-arbal",
-      "nom": "Arbalétriers"
-     },
-     {
-      "id": "fl-jures-1",
-      "nom": "Garde jurée (1)"
-     },
-     {
-      "id": "fl-jures-2",
-      "nom": "Garde jurée (2)"
-     },
-     {
-      "id": "fl-cj-1",
-      "nom": "Coupe-jarrets (1)"
-     },
-     {
-      "id": "fl-cj-2",
-      "nom": "Coupe-jarrets (2)"
-     },
-     {
-      "id": "fl-sapeurs",
-      "nom": "Sapeurs (1)"
-     },
-     {
-      "id": "fl-train",
-      "nom": "Train de bagages (1)"
-     }
-    ],
-    "detachees": []
-   },
-   "reorganisation": null,
-   "transmission": null,
-   "porte_ordre": null
-  },
-  {
-   "rang": 2,
-   "unite": {
-    "id": "caraxes",
-    "nom": "Caraxès",
-    "type": "dragon",
-    "categorie": "dragon",
-    "commandant": "Daemon Targaryen",
-    "position": {
-     "x": 3562,
-     "y": 323,
-     "dans_les_murs": false,
-     "secteur": {
-      "id": "port",
-      "nom": "Le port et ses hangars"
-     },
-     "repere": {
-      "nom": "Le quai d'amont",
-      "distance_m": 122,
-      "distance_texte": "100 m",
-      "direction": "au sud-est"
-     },
-     "texte": "Le port et ses hangars — 100 m au sud-est de : Le quai d'amont"
-    }
-   },
-   "verbe": {
-    "id": "intimider",
-    "libelle": "intimider",
-    "libre": false,
-    "lourd": false
-   },
-   "lieu": {
-    "x": 3440,
-    "y": 630,
-    "dans_les_murs": true,
-    "secteur": {
-     "id": "porte-gadoue",
-     "nom": "La porte de la Gadoue"
-    },
-    "repere": {
-     "nom": "La porte de la Gadoue",
-     "distance_m": 59,
-     "distance_texte": "60 m",
-     "direction": "à l'est"
-    },
-    "texte": "La porte de la Gadoue — 60 m à l'est de : La porte de la Gadoue"
-   },
-   "cible": null,
-   "axe": null,
-   "formation": null,
-   "quand": "immédiatement",
-   "but": "Passes basses SANS FLAMME sur la troupe en armures et les arbalétriers du mur de la Gadoue, pour qu'ils ne puissent pas reprendre le pan que nos hommes d'armes escaladent ni gêner la sape. Ni feu, ni passe au-dessus des rues de la ville.",
-   "condition": "Si des scorpions tirent sur lui depuis le Donjon Rouge ou le Culpucier, ou si un dragon ennemi paraît : remonter haut et revenir au-dessus de la flotte, près de la reine. Sa passe faite, se poser au quai d'amont près des nefs à scorpions.",
-   "suite": null,
-   "arret": "",
-   "roles": "",
-   "bataille": null,
-   "reorganisation": null,
-   "transmission": null,
-   "porte_ordre": null
-  }
- ],
- "vols": [
-  {
-   "dragon": "fumee-des-mers",
-   "route": "sud-ville",
-   "altitude": "haut",
-   "suite": "vol de reconnaissance tracé pour l'IA : etat/vols/tour-05-fumee-des-mers.json (Fumée-des-Mers, route « sud-ville », 7899 m, 4.3 min)"
-  }
- ]
+  ]
 }

@@ -7,24 +7,37 @@
 #conseil.replie > header { border-bottom: 0; }
 #conseil.replie .chevron { transform: rotate(180deg); }
 #conseil-corps { display: flex; flex-direction: column; min-height: 0; }
-#conseil-plan { flex: none; margin: 8px 10px 0; padding: 6px 9px; background: #fffdf6; border-left: 4px solid #8a1c1c; border-radius: 3px; font-size: 12.5px; }
-#conseil-plan p { margin: 2px 0 0; white-space: pre-line; }
+#conseil-plan { flex: none; margin: 8px 10px 0; padding: 10px 12px; background: #fffdf6; border: 1px solid #e3d8c2; border-left: 4px solid #8a1c1c; border-radius: 6px; font-size: 13px; line-height: 1.55; }
+#conseil-plan > strong { display: block; margin-bottom: 4px; color: #76202a; font: 700 14px Georgia, serif; }
+#conseil-plan p { margin: 0; white-space: normal; }
+#conseil-plan p strong { color: #6e2028; }
 #conseil-fil { list-style: none; margin: 0; padding: 8px 10px; overflow-y: auto; min-height: 60px; display: flex; flex-direction: column; gap: 7px; }
-#conseil-fil > li { max-width: 92%; padding: 6px 9px; border-radius: 7px; font-size: 13px; }
+#conseil-fil > li { max-width: 94%; }
+.message-conseil { padding: 10px 12px; color: var(--encre); background: var(--papier); border: 1px solid var(--filet); border-radius: 12px; box-shadow: 0 3px 10px rgba(42, 36, 32, .12); font-size: 15px; line-height: 1.45; }
+.message-conseil .rang { display: block; margin-bottom: 4px; color: #806b4e; font-size: 11px; font-weight: 700; letter-spacing: .02em; }
 #conseil-fil .dit { margin: 0; overflow-wrap: anywhere; }
-#conseil-fil .de-moi { align-self: flex-end; background: #e3dcc6; }
-#conseil-fil .de-chef { align-self: flex-start; background: #fffdf6; border: 1px solid var(--filet); }
-#conseil-fil .de-table { align-self: center; color: var(--encre-douce); font-size: 12px; font-style: italic; }
+#conseil-fil .de-moi { align-self: flex-end; background: #f0e8d8; border-color: #dacbb1; }
+#conseil-fil .de-chef { align-self: flex-start; border-left: 4px solid #8a1c1c; }
+#conseil-fil .de-moi .rang { color: #7a674c; }
+#conseil-fil .de-chef .rang { color: #8a1c1c; }
+#conseil-fil .de-commandant { align-self: flex-start; background: #e8edf2; border-left: 4px solid #536a82; }
+#conseil-fil .de-commandant .rang { color: #3d5267; }
+#conseil-fil .commandant-sortant { border-right: 4px solid #536a82; }
+.blason-commandant { float: left; width: 30px; height: 34px; object-fit: contain; margin: 0 8px 4px 0; }
+.conseil-destinataire { align-self: center; display: flex; align-items: center; gap: 4px; color: var(--encre-douce); font-size: 12px; }
+.conseil-destinataire select { max-width: 165px; font: inherit; color: var(--encre); }
+#conseil-fil .de-table { align-self: center; color: var(--encre-douce); font-size: 13px; font-style: italic; }
 #conseil-fil .attente { color: var(--encre-douce); font-style: italic; }
-#conseil-fil .faits, #conseil-fil .rejets { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+#conseil-fil .faits, #conseil-fil .rejets { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
 #conseil-fil .fait { width: 100%; text-align: left; padding: 3px 7px; }
 #conseil-fil .fait .prix { float: right; color: var(--encre-douce); }
 #conseil-fil .rejets li { color: #8a1c1c; }
 #conseil-fil .voir-lieux { margin-top: 6px; font-size: 12px; padding: 2px 8px; }
 #conseil-amorces { flex: none; display: flex; flex-wrap: wrap; gap: 5px; padding: 0 10px 6px; }
-#conseil-amorces button { font-size: 12px; padding: 2px 8px; border-radius: 12px; }
+#conseil-amorces[hidden] { display: none; }
+#conseil-amorces button { font-size: 13px; padding: 4px 10px; border-radius: 14px; }
 #conseil-form { flex: none; display: flex; gap: 6px; padding: 8px 10px 10px; border-top: 1px solid var(--filet); }
-#conseil-texte { flex: 1; min-width: 0; resize: none; font: inherit; color: inherit; background: #fffdf6; border: 1px solid var(--filet); border-radius: 5px; padding: 5px 7px; }
+#conseil-texte { flex: 1; min-width: 0; resize: none; font: inherit; font-size: 15px; line-height: 1.4; color: inherit; background: #fffdf6; border: 1px solid var(--filet); border-radius: 9px; padding: 8px 10px; }
 /* le champ une fois équipé du micro (page/voix.js l'enveloppe dans .voix-champ) */
 #conseil-form > .voix-champ { flex: 1; min-width: 0; }
 #conseil-form > .voix-champ > textarea { width: 100%; display: block; box-sizing: border-box; }
@@ -33,6 +46,19 @@
 /* les lieux dont le chef parle, éclairés sur la carte */
 .lieu-conseil circle { fill: rgba(138, 28, 28, .16); stroke: #8a1c1c; stroke-width: 2; }
 .lieu-conseil text { font: 600 12px "Segoe UI", system-ui, sans-serif; fill: #5c1010; paint-order: stroke; stroke: #fffdf6; stroke-width: 3px; }
+/* Les réponses du chef prennent vie sur la carte, comme pendant la bataille. */
+.conseil-gestes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; overflow: visible; pointer-events: none; }
+.conseil-trace, .bulle-lien { fill: none; stroke: #8a1c1c; stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 1px 1px #fff); }
+.conseil-trace.mesure { stroke-dasharray: 6 5; }
+.conseil-gestes marker path { fill: #8a1c1c; }
+.conseil-marque.rond { fill: #8a1c1c22; stroke: #8a1c1c; stroke-width: 3; }
+.conseil-marque.croix, .conseil-marque.etiquette { fill: #8a1c1c; font: bold 28px Georgia, serif; paint-order: stroke; stroke: #fffdf6; stroke-width: 4px; text-anchor: middle; }
+/* Le déroulé réutilise .parole, .courante et .commandes de page/style.css (la vue en partie). */
+#conseil-bulle-carte { z-index: 7; width: min(420px, calc(100% - 24px)); }
+#conseil-bulle-carte[hidden] { display: none; }
+#conseil-bulle-carte .dit { white-space: normal; }
+#conseil-bulle-carte .commandes textarea { flex: 1; min-width: 80px; resize: vertical; font: inherit; }
+#conseil-bulle-carte .commandes > .voix-champ { flex: 1; min-width: 90px; }
 /* un siège qui ne compose pas (page figée) lit le conseil sans y parler */
 body.fige #conseil-amorces { display: none; }
 
@@ -41,8 +67,22 @@ body.fige #conseil-amorces { display: none; }
 #conseil.replie { top: auto; }
 #conseil-corps { flex: 1; }
 #conseil-fil { flex: 1; }
-/* Le plan, logé en tête du panneau de l'armée (déplacé là par selection-conseil.js). */
-#armee > #conseil-plan { margin: 8px 10px 4px; max-height: 34%; overflow-y: auto; }
+/* Le plan et le calendrier occupent le panneau droit de la pose. */
+#armee > #conseil-plan { flex: none; margin: 10px 12px 8px; max-height: 44%; overflow-y: auto; }
 #armee > #conseil-plan[hidden] { display: none; }
+#armee > #conseil-calendrier { flex: 1; min-height: 0; overflow-y: auto; margin: 0 12px 10px; padding: 10px 12px; background: #fffdf6; border: 1px solid #e3d8c2; border-radius: 6px; font-size: 13px; line-height: 1.45; }
+#armee > #conseil-calendrier[hidden] { display: none; }
+#conseil-calendrier summary { cursor: pointer; color: #67563e; font-weight: 650; }
+#conseil-calendrier .calendrier-vide { margin: 6px 0 0; color: var(--encre-douce); font-style: italic; }
+#conseil-calendrier .calendrier-vide[hidden] { display: none; }
+#conseil-calendrier ol { list-style: none; margin: 10px 0 0; padding: 0 3px 2px 0; display: flex; flex-direction: column; gap: 8px; max-height: min(38vh, 430px); overflow-y: auto; overscroll-behavior: contain; }
+#conseil-calendrier .bloc-calendrier { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 10px; padding: 9px 10px; border: 1px solid #e4dac7; border-left: 3px solid #8b6d38; border-radius: 5px; background: #faf6eb; }
+#conseil-calendrier .bloc-heure { display: flex; flex-direction: column; gap: 2px; padding-top: 1px; color: #705424; }
+#conseil-calendrier .bloc-heure strong { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#conseil-calendrier .bloc-heure span { color: var(--encre-douce); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; }
+#conseil-calendrier .bloc-detail p { margin: 0 0 5px; }
+#conseil-calendrier .bloc-detail p:last-child { margin-bottom: 0; }
+#conseil-calendrier .bloc-but { font-weight: 700; }
+#conseil-calendrier .bloc-detail strong { color: #6e5427; }
+#conseil-calendrier .bloc-condition, #conseil-calendrier .bloc-repli { color: var(--encre-douce); font-size: 12px; }
 /* La légende de la zone glisse à droite du conseil tant qu'il est déplié. */
-#zone-carte:has(#conseil:not(.replie):not([hidden])) #legende-zone { left: min(424px, calc(100% - 340px)); }

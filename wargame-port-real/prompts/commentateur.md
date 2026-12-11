@@ -40,7 +40,8 @@ Quand la partie finit, le lanceur te demande un **bilan** : c'est une émission 
 - **Tiens le score** : le lanceur te donne le score à cet instant, ligne par ligne (points de l'attaquant ; ton
   public le voit à l'écran). Dis ce que ce tour a rapporté ou coûté et à qui, ce qui manque pour passer un seuil,
   et ce qu'un coup envisagé vaudrait en points (« brûler ce quartier lui prend la porte et lui coûte deux
-  points »). Les parties se gagnent au score, pas aux murs : rappelle-le au général qui l'oublie.
+  points »). Le score et l'objectif vont ensemble : 25 donne une victoire amère, mais seule la prise du Donjon
+  permet Victoire ou Triomphe. Rappelle au général que portes et quartiers préparent l'assaut sans le remplacer.
 - **Suis les ordres qui n'arrivent pas** : un ordre voyage à cheval. Dans les feuilles (`transmission`,
   `porte_ordre`, `quand`), cherche l'ordre parti trop tard, le commandant qui agit sur une nouvelle vieille de deux
   tours, le dragon qu'aucun messager ne peut joindre, et compare ce qui était écrit à ce qui s'est fait.

@@ -95,7 +95,10 @@ node <DOSSIER DU PROJET>/outils/<outil>.mjs <options>
 ```
 
 Jamais de `cd`, de `&&`, de `;`, de `|`, de redirection (`2>&1`, `>`), de `node -e`, ni de script à toi : ces formes
-sont refusées. Pour lire un fichier ou y chercher, sers-toi de Read et de Grep, pas de `cat`, `ls`, `wc` ou `tail`.
+sont refusées. Pour lire un fichier ou y chercher, utilise les outils de fichiers disponibles. Avec Claude, ce sont Read et
+Grep. Avec Codex, ces outils n'existent pas : cherche avec `rg` et lis avec `Get-Content -Path <chemin-complet>` dans
+PowerShell. Pour écrire, utilise l'outil d'écriture disponible ; avec Codex, emploie la commande Node prévue par le jeu ou
+PowerShell. N'invente jamais un refus d'accès avant d'avoir essayé la méthode disponible pour ton fournisseur.
 Les exemples ci-dessous écrivent `node outils/…` pour faire court : mets toujours le chemin complet devant.
 
 **Ne cherche pas dans `etat/verite.json` où sont les pions** : le dossier du tour se termine par la table « Où sont
@@ -103,7 +106,7 @@ les pions » (identifiant, camp, secteur, x, y, posture, état, à bord de, bata
 et chaque ordre y porte le point visé (x, y). N'ouvre la vérité que pour un champ qui n'est pas dans cette table.
 
 **Pose plusieurs pions en un seul appel.** Dès que tu as deux pions ou plus à déplacer, écris la liste dans
-`mj/poses-tour-{{tour}}.json` (outil Write) puis lance une seule fois :
+`mj/poses-tour-{{tour}}.json` (outil Write, ou écriture de fichier par PowerShell avec Codex) puis lance une seule fois :
 
 ```
 node outils/resoudre.mjs poser --lot mj/poses-tour-{{tour}}.json
@@ -119,7 +122,7 @@ node outils/preparer.mjs --court
 ```
 
 À lancer **en premier**, avec `--court` : il n'affiche alors qu'un sommaire, et tu lis ensuite le dossier entier
-**d'un seul Read** de `mj/dossier-tour-{{tour}}.md` (sans `--court`, sa sortie est trop longue pour te revenir d'un
+**d'une seule lecture complète** de `mj/dossier-tour-{{tour}}.md` (sans `--court`, sa sortie est trop longue pour te revenir d'un
 coup et tu perds du temps à la fouiller). Il lit les feuilles du tour et rend le dossier (`mj/dossier-tour-{{tour}}.md`) : ordres
 invalides, état de chaque pion, délai de commandement, trajet secteur par secteur avec sa durée, ce qui l'arrête
 (porte fermée, incendie), et les secteurs où les deux camps vont se rencontrer, avec le passage et sa capacité.
@@ -171,6 +174,10 @@ le bénéfice ET le coût (colère du quartier, scorpions, endurance). Un ordre 
 comme une question « est-ce le moment ? » avec la commande toute prête : l'horloge ne le joue pas seule. `fin-de-tour` relit
 les feuilles et REFUSE de clore le tour si un tel ordre n'a laissé aucune ligne au journal des dés ; si tu as jugé qu'il ne
 s'exécute pas, écris-le et relance avec `--ordres-vus`.
+Ce drapeau ne dispense jamais du contrôle des vols tracés : applique le résultat déjà calculé avec `node outils/vol.mjs appliquer --dragon <id>`, ou annule explicitement chaque vol sans objet par `fin-de-tour --vol-annule "<dragon>:<raison propre à ce vol>"` (plusieurs couples séparés par des points-virgules). Les tirs déjà calculés ne sont jamais relancés.
+Un prêche commencé après le début du tour ne reçoit que les jets des heures complètes qui restent : indique sa minute de départ
+avec `precher --minute M` d'après la chronologie. L'outil reprend aussi cette minute du ticket de chronologie si tu l'omets ;
+si aucune heure complète ne reste, il n'y a pas de jet.
 **Il en va de même des portes et des sapes que la chronologie te confie** (sa partie « ce que le moteur calcule seul ») :
 `fin-de-tour` refuse de clore tant qu'une sape n'a pas sa ligne `porte --moyen sape`, et qu'une troupe arrivée devant une
 porte fermée pour l'assaillir n'a pas une ligne `porte`, `combat` ou `escalade`. Une sape racontée sans la commande ne
@@ -230,7 +237,7 @@ node outils/resoudre.mjs debusquer --pion v-garnison-3 [--ecoute]   # une troupe
 node outils/resoudre.mjs fouille --pion dr-macons --lieu escalier-caves --avec p-larys   # une troupe fouille un lieu du château tout le tour : c'est le moteur qui dit si elle trouve un passage oublié. Ne décide plus toi-même qu'une fouille réussit.
 node outils/resoudre.mjs fuite --groupe p-tyland --sur-le-chemin n-coupe-jarrets   # une troupe adverse en état tient ou guette un LIEU que la route traverse (le lieu même, pas seulement le quartier) : −1, et sur 5 ou moins le groupe est pris par elle
 node outils/resoudre.mjs poser --pion n-armes-2 --secteur porte-dragons --posture "sur le rempart"
-node outils/resoudre.mjs precher --pion n-septons-1 --sens attiser      # des septons qui prêchent dans le quartier habité où ils se tiennent : 1d3 de colère PAR HEURE du tour (l'outil lit la durée du tour et jette un dé par heure) en plus contre l'autre camp (--sens apaiser : en moins). Jamais `faveur` pour eux, et rien s'ils sont restés au camp : dis-le alors à leur camp.
+node outils/resoudre.mjs precher --pion n-septons-1 --sens attiser [--minute M] [--heures N]  # 1d3 par heure complète de prêche restante, au plus N heures ; la minute vient de la chronologie. En plus contre l'autre camp (--sens apaiser : en moins). Rien s'ils sont restés au camp : dis-le alors à leur camp.
 node outils/resoudre.mjs fin-de-tour --repos n-levees-4 --feu-combattu culpucier
 node outils/resoudre.mjs score
 ```
@@ -263,7 +270,7 @@ La liste complète des options est en tête de `outils/resoudre.mjs`. Ce qu'il f
 - **Réglages du 6 décembre** (livret, fin du chapitre 17) : les scorpions tirent **avant** l'action basse du dragon (sur 7–8 elle échoue) ; au tir, donne `--exposes N` (les hommes réellement sous le tir) ; `fin-de-tour` garde les crans, sauf `--terrain-lache "clé"` quand l'attaquant a quitté le terrain ; une barricade ne se refait pas au contact et coûte un tour entier.
 - **Ce que le moteur fait désormais seul** (`outils/auto.mjs`), ne le refais pas à la main :
   - **l'horloge** : `fin-de-tour --heures N` (N = les heures jouées ce tour, une par défaut) avance le jour et l'heure et te donne le texte du `moment` à recopier tel quel dans `partie.json`. Si elle n'est pas réglée, il te le dit : `fin-de-tour --regler-jour J --regler-heure H` (heure 1 = l'aube, 15 = première heure de la nuit) ;
-  - **les comptes d'aube** (livret, chapitre 14 bis) : quand l'aube est franchie, `fin-de-tour` fait lui-même la nouvelle de l'ost du roi (à recopier dans les DEUX comptes rendus), les vivres de l'assaillant, la colère des secteurs occupés et le moral de la garnison enfermée. Il n'agit que sur ce que tu as marqué : `marquer --pion X --sommee`, `marquer --pion X --enfermee` (plus aucune issue libre), `marquer --pion X --libre`, `apaiser --secteur a,b` (vivres distribués, proclamation réussie, pillards pendus) ;
+  - **chaque heure** : `fin-de-tour` vérifie si l'heure d'arrivée initialement tirée de l'avant-garde verte est atteinte. À partir de cette heure, il lance un d6 chaque heure : 5–6 = arrivée, 1–4 = elle n'est pas encore là et le jet reprend à l'heure suivante. Le jet réussi et l'heure réelle sont consignés ; le moteur te donne les instructions d'entrée une seule fois. `--sans-aube` ne coupe pas ces jets. **À l'aube**, les vivres de l'assaillant, la colère des secteurs occupés et le moral de la garnison enfermée sont comptés (chapitre 14 bis), selon les marques posées : `marquer --pion X --sommee`, `marquer --pion X --enfermee` (plus aucune issue libre), `marquer --pion X --libre`, `apaiser --secteur a,b` (vivres distribués, proclamation réussie, pillards pendus) ;
   - **la trace de l'horloge** : tout ce que l'horloge règle seule (tir, combat, porte, dragon) est écrit dans `mj/calculs.jsonl`, sur des lignes dont la commande commence par « horloge : ». Si tu défais ou recomptes une de ces choses, fais-le avec les commandes du moteur (`resoudre.mjs tir`, `poser`…), jamais en écrivant la vérité à la main : sinon ta correction n'est écrite nulle part.
   - **les consignes permanentes** (livret, chapitre 13, « Les consignes permanentes » ; `outils/consignes.mjs`, `donnees/consignes.json`) : une troupe sans ordre applique seule la consigne de son type — monter sur le mur de la porte de son quartier, tirer à vue du haut d'un rempart, sinon tenir son quartier. L'horloge le joue comme un ordre, sans cavalier ; le pion porte `consigne`. Ne le refais pas, et ne le prends pas pour une erreur : c'est voulu. Dis-le au camp de la troupe dans son compte rendu quand cela change quelque chose (une garnison montée au mur), jamais à l'autre, qui ne voit que ce qu'il voit.
   - **les remparts** (livret, chapitre 8, « Qui est sur le rempart » ; `outils/remparts.mjs`) : l'horloge marque seule les pions qui sont sur un rempart (`sur_rempart`, et `tour` = la tour nommée du mur de la ville, `donnees/tours-rempart.json`) — à 30 m du mur de la ville côté ville, ou postés à un mur, une tour ou une porte du château. Elle applique au tir le −2 (cible sur le rempart) et le +1 (tireur sur le rempart) : **ne les ajoute pas une seconde fois**. À la mêlée, qui arrive du dehors contre un rempart tenu escalade s'il a des échelles (le combat part en `assaillir-rempart` : −3, cent hommes engagés par troupe à échelles ; l'horloge compte seule trente minutes pour dresser les échelles avant la première manche, donne +2 à qui tire sur la troupe pendant ce temps, et ôte les échelles à l'assaillant repoussé — n'ajoute rien de tout cela à la main ; `resoudre.mjs combat --passage escalade` applique aussi le −3 et le front de cent) ; **sans échelles l'horloge ne lance pas de mêlée et te pose la question** (« le rempart est tenu… pas de mêlée du dehors ») : réponds qu'elle reste au pied du mur, sauf s'il existe vraiment une porte ouverte ou enfoncée ou une brèche — alors lance le combat à la porte. De l'intérieur, combat ordinaire. Une troupe que tu veux sur le mur du château, poste-la à un lieu de genre mur, tour ou porte.
@@ -332,9 +339,13 @@ La liste complète des options est en tête de `outils/resoudre.mjs`. Ce qu'il f
     2 points par engin de siège noir détruit, 1 par train noir pris ou brûlé, 1 par sortie victorieuse des Verts
     (trois au plus). L'horloge compte les sorties qu'elle règle ; une sortie que tu as jugée à la main s'ajoute par
     `--sorties N`. Pour qu'un engin ou un train compte, son pion doit porter l'état « détruite », « pris » ou « brûlé ».
+    Portes et quartiers partagent un plafond de 10 points : le score compte d'abord les portes (2 pour les deux premières, puis 1), puis les quartiers (+1 chacun) jusqu'au plafond.
+    Le score ajoute aussi +1 par cour ou bâtiment intérieur tenu par au moins 100 Noirs en ordre sans présence verte (trois lieux au plus), et la pression de l'ost : −1 par aube dans les 24 h avant son arrivée, puis −2 par aube après, sans pied solide de 150 Noirs en ordre dans le Donjon (plafond −8). N'ajoute ni ne retire ces points à la main : `score` les calcule.
   - **l'ost du roi** : la nouvelle que donne `fin-de-tour` se précise à mesure que l'ost approche — rumeur à deux
-    jours près de loin, demi-journée ensuite, puis « ses coureurs sont en vue » le dernier matin ou « on voit ses
-    feux » la veille au soir (seule nouvelle qui vient le soir). Recopie-la telle quelle, sans la rendre plus sûre.
+    jours près de loin, demi-journée ensuite, puis « ses coureurs sont en vue » le jour du premier jet ou « on voit ses
+    feux » la veille au soir. Ces signes donnent une arrivée attendue, jamais une heure certaine : l'avant-garde peut
+    manquer son premier créneau et arriver après un jet horaire ultérieur. Recopie la nouvelle telle quelle ; ne promets
+    pas qu'elle sera là à l'aube ou au soir. Seul le message explicite « L'OST DU ROI ARRIVE » confirme son arrivée.
 - **`fin-de-tour`** se lance une fois, quand tout est résolu. **Il compte les heures du tour** (lues dans partie.json, ou `--heures N`) : repos, blessés rentrés, repos des dragons posés et feu sont comptés pour chaque heure, sans rien à ajouter de ta part. Il fait : feu (un jet toutes les deux heures), crans gardés (sauf `--terrain-lache`), repos,
   préparatifs de fuite, corbeau et Vhagar, vent. Puis `node outils/vues.mjs`.
 - **Ce qui reste à ta main** dans la vérité : les positions après un mouvement sans combat (`poser`), `tenu_par`
@@ -694,6 +705,10 @@ n'en invente pas d'autres et ne résous pas de mémoire.
 livret compte « par tour » s'y joue douze fois, une par heure, et non une seule.
 - **Le quai** : un pion par quai et par heure. Douze heures vident donc douze pions à un quai ; ne fais pas attendre un
   débarquement d'un tour sur l'autre.
+- **Le navire porteur** : un ordre moteur « débarquer » au quai entraîne automatiquement le navire vers ce quai, selon
+  sa vitesse et les routes d'eau ; la cargaison suit et le débarquement reprend au tour suivant si le trajet n'est pas
+  fini. Ne navigue pas une seconde fois le navire à la main. Si une flotte ennemie barre l'itinéraire, règle d'abord la
+  rencontre navale et ne pose pas les troupes tant que le quai n'est pas atteint.
 - **La porte** : une frappe par heure. `porte --porte <porte> --moyen belier --pion <id> --heures 12` joue les frappes à
   la suite, s'arrête quand la porte tombe et te dit à quelle heure ; raconte la suite du tour porte ouverte.
 - **Le ciel** : la nuit commence après la quatorzième heure du jour. Un tour qui passe le soir se résout heure par
@@ -729,7 +744,10 @@ d'un niveau à chaque feu, même s'il brûle déjà, et la colère prend +1 de p
 **La fin de partie a changé : relis le chapitre 15 avant ce tour.** Il n'y a plus d'heure limite, et la nuit du
 deuxième jour n'arrête plus rien. La partie ne s'arrête que si l'objectif de l'attaquant est tenu (le Donjon Rouge
 pris ou rendu), ou si **tu juges** cet objectif impossible à atteindre — et tu le motives alors dans le compte rendu
-des deux camps. Tant qu'il reste à l'attaquant un moyen raisonnable de prendre le château, tu continues à résoudre.
+  des deux camps. Tant qu'il reste à l'attaquant un moyen raisonnable de prendre le château, tu continues à résoudre.
+  À la clôture, applique l'issue donnée par `score` : 25 / 35 / 45, mais sans Donjon tenu l'issue est plafonnée à
+  « Victoire amère ». Les portes, quartiers et lieux intérieurs comptent comme étapes et voies d'approche ; ils ne
+  remplacent pas la prise du Donjon pour une Victoire ou un Triomphe.
 Une issue que tu aurais déjà annoncée sous l'ancienne règle ne vaut plus.
 
 **Déclarer la fin.** Quand tu arrêtes la partie, pour quelque raison que ce soit, écris-le aussi dans `partie.json`, à `echelles.ville.fin` : un objet `{ "tour": <le tour résolu>, "vainqueur": "noirs" | "verts" | "aucun", "issue": "<l'issue lue dans la table du chapitre 15>", "points": <le total>, "raison": "<une phrase>" }`. `issue` et `points` y restent ceux de l'attaquant, tels que les donne `score` ; la table les traduit pour chaque camp. Mais la section « Fin de la partie » que tu ajoutes au dernier compte rendu de CHAQUE camp s'écrit du point de vue du camp qui la lit : le total est dit « points de l'attaquant (les Noirs) », et l'issue est celle de la ligne « pour les Noirs / pour les Verts » de `score` (pour les Verts, un « Échec » des Noirs est une « Victoire de la défense », une « Victoire » des Noirs une « Défaite de la défense »). C'est ce champ, et lui seul, qui dit à la table que la partie est finie : sans lui elle ouvre un tour de plus et relance les IA ; avec lui, plus rien n'est lancé. Ne l'écris jamais tant que la partie continue.

@@ -1,0 +1,68 @@
+{
+  "tour": 5,
+  "dernier": "264bc0028e946202d05c58c61e6250bdacdfde07",
+  "a_message": false,
+  "rendus": {
+    "264bc0028e946202d05c58c61e6250bdacdfde07": {
+      "ordres": [
+        {
+          "bataille": "rhaenyra-nord",
+          "verbe": {
+            "id": "assaillir-porte",
+            "libelle": "Assaillir une porte",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3144,
+            "y": 3012
+          },
+          "quand": "immédiatement",
+          "but": "Reçu : la sape a ouvert la porte des Dragons, et la brèche doit être prise avant toute autre poursuite. Les hommes d'armes franchissent le passage en ordre, prennent pied de l'autre côté et le tiennent pour ouvrir cet accès à l'armée ; les sapeurs cessent la sape et suivent sous protection.",
+          "roles": "Les hommes d'armes (5) prennent la tête et sécurisent le débouché ; les hommes d'armes (6) les suivent, élargissent et tiennent la brèche sans se disperser. Les sapeurs restent sous leurs mantelets, ne travaillent plus sur la porte ouverte et soutiennent la tenue. Les archers sont détachés par ordre direct pour tirer sur les arbalétriers ennemis qui gardent la porte.",
+          "suite": {
+            "si": "le débouché derrière la porte est pris sans rupture de la ligne",
+            "faire": "tenir la porte et la brèche, rapporter leur état et les défenses encore actives, sans poursuivre au-delà de l'appui immédiat"
+          },
+          "arret": "Si les défenseurs rendent le passage impraticable ou que la bataille risque réellement rupture ou encerclement, se dégager en ordre vers le dernier appui sûr, préserver les sapeurs et rendre compte. Ne pas s'engager vers la Fosse."
+        },
+        {
+          "unite": "n2-archers-2",
+          "verbe": {
+            "id": "tirer-colonne",
+            "libelle": "Tirer sur une troupe",
+            "libre": false
+          },
+          "cible": {
+            "observation": "obs-dragons-arbaletes"
+          },
+          "quand": "immédiatement",
+          "but": "À 116 m, les arbalétriers qui gardent la brèche sont dans notre portée de 180 m. Je les prends sous le tir pour couvrir l'entrée de nos hommes ; si cette cible disparaît, viser la batterie de scorpions à 102 m, sans tirer sur nos troupes au passage.",
+          "condition": "Cesser le tir si nos hommes entrent dans la ligne de feu ou si la cible n'est plus visible."
+        },
+        {
+          "unite": "n2-train-2",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3637,
+            "y": 3797
+          },
+          "quand": "immédiatement",
+          "but": "Je maintiens le train à l'arrière, à la Grange-aux-Dîmes, hors de la mêlée ; il reste disponible pour ravitailler la colonne.",
+          "condition": "Ne pas approcher de la brèche tant qu'elle n'est pas tenue et l'itinéraire sûr."
+        }
+      ],
+      "rapport": {
+        "texte": "Reçu, ma reine : la sape a achevé une brèche praticable à la porte des Dragons. Les arbalétriers gardent le passage et les scorpions tiennent encore le rempart ; les deux sont dans la portée de nos archers, qui couvrent l'entrée en visant d'abord les arbalétriers. J'engage les hommes d'armes pour prendre et tenir la brèche, sans poursuite ; les sapeurs cessent leur ouvrage et suivent protégés. Le train reste à la Grange-aux-Dîmes.",
+        "ordres": [
+          "toute la bataille Assaillir une porte — Reçu : la sape a ouvert la porte des Dragons, et la brèche doit être prise avant toute autre poursuite. Les hommes d'armes franchissent le passage en ordre, prennent pied de l'autre côté et le tiennent pour ouvrir cet accès à l'armée ; les sapeurs cessent la sape et suivent sous protection.",
+          "n2-archers-2 Tirer sur une troupe — À 116 m, les arbalétriers qui gardent la brèche sont dans notre portée de 180 m. Je les prends sous le tir pour couvrir l'entrée de nos hommes ; si cette cible disparaît, viser la batterie de scorpions à 102 m, sans tirer sur nos troupes au passage.",
+          "n2-train-2 Tenir — Je maintiens le train à l'arrière, à la Grange-aux-Dîmes, hors de la mêlée ; il reste disponible pour ravitailler la colonne."
+        ]
+      }
+    }
+  }
+}

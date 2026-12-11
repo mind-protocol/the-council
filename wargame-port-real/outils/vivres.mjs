@@ -234,7 +234,7 @@ export function pourLaVue(verite, camp, R, secteur, voisins = () => []) {
   if (!R.actif) return null;
   const B = bilan(verite, camp, R, secteur, voisins);
   return {
-    _: 'Vos vivres. Une ration nourrit un homme un jour ; le compte se fait à chaque aube. Une troupe qui ne mange pas perd du moral.',
+    _: 'Vos vivres. Une ration nourrit un homme un jour ; le compte se fait à chaque aube. Une troupe qui ne mange pas perd du moral. Hors enceinte isolée, les rations des magasins et trains nourrissent collectivement votre camp à l’aube, sans condition de distance ; un train local vide ne signifie pas que ses voisins auront faim.',
     besoin_par_jour: B.besoin, dans_l_enceinte: B.besoin_dans_l_enceinte, hors_de_l_enceinte: B.besoin_dehors,
     reserve_du_donjon: B.donjon, enceinte_coupee: B.enceinte_coupee, quartiers_tenus: B.quartiers_tenus, part_gratuite_par_jour: B.part_gratuite_du_jour,
     magasins: B.magasins, rations_des_trains: B.rations_des_trains,

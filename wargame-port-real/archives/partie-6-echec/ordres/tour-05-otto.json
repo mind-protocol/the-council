@@ -1,0 +1,346 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 5,
+  "phase": "assaut",
+  "moment": "Deuxième jour, troisième heure du jour — une heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T23:20:58.311Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "dj-garde",
+        "nom": "Garde de maison (1)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3379,
+          "y": 1230,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 38,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — La place des Officiers"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3384,
+        "y": 640,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 28,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Le coup de l'ennemi est à la Gadoue : ses sapeurs creusent la porte murée et trois heures de sape font brèche. La Garde jurée (2) RESTE sur le mur de la Gadoue, à l'est de la porte, même quand les hommes d'armes de la réserve arrivent : elle tient le parapet contre les échelles. Envoyez aussi les 100 arbalétriers de la Tour du sud-est sur le mur de la Gadoue, à l'ouest de la porte, pour tirer sur les sapeurs à chaque heure. Dès que la barricade derrière la Voûte est faite, les 100 maçons qui y travaillent vont dresser une barricade en travers de la rue derrière la Gadoue, au coin des Fours, pour le cas où la porte tomberait. Le reste tient ses postes : Courtine sud garnie, Maegor sous la Garde Royale, boyau muré et gardé.",
+      "condition": "Si le château lui-même est assailli ou qu'un ennemi sort du boyau : arbalétriers et Garde jurée (2) rentrent aussitôt à leurs postes. Si la Gadoue fait brèche : la Garde jurée (2) tient l'escalier du mur, les maçons finissent la barricade du coin des Fours et se retirent derrière elle, rien ne descend vers le port. Si un dragon frappe le mur : à couvert sous la pierre, les batteries tirent.",
+      "suite": null,
+      "arret": "À aucun prix la Garde Royale ni la Garde jurée (1) ne quittent Maegor et la Seconde porte : le roi et les enfants y sont. Aucune troupe ne sort des murs de la ville. Les 50 gardes et 50 maçons du boyau ne bougent pas.",
+      "roles": "",
+      "message": {
+        "mission": "Le coup de l'ennemi est à la Gadoue : ses sapeurs creusent la porte murée et trois heures de sape font brèche. La Garde jurée (2) RESTE sur le mur de la Gadoue, à l'est de la porte, même quand les hommes d'armes de la réserve arrivent : elle tient le parapet contre les échelles. Envoyez aussi les 100 arbalétriers de la Tour du sud-est sur le mur de la Gadoue, à l'ouest de la porte, pour tirer sur les sapeurs à chaque heure. Dès que la barricade derrière la Voûte est faite, les 100 maçons qui y travaillent vont dresser une barricade en travers de la rue derrière la Gadoue, au coin des Fours, pour le cas où la porte tomberait. Le reste tient ses postes : Courtine sud garnie, Maegor sous la Garde Royale, boyau muré et gardé.",
+        "limite": "À aucun prix la Garde Royale ni la Garde jurée (1) ne quittent Maegor et la Seconde porte : le roi et les enfants y sont. Aucune troupe ne sort des murs de la ville. Les 50 gardes et 50 maçons du boyau ne bougent pas.",
+        "imprevu": "Si le château lui-même est assailli ou qu'un ennemi sort du boyau : arbalétriers et Garde jurée (2) rentrent aussitôt à leurs postes. Si la Gadoue fait brèche : la Garde jurée (2) tient l'escalier du mur, les maçons finissent la barricade du coin des Fours et se retirent derrière elle, rien ne descend vers le port. Si un dragon frappe le mur : à couvert sous la pierre, les batteries tirent.",
+        "compte_rendu": "À la fin de l'heure : où en est la sape, pertes au mur de la Gadoue, si la barricade de la Voûte est faite et celle du coin des Fours commencée, ce que font Syrax et Caraxès."
+      },
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dj-garde",
+            "nom": "Garde de maison (1)"
+          },
+          {
+            "id": "dj-jures-1",
+            "nom": "Garde jurée (1)"
+          },
+          {
+            "id": "dj-garde-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "dj-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dj-scorpions-1",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dj-scorpions-2",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "dj-seaux",
+            "nom": "Compagnie du guet et des seaux"
+          },
+          {
+            "id": "dj-macons",
+            "nom": "Maçons et charpentiers (1)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "dj-jures-2",
+            "nom": "Garde jurée (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "gad-arbaletriers",
+        "nom": "Arbalétriers (3)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3363,
+          "y": 625,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 25,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3384,
+        "y": 630,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 18,
+          "distance_texte": "20 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Vous avez demandé du monde : il vient. Les hommes d'armes (1) de la réserve, quatre cents sous un capitaine de renom, passent sous vos ordres ; ils sont au coin des Fours ou y arrivent. Montez-les sur le mur à l'est de la porte, contre les échelles, à côté de la Garde jurée (2), qui reste. Cent arbalétriers du château viennent sur le mur à l'ouest de la porte. Votre batterie (5) arrive. Votre tâche : tenir le mur et tuer les sapeurs, car chaque heure de sape qu'ils perdent recule la brèche. Tous les carreaux sur les sapeurs d'abord, puis sur ceux qui montent.",
+      "condition": "Si la porte fait brèche : les hommes d'armes contre-attaquent la tête dans la brèche, puis, s'ils ne la referment pas, se replient sur la barricade que les maçons du château dressent au coin des Fours ; les tireurs restent sur le mur et tirent dans le dos de qui passe. Si l'ennemi prend pied au parapet : la Garde jurée et les hommes d'armes le rejettent. Si les dragons frappent : à couvert sous la pierre, ne quittez pas le mur.",
+      "suite": null,
+      "arret": "Aucune sortie : la porte est murée. Ne descendez pas dans les rues du port. Ne laissez pas les hommes d'armes en masse sur le parapet sous le tir des arbalétriers ennemis quand personne ne monte : qu'ils se tiennent à couvert derrière le parapet, prêts.",
+      "roles": "",
+      "message": {
+        "mission": "Vous avez demandé du monde : il vient. Les hommes d'armes (1) de la réserve, quatre cents sous un capitaine de renom, passent sous vos ordres ; ils sont au coin des Fours ou y arrivent. Montez-les sur le mur à l'est de la porte, contre les échelles, à côté de la Garde jurée (2), qui reste. Cent arbalétriers du château viennent sur le mur à l'ouest de la porte. Votre batterie (5) arrive. Votre tâche : tenir le mur et tuer les sapeurs, car chaque heure de sape qu'ils perdent recule la brèche. Tous les carreaux sur les sapeurs d'abord, puis sur ceux qui montent.",
+        "limite": "Aucune sortie : la porte est murée. Ne descendez pas dans les rues du port. Ne laissez pas les hommes d'armes en masse sur le parapet sous le tir des arbalétriers ennemis quand personne ne monte : qu'ils se tiennent à couvert derrière le parapet, prêts.",
+        "imprevu": "Si la porte fait brèche : les hommes d'armes contre-attaquent la tête dans la brèche, puis, s'ils ne la referment pas, se replient sur la barricade que les maçons du château dressent au coin des Fours ; les tireurs restent sur le mur et tirent dans le dos de qui passe. Si l'ennemi prend pied au parapet : la Garde jurée et les hommes d'armes le rejettent. Si les dragons frappent : à couvert sous la pierre, ne quittez pas le mur.",
+        "compte_rendu": "À la fin de chaque heure : combien de temps de sape il leur reste à votre avis, vos pertes, où sont les échelles, ce que font Syrax et Caraxès."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-gadoue-muree",
+        "nom": "La garde de la Gadoue murée",
+        "chef": "le capitaine des Arbalétriers",
+        "membres": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (3)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (5)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "gad-arbaletriers",
+        "nom": "Arbalétriers (3)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3363,
+          "y": 625,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 25,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
+        }
+      },
+      "verbe": {
+        "id": "reorganiser",
+        "libelle": "Rattacher Hommes d'armes (1) à « La garde de la Gadoue murée »",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "",
+      "but": "Rattacher Hommes d'armes (1) à « La garde de la Gadoue murée »",
+      "condition": "",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": {
+        "id": "otto-la-garde-de-la-gadoue-muree",
+        "nom": "La garde de la Gadoue murée",
+        "chef": "le capitaine des Arbalétriers",
+        "membres": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (3)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (5)"
+          }
+        ]
+      },
+      "reorganisation": {
+        "action": "rattacher",
+        "troupe": {
+          "id": "res-hommes-1",
+          "nom": "Hommes d'armes (1)"
+        },
+        "de": {
+          "id": "otto-la-reserve-de-la-rue-de-fer",
+          "nom": "La réserve de la rue de Fer"
+        }
+      },
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "p-orwyle",
+        "nom": "le Grand Mestre Orwyle",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3420,
+          "y": 1235,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 16,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "envoyer-corbeau",
+        "libelle": "Envoyer un corbeau",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3420,
+        "y": 1235,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 16,
+          "distance_texte": "20 m",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Le Donjon Rouge"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Troisième corbeau au prince Aemond : la ville est assiégée, deux dragons ennemis sont posés au port et la porte de la Gadoue est sapée. Qu'il revienne avec Vhagar au plus vite et se pose au Donjon Rouge, sous nos batteries.",
+      "condition": "Si la roukerie est menacée, le Grand Mestre rentre à Maegor.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

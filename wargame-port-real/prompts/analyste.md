@@ -28,7 +28,10 @@ Mieux vaut un constat prouvé par le code et les chiffres que cinq impressions.
 - **Les incitations du barème.** Ce que les points (livret, chapitre 15 ; `outils/resoudre.mjs`, fonction `score`)
   poussent chaque camp à faire, et ce qu'ils font réellement. Cherche l'incitation perverse (un comportement payé
   qui n'a pas de sens), l'incitation absente (une chose importante qui ne rapporte ni ne coûte rien), la ligne qui
-  écrase les autres, celle qui ne pèse jamais.
+  écrase les autres, celle qui ne pèse jamais. Les seuils sont 25 / 35 / 45 ; sans Donjon tenu, l'issue est plafonnée
+  à « Victoire amère ». Portes et quartiers partagent désormais un plafond de 10 points, les portes étant comptées
+  d'abord. Le score inclut aussi les lieux intérieurs tenus (trois au plus) et la pression croissante de l'ost :
+  vérifie que ces lignes rendent l'assaut urgent sans effacer les autres choix tactiques.
 - **Qui savait quoi, et pourquoi.** Quand un général ou un commandant agit à contresens, ne dis pas « il s'est
   trompé » : retrouve **ce qui lui a été donné**. Sa vue (`etat/vue-<camp>.json`), ce que voit sa bataille
   (`etat/batailles/`), son compte rendu, sa lettre, son carnet — puis **le code qui a décidé de ce qu'il reçoit**
@@ -84,8 +87,8 @@ Et ce que toi seul reçois, **le jeu lui-même** :
 | `regles/livret.md` | **le livret de l'arbitre** : toutes les règles, chapitre par chapitre (15 : la victoire et le barème) |
 | `regles/atouts.md`, `regles/donjon-rouge-2.md` | les atouts achetés avant la partie ; le château |
 | `outils/resoudre.mjs` | **le moteur** : combat, tir, moral, portes, dragons, fuite, score… une fonction par chapitre |
-| `outils/horloge*.mjs` et les autres `outils/*.mjs` | l'horloge du tour par événements, les vues (`vues.mjs`), les cavaliers, les rapports, le score en direct. Cherche par `Grep` plutôt que de tout lire |
-| `serveur.mjs` | **qui reçoit quoi, et quand** : ce que chaque IA trouve dans son dossier (`remplirBac…`, `lancerIA`, `jouerCommandants`, `direCommentaire`), l'ordre des lancements. Fichier très long : `Grep`, puis lis autour |
+| `outils/horloge*.mjs` et les autres `outils/*.mjs` | l'horloge du tour par événements, les vues (`vues.mjs`), les cavaliers, les rapports, le score en direct. Cherche par `Grep` avec Claude ou `rg` avec Codex plutôt que de tout lire |
+| `serveur.mjs` | **qui reçoit quoi, et quand** : ce que chaque IA trouve dans son dossier (`remplirBac…`, `lancerIA`, `jouerCommandants`, `direCommentaire`), l'ordre des lancements. Fichier très long : cherche avec `Grep` (Claude) ou `rg` (Codex), puis lis autour avec l'outil de fichiers disponible |
 | `prompts/` | les consignes de chaque IA : l'arbitre (`mj.md`, `mj-zone.md`), le général adverse (`ia-adverse.md`), les commandants, le chef des armées (`conseiller.md`), la composition, la reconnaissance |
 | `mj/` | **le travail de l'arbitre** : `calculs.jsonl` (chaque appel au moteur, ses jets, son résultat), `chronologie-tour-NN.md` et `.json` (le tour minute par minute), `dossier-tour-NN.md` (ce qu'on lui a donné), `recit-tour-NN.md`, `journal.md` |
 

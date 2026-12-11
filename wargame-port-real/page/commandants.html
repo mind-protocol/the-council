@@ -46,8 +46,8 @@
 <body>
 <header>
   <h1>Choisir ses commandants</h1>
-  <p>Cinq personnages par camp. Chacun commande une bataille, se souvient de ses tours et de ses parties, et écrit ses leçons à la fin de chacune. Un changement vaut dès le tour suivant.</p>
-  <p><a id="retour" href="/">← Retour</a> · <a id="batailles" href="/page/batailles.html">Ranger les batailles</a></p>
+  <p>Cinq personnages par camp. Chacun commande une colonne, se souvient de ses tours et de ses parties, et écrit ses leçons à la fin de chacune. Un changement vaut dès le tour suivant.</p>
+  <p><a id="retour" href="/">← Retour</a> · <a id="batailles" href="/page/batailles.html">Organiser les colonnes</a></p>
   <span id="etat" aria-live="polite"></span>
 </header>
 <main id="camps"></main>
@@ -70,7 +70,7 @@ function traits(texte) {
 }
 
 function carte(c, p) {
-  const options = ['<option value="">— aucune bataille —</option>', ...c.batailles.map((b) => {
+  const options = ['<option value="">— aucune colonne —</option>', ...c.batailles.map((b) => {
     const tenant = b.personnage && b.personnage !== p.id ? c.personnages.find((x) => x.id === b.personnage)?.nom : null;
     return `<option value="${esc(b.id)}"${b.id === p.bataille ? ' selected' : ''}>${esc(b.nom)}${tenant ? ` (à ${esc(tenant)} : ils échangent)` : ''}</option>`;
   })].join('');
@@ -87,7 +87,7 @@ function carte(c, p) {
     <details><summary>Sa manière de commander</summary><p>${esc(p.maniere)}</p>${p.parole ? `<p><i>Sa façon de parler.</i> ${esc(p.parole)}</p>` : ''}</details>
     ${parties}${lecons}
     <label class="affecter">Il commande
-      <select data-camp="${esc(c.camp)}" data-personnage="${esc(p.id)}" data-avant="${esc(p.bataille || '')}"${c.modifiable ? '' : ' disabled'} aria-label="Bataille commandée par ${esc(p.nom)}">${options}</select>
+      <select data-camp="${esc(c.camp)}" data-personnage="${esc(p.id)}" data-avant="${esc(p.bataille || '')}"${c.modifiable ? '' : ' disabled'} aria-label="Colonne commandée par ${esc(p.nom)}">${options}</select>
     </label>
   </article>`;
 }
@@ -96,8 +96,8 @@ function dessiner(d) {
   $('camps').innerHTML = d.camps.map((c) => {
     const sans = c.batailles.filter((b) => !b.personnage);
     return `<section class="camp ${esc(c.camp)}">
-      <h2>${esc(NOM_CAMP[c.camp] || c.camp)} <small>${c.batailles.length} bataille${c.batailles.length > 1 ? 's' : ''}, ${c.personnages.filter((p) => p.bataille).length} commandant${c.personnages.filter((p) => p.bataille).length > 1 ? 's' : ''} nommé${c.personnages.filter((p) => p.bataille).length > 1 ? 's' : ''}</small></h2>
-      ${c.batailles.length ? '' : '<p class="sans-nom">Aucune bataille n\'est encore rangée dans ce camp : les commandants seront affectés quand elles le seront.</p>'}
+      <h2>${esc(NOM_CAMP[c.camp] || c.camp)} <small>${c.batailles.length} colonne${c.batailles.length > 1 ? 's' : ''}, ${c.personnages.filter((p) => p.bataille).length} commandant${c.personnages.filter((p) => p.bataille).length > 1 ? 's' : ''} nommé${c.personnages.filter((p) => p.bataille).length > 1 ? 's' : ''}</small></h2>
+      ${c.batailles.length ? '' : '<p class="sans-nom">Aucune colonne n\'est encore rangée dans ce camp : les commandants seront affectés quand elles le seront.</p>'}
       ${sans.length ? `<p class="sans-nom">Sans commandant nommé (un capitaine sans mémoire les mène) : ${sans.map((b) => esc(b.nom)).join(', ')}.</p>` : ''}
       <div class="cartes">${c.personnages.map((p) => carte(c, p)).join('')}</div>
     </section>`;
@@ -116,7 +116,7 @@ $('camps').addEventListener('change', async (ev) => {
   const s = ev.target.closest('select[data-personnage]');
   if (!s) return;
   const camp = s.dataset.camp, personnage = s.dataset.personnage, avant = s.dataset.avant;
-  // « aucune bataille » : la bataille qu'il tenait revient à un capitaine sans nom
+  // « aucune colonne » : la colonne qu'il tenait revient à un capitaine sans nom
   const corps = s.value ? { camp, bataille: s.value, personnage } : { camp, bataille: avant, personnage: null };
   if (!corps.bataille) return;
   dire('Enregistrement…');

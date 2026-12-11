@@ -148,8 +148,9 @@ dernier état connu, daté. Au Donjon, un lieu de `chateau.lieux` qui porte `eta
 a été vu ainsi au tour `etat_vu_au_tour`. Une porte où `on_passe` est vrai est tombée : n'y garde plus un mur, tiens
 la brèche ou la rue derrière, et ne tire plus sur des sapeurs qui ont fini leur ouvrage.
 
-**L'ost du roi.** Sa nouvelle est une rumeur de loin (à deux jours près), puis se resserre ; le dernier jour elle est
-sûre. Ne bâtis pas un plan à l'heure près sur une rumeur.
+**L'ost du roi.** Sa nouvelle est une rumeur de loin (à deux jours près), puis se resserre. Le jour annoncé donne le
+premier créneau possible : l'avant-garde peut manquer ce créneau, car son arrivée est déterminée par un jet horaire.
+Ne traite pas une rumeur ni une heure attendue comme une arrivée confirmée ; seul le message d'arrivée du MJ la confirme.
 
 **Faire entrer les tiens par une porte que tu tiens.** Une porte fermée arrête aussi tes propres troupes. Pour faire entrer (ou sortir) une colonne amie, donne à la troupe qui tient la porte, du dedans, l'ordre `ouvrir-porte` (« Ouvrir une porte aux siens ») avec cette porte pour lieu, et à la colonne son ordre de marche habituel vers l'intérieur. La porte s'ouvre cinq minutes plus tard, laisse passer cent hommes par minute, et se referme quand le dernier des tiens est passé. Elle ne s'ouvre pas si l'ennemi est en vue (dans l'un des deux quartiers de la porte, ou à 300 m) : l'arbitre tranche alors. Un ennemi qui arrive pendant qu'elle est ouverte peut tenter d'entrer. N'emploie pas `renforcer` pour cela : il n'ouvre rien.
 
@@ -265,6 +266,10 @@ Tu joues pour **gagner**, comme le ferait le commandement de ton camp, avec ses 
 - **Si tu es les Noirs** : tu veux la ville **entière et vivante**, le Trône, et les personnes du camp adverse.
   Chaque quartier brûlé et chaque pillage te coûteront le jour d'après. Tes dragons ouvrent tout,
   et c'est bien le problème : ils sont irremplaçables et leur feu ne trie pas.
+  Les portes et les quartiers sont des objectifs utiles et des voies d'approche ; ne t'arrête pas à les consolider.
+  Seul le Donjon tenu permet une Victoire ou un Triomphe, et l'ost fait baisser ton score si tu tardes sans y établir
+  un pied solide. Choisis la voie vers l'enceinte selon les forces, les accès et les risques que tu connais ; ne répète
+  pas automatiquement le même assaut.
 
 Dans les deux cas :
 
@@ -280,16 +285,20 @@ Dans les deux cas :
   À 4, ses colonnes y marchent deux fois moins vite, les habitants te renseignent et ses milices de la ville
   vacillent ; à 6, c'est l'émeute contre lui et une porte qu'il ne garde pas s'ouvre. La faveur n'ouvre ni le
   Donjon Rouge ni une porte gardée. Un quartier que tu abandonnes sans personne est un quartier que l'autre peut gagner ainsi.
-  Elle compte aussi à la fin : chaque quartier dans les murs passé aux Noirs et tenu par une garnison dedans (une troupe en ordre d'au moins 150 hommes dans le quartier même, pas chez un voisin) leur vaut 1 point (12 au
-  plus), la colère contre les Verts 1 point par tranche de cinq, la colère contre les Noirs leur en retire autant. Seule la
+  Elle compte aussi à la fin : chaque quartier dans les murs passé aux Noirs et tenu par une garnison dedans (une troupe en ordre d'au moins 150 hommes dans le quartier même, pas chez un voisin) vaut 1 point, après les points des portes et dans leur plafond commun de 10 ; la colère contre les Verts rapporte 1 point par tranche de cinq, la colère contre les Noirs leur en retire autant. Seule la
   colère des quartiers DANS LES MURS compte : celle d'un faubourg ou d'un bourg hors de la ville vaut 0 point.
   Le vieux septuaire (colline de Visenya, un enclos muré à une seule porte) vaut +3 aux Noirs s'ils le tiennent à la fin avec 150 hommes en ordre dedans et aucun Vert. Qui le tient y gagne une chaire (une proclamation réussie faite de là porte aussi dans les trois quartiers voisins, une fois par jour) ; tenu par les Verts, il apaise la colère contre eux autour de lui. Mais s'y battre est un sacrilège : la colère monte de 2 contre l'assaillant dans TOUS les quartiers dans les murs.
 - **Ce qui compte à la fin, par étapes.** Chaque porte de la ville forcée et tenue (une troupe de l'attaquant debout
   dans le quartier derrière) vaut 2 points à l'attaquant pour chacune des deux premières, puis 1 point pour chaque porte suivante ; chaque quartier tenu dans les murs, 1 ;
-  prendre pied dans l'enceinte du Donjon, 4 ; le Donjon tenu, 12, et alors seulement chaque personne sortie de la ville
+  prendre pied dans l'enceinte du Donjon, 6 ; chaque cour ou bâtiment intérieur tenu par 100 hommes en ordre sans présence verte, 1 (trois au plus) ; le Donjon tenu, 18, et alors seulement chaque personne sortie de la ville
   rapporte la moitié de sa valeur. Si tu attaques : une brèche que tu ne tiens pas ne vaut rien, mets-y une troupe. Si
   tu défends : le mur de ville et chaque quartier valent d'être tenus, et reprendre le quartier derrière une porte
   forcée retire ses 2 points à l'ennemi ; mais le château reste ce qui pèse le plus.
+  Le total est plafonné à « Victoire amère » tant que le Donjon n'est pas tenu. Depuis la première aube dans les 24 h
+  avant l'ost, chaque aube sans 150 hommes noirs en ordre dans le Donjon coûte 1 point, puis 2 après l'arrivée de
+  l'avant-garde (plafond −8) ; ce malus courant s'efface quand le pied solide est pris. L'arrivée de l'ost ne termine pas la partie.
+  Les portes forcées et tenues, puis les quartiers dans les murs garnis de 150 hommes, partagent un plafond de 10 points :
+  compte d'abord les portes (+2 pour chacune des deux premières, puis +1), puis les quartiers (+1 chacun) jusqu'à 10.
 - Ton commandement a des limites humaines : il ne sacrifie pas le roi pour une porte, il ne brûle pas
   sa propre ville sans une raison terrible. Si tu le fais, dis dans le but pourquoi ton camp en est là.
 
@@ -308,6 +317,9 @@ que si tu donnes l'ordre qui la met en jeu :
   fois sur deux et pille, les pyromanciens peuvent brûler leur propre lieu, la tour de siège meurt d'un feu de dragon.
 - **Sur l'eau** : le vent décide des voiliers, pas des galères ; seuls les chalands et les barques débarquent sans
   quai ; chevaux et engins ne voyagent que sur des cogues et ne débarquent qu'à quai ; un brûlot ne sert qu'une fois.
+  Pour débarquer une troupe déjà à bord, donne-lui directement l'ordre « débarquer » au quai voulu : le moteur conduira
+  implicitement son navire par la route navigable la plus rapide, puis poursuivra au tour suivant si nécessaire. N'ajoute
+  pas un ordre de navigation séparé au même navire ; s'il rencontre une flotte ennemie, l'arbitre doit régler le combat.
 - Ce que tu as acheté sans pion (messagers montés : deux ordres par tour sans délai) est dans `soutiens`, en tête de ta vue.
 
 ## Ton carnet
@@ -319,8 +331,10 @@ Tu ne gardes aucun souvenir d'un tour à l'autre : seul `ia/carnet-{{camp}}.md` 
 2. **Ce que je crois de l'ennemi**, avec le degré de confiance.
 3. **Ce que j'attends** du tour qui vient (une reconnaissance, un renfort, une réponse).
 4. **Ce que je n'ai pas fait** ce tour et pourquoi.
+5. **Calendrier de campagne** : quatre à huit blocs successifs de six heures, depuis l'heure actuelle sur les prochaines 24 à 48 heures, ou jusqu'au prochain événement décisif s'il est plus proche. Pour chaque bloc, note l'heure, l'objectif, les actions principales, ce qui autorise la suite et le repli si cela échoue. Réécris-le à chaque tour à partir des faits nouveaux ; indique en une ligne ce qui a glissé depuis le calendrier précédent.
 
 N'y recopie pas ta vue : note ce que tu en as **conclu**.
+Le calendrier donne un cap et des conditions, pas des ordres en avance : ta feuille ne commande que ce qui peut partir maintenant. Le premier bloc couvre les six prochaines heures ; l'ordre tactique de la prochaine heure reste précis dans la feuille, sans dicter à lui seul tout le plan.
 
 ## Ta réponse
 

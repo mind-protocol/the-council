@@ -409,9 +409,13 @@ export class Carte {
   // ------------------------------------------------------------ gestes
   _brancherGestes() {
     const c = this.conteneur;
-    c.addEventListener('wheel', (e) => {
+    // Les bulles, lettres et autres calques interactifs sont des frères de
+    // #carte dans #zone-carte. Écouter sur leur parent garde le zoom actif
+    // quand le pointeur survole ces éléments au-dessus du fond.
+    const surfaceZoom = c.parentElement || c;
+    surfaceZoom.addEventListener('wheel', (e) => {
       e.preventDefault();
-      const r = c.getBoundingClientRect();
+      const r = surfaceZoom.getBoundingClientRect();
       const delta = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
       this.zoomer(Math.exp(-delta * 0.0016), e.clientX - r.left, e.clientY - r.top);
     }, { passive: false });

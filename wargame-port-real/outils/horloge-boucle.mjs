@@ -33,7 +33,7 @@ function momentA(moment, minutes) {
   return { ...moment, jour, heure };
 }
 
-export function tourParEvenements({ verite, carte, types, ordres = [], horizon = 60, moment = null, tour = 0, defautLibres = false }, { repondre = null, max = 60, suivi = true, catalogue = null, reprise = null, unArret = false } = {}) {
+export function tourParEvenements({ verite, carte, types, ordres = [], horizon = 60, moment = null, tour = 0, defautLibres = false, volsTraces = [] }, { repondre = null, max = 60, suivi = true, catalogue = null, reprise = null, unArret = false } = {}) {
   // reprise { minute, etat } : le tour reprend à cette minute, avec la mémoire rendue par l'appel d'avant ; unArret : on rend la main au premier arrêt du temps
   const etat = reprise?.etat || { vus: new Set() }, arrets = [], asynchrones = [], journal = [], deplaces = [], questions = [], faces = [];
   const S = { poses: 0, postures: 0, en_marche: 0, rangees: 0, postees: 0, suites: 0, attentes: [] };
@@ -44,7 +44,7 @@ export function tourParEvenements({ verite, carte, types, ordres = [], horizon =
     etapes++;
     const reste = horizon - m0;
     const duMorceau = ordres.map((x) => ({ ...x, depart: Math.max(0, (x.depart || 0) - m0) }));
-    const r = avancer({ verite, carte, types, ordres: duMorceau, horizon: reste, moment: momentA(moment, m0), tour, defautLibres, dejaVu: (t) => !!etat.vus?.has(cleTicket(t)) });
+    const r = avancer({ verite, carte, types, ordres: duMorceau, horizon: reste, moment: momentA(moment, m0), tour, defautLibres, volsTraces, dejaVu: (t) => !!etat.vus?.has(cleTicket(t)) });
     const x = regler(verite, r, { carte, types, horizon: reste, tour, etat, base: m0 });
     if (suivi) {      // points, postures, formations, marches gardées, suites (outils/horloge-suit.mjs)
       const b = tenir(verite, r, { ordres: duMorceau, carte, types, jusqu: x.jusqu, base: m0, tour, catalogue, etat });

@@ -1,0 +1,394 @@
+{
+ "_lisez_moi": "SECRET. La reconnaissance d'avant la bataille (outils/reconnaissance.mjs) : les prises, les décisions et les rapports des DEUX camps. Ne se montre à personne en entier.",
+ "etape": "close",
+ "depuis": "2026-12-08T21:55:11.294Z",
+ "camps": {
+  "noirs": {
+   "prises": [],
+   "prises_decidees": true,
+   "rapport": {
+    "eclaireurs": [
+     {
+      "id": "n2-eclaireurs-avances-r1",
+      "nom": "Éclaireurs 1",
+      "x": 3900,
+      "y": 400,
+      "lieu": "Le port et ses hangars — 200 m au sud-ouest de : Le bureau du maître de port",
+      "rentre": true,
+      "vus": [
+       {
+        "pion": "dj-scorpions-2",
+        "ref": "batterie-de-scorpions",
+        "type": "batterie-de-scorpions",
+        "genre": "engin",
+        "nom": "Batterie de scorpions",
+        "detail": "4 engins",
+        "x": 4000,
+        "y": 800,
+        "secteur": "donjon-rouge",
+        "lieu": "Le Donjon Rouge — 200 m au nord de : Le bureau du maître de port"
+       }
+      ]
+     }
+    ],
+    "espions": [
+     {
+      "id": "n2-espion-r3",
+      "nom": "Espion 1",
+      "sujet": "contre-dragons",
+      "sujet_nom": "Scorpions et chasseurs de dragons",
+      "question": "Qu'ont-ils contre un dragon ?",
+      "rentre": true,
+      "_retourne": true,
+      "lignes": [],
+      "texte": "Rien de tel dans leur armée."
+     }
+    ]
+   },
+   "redeploiement": {
+    "max": 8,
+    "origine": {
+     "dragon-syrax": [
+      200,
+      1600
+     ],
+     "dragon-caraxes": [
+      3100,
+      4900
+     ],
+     "dragon-fumee": [
+      4200,
+      -1400
+     ],
+     "septons-nord": [
+      2800,
+      4000
+     ],
+     "septons-couchant": [
+      400,
+      2200
+     ],
+     "fl-amirale": [
+      5000,
+      200
+     ],
+     "fl-galeres": [
+      5000,
+      400
+     ],
+     "fl-cogues": [
+      5000,
+      0
+     ],
+     "fl-scorpions": [
+      5000,
+      600
+     ],
+     "fl-chalands": [
+      5000,
+      -200
+     ],
+     "fl-barques": [
+      5000,
+      -400
+     ],
+     "n-hda": [
+      3200,
+      3600
+     ],
+     "n-piques": [
+      3000,
+      3600
+     ],
+     "n-archers": [
+      3400,
+      3600
+     ],
+     "n-levees": [
+      3200,
+      3800
+     ],
+     "n-sapeurs": [
+      3000,
+      3800
+     ],
+     "n-train": [
+      3200,
+      4000
+     ],
+     "n-chevaliers": [
+      3400,
+      3800
+     ],
+     "n-eclaireurs": [
+      2800,
+      3600
+     ],
+     "o-chevaliers-1": [
+      400,
+      1800
+     ],
+     "o-chevaliers-2": [
+      400,
+      1600
+     ],
+     "o-mercenaires": [
+      400,
+      2000
+     ],
+     "o-eclaireurs-1": [
+      400,
+      1400
+     ],
+     "o-eclaireurs-2": [
+      200,
+      2200
+     ]
+    },
+    "deplaces": [],
+    "pret": true
+   }
+  },
+  "verts": {
+   "prises": [
+    {
+     "id": "prise-1",
+     "genre": "espion",
+     "_piece": "n2-espion-r3",
+     "sujet": "contre-dragons",
+     "sujet_nom": "Scorpions et chasseurs de dragons",
+     "par": "v2-chasseur-d-espions-r3",
+     "vrai": [
+      {
+       "ref": "batterie-de-scorpions",
+       "nom": "Batterie de scorpions",
+       "nombre": 5,
+       "detail": "6 engins + 4 engins + 4 engins + 4 engins + 3 engins"
+      },
+      {
+       "ref": "scorpions-mobiles",
+       "nom": "Batterie de scorpions mobile",
+       "nombre": 1,
+       "detail": "2 engins"
+      }
+     ],
+     "decision": {
+      "sort": "retourner",
+      "faux": []
+     }
+    }
+   ],
+   "prises_decidees": true,
+   "rapport": {
+    "eclaireurs": [
+     {
+      "id": "v2-eclaireurs-avances-r1",
+      "nom": "Éclaireurs 1",
+      "x": -100,
+      "y": 1700,
+      "lieu": "La plaine du couchant — 350 m à l'est de : La futaie de la Crête",
+      "rentre": true,
+      "vus": [
+       {
+        "pion": "dragon-syrax",
+        "ref": "dragon:syrax",
+        "type": "dragon",
+        "genre": "dragon",
+        "nom": "Syrax",
+        "detail": "taille 3",
+        "x": 200,
+        "y": 1600,
+        "secteur": "plaine-couchant",
+        "lieu": "La plaine du couchant — 700 m à l'est de : La futaie de la Crête"
+       },
+       {
+        "pion": "septons-couchant",
+        "ref": "septons",
+        "type": "septons",
+        "genre": "troupe",
+        "nom": "Septons et prêcheurs",
+        "detail": "20 hommes",
+        "x": 400,
+        "y": 2200,
+        "secteur": "plaine-couchant",
+        "lieu": "La plaine du couchant — 450 m à l'est de : La ferme des Rosiers"
+       },
+       {
+        "pion": "o-chevaliers-1",
+        "ref": "chevaliers",
+        "type": "chevaliers",
+        "genre": "troupe",
+        "nom": "Chevaliers et lances",
+        "detail": "200 hommes",
+        "x": 400,
+        "y": 1800,
+        "secteur": "plaine-couchant",
+        "lieu": "La plaine du couchant — 700 m à l'ouest de : La porte des Dieux"
+       },
+       {
+        "pion": "o-chevaliers-2",
+        "ref": "chevaliers",
+        "type": "chevaliers",
+        "genre": "troupe",
+        "nom": "Chevaliers et lances",
+        "detail": "200 hommes",
+        "x": 400,
+        "y": 1600,
+        "secteur": "plaine-couchant",
+        "lieu": "La plaine du couchant — 700 m à l'ouest de : La porte du Lion"
+       },
+       {
+        "pion": "o-mercenaires",
+        "ref": "mercenaires",
+        "type": "mercenaires",
+        "genre": "troupe",
+        "nom": "Mercenaires",
+        "detail": "300 hommes",
+        "x": 400,
+        "y": 2000,
+        "secteur": "plaine-couchant",
+        "lieu": "La plaine du couchant — 550 m au sud-est de : La ferme des Rosiers"
+       }
+      ]
+     }
+    ],
+    "espions": []
+   },
+   "redeploiement": {
+    "max": 10,
+    "origine": {
+     "dj-garde": [
+      3400,
+      1200
+     ],
+     "dj-jures-1": [
+      3600,
+      1200
+     ],
+     "dj-jures-2": [
+      3800,
+      1400
+     ],
+     "dj-garde-royale": [
+      3600,
+      1400
+     ],
+     "dj-arbaletriers": [
+      4000,
+      1000
+     ],
+     "dj-scorpions-1": [
+      3800,
+      1200
+     ],
+     "dj-scorpions-2": [
+      4000,
+      800
+     ],
+     "dj-seaux": [
+      3800,
+      1000
+     ],
+     "dj-macons": [
+      4000,
+      1200
+     ],
+     "fer-piques": [
+      4400,
+      2000
+     ],
+     "fer-arbaletriers": [
+      4400,
+      1800
+     ],
+     "fer-manteaux": [
+      4200,
+      2000
+     ],
+     "fer-scorpions": [
+      4200,
+      1800
+     ],
+     "fer-macons": [
+      4200,
+      2200
+     ],
+     "dra-piques": [
+      3200,
+      3000
+     ],
+     "dra-archers": [
+      3000,
+      3000
+     ],
+     "dra-scorpions": [
+      3200,
+      2800
+     ],
+     "dra-macons": [
+      3000,
+      2800
+     ],
+     "gad-arbaletriers": [
+      3200,
+      600
+     ],
+     "gad-scorpions": [
+      3200,
+      800
+     ],
+     "res-hommes-1": [
+      3600,
+      1800
+     ],
+     "res-hommes-2": [
+      3600,
+      2000
+     ],
+     "res-garde": [
+      3800,
+      1800
+     ],
+     "res-scorpions-mobiles": [
+      3400,
+      2000
+     ],
+     "res-train": [
+      3800,
+      1600
+     ],
+     "roi-manteaux": [
+      2000,
+      800
+     ],
+     "lion-milice": [
+      1200,
+      1400
+     ],
+     "dieux-milice": [
+      1200,
+      2000
+     ],
+     "vieille-milice": [
+      1800,
+      2600
+     ]
+    },
+    "deplaces": [
+     "res-scorpions-mobiles",
+     "fer-scorpions",
+     "dra-scorpions",
+     "gad-scorpions",
+     "res-hommes-1",
+     "res-hommes-2",
+     "res-garde",
+     "fer-arbaletriers",
+     "dra-archers",
+     "dj-scorpions-2"
+    ],
+    "pret": true
+   }
+  }
+ },
+ "close_le": "2026-12-08T21:56:25.466Z"
+}

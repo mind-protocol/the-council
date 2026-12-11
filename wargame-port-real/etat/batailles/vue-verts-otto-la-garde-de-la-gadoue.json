@@ -1,0 +1,499 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Piquiers, qui commande « La garde de la Gadoue » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 5,
+  "bataille": {
+    "id": "otto-la-garde-de-la-gadoue",
+    "nom": "La garde de la Gadoue",
+    "chef": "le capitaine des Piquiers",
+    "avec": "gadoue-piques",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "gadoue-piques",
+      "nom": "Piquiers (1)",
+      "type": "piquiers",
+      "joueur": "otto",
+      "effectif": 400,
+      "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
+      "effectif_depart": 400,
+      "x": 3440,
+      "y": 667,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre"
+    },
+    {
+      "id": "gadoue-archers",
+      "nom": "Archers",
+      "type": "archers",
+      "joueur": "otto",
+      "effectif": 300,
+      "effectif_depart": 300,
+      "x": 3200,
+      "y": 600,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — 150 m au sud-ouest de : La place des Entrepôts",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "sur_rempart": true,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "gadoue-scorpions",
+      "nom": "Batterie de scorpions (2)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 2,
+      "x": 3490,
+      "y": 640,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — 100 m à l'est de : La porte de la Gadoue",
+      "posture": "en batterie",
+      "a_bord_de": null,
+      "sur_rempart": true,
+      "effectif": 8,
+      "effectif_depart": 8,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "gadoue-macons",
+      "nom": "Maçons et charpentiers (2)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 150,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "x": 3400,
+      "y": 645,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "en renfort",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 4,
+      "point_pose": {
+        "x": 3400,
+        "y": 645,
+        "secteur": "porte-gadoue"
+      }
+    },
+    {
+      "id": "gadoue-train",
+      "nom": "Train de bagages (2)",
+      "type": "train",
+      "joueur": "otto",
+      "effectif": 60,
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "x": 3200,
+      "y": 800,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — 200 m au nord-ouest de : La place des Entrepôts",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "rations": 6000
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Piquiers (1)",
+      "age": "1 jour",
+      "age_heures": 38,
+      "vu_au_tour": 1,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté — Les baraques du gué — en vol",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 5,
+      "certitude": "probable",
+      "x": 955,
+      "y": 362,
+      "secteur": "baraques-gue"
+    },
+    {
+      "id": "obs-n2-escadre-1",
+      "pion": "n2-escadre-1",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 10 nefs — Le port et ses hangars — en batterie",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 5,
+      "certitude": "probable",
+      "x": 3989,
+      "y": 341,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-n2-cogues-1",
+      "pion": "n2-cogues-1",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport — 4 nefs — Le port et ses hangars",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 5,
+      "certitude": "probable",
+      "x": 3674,
+      "y": 120,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-n2-cogues-2",
+      "pion": "n2-cogues-2",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport — 4 nefs — L'embouchure de la Néra",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 5,
+      "certitude": "probable",
+      "x": 4248,
+      "y": 204,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-n2-galeres-1",
+      "pion": "n2-galeres-1",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre — 4 nefs — Le port et ses hangars — au combat",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 5,
+      "certitude": "probable",
+      "x": 4088,
+      "y": 357,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-n2-escadre-2",
+      "pion": "n2-escadre-2",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 5 nefs — L'embouchure de la Néra",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 5,
+      "certitude": "probable",
+      "x": 4213,
+      "y": 239,
+      "secteur": "embouchure"
+    }
+  ],
+  "portes": [
+    {
+      "porte": "La porte de la Gadoue",
+      "quartier": "La porte de la Gadoue",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, entamée",
+      "vu_au_tour": 5,
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 1,
+      "parti_au_tour": 1,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Défendre immédiatement la Gadoue et ses courtines des deux côtés contre débarquement, échelles et sape. Porte déjà entamée : réparer avec les maçons hors contact, puis barricader la rue derrière sans dégarnir le mur. Huit cogues au chargement inconnu, quinze nefs et quatre galères sont signalées au sud. Garder le train abrité dans le quartier et assurer la recharge pendant les accalmies. Observer les quais depuis le rempart. — LIMITE : Porte fermée ; aucune sortie au port ni poursuite sur la grève. Les navires actuellement à 537 et 552 m ne sont pas des cibles de la batterie. Garder au moins la moitié des traits contre les dragons. Ni pillage ni charge des habitants. — DEVANT L'IMPRÉVU : Sape active : tirer sur les travailleurs identifiés chaque heure si distance et visibilité le permettent ; échelles : défendre aussi le pan voisin. Porte tombée : tenir la barricade et ses flancs. Revers débordé : repli groupé par le marché aux poissons vers les Rues de la poterne, en emmenant train et blessés si possible. Deuxième heure et suivantes : poursuivre défense, réparation ou recharge selon le contact réel. — COMPTE RENDU ATTENDU : Après la première heure utile puis avant la fin : réparation, barricade et pans réellement gardés ; débarquements, engins, pertes, munitions et train.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "gadoue-piques",
+          "nom": "Piquiers (1)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3400,
+            "y": 600,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "porte-gadoue",
+              "nom": "La porte de la Gadoue"
+            },
+            "repere": {
+              "nom": "La porte de la Gadoue",
+              "distance_m": 20,
+              "distance_texte": "20 m",
+              "direction": null
+            },
+            "texte": "La porte de la Gadoue — La porte de la Gadoue"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Défendre immédiatement la Gadoue et ses courtines des deux côtés contre débarquement, échelles et sape. Porte déjà entamée : réparer avec les maçons hors contact, puis barricader la rue derrière sans dégarnir le mur. Huit cogues au chargement inconnu, quinze nefs et quatre galères sont signalées au sud. Garder le train abrité dans le quartier et assurer la recharge pendant les accalmies. Observer les quais depuis le rempart.",
+        "condition": "Sape active : tirer sur les travailleurs identifiés chaque heure si distance et visibilité le permettent ; échelles : défendre aussi le pan voisin. Porte tombée : tenir la barricade et ses flancs. Revers débordé : repli groupé par le marché aux poissons vers les Rues de la poterne, en emmenant train et blessés si possible. Deuxième heure et suivantes : poursuivre défense, réparation ou recharge selon le contact réel.",
+        "suite": null,
+        "arret": "Porte fermée ; aucune sortie au port ni poursuite sur la grève. Les navires actuellement à 537 et 552 m ne sont pas des cibles de la batterie. Garder au moins la moitié des traits contre les dragons. Ni pillage ni charge des habitants.",
+        "roles": "",
+        "message": {
+          "mission": "Défendre immédiatement la Gadoue et ses courtines des deux côtés contre débarquement, échelles et sape. Porte déjà entamée : réparer avec les maçons hors contact, puis barricader la rue derrière sans dégarnir le mur. Huit cogues au chargement inconnu, quinze nefs et quatre galères sont signalées au sud. Garder le train abrité dans le quartier et assurer la recharge pendant les accalmies. Observer les quais depuis le rempart.",
+          "limite": "Porte fermée ; aucune sortie au port ni poursuite sur la grève. Les navires actuellement à 537 et 552 m ne sont pas des cibles de la batterie. Garder au moins la moitié des traits contre les dragons. Ni pillage ni charge des habitants.",
+          "imprevu": "Sape active : tirer sur les travailleurs identifiés chaque heure si distance et visibilité le permettent ; échelles : défendre aussi le pan voisin. Porte tombée : tenir la barricade et ses flancs. Revers débordé : repli groupé par le marché aux poissons vers les Rues de la poterne, en emmenant train et blessés si possible. Deuxième heure et suivantes : poursuivre défense, réparation ou recharge selon le contact réel.",
+          "compte_rendu": "Après la première heure utile puis avant la fin : réparation, barricade et pans réellement gardés ; débarquements, engins, pertes, munitions et train."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-gadoue",
+          "nom": "La garde de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "gadoue-piques",
+              "nom": "Piquiers (1)"
+            },
+            {
+              "id": "gadoue-archers",
+              "nom": "Archers"
+            },
+            {
+              "id": "gadoue-scorpions",
+              "nom": "Batterie de scorpions (2)"
+            },
+            {
+              "id": "gadoue-macons",
+              "nom": "Maçons et charpentiers (2)"
+            },
+            {
+              "id": "gadoue-train",
+              "nom": "Train de bagages (2)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Le Donjon et sa réserve",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 1,
+          "ou": "Le Donjon Rouge",
+          "hommes": 1340,
+          "mission": "Protéger la famille à Maegor, le trésor à Ses caves et les accès : Poterne de l'ouest, Voûte de la barbacane, Herse, Courtine sud, Mur du nord et Second bout de parapet. Répartir les gardes sans laisser les escaliers do…",
+          "mission_au_tour": 1
+        },
+        {
+          "bataille": "La garde des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 1,
+          "ou": "La porte des Dragons",
+          "hommes": 770,
+          "mission": "Tenir la porte des Dragons, ses courtines des deux côtés et la rue derrière ; dresser une barricade et préparer les réparations. Cent sapeurs vus hier près de la Grange-aux-Dîmes : position actuelle inconnue. Faire prêc…",
+          "mission_au_tour": 1
+        },
+        {
+          "bataille": "La garde de la Vieille Porte",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 1,
+          "ou": "La Vieille Porte",
+          "hommes": 420,
+          "mission": "Tenir la Vieille Porte fermée et les courtines de part et d'autre. Préparer une barricade derrière pendant que la défense du rempart reste effective. Les septons prêchent dans le quartier hors combat : apaiser contre no…",
+          "mission_au_tour": 1
+        },
+        {
+          "bataille": "La garde de Fer",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 1,
+          "ou": "La porte de Fer",
+          "hommes": 200,
+          "mission": "Tenir Fer et ses courtines voisines, porte fermée. Placer la batterie sur une tour du rempart identifiée sur place, couverte par la garde, pour défendre ciel et approches. Conserver un poste au battant et une réserve lo…",
+          "mission_au_tour": 1
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 4,
+      "parti_au_tour": 4,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Le battant reste entamé après deux journées de travaux annoncés. Ne subordonnez plus la barricade à sa remise à neuf : établir maintenant un obstacle défendu dans la rue immédiatement derrière la porte, tout en conservant battant fermé et remparts occupés. Ensuite reprendre la réparation si aucun ennemi ne travaille au pied du mur. Observer les quais sans descendre au port ; garder le train et la liaison intérieure vers Le marché aux poissons. Je veux une seconde ligne utilisable cette nuit, pas une réparation réputée faite sans constat. — LIMITE : Ne pas retirer toute la défense du mur pour construire. Aucune sortie ni ouverture à la flotte ; pas de tir sur habitants. Les navires restent hors des portées mesurées : conserver les traits, dont au moins la moitié pour les dragons. Ne pas envoyer le train seul dans un secteur inconnu. — DEVANT L'IMPRÉVU : Si attaque avant achèvement, arrêter les travaux exposés et tenir les pans menacés ; tirer sur les travailleurs ennemis seulement après identification et vérification de portée. Si porte franchie, défendre la barricade et préserver les hommes et le train par la route intérieure reconnue, sans poursuite. Deuxième heure puis nuit : achever l'obstacle si sûr, garde alternée, munitions recomplétées pendant le calme. Une alerte maritime seule ne justifie pas d'abandonner la porte. — COMPTE RENDU ATTENDU : Avant la nuit : coordonnées et état réel de la barricade, défense disponible, résultat de la réparation ou cause de son échec. Débarquement effectivement vu ou non, portes et courtines menacées, route arrière libre, rations et traits.",
+      "ordre": {
+        "rang": 3,
+        "unite": {
+          "id": "gadoue-piques",
+          "nom": "Piquiers (1)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3401,
+            "y": 645,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "porte-gadoue",
+              "nom": "La porte de la Gadoue"
+            },
+            "repere": {
+              "nom": "La porte de la Gadoue",
+              "distance_m": 37,
+              "distance_texte": "40 m",
+              "direction": null
+            },
+            "texte": "La porte de la Gadoue — La porte de la Gadoue"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Le battant reste entamé après deux journées de travaux annoncés. Ne subordonnez plus la barricade à sa remise à neuf : établir maintenant un obstacle défendu dans la rue immédiatement derrière la porte, tout en conservant battant fermé et remparts occupés. Ensuite reprendre la réparation si aucun ennemi ne travaille au pied du mur. Observer les quais sans descendre au port ; garder le train et la liaison intérieure vers Le marché aux poissons. Je veux une seconde ligne utilisable cette nuit, pas une réparation réputée faite sans constat.",
+        "condition": "Si attaque avant achèvement, arrêter les travaux exposés et tenir les pans menacés ; tirer sur les travailleurs ennemis seulement après identification et vérification de portée. Si porte franchie, défendre la barricade et préserver les hommes et le train par la route intérieure reconnue, sans poursuite. Deuxième heure puis nuit : achever l'obstacle si sûr, garde alternée, munitions recomplétées pendant le calme. Une alerte maritime seule ne justifie pas d'abandonner la porte.",
+        "suite": null,
+        "arret": "Ne pas retirer toute la défense du mur pour construire. Aucune sortie ni ouverture à la flotte ; pas de tir sur habitants. Les navires restent hors des portées mesurées : conserver les traits, dont au moins la moitié pour les dragons. Ne pas envoyer le train seul dans un secteur inconnu.",
+        "roles": "",
+        "message": {
+          "mission": "Le battant reste entamé après deux journées de travaux annoncés. Ne subordonnez plus la barricade à sa remise à neuf : établir maintenant un obstacle défendu dans la rue immédiatement derrière la porte, tout en conservant battant fermé et remparts occupés. Ensuite reprendre la réparation si aucun ennemi ne travaille au pied du mur. Observer les quais sans descendre au port ; garder le train et la liaison intérieure vers Le marché aux poissons. Je veux une seconde ligne utilisable cette nuit, pas une réparation réputée faite sans constat.",
+          "limite": "Ne pas retirer toute la défense du mur pour construire. Aucune sortie ni ouverture à la flotte ; pas de tir sur habitants. Les navires restent hors des portées mesurées : conserver les traits, dont au moins la moitié pour les dragons. Ne pas envoyer le train seul dans un secteur inconnu.",
+          "imprevu": "Si attaque avant achèvement, arrêter les travaux exposés et tenir les pans menacés ; tirer sur les travailleurs ennemis seulement après identification et vérification de portée. Si porte franchie, défendre la barricade et préserver les hommes et le train par la route intérieure reconnue, sans poursuite. Deuxième heure puis nuit : achever l'obstacle si sûr, garde alternée, munitions recomplétées pendant le calme. Une alerte maritime seule ne justifie pas d'abandonner la porte.",
+          "compte_rendu": "Avant la nuit : coordonnées et état réel de la barricade, défense disponible, résultat de la réparation ou cause de son échec. Débarquement effectivement vu ou non, portes et courtines menacées, route arrière libre, rations et traits."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-gadoue",
+          "nom": "La garde de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "gadoue-piques",
+              "nom": "Piquiers (1)"
+            },
+            {
+              "id": "gadoue-archers",
+              "nom": "Archers"
+            },
+            {
+              "id": "gadoue-scorpions",
+              "nom": "Batterie de scorpions (2)"
+            },
+            {
+              "id": "gadoue-macons",
+              "nom": "Maçons et charpentiers (2)"
+            },
+            {
+              "id": "gadoue-train",
+              "nom": "Train de bagages (2)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Le Donjon et sa réserve",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 3,
+          "ou": "Le Donjon Rouge",
+          "hommes": 1350,
+          "mission": "La réserve a rejoint Les cours et Larys est dans Ses caves, mais les murs restent sans présence attestée. Priorité nouvelle : établir avant la nuit une garde réelle au Mur du nord (3530,1391), puis à Courtine sud (3523,…",
+          "mission_au_tour": 4
+        },
+        {
+          "bataille": "La garde des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 3,
+          "ou": "La porte des Dragons",
+          "hommes": 770,
+          "mission": "Les nouvelles T03 placent deux corps d'hommes d'armes, des archers et des sapeurs dans le faubourg royal. La barricade au Dragon-Tombé étant achevée, privilégiez maintenant le rempart et ses flancs. Vos arbalétriers son…",
+          "mission_au_tour": 4
+        },
+        {
+          "bataille": "La garde de la Vieille Porte",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 3,
+          "ou": "La Vieille Porte",
+          "hommes": 420,
+          "mission": "Le premier effet politique est acquis, mais les arbalétriers restent signalés à (1820,2578), loin derrière le mur. Faire effectuer une vraie marche vers la courtine de la Vieille Porte, près de (1752,2784), côté ville ;…",
+          "mission_au_tour": 4
+        },
+        {
+          "bataille": "La garde de Fer",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 3,
+          "ou": "La porte de Fer",
+          "hommes": 200,
+          "mission": "Tenir Fer et ses courtines voisines, porte fermée. Placer la batterie sur une tour du rempart identifiée sur place, couverte par la garde, pour défendre ciel et approches. Conserver un poste au battant et une réserve lo…",
+          "mission_au_tour": 1
+        }
+      ]
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 5
+  }
+}

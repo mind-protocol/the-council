@@ -1,9 +1,0 @@
-# Carnet — Bartimos Celtigar, colonne du nord (Noirs)
-
-## Tour 53 bis (JOUR 5, 1re heure ; nuit au tour 60) — lettre reine T53 reçue (min 38)
-1. **Plan** (reine T53) : toute la journée, garnisons sans bouger ; une proclamation par quartier (grande place, Guilde) — ordonnées ce tour ; grain du train si un quartier tenu tourne à 3 contre nous. Chevaliers gardent la porte de Fer. Aucun assaut. Compte rendu À MIDI (tour 56/57) : garnison, colère, pertes.
-   - Archers (274) grande place (2376,1824). Piques (400) Trois-Seaux (2705,2466) + train (60, 13 000 rations). Hda (400) + sapeurs (100) Guilde (2950,2200). Levées (402) Vieille Porte. Chevaliers (200) + éclaireurs (48) route porte de Fer.
-   Limites : ni feu, pillage, coup aux habitants ; aucun assaut ; aucune garnison ne quitte ; quartier en flammes porte des Dragons interdit ; foule → reculer sans quitter le quartier.
-2. **Ennemi** : ~400 piques verts sur le rempart porte de Fer ; piques Dragon-Tombé perdus de vue ; foule ~420 quartiers-nord contre les Verts ; Dreamfyre inconnue.
-3. **J'attends** : colère des quartiers (vue ne porte pas `peuple`) ; si 3 contre nous → distribuer-grain (piques ou garnison du quartier) ; ne pas refaire de proclamation le même jour dans le même quartier.
-4. **Leçons** : (g) troupe hors les murs → point derrière la porte ouverte ; (h) vérifier que les troupes agissent et par où ; (a) ordre de bataille = tout au même lieu ; (d) déclencheurs ; (e) portees.md + scorpions 350 m ; (i) mes lettres se perdent : tout redire ; (k) parapet garni gagne l'échange ; (m) se refaire au train = se-reposer ; (n) nuit : rapprocher les guetteurs ; (o) quartier compte si troupe >150 dedans ; (p) feuille réécrite = tous les ordres du tour remplacés ; (q) incendie fait lever les foules ; (r) lire contre qui une foule est levée avant le grain ; (s) redire l'ordre à déclencheur s'il risque d'être remplacé ; (t) la vue peut rester d'un tour en retard : se fier à changements.md.

@@ -19,6 +19,9 @@
 // mêlée 1, camp « peuple ») contre le camp tenu pour responsable. Elle RETOMBE de deux façons : dispersée au combat
 // (la colère redescend à 5 : le quartier est maté, pas apaisé), ou rentrée chez elle dès que la colère du quartier est
 // redescendue à 4 ou moins par des gestes. Une seule foule par quartier.
+// L'ÉPUISEMENT (10 décembre, suggestion de l'analyste) : à l'aube, une foule qui ne s'est pas battue depuis l'aube
+// précédente rentre chez elle, et la colère de son quartier d'origine redescend à 5, comme pour un quartier maté. La faim
+// et la lassitude font ce que le grain ne peut plus faire : qui compte sur une émeute doit l'entretenir (la mener au combat).
 //
 // Ce que la vérité porte :
 //   secteurs[id].pillages     [{ pion, camp, tour, pendu_au_tour? }]   qui a pillé ici (posé par l'arbitre : « piller »)
@@ -55,6 +58,8 @@ export const REGLAGES = {
   foule_effectif: 500,
   foule_rentre_a: 4,              // colère redescendue à ce niveau ou moins : la foule rentre chez elle
   colere_apres_dispersion: 5,     // une foule dispersée au combat laisse la colère à ce niveau au plus
+  epuisement_foule: true,         // à l'aube, une foule qui ne s'est pas battue depuis l'aube précédente rentre chez elle
+  colere_apres_epuisement: 5,     // et laisse la colère de son quartier à ce niveau au plus
   geste_pres_foule_m: 200,        // un geste fait à cette distance d'une foule debout compte aussi dans son quartier d'origine
 };
 export function lireReglages(racine = process.env.WARGAME_RACINE || ICI) {
@@ -205,9 +210,12 @@ export function ciblePlusProche(verite, id, camp, { secteur, voisins = () => [],
  * LES FOULES, aux comptes d'aube. D'abord celles qui retombent, puis celles qui se lèvent. Modifie la vérité.
  * `sortie` : { dire, changer, ensuite }. Rend { nees: [ids], retombees: [{ id, comment }], passes: [secteurs] }.
  */
-export function emeutes(verite, { tour = null, jour = null, secteur, voisins = () => [], types = null, RP = REGLAGES, sortie = {} } = {}) {
+export function emeutes(verite, { tour = null, jour = null, secteur, voisins = () => [], types = null, RP = REGLAGES, sortie = {}, aube = false } = {}) {
   const dire = sortie.dire || (() => {}), changer = sortie.changer || (() => {}), ensuite = sortie.ensuite || (() => {});
   const res = { nees: [], retombees: [], passes: [] };
+  // l'aube précédente (le tour où ce compte a tourné la dernière fois) : on la note, et on la lit pour l'épuisement
+  const peuple = (verite.peuple ||= {}), aubePrecedente = aube ? peuple.aube_au_tour ?? null : null;
+  if (aube && tour != null) peuple.aube_au_tour = tour;
   // 0. une foule qui a perdu son quartier d'origine (ne_de effacé en route) : il se relit dans son id « foule-<secteur> »
   for (const p of (verite.pions || []).filter((x) => x.camp === 'peuple' && !x.ne_de && !x.retombee && /^foule-/.test(x.id || ''))) {
     const o = p.id.slice('foule-'.length);
@@ -222,13 +230,14 @@ export function emeutes(verite, { tour = null, jour = null, secteur, voisins = (
       Object.assign(p, { retombee: 'dispersée', retombee_au_tour: tour, posture: 'dispersée, hors jeu', etat: 'hors jeu' }); delete p.cible; delete s.emeute_levee_au_tour;
       changer(`${p.nom} : dispersée au combat, l'émeute est finie ; colère de ${p.ne_de} ${avant} → ${s.colere}`);
       // LA NOUVELLE DU SANG (réglage du 10 décembre) : la ville apprend qu'on a chargé la foule. +1 contre le camp qui l'a
-      // dispersée (celui qu'elle combattait) dans tous les autres quartiers dans les murs, une fois par foule. La nouvelle seule
-      // ne porte aucun quartier au-delà de 5 : elle rend la ville prête à se lever, elle ne lève pas de foule elle-même.
+      // dispersée (celui qu'elle combattait) dans les seuls quartiers voisins dans les murs, une fois par foule. La nouvelle
+      // seule ne porte aucun quartier au-delà de 5 : elle rend les alentours prêts à se lever, elle ne lève pas de foule elle-même.
       const coupable = p.contre || null;
       if (coupable && !p.nouvelle_sue_au_tour) {
         p.nouvelle_sue_au_tour = tour;
         let n = 0;
-        for (const [id, q] of Object.entries(verite.secteurs || {})) {
+        for (const id of new Set(voisins(p.ne_de) || [])) {
+          const q = verite.secteurs?.[id];
           const c = secteur(id);
           if (id === p.ne_de || !c || !c.dedans || c.nature !== 'ville' || !q) continue;
           if ((q.colere || 0) >= 5 && q.contre === coupable) continue;      // déjà à 5 ou plus contre lui : la nouvelle n'y ajoute rien
@@ -237,11 +246,19 @@ export function emeutes(verite, { tour = null, jour = null, secteur, voisins = (
           n++;
         }
         if (n) {
-          changer(`LA NOUVELLE DU SANG COURT EN VILLE — ${p.nom} chargée et dispersée : colère +1 contre les ${coupable} dans ${n} quartier(s) dans les murs (jamais au-delà de 5 par la nouvelle seule)`);
+          changer(`LA NOUVELLE DU SANG GAGNE LES QUARTIERS VOISINS — ${p.nom} chargée et dispersée : colère +1 contre les ${coupable} dans ${n} quartier(s) voisin(s) dans les murs (jamais au-delà de 5 par la nouvelle seule)`);
           ensuite(`dis dans le compte rendu des ${coupable} que la ville sait qu'on a chargé la foule de ${p.ne_de}, et qu'elle gronde.`);
         }
       }
       res.retombees.push({ id: p.id, comment: 'dispersée' });
+    } else if (aube && RP.epuisement_foule && (p.levee_au_tour ?? -1) !== tour
+      && !(Math.max(p.combat_au_tour ?? -1, p.combat_arbitre_au_tour ?? -1) >= (aubePrecedente ?? p.levee_au_tour ?? Infinity))) {
+      // ÉPUISÉE : pas un combat depuis l'aube précédente (depuis sa levée, la première fois) ; le quartier est maté, pas apaisé
+      const avant = s.colere || 0; s.colere = Math.min(avant, RP.colere_apres_epuisement);
+      Object.assign(p, { retombee: 'épuisée', retombee_au_tour: tour, posture: 'épuisée, rentrée chez elle, hors jeu', etat: 'hors jeu' }); delete p.cible; delete s.emeute_levee_au_tour;
+      changer(`${p.nom} : pas un combat depuis l'aube précédente, la faim et la lassitude la renvoient chez elle ; colère de ${p.ne_de} ${avant} → ${s.colere}`);
+      ensuite(`la foule de ${p.ne_de} s'est épuisée et rentre chez elle : dis-le aux camps qui la voyaient.`);
+      res.retombees.push({ id: p.id, comment: 'épuisée' });
     } else if ((s.colere || 0) <= RP.foule_rentre_a) {      // la colère est redescendue : elle rentre chez elle
       Object.assign(p, { retombee: 'rentrée', retombee_au_tour: tour, posture: 'rentrée chez elle, hors jeu', etat: 'hors jeu' }); delete p.cible; delete s.emeute_levee_au_tour;
       changer(`${p.nom} : la colère de ${p.ne_de} est redescendue à ${s.colere || 0}, la foule rentre chez elle`);

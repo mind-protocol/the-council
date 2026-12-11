@@ -1,0 +1,475 @@
+{
+  "tour": 65,
+  "heures": 2,
+  "moment": {
+    "jour": 6,
+    "heure": 1,
+    "heures": 2
+  },
+  "cav": {
+    "voix": 3,
+    "ce_tour": 5,
+    "plus_tard": 0,
+    "pas": 0,
+    "arrives": 0,
+    "recentres": 6,
+    "remises": 0,
+    "ralliements": [],
+    "septuaire_apaise": [],
+    "consignes": 3,
+    "dragons_libres": []
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "reconnaissance-dragon",
+      "par": "arbitre",
+      "secteurs": [
+        "port",
+        "crochet"
+      ],
+      "pions": [
+        "fumee-des-mers"
+      ],
+      "motifs": [
+        "Fumée-des-Mers reçoit « reconnaitre », mais aucun vol n'est tracé pour ce tour. ARRÊT : avant toute observation ou tout tir, choisis et trace ses points de route avec l'altitude de chaque tronçon : approche haute, passe basse brève sur la zone à reconnaître, puis retour haut vers son point de départ. Calcule et enregistre le vol par « node outils/vol.mjs calculer --camp noirs --dragon fumee-des-mers --points \"x,y ...\" --altitudes haut,bas,haut --ecrire », puis applique-le avec « node outils/vol.mjs appliquer --dragon fumee-des-mers ». Le calcul du vol accordera alors seulement les observations, les tirs à portée et leurs conséquences. Sans route enregistrée, n'accorde ni observation ni tir."
+      ],
+      "dragon": "fumee-des-mers",
+      "verbe": "reconnaitre"
+    },
+    {
+      "minute": 0,
+      "type": "interpretation",
+      "par": "arbitre",
+      "secteurs": [
+        "casernes"
+      ],
+      "pions": [
+        "fl-cj-2",
+        "res-garde"
+      ],
+      "motifs": [
+        "Coupe-jarrets (2) est une troupe DISCRÈTE et son ordre (« Reconnaître ») le fait passer à 0 m de Garde de maison (2). Ne décide pas à la main s'il est vu : node outils/resoudre.mjs furtif --pion fl-cj-2 --contre res-garde --pour passer  (ajoute --torches ou --fouille si l'adversaire en a ou en fait ; 8+ il reste caché, raté il perd sa cache et l'adversaire a l'initiative)."
+      ],
+      "asynchrone": true,
+      "conditionnel": false
+    },
+    {
+      "minute": 0,
+      "type": "navire",
+      "par": "moteur",
+      "secteurs": [
+        "donjon-rouge"
+      ],
+      "pions": [
+        "fl-barques"
+      ],
+      "motifs": [
+        "Barques de reconnaissance : Sonder un quai ou une rive"
+      ]
+    },
+    {
+      "minute": 0,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "guilde"
+      ],
+      "pions": [
+        "n-hda"
+      ],
+      "motifs": [
+        "Hommes d'armes (4) : Se porter à — « à la minute 38, dès réception du message »"
+      ],
+      "asynchrone": true
+    },
+    {
+      "minute": 0,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "faubourg-rosby"
+      ],
+      "pions": [
+        "n-eclaireurs",
+        "n-chevaliers"
+      ],
+      "motifs": [
+        "Éclaireurs à cheval (1) : Reconnaître — « à la minute 38, dès réception du message »",
+        "Chevaliers et lances (1) : Tenir — « à la minute 38, dès réception du message »"
+      ],
+      "asynchrone": true
+    },
+    {
+      "minute": 0,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "abords-vieille-porte",
+        "porte-vieille"
+      ],
+      "pions": [
+        "o-eclaireurs-1"
+      ],
+      "motifs": [
+        "Éclaireurs à cheval (2) : Reconnaître — « à la minute 30, à réception du message »"
+      ],
+      "asynchrone": true
+    },
+    {
+      "minute": 0,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "crochet"
+      ],
+      "pions": [
+        "gad-arbaletriers"
+      ],
+      "motifs": [
+        "Arbalétriers (3) : Distribuer du grain — « à réception du message, minute 15 ; une fois seulement »"
+      ],
+      "asynchrone": true
+    },
+    {
+      "minute": 0,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "donjon-rouge"
+      ],
+      "pions": [
+        "gad-scorpions"
+      ],
+      "motifs": [
+        "Batterie de scorpions (5) : Tenir — « à réception du message, minute 15 »"
+      ],
+      "asynchrone": true
+    },
+    {
+      "minute": 30,
+      "type": "interpretation",
+      "par": "arbitre",
+      "secteurs": [
+        "rive-nera"
+      ],
+      "pions": [
+        "septons-couchant"
+      ],
+      "motifs": [
+        "Septons et prêcheurs (2) : « Prêcher pour apaiser les habitants et attiser leur opposition aux Verts »"
+      ],
+      "asynchrone": true,
+      "conditionnel": false
+    }
+  ],
+  "faces": [
+    {
+      "minute": 0,
+      "pion": "fl-cj-1",
+      "secteur": "crochet",
+      "avec": [
+        "gad-arbaletriers",
+        "res-hommes-1",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "n-levees",
+      "secteur": "porte-vieille",
+      "avec": [
+        "foule-porte-vieille"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 10,
+      "pion": "fl-cj-2",
+      "secteur": "crochet",
+      "avec": [
+        "gad-arbaletriers",
+        "res-hommes-1",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    }
+  ],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fer-macons",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "Fumée-des-Mers attend la route de reconnaissance et ses altitudes",
+      "pion": "fumee-des-mers",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-amirale",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-galeres",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-cogues",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-chalands",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-vieille:escalade » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:porte » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:rue » : l'assaillant n'est plus là",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « marche-poissons:rue » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « marche-poissons » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « rhaenys » : l'assaillant n'est plus là",
+      "pion": null,
+      "secteur": "rhaenys"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « crochet:artere » : l'assaillant n'est plus là",
+      "pion": null,
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « crochet » : l'assaillant n'est plus là",
+      "pion": null,
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-vieille » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "fl-cj-1",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-sapeurs",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-hda-2",
+      "secteur": "culpucier"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dra-piques",
+      "secteur": "fosse-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dra-archers",
+      "secteur": "fosse-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dra-scorpions",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dra-macons",
+      "secteur": "fosse-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-garde",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-scorpions-2",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-garde-royale",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-hommes-1",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-hommes-2",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-garde",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-train",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "n-levees",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "fl-arbal",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-arbal",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-jures-2",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : personne à portée ni en vue (la troupe ennemie la plus proche est à 430 m ; portée 40 m, vue 500 m)",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-piques",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-arbaletriers",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-scorpions",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "o-eclaireurs-2",
+      "secteur": "plaine-couchant"
+    },
+    {
+      "minute": 10,
+      "quoi": "arrive",
+      "pion": "fl-cj-2",
+      "secteur": "crochet",
+      "de": "casernes",
+      "contact": true
+    },
+    {
+      "minute": 10,
+      "quoi": "face à face",
+      "pion": "fl-cj-2",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 40,
+      "quoi": "arrêtée devant La porte des Dieux, fermée : Tenir (elle reste de ce côté)",
+      "pion": "o-chevaliers-1",
+      "secteur": "faubourg-rose"
+    },
+    {
+      "minute": 55,
+      "quoi": "arrive",
+      "pion": "fer-macons",
+      "secteur": "rue-fer",
+      "de": "porte-fer"
+    }
+  ],
+  "part_validee": 0.7740963855421686
+}

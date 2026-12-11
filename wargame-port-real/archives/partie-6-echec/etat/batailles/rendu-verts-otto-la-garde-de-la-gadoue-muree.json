@@ -1,0 +1,93 @@
+{
+  "tour": 68,
+  "dernier": "e5c951b65b3e711aceef1b076a178517133678ff",
+  "a_message": true,
+  "rendus": {
+    "30d6af13b92d3a7ea1f13d7dfcca1e6181e10368": {
+      "ordres": [
+        {
+          "unite": "gad-scorpions",
+          "verbe": {
+            "id": "tirer-colonne",
+            "libelle": "Tirer sur une colonne",
+            "libre": false
+          },
+          "cible": "obs-fl-cj-1",
+          "quand": "immédiatement, si la cible est encore identifiée à vue",
+          "but": "Tirez sur les Coupe-jarrets (1), estimés à 50 hommes, vus au marché aux poissons au tour 67 : les portées les donnent à 189 m, donc à portée. Ils menacent l'approche du château. Ne poursuivez pas ; gardez la Courtine et le ciel. Les Coupe-jarrets (2) sont eux à 425 m, hors de portée des scorpions : ne gaspillez pas de trait sur eux.",
+          "condition": "Aucun tir sur habitants ou position ancienne. Si un dragon menace directement, il devient prioritaire ; après le tir, gardez la Courtine sud et ne bougez pas."
+        },
+        {
+          "unite": "gad-arbaletriers",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3432,
+            "y": 1402
+          },
+          "quand": "immédiatement",
+          "but": "Tenez le Crochet à couvert. Les Coupe-jarrets (2), environ 80, sont revenus dans le secteur et avancent ; ils sont à 183 m, au-delà de votre portée de 150 m. N'avancez pas pour les chercher : défendez le Crochet depuis l'abri et ne reprenez aucune distribution déjà accomplie.",
+          "condition": "Si l'ennemi approche à portée ou attaque le Crochet, interrompez tout secours restant et défendez à couvert ; ne partez pas au marché."
+        }
+      ],
+      "rapport": {
+        "texte": "Les Coupe-jarrets (2), environ 80, sont réapparus au Crochet et marchent vers nos positions ; ils ont été vus au tour 67 à 183 m des arbalétriers, hors de leur portée de 150 m. Les arbalétriers tiennent le Crochet : 143 hommes, en ordre, 12 carreaux. Les Coupe-jarrets (1), environ 50, restent vus au marché aux poissons à 189 m des scorpions, à portée ; les Coupe-jarrets (2) sont à 425 m des scorpions, hors de portée. La batterie tient la Courtine sud : 11 servants, trois engins et 12 traits. Dragons observés au port au tour 67 : Syrax et Caraxès posés, Fumée-des-Mers en vol ; aucune menace directe connue ici. Aucun rapport ne confirme le résultat de la distribution unique ordonnée au tour 65 ; je ne la répète pas.",
+        "intention": "Je fais tirer les scorpions sur les coupe-jarrets identifiés à portée, sans poursuivre. Les arbalétriers tiennent le Crochet à couvert face à l'approche du second groupe, sans s'exposer hors de portée.",
+        "demande": "Rien.",
+        "ordres": [
+          "gad-scorpions Tirer sur une colonne — Tirez sur les Coupe-jarrets (1), estimés à 50 hommes, vus au marché aux poissons au tour 67 : les portées les donnent à 189 m, donc à portée. Ils menacent l'approche du château. Ne poursuivez pas ; gardez la Courtine et le ciel. Les Coupe-jarrets (2) sont eux à 425 m, hors de portée des scorpions : ne gaspillez pas de trait sur eux.",
+          "gad-arbaletriers Tenir — Tenez le Crochet à couvert. Les Coupe-jarrets (2), environ 80, sont revenus dans le secteur et avancent ; ils sont à 183 m, au-delà de votre portée de 150 m. N'avancez pas pour les chercher : défendez le Crochet depuis l'abri et ne reprenez aucune distribution déjà accomplie."
+        ]
+      }
+    },
+    "e5c951b65b3e711aceef1b076a178517133678ff": {
+      "ordres": [
+        {
+          "unite": "gad-arbaletriers",
+          "verbe": {
+            "id": "se-porter",
+            "libelle": "Se porter à",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3374,
+            "y": 1503
+          },
+          "quand": "à réception du message, minute 15",
+          "but": "J'exécute l'ordre reçu : déplacez-vous localement, couvert, vers le puits du Crochet pour retrouver les 80 coupe-jarrets (2) et barrer leur approche. Leur dernier point connu (3250,1420) est à environ 149 m de ce poste ; vérifiez la distance réelle et la ligne de tir avant tout carreau. Si la ligne est dégagée et la cible toujours identifiée à portée, tirez ; rechargez à couvert. Ne quittez pas le Crochet.",
+          "condition": "Ne tirez jamais si la cible est hors de portée ou masquée par des amis ou des habitants. Si les intrus disparaissent, tenez le carrefour couvert ; s'ils débordent votre position, repliez-vous en ordre vers les protections du Donjon sans ouvrir d'accès.",
+          "parvient_min": 15
+        },
+        {
+          "unite": "gad-scorpions",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3523,
+            "y": 1067,
+            "chateau": "courtine-sud"
+          },
+          "quand": "à réception du message, minute 15",
+          "but": "J'exécute l'ordre reçu : restez à la Courtine sud, sans déplacement. Maintenez la mission contre le groupe du marché seulement s'il est encore repéré et identifié ; sa dernière position date de deux heures, ne tirez pas à l'aveugle. Gardez une capacité de tir contre un dragon bas, prioritaire s'il menace directement.",
+          "condition": "Pas de poursuite au marché ni de tir sur habitants ou position ancienne. Tenez le rempart ; repliez-vous dans le château si le poste est débordé ou si les seuils de la consigne sont atteints.",
+          "parvient_min": 15
+        }
+      ],
+      "rapport": {
+        "texte": "Reçu à la minute 15 : Otto confirme 80 coupe-jarrets (2) au Crochet (3250,1420), vus au tour 67 par la Garde de maison ; ma vue les confirme encore à l'instant au même point, en marche, certitude confirmée. Mes arbalétriers sont au Crochet : 143 hommes, en ordre, 12 carreaux ; ils sont à 183 m du dernier point connu, hors de portée de 150 m. Je les déplace vers le puits du Crochet, à couvert, où le point donné les place à environ 149 m : il faudra vérifier portée et ligne dégagée avant de tirer. La batterie tient la Courtine sud, 11 servants, trois engins et 12 traits ; le groupe du marché est vu pour la dernière fois il y a deux heures, à 189 m, donc position incertaine. Syrax et Caraxès sont posés au port, Fumée-des-Mers en vol au port, vues à l'instant ; aucun dragon ne menace directement ici.",
+        "intention": "J'exécute la nouvelle mission : les arbalétriers gagnent un poste local couvert, dans le Crochet, pour interdire les intrus sans tirer hors de portée ni à travers amis ou habitants. Les scorpions ne quittent pas la Courtine ; ils gardent le ciel et ne frappent pas une position périmée.",
+        "demande": "Rien.",
+        "ordres": [
+          "gad-arbaletriers Se porter à — J'exécute l'ordre reçu : déplacez-vous localement, couvert, vers le puits du Crochet pour retrouver les 80 coupe-jarrets (2) et barrer leur approche. Leur dernier point connu (3250,1420) est à environ 149 m de ce poste ; vérifiez la distance réelle et la ligne de tir avant tout carreau. Si la ligne est dégagée et la cible toujours identifiée à portée, tirez ; rechargez à couvert. Ne quittez pas le Crochet.",
+          "gad-scorpions Tenir — J'exécute l'ordre reçu : restez à la Courtine sud, sans déplacement. Maintenez la mission contre le groupe du marché seulement s'il est encore repéré et identifié ; sa dernière position date de deux heures, ne tirez pas à l'aveugle. Gardez une capacité de tir contre un dragon bas, prioritaire s'il menace directement."
+        ]
+      }
+    }
+  }
+}

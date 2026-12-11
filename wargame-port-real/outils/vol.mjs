@@ -42,7 +42,8 @@
 //                                     château (verite.alarme_au_chateau). Après le premier trait, plus personne n'est surpris.
 //   5. Le vol S'ARRÊTE à la minute du tir si le dragon rompt, est abattu ou perd son cavalier : rien de ce qui suit
 //      n'est vu. Une blessure seule ne l'arrête pas. Un dragon qui rompt rentre se poser d'où il est parti ; abattu
-//      ou sans cavalier, il reste au point de la route où le trait l'a pris.
+//      ou sans cavalier, il reste au point de la route où le trait l'a pris. L'ordre peut aussi demander une rupture
+//      volontaire après le premier tir réel, si le dragon peut rentrer.
 //   6. Le vol se joue contre les places du DÉBUT du tour : les ordres de l'heure ne sont pas encore résolus.
 
 import crypto from 'node:crypto';
@@ -272,7 +273,7 @@ export function dragonsDuSiege(ctx, siege) {
 
 // ------------------------------------------------------------------ le calcul
 /**
- * Calcule un vol. `ordre` : { camp, dragon (id), points [[x, y]…], altitudes ('haut' | 'bas' | une liste par tronçon) }.
+ * Calcule un vol. `ordre` : { camp, dragon (id), points [[x, y]…], altitudes ('haut' | 'bas' | une liste par tronçon), rompre_au_premier_tir? }.
  * Le premier point est remplacé par la place du dragon : une route part de là où il est.
  * `positionA(pion, minute)` (facultatif) rend la place d'un pion à cette minute du vol — par défaut, là où le dit la vérité.
  * Rend { erreur } ou le vol entier (voir l'en-tête). RIEN de ce qui n'est pas survolé n'y figure.
@@ -351,7 +352,7 @@ export function calculerVol(ctx, ordre, { positionA = null } = {}) {
     format: FORMAT_VOL,
     _lisez_moi: 'ARBITRE SEUL. Le vol de reconnaissance tracé par un souverain, calculé par outils/vol.mjs sur la vérité du début du tour. « vus » : ce que le dragon voit, à quelle minute du vol, avec quelle qualité (grossier | estime | precis) — la table n’en reçoit que ce qui est déjà survolé. « tirs » : les batteries qui l’ont à portée ; le moteur les joue au départ du vol (« resultat ») — NE REJOUE AUCUN TIR : lance « node outils/vol.mjs appliquer », qui écrit blessures et place du dragon dans la vérité. « interrompu_a_la_minute » : le vol s’est arrêté là, rien de ce qui suit n’entre dans la vue du camp.',
     tour: ctx.tour, camp, dragon: dragon.id, dragon_nom: dragon.nom, cavalier: dragon.cavalier || null,
-    ordre: { points, altitudes: alts },
+    ordre: { points, altitudes: alts, rompre_au_premier_tir: ordre.rompre_au_premier_tir === true },
     depart: { x: dragon.x, y: dragon.y, secteur: dragon.secteur },
     pose: { x: Math.round(dernier.x), y: Math.round(dernier.y), secteur: pose?.id || null, nom: pose?.nom || null },
     longueur_m: Math.round(L), duree_min: m1(duree), nuit: ctx.nuit, reglages: reg,
@@ -387,7 +388,7 @@ export function jouerTirs(ctx, vol) {
   const C = courbe(vol.ordre.points, PAS_M), brule = (id) => (ctx.verite.secteurs?.[id]?.feu || 0) >= 1;
   const pointDe = (minute) => pointA(C, Math.min(longueur(C), minute * vol.reglages.vitesse_m_min)) || C[C.length - 1];
   const avant = d.blessures;
-  let fin = 'pose', minuteFin = vol.duree_min, premiere = true;
+  let fin = 'pose', minuteFin = vol.duree_min, premiere = true, ruptureVolontaire = false;
   for (const t of vol.tirs) {
     if (fin !== 'pose') { t.joue = false; t.issue = 'non joué'; continue; }
     const b = ctx.verite.pions.find((x) => x.id === t.batterie), pt = pointDe(t.minute), dessous = secteurDe(ctx, pt.x, pt.y);
@@ -404,6 +405,9 @@ export function jouerTirs(ctx, vol) {
       ou: { x: Math.round(pt.x), y: Math.round(pt.y) }, lignes: j.lignes.slice(nLignes),
     });
     fin = d.etat === 'abattu' ? 'abattu' : d.etat_cavalier === 'mort' ? 'cavalier mort' : issue === 'rompt' ? 'rompt' : 'pose';
+    if (fin === 'pose' && issue !== 'muette' && vol.ordre?.rompre_au_premier_tir === true && d.endurance > 0) {
+      fin = 'rompt'; minuteFin = t.minute; ruptureVolontaire = true;
+    }
     if (fin !== 'pose') minuteFin = t.minute;
   }
   let ou = { ...vol.pose };
@@ -411,8 +415,9 @@ export function jouerTirs(ctx, vol) {
   else if (fin !== 'pose') { const pt = pointDe(minuteFin), s = secteurDe(ctx, pt.x, pt.y); ou = { x: Math.round(pt.x), y: Math.round(pt.y), secteur: s?.id || null, nom: s?.nom || null }; }
   if (fin !== 'pose') {
     vol.interrompu_a_la_minute = minuteFin;
-    vol.interrompu_raison = { rompt: `${vol.dragon_nom} rompt sous les traits et rentre`, abattu: `${vol.dragon_nom} est abattu`, 'cavalier mort': `${vol.cavalier || 'le cavalier'} est tué en selle` }[fin];
+    vol.interrompu_raison = ruptureVolontaire ? `${vol.dragon_nom} rompt volontairement après le premier tir et rentre` : { rompt: `${vol.dragon_nom} rompt sous les traits et rentre`, abattu: `${vol.dragon_nom} est abattu`, 'cavalier mort': `${vol.cavalier || 'le cavalier'} est tué en selle` }[fin];
   }
+  if (ruptureVolontaire) moteur.dire(j, `${vol.dragon_nom} rompt volontairement après ce premier tir réel et rentre ; le reste de la route et les observations ultérieures sont abandonnés`);
   vol.resultat = {
     joue_le: new Date().toISOString(), fin, minute: minuteFin, ou, blessures: d.blessures - avant,
     dragon: { blessures: d.blessures, taille: d.taille, endurance: d.endurance, endurance_max: d.endurance_max, feu: d.feu, etat: d.etat || null, etat_cavalier: d.etat_cavalier || null },
@@ -458,7 +463,7 @@ export function pourLaTable(vol, minute) {
   const borne = Math.min(minute, vol.interrompu_a_la_minute ?? Infinity, vol.duree_min);
   return {
     tour: vol.tour, dragon: vol.dragon, dragon_nom: vol.dragon_nom,
-    points: vol.ordre.points, altitudes: vol.ordre.altitudes, longueur_m: vol.longueur_m, duree_min: vol.duree_min,
+    points: vol.ordre.points, altitudes: vol.ordre.altitudes, rompre_au_premier_tir: vol.ordre.rompre_au_premier_tir === true, longueur_m: vol.longueur_m, duree_min: vol.duree_min,
     vitesse_m_min: vol.reglages.vitesse_m_min, nuit: vol.nuit, pose: vol.pose,
     interrompu_a_la_minute: vol.interrompu_a_la_minute != null && vol.interrompu_a_la_minute <= minute ? vol.interrompu_a_la_minute : null,
     interrompu_raison: vol.interrompu_a_la_minute != null && vol.interrompu_a_la_minute <= minute ? vol.interrompu_raison || null : null,

@@ -1,19 +1,11 @@
-# Récit du tour 05 — deuxième jour, troisième heure (arbitre seul)
+# Tour 05 — récit de l'arbitre
 
-**Le ciel.** Caraxès, à la voix de la reine, intimide le mur de la Gadoue (horloge) : aucune troupe de qualité 1, pas de test. Il revient se poser au quai d'amont.
+À l'aube, les galères noires restent en eau libre au port. Leur capitaine réoriente la reconnaissance vers le quai des marchands plutôt que de reprendre le point inadapté du quai d'aval. Aucun accostage, débarquement ou combat naval n'a lieu dans cette heure.
 
-**La Gadoue.**
-- Les Arbalétriers noirs tirent sur les Arbalétriers (3) : sans effet.
-- Les Arbalétriers (3) tirent sur les Sapeurs (1) : 9 %, 9 hommes touchés dont 5 morts. Moral tenu.
-- Cent des Arbalétriers (1), venus du château sur le mur à l'ouest de la porte, tirent aussi sur les sapeurs : 3 %, 3 hommes touchés dont 2 morts. Il reste 88 sapeurs.
-- Le bélier frappe (1d3 = 2) : la porte passe de 4 à 2.
-- Deuxième heure de sape, sous les mantelets des Hommes d'armes (1) (1d3 + 1 = 3) : la porte passe à 0. **La Gadoue tombe en fin d'heure** ; la brèche ne se referme pas. L'atout « porte fêlée » est révélé aux Verts et servi.
+À la porte des Dragons, les archers noirs frappent la batterie du rempart : les engins ne perdent pas de servants mesurables, mais leurs hommes sont ébranlés. Les arbalétriers et scorpions verts ripostent contre la tête de colonne, sans perte à ce tir. Deux reprises de mêlée se succèdent dans la brèche. Les hommes d'armes (5) et les sapeurs (2) tentent le passage contre les piquiers, arbalétriers et maçons verts. Les pertes supplémentaires de l'heure sont de 28 attaquants et 16 défenseurs ; aucun camp n'a encore forcé l'autre à céder. Les hommes d'armes (6) restent en soutien à l'extérieur.
 
-**Le mur du fleuve.** Les Hommes d'armes (2) et (3) escaladent le pan vide à (2900, 588) : sur le rempart aux minutes 48 et 49. L'alarme est donnée au château. La garde jurée, les coupe-jarrets, les marins et le train sont au pied du pan.
+Caraxès reconnaît la Gadoue par une route haute, une passe basse brève, puis retourne haut se poser aux baraques du Gué. Une batterie tire depuis la porte de la Gadoue à son passage bas et le manque ; le dragon est indemne. Ce vol n'est ni une suppression ni une attaque. Les observations sont celles du vol enregistré, avant les mouvements ultérieurs.
 
-**Verts.**
-- Les Hommes d'armes (1) arrivent au coin des Fours à 0 h 31.
-- La Batterie de scorpions (5) est sur la tour de la Gadoue à 0 h 41 : elle n'a pas tiré, aucun dragon n'était à moins de 350 m.
-- Les maçons du château viennent dresser une barricade au coin des Fours : commencée, pas finie.
+Au Donjon Rouge, la réserve cuirassée verte quitte le château, gagne la rue de Fer puis la colline de Rhaenys, jusqu'aux abords de la porte de la Fosse. À la Vieille Porte, les septons verts proclament avec succès ; l'hostilité du quartier envers les Noirs augmente. Otto demande le rappel de Vhagar, mais le seuil secret n'est pas atteint : aucun dragon ne revient cette heure.
 
-**Peuple.** Les prêcheurs noirs sont sifflés au faubourg royal (colère 1 → 0) et écoutés au faubourg de la Rose (colère 2 contre les Verts).
+Les coupe-jarrets noirs et les hommes d'armes (4) demeurent embarqués, comme le veulent leurs ordres de tenir en réserve. Les autres troupes au calme tiennent leurs postes. Le combat des Dragons reste ouvert à la fin de l'heure.

@@ -19,6 +19,32 @@ const STYLE = `
 .estafette-trace { stroke: #1f4a7a; stroke-width: 2; stroke-dasharray: 2 6; opacity: .55; fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; pointer-events: none; animation: estafette-coule 1.4s linear infinite; }
 .estafette-trace.retour { stroke: #7a4a1f; animation-direction: reverse; }
 .estafette-trace.attend { animation: none; opacity: .3; }
+.estafette-lettres { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+.estafette-lettres svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.estafette-lettres .fil { stroke: #1f4a7a; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.estafette-lettre { display: none; position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); width: min(310px, 42vw); max-height: 126px; overflow: hidden; pointer-events: auto; cursor: pointer; padding: 7px 9px; border: 2px solid #1f4a7a; border-radius: 9px; background: color-mix(in srgb, #eef3f8 var(--part-jour, 100%), var(--nuit-fond, #1c1917)); color: color-mix(in srgb, #251f19 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); box-shadow: 0 2px 8px #0005; font-size: 11px; line-height: 1.3; }
+.estafette-lettre .entete { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.estafette-lettre .entete img { width: 25px; height: 29px; object-fit: contain; flex: 0 0 auto; }
+.estafette-lettre .entete small { display: block; font-weight: 400; opacity: .8; }
+.estafette-lettre .statuts { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
+.estafette-lettre .statut { display: inline-flex; gap: 4px; padding: 2px 5px; border: 1px solid #aebdca; border-radius: 10px; background: #fff9; white-space: nowrap; }
+.estafette-lettre .statut b { font-weight: 700; }
+.estafette-lettre[data-etat="attend"] { border-color: #9b711e; }
+.estafette-lettre[data-etat="retour"] { border-color: #7a4a1f; }
+.estafette-lettre .extrait { display: block; margin-top: 3px; }
+.estafette-lettre.ouverte { display: block; width: min(430px, 72vw); max-height: min(64vh, 560px); overflow: auto; cursor: default; }
+.estafette-lettre.ouverte .extrait { display: none; }
+.estafette-lettre .badge-etat { margin-left: auto; padding: 2px 6px; border-radius: 10px; background: #dce8f2; color: #1f4a7a; white-space: nowrap; }
+.estafette-lettre[data-etat="attend"] .badge-etat { background: #f3e7c9; color: #73520b; }
+.estafette-lettre[data-etat="retour"] .badge-etat { background: #ead9c8; color: #7a4a1f; }
+.estafette-lettre .champs { display: none; }
+.estafette-lettre.ouverte .champs { display: block; margin-top: 7px; }
+.estafette-lettre .champs label { display: block; margin-top: 5px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.estafette-lettre .champs textarea { display: block; width: 100%; min-height: 42px; padding: 4px 6px; resize: vertical; border: 1px solid #aebdca; border-radius: 4px; background: #fffdf6; color: #251f19; font: inherit; font-size: 12px; line-height: 1.35; }
+.estafette-lettre .actions { display: flex; gap: 6px; align-items: center; margin-top: 7px; }
+.estafette-lettre .actions button { padding: 4px 8px; border: 1px solid #8095a8; border-radius: 4px; background: #fffdf6; cursor: pointer; }
+.estafette-lettre .actions button.sauver { background: #1f4a7a; color: white; }
+.estafette-lettre .actions small { flex: 1; }
 @keyframes estafette-coule { to { stroke-dashoffset: -8; } }
 @keyframes estafette-attend { 50% { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .estafette-trace, .estafette.attend { animation: none; } }
@@ -28,7 +54,10 @@ export function creerEstafettesPage(d) {
   const { carte, svg, esc } = d;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: STYLE }));
   const gTraces = svg('g', {}, carte.gTraces);
-  const cavaliers = new Map();      // clé (tour:bataille) → { m, trace, pts, longs, total, t0, nom, pion, u }
+  const cavaliers = new Map();      // clé (tour:bataille) → { m, trace, lettre, pts, longs, total, t0, nom, pion, u }
+  const hLettres = Object.assign(document.createElement('div'), { className: 'estafette-lettres' });
+  const liensLettres = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); hLettres.append(liensLettres);
+  document.getElementById('zone-carte')?.append(hLettres);
   const ouvertA = Date.now();
   let recu = { ecoule: null, a: 0 }, boucle = 0, compte = 0;
 
@@ -63,7 +92,20 @@ export function creerEstafettesPage(d) {
     }
     return t;
   }
-  function retirer(cle) { const c = cavaliers.get(cle); if (!c) return; carte.retirerMarque(c.m); c.trace.remove(); cavaliers.delete(cle); }
+  function retirer(cle) { const c = cavaliers.get(cle); if (!c) return; carte.retirerMarque(c.m); c.trace.remove(); c.lettre?.remove(); c.lienLettre?.remove(); cavaliers.delete(cle); }
+
+  function placerLettre(c) {
+    if (!c.lettre?.isConnected || !hLettres.isConnected) return;
+    const [sx, sy] = carte.versEcran(c.m.x, c.m.y), w = c.lettre.offsetWidth, h = c.lettre.offsetHeight;
+    if (!w || !h) return;
+    const L = carte.L || hLettres.clientWidth, H = carte.H || hLettres.clientHeight;
+    const x = Math.max(4, Math.min(sx - w / 2, L - w - 4));
+    const y = Math.max(42, Math.min(sy - h - 24 >= 42 ? sy - h - 24 : sy + 24, H - h - 4));
+    c.lettre.style.transform = `translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;
+    c.lienLettre.setAttribute('x1', sx.toFixed(1)); c.lienLettre.setAttribute('y1', sy.toFixed(1));
+    c.lienLettre.setAttribute('x2', Math.max(x + 8, Math.min(sx, x + w - 8)).toFixed(1));
+    c.lienLettre.setAttribute('y2', (y < sy ? y + h : y).toFixed(1));
+  }
 
   /** Aligne les cavaliers sur l'état : un par lettre scellée ce tour qui part à cheval. */
   function accorder() {
@@ -89,9 +131,45 @@ export function creerEstafettesPage(d) {
         m.el.setAttribute('data-prise', '1');
         m.el.innerHTML = `<rect class="halo-route" x="-23" y="-23" width="46" height="46" rx="7"/><image href="${esc(d.image?.() || '')}" x="-20" y="-20" width="40" height="40"/>`;
         carte._placer(m);
-        c = { m, trace, pts, longs, total: longs.reduce((s, l) => s + l, 0), t0: depart(cle, sc.scelles_le), nom: msg.bataille.nom || '', chef: msg.bataille.chef || '', pion, etat: '' };
-        d.bulle?.(m.el, () => `<strong>Cavalier du souverain</strong><span class="type">${esc(c.etat)}</span><span>Lettre pour ${esc(typeof c.chef === 'string' ? c.chef : c.chef?.nom || 'le commandant')}${c.nom ? ' — ' + esc(c.nom) : ''}</span>`);
+        const commandant = d.commandant?.(msg.bataille.id), chef = commandant?.nom || (typeof msg.bataille.chef === 'string' ? msg.bataille.chef : msg.bataille.chef?.nom || 'le commandant');
+        const lettre = document.createElement('div'); lettre.className = 'estafette-lettre'; lettre.dataset.etat = 'route';
+        const t0 = depart(cle, sc.scelles_le);
+        const trajetMin = Math.max(1, Number(msg.acheminement?.minutes) || Number(msg.acheminement?.tours) * 60 || 60);
+        const agitAuTour = Number(msg.acheminement?.agit_au_tour);
+        const attenteTours = Number.isFinite(agitAuTour) ? Math.max(0, agitAuTour - Number(tour || 0)) : 0;
+        const tArrivee = t0 + trajetMin * 60_000;
+        const tRetour = tArrivee + attenteTours * 3_600_000 + Math.max(60, Number(e.rythme?.arbitre_s) || 180) * 1000;
+        const heure = (t) => new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        const champ = (k, titre, n) => `<label>${titre}<textarea data-champ="${k}" maxlength="${n}">${esc(msg[k] || '')}</textarea></label>`;
+        lettre.innerHTML = `<span class="entete">${commandant ? `<img src="/page/icones-commandants/${encodeURIComponent(commandant.id)}.svg" alt="">` : '✉'}<span>${esc(chef)}<small>${esc(commandant?.titre || msg.bataille.nom || '')} · ${esc(msg.bataille.nom || '')}</small></span><span class="badge-etat" data-badge-etat>En route</span></span>`
+          + `<span class="statuts"><span class="statut"><b>Départ</b> ${heure(t0)}</span><span class="statut"><b>Arrivée estimée</b> ${heure(tArrivee)}</span><span class="statut"><b>Retour estimé</b> ${heure(tRetour)}</span></span>`
+          + `<span class="extrait">${esc(String(msg.mission || '').replace(/\s+/g, ' ').slice(0, 135))}${String(msg.mission || '').length > 135 ? '…' : ''} · cliquer pour cadrer le trajet et ouvrir la lettre</span>`
+          + `<span class="champs">${champ('mission', 'Mission', 900)}${champ('limite', 'Limite à ne pas franchir', 600)}${champ('imprevu', 'Devant l’imprévu', 900)}${champ('compte_rendu', 'Compte rendu attendu', 400)}<span class="actions"><button type="button" class="sauver" data-enregistrer>Enregistrer la lettre</button><button type="button" data-fermer>Fermer</button><small aria-live="polite"></small></span></span>`;
+        lettre.title = 'Cliquer pour cadrer le trajet et ouvrir ou replier la lettre';
+        lettre.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (ev.target.closest('textarea,button')) return;
+          d.focusPath?.(c.pts);
+          lettre.classList.toggle('ouverte'); placerLettre(c);
+        });
+        lettre.querySelector('[data-fermer]').addEventListener('click', (ev) => { ev.stopPropagation(); lettre.classList.remove('ouverte'); placerLettre(c); });
+        lettre.querySelector('[data-enregistrer]').addEventListener('click', async (ev) => {
+          ev.stopPropagation(); const bouton = ev.currentTarget, statut = lettre.querySelector('.actions small');
+          bouton.disabled = true; statut.textContent = 'Enregistrement…';
+          try {
+            const champs = Object.fromEntries([...lettre.querySelectorAll('textarea[data-champ]')].map((x) => [x.dataset.champ, x.value]));
+            await d.modifierMessage?.(msg.bataille.id, champs);
+            statut.textContent = 'Lettre enregistrée';
+          } catch (err) { statut.textContent = err?.message || 'Échec de l’enregistrement'; }
+          finally { bouton.disabled = false; }
+        });
+        hLettres.append(lettre);
+        const lienLettre = document.createElementNS('http://www.w3.org/2000/svg', 'line'); lienLettre.setAttribute('class', 'fil'); liensLettres.append(lienLettre);
+        c = { m, trace, lettre, lienLettre, pts, longs, total: longs.reduce((s, l) => s + l, 0), t0, tArrivee, tRetour, bataille: msg.bataille.id, nom: msg.bataille.nom || '', chef, pion, etat: '' };
+        m.el.addEventListener('click', (ev) => { ev.stopPropagation(); ouvrir(c.bataille); });
+        d.bulle?.(m.el, () => `<strong>Cavalier du souverain</strong><span class="type">${esc(({ route: 'porte votre lettre', attend: 'lettre remise · attend le retour', retour: 'revient avec la réponse' })[c.etat] || 'porte votre lettre')}</span><span>Lettre pour ${esc(typeof c.chef === 'string' ? c.chef : c.chef?.nom || 'le commandant')}${c.nom ? ' — ' + esc(c.nom) : ''}</span>`);
         cavaliers.set(cle, c);
+        placerLettre(c);
       }
     }
     for (const cle of [...cavaliers.keys()]) if (!vus.has(cle)) retirer(cle);
@@ -118,17 +196,36 @@ export function creerEstafettesPage(d) {
       if (Math.abs(q[0] - c.m.x) > 0.4 || Math.abs(q[1] - c.m.y) > 0.4) {
         carte.deplacerMarque(c.m, q[0], q[1]);
       }
-      const etat = retour ? 'revient avec la réponse — rentre quand l\'arbitre rend le tour' : attend ? 'lettre remise — attend auprès du commandant' : 'porte votre lettre';
+      placerLettre(c);
+      const etat = retour ? 'retour' : attend ? 'attend' : 'route';
       if (etat !== c.etat) {
         c.etat = etat;
+        c.lettre.dataset.etat = etat;
+        const badge = c.lettre.querySelector('[data-badge-etat]');
+        if (badge) badge.textContent = retour ? 'Retour en cours' : attend ? 'Remise au commandant' : 'En route';
         c.m.el.classList.toggle('retour', retour); c.m.el.classList.toggle('attend', attend);
         c.trace.classList.toggle('retour', retour); c.trace.classList.toggle('attend', attend);
+        d.onStatusChange?.();
       }
     }
     boucle = requestAnimationFrame(image);
   }
 
   setInterval(accorder, 500);
+  carte.on('vue', () => { for (const c of cavaliers.values()) placerLettre(c); });
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { for (const c of cavaliers.values()) placerLettre(c); }).observe(hLettres);
   accorder();
-  return { porte: (pionId) => [...cavaliers.values()].some((c) => c.pion === pionId), nombre: () => cavaliers.size };
+  function ouvrir(bataille) {
+    const c = [...cavaliers.values()].find((x) => x.bataille === bataille);
+    if (!c) return false;
+    d.focusPath?.(c.pts);
+    for (const x of cavaliers.values()) x.lettre?.classList.toggle('ouverte', x === c);
+    placerLettre(c);
+    return true;
+  }
+  function info(bataille) {
+    const c = [...cavaliers.values()].find((x) => x.bataille === bataille);
+    return c ? { etat: c.etat, depart: c.t0, arrivee: c.tArrivee, retour: c.tRetour } : null;
+  }
+  return { porte: (pionId) => [...cavaliers.values()].some((c) => c.pion === pionId), nombre: () => cavaliers.size, ouvrir, info };
 }

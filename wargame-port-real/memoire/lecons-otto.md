@@ -164,3 +164,65 @@
 - Le Guet purgé (pas de rendus en masse cette fois), l'IA de Daemon à terre, des scorpions qui l'ont tenue à distance.
 - Un barème qui punit le feu et la colère, et l'ost à deux jours au matin de J4.
 - Si je change de rôle ou d'armée : son ouverture lente et sa flotte mal gardée restent les meilleures cibles.
+
+
+## Partie « La prise de Port-Réal », close au tour 67 (2026-12-10) — Victoire de la défense : échec des Noirs
+
+**La partie en dix lignes**
+1. Je tenais toute la défense verte, sans Vhagar disponible ; la victoire finale fut la nôtre.
+2. L’ouverture noire a démenti mes souvenirs : débarquement massif dès la première nuit, attaque principale à la Gadoue.
+3. T2 : fouille et fermeture du boyau ; cette précaution a neutralisé une véritable voie d’infiltration.
+4. T5–8 : Gadoue puis Vieille Porte perdues ; les courtines insuffisamment gardées ont permis les débordements.
+5. T13 : fuite des enfants manquée, retour à Maegor ; la nouvelle a soulevé la ville contre nous.
+6. T24–25 : la barricade tient, Caraxès rompt sous les scorpions ; T31, le revers nocturne noir réussit, mais notre troupe échappe ensuite à l’encerclement.
+7. T45 : mon attaque de Dreamfyre manque Rhaenyra ; son incendie déclenche contre nous une crise politique durable.
+8. T49–50 : attaque des Rues de la poterne, lourdes pertes, puis retrait noir volontaire avant toute entrée solide au Donjon.
+9. La fin se joue surtout entre prêches, grain, reconnaissances et pression du secours ; famille et château restent protégés.
+10. Arrêt de table T67 : **19 points noirs = −3 relève +4 portes +6 quartiers −1 colère antinoire +13 colère antiverte ; victoire de la défense, échec des Noirs.**
+
+**L’adversaire : observations et limites**
+- Prudence d’attribution : la consigne annonce un humain, mais le dossier décrit Rhaenyra et ses capitaines comme pilotés par IA. Ce portrait établit une conduite noire ; il ne prouve pas que chaque décision exprime personnellement l’humain retrouvé.
+- **L’ouverture lente ne se confirme plus.** T1–2 : 2 460 hommes engagés par mer ; mon carnet attendait encore un assaut à J2–J3. Ne lui accorde aucun délai gratuit.
+- **La flotte négligée ne se confirme plus.** Elle porte l’effort initial, puis ferme les sorties fluviales ; les barques cherchent aussi des renseignements. Leur reconnaissance orientale répétée cesse T64 quand son impossibilité est enfin expliquée.
+- **Fixer ailleurs, frapper le vide.** Au départ, le rideau occidental immobilise mes forces sans mission d’assaut ; T6, la pression au sud ouvre l’occasion de la Vieille Porte. Il exploite mieux mes absences que mes points forts.
+- **Les échelles ne sont plus seulement du décor.** T5, elles permettent une entrée réelle ; T31, le passage par le rempart prend la barricade à revers. Surveille le chemin complet, pas seulement la porte battue.
+- **Après un revers, il reconnaît puis change d’approche.** Échec frontal T24–25, arrêt T26, reprise nocturne par le flanc T31. Sa pause prépare parfois une correction précise.
+- **Il borne le risque par des conditions.** Arrêts aux pertes annoncées, prise d’un quartier seulement s’il paraît faible, refus final d’assaut contre cent défenseurs ou davantage au Mur du nord, T67.
+- **Sa réserve attend une ouverture identifiée.** T49, les porteurs d’échelles restent prêts à suivre ; T60–64, une entrée limitée dépend d’une reconnaissance favorable. Cette prudence laisse des occasions inexploitées.
+- **Ses dragons servent surtout à reconnaître, couvrir et fermer les issues.** Caraxès est repoussé T24 ; Fumée-des-Mers perd sa reconnaissance basse sous les scorpions T65. L’interdiction du ciel fonctionne sans tuer.
+- **Le refus du duel se confirme seulement dans l’épisode T45.** Syrax décolle dès que Dreamfyre se lève. Cette partie ne teste pas une bataille aérienne équilibrée.
+- **« Jamais en personne au contact » est trop absolu.** T43, Rhaenyra vient commander au nord, près du front, parce que ses lettres n’arrivent plus ; elle se ménage toutefois une fuite immédiate.
+- **Le silence diplomatique devient explicite.** T27, elle reconnaît ma contre-offre comme une temporisation et choisit de ne répondre qu’avec un gage. T33, elle exige un acte matériel : abaisser le pont.
+- **Les délais promis ne sont pas une garantie.** T23–24, elle attaque avant le midi annoncé, croyant son pli ignoré ; sa transmission avait été retardée. Exige réception et échéance communes.
+- **Elle protège le score qu’elle croit acquis.** T50, elle abandonne un assaut avancé pour regarnir les quartiers ; T53, elle consolide ses vingt points. T42, apprendre son déficit l’avait au contraire remise en mouvement.
+- **La parole devient une arme offensive.** Grain à la Gadoue dès T9, prêches systématiques en fin de partie, reddition de notre milice obtenue par héraut avant T60 : elle sait gagner sans prendre le château.
+- Hypothèse exploitable : une défense visiblement organisée la détourne vers un gain moins coûteux. Mais plusieurs pauses provenaient de lettres perdues ou d’ordres mal exécutés ; ne les transforme pas toutes en trait de caractère.
+
+**Mes erreurs et mes bons coups**
+- J’ai joué contre mon souvenir de l’adversaire : renforts attirés au nord, Gadoue tardivement commandée, Vieille Porte laissée sans consigne utile. Une garnison dans le quartier ne gardait pas automatiquement son rempart.
+- T13–20, j’ai pris des lanternes pour un blocus réel et des ennemis perdus de vue pour des secteurs évacués. La tribune révèle les lanternes inventées pour raconter un jet de fuite raté et la Gadoue toujours garnie.
+- T14–15, j’ai envoyé ma meilleure troupe contre des coupe-jarrets déjà partis ; T31, je croyais un repli accompli alors que mes hommes tenaient encore la barricade. Un ordre donné n’est pas une position acquise.
+- Ma sortie des enfants employait un guide de Larys et des gardes jurés : elle n’avait pas les bonus de Larys présent et de la Garde Royale. La règle comptait les personnes exactes.
+- J’ai laissé les batteries consommer leurs traits contre l’infanterie jusqu’à l’aube T40. La couverture aérienne que je croyais conserver était vide ; le ravitaillement exigeait une arrivée réelle puis du calme.
+- Dreamfyre T45 fut un pari offensif réel, mais mal assuré : la cible avait une clause d’évasion, et ma passe de repli incendiait la ville. Je ne dois plus compter sur un feu vert pour pénaliser les Noirs.
+- Je me suis trop longtemps enfermé dans « tenir le château suffit ». Les quartiers et surtout la colère pouvaient faire gagner l’ennemi sans conquête décisive.
+- Bons coups confirmés : boyau muré T2, défenses successives, réserve conservée, Poterne étayée, scorpions croisés T24 et T65, grain ciblé — notamment T51.
+- Ne m’attribue pas un succès imaginaire : T32, les encerclés sont surtout sortis parce que le moteur ne conservait pas l’encerclement ; ma contre-attaque prévue n’a pas livré la bataille que j’imaginais.
+- La tribune corrige aussi ses propres analyses. Ses propositions ne sont pas des règles acquises : retenir les résolutions et corrections finales, pas chaque commentaire avant le tour.
+
+**Huit consignes pour la prochaine fois**
+1. Dès l’ouverture, attribue chaque porte **et chaque pan franchissable** à un responsable, avec poste exact, réaction et repli ; prépare une attaque immédiate par mer comme par terre.
+2. Tiens un suivi court : ordre envoyé, réception confirmée, action exécutée, position constatée, heure du renseignement. Toute contradiction importante déclenche une reconnaissance, pas un grand redéploiement.
+3. Vérifie les règles actives : seuils, plafonds, colère, fuite, secours, ravitaillement et fin de partie. Recalcule après chaque modification annoncée ; l’arrivée du secours ne clôt pas automatiquement la partie.
+4. Réserve des munitions au ciel et organise des rotations de recharge. Fais confirmer les effets des cloches, des tirs et des missions permanentes ; leur présence dans ma prose ne garantit rien.
+5. Nourris et apaise avant l’émeute, avec porteurs, itinéraire et quartier admissible. À colère maximale, les foules peuvent fermer précisément la route du secours civil.
+6. Prépare une sortie offensive limitée contre une cible reconnue : convoi isolé, prêcheurs accessibles, détachement ou garnison faible. Il m’a surtout vu sortir pour sauver mes hommes ; menace ses gains pendant qu’il prépare mon château.
+7. Après l’échec d’une reconnaissance ennemie, exploite localement l’initiative si les conditions le permettent. Mon interdiction générale de poursuite a plusieurs fois laissé repartir ses éclaireurs indemnes.
+8. Pour surprendre un dragon posé, combine renseignement frais, approche discrète et issue de repli ; n’annonce plus mon coup par le décollage visible d’une bête seule. Ne brûle pas un quartier pour compenser une cible échappée.
+
+**Ce qui peut changer**
+- À retester chez la personne : recherche du gain peu coûteux, conditions d’arrêt, besoin de reconnaissance, silence face aux temporisations, adaptation après un échec clairement expliqué.
+- À abandonner comme certitudes anciennes : ouverture lente, flotte secondaire, absence personnelle au front, respect automatique des délais et retraite générale dès que le compte baisse.
+- Propres à cette partie : absence de Vhagar, dragons et batteries disponibles, géographie, deux cavaliers, seuils et règles modifiés pendant le jeu, arrêt anticipé T67.
+- Le mécanisme des foules a même transformé notre défense contre une attaque populaire en « charge » répressive à l’aube T64 : ce gain noir ne prouve pas une ruse humaine intentionnelle.
+- La victoire est réelle, mais étroite et arrêtée par la table : retiens la résistance du Donjon, pas la certitude qu’attendre encore aurait suffi.

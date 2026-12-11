@@ -1,6 +1,14 @@
 {
-  "_lisez_moi": "Comment le serveur lance l'IA adverse et le MJ quand un tour se termine, et le MJ quand un joueur pose une question. « actif »: false = le serveur n'exécute rien, il écrit seulement etat/tour.json et attend. Marques remplacées dans les arguments : {projet} (ce dossier), {bac} (dossier de travail de l'IA), {session} (identifiant de session du MJ), {reprise} (--session-id au premier appel, --resume ensuite). Le prompt est donné sur l'entrée standard.",
-  "actif": false,
+  "_lisez_moi": "Comment le serveur lance les IA et le MJ. « actif »: false = pas de lancement automatique. « fournisseur » choisit claude ou codex. Pour Claude, marques : {projet}, {bac}, {session}, {reprise}. Pour Codex, les mêmes sessions du jeu sont reliées à des fils Codex propres au fournisseur. Les prompts sont transmis sur l'entrée standard et les prompts système par fichier.",
+  "actif": true,
+  "fournisseur": "codex",
+  "codex": {
+    "_": "Fournisseur alternatif pour les rôles ci-dessous. Le choix actif est `fournisseur` (claude ou codex). Les identifiants de sessions sont tenus séparément pour chaque fournisseur.",
+    "commande": "codex",
+    "modele": "gpt-6-astra",
+    "effort": "medium",
+    "sandbox": "danger-full-access"
+  },
   "ia": {
     "commande": "claude",
     "arguments": [
@@ -21,7 +29,10 @@
       "--output-format",
       "text"
     ],
-    "minutes": 15
+    "minutes": 15,
+    "codex": {
+      "sandbox": "danger-full-access"
+    }
   },
   "commandants": {
     "_": "Les commandants de bataille joués par l'IA (les deux camps) : même cadre que « ia », sur Opus. Sans cette entrée, ils prennent le réglage « ia ».",
@@ -44,7 +55,12 @@
       "--output-format",
       "text"
     ],
-    "minutes": 15
+    "minutes": 15,
+    "codex": {
+      "sandbox": "danger-full-access",
+      "modele": "gpt-6-luna",
+      "effort": "low"
+    }
   },
   "mj": {
     "commande": "claude",
@@ -82,7 +98,16 @@
       "--output-format",
       "text"
     ],
-    "minutes": 40
+    "minutes": 40,
+    "codex": {
+      "sandbox": "danger-full-access",
+      "add_dirs": [
+        "{projet}"
+      ],
+      "modele": "gpt-6-sol",
+      "effort": "low",
+      "service_tier": "fast"
+    }
   },
   "conseiller": {
     "_": "Le conseiller de guerre d'un camp : une session par camp, reprise à chaque question, dans un dossier fermé où il ne peut que lire.",
@@ -105,7 +130,11 @@
       "--output-format",
       "text"
     ],
-    "minutes": 8
+    "minutes": 8,
+    "codex": {
+      "sandbox": "danger-full-access",
+      "service_tier": "fast"
+    }
   },
   "commentateur": {
     "_": "Le commentateur de la tribune : il voit la vérité et les ordres des deux camps, dans un dossier fermé où il ne peut que lire. Il ne parle que quand la partie se joue « tout en IA » ; « toujours »: true le fait parler à chaque tour.",
@@ -127,10 +156,20 @@
       "text"
     ],
     "minutes": 8,
+    "codex": {
+      "sandbox": "danger-full-access"
+    },
     "modeles": {
       "_": "Le modèle de chaque voix de la tribune ; une voix absente garde le modèle par défaut de la commande.",
       "commentateur": "claude-opus-5-5",
-      "analyste": "claude-opus-5-5"
+      "analyste": "claude-opus-5-5",
+      "coach": "claude-opus-5-5"
+    },
+    "modeles_codex": {
+      "_": "Modèle Codex facultatif par voix ; à défaut, le modèle général de codex s'applique.",
+      "commentateur": "gpt-6-astra",
+      "coach": "gpt-6-astra",
+      "analyste": "gpt-6-astra"
     },
     "toujours": true
   }

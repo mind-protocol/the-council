@@ -98,6 +98,7 @@ async function demarrer() {
   // ------------------------------------------------------------------ l'état de la page
   let mode = 'ferme';                 // ferme | trace | suivi
   let points = [], alts = [];         // la route en cours de tracé
+  let rompreAuPremierTir = false;
   let poignees = [];                  // les marques des points
   let message = '';
   const depart = () => [info.dragon.x, info.dragon.y];
@@ -187,6 +188,7 @@ async function demarrer() {
       <p class="chiffres"></p>
       ${alts.length ? `<ol class="troncons">${lignes}</ol><p class="petits"><button type="button" data-tout="haut">Tout haut</button><button type="button" data-tout="bas">Tout bas</button></p>` : ''}
       <p class="legende"><span class="trait-haut"></span> <strong>Haut</strong> : hors de portée des scorpions ; on voit à ${nb(R.vue_m)} m, mais le compte est grossier.<br><span class="trait-bas"></span> <strong>Bas</strong> : compte précis à ${nb(R.vue_precise_m)} m ; toute batterie à ${R.portee_scorpions_m} m tire.<br>Ce qui est sous un toit ou sous bois ne se voit pas.</p>
+      <label class="regle"><input type="checkbox" id="vol-rompre-premier-tir" ${rompreAuPremierTir ? 'checked' : ''}> Rompre après le premier tir réel et rentrer, si le dragon le peut. Les observations après ce tir seront perdues.</label>
       <div class="alertes"></div>
       <p class="regle">${esc(regle())}</p>
       ${message ? `<p class="erreur">${esc(message)}</p>` : ''}
@@ -211,8 +213,8 @@ async function demarrer() {
 
   function ouvrirTrace() {
     mode = 'trace'; message = '';
-    if (info.vol && !info.vol.parti) { points = info.vol.points.map((p) => [...p]); alts = [...info.vol.altitudes]; }
-    else if (points.length < 1) { points = [depart()]; alts = []; }
+    if (info.vol && !info.vol.parti) { points = info.vol.points.map((p) => [...p]); alts = [...info.vol.altitudes]; rompreAuPremierTir = !!info.vol.rompre_au_premier_tir; }
+    else if (points.length < 1) { points = [depart()]; alts = []; rompreAuPremierTir = false; }
     points[0] = depart();
     // pendant le tracé, les clics sur la carte sont pour la route : ceux de la table attendent
     if (!clicsDeLaTable) { clicsDeLaTable = carte.ecouteurs.clic; carte.ecouteurs.clic = [clicTrace]; }
@@ -377,18 +379,21 @@ async function demarrer() {
       const r = await appeler('DELETE');
       if (r.erreur) { message = r.erreur; return; }
       info = r; effacerVus(); dessinerAutres(); if (dragonM) { carte.retirerMarque(dragonM); dragonM = null; } gFait.setAttribute('d', ''); cercleVue.setAttribute('r', 0); cerclePres.setAttribute('r', 0);
-      points = [depart()]; alts = [];
+      points = [depart()]; alts = []; rompreAuPremierTir = false;
       return fermer();
     }
     if (b.id === 'vol-lancer') {
       const bout = points[points.length - 1];
       if (bout && points.length > 1 && window.__table?.reseau?.surEau?.(bout[0], bout[1])) { message = 'Un dragon ne se pose pas sur l’eau : finissez la route à terre.'; return majTrace(); }
       b.disabled = true;
-      const r = await appeler('POST', { points, altitudes: alts });
+      const r = await appeler('POST', { points, altitudes: alts, rompre_au_premier_tir: rompreAuPremierTir });
       if (r.erreur) { message = r.erreur; return majTrace(); }
       info = r; effacerVus(); dessinerAutres();
       return montrerVol();
     }
+  });
+  panneau.addEventListener('change', (e) => {
+    if (e.target?.id === 'vol-rompre-premier-tir') rompreAuPremierTir = e.target.checked;
   });
   function ouvrir() {
     if (info.vol) return montrerVol();
@@ -410,7 +415,7 @@ async function demarrer() {
     effacerVus(); if (dragonM) { carte.retirerMarque(dragonM); dragonM = null; }
     gFait.setAttribute('d', ''); cercleVue.setAttribute('r', 0); cerclePres.setAttribute('r', 0);
     gTrait.replaceChildren(); gCouloir.replaceChildren(); gPortees.replaceChildren();
-    info = neuf; points = []; alts = []; message = '';
+    info = neuf; points = []; alts = []; rompreAuPremierTir = false; message = '';
     dessinerAutres();
     return true;
   }
@@ -437,7 +442,8 @@ async function demarrer() {
   majSelecteur();
 
   // un vol déjà tracé (page rechargée) : on le remontre là où il en est, sans ouvrir le panneau
-  if (info.vol) { montrerVol(info.vol.parti && !info.vol.fini); if (panneau.hidden) bouton.classList.remove('actif'); }
+  // Un vol déjà terminé garde son journal visible au rechargement : les observations sont son résultat.
+  if (info.vol) { montrerVol(!!info.vol.parti); if (panneau.hidden) bouton.classList.remove('actif'); }
   window.__vol = { get info() { return info; }, get points() { return points; }, get courant() { return courant; }, ouvrirTrace, ouvrirPour, choisir, fermer, clicTrace };      // pour les essais depuis la console, et le menu du dragon
 }
 

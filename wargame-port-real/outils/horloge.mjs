@@ -20,7 +20,8 @@
 //
 // Il ne lit ni n'écrit la partie en cours : --rejouer travaille sur une archive, et `avancer` est une fonction pure.
 // Limites connues : pas de délai de transmission des ordres, pas de vue par camp (les arrêts « pour le joueur » ne
-// sont pas calculés), les dragons et les navires ne sont pas déplacés (ils donnent un ticket « dragon » ou « navire »).
+// sont pas calculés), les dragons et les ordres navals directs ne sont pas déplacés (ils donnent un ticket « dragon » ou « navire »).
+// Exception : le suivi peut conduire automatiquement un navire porteur vers un quai explicitement visé par « débarquer ».
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -152,21 +153,45 @@ export const ASYNCHRONES = new Set(['personne', 'declenchement', 'porte', 'bomba
 export const OUVERTURE = { delai_min: 5, debit_par_min: 100, attente_min: 10, rayon_ennemi_m: 300 };
 // dejaVu : (ticket) → vrai si cette question a déjà été posée dans le tour (outils/horloge-boucle.mjs, etat.vus) ; sert à
 //          ne pas reposer l'approche d'un dragon posé à la reprise.
-export function avancer({ verite, carte, types, ordres = [], horizon = 60, moment = null, tour = undefined, defautLibres = false, dejaVu = null }) {
+export function avancer({ verite, carte, types, ordres = [], horizon = 60, moment = null, tour = undefined, defautLibres = false, dejaVu = null, volsTraces = [] }) {
   const voisinDe = (a, b) => a === b || carte.liens.some((l) => (l.de === a && l.vers === b) || (l.de === b && l.vers === a));
+  const planVue = lirePlanChateau();
+  const posteDeGenre = (p, genres) => (p.postes || []).some((x) => genres.includes(planVue?.lieux?.find((l) => l.id === x.lieu)?.genre));
+  const enceinteClose = (s) => ENCEINTES.includes(s);
+  const horsLesMurs = (p) => posteDeGenre(p, ['dehors']) || (enceinteClose(p.secteur) && !(p.postes || []).length && p.camp === (verite.assaillant || 'noirs') && familleDe(types, p.type) === 'troupes');
+  const surLeMur = (p) => {
+    const contour = carte.secteurs?.find((s) => s.id === p.secteur)?.contour;
+    let auBord = false;
+    if (contour?.length > 1 && /rempart|courtine|batterie|barricade/.test(p.posture || '') && Number.isFinite(p.x) && Number.isFinite(p.y)) {
+      let d = Infinity;
+      for (let i = 0, j = contour.length - 1; i < contour.length; j = i++) {
+        const [ax, ay] = contour[j], [bx, by] = contour[i], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+        const t = l2 ? Math.max(0, Math.min(1, ((p.x - ax) * dx + (p.y - ay) * dy) / l2)) : 0;
+        d = Math.min(d, Math.hypot(p.x - ax - t * dx, p.y - ay - t * dy));
+      }
+      auBord = d <= (REMPARTS.enceinte_mur_m ?? 60);
+    }
+    return auBord || (enceinteClose(p.secteur) && posteDeGenre(p, ['mur', 'tour']));
+  };
+  // Même barrière de regard que vues.mjs : la proximité seule ne traverse pas l'enceinte close.
+  const murEntre = (a, b) => a.secteur !== b.secteur
+    && ((enceinteClose(b.secteur) && !surLeMur(b) && !horsLesMurs(b)) || (enceinteClose(a.secteur) && !surLeMur(a) && !horsLesMurs(a)));
   const vivants = verite.pions.filter((p) => p.secteur && p.camp && !HORS_JEU.includes(p.etat)
     && (p.effectif || p.nefs || p.taille || ['dragons', 'personnes'].includes(familleDe(types, p.type))));
   const parId = Object.fromEntries(vivants.map((p) => [p.id, p]));
   const ou = Object.fromEntries(vivants.map((p) => [p.id, p.secteur]));          // où est chaque pion à l'instant simulé
   const presents = (s, saufCamp) => vivants.filter((p) => ou[p.id] === s && p.camp !== saufCamp);
   const treve = treveEnCours(verite, moment);
+  const dragonsTraces = new Set(volsTraces);
   const evenements = [], tickets = [], faces = [], refus = [];      // refus : les ordres impossibles, que le moteur refuse seul
   const noter = (minute, quoi, pion, secteur) => { const ev = { minute: Math.round(minute), quoi, pion, secteur }; evenements.push(ev); return ev; };
   function ticket(minute, type, par, secteurs, pions, motif, plus = {}) {
     minute = Math.max(0, Math.round(minute));
     // deux questions de même nature au même endroit et à la même minute n'en font qu'une : pas deux tickets sur les mêmes troupes
     const meme = tickets.find((t) => t.type === type && t.par === par && Math.abs(t.minute - minute) <= 1 && t.secteurs.some((s) => secteurs.includes(s))
-      && (type !== 'tir' || t.tireur === plus.tireur) && (type !== 'dragon' || t.dragon === plus.dragon) && (type !== 'bombarde' || t.engin === plus.engin) && (type !== 'porte' || t.moyen === plus.moyen) && (type !== 'decrochage' || t.pion === plus.pion) && (type !== 'interpretation' || t.pions[0] === pions[0]) && !!t.clause === !!plus.clause);
+      && (type !== 'tir' || t.tireur === plus.tireur) && (!['dragon', 'reconnaissance-dragon'].includes(type) || t.dragon === plus.dragon) && (type !== 'bombarde' || t.engin === plus.engin)
+      && (type !== 'porte' || ['moyen', 'porte', 'porte_etat', 'portes_candidats', 'portes_etats', 'menace_locale', 'en_vue', 'ordre'].every((k) => JSON.stringify(t[k] ?? null) === JSON.stringify(plus[k] ?? null)))
+      && (type !== 'decrochage' || t.pion === plus.pion) && (type !== 'interpretation' || t.pions[0] === pions[0]) && !!t.clause === !!plus.clause);
     if (meme) {
       for (const id of pions) if (!meme.pions.includes(id)) meme.pions.push(id);
       for (const s of secteurs) if (!meme.secteurs.includes(s)) meme.secteurs.push(s);
@@ -177,6 +202,9 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
     // Une question ASYNCHRONE ne retient que ses propres pions : le reste de la carte avance sans attendre la réponse, et
     // sans réponse à l'échéance la règle par défaut du ticket s'applique (outils/horloge-tickets.mjs).
     const t = { minute, type, par, secteurs: [...secteurs], pions: [...new Set(pions)], motifs: [motif], ...(par === 'arbitre' && ASYNCHRONES.has(type) ? { asynchrone: true } : {}), ...plus };
+    // Une porte déjà arbitrée ne redemande rien si l'ordre, la porte et la menace n'ont pas changé.
+    // La clé de cleTicket porte ces trois conditions ; une reconnaissance ou un assaut nouveau la renouvelle.
+    if (type === 'porte' && par === 'arbitre' && dejaVu?.(t)) return t;
     tickets.push(t);
     return t;
   }
@@ -192,9 +220,15 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
   // (outils/executer.mjs laisse ce cas à l'arbitre : « plusieurs ordres pour ce pion ».)
   // clausesDe : ce que les ordres de la troupe disent de faire « si… » (condition, arrêt) — celles de sa bataille comprises.
   const suivi = new Map(), clausesDe = {}, doubles = new Set();
+  const directsParPion = new Map();
   for (const x of ordres) {
     if (!x?.o || x.o.message?.mission || estReorg(x.o)) continue;
     const collectif = !!(x.o.bataille && !x.o.reorganisation);
+    if (!x.ancien && x.o.unite?.id) {
+      const directs = directsParPion.get(x.o.unite.id) || [];
+      directs.push(x.o);
+      directsParPion.set(x.o.unite.id, directs);
+    }
     for (const id of idsDe(x.o)) {
       if (x.ancien && suivi.has(id)) continue;                // un ordre neuf efface celui d'une heure passée, clauses comprises
       const texte = [x.o.condition, x.o.arret].filter((t) => String(t || '').trim()).join(' — ');
@@ -205,7 +239,30 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
       if (!deja || !(collectif && !deja.collectif)) suivi.set(id, { x, collectif });
     }
   }
-  for (const id of doubles) if (parId[id]) noter(0, 'deux ordres ce tour : elle suit ' + (suivi.get(id).collectif ? 'le dernier reçu' : 'celui qui la nomme, plutôt que celui de sa bataille'), id, parId[id].secteur);
+  // Plusieurs ordres directs peuvent décrire une séquence voulue (reconnaître, puis capturer) ou se contredire.
+  // Ne la réduis pas silencieusement au dernier : expose ensemble horaires, buts et conditions à l'arbitre.
+  // La sélection existante garde sa priorité : un ordre direct l'emporte toujours sur un ordre de bataille collectif.
+  for (const [id, liste] of directsParPion) {
+    const p = parId[id];
+    if (!p || liste.length < 2) continue;
+    const details = liste.map((o, i) => ({
+      rang: i + 1,
+      horaire: o.quand || 'immédiatement',
+      but: o.but || o.lieu?.texte || o.lieu?.repere?.nom || o.lieu?.secteur?.nom || o.lieu?.secteur?.id || null,
+      cible: o.cible?.nom || o.cible?.id || o.cible || null,
+      ordre: o.verbe?.libelle || o.verbe?.id || null,
+      condition: o.condition || null,
+      arret: o.arret || null,
+    }));
+    const secteurs = [...new Set([p.secteur, ...liste.map((o) => o.lieu?.secteur?.id).filter((s) => carte.secteurs.some((q) => q.id === s))])];
+    const motif = `${p.nom} reçoit ${liste.length} ordres directs. À l'arbitre d'établir la séquence et ses horaires, ou de constater qu'elle manque de temps : `
+      + details.map((d) => `${d.rang}) ${d.horaire} ; but ${d.but || 'non précisé'} ; cible ${d.cible || 'aucune'} ; ordre ${d.ordre || 'non précisé'} ; condition ${d.condition || 'aucune'} ; arrêt ${d.arret || 'aucun'}`).join(' | ');
+    ticket(0, 'interpretation', 'arbitre', secteurs, [id], motif, { ordres_directs: details });
+    arretes.add(id);      // seul ce pion attend l'arbitrage ; les autres ordres du tour continuent
+    noter(0, 'plusieurs ordres directs : attend le séquencement de l’arbitre', id, p.secteur);
+  }
+  const directsDoubles = new Set([...directsParPion].filter(([, liste]) => liste.length > 1).map(([id]) => id));
+  for (const id of doubles) if (parId[id] && !directsDoubles.has(id)) noter(0, 'deux ordres ce tour : elle suit ' + (suivi.get(id).collectif ? 'le dernier reçu' : 'celui qui la nomme, plutôt que celui de sa bataille'), id, parId[id].secteur);
   // Un dragon dont l'ordre dit « n'engager qu'avec X » / « que si X vole avec vous » (X, un dragon de son camp) : si aucun
   // de ces compagnons n'est mené par son propre ordre là où il chasse, il n'engage pas — pas de rencontre à calculer.
   // Rend les noms des compagnons absents, ou null (pas de telle limite, ou un compagnon sera là).
@@ -364,14 +421,22 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
         const but = Number.isFinite(o.lieu?.x) && Number.isFinite(o.lieu?.y) ? [o.lieu.x, o.lieu.y] : null;
         if ((dest && dest !== p.secteur) || (but && Math.hypot(but[0] - p.x, but[1] - p.y) > 30)) {
           const pres = (pt) => vivants.filter((q) => q.camp !== p.camp && q.camp !== 'peuple' && q.effectif > 0 && familleDe(types, q.type) === 'troupes' && Number.isFinite(q.x) && Number.isFinite(q.y))
-            .map((q) => ({ q, d: Math.hypot(q.x - pt[0], q.y - pt[1]) })).filter((x) => x.d <= 100).sort((u, w) => u.d - w.d)[0];
+            .map((q) => ({ q, d: Math.hypot(q.x - pt[0], q.y - pt[1]) }))
+            .filter((x) => x.d <= 100 && (!murEntre(x.q, p) || (p.repere_au_tour === tour && p.repere_par === x.q.camp && p.repere_de === x.q.id)))
+            .sort((u, w) => u.d - w.d)[0];
           const auDepart = pres([p.x, p.y]), aLArrivee = !auDepart && but ? pres(but) : null, vu = auDepart || aLArrivee;
           if (vu) ticket(m0, 'interpretation', 'arbitre', [p.secteur], [id, vu.q.id], `${p.nom} est ${p.cache ? 'CACHÉ' : 'une troupe DISCRÈTE'} et son ordre (« ${intention.libelle} ») le fait ${auDepart ? 'sortir de sa cache' : 'passer'} à ${Math.round(vu.d)} m de ${vu.q.nom}. Ne décide pas à la main s'il est vu : node outils/resoudre.mjs furtif --pion ${id} --contre ${vu.q.id} --pour ${auDepart ? 'sortir' : 'passer'}  (ajoute --torches ou --fouille si l'adversaire en a ou en fait ; 8+ il reste caché, raté il perd sa cache et l'adversaire a l'initiative).`, { conditionnel: false });
         }
       }
       if (fam === 'dragons') {
         const seulAvec = !intention.libre && verbe === 'chasser-dragon' ? compagnonsAbsents(o, p, dest || p.secteur) : null;
-        if (intention.libre) ticket(m0, 'interpretation', 'arbitre', [dest || p.secteur], [id, ...avecCible], `${p.nom} : « ${intention.libelle} »`, { conditionnel: false });
+        if (!intention.libre && verbe === 'reconnaitre' && !dragonsTraces.has(id)) {
+          const secteursVol = [...new Set([p.secteur, dest].filter(Boolean))];
+          arretes.add(id);
+          ticket(m0, 'reconnaissance-dragon', 'arbitre', secteursVol, [id], `${p.nom} reçoit « ${intention.libelle} », mais aucun vol n'est tracé pour ce tour. ARRÊT : avant toute observation ou tout tir, choisis et trace ses points de route avec l'altitude de chaque tronçon : approche haute, passe basse brève sur la zone à reconnaître, puis retour haut vers son point de départ. Calcule et enregistre le vol par « node outils/vol.mjs calculer --camp ${p.camp} --dragon ${id} --points \"x,y ...\" --altitudes haut,bas,haut --ecrire », puis applique-le avec « node outils/vol.mjs appliquer --dragon ${id} ». Le calcul du vol accordera alors seulement les observations, les tirs à portée et leurs conséquences. Sans route enregistrée, n'accorde ni observation ni tir.`, { dragon: id, verbe: 'reconnaitre' });
+          noter(m0, `${p.nom} attend la route de reconnaissance et ses altitudes`, id, p.secteur);
+        }
+        else if (intention.libre) ticket(m0, 'interpretation', 'arbitre', [dest || p.secteur], [id, ...avecCible], `${p.nom} : « ${intention.libelle} »`, { conditionnel: false });
         else if (seulAvec) noter(m0, `dragon : ${intention.libelle} — n'engage qu'avec ${seulAvec.join(', ')}, que son ordre ne mène pas là : pas de rencontre`, id, dest || p.secteur);
         else if (SANS_FEU.has(verbe) && !avecCible.length && !aRencontrer(p, dest || p.secteur, verbe)) noter(m0, `dragon : ${intention.libelle} — personne à rencontrer là : rien à calculer${loinDe(o)}`, id, dest || p.secteur);
         // COUVRIR, là où il y a un ennemi : aucune règle ne chiffre ce geste, et rangé en simple note il était réglé d'un « poser »,
@@ -465,7 +530,19 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
     if (!c || typeof c !== 'object') continue;
     const s = secteurDuCombat(cle, c, verite, types);
     if (!s) { ticket(0, 'bizarre', 'arbitre', [], [], `combat « ${cle} » : quartier introuvable`); continue; }
-    const att = presents(s).filter((p) => p.camp === c.attaquant && enEtat(types, p) && (!c.attaquants || c.attaquants.includes(p.id)));
+    // Au passage, l'assaillant peut être resté dans le quartier extérieur après un combat bloqué.
+    // Il ne rejoint pas le quartier défendu pour autant : on ne le reprend que si sa position est encore
+    // au débouché d'une porte qui relie ce quartier extérieur au secteur du combat.
+    const auDeboucheDuCombat = (p) => {
+      if (ou[p.id] === s) return true;
+      if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) return false;
+      return (carte.portes || []).some((porte) => porte.dedans === s && porte.dehors === ou[p.id]
+        && Number.isFinite(porte.x) && Number.isFinite(porte.y) && Math.hypot(p.x - porte.x, p.y - porte.y) <= 100);
+    };
+    const candidats = c.attaquants
+      ? c.attaquants.map((id) => parId[id]).filter(Boolean)
+      : presents(s).filter((p) => p.camp === c.attaquant);
+    const att = candidats.filter((p) => p.camp === c.attaquant && enEtat(types, p) && auDeboucheDuCombat(p));
     // l'ordre qui commande la troupe : celui de ce tour, ou celui d'un tour passé qu'elle poursuit (à elle ou à sa bataille)
     const r = repriseDuCombat({ c, tour, attaquantsSurPlace: att, ordreDe: (id) => (ordreDe[id] && !ordreDe[id].ancien ? ordreDe[id] : null), ordreSuivi: (id) => ordreDe[id] || null });
     if (r.verdict === 'a-juger') { ticket(0, 'interpretation', 'arbitre', [s], r.pions, `combat « ${cle} » : ${r.raison}`); continue; }
@@ -536,6 +613,13 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
   // une question à l'arbitre, et elle se referme d'office quand le dernier ami est passé. Jamais si l'ennemi est en vue :
   // la question va alors à l'arbitre et la porte reste fermée. `ouvertures` : porte → { de, camp, par, libre_a, jusqu, passes }.
   const porteDuLien = (lien) => (lien?.par !== 'porte' ? null : (Object.entries(verite.portes || {}).find(([, x]) => [x.dedans, x.dehors].includes(lien.de) && [x.dedans, x.dehors].includes(lien.vers)) || [null])[0]);
+  const etatPorte = (cle) => { const x = verite.portes?.[cle]; return x ? { dedans: x.dedans || null, dehors: x.dehors || null, etat: x.etat || null, muree: !!x.muree, points: Number(x.points) || 0 } : null; };
+  const etatsPortes = (cles) => Object.fromEntries([...cles].sort().map((cle) => [cle, etatPorte(cle)]));
+  const ordrePorte = (I) => JSON.stringify({ verbe: I?.verbe || null, libelle: I?.libelle || null, cible: I?.cible || null, dest: I?.dest || null, point: I?.point || null, texte: I?.texte || null, ancien: !!I?.ancien, du_tour: I?.du_tour ?? null });
+  const menaceLocalePorte = (cle, camp) => {
+    const x = verite.portes?.[cle]; if (!x) return [];
+    return vivants.filter((q) => q.camp !== camp && q.camp !== 'peuple' && enEtat(types, q) && [x.dedans, x.dehors].includes(ou[q.id] || q.secteur)).map((q) => q.id).sort();
+  };
   const ouvertures = {};
   // une porte restée ouverte aux siens à la fin du morceau d'avant (verite.portes[..].ouverte) : elle l'est encore à la minute 0
   for (const [cle, x] of Object.entries(verite.portes || {})) if (x?.etat === 'ouverte' && x.ouverte?.camp) ouvertures[cle] = { de: 0, camp: x.ouverte.camp, par: x.ouverte.par || null, libre_a: 0, jusqu: OUVERTURE.attente_min, passes: [], suite: true, alerte: false };
@@ -547,7 +631,11 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
     let cand = Object.entries(verite.portes || {}).filter(([, x]) => x && [x.dedans, x.dehors].includes(s));
     if (cand.length > 1) { const dites = cand.filter(([k, x]) => { const n = plat(x.nom || k).replace(/^(la|le|les) /, ''); return n && (I.texte || '').includes(n); }); if (dites.length) cand = dites; }
     if (!cand.length) { noter(m, 'refus : aucune porte à ouvrir dans ce quartier', id, s); refus.push({ pion: id, raison: 'aucune porte à ouvrir dans ce quartier' }); continue; }
-    if (cand.length > 1) { ticket(m, 'porte', 'arbitre', [s], [id], `${p.nom} : ${I.libelle} — plusieurs portes ici (${cand.map(([k]) => k).join(', ')}) : laquelle ouvre-t-elle ?`, { moyen: 'ouverture' }); continue; }
+    if (cand.length > 1) {
+      const portes = cand.map(([k]) => k).sort(), menace = [...new Set(portes.flatMap((k) => menaceLocalePorte(k, p.camp)))].sort();
+      ticket(m, 'porte', 'arbitre', [s], [id], `${p.nom} : ${I.libelle} — plusieurs portes ici (${portes.join(', ')}) : laquelle ouvre-t-elle ?`, { moyen: 'ouverture', portes_candidats: portes, portes_etats: etatsPortes(portes), menace_locale: menace, ordre: ordrePorte(I) });
+      continue;
+    }
     const [cle, x] = cand[0];
     if (ouvertures[cle]) { noter(m, `${cle} est déjà ouverte aux siens`, id, s); continue; }
     if (x.muree) { noter(m, `refus : ${cle} est murée, elle ne s'ouvre pas`, id, s); refus.push({ pion: id, raison: `${cle} est murée` }); continue; }
@@ -558,7 +646,7 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
     const enVue = vivants.filter((q) => q.camp !== p.camp && q.camp !== 'peuple' && enEtat(types, q)
       && ([x.dedans, x.dehors].includes(ou[q.id]) || (ici && Number.isFinite(q.x) && Number.isFinite(q.y) && Math.hypot(q.x - ici[0], q.y - ici[1]) <= OUVERTURE.rayon_ennemi_m)));
     if (enVue.length) {
-      ticket(m, 'porte', 'arbitre', [x.dedans, x.dehors], [id], `${p.nom} : ${I.libelle} — ${cle} : l'ennemi est en vue (${enVue.slice(0, 3).map((q) => q.nom).join(', ')}${enVue.length > 3 ? '…' : ''}) ; la porte reste fermée, sauf décision de l'arbitre`, { porte: cle, moyen: 'ouverture', en_vue: enVue.map((q) => q.id) });
+      ticket(m, 'porte', 'arbitre', [x.dedans, x.dehors], [id], `${p.nom} : ${I.libelle} — ${cle} : l'ennemi est en vue (${enVue.slice(0, 3).map((q) => q.nom).join(', ')}${enVue.length > 3 ? '…' : ''}) ; la porte reste fermée, sauf décision de l'arbitre`, { porte: cle, porte_etat: etatPorte(cle), moyen: 'ouverture', en_vue: enVue.map((q) => q.id), menace_locale: enVue.map((q) => q.id).sort(), ordre: ordrePorte(I) });
       continue;
     }
     ouvertures[cle] = { de: m, camp: p.camp, par: id, libre_a: m, jusqu: m + OUVERTURE.attente_min, passes: [], alerte: false };
@@ -623,7 +711,7 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
         if (!ouverte) porte = cleO;      // refermée (ou pas encore ouverte) : fermée pour lui
         else if (!ami && p.camp !== 'peuple') {      // l'ennemi la trouve ouverte : la fenêtre à saisir, à l'arbitre de dire s'il entre
           arretes.add(e.pion);
-          ticket(e.minute - 15, 'porte', 'arbitre', [e.de, e.secteur], [e.pion, ...(O.par ? [O.par] : [])], `${p.nom} devant ${cleO}, OUVERTE aux ${O.camp} depuis la minute ${O.de} : entre-t-elle avant qu'on la referme ?`, { porte: cleO, moyen: 'ouverture' });
+          ticket(e.minute - 15, 'porte', 'arbitre', [e.de, e.secteur], [e.pion, ...(O.par ? [O.par] : [])], `${p.nom} devant ${cleO}, OUVERTE aux ${O.camp} depuis la minute ${O.de} : entre-t-elle avant qu'on la referme ?`, { porte: cleO, porte_etat: etatPorte(cleO), moyen: 'ouverture', menace_locale: [e.pion].sort(), ordre: ordrePorte(I) });
           continue;
         } else {
           if (e.minute < O.libre_a) { retarder(k, O.libre_a - e.minute); k--; continue; }      // le débit : elle attend que ceux d'avant soient passés
@@ -645,7 +733,7 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
           let pan = null;
           if (I.verbe === 'assaillir-rempart' && !I.libre && I.point && (p.equipements || []).includes('échelles')) { try { const q = piedDuMur(I.point[0], I.point[1]); if (q && q.ecart <= 150) pan = q; } catch { pan = null; } }
           if (pan) ticket(Math.max(0, e.minute - 15), 'escalade', 'arbitre', [e.de, e.secteur], [e.pion], `${p.nom} : ${I.libelle} à (${pan.mur[0]}, ${pan.mur[1]}), un pan de mur hors des portes — elle n'a PAS à passer ${porte} : elle longe le mur par l'extérieur. Joue : node outils/resoudre.mjs escalade --pion ${e.pion} --x ${pan.mur[0]} --y ${pan.mur[1]} (la commande compte la marche, les échelles, et dit si le pan est tenu)`, { pan: pan.mur });
-          else ticket(e.minute - 15, 'porte', I.verbe === 'assaillir-porte' ? 'moteur' : 'arbitre', [e.de, e.secteur], [e.pion], `${p.nom} devant ${porte}, fermée`);
+          else ticket(e.minute - 15, 'porte', I.verbe === 'assaillir-porte' ? 'moteur' : 'arbitre', [e.de, e.secteur], [e.pion], `${p.nom} devant ${porte}, fermée`, { porte, porte_etat: etatPorte(porte), menace_locale: menaceLocalePorte(porte, p.camp), ordre: ordrePorte(I) });
         }
         continue;
       }

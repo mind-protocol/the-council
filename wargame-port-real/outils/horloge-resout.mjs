@@ -66,7 +66,15 @@ const CHEF = /^un chef nommé/;
 const horsOrd = (verite, types, attaquants, defenseurs) => horsOrdinaire({ verite, types, attaquants, defenseurs }).filter((x) => !CHEF.test(x));
 const chefDevant = (verite, ids) => ids.some((id) => verite.pions.find((p) => p.id === id)?.chef_a_l_avant === true);
 
-export const cleTicket = (t) => `${t.par}|${t.type}|${t.pions?.[0] || ''}|${t.secteurs?.[0] || ''}|${t.verbe || ''}`;       // sans la minute : la même question, reposée plus tard, est la même
+export const cleTicket = (t) => {
+  const base = `${t.par}|${t.type}|${t.pions?.[0] || ''}|${t.secteurs?.[0] || ''}|${t.verbe || ''}`; // sans la minute
+  if (t.type !== 'porte') return base;
+  // Une porte déjà arbitrée reste mémorisée tant que l'ordre, l'ouvrage et la menace locale sont identiques.
+  // Les ensembles sont triés : leur ordre de découverte dans la carte ne change pas la décision mémorisée.
+  const menace = [...new Set([...(t.menace_locale || []), ...(t.en_vue || [])])].sort();
+  const portes = [...new Set([...(t.portes_candidats || []), ...(t.porte ? [t.porte] : [])])].sort();
+  return `${base}|${t.moyen || ''}|${JSON.stringify(portes)}|${JSON.stringify(t.porte_etat || null)}|${JSON.stringify(t.portes_etats || null)}|${JSON.stringify(t.ordre || null)}|${JSON.stringify(menace)}`;
+};
 export function arret(r, horizon, { verite = null, types = null, vus = null } = {}) {
   const dans = (r.tickets || []).filter((t) => t.minute <= horizon).sort((a, b) => a.minute - b.minute || (a.par === 'arbitre' ? -1 : 1));
   for (const t of dans) {
@@ -154,6 +162,7 @@ export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansAr
     if (!att.length || !def.length) return;
     const hors = horsOrd(verite, types, att, def);
     if (hors.length) { journal.push({ minute: t.minute, type: 'combat', secteur: t.secteurs[0], laisse: 'hors de l\'ordinaire', raisons: hors }); return; }   // seulement avec sansArret
+    for (const id of [...att, ...def]) pion(id).combat_au_tour = tour;      // la trace d'une mêlée de l'horloge : une foule qui s'est battue ne s'épuise pas à l'aube (outils/peuple.mjs, emeutes)
     const s = t.secteurs[0], de = la(att[0]);
     const lien = de && de !== s ? voisins(carte, de).find((l) => l.autre === s) || null : null;
     const entrees = entreesParDefaut({ verite, carte, types, attaquants: att, defenseurs: def, secteur: s, lien, verbe: t.verbe || null, recents });
@@ -200,7 +209,8 @@ export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansAr
     const S = verite.secteurs?.[s];
     if (S && ['ruelle', 'rue', 'artere'].includes(c.passage) && carte.secteurs.find((x) => x.id === s)?.dedans) {
       if (domineQuartier(verite, s) === camp) J.colere = 'inchangée : l\'assaillant domine le quartier, il en chasse un reste';      // outils/vivres.mjs, domine
-      else { colere(S, 1, camp); S.contre = camp; }
+      // une foule qui attaque (camp « peuple ») : la colère monte contre ceux qui l'ont reçue, jamais contre le peuple (livret, depuis le tour 48)
+      else { const contre = camp === 'peuple' ? pion(def[0]).camp : camp; colere(S, 1, contre); if (contre !== camp) J.colere = `combat lancé par une foule : +1 contre les ${contre}`; }
     }
     // SACRILÈGE : un combat dans l'enclos du vieux septuaire (outils/septuaire.mjs) — une fois par combat
     try {

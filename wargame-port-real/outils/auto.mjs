@@ -1,6 +1,6 @@
 // Ce que le moteur applique de lui-même, sans attendre que l'arbitre y pense (réglage du 6 décembre) :
 //   - l'horloge de la partie (jour, heure), avancée par fin-de-tour ;
-//   - les comptes d'aube : l'ost du roi, les vivres de l'assaillant, la colère des secteurs occupés,
+//   - le jet horaire d'arrivée de l'ost du roi ; les comptes d'aube : vivres, colère des secteurs occupés,
 //     le moral de la garnison enfermée et sommée (livret, chapitres 3 et 14 bis) ;
 //   - le tir des scorpions AVANT l'action basse d'un dragon (chapitre 9).
 // L'arbitre garde la main : chaque automatisme a son drapeau pour le couper, avec la raison, notée au journal des calculs.
@@ -22,13 +22,15 @@ export function momentDe(h) {
   if (h.heure <= HEURES_DE_JOUR) return `${jour}, ${ORD_F[h.heure - 1]} heure du jour`;
   return `${jour}, la nuit — ${ORD_F[h.heure - HEURES_DE_JOUR - 1]} heure de la nuit`;
 }
-// Avance l'horloge de n heures. Rend les moments franchis : { quoi: 'aube' | 'soir', jour }.
+// Avance l'horloge de n heures. Rend chaque heure franchie, avec les marqueurs d'aube et de soir.
 export function avancer(h, n) {
   const franchis = [];
   for (let i = 0; i < n; i++) {
     h.heure += 1;
-    if (h.heure > HEURES_PAR_JOUR) { h.heure = 1; h.jour += 1; franchis.push({ quoi: 'aube', jour: h.jour }); }
-    else if (h.heure === HEURES_DE_JOUR + 1) franchis.push({ quoi: 'soir', jour: h.jour });
+    let quoi = 'heure';
+    if (h.heure > HEURES_PAR_JOUR) { h.heure = 1; h.jour += 1; quoi = 'aube'; }
+    else if (h.heure === HEURES_DE_JOUR + 1) quoi = 'soir';
+    franchis.push({ quoi, jour: h.jour, heure: h.heure });
   }
   return franchis;
 }
@@ -38,29 +40,40 @@ const vivant = (p) => p.effectif > 0 && !['rendu', 'en déroute', 'détruite'].i
 
 // ------------------------------------------------------------------ l'ost du roi (chapitre 3)
 // Les demi-journées se comptent depuis l'aube du premier jour : matin du jour J = 2 × (J − 1), soir = + 1.
+// Composition de la pointe montée : trois unités de 300 lances et 120 éclaireurs.
+// Le fichier JSON sert aussi à l'entrée sur la carte avec outils/resoudre.mjs.
 export function ost(j, moment) {
   const o = j.verite.tirages?.ost;
   if (!o || o.arrivee_au_jour) return;
   const arrivee = 2 * (o.jour_avant_garde - 1) + (o.demi_journee === 'soir' ? 1 : 0) + (o.retards_demi_journees || 0);
-  const maintenant = 2 * (moment.jour - 1) + (moment.quoi === 'soir' ? 1 : 0);
-  const reste = arrivee - maintenant;      // en demi-journées
-  if (reste <= 0) {
-    o.arrivee_au_jour = moment.jour; o.arrivee_moment = moment.quoi;
-    changer(j, `L'OST DU ROI ARRIVE : l'avant-garde à cheval est devant la ville (${moment.quoi === 'soir' ? 'au soir' : "à l'aube"} du jour ${moment.jour})`);
-    ensuite(j, `l'ost du roi entre sur la carte PAR UN BORD, celui de la route d'où elle vient, aux ordres des Verts : fais-la entrer avec « node outils/resoudre.mjs entrer --bord <quartier de bord> --camp verts --lot […] » (l'outil pose ses pions sur le bord même ; jamais devant une porte ni dans la ville), et dis-le aux DEUX camps. Sa marche vers la ville se fait ensuite par ses ordres. La partie continue.`);
+  const premiereHeure = (o.jour_avant_garde - 1) * 24 + (o.demi_journee === 'soir' ? 14 : 0) + (o.retards_demi_journees || 0) * 12;
+  const maintenantHeure = (moment.jour - 1) * 24 + ((moment.heure || (moment.quoi === 'soir' ? 15 : 1)) - 1);
+  if (maintenantHeure >= premiereHeure) {
+    const jetArrivee = jet(j, '1d6', 0, `arrivée de l'avant-garde verte à l'heure ${moment.heure || '?'} : arrivée sur 5+`);
+    if (jetArrivee.total >= 5) {
+      o.arrivee_au_jour = moment.jour;
+      o.arrivee_moment = moment.quoi === 'soir' ? 'soir' : 'aube';
+      o.arrivee_heure = moment.heure || (moment.quoi === 'soir' ? 15 : 1);
+      changer(j, `L'OST DU ROI ARRIVE : l'avant-garde à cheval est devant la ville (${moment.quoi === 'soir' ? 'au soir' : "le jour"} ${moment.jour}, heure ${o.arrivee_heure}; jet ${jetArrivee.total}/6)`);
+      ensuite(j, `l'ost du roi entre sur la carte PAR UN BORD, celui de la route d'où elle vient : exécute « node outils/resoudre.mjs entrer --bord <quartier de bord> --camp verts --lot donnees/lot-avant-garde-royale.json ». L'outil pose les trois unités de 300 lances et leurs 120 éclaireurs au bord, jamais devant une porte ni dans la ville. Forme ensuite « Avant-garde royale » avec « node outils/batailles.mjs former verts avant-garde-ost --nom "Avant-garde royale" --siege otto --chef v-ost-lances-1 --chef-nom "Lord Ormund Hightower" --membres v-ost-lances-1,v-ost-lances-2,v-ost-lances-3,v-ost-eclaireurs », puis affecte Ormund Hightower à cette bataille dans etat/commandants.json. Dis l'arrivée aux DEUX camps ; sa marche vers la ville se fait ensuite par ses ordres. La partie continue.`);
+      return;
+    }
+    if (moment.quoi === 'aube' || moment.quoi === 'soir') dire(j, `  ost du roi — l'avant-garde n'est pas encore arrivée ; la marche continue et un nouveau jet sera fait à l'heure suivante`);
     return;
   }
-  // LA VEILLE AU SOIR : quand l'avant-garde sera là à l'aube, ses feux se voient des murs
+  const maintenant = 2 * (moment.jour - 1) + (moment.quoi === 'soir' ? 1 : 0);
+  const reste = arrivee - maintenant;      // en demi-journées
+  // La veille de la première heure d'arrivée possible : ses feux se voient, sans certitude sur l'heure.
   if (moment.quoi === 'soir' && reste === 1) {
-    dire(j, `  ost du roi — À DIRE AUX DEUX CAMPS ce soir : « on voit les feux de l'avant-garde du roi ; elle sera devant la ville à l'aube »`);
-    ensuite(j, `écris la nouvelle de l'ost dans les DEUX comptes rendus : ses feux sont en vue, l'avant-garde sera devant la ville à l'aube.`);
+    dire(j, `  ost du roi — À DIRE AUX DEUX CAMPS ce soir : « on voit les feux de l'avant-garde du roi ; elle peut atteindre la ville dès l'aube, mais son arrivée n'est pas certaine »`);
+    ensuite(j, `écris la nouvelle de l'ost dans les DEUX comptes rendus : ses feux sont en vue ; l'avant-garde peut atteindre la ville dès l'aube, mais son arrivée n'est pas certaine.`);
     return;
   }
   if (moment.quoi !== 'aube') return;      // les autres nouvelles ne viennent qu'à l'aube
   // L'ANNONCE SE PRÉCISE à mesure que l'ost approche : vague de loin, sûre de près
-  if (reste === 1) {                       // elle arrive ce soir : ses coureurs sont en vue
-    dire(j, `  ost du roi — À DIRE AUX DEUX CAMPS ce matin : « les coureurs de l'avant-garde du roi sont en vue ; elle sera devant la ville ce soir »`);
-    ensuite(j, `écris la nouvelle de l'ost dans les DEUX comptes rendus : ses coureurs sont en vue, l'avant-garde sera devant la ville ce soir.`);
+  if (reste === 1) {                       // premier essai ce soir : ses coureurs sont en vue
+    dire(j, `  ost du roi — À DIRE AUX DEUX CAMPS ce matin : « les coureurs de l'avant-garde du roi sont en vue ; elle est attendue devant la ville ce soir, sans certitude sur l'heure »`);
+    ensuite(j, `écris la nouvelle de l'ost dans les DEUX comptes rendus : ses coureurs sont en vue ; l'avant-garde est attendue devant la ville ce soir, sans certitude sur l'heure.`);
     return;
   }
   if (reste >= 6) {                        // à trois jours ou plus : une rumeur, à un jour près
@@ -151,7 +164,7 @@ export function comptesDuMoment(j, moment) {
   colere(j, moment.jour, assaillant);
   // l'émeute (chapitre 12 ; outils/peuple.mjs) : les foules qui retombent, puis celles qui se lèvent dans un quartier à colère 6
   const RP = reglagesPeuple();
-  if (RP.emeute_auto) emeutes(j.verite, { tour: j.tour, jour: moment.jour, secteur: (id) => secteurCarte(j, id), voisins: (id) => (j.carte?.liens || []).filter((l) => l.de === id || l.vers === id).map((l) => (l.de === id ? l.vers : l.de)), types: j.types, RP, sortie: { dire: (t) => dire(j, t), changer: (t) => changer(j, t), ensuite: (t) => ensuite(j, t) } });
+  if (RP.emeute_auto) emeutes(j.verite, { aube: true, tour: j.tour, jour: moment.jour, secteur: (id) => secteurCarte(j, id), voisins: (id) => (j.carte?.liens || []).filter((l) => l.de === id || l.vers === id).map((l) => (l.de === id ? l.vers : l.de)), types: j.types, RP, sortie: { dire: (t) => dire(j, t), changer: (t) => changer(j, t), ensuite: (t) => ensuite(j, t) } });
   garnison(j, moment.jour, assaillant);
 }
 

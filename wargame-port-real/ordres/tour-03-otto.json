@@ -3,13 +3,13 @@
   "partie": "prise-de-port-real",
   "echelle": "ville",
   "tour": 3,
-  "phase": "assaut",
-  "moment": "Deuxième jour, l'aube — première heure du jour — une heure",
+  "phase": "approche",
+  "moment": "Deuxième jour, l'aube — première heure du jour",
   "joueur": "otto",
   "joueur_nom": "Ser Otto Hightower",
   "camp": "verts",
   "rendu_par": "ia",
-  "rendu_le": "2026-12-08T22:34:17.872Z",
+  "rendu_le": "2026-12-10T20:19:25.102Z",
   "avertissements": [],
   "signaux": [],
   "plis": [],
@@ -17,27 +17,27 @@
     {
       "rang": 1,
       "unite": {
-        "id": "dj-garde",
+        "id": "donjon-garde",
         "nom": "Garde de maison (1)",
         "type": "garde-de-maison",
         "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 3379,
-          "y": 1230,
+          "x": 3679,
+          "y": 1469,
           "dans_les_murs": true,
           "secteur": {
             "id": "donjon-rouge",
             "nom": "Le Donjon Rouge"
           },
           "repere": {
-            "nom": "La place des Officiers",
-            "id": "place-officiers",
-            "distance_m": 38,
-            "distance_texte": "40 m",
-            "direction": null
+            "nom": "Le carrefour des Cuisines",
+            "id": "carrefour-cuisines",
+            "distance_m": 219,
+            "distance_texte": "200 m",
+            "direction": "au sud-est"
           },
-          "texte": "Le Donjon Rouge — La place des Officiers"
+          "texte": "Le Donjon Rouge — 200 m au sud-est de : Le carrefour des Cuisines"
         }
       },
       "verbe": {
@@ -46,77 +46,62 @@
         "libre": true,
         "lourd": false
       },
-      "lieu": {
-        "x": 3523,
-        "y": 1067,
-        "dans_les_murs": true,
-        "secteur": {
-          "id": "marche-poissons",
-          "nom": "Le marché aux poissons"
-        },
-        "repere": {
-          "nom": "Le marché aux poissons",
-          "distance_m": 180,
-          "distance_texte": "200 m",
-          "direction": "au nord"
-        },
-        "texte": "Le marché aux poissons — 200 m au nord de : Le marché aux poissons"
-      },
+      "lieu": null,
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "L'ennemi a débarqué au port, sous la courtine sud : environ 2 300 hommes (hommes d'armes, marins, 200 arbalétriers, garde jurée, 100 sapeurs), à sept cents pas. Il connaît le boyau que vous avez muré : c'est par là qu'il comptait entrer. Tenez le Donjon Rouge pour le roi et les enfants. Garnissez la Courtine sud et la Tour du sud-est de tireurs, la batterie (2) sur la Courtine sud tire sur les sapeurs et les navires à portée. Laissez cinquante maçons dans Ses caves au mur de l'Escalier du boyau, avec des gardes, nuit et jour : qui frappe à ce mur est l'ennemi. Les autres maçons dressent maintenant la barricade derrière la Voûte de la barbacane. La Garde Royale reste à Maegor.",
-      "condition": "Si l'on entend creuser ou frapper derrière le mur du boyau : tout le poste des caves en armes, prévenez-moi, ne descendez pas au-devant. Si l'ennemi dresse des échelles sous la Courtine sud : tireurs d'abord sur les porteurs d'échelles, puis la Garde de maison au parapet. Si un dragon vient sur le château : tous à couvert sous la pierre, les batteries tirent.",
+      "but": "Escorte à Maegor, train aux Cours et batterie à la Tour du sud-est sont confirmés : les conserver. Corriger maintenant les postes encore sans présence constatée. Dès la première heure, faire rejoindre réellement Ses caves (3456,1293) par Escalier des caves (3492,1320), inspecter puis garder ; fermer les issues extérieures reconnues après vérification des amis. Faire occuper réellement Mur du nord (3530,1391), Courtine sud (3523,1067) et Voûte de la barbacane (3734,1241), en conservant Poterne de l'ouest, Herse et une réserve disponible aux Cours. Les coordonnées actuelles et les anciens noms de postes divergent : vérifier sur place plutôt que répéter les étiquettes. Larys reçoit rendez-vous aux caves.",
+      "condition": "Si chemin fermé, faire reconnaître le verrou du côté intérieur et rendre compte de l'obstacle exact ; ne pas certifier un lieu visité sans y entrer. Si assaut, couvrir les relèves puis tenir les accès, contre-attaque locale sans poursuite. Deuxième heure et suivantes : achever les corrections sûres, inspection et fermeture des dessous ; si impossible, poster une garde devant l'accès et signaler. Feu : les seaux interviennent sous protection.",
       "suite": null,
-      "arret": "Aucune sortie du château, aucune porte ouverte sans ordre de ma bouche. Ne dégarnissez jamais le mur du boyau ni le Pont-levis de Maegor, même sur une fausse alerte.",
+      "arret": "Ne jamais retirer la garde du roi. Pas de sortie au port, ni d'ouverture extérieure pour inspecter. Vous choisissez la répartition des hommes ; aucune marche de toute la garnison vers un seul lieu. Garder les escaliers et accès pendant chaque relève. Conserver six traits au moins pour le ciel et les trains sous protection.",
       "roles": "",
       "message": {
-        "mission": "L'ennemi a débarqué au port, sous la courtine sud : environ 2 300 hommes (hommes d'armes, marins, 200 arbalétriers, garde jurée, 100 sapeurs), à sept cents pas. Il connaît le boyau que vous avez muré : c'est par là qu'il comptait entrer. Tenez le Donjon Rouge pour le roi et les enfants. Garnissez la Courtine sud et la Tour du sud-est de tireurs, la batterie (2) sur la Courtine sud tire sur les sapeurs et les navires à portée. Laissez cinquante maçons dans Ses caves au mur de l'Escalier du boyau, avec des gardes, nuit et jour : qui frappe à ce mur est l'ennemi. Les autres maçons dressent maintenant la barricade derrière la Voûte de la barbacane. La Garde Royale reste à Maegor.",
-        "limite": "Aucune sortie du château, aucune porte ouverte sans ordre de ma bouche. Ne dégarnissez jamais le mur du boyau ni le Pont-levis de Maegor, même sur une fausse alerte.",
-        "imprevu": "Si l'on entend creuser ou frapper derrière le mur du boyau : tout le poste des caves en armes, prévenez-moi, ne descendez pas au-devant. Si l'ennemi dresse des échelles sous la Courtine sud : tireurs d'abord sur les porteurs d'échelles, puis la Garde de maison au parapet. Si un dragon vient sur le château : tous à couvert sous la pierre, les batteries tirent.",
-        "compte_rendu": "Ce que vous voyez du port à chaque heure : où vont leurs troupes, si les sapeurs bougent et vers quelle porte. Quand la barricade de la Voûte est faite."
+        "mission": "Escorte à Maegor, train aux Cours et batterie à la Tour du sud-est sont confirmés : les conserver. Corriger maintenant les postes encore sans présence constatée. Dès la première heure, faire rejoindre réellement Ses caves (3456,1293) par Escalier des caves (3492,1320), inspecter puis garder ; fermer les issues extérieures reconnues après vérification des amis. Faire occuper réellement Mur du nord (3530,1391), Courtine sud (3523,1067) et Voûte de la barbacane (3734,1241), en conservant Poterne de l'ouest, Herse et une réserve disponible aux Cours. Les coordonnées actuelles et les anciens noms de postes divergent : vérifier sur place plutôt que répéter les étiquettes. Larys reçoit rendez-vous aux caves.",
+        "limite": "Ne jamais retirer la garde du roi. Pas de sortie au port, ni d'ouverture extérieure pour inspecter. Vous choisissez la répartition des hommes ; aucune marche de toute la garnison vers un seul lieu. Garder les escaliers et accès pendant chaque relève. Conserver six traits au moins pour le ciel et les trains sous protection.",
+        "imprevu": "Si chemin fermé, faire reconnaître le verrou du côté intérieur et rendre compte de l'obstacle exact ; ne pas certifier un lieu visité sans y entrer. Si assaut, couvrir les relèves puis tenir les accès, contre-attaque locale sans poursuite. Deuxième heure et suivantes : achever les corrections sûres, inspection et fermeture des dessous ; si impossible, poster une garde devant l'accès et signaler. Feu : les seaux interviennent sous protection.",
+        "compte_rendu": "Après deux heures puis avant la fin : coordonnées et effectif réellement présents à chaque poste corrigé, résultat des caves, verrous condamnés, réserve disponible. Confirmer ce qui empêche un mouvement plutôt qu'annoncer toute la mission accomplie."
       },
       "bataille": {
-        "id": "otto-la-garnison-du-donjon-rouge",
-        "nom": "La garnison du Donjon Rouge",
+        "id": "otto-le-donjon-et-sa-reserve",
+        "nom": "Le Donjon et sa réserve",
         "chef": "le capitaine des Garde de maison",
         "membres": [
           {
-            "id": "dj-garde",
+            "id": "donjon-garde",
             "nom": "Garde de maison (1)"
           },
           {
-            "id": "dj-jures-1",
-            "nom": "Garde jurée (1)"
+            "id": "donjon-jures",
+            "nom": "Garde jurée"
           },
           {
-            "id": "dj-jures-2",
-            "nom": "Garde jurée (2)"
-          },
-          {
-            "id": "dj-garde-royale",
+            "id": "escorte-royale",
             "nom": "Garde Royale et escorte"
           },
           {
-            "id": "dj-arbaletriers",
+            "id": "donjon-arbaletes",
             "nom": "Arbalétriers (1)"
           },
           {
-            "id": "dj-scorpions-1",
+            "id": "donjon-scorpions",
             "nom": "Batterie de scorpions (1)"
           },
           {
-            "id": "dj-scorpions-2",
-            "nom": "Batterie de scorpions (2)"
+            "id": "donjon-macons",
+            "nom": "Maçons et charpentiers (1)"
           },
           {
-            "id": "dj-seaux",
+            "id": "donjon-seaux",
             "nom": "Compagnie du guet et des seaux"
           },
           {
-            "id": "dj-macons",
-            "nom": "Maçons et charpentiers (1)"
+            "id": "donjon-train",
+            "nom": "Train de bagages (1)"
+          },
+          {
+            "id": "reserve-cuirassee",
+            "nom": "Hommes d'armes"
           }
         ],
         "detachees": []
@@ -128,27 +113,26 @@
     {
       "rang": 2,
       "unite": {
-        "id": "gad-arbaletriers",
-        "nom": "Arbalétriers (3)",
-        "type": "arbaletriers",
+        "id": "dragons-piques",
+        "nom": "Piquiers (2)",
+        "type": "piquiers",
         "categorie": "colonne",
         "commandant": "",
         "position": {
-          "x": 3200,
-          "y": 600,
+          "x": 3258,
+          "y": 3000,
           "dans_les_murs": true,
           "secteur": {
-            "id": "porte-gadoue",
-            "nom": "La porte de la Gadoue"
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
           },
           "repere": {
-            "nom": "La place des Entrepôts",
-            "id": "place-entrepots",
-            "distance_m": 162,
-            "distance_texte": "150 m",
-            "direction": "au sud-ouest"
+            "nom": "La porte des Dragons",
+            "distance_m": 115,
+            "distance_texte": "100 m",
+            "direction": "à l'est"
           },
-          "texte": "La porte de la Gadoue — 150 m au sud-ouest de : La place des Entrepôts"
+          "texte": "La porte des Dragons — 100 m à l'est de : La porte des Dragons"
         }
       },
       "verbe": {
@@ -157,53 +141,49 @@
         "libre": true,
         "lourd": false
       },
-      "lieu": {
-        "x": 3384,
-        "y": 612,
-        "dans_les_murs": false,
-        "secteur": {
-          "id": "porte-gadoue",
-          "nom": "La porte de la Gadoue"
-        },
-        "repere": {
-          "nom": "La porte de la Gadoue",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
-        },
-        "texte": "La porte de la Gadoue — La porte de la Gadoue"
-      },
+      "lieu": null,
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "Une armée a débarqué au port, droit devant votre mur : environ 2 300 hommes et 100 sapeurs, avec galères et chalands à quai. Votre porte est murée : ils ne passeront qu'en la sapant ou par échelles. Tenez le mur de la Gadoue sur le rempart même. Vos carreaux d'abord sur les sapeurs et sur qui porte échelles ou mantelets : chaque heure de sape que vous leur coûtez compte. Oui, ramenez votre batterie (5) du marché aux chevaux sur une tour du mur de la Gadoue, d'où elle tire sur les sapeurs, les navires à portée et tout dragon. Des hommes d'armes de la réserve viennent derrière vous, vers le coin des Fours.",
-      "condition": "Si les sapeurs se mettent à la porte : tout votre tir sur eux, chaque heure, et faites-le-moi savoir aussitôt. Si des échelles se dressent ailleurs sur le mur : tirez sur les porteurs, les hommes d'armes de la réserve montent vous appuyer. Si l'ennemi marche le long du fleuve vers la porte du Roi ou le quai sous le château : prévenez-moi et prévenez la porte du Roi.",
+      "but": "Le rapport de contact au nord justifie de garder la défense principale aux Dragons. Corriger le recul des arbalétriers signalés à (3151,2798) : les remettre sur la courtine même, et non dans la rue arrière, pour battre le pied du mur avec le reste de la défense. Retirer les septons du poste combattant et leur faire prêcher dans le quartier habité à couvert, hors combat. Achever une barricade arrière sans attendre une réparation inutile de porte intacte. La Fosse ne doit plus dépendre d'une attente indéfinie : si aucun assaut ni travail ennemi n'est visible devant votre porte durant la première heure après réception, envoyer une petite garde reconnaître ses deux portes et rester les surveiller.",
+      "condition": "Si attaque ou sape constatée, suspendre départ vers Fosse et prêche exposé, défendre les travailleurs ennemis retrouvés par le tir selon portée et visibilité locales. Votre ancien contact à217m ne garantit pas la cible actuelle. Si route intérieure de la Fosse barrée, arrêter avant contact et rapporter. Deuxième heure et suivantes : tenir le mur, recharger, achever barricade ou garde secondaire selon ce que vous voyez.",
       "suite": null,
-      "arret": "Aucune sortie, la porte reste murée. Ne quittez pas le mur pour la rue.",
+      "arret": "Ni sortie contre le train ennemi ni poursuite dans la plaine. Garder la porte principale et ses deux pans ; ne pas envoyer toute la bataille à la Fosse. Aucun dragon vert libéré. Réserver six traits au ciel ; pas de tir sur les seules coordonnées anciennes. Les septons ne servent pas de réserve de combat.",
       "roles": "",
       "message": {
-        "mission": "Une armée a débarqué au port, droit devant votre mur : environ 2 300 hommes et 100 sapeurs, avec galères et chalands à quai. Votre porte est murée : ils ne passeront qu'en la sapant ou par échelles. Tenez le mur de la Gadoue sur le rempart même. Vos carreaux d'abord sur les sapeurs et sur qui porte échelles ou mantelets : chaque heure de sape que vous leur coûtez compte. Oui, ramenez votre batterie (5) du marché aux chevaux sur une tour du mur de la Gadoue, d'où elle tire sur les sapeurs, les navires à portée et tout dragon. Des hommes d'armes de la réserve viennent derrière vous, vers le coin des Fours.",
-        "limite": "Aucune sortie, la porte reste murée. Ne quittez pas le mur pour la rue.",
-        "imprevu": "Si les sapeurs se mettent à la porte : tout votre tir sur eux, chaque heure, et faites-le-moi savoir aussitôt. Si des échelles se dressent ailleurs sur le mur : tirez sur les porteurs, les hommes d'armes de la réserve montent vous appuyer. Si l'ennemi marche le long du fleuve vers la porte du Roi ou le quai sous le château : prévenez-moi et prévenez la porte du Roi.",
-        "compte_rendu": "Dès qu'ils bougent : vers où, combien, et où sont les sapeurs. Puis à chaque heure."
+        "mission": "Le rapport de contact au nord justifie de garder la défense principale aux Dragons. Corriger le recul des arbalétriers signalés à (3151,2798) : les remettre sur la courtine même, et non dans la rue arrière, pour battre le pied du mur avec le reste de la défense. Retirer les septons du poste combattant et leur faire prêcher dans le quartier habité à couvert, hors combat. Achever une barricade arrière sans attendre une réparation inutile de porte intacte. La Fosse ne doit plus dépendre d'une attente indéfinie : si aucun assaut ni travail ennemi n'est visible devant votre porte durant la première heure après réception, envoyer une petite garde reconnaître ses deux portes et rester les surveiller.",
+        "limite": "Ni sortie contre le train ennemi ni poursuite dans la plaine. Garder la porte principale et ses deux pans ; ne pas envoyer toute la bataille à la Fosse. Aucun dragon vert libéré. Réserver six traits au ciel ; pas de tir sur les seules coordonnées anciennes. Les septons ne servent pas de réserve de combat.",
+        "imprevu": "Si attaque ou sape constatée, suspendre départ vers Fosse et prêche exposé, défendre les travailleurs ennemis retrouvés par le tir selon portée et visibilité locales. Votre ancien contact à217m ne garantit pas la cible actuelle. Si route intérieure de la Fosse barrée, arrêter avant contact et rapporter. Deuxième heure et suivantes : tenir le mur, recharger, achever barricade ou garde secondaire selon ce que vous voyez.",
+        "compte_rendu": "Position exacte des tireurs sur le mur, pertes et effet du tir passé, traits restants ; barricade terminée ou non. Garde arrivée à la Fosse et état des deux portes, ou menace précise qui retient vos hommes. Résultat des prêches."
       },
       "bataille": {
-        "id": "otto-la-garde-de-la-gadoue-muree",
-        "nom": "La garde de la Gadoue murée",
-        "chef": "le capitaine des Arbalétriers",
+        "id": "otto-la-garde-des-dragons",
+        "nom": "La garde des Dragons",
+        "chef": "le capitaine des Piquiers",
         "membres": [
           {
-            "id": "gad-arbaletriers",
-            "nom": "Arbalétriers (3)"
+            "id": "dragons-piques",
+            "nom": "Piquiers (2)"
+          },
+          {
+            "id": "dragons-arbaletes",
+            "nom": "Arbalétriers (2)"
+          },
+          {
+            "id": "dragons-scorpion",
+            "nom": "Batterie de scorpions (3)"
+          },
+          {
+            "id": "dragons-macons",
+            "nom": "Maçons et charpentiers (3)"
+          },
+          {
+            "id": "dragons-septons",
+            "nom": "Septons et prêcheurs (1)"
           }
         ],
-        "detachees": [
-          {
-            "id": "gad-scorpions",
-            "nom": "Batterie de scorpions (5)"
-          }
-        ]
+        "detachees": []
       },
       "reorganisation": null,
       "transmission": null,
@@ -212,26 +192,26 @@
     {
       "rang": 3,
       "unite": {
-        "id": "res-hommes-1",
-        "nom": "Hommes d'armes (1)",
-        "type": "hommes-d-armes",
+        "id": "vieille-garde",
+        "nom": "Garde de maison (2)",
+        "type": "garde-de-maison",
         "categorie": "colonne",
-        "commandant": "un capitaine de renom",
+        "commandant": "",
         "position": {
-          "x": 1350,
-          "y": 1450,
+          "x": 1757,
+          "y": 2784,
           "dans_les_murs": true,
           "secteur": {
-            "id": "porte-lion",
-            "nom": "La porte du Lion"
+            "id": "porte-vieille",
+            "nom": "La Vieille Porte"
           },
           "repere": {
-            "nom": "La porte du Lion",
-            "distance_m": 268,
-            "distance_texte": "250 m",
-            "direction": "à l'est"
+            "nom": "La Vieille Porte",
+            "distance_m": 5,
+            "distance_texte": "10 m",
+            "direction": null
           },
-          "texte": "La porte du Lion — 250 m à l'est de : La porte du Lion"
+          "texte": "La Vieille Porte — La Vieille Porte"
         }
       },
       "verbe": {
@@ -240,66 +220,41 @@
         "libre": true,
         "lourd": false
       },
-      "lieu": {
-        "x": 3302,
-        "y": 949,
-        "dans_les_murs": true,
-        "secteur": {
-          "id": "marche-poissons",
-          "nom": "Le marché aux poissons"
-        },
-        "repere": {
-          "nom": "Le coin des Fours",
-          "id": "coin-fours",
-          "distance_m": 1,
-          "distance_texte": "0 m",
-          "direction": null
-        },
-        "texte": "Le marché aux poissons — Le coin des Fours"
-      },
+      "lieu": null,
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "Une armée de 2 300 hommes, avec des sapeurs, a débarqué au port devant la Gadoue murée, que ne tiennent que 200 arbalétriers. Portez les hommes d'armes (1), ceux du capitaine de renom, de la porte du Lion au coin des Fours, derrière la Gadoue, à couvert sous les toits, dans l'heure. Ils soutiennent le mur de la Gadoue, et rejettent quiconque monterait ou ferait brèche. La garde de maison (2) reste derrière les portes du couchant avec la batterie mobile. Les hommes d'armes (2) restent au Puits-des-Dragons pour la porte des Dragons. Le train reste rue de Fer.",
-      "condition": "Si la Gadoue fait brèche : contre-attaquez la tête dans la brèche et faites barricader la rue derrière. Si l'ennemi tourne le long du fleuve vers la porte du Roi : suivez-le par l'intérieur et tenez le mur avec les Manteaux d'or qui y sont. Si les chevaliers du couchant attaquent une porte : la garde de maison y tient la barricade.",
+      "but": "Votre garde tient la porte, mais les arbalétriers sont maintenant rapportés vers (1820,2578), en arrière du rempart, et les septons sur le mur. Corriger cette inversion : rétablir les tireurs sur la courtine de la Vieille Porte et faire prêcher les septons à couvert dans le quartier habité, hors combat. La défense du battant et des pans voisins prime sur une barricade sans maçons ; préparer celle-ci seulement avec les moyens réellement disponibles. Apaiser toute colère contre nous ; sinon attiser contre l'assaillant.",
+      "condition": "Si ennemi visible, interrompre les tâches civiles exposées, garder les murs et défendre l'escalade réelle. Si dragon, rester derrière la pierre. Si les deux flancs sont tournés, repli groupé par rue intérieure libre, pas de poursuite. Deuxième heure puis reste de la journée : tenir les positions corrigées, alterner garde et repos ; prêcher seulement hors combat.",
       "suite": null,
-      "arret": "Ne sortez pas des murs. Gardez toujours une troupe en main au couchant. Le train ne s'approche ni de la Gadoue ni d'une porte menacée.",
+      "arret": "Aucune sortie ni marche vers les Dragons ; porte fermée. Ni septons en première ligne, ni troupe entière quittant son poste pour construire. Garder une réserve locale. Ni pillage ni répression des habitants.",
       "roles": "",
       "message": {
-        "mission": "Une armée de 2 300 hommes, avec des sapeurs, a débarqué au port devant la Gadoue murée, que ne tiennent que 200 arbalétriers. Portez les hommes d'armes (1), ceux du capitaine de renom, de la porte du Lion au coin des Fours, derrière la Gadoue, à couvert sous les toits, dans l'heure. Ils soutiennent le mur de la Gadoue, et rejettent quiconque monterait ou ferait brèche. La garde de maison (2) reste derrière les portes du couchant avec la batterie mobile. Les hommes d'armes (2) restent au Puits-des-Dragons pour la porte des Dragons. Le train reste rue de Fer.",
-        "limite": "Ne sortez pas des murs. Gardez toujours une troupe en main au couchant. Le train ne s'approche ni de la Gadoue ni d'une porte menacée.",
-        "imprevu": "Si la Gadoue fait brèche : contre-attaquez la tête dans la brèche et faites barricader la rue derrière. Si l'ennemi tourne le long du fleuve vers la porte du Roi : suivez-le par l'intérieur et tenez le mur avec les Manteaux d'or qui y sont. Si les chevaliers du couchant attaquent une porte : la garde de maison y tient la barricade.",
-        "compte_rendu": "Quand les hommes d'armes (1) sont en place derrière la Gadoue, et ce qu'ils voient du port."
+        "mission": "Votre garde tient la porte, mais les arbalétriers sont maintenant rapportés vers (1820,2578), en arrière du rempart, et les septons sur le mur. Corriger cette inversion : rétablir les tireurs sur la courtine de la Vieille Porte et faire prêcher les septons à couvert dans le quartier habité, hors combat. La défense du battant et des pans voisins prime sur une barricade sans maçons ; préparer celle-ci seulement avec les moyens réellement disponibles. Apaiser toute colère contre nous ; sinon attiser contre l'assaillant.",
+        "limite": "Aucune sortie ni marche vers les Dragons ; porte fermée. Ni septons en première ligne, ni troupe entière quittant son poste pour construire. Garder une réserve locale. Ni pillage ni répression des habitants.",
+        "imprevu": "Si ennemi visible, interrompre les tâches civiles exposées, garder les murs et défendre l'escalade réelle. Si dragon, rester derrière la pierre. Si les deux flancs sont tournés, repli groupé par rue intérieure libre, pas de poursuite. Deuxième heure puis reste de la journée : tenir les positions corrigées, alterner garde et repos ; prêcher seulement hors combat.",
+        "compte_rendu": "Après correction : position réelle des arbalétriers, lieu et effet des prêches, barricade réalisable ou obstacle ; contact ennemi actuel et voies intérieures libres."
       },
       "bataille": {
-        "id": "otto-la-reserve-de-la-rue-de-fer",
-        "nom": "La réserve de la rue de Fer",
-        "chef": "le capitaine des Hommes d'armes",
+        "id": "otto-la-garde-de-la-vieille-porte",
+        "nom": "La garde de la Vieille Porte",
+        "chef": "le capitaine des Garde de maison",
         "membres": [
           {
-            "id": "res-hommes-1",
-            "nom": "Hommes d'armes (1)"
-          },
-          {
-            "id": "res-scorpions-mobiles",
-            "nom": "Batterie de scorpions mobile"
-          }
-        ],
-        "detachees": [
-          {
-            "id": "res-hommes-2",
-            "nom": "Hommes d'armes (2)"
-          },
-          {
-            "id": "res-garde",
+            "id": "vieille-garde",
             "nom": "Garde de maison (2)"
           },
           {
-            "id": "res-train",
-            "nom": "Train de bagages"
+            "id": "vieille-arbaletes",
+            "nom": "Arbalétriers (3)"
+          },
+          {
+            "id": "vieille-septons",
+            "nom": "Septons et prêcheurs (2)"
           }
-        ]
+        ],
+        "detachees": []
       },
       "reorganisation": null,
       "transmission": null,
@@ -307,128 +262,6 @@
     },
     {
       "rang": 4,
-      "unite": {
-        "id": "p-orwyle",
-        "nom": "le Grand Mestre Orwyle",
-        "type": "personne",
-        "categorie": "personne",
-        "commandant": "",
-        "position": {
-          "x": 3420,
-          "y": 1235,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "donjon-rouge",
-            "nom": "Le Donjon Rouge"
-          },
-          "repere": {
-            "nom": "Le Donjon Rouge",
-            "distance_m": 16,
-            "distance_texte": "20 m",
-            "direction": null
-          },
-          "texte": "Le Donjon Rouge — Le Donjon Rouge"
-        }
-      },
-      "verbe": {
-        "id": "envoyer-corbeau",
-        "libelle": "envoyer-corbeau",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": null,
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "immédiatement",
-      "but": "Un second corbeau au prince Aemond : la reine a débarqué au port 2 300 hommes sous le Donjon Rouge et tient la plaine du nord et du couchant ; qu'il revienne avec Vhagar au plus vite, en passant au levant, et se pose au château.",
-      "condition": "",
-      "suite": null,
-      "arret": "",
-      "roles": "",
-      "bataille": null,
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 5,
-      "unite": {
-        "id": "p-maelor",
-        "nom": "le prince Maelor",
-        "type": "personne",
-        "categorie": "personne",
-        "commandant": "",
-        "position": {
-          "x": 3440,
-          "y": 1250,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "donjon-rouge",
-            "nom": "Le Donjon Rouge"
-          },
-          "repere": {
-            "nom": "Le Donjon Rouge",
-            "distance_m": 27,
-            "distance_texte": "30 m",
-            "direction": null
-          },
-          "texte": "Le Donjon Rouge — Le Donjon Rouge"
-        }
-      },
-      "verbe": {
-        "id": "fuir",
-        "libelle": "fuir",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 5280,
-        "y": 4800,
-        "dans_les_murs": false,
-        "secteur": {
-          "id": "plaine-nord",
-          "nom": "La plaine du nord"
-        },
-        "repere": {
-          "nom": "Les Garennes",
-          "id": "les-garennes",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
-        },
-        "texte": "La plaine du nord — Les Garennes"
-      },
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "à la nuit, si aucun dragon ennemi n'est en vol et si le levant est libre",
-      "declencheur": {
-        "tous": [
-          {
-            "fait": "nuit"
-          },
-          {
-            "fait": "aucun-dragon-ennemi-en-vol"
-          },
-          {
-            "fait": "aucun-ennemi-dans",
-            "secteur": "porte-fer"
-          }
-        ]
-      },
-      "but": "Le fleuve est tenu par la flotte ennemie : la barque est impossible. Le prince Maelor sort de nuit par la porte de Fer, avec un guide de lord Larys, et gagne les Garennes, loin de la route de sa sœur et loin de l'eau, pour que l'ennemi ne prenne pas les deux enfants ensemble.",
-      "condition": "Si des feux, des cavaliers ou un dragon ennemis sont vus au levant, il rentre à Maegor et attend un autre ordre.",
-      "suite": null,
-      "arret": "",
-      "roles": "",
-      "bataille": null,
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 6,
       "unite": {
         "id": "p-larys",
         "nom": "lord Larys Fort",
@@ -453,18 +286,34 @@
         }
       },
       "verbe": {
-        "id": "rester",
-        "libelle": "rester",
+        "id": "mettre-surete",
+        "libelle": "mettre-surete",
         "libre": false,
         "lourd": false
       },
-      "lieu": null,
+      "lieu": {
+        "x": 3456,
+        "y": 1293,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 73,
+          "distance_texte": "70 m",
+          "direction": "au nord"
+        },
+        "texte": "Le Donjon Rouge — Ses caves",
+        "chateau": "caves-main"
+      },
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "Lord Larys reste au château. Il fournit cette nuit deux guides sûrs, chacun pour un enfant, par la porte de Fer : vers les Trois-Ormes pour la princesse, vers les Garennes pour le prince. Il fait aussi chercher s'il existe d'autres passages sous le château que l'ennemi connaîtrait, comme le boyau.",
-      "condition": "",
+      "but": "Rejoindre réellement Ses caves par les accès intérieurs sûrs pour y attendre la garde et guider son inspection des passages connus. Rapporter à Otto les verrous et débouchés identifiés sans sortir du château.",
+      "condition": "Si l'accès est fermé ou hostile, rester dans la pièce intérieure gardée la plus proche et signaler l'obstacle. Ne pas explorer seul au-delà d'une issue inconnue ; après le rendez-vous, rester protégé et disponible pour guider les gardes.",
       "suite": null,
       "arret": "",
       "roles": "",

@@ -374,6 +374,15 @@ lance l'IA et le MJ à la main.
 Les commandes exactes (programme, options, délais) sont dans `lanceur.json`, modifiables sans
 toucher au code.
 
+Le fournisseur se choisit dans `lanceur.json` avec `"fournisseur": "claude"` ou
+`"fournisseur": "codex"`. Claude reste le réglage initial. Pour Codex, les modèles et
+le niveau de bac (`read-only` ou `workspace-write`) se règlent sous `codex` à la racine
+ou dans le profil `codex` de chaque rôle. Les prompts système des souverains, commandants
+nommés, chef des armées, tribune et arbitre sont transmis comme instructions persistantes ;
+les fils Codex sont associés séparément des identifiants de session Claude dans l'atelier
+temporaire. Le dépôt ne déclarait pas de hooks Claude à reprendre ; les hooks Codex restent
+ceux de la configuration locale Codex.
+
 ## Les fichiers
 
 ```

@@ -168,6 +168,24 @@ export function ceQuiAChange(avant, vue, { feuille = null, notes = null, anciens
       for (const x of c.en_course || []) l.push(x.etat ? `- ${x.non_rentre ? 'SANS NOUVELLES' : 'EN ROUTE'} : ta lettre vers ${x.vers || '?'}, ${x.etat}.${x.non_rentre ? ' Tu peux la renvoyer par une autre route, ou agir sans compter sur elle.' : ''}` : `- EN ROUTE : ton ordre parti au tour ${x.parti_au_tour ?? '?'} vers ${x.vers || '?'}. Le destinataire ne l'a PAS encore.`);
       for (const x of c.rentres || []) l.push(`- ARRIVÉE : ta lettre du tour ${x.parti_au_tour ?? '?'} vers ${x.vers || '?'} — ${x.etat}.`);
       const lus = new Set((avant?.cavaliers?.rapports || []).map((r) => r.id));
+      // LA LETTRE QUI N'EST PAS ARRIVÉE (10 décembre, proposition du coach) : le rapport dit quelle lettre le capitaine a en
+      // main ; si une lettre plus récente lui a été envoyée, attendue AVANT qu'il écrive, que son rapport ne la cite ni comme
+      // reçue ni comme « écrit avant », ET que son cavalier est en retard sur son retour (non rentré à l'heure : avant, le
+      // souverain n'a aucune raison de s'inquiéter), elle ne lui est pas parvenue. La ligne ne vient que sur cette contradiction.
+      const batailleDe = new Map((c.attendus?.les_miens || []).map((x) => [x.id, x.bataille]));
+      const envoyees = (c.en_course || []).filter((x) => x.non_rentre && batailleDe.get(x.id) && fini(Number(x.parti_au_tour)));      // seulement le cavalier en retard sur son retour
+      const nonArrivee = (r) => {
+        const enMain = Number(r.lettre_en_main?.parti_au_tour), ecrit = Number(r.parti_au_tour);
+        if (!r.bataille || !fini(enMain) || !fini(ecrit)) return null;
+        const avantOrdre = new Set((Array.isArray(r.ecrit_avant_ordre) ? r.ecrit_avant_ordre : []).map((x) => x?.course).filter(Boolean));
+        return envoyees.filter((x) => batailleDe.get(x.id) === r.bataille && !avantOrdre.has(x.id) && Number(x.parti_au_tour) > enMain
+          && Number(x.arrivee_prevue_au_tour ?? x.arrive_au_tour ?? x.parti_au_tour) < ecrit)      // attendue avant le tour où il écrit
+          .sort((x, y) => Number(y.parti_au_tour) - Number(x.parti_au_tour))[0] || null;
+      };
+      for (const r of c.rapports || []) if (!lus.has(r.id) && (avant || r.remis_au_tour === vue.tour)) {
+        const perdue = nonArrivee(r);
+        if (perdue) l.push(`- TA LETTRE DU TOUR ${perdue.parti_au_tour} N'EST PAS ARRIVÉE (${r.bataille_nom || r.bataille}) : son cavalier n'est pas rentré, et le rapport du tour ${r.parti_au_tour}${r.commandant_nom ? ` (${r.commandant_nom})` : ''} dit n'avoir en main que ta lettre du tour ${r.lettre_en_main.parti_au_tour}. Renvoie-la, ou agis sans elle.`);
+      }
       for (const r of c.rapports || []) if (!lus.has(r.id) && (avant || r.remis_au_tour === vue.tour)) l.push(`- RAPPORT REÇU : ${r.commandant_nom || r.bataille_nom || r.bataille || '?'} (parti au tour ${r.parti_au_tour ?? '?'})${r.ecrit_avant_ordre ? " — écrit AVANT d'avoir reçu ton dernier ordre" : ''}${r.lettre_en_main ? ` — LETTRE EN MAIN : celle partie au tour ${r.lettre_en_main.parti_au_tour}` : ''}`);
       for (const b of c.attendus?.des_batailles || []) if ((b.silence_tours || b.sans_rapport_depuis_tours || 0) >= 2) l.push(`- SILENCE : ${b.nom || b.bataille} — aucun rapport depuis ${b.silence_tours || b.sans_rapport_depuis_tours} tours`);
     }

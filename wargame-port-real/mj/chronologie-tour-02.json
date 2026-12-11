@@ -7,36 +7,19 @@
     "heures": 12
   },
   "cav": {
-    "voix": 5,
-    "ce_tour": 2,
+    "voix": 0,
+    "ce_tour": 4,
     "plus_tard": 0,
-    "pas": 2,
+    "pas": 0,
     "arrives": 0,
-    "recentres": 2
+    "recentres": 7,
+    "remises": 0,
+    "ralliements": [],
+    "septuaire_apaise": [],
+    "consignes": 0,
+    "dragons_libres": []
   },
   "tickets": [
-    {
-      "minute": 0,
-      "type": "personne",
-      "par": "arbitre",
-      "secteurs": [
-        "donjon-rouge"
-      ],
-      "pions": [
-        "p-larys"
-      ],
-      "motifs": [
-        "lord Larys Fort : Préparer la sortie secrète des enfants"
-      ],
-      "asynchrone": true,
-      "verbe": "autre",
-      "libre": true,
-      "famille": "personnes",
-      "bouge": false,
-      "ennemi_ici": false,
-      "vise": false,
-      "camp": "verts"
-    },
     {
       "minute": 0,
       "type": "navire",
@@ -45,21 +28,29 @@
         "port"
       ],
       "pions": [
-        "fl-amirale",
-        "fl-galeres",
-        "fl-cogues",
-        "fl-scorpions",
-        "fl-chalands",
-        "fl-barques"
+        "n2-galeres-1"
       ],
       "motifs": [
-        "Nef amirale : Forcer les quais",
-        "Galères de guerre : Forcer les quais",
-        "Cogues de transport : Forcer les quais",
-        "Nefs à scorpions : Forcer les quais",
-        "Chalands de débarquement : Forcer les quais",
-        "Barques de reconnaissance : Sonder un quai ou une rive"
+        "Galères de guerre : Reconnaître"
       ]
+    },
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "porte-dragons",
+        "faubourg-royal"
+      ],
+      "pions": [
+        "dragons-scorpion",
+        "n2-hommes-d-armes-6"
+      ],
+      "motifs": [
+        "Batterie de scorpions (3) : Tirer sur une colonne"
+      ],
+      "tireur": "dragons-scorpion",
+      "cible": "n2-hommes-d-armes-6"
     }
   ],
   "faces": [],
@@ -67,383 +58,241 @@
     {
       "minute": 0,
       "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
-      "pion": "fl-barques",
-      "secteur": "embouchure"
-    },
-    {
-      "minute": 0,
-      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
-      "pion": "n-eclaireurs",
+      "pion": "n2-train-2",
       "secteur": "plaine-nord"
     },
     {
       "minute": 0,
       "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
-      "pion": "dj-garde-royale",
-      "secteur": "donjon-rouge"
+      "pion": "fer-scorpion",
+      "secteur": "porte-fer"
     },
     {
       "minute": 0,
       "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
-      "pion": "dj-macons",
-      "secteur": "donjon-rouge"
+      "pion": "dragons-scorpion",
+      "secteur": "porte-dragons"
     },
     {
       "minute": 0,
-      "quoi": "dragon : se-poser",
-      "pion": "syrax",
-      "secteur": "plaine-couchant"
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "dragons-arbaletes",
+      "secteur": "porte-dragons"
     },
     {
       "minute": 0,
-      "quoi": "attend : il fait jour",
-      "pion": "p-maelor",
-      "secteur": "donjon-rouge"
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "n2-escadre-1",
+      "secteur": "port"
     },
     {
       "minute": 0,
-      "quoi": "attend : il fait jour",
-      "pion": "p-jaehaera",
-      "secteur": "donjon-rouge"
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "n2-escadre-2",
+      "secteur": "embouchure"
     },
     {
       "minute": 0,
-      "quoi": "tient",
-      "pion": "fl-hda-1",
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "n2-cogues-1",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "n2-cogues-2",
       "secteur": "embouchure"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "fl-hda-2",
-      "secteur": "embouchure"
+      "pion": "n2-hommes-d-armes-2",
+      "secteur": "port"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "fl-hda-3",
-      "secteur": "embouchure"
+      "pion": "n2-hommes-d-armes-3",
+      "secteur": "port"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "fl-marins-1",
-      "secteur": "embouchure"
+      "pion": "n2-sapeurs-1",
+      "secteur": "port"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "fl-marins-2",
-      "secteur": "embouchure"
+      "pion": "n2-marins-armes-1",
+      "secteur": "nera-amont"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "fl-arbal",
-      "secteur": "embouchure"
+      "pion": "n2-train-1",
+      "secteur": "port"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "fl-jures-1",
-      "secteur": "embouchure"
+      "pion": "n2-coupe-jarrets-1",
+      "secteur": "nera-amont"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "fl-jures-2",
-      "secteur": "embouchure"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "fl-cj-1",
-      "secteur": "embouchure"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "fl-cj-2",
-      "secteur": "embouchure"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "fl-sapeurs",
-      "secteur": "embouchure"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "fl-train",
-      "secteur": "embouchure"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "n-eclaireurs",
+      "pion": "n2-train-2",
       "secteur": "plaine-nord"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "o-eclaireurs-1",
-      "secteur": "plaine-couchant"
+      "pion": "n2-hommes-d-armes-4",
+      "secteur": "embouchure"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "o-eclaireurs-2",
-      "secteur": "plaine-couchant"
+      "pion": "fer-garde",
+      "secteur": "porte-fer"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "gad-arbaletriers",
+      "pion": "fer-scorpion",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gadoue-piques",
       "secteur": "porte-gadoue"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "gad-scorpions",
-      "secteur": "marche-chevaux"
+      "pion": "gadoue-archers",
+      "secteur": "porte-gadoue"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "fer-piques",
-      "secteur": "porte-fer"
+      "pion": "gadoue-scorpions",
+      "secteur": "porte-gadoue"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "fer-manteaux",
-      "secteur": "porte-fer"
+      "pion": "gadoue-macons",
+      "secteur": "porte-gadoue"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "fer-macons",
-      "secteur": "porte-fer"
+      "pion": "gadoue-train",
+      "secteur": "porte-gadoue"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "fer-arbaletriers",
-      "secteur": "porte-lion"
+      "pion": "vieille-garde",
+      "secteur": "porte-vieille"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "fer-scorpions",
-      "secteur": "porte-lion"
+      "pion": "vieille-arbaletes",
+      "secteur": "porte-vieille"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "dj-garde",
-      "secteur": "donjon-rouge"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "dj-jures-1",
-      "secteur": "donjon-rouge"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "dj-jures-2",
-      "secteur": "donjon-rouge"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "dj-arbaletriers",
-      "secteur": "donjon-rouge"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "dj-scorpions-1",
-      "secteur": "donjon-rouge"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "dj-seaux",
-      "secteur": "donjon-rouge"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "dj-garde-royale",
-      "secteur": "donjon-rouge"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "dj-macons",
-      "secteur": "donjon-rouge"
-    },
-    {
-      "minute": 0,
-      "quoi": "tient",
-      "pion": "dra-piques",
+      "pion": "dragons-piques",
       "secteur": "porte-dragons"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "dra-macons",
+      "pion": "dragons-macons",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir sans cible désignée : elle prend la troupe ennemie la plus proche à portée (Hommes d'armes (6), 217 m)",
+      "pion": "dragons-scorpion",
       "secteur": "porte-dragons"
     },
     {
       "minute": 0,
       "quoi": "tient",
-      "pion": "res-garde",
-      "secteur": "marche-chevaux"
+      "pion": "dragons-arbaletes",
+      "secteur": "porte-dragons"
     },
     {
-      "minute": 12,
-      "quoi": "arrive",
-      "pion": "n-chevaliers",
-      "secteur": "faubourg-royal",
-      "de": "plaine-nord"
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "escorte-royale",
+      "secteur": "donjon-rouge"
     },
     {
-      "minute": 13,
-      "quoi": "arrive",
-      "pion": "o-chevaliers-1",
-      "secteur": "faubourg-rose",
-      "de": "plaine-couchant"
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "donjon-train",
+      "secteur": "donjon-rouge"
     },
     {
-      "minute": 13,
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "donjon-scorpions",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "roi-milice",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "lion-milice",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 17,
       "quoi": "arrive",
-      "pion": "o-chevaliers-2",
-      "secteur": "faubourg-lion",
-      "de": "plaine-couchant"
+      "pion": "n2-hommes-d-armes-5",
+      "secteur": "plaine-nord",
+      "de": "faubourg-royal"
     },
     {
       "minute": 18,
       "quoi": "arrive",
-      "pion": "n-hda",
-      "secteur": "faubourg-royal",
-      "de": "plaine-nord"
+      "pion": "n2-hommes-d-armes-6",
+      "secteur": "plaine-nord",
+      "de": "faubourg-royal"
     },
     {
       "minute": 18,
       "quoi": "arrive",
-      "pion": "n-archers",
-      "secteur": "faubourg-royal",
-      "de": "plaine-nord"
-    },
-    {
-      "minute": 19,
-      "quoi": "passe",
-      "pion": "dj-scorpions-2",
-      "secteur": "grande-place",
-      "de": "marche-chevaux"
+      "pion": "n2-archers-2",
+      "secteur": "plaine-nord",
+      "de": "faubourg-royal"
     },
     {
       "minute": 21,
       "quoi": "arrive",
-      "pion": "n-piques",
-      "secteur": "faubourg-royal",
-      "de": "plaine-nord"
-    },
-    {
-      "minute": 21,
-      "quoi": "arrive",
-      "pion": "n-levees",
-      "secteur": "faubourg-royal",
-      "de": "plaine-nord"
-    },
-    {
-      "minute": 21,
-      "quoi": "arrive",
-      "pion": "n-sapeurs",
-      "secteur": "faubourg-royal",
-      "de": "plaine-nord"
-    },
-    {
-      "minute": 29,
-      "quoi": "arrive",
-      "pion": "n-train",
-      "secteur": "faubourg-royal",
-      "de": "plaine-nord"
-    },
-    {
-      "minute": 37,
-      "quoi": "passe",
-      "pion": "dj-scorpions-2",
-      "secteur": "casernes",
-      "de": "grande-place"
-    },
-    {
-      "minute": 43,
-      "quoi": "passe",
-      "pion": "dra-archers",
-      "secteur": "rempart-couchant",
-      "de": "porte-dieux"
-    },
-    {
-      "minute": 56,
-      "quoi": "passe",
-      "pion": "dra-archers",
-      "secteur": "porte-vieille",
-      "de": "rempart-couchant"
-    },
-    {
-      "minute": 57,
-      "quoi": "passe",
-      "pion": "res-hommes-2",
-      "secteur": "rempart-couchant",
-      "de": "porte-dieux"
-    },
-    {
-      "minute": 59,
-      "quoi": "passe",
-      "pion": "dj-scorpions-2",
-      "secteur": "crochet",
-      "de": "casernes"
-    },
-    {
-      "minute": 70,
-      "quoi": "passe",
-      "pion": "res-hommes-2",
-      "secteur": "porte-vieille",
-      "de": "rempart-couchant"
-    },
-    {
-      "minute": 75,
-      "quoi": "arrive",
-      "pion": "dj-scorpions-2",
-      "secteur": "marche-poissons",
-      "de": "crochet"
-    },
-    {
-      "minute": 76,
-      "quoi": "passe",
-      "pion": "dra-archers",
-      "secteur": "quartiers-nord",
-      "de": "porte-vieille"
-    },
-    {
-      "minute": 90,
-      "quoi": "arrive",
-      "pion": "res-hommes-2",
-      "secteur": "quartiers-nord",
-      "de": "porte-vieille"
-    },
-    {
-      "minute": 99,
-      "quoi": "arrive",
-      "pion": "dra-archers",
-      "secteur": "porte-dragons",
-      "de": "quartiers-nord"
+      "pion": "n2-sapeurs-2",
+      "secteur": "plaine-nord",
+      "de": "faubourg-royal"
     }
   ],
-  "part_validee": 0.9871794871794872
+  "part_validee": 1
 }

@@ -1,0 +1,1026 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Piquiers, qui commande « La garde de la porte de Fer » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 68,
+  "bataille": {
+    "id": "otto-la-garde-de-la-porte-de-fer",
+    "nom": "La garde de la porte de Fer",
+    "chef": "le capitaine des Piquiers",
+    "avec": "fer-piques",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "fer-piques",
+      "nom": "Piquiers (1)",
+      "type": "piquiers",
+      "joueur": "otto",
+      "effectif": 400,
+      "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
+      "effectif_depart": 400,
+      "x": 4440,
+      "y": 1992,
+      "secteur": "porte-fer",
+      "lieu": "La porte de Fer — La porte de Fer",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "sur_rempart": true,
+      "tour": "tours-la-porte-de-fer"
+    },
+    {
+      "id": "fer-arbaletriers",
+      "nom": "Arbalétriers (2)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "x": 4444,
+      "y": 1940,
+      "secteur": "porte-fer",
+      "lieu": "La porte de Fer — La porte de Fer",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "sur_rempart": true
+    },
+    {
+      "id": "fer-manteaux",
+      "nom": "Manteaux d'or (Guet) (1)",
+      "type": "manteaux-d-or",
+      "joueur": "otto",
+      "effectif": 300,
+      "effectif_depart": 300,
+      "x": 3841,
+      "y": 1242,
+      "secteur": "donjon-rouge",
+      "lieu": "Devant la barbacane",
+      "posture": "coupe la route",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "postes": [
+        {
+          "lieu": "devant-barbacane",
+          "effectif": 300
+        }
+      ],
+      "occupe_au_tour": 10,
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 67
+      }
+    },
+    {
+      "id": "fer-scorpions",
+      "nom": "Batterie de scorpions (3)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 4,
+      "x": 4406,
+      "y": 2120,
+      "secteur": "porte-fer",
+      "lieu": "La porte de Fer — La porte de Fer",
+      "posture": "guette le ciel",
+      "a_bord_de": null,
+      "effectif": 16,
+      "effectif_depart": 16,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 6,
+      "point_pose": {
+        "x": 4445,
+        "y": 1985,
+        "secteur": "porte-fer"
+      },
+      "sur_rempart": true
+    },
+    {
+      "id": "fer-macons",
+      "nom": "Maçons et charpentiers (2)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 150,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "x": 3550,
+      "y": 1850,
+      "secteur": "rue-fer",
+      "lieu": "La rue de Fer — 150 m au nord de : La place du Puits-de-Fer",
+      "posture": "repliée, en rangs",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 59,
+      "point_pose": {
+        "x": 3550,
+        "y": 1850,
+        "secteur": "rue-fer"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Piquiers (1)",
+      "age": "2 jours",
+      "age_heures": 52,
+      "vu_au_tour": 42,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "entendu par : Manteaux d'or (Guet) (1)",
+      "age": "1 jour",
+      "age_heures": 44,
+      "vu_au_tour": 46,
+      "certitude": "rumeur",
+      "entendu": true,
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fumee-des-mers",
+      "pion": "fumee-des-mers",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Fumée-des-Mers",
+      "estimation": "Dragon monté — Le port et ses hangars — en vol",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3581,
+      "y": 345,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-amirale",
+      "pion": "fl-amirale",
+      "pion_type": "nef-amirale",
+      "genre": "navires",
+      "titre": "Nef amirale",
+      "estimation": "Nef amirale — 1 nefs — Le port et ses hangars",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-galeres",
+      "pion": "fl-galeres",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre — 8 nefs — Le port et ses hangars",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-cogues",
+      "pion": "fl-cogues",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport — 6 nefs — Le port et ses hangars",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-scorpions",
+      "pion": "fl-scorpions",
+      "pion_type": "nefs-a-scorpions",
+      "genre": "navires",
+      "titre": "Nefs à scorpions",
+      "estimation": "Nefs à scorpions — 2 nefs — Le port et ses hangars",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3589,
+      "y": 272,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-chalands",
+      "pion": "fl-chalands",
+      "pion_type": "chalands",
+      "genre": "navires",
+      "titre": "Chalands de débarquement",
+      "estimation": "Chalands de débarquement — 10 nefs — Le port et ses hangars",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-n-chevaliers",
+      "pion": "n-chevaliers",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances",
+      "estimation": "Chevaliers et lances — peut-être 150 hommes — Le faubourg de Rosby — au combat",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 4450,
+      "y": 2100,
+      "secteur": "faubourg-rosby"
+    },
+    {
+      "id": "obs-n-eclaireurs",
+      "pion": "n-eclaireurs",
+      "pion_type": "eclaireurs",
+      "genre": "troupe",
+      "titre": "Éclaireurs à cheval",
+      "estimation": "Éclaireurs à cheval : n'est plus là où on l'avait vu (Le faubourg de Rosby) — parti on ne sait où",
+      "source": "lieu revu vide par Piquiers (1) au tour 68",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 67,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 68
+    },
+    {
+      "id": "obs-o-chevaliers-1",
+      "pion": "o-chevaliers-1",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances",
+      "estimation": "Chevaliers et lances : perdu de vue",
+      "source": "vu par : Arbalétriers (2)",
+      "age": "6 jours",
+      "age_heures": 132,
+      "vu_au_tour": 2,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-o-chevaliers-2",
+      "pion": "o-chevaliers-2",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances",
+      "estimation": "Chevaliers et lances : perdu de vue",
+      "source": "vu par : Arbalétriers (2)",
+      "age": "5 jours",
+      "age_heures": 114,
+      "vu_au_tour": 11,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-o-mercenaires",
+      "pion": "o-mercenaires",
+      "pion_type": "mercenaires",
+      "genre": "troupe",
+      "titre": "Mercenaires",
+      "estimation": "Mercenaires : perdu de vue",
+      "source": "vu par : Arbalétriers (2)",
+      "age": "6 jours",
+      "age_heures": 132,
+      "vu_au_tour": 2,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "portes": [
+    {
+      "porte": "La porte du Lion",
+      "quartier": "La porte du Lion",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 16,
+      "source": "vu par : Arbalétriers (2)",
+      "age": "4 jours"
+    },
+    {
+      "porte": "La porte de Fer",
+      "quartier": "La porte de Fer",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 68,
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 51,
+      "parti_au_tour": 51,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : L'assaut de cette nuit a été repoussé sous le Donjon Rouge. Ce qui décide maintenant, c'est le peuple : la ville gronde contre nous, et chaque point de colère compte. Ces deux heures, vos maçons, escortés d'une compagnie des Manteaux d'or, distribuent du grain aux habitants du rempart du levant, sur les vivres du roi, en disant que le roi nourrit sa ville. Les Piquiers, les arbalétriers et la batterie gardent la porte de Fer ; le reste des Manteaux d'or tient Devant la barbacane. — LIMITE : Le mur de la porte de Fer et Devant la barbacane ne se dégarnissent pas. On ne distribue que là où l'ennemi n'est pas. La porte ne s'ouvre à personne. — DEVANT L'IMPRÉVU : Si l'ennemi paraît au levant ou devant la porte : le grain attend, chacun à son poste. Si les vivres manquent, donnez moins, mais donnez. — COMPTE RENDU ATTENDU : À la fin de ces deux heures : où le grain a été donné, ce que vous voyez devant la porte de Fer et au port.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "fer-piques",
+          "nom": "Piquiers (1)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 4440,
+            "y": 1992,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "porte-fer",
+              "nom": "La porte de Fer"
+            },
+            "repere": {
+              "nom": "La porte de Fer",
+              "distance_m": 0,
+              "distance_texte": "0 m",
+              "direction": null
+            },
+            "texte": "La porte de Fer — La porte de Fer"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 4300,
+          "y": 1600,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "quartier-mer",
+            "nom": "Le quartier de la mer"
+          },
+          "repere": {
+            "nom": "La place du Puits-de-Rosby",
+            "id": "puits-rosby",
+            "distance_m": 371,
+            "distance_texte": "350 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le quartier de la mer — 350 m au sud-est de : La place du Puits-de-Rosby"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "L'assaut de cette nuit a été repoussé sous le Donjon Rouge. Ce qui décide maintenant, c'est le peuple : la ville gronde contre nous, et chaque point de colère compte. Ces deux heures, vos maçons, escortés d'une compagnie des Manteaux d'or, distribuent du grain aux habitants du rempart du levant, sur les vivres du roi, en disant que le roi nourrit sa ville. Les Piquiers, les arbalétriers et la batterie gardent la porte de Fer ; le reste des Manteaux d'or tient Devant la barbacane.",
+        "condition": "Si l'ennemi paraît au levant ou devant la porte : le grain attend, chacun à son poste. Si les vivres manquent, donnez moins, mais donnez.",
+        "suite": null,
+        "arret": "Le mur de la porte de Fer et Devant la barbacane ne se dégarnissent pas. On ne distribue que là où l'ennemi n'est pas. La porte ne s'ouvre à personne.",
+        "roles": "",
+        "message": {
+          "mission": "L'assaut de cette nuit a été repoussé sous le Donjon Rouge. Ce qui décide maintenant, c'est le peuple : la ville gronde contre nous, et chaque point de colère compte. Ces deux heures, vos maçons, escortés d'une compagnie des Manteaux d'or, distribuent du grain aux habitants du rempart du levant, sur les vivres du roi, en disant que le roi nourrit sa ville. Les Piquiers, les arbalétriers et la batterie gardent la porte de Fer ; le reste des Manteaux d'or tient Devant la barbacane.",
+          "limite": "Le mur de la porte de Fer et Devant la barbacane ne se dégarnissent pas. On ne distribue que là où l'ennemi n'est pas. La porte ne s'ouvre à personne.",
+          "imprevu": "Si l'ennemi paraît au levant ou devant la porte : le grain attend, chacun à son poste. Si les vivres manquent, donnez moins, mais donnez.",
+          "compte_rendu": "À la fin de ces deux heures : où le grain a été donné, ce que vous voyez devant la porte de Fer et au port."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-porte-de-fer",
+          "nom": "La garde de la porte de Fer",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "fer-piques",
+              "nom": "Piquiers (1)"
+            },
+            {
+              "id": "fer-arbaletriers",
+              "nom": "Arbalétriers (2)"
+            },
+            {
+              "id": "fer-scorpions",
+              "nom": "Batterie de scorpions (3)"
+            },
+            {
+              "id": "fer-macons",
+              "nom": "Maçons et charpentiers (2)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "fer-manteaux",
+              "nom": "Manteaux d'or (Guet) (1)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 50,
+          "ou": "Le Donjon Rouge",
+          "hommes": 970,
+          "mission": "On se bat aux Rues de la poterne et au boyau. Ces deux heures : la Garde jurée (1) envoie cinquante hommes renforcer la Garde jurée (2) à l'Escalier du boyau, et les maçons doublent le mur derrière elle ; la Seconde por…",
+          "mission_au_tour": 50
+        },
+        {
+          "bataille": "La garde de la porte des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 50,
+          "ou": "La Fosse aux Dragons",
+          "hommes": 800,
+          "mission": "La porte de la Fosse a tenu : c'est bien. Cette nuit, tenez-la jusqu'à l'aube avec les hommes d'armes du capitaine de renom qui vous ont rejoints. Une foule venue du quartier brûlé de la porte des Dragons rôde sur la co…",
+          "mission_au_tour": 48
+        },
+        {
+          "bataille": "La garde de la Gadoue murée",
+          "chef": "le capitaine des Arbalétriers",
+          "su_au_tour": 50,
+          "ou": "Le Crochet",
+          "hommes": 150,
+          "mission": "L'aube vient dans l'heure, et avec elle peut-être les dragons de l'ennemi, que vous n'avez plus revus depuis la nuit. Restez aux Rues de la poterne avec les hommes d'armes, et tirez sur ce qui monte du coin des Fours, d…",
+          "mission_au_tour": 40
+        },
+        {
+          "bataille": "La réserve de la rue de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 50,
+          "ou": "Le Crochet",
+          "hommes": 860,
+          "mission": "Vos hommes d'armes (2), ébranlés, se battent seuls aux Rues de la poterne, et vos arbalétriers voisins ont fui. Qu'ils tiennent collés au pied de la Courtine sud, sous le tir du château, et ne se laissent pas rompre : u…",
+          "mission_au_tour": 50
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 57,
+      "parti_au_tour": 57,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La barricade des Courtines préparée, affectez votre capacité de secours disponible à la colline de Rhaenys, où la colère reste à deux contre nous. La sortie des secours de la Fosse est bloquée par une foule : approchez par la rue de Fer, sans entrer dans la Fosse. Faites distribuer une fois 300 rations aux habitants dans une partie calme de Rhaenys que nous tenons seuls. Première heure après réception : approche prudente ; seconde : distribution réelle puis retour vers les Courtines. Gardez la porte de Fer et Devant la barbacane défendus. — LIMITE : Ne retirez ni la garde du mur ni celle de Devant la barbacane. Ne franchissez aucune porte extérieure. Aucun passage à travers la foule qui presse la Fosse, aucune marche au quartier des Dragons en feu. Pas de réquisition ni de proclamation risquée ; plafond de 300 rations, sans entamer deux jours de nourriture des hommes. — DEVANT L'IMPRÉVU : Si votre barricade est encore indispensable et inachevée, achevez-la avant le secours. Si un ennemi approche la porte de Fer, suspendez l'expédition et gardez vos postes. Si Rhaenys est disputé, incendié ou si la foule menace les porteurs, revenez par la rue de Fer sans combattre ; à la seconde heure, ne forcez pas un accès refusé. Si la distribution est déjà faite par des amis, ne la doublez pas : rentrez avec le grain. — COMPTE RENDU ATTENDU : Avant la fin de ces deux heures : départ réel, quartier atteint, quantité effectivement donnée et réaction des habitants ; sinon obstacle précis. Confirmez le retour, l'état de la porte et de la barricade ainsi que les traits restants.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "fer-piques",
+          "nom": "Piquiers (1)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 4440,
+            "y": 1992,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "porte-fer",
+              "nom": "La porte de Fer"
+            },
+            "repere": {
+              "nom": "La porte de Fer",
+              "distance_m": 0,
+              "distance_texte": "0 m",
+              "direction": null
+            },
+            "texte": "La porte de Fer — La porte de Fer"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La barricade des Courtines préparée, affectez votre capacité de secours disponible à la colline de Rhaenys, où la colère reste à deux contre nous. La sortie des secours de la Fosse est bloquée par une foule : approchez par la rue de Fer, sans entrer dans la Fosse. Faites distribuer une fois 300 rations aux habitants dans une partie calme de Rhaenys que nous tenons seuls. Première heure après réception : approche prudente ; seconde : distribution réelle puis retour vers les Courtines. Gardez la porte de Fer et Devant la barbacane défendus.",
+        "condition": "Si votre barricade est encore indispensable et inachevée, achevez-la avant le secours. Si un ennemi approche la porte de Fer, suspendez l'expédition et gardez vos postes. Si Rhaenys est disputé, incendié ou si la foule menace les porteurs, revenez par la rue de Fer sans combattre ; à la seconde heure, ne forcez pas un accès refusé. Si la distribution est déjà faite par des amis, ne la doublez pas : rentrez avec le grain.",
+        "suite": null,
+        "arret": "Ne retirez ni la garde du mur ni celle de Devant la barbacane. Ne franchissez aucune porte extérieure. Aucun passage à travers la foule qui presse la Fosse, aucune marche au quartier des Dragons en feu. Pas de réquisition ni de proclamation risquée ; plafond de 300 rations, sans entamer deux jours de nourriture des hommes.",
+        "roles": "",
+        "message": {
+          "mission": "La barricade des Courtines préparée, affectez votre capacité de secours disponible à la colline de Rhaenys, où la colère reste à deux contre nous. La sortie des secours de la Fosse est bloquée par une foule : approchez par la rue de Fer, sans entrer dans la Fosse. Faites distribuer une fois 300 rations aux habitants dans une partie calme de Rhaenys que nous tenons seuls. Première heure après réception : approche prudente ; seconde : distribution réelle puis retour vers les Courtines. Gardez la porte de Fer et Devant la barbacane défendus.",
+          "limite": "Ne retirez ni la garde du mur ni celle de Devant la barbacane. Ne franchissez aucune porte extérieure. Aucun passage à travers la foule qui presse la Fosse, aucune marche au quartier des Dragons en feu. Pas de réquisition ni de proclamation risquée ; plafond de 300 rations, sans entamer deux jours de nourriture des hommes.",
+          "imprevu": "Si votre barricade est encore indispensable et inachevée, achevez-la avant le secours. Si un ennemi approche la porte de Fer, suspendez l'expédition et gardez vos postes. Si Rhaenys est disputé, incendié ou si la foule menace les porteurs, revenez par la rue de Fer sans combattre ; à la seconde heure, ne forcez pas un accès refusé. Si la distribution est déjà faite par des amis, ne la doublez pas : rentrez avec le grain.",
+          "compte_rendu": "Avant la fin de ces deux heures : départ réel, quartier atteint, quantité effectivement donnée et réaction des habitants ; sinon obstacle précis. Confirmez le retour, l'état de la porte et de la barricade ainsi que les traits restants."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-porte-de-fer",
+          "nom": "La garde de la porte de Fer",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "fer-piques",
+              "nom": "Piquiers (1)"
+            },
+            {
+              "id": "fer-arbaletriers",
+              "nom": "Arbalétriers (2)"
+            },
+            {
+              "id": "fer-scorpions",
+              "nom": "Batterie de scorpions (3)"
+            },
+            {
+              "id": "fer-macons",
+              "nom": "Maçons et charpentiers (2)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "fer-manteaux",
+              "nom": "Manteaux d'or (Guet) (1)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 56,
+          "ou": "Le Donjon Rouge",
+          "hommes": 940,
+          "mission": "Le train est enfin dans Les cours, accès refermés. Achevez le ravitaillement de la Courtine sud pendant la première heure calme, sans dégarnir ses postes ni interrompre la surveillance des dessous. Fait nouveau : quatre…",
+          "mission_au_tour": 56
+        },
+        {
+          "bataille": "La garde de la porte des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 56,
+          "ou": "La Fosse aux Dragons",
+          "hommes": 800,
+          "mission": "La foule interdit maintenant la sortie : suspendez la marche forcée vers le quartier des Dragons et tentez d'abord de dégager pacifiquement les abords de la Fosse. Depuis le rempart, proposez du pain et de l'eau aux fam…",
+          "mission_au_tour": 56
+        },
+        {
+          "bataille": "La garde de la Gadoue murée",
+          "chef": "le capitaine des Arbalétriers",
+          "su_au_tour": 56,
+          "ou": "Le Crochet",
+          "hommes": 150,
+          "mission": "Vos arbalétriers sont signalés ralliés mais ébranlés : rassemblez-les au Crochet et remettez-les en ordre à couvert, sans les lancer à l'attaque. La priorité est désormais de refaire les traits de votre batterie à la Co…",
+          "mission_au_tour": 54
+        },
+        {
+          "bataille": "La réserve de la rue de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 56,
+          "ou": "Le Crochet",
+          "hommes": 860,
+          "mission": "Notre train est entré dans Les cours : il y reste pour le ravitaillement, protégé. Fait nouveau : un train ennemi d'environ cinquante hommes a été signalé au tour 55 aux casernes, en (2939,1372), en marche. Tentez un co…",
+          "mission_au_tour": 56
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 65,
+      "parti_au_tour": 65,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Rhaenys vient de monter à trois de colère contre nous. Remplacez l'attente de la barricade par un secours réel à la colline de Rhaenys, par la rue de Fer, dès réception. Faites-y une distribution de 300 rations, prélevées sur les réserves accessibles du camp, puis regagnez vos protections. Gardez la porte de Fer et Devant la barbacane. Les coureurs du roi annoncent son avant-garde ce soir : ne lui ouvrez qu'après identification et examen des abords. — LIMITE : 300 rations au total, aucune réquisition ni charge de foule. Ne franchissez pas la porte de la Fosse et n'allez pas à la porte des Dragons. Ne dégarnissez pas Fer ni Devant la barbacane. Le secours ne dépend plus d'une barricade simplement ordonnée mais jamais confirmée. — DEVANT L'IMPRÉVU : Si le trajet ou le quartier est menacé, suspendez le secours et revenez sans combat. Si les vivres ne peuvent réellement être obtenus, indiquez où ils sont bloqués, sans annoncer une distribution fictive. Si la marche dépasse la première heure, poursuivez la seconde sous les mêmes limites ; face à une attaque, gardez la porte et faites rentrer les porteurs. — COMPTE RENDU ATTENDU : Après les deux heures : quartier réellement atteint, rations effectivement données, route et obstacle éventuel, état de la barricade. Signalez séparément toute apparition des secours du roi et leur identité vérifiée.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "fer-piques",
+          "nom": "Piquiers (1)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 4440,
+            "y": 1992,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "porte-fer",
+              "nom": "La porte de Fer"
+            },
+            "repere": {
+              "nom": "La porte de Fer",
+              "distance_m": 0,
+              "distance_texte": "0 m",
+              "direction": null
+            },
+            "texte": "La porte de Fer — La porte de Fer"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Rhaenys vient de monter à trois de colère contre nous. Remplacez l'attente de la barricade par un secours réel à la colline de Rhaenys, par la rue de Fer, dès réception. Faites-y une distribution de 300 rations, prélevées sur les réserves accessibles du camp, puis regagnez vos protections. Gardez la porte de Fer et Devant la barbacane. Les coureurs du roi annoncent son avant-garde ce soir : ne lui ouvrez qu'après identification et examen des abords.",
+        "condition": "Si le trajet ou le quartier est menacé, suspendez le secours et revenez sans combat. Si les vivres ne peuvent réellement être obtenus, indiquez où ils sont bloqués, sans annoncer une distribution fictive. Si la marche dépasse la première heure, poursuivez la seconde sous les mêmes limites ; face à une attaque, gardez la porte et faites rentrer les porteurs.",
+        "suite": null,
+        "arret": "300 rations au total, aucune réquisition ni charge de foule. Ne franchissez pas la porte de la Fosse et n'allez pas à la porte des Dragons. Ne dégarnissez pas Fer ni Devant la barbacane. Le secours ne dépend plus d'une barricade simplement ordonnée mais jamais confirmée.",
+        "roles": "",
+        "message": {
+          "mission": "Rhaenys vient de monter à trois de colère contre nous. Remplacez l'attente de la barricade par un secours réel à la colline de Rhaenys, par la rue de Fer, dès réception. Faites-y une distribution de 300 rations, prélevées sur les réserves accessibles du camp, puis regagnez vos protections. Gardez la porte de Fer et Devant la barbacane. Les coureurs du roi annoncent son avant-garde ce soir : ne lui ouvrez qu'après identification et examen des abords.",
+          "limite": "300 rations au total, aucune réquisition ni charge de foule. Ne franchissez pas la porte de la Fosse et n'allez pas à la porte des Dragons. Ne dégarnissez pas Fer ni Devant la barbacane. Le secours ne dépend plus d'une barricade simplement ordonnée mais jamais confirmée.",
+          "imprevu": "Si le trajet ou le quartier est menacé, suspendez le secours et revenez sans combat. Si les vivres ne peuvent réellement être obtenus, indiquez où ils sont bloqués, sans annoncer une distribution fictive. Si la marche dépasse la première heure, poursuivez la seconde sous les mêmes limites ; face à une attaque, gardez la porte et faites rentrer les porteurs.",
+          "compte_rendu": "Après les deux heures : quartier réellement atteint, rations effectivement données, route et obstacle éventuel, état de la barricade. Signalez séparément toute apparition des secours du roi et leur identité vérifiée."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-porte-de-fer",
+          "nom": "La garde de la porte de Fer",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "fer-piques",
+              "nom": "Piquiers (1)"
+            },
+            {
+              "id": "fer-arbaletriers",
+              "nom": "Arbalétriers (2)"
+            },
+            {
+              "id": "fer-scorpions",
+              "nom": "Batterie de scorpions (3)"
+            },
+            {
+              "id": "fer-macons",
+              "nom": "Maçons et charpentiers (2)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "fer-manteaux",
+              "nom": "Manteaux d'or (Guet) (1)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 64,
+          "ou": "Le Donjon Rouge",
+          "hommes": 940,
+          "mission": "La Garde de maison est désormais réellement dans Ses caves : gardez ce débouché et recueillez son inspection, sans y ramener les autres postes. Nouveau fait T64 : environ cent coupe-jarrets en marche à (3383,1142), au m…",
+          "mission_au_tour": 65
+        },
+        {
+          "bataille": "La garde de la porte des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 64,
+          "ou": "La Fosse aux Dragons",
+          "hommes": 800,
+          "mission": "La Fosse est désormais à quatre de colère contre les Noirs, mais le secours n'a pas apaisé le quartier des Dragons. Les maçons venus de Fer ont aussi rebroussé chemin devant une foule hostile à Rhaenys. Cessez les distr…",
+          "mission_au_tour": 58
+        },
+        {
+          "bataille": "La garde de la Gadoue murée",
+          "chef": "le capitaine des Arbalétriers",
+          "su_au_tour": 64,
+          "ou": "Le Crochet",
+          "hommes": 150,
+          "mission": "Au tour 64, la Garde de maison a vu environ cent coupe-jarrets en marche au marché aux poissons (3383,1142). Votre batterie les avait à 189 m : interdisez par le tir leurs approches du château s'ils sont retrouvés et id…",
+          "mission_au_tour": 65
+        },
+        {
+          "bataille": "La réserve de la rue de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 64,
+          "ou": "Le Crochet",
+          "hommes": 890,
+          "mission": "La Garde Royale a décelé au tour 62 environ quatre-vingts coupe-jarrets au pied du Donjon côté Crochet ; ils ont décroché vers le marché aux poissons, dernière position aux Fours-Bas (3202,1122). Ne tenez donc plus le m…",
+          "mission_au_tour": 63
+        }
+      ]
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 68
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas. Un lieu qui porte `etat` (enfoncé, muré, en brèche, battu) a été vu ainsi au tour `etat_vu_au_tour` par une de tes troupes postée là ou à 150 m.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241,
+        "etat": "fermee",
+        "etat_vu_au_tour": 68
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276,
+        "etat": "muré : on ne passe pas",
+        "etat_vu_au_tour": 8
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  }
+}

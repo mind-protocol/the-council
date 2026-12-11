@@ -75,6 +75,7 @@ html[data-ciel="nuit"] .secteurs path.fosse { fill: #4a3d2e; stroke: #8a7a62; op
 html[data-ciel="nuit"] .secteurs path.fosse-arene { fill: #3a2f23; stroke: #9a8a70; opacity: 1; }
 html[data-ciel="nuit"] .secteurs .fosse-porte .tour { fill: #4a3d2e; stroke: #9a8a70; opacity: 1; }
 .secteurs path, .secteurs circle { fill: transparent; stroke: #5b4a3a; stroke-width: 1.3; stroke-dasharray: 7 5; vector-effect: non-scaling-stroke; pointer-events: none; opacity: .6; }
+.secteurs circle { stroke-width: 1; stroke-dasharray: 4 6; opacity: .28; }
 .secteurs .eau { stroke: #3f6f80; }
 .secteurs .en-zone { stroke: #8a1f2d; stroke-dasharray: none; stroke-width: 2.4; opacity: .95; fill: rgba(163, 24, 43, .04); }
 .secteurs .hors-zone { fill: rgba(60, 50, 40, .28); opacity: .5; }
@@ -178,7 +179,7 @@ html.photo #zones-combat { display: none !important; }
 #avis-etat button { position: absolute; right: 4px; top: 2px; border: 0; background: none; cursor: pointer; font-size: 15px; line-height: 1; padding: 4px; }
 html.photo #avis-etat { display: none; }
 /* Trois pastilles seulement : la voix, le château, le vol de reconnaissance. Tout autre groupe posé ici par un module reste masqué. */
-#outils-carte > .groupe:not(#groupe-dire, :has(#bouton-chateau), :has(#bouton-vol)) { display: none; }
+#outils-carte > .groupe:not(#groupe-dire, :has(#bouton-chateau), :has(#bouton-vol), .calendrier-campagne) { display: none; }
 #outils-carte .groupe { display: flex; align-items: stretch; height: 34px; background: color-mix(in srgb, rgba(255, 253, 246, .88) var(--part-jour, 100%), var(--nuit-fond, #1c1917)); -webkit-backdrop-filter: blur(6px) saturate(1.2); backdrop-filter: blur(6px) saturate(1.2); border: 1px solid color-mix(in srgb, var(--filet) 80%, transparent); border-radius: 17px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 4px 14px rgba(0,0,0,.16); pointer-events: auto; transition: box-shadow .15s, transform .15s; }
 #outils-carte .groupe[hidden] { display: none; }
 #outils-carte .groupe:hover { box-shadow: 0 1px 2px rgba(0,0,0,.14), 0 6px 18px rgba(0,0,0,.22); transform: translateY(-1px); }
@@ -310,6 +311,12 @@ h3.titre-joueur { font-family: Georgia, serif; margin: 12px 0 0; font-size: 15px
 #messages li.de-moi { background: var(--plein); color: #f4efe2; border-color: var(--encre); align-self: flex-end; }
 #messages li.de-table { background: var(--fond-alerte); border-color: #e2cf96; }
 #messages li .qui { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; opacity: .7; margin-bottom: 2px; }
+#messages li .qui-identite { display: flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; }
+#messages li .qui-identite img { width: 25px; height: 29px; object-fit: contain; flex: 0 0 auto; }
+#messages li .qui-identite small { display: block; font-size: 10px; font-weight: 400; opacity: .8; }
+.resume-messages li { display: flex; align-items: flex-start; gap: 6px; }
+.resume-messages .icone-commandant-message { width: 24px; height: 28px; object-fit: contain; flex: 0 0 auto; }
+.resume-messages li small { display: block; font-size: 10px; opacity: .75; }
 #messages li.compte-rendu { border-left: 4px solid var(--encre); max-width: 100%; }
 #messages .vide { background: none; border: 0; color: var(--encre-douce); font-style: italic; }
 #question { padding: 8px 10px 10px; border-top: 1px solid var(--filet); display: grid; gap: 6px; }
@@ -471,6 +478,7 @@ small.en-cours { display: block; color: var(--alerte) !important; margin-top: 2p
 #signaux { margin-top: 10px; display: grid; gap: 4px; }
 #signaux small { color: var(--encre-douce); font-weight: 400; }
 .trace-messager { stroke: #1f4a7a; stroke-width: 2; stroke-dasharray: 2 5; opacity: .85; fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; pointer-events: none; }
+.trace-messager.lettre-route { stroke: var(--bat, #1f4a7a); stroke-width: 3; stroke-dasharray: 9 5; opacity: .95; filter: drop-shadow(0 0 2px #fffdf6); }
 .trace-messager.tard { stroke: var(--alerte); }
 /* d'où vient chaque pion : son déplacement du tour d'avant */
 /* un trait clair sur un fond sombre : lisible de jour comme de nuit */
@@ -484,12 +492,12 @@ small.en-cours { display: block; color: var(--alerte) !important; margin-top: 2p
 html.photo .venues { display: none; }
 .trace-messager.en-route { stroke-dasharray: 1 4; opacity: .6; }
 .messager circle { fill: #fffdf6; stroke: #1f4a7a; stroke-width: 1.5; }
+.messager .cavalier-fond { fill: #fffdf6; stroke: #1f4a7a; stroke-width: 1.5; }
 .messager text, .place-chef text { font-size: 11px; text-anchor: middle; stroke: none; paint-order: normal; }
 .messager.en-route { cursor: help; }
 .messager.en-route circle { stroke-width: 2; }
 .messager.perdu circle { stroke: #6b5f55; stroke-dasharray: 3 2; fill: #e7e2d4; }
-.messager.arrive { opacity: .6; }
-.messager.retour { opacity: .75; }      /* le cavalier a remis son ordre et revient */
+.messager.arrive, .messager.retour { opacity: 1; }      /* le statut se lit sur la lettre, le pion reste pleinement visible */
 #compte-arbitre { font-weight: 600; }
 /* où en est l'arbitre : une barre, et ses étapes (tour_etat.progression) */
 .barre-arbitre { height: 8px; margin: 6px 0 0; border-radius: 4px; border: 1px solid var(--filet); background: var(--papier-fonce); overflow: hidden; }
@@ -543,7 +551,15 @@ html.photo .venues { display: none; }
 #fiche h4, #legende h4 { margin: 8px 0 2px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--encre-douce); }
 #fiche ul { margin: 0; padding-left: 16px; font-size: 13px; }
 #fiche .note { font-style: italic; color: var(--alerte); font-size: 12.5px; }
-#legende { padding: 12px 16px; border-bottom: 1px solid var(--filet); }
+#compteur { display: none; }
+#legende { position: absolute; right: 12px; bottom: 12px; z-index: 6; padding: 0; border: 0; font: 600 12px/1 "Segoe UI", system-ui, sans-serif; }
+#legende > summary { list-style: none; cursor: pointer; border: 1px solid var(--filet); border-radius: 5px; padding: 6px 10px; background: color-mix(in srgb, #fffdf6 var(--part-jour, 100%), var(--nuit-fond, #1c1917)); color: var(--encre); white-space: nowrap; }
+#legende > summary::-webkit-details-marker { display: none; }
+#legende > summary::after { content: ' ▾'; color: var(--encre-douce); }
+#legende[open] > summary::after { content: ' ▴'; }
+#legende .legende-contenu { display: none; position: absolute; bottom: calc(100% + 6px); right: 0; box-sizing: border-box; width: min(390px, calc(100vw - 32px)); max-height: min(65vh, 540px); overflow: auto; padding: 12px 14px; border: 1px solid var(--filet); border-radius: 6px; background: color-mix(in srgb, #fffdf6 97%, var(--nuit-fond, #1c1917)); box-shadow: 0 5px 20px rgba(0,0,0,.24); font-weight: 400; line-height: 1.35; }
+#legende[open] .legende-contenu { display: block; }
+#legende .legende-contenu h4:first-child { margin-top: 0; }
 #legende ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 12.5px; }
 #legende ul.icones { grid-template-columns: 1fr 1fr; }
 #legende svg { vertical-align: middle; }
@@ -715,11 +731,22 @@ path.geste.g-mesure { stroke-dasharray: 2 6; stroke-width: 3; }
 .parole textarea { width: 100%; min-width: 200px; font: inherit; border: 1px solid var(--bord); border-radius: 4px; padding: 3px 34px 3px 5px; resize: vertical; }
 .parole .voix-champ { flex: 1 1 100%; }
 .parole.arrive { animation: geste-arrive .45s ease-out both; }
+.lettres-messagers-camp { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }
+.lettre-messager-carte { display:block; position:absolute; left:0; top:0; transform:translate(-50%,-100%); width:max-content; max-width:135px; overflow:hidden; pointer-events:auto; cursor:pointer; padding:2px 6px; border:1.5px solid var(--teinte,#1f4a7a); border-radius:10px; background:#fffdf8; color:#251f19; box-shadow:0 2px 8px #0005; font:12px/1.3 system-ui,sans-serif; }
+.lettre-messager-carte .entete { display:flex; align-items:center; gap:4px; }
+.lettre-messager-carte .rang { display:inline-block; min-width:0; max-width:120px; height:18px; padding:0 4px; overflow:hidden; border-radius:9px; background:var(--teinte,#1f4a7a); color:#fff; font-size:10.5px; font-weight:700; line-height:18px; text-align:center; text-overflow:ellipsis; white-space:nowrap; }
+.lettre-messager-carte .statut-point { flex:none; width:7px; height:7px; border:1px solid #fff; border-radius:50%; box-shadow:0 0 0 1px #0004; }
+.lettre-messager-carte .resume, .lettre-messager-carte .contenu { display:none; }
+.lettre-messager-carte.ouverte { max-width:min(420px,70vw); max-height:min(55vh,480px); overflow:auto; padding:7px 10px 7px 12px; }
+.lettre-messager-carte.ouverte .rang { max-width:min(380px,65vw); }
+.lettre-messager-carte.ouverte .resume, .lettre-messager-carte.ouverte .contenu { display:block; margin-top:5px; }
+.lettre-messager-carte.ouverte .contenu { white-space:pre-wrap; }
 @media (prefers-reduced-motion: reduce) { .parole.arrive { animation: none; } }
 .masquer-gestes #paroles { display: none; }
 
 /* ---- le déroulé : un passage à la fois ---- */
 #zone-carte.deroule .parole:not(.courante) { display: none; }
+#zone-carte.deroule .calendrier-souverain .parole:not(.courante) { display: block; }
 #zone-carte.deroule .parole.courante { max-width: 330px; font-size: 14px; padding: 10px 13px 9px 15px; border-width: 2px; box-shadow: 0 0 0 4px #6b2fa033, 0 6px 22px #0006; animation: geste-arrive .4s ease-out both; }
 #zone-carte.deroule .geste:not(.courant) { animation: none; opacity: .13; }
 #zone-carte.deroule .geste-zone:not(.courant) { fill-opacity: .05 !important; }
@@ -1046,6 +1073,10 @@ html.photo #zone-carte { grid-area: carte; }
 .lignes-plan small.traduit { font-style: italic; }
 .lignes-plan button { justify-self: start; margin-top: 2px; }
 .pied-plan { display: grid; gap: 1px; margin-top: 4px; padding-top: 4px; border-top: 1px dotted var(--filet); font-size: 11.5px; color: var(--encre-douce); }
+.calendrier-plan { display: grid; gap: 3px; margin: 5px 0; padding: 5px 7px; border-left: 2px solid #8b6d38; background: color-mix(in srgb, #f3ead6 var(--part-jour, 100%), var(--nuit-fond, #1c1917)); font-size: 11.5px; }
+.calendrier-plan > b { font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--encre-douce); }
+.calendrier-plan div > b { white-space: nowrap; }
+.calendrier-plan i { font-style: normal; color: var(--encre-douce); }
 .carte-plan .actions, #plan-en-cours .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
 .carte-plan .actions button, #plan-en-cours button { width: auto; border: 1px solid var(--bord); background: color-mix(in srgb, #fffdf6 var(--part-jour, 100%), var(--nuit-fond, #1c1917)); color: var(--encre); border-radius: 3px; padding: 2px 8px; font-size: 12px; cursor: pointer; }
 .carte-plan .actions button:hover, #plan-en-cours button:hover:not(:disabled) { border-color: var(--encre); background: color-mix(in srgb, #fff var(--part-jour, 100%), var(--nuit-fond, #1c1917)); }
@@ -1145,14 +1176,29 @@ html[data-ciel="nuit"] #carte[data-temps="brouillard"]::after { background: #8a8
 .repere.bourg text { font-size: 12px; font-weight: 700; font-style: italic; }
 html[data-ciel="nuit"] .calque .repere.bourg path { fill: #d19a6c; stroke: #1c1917; }
 
-/* Les vivres du camp (table.js, majVivres) : dans le panneau de gauche, au siège du souverain */
-#vivres { font-size: 12.5px; padding: 2px 0 6px; }
-#vivres .note-vivres { margin: 0 0 5px; font-style: italic; opacity: .8; }
-#vivres .ligne-vivres { display: flex; justify-content: space-between; gap: 10px; padding: 1.5px 0; }
-#vivres .ligne-vivres.sous { padding-left: 12px; opacity: .8; }
-#vivres .ligne-vivres b { font-weight: 600; white-space: nowrap; }
-#vivres .ligne-vivres.court b, #vivres .faim-vivres b { color: var(--rouge, #a3182b); }
-#vivres .faim-vivres { margin: 6px 0 0; }
+/* Les vivres : alerte et durée de tenue en tête, détails des stocks ensuite. */
+#vivres { padding: 4px 0 2px; font-size: 12px; }
+#bloc-vivres > summary { display: flex; align-items: center; gap: 8px; }
+#vivres .resume-summary-vivres { margin-left: auto; color: var(--encre-douce); font: 600 11px system-ui, sans-serif; text-align: right; }
+#vivres .badge-vivres { margin-left: auto; padding: 2px 7px; color: #fff; background: #a3182b; border-radius: 10px; font: 700 10px system-ui, sans-serif; }
+#vivres .resume-vivres { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-left: 4px solid; border-radius: 5px; }
+#vivres .resume-vivres.favorable { color: #245c39; background: #eaf3e9; border-color: #3b8052; }
+#vivres .resume-vivres.tendu { color: #76500e; background: #fbf1d8; border-color: #c38b24; }
+#vivres .resume-vivres.critique { color: #8c1f2c; background: #f8e7e8; border-color: #b52e3e; }
+#vivres .icone-vivres { display: grid; flex: none; place-items: center; width: 25px; height: 25px; border: 1px solid currentColor; border-radius: 50%; font-size: 15px; font-weight: 800; }
+#vivres .resume-texte { display: grid; gap: 2px; min-width: 0; }
+#vivres .resume-texte b { font-size: 15px; line-height: 1.15; }
+#vivres .resume-texte small { font-size: 11px; opacity: .86; }
+#vivres .tenues-vivres { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0; }
+#vivres .tenue-vivres { display: flex; flex: 1 1 125px; justify-content: space-between; gap: 8px; padding: 5px 7px; background: rgba(128, 112, 82, .09); border-radius: 4px; }
+#vivres .tenue-vivres b { white-space: nowrap; }
+#vivres .sources-vivres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+#vivres .sources-vivres > span { display: grid; gap: 1px; min-width: 0; padding: 5px 7px; background: rgba(128, 112, 82, .07); border-radius: 4px; }
+#vivres .sources-vivres small { color: var(--encre-douce); font-size: 10px; }
+#vivres .sources-vivres b, #vivres .reserve-vivres b { font-weight: 700; font-variant-numeric: tabular-nums; }
+#vivres .reserve-vivres { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; padding: 5px 7px; color: #6b5229; background: #f2ecdc; border-radius: 4px; }
+#vivres .faim-vivres { display: grid; gap: 3px; margin: 7px 0 0; padding: 6px 8px; color: #8c1f2c; background: #f8e7e8; border-radius: 4px; }
+#vivres .note-vivres { margin: 6px 0 0; color: var(--encre-douce); font-size: 10.5px; }
 #bloc-vivres.alerte > summary { color: var(--rouge, #a3182b); }
 
 /* Le choix d un lieu du Donjon Rouge comme destination (table.js, majChoixChateau) */

@@ -1,0 +1,580 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Hommes d'armes, qui commande « Barbacane » pour les noirs : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "noirs",
+  "tour": 5,
+  "bataille": {
+    "id": "rhaenyra-barbacane",
+    "nom": "Barbacane",
+    "chef": "le capitaine des Hommes d'armes",
+    "avec": "n2-hommes-d-armes-2",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "n2-marins-armes-1",
+      "nom": "Marins armés",
+      "type": "marins-armes",
+      "joueur": "rhaenyra",
+      "effectif": 300,
+      "effectif_depart": 300,
+      "x": 3624,
+      "y": 120,
+      "secteur": "nera-amont",
+      "lieu": "à bord : Escadre de nefs de guerre",
+      "posture": "embarqué",
+      "a_bord_de": "n2-escadre-1",
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "n2-hommes-d-armes-1",
+      "nom": "Hommes d'armes (1)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 400,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 400,
+      "x": 3624,
+      "y": 120,
+      "secteur": "nera-amont",
+      "lieu": "à bord : Escadre de nefs de guerre",
+      "posture": "embarqué",
+      "a_bord_de": "n2-escadre-1",
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre"
+    },
+    {
+      "id": "n2-archers-1",
+      "nom": "Archers (1)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 300,
+      "effectif_depart": 300,
+      "x": 3624,
+      "y": 120,
+      "secteur": "nera-amont",
+      "lieu": "à bord : Escadre de nefs de guerre",
+      "posture": "embarqué",
+      "a_bord_de": "n2-escadre-1",
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "n2-hommes-d-armes-2",
+      "nom": "Hommes d'armes (2)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "chef": "un capitaine de renom",
+      "capitaine_de_renom": true,
+      "effectif": 400,
+      "equipements": [
+        "bélier",
+        "mantelets"
+      ],
+      "effectif_depart": 400,
+      "x": 3674,
+      "y": 120,
+      "secteur": "port",
+      "lieu": "à bord : Cogues de transport",
+      "posture": "embarqué",
+      "a_bord_de": "n2-cogues-1",
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre"
+    },
+    {
+      "id": "n2-hommes-d-armes-3",
+      "nom": "Hommes d'armes (3)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 400,
+      "effectif_depart": 400,
+      "x": 3674,
+      "y": 120,
+      "secteur": "port",
+      "lieu": "à bord : Cogues de transport",
+      "posture": "embarqué",
+      "a_bord_de": "n2-cogues-1",
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre"
+    },
+    {
+      "id": "n2-sapeurs-1",
+      "nom": "Sapeurs (1)",
+      "type": "sapeurs",
+      "joueur": "rhaenyra",
+      "effectif": 100,
+      "equipements": [
+        "mantelets"
+      ],
+      "notes": "Retirent 1d3+1 points par heure à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois heures de sape au même endroit.",
+      "effectif_depart": 100,
+      "x": 3674,
+      "y": 120,
+      "secteur": "port",
+      "lieu": "à bord : Cogues de transport",
+      "posture": "embarqué",
+      "a_bord_de": "n2-cogues-1",
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre"
+    },
+    {
+      "id": "n2-train-1",
+      "nom": "Train de bagages (1)",
+      "type": "train",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "x": 3674,
+      "y": 120,
+      "secteur": "port",
+      "lieu": "à bord : Cogues de transport",
+      "posture": "embarqué",
+      "a_bord_de": "n2-cogues-1",
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "rations": 769
+    }
+  ],
+  "observations": [],
+  "portes": [],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 1,
+      "parti_au_tour": 1,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Débarquez, exploitez la porte de la Gadoue fêlée, puis prenez et tenez le Donjon Rouge. Coordonnez l'assaut commun avec la disponibilité confirmée de l'Infiltration.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "n2-hommes-d-armes-2",
+          "nom": "Hommes d'armes (2)",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "un capitaine de renom",
+          "position": {
+            "x": 3674,
+            "y": 120,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "port",
+              "nom": "Le port et ses hangars"
+            },
+            "repere": {
+              "nom": "Le mole au grain",
+              "distance_m": 50,
+              "distance_texte": "50 m",
+              "direction": "à l'est"
+            },
+            "texte": "Le port et ses hangars — 50 m à l'est de : Le mole au grain"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3384,
+          "y": 612,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Débarquez, exploitez la porte de la Gadoue fêlée, puis prenez et tenez le Donjon Rouge. Coordonnez l'assaut commun avec la disponibilité confirmée de l'Infiltration.",
+        "condition": "",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "message": {
+          "mission": "Débarquez, exploitez la porte de la Gadoue fêlée, puis prenez et tenez le Donjon Rouge. Coordonnez l'assaut commun avec la disponibilité confirmée de l'Infiltration.",
+          "limite": "",
+          "imprevu": "",
+          "compte_rendu": ""
+        },
+        "bataille": {
+          "id": "rhaenyra-barbacane",
+          "nom": "Barbacane",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "n2-marins-armes-1",
+              "nom": "Marins armés"
+            },
+            {
+              "id": "n2-hommes-d-armes-1",
+              "nom": "Hommes d'armes (1)"
+            },
+            {
+              "id": "n2-archers-1",
+              "nom": "Archers (1)"
+            },
+            {
+              "id": "n2-hommes-d-armes-2",
+              "nom": "Hommes d'armes (2)"
+            },
+            {
+              "id": "n2-hommes-d-armes-3",
+              "nom": "Hommes d'armes (3)"
+            },
+            {
+              "id": "n2-sapeurs-1",
+              "nom": "Sapeurs (1)"
+            },
+            {
+              "id": "n2-train-1",
+              "nom": "Train de bagages (1)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Infiltration",
+          "chef": "le capitaine des Coupe-jarrets",
+          "su_au_tour": 1,
+          "ou": "La Néra en amont",
+          "hommes": 280,
+          "mission": "Empruntez le passage confirmé de Maegor pour participer à l'assaut commun. Comptez au moins six heures de franchissement après votre arrivée.",
+          "mission_au_tour": 1
+        },
+        {
+          "bataille": "Réserve",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 1,
+          "ou": "L'embouchure de la Néra",
+          "hommes": 400
+        },
+        {
+          "bataille": "Nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 1,
+          "ou": "La plaine du nord",
+          "hommes": 1260,
+          "mission": "Fixez la porte des Dragons et attaquez en situation favorable. Envisagez ensuite le vieux septuaire par un accès reconnu.",
+          "mission_au_tour": 1
+        },
+        {
+          "bataille": "Flotte",
+          "chef": "le capitaine des Galères de guerre",
+          "su_au_tour": 1,
+          "ou": "L'embouchure de la Néra",
+          "mission": "Assurez le débarquement, le ravitaillement et l'évacuation.",
+          "mission_au_tour": 1
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 3,
+      "parti_au_tour": 3,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Ser Steffon, la reine autorise une passe de Caraxès pour faire taire la batterie signalée à la Gadoue, lorsque votre bataille sera prête à exploiter son silence. Préparez cette coordination pour avancer vers la porte conformément à votre mission. Une suppression réussie peut durer environ une heure ; elle ne garantit pas la destruction des engins. — LIMITE : Ne comptez pas sur une passe avant confirmation de votre disponibilité et accord sur son déclenchement. Cette aide ne lève pas la condition de jonction avec l’Infiltration avant l’assaut commun du château. — DEVANT L'IMPRÉVU : Si vous n’êtes pas prêt, faites différer la passe. Si la batterie a changé de position, transmettez son emplacement avant l’intervention. Si elle continue à tirer après le passage du dragon, ne supposez pas l’approche dégagée : adaptez votre action à ce que vous voyez et signalez l’échec ; aucune seconde passe n’est promise. — COMPTE RENDU ATTENDU : Faites parvenir à Daemon et à la reine votre disponibilité, l’obstacle à neutraliser et le moment où vous pourrez profiter de l’appui. Après la passe, rapportez si le tir a cessé et quelle progression elle a permise.",
+      "ordre": {
+        "rang": 5,
+        "unite": {
+          "id": "n2-hommes-d-armes-2",
+          "nom": "Hommes d'armes (2)",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "un capitaine de renom",
+          "position": {
+            "x": 3674,
+            "y": 120,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "port",
+              "nom": "Le port et ses hangars"
+            },
+            "repere": {
+              "nom": "Le mole au grain",
+              "distance_m": 50,
+              "distance_texte": "50 m",
+              "direction": "à l'est"
+            },
+            "texte": "Le port et ses hangars — 50 m à l'est de : Le mole au grain"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3384,
+          "y": 612,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Ser Steffon, la reine autorise une passe de Caraxès pour faire taire la batterie signalée à la Gadoue, lorsque votre bataille sera prête à exploiter son silence. Préparez cette coordination pour avancer vers la porte conformément à votre mission. Une suppression réussie peut durer environ une heure ; elle ne garantit pas la destruction des engins.",
+        "condition": "Si vous n’êtes pas prêt, faites différer la passe. Si la batterie a changé de position, transmettez son emplacement avant l’intervention. Si elle continue à tirer après le passage du dragon, ne supposez pas l’approche dégagée : adaptez votre action à ce que vous voyez et signalez l’échec ; aucune seconde passe n’est promise.",
+        "suite": null,
+        "arret": "Ne comptez pas sur une passe avant confirmation de votre disponibilité et accord sur son déclenchement. Cette aide ne lève pas la condition de jonction avec l’Infiltration avant l’assaut commun du château.",
+        "roles": "",
+        "message": {
+          "mission": "Ser Steffon, la reine autorise une passe de Caraxès pour faire taire la batterie signalée à la Gadoue, lorsque votre bataille sera prête à exploiter son silence. Préparez cette coordination pour avancer vers la porte conformément à votre mission. Une suppression réussie peut durer environ une heure ; elle ne garantit pas la destruction des engins.",
+          "limite": "Ne comptez pas sur une passe avant confirmation de votre disponibilité et accord sur son déclenchement. Cette aide ne lève pas la condition de jonction avec l’Infiltration avant l’assaut commun du château.",
+          "imprevu": "Si vous n’êtes pas prêt, faites différer la passe. Si la batterie a changé de position, transmettez son emplacement avant l’intervention. Si elle continue à tirer après le passage du dragon, ne supposez pas l’approche dégagée : adaptez votre action à ce que vous voyez et signalez l’échec ; aucune seconde passe n’est promise.",
+          "compte_rendu": "Faites parvenir à Daemon et à la reine votre disponibilité, l’obstacle à neutraliser et le moment où vous pourrez profiter de l’appui. Après la passe, rapportez si le tir a cessé et quelle progression elle a permise."
+        },
+        "bataille": {
+          "id": "rhaenyra-barbacane",
+          "nom": "Barbacane",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "n2-marins-armes-1",
+              "nom": "Marins armés"
+            },
+            {
+              "id": "n2-hommes-d-armes-1",
+              "nom": "Hommes d'armes (1)"
+            },
+            {
+              "id": "n2-archers-1",
+              "nom": "Archers (1)"
+            },
+            {
+              "id": "n2-hommes-d-armes-2",
+              "nom": "Hommes d'armes (2)"
+            },
+            {
+              "id": "n2-hommes-d-armes-3",
+              "nom": "Hommes d'armes (3)"
+            },
+            {
+              "id": "n2-sapeurs-1",
+              "nom": "Sapeurs (1)"
+            },
+            {
+              "id": "n2-train-1",
+              "nom": "Train de bagages (1)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Infiltration",
+          "chef": "le capitaine des Coupe-jarrets",
+          "su_au_tour": 2,
+          "ou": "La Néra en amont",
+          "hommes": 280,
+          "mission": "Luthor, poursuivez l’infiltration par le passage confirmé de Maegor afin de participer à la prise et à la tenue du Donjon Rouge. Ce passage laisse franchir au plus cinquante hommes par heure, à pied et sans engin : comp…",
+          "mission_au_tour": 3
+        },
+        {
+          "bataille": "Réserve",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 2,
+          "ou": "L'embouchure de la Néra",
+          "hommes": 400
+        },
+        {
+          "bataille": "Nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 2,
+          "ou": "La plaine du nord",
+          "hommes": 1250,
+          "mission": "Ser Lorent, la reine confirme : prenez la porte des Dragons, et ne vous bornez plus à la fixer. Cette ouverture doit retenir les défenseurs au nord et donner un autre accès à notre armée. Votre rapport de batterie est c…",
+          "mission_au_tour": 3
+        },
+        {
+          "bataille": "Flotte",
+          "chef": "le capitaine des Galères de guerre",
+          "su_au_tour": 2,
+          "ou": "Le port et ses hangars",
+          "mission": "Lord Corlys, assurez le débarquement, le ravitaillement et l’évacuation de notre armée. Darklyn doit ouvrir la Gadoue ; son dernier rapport ne confirme pas encore un débarquement achevé. Votre signalement de scorpions e…",
+          "mission_au_tour": 3
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 6,
+      "parti_au_tour": 5,
+      "par": "cavalier",
+      "en_cours_de_tour": true,
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Ser Steffon, voici le compte de Corlys écrit hier à la treizième heure : aucun passager ne lui est signalé dans ses cogues et aucun débarquement sûr n’est confirmé. Votre rapport de la même heure vous donne encore embarqué et demande l’acheminement des navires. Rapprochez directement vos comptes avec lui et établissez l’accès réel pour poursuivre votre mission de débarquement puis de prise de la Gadoue. Corlys reçoit la même demande de liaison ; vous restez maîtres de l’exécution dans vos commandements respectifs. — LIMITE : L’absence de tir sur votre position ne prouve pas qu’un quai soit sûr. Ne comptez pas sur une passe aérienne non coordonnée ; la reconnaissance proposée ne vaut ni suppression de la batterie ni signal d’assaut. — DEVANT L'IMPRÉVU : Si vous avez déjà débarqué à réception, transmettez votre position réelle à Corlys et poursuivez votre mission sans revenir en arrière. Si vous êtes encore embarqué, faites établir avec lui le transport et l’accès effectivement disponibles. Si cet accès reste interdit, précisez ce qui vous arrête ; si seul l’appui aérien manque, annoncez l’obstacle identifié et votre disponibilité réelle pour l’exploiter. — COMPTE RENDU ATTENDU : Rapportez dès accord avec Corlys ce qui est à terre, ce qui demeure embarqué et ce qui bloque encore. Confirmez à Daemon et à la reine votre disponibilité avant toute demande de passe coordonnée.",
+      "ordre": {
+        "rang": 3,
+        "unite": {
+          "id": "n2-hommes-d-armes-2",
+          "nom": "Hommes d'armes (2)",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "un capitaine de renom",
+          "position": {
+            "x": 3674,
+            "y": 120,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "port",
+              "nom": "Le port et ses hangars"
+            },
+            "repere": {
+              "nom": "Le mole au grain",
+              "distance_m": 50,
+              "distance_texte": "50 m",
+              "direction": "à l'est"
+            },
+            "texte": "Le port et ses hangars — 50 m à l'est de : Le mole au grain"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Ser Steffon, voici le compte de Corlys écrit hier à la treizième heure : aucun passager ne lui est signalé dans ses cogues et aucun débarquement sûr n’est confirmé. Votre rapport de la même heure vous donne encore embarqué et demande l’acheminement des navires. Rapprochez directement vos comptes avec lui et établissez l’accès réel pour poursuivre votre mission de débarquement puis de prise de la Gadoue. Corlys reçoit la même demande de liaison ; vous restez maîtres de l’exécution dans vos commandements respectifs.",
+        "condition": "Si vous avez déjà débarqué à réception, transmettez votre position réelle à Corlys et poursuivez votre mission sans revenir en arrière. Si vous êtes encore embarqué, faites établir avec lui le transport et l’accès effectivement disponibles. Si cet accès reste interdit, précisez ce qui vous arrête ; si seul l’appui aérien manque, annoncez l’obstacle identifié et votre disponibilité réelle pour l’exploiter.",
+        "suite": null,
+        "arret": "L’absence de tir sur votre position ne prouve pas qu’un quai soit sûr. Ne comptez pas sur une passe aérienne non coordonnée ; la reconnaissance proposée ne vaut ni suppression de la batterie ni signal d’assaut.",
+        "roles": "",
+        "message": {
+          "mission": "Ser Steffon, voici le compte de Corlys écrit hier à la treizième heure : aucun passager ne lui est signalé dans ses cogues et aucun débarquement sûr n’est confirmé. Votre rapport de la même heure vous donne encore embarqué et demande l’acheminement des navires. Rapprochez directement vos comptes avec lui et établissez l’accès réel pour poursuivre votre mission de débarquement puis de prise de la Gadoue. Corlys reçoit la même demande de liaison ; vous restez maîtres de l’exécution dans vos commandements respectifs.",
+          "limite": "L’absence de tir sur votre position ne prouve pas qu’un quai soit sûr. Ne comptez pas sur une passe aérienne non coordonnée ; la reconnaissance proposée ne vaut ni suppression de la batterie ni signal d’assaut.",
+          "imprevu": "Si vous avez déjà débarqué à réception, transmettez votre position réelle à Corlys et poursuivez votre mission sans revenir en arrière. Si vous êtes encore embarqué, faites établir avec lui le transport et l’accès effectivement disponibles. Si cet accès reste interdit, précisez ce qui vous arrête ; si seul l’appui aérien manque, annoncez l’obstacle identifié et votre disponibilité réelle pour l’exploiter.",
+          "compte_rendu": "Rapportez dès accord avec Corlys ce qui est à terre, ce qui demeure embarqué et ce qui bloque encore. Confirmez à Daemon et à la reine votre disponibilité avant toute demande de passe coordonnée."
+        },
+        "bataille": {
+          "id": "rhaenyra-barbacane",
+          "nom": "Barbacane",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "n2-marins-armes-1",
+              "nom": "Marins armés"
+            },
+            {
+              "id": "n2-hommes-d-armes-1",
+              "nom": "Hommes d'armes (1)"
+            },
+            {
+              "id": "n2-archers-1",
+              "nom": "Archers (1)"
+            },
+            {
+              "id": "n2-hommes-d-armes-2",
+              "nom": "Hommes d'armes (2)"
+            },
+            {
+              "id": "n2-hommes-d-armes-3",
+              "nom": "Hommes d'armes (3)"
+            },
+            {
+              "id": "n2-sapeurs-1",
+              "nom": "Sapeurs (1)"
+            },
+            {
+              "id": "n2-train-1",
+              "nom": "Train de bagages (1)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Infiltration",
+          "chef": "le capitaine des Coupe-jarrets",
+          "su_au_tour": 4,
+          "ou": "La Néra en amont",
+          "hommes": 280,
+          "mission": "Luthor, poursuivez l’infiltration par le passage confirmé de Maegor afin de participer à la prise et à la tenue du Donjon Rouge. Ce passage laisse franchir au plus cinquante hommes par heure, à pied et sans engin : comp…",
+          "mission_au_tour": 3
+        },
+        {
+          "bataille": "Réserve",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 4,
+          "ou": "L'embouchure de la Néra",
+          "hommes": 400
+        },
+        {
+          "bataille": "Nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 4,
+          "ou": "Le faubourg royal",
+          "hommes": 1250,
+          "mission": "Ser Lorent, la reine confirme : prenez la porte des Dragons, et ne vous bornez plus à la fixer. Cette ouverture doit retenir les défenseurs au nord et donner un autre accès à notre armée. Votre rapport de batterie est c…",
+          "mission_au_tour": 3
+        },
+        {
+          "bataille": "Flotte",
+          "chef": "le capitaine des Galères de guerre",
+          "su_au_tour": 4,
+          "ou": "Le port et ses hangars",
+          "mission": "Lord Corlys, rapprochez directement votre compte de transport de celui de Darklyn pour permettre le débarquement déjà ordonné. Vos deux rapports, écrits hier à la treizième heure, ne concordent pas : vous ne signalez au…",
+          "mission_au_tour": 5
+        }
+      ]
+    }
+  ],
+  "souverain": {
+    "nom": "Rhaenyra Targaryen",
+    "dernier_lieu_connu": "La plaine du couchant"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 5
+  }
+}

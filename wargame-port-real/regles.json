@@ -42,8 +42,8 @@
       "noirs",
       "verts"
     ],
-    "batailles_gratuites": 5,
-    "batailles_max": 5,
+    "batailles_gratuites": 6,
+    "batailles_max": 6,
     "etendue_bataille_m": 300,
     "cavaliers_du_souverain": 2,
     "cavaliers_par_achat": 2,
@@ -88,10 +88,10 @@
   },
   "_peuple": "Réglages du peuple (outils/peuple.mjs, livret chapitre 12). emeute_auto : true = aux comptes d'aube, le moteur fait naître la foule d'un quartier à colère 6 et la fait retomber ; false = l'arbitre le fait à la main, comme avant. ÉTEINT pendant la partie 2 : mettre true pour la partie 3 (relu à chaque aube, sans relance). proclamation_seuil / proclamation_bevue : 2d6, à ce total ou plus elle porte, à ce total ou moins elle se retourne ; proclamations_par_jour : par quartier et par camp ; foule_rentre_a : colère à laquelle la foule rentre chez elle ; colere_apres_dispersion : colère laissée par une foule dispersée au combat.",
   "peuple": {
-    "emeute_auto": false,
+    "emeute_auto": true,
     "proclamation_seuil": 8,
     "proclamation_bevue": 4,
-    "proclamations_par_jour": 1,
+    "proclamations_par_jour": 0,
     "foule_effectif": 500,
     "foule_rentre_a": 4,
     "colere_apres_dispersion": 5
@@ -155,7 +155,8 @@
         "heures_permises": [
           1,
           2,
-          3
+          3,
+          6
         ],
         "distance_de_contact_m": 400
       },

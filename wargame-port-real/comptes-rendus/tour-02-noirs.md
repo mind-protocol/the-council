@@ -1,9 +1,5 @@
-Premier jour, de la treizième heure jusqu'à l'aube du deuxième jour. Aucun combat.
-
-Syrax est restée posée au camp du couchant, la reine auprès d'elle ; elle est reposée.
-
-Deux ordres ne sont pas partis : celui de Fumée-des-Mers (aucun cavalier ne joint la rive sud depuis la plaine du couchant, la Néra et les portes closes barrent la route), et celui des gens de Mysaria (même raison : pas de chemin jusqu'au Culpucier). Fumée-des-Mers est resté posé sur la rive sud.
-
-De votre camp, rien n'est sorti par l'ouest de la nuit. À l'aube, la brume s'est levée sur la baie.
-
-On dit l'ost du roi à 3 ou 5 jours de marche ; rien de sûr.
+## Tour 02
+La reine ne voit pas de sa place les opérations des colonnes éloignées ; leurs nouvelles viennent des cavaliers.
+Caraxès a traversé le ciel en reconnaissance haute et s'est posé aux baraques du gué, sans essuyer de trait. Ses observations sont sur votre carte.
+L'aube du deuxième jour se lève. On dit l'ost du roi à 2 ou 4 jours de marche ; rien de sûr.
+Aucun de vos ordres personnels n'est resté sans départ ce tour.

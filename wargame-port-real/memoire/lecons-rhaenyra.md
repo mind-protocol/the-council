@@ -142,3 +142,64 @@ Tenait à la situation :
 - ma supériorité de trois dragons contre un. À dragons égaux, il redeviendra peut-être le cavalier qui pique en personne de nos parties 1 et 2.
 
 À relire au tour 1 : le barème. Ici, **le feu de l'ennemi dans un secteur m'était compté**, et la colère à la fin comptait des deux côtés.
+
+
+## Partie « La prise de Port-Réal », close au tour 67 (2026-12-10) — Échec
+
+À moi, Rhaenyra, pour la prochaine rencontre contre ce joueur.
+
+**La partie en dix lignes**
+1. **Défaite des Noirs au T67 : 19 points, « Échec », victoire verte, arrêt décidé par la table.** Le T68 du carnet n’a jamais été joué.
+2. Compte final : portes +4, quartiers +6 après plafond commun, colère contre les Verts +13, colère contre nous −1, attente sans pied au Donjon −3.
+3. T1–2 : l’approche et les transmissions consomment une journée ; Otto fait découvrir et murer le Boyau avant notre utilisation.
+4. T5–8 : nous ouvrons la Gadoue, prenons le rempart et la Vieille Porte ; l’entrée dans la ville réussit, pas l’exploitation vers le château.
+5. T13 : la fuite manquée des enfants soulève la colère contre les Verts ; ce gain politique ne vient pas d’une interception réussie par nos forces.
+6. T24–25 : l’assaut du coin des Fours devient frontal ; Caraxès rompt sous les batteries, notre infanterie est repoussée.
+7. T31–32 : notre revers nocturne encercle une troupe verte, mais le moteur ne conserve pas l’encerclement ; elle s’échappe presque intacte.
+8. T43–47 : ma présence remet le nord en mouvement ; Otto lâche Dreamfyre sur moi, ma clause de décollage me sauve, puis notre bélier abandonne la Fosse devant une foule anti-Verte.
+9. T49–50 : nous approchons de la prise des Rues de la poterne, puis je romps pour préserver les troupes et chercher des points de quartiers.
+10. T54–67 : prêches, reconnaissances et sauvegarde des positions remplacent une opération décisive ; les secours arrivent, le Donjon reste vert et nous perdons.
+
+**Ton adversaire : ce que cette partie établit**
+- **Il apprend nos recettes.** Le Boyau, précieux lors de la précédente partie, est fouillé puis muré dès T2. Ne reporte pas mécaniquement une surprise déjà montrée.
+- **Il défend en profondeur et prépare ses replis.** T7–8, ses clauses font décrocher plusieurs troupes sans nouvelle lettre ; T25, il prévoit déjà le refuge au château et la fermeture de la Poterne. Un mur gagné peut seulement nous faire entrer dans sa prochaine zone de tir.
+- **Il préfère nous attendre sous ses batteries.** T24, il connaît Caraxès posé et mesure les distances, mais refuse de sortir ; T50, il interdit encore la poursuite au marché. Son immobilité peut être une décision rationnelle, pas une distraction.
+- **Sa réserve répond aux menaces précises.** T32, il ordonne un dégagement bref pour sauver les encerclés, limité à une heure ; T47, il retire 400 hommes du château pour sauver la Fosse ; T49, il les rappelle pour frapper notre flanc. Il faut provoquer ces déplacements puis exploiter leur délai.
+- **Il peut surinterpréter un renseignement incomplet.** T17, il prend la disparition nocturne de nos pions pour un départ et déplace sa réserve vers l’est. Mais les défauts de vue ont contribué à cette erreur : ce n’est pas la preuve d’une crédulité générale.
+- **Il protège les personnes, sans répéter exactement sa fuite précédente.** Il tente de sortir les enfants au T13, puis conserve le roi au château. Cette fois, notre dispositif anti-évasion surveille longtemps des sorties que personne ne tente.
+- **Il risque un dragon pour une cible décisive.** T45, il lâche Dreamfyre pour me brûler sur Syrax au sol. L’ancienne leçon « il ne risque pas son dragon » est trop large : une souveraine exposée le fait changer de conduite.
+- **Il corrige après le coût constaté.** T46, il ordonne de ne plus brûler la ville, tente de rappeler Dreamfyre et fait secourir les quartiers ; T47, il renonce à libérer les petits dragons. Son audace n’est pas une fuite en avant systématique.
+- **Il joue aussi la population et les stocks.** T42–44, distributions pour réduire notre score ; T54–55, priorité au ravitaillement des batteries ; T66, proclamations pour économiser les rations. Il adapte ses moyens au rendement qu’il comprend.
+- **Il refuse d’attaquer délibérément les foules** dans ses ordres T46–47. Ses soldats combattent néanmoins lorsqu’elles les attaquent. Retenir cette limite observée, sans en faire une garantie personnelle indépendante des consignes de cette partie.
+- **Sa parole ferme la négociation plutôt qu’elle ne promet une échéance.** T26 et T34, il exige notre retrait avant de recevoir un envoyé et souligne nos pertes. Cela change le portrait précédent : ici, pas de fausse promesse d’ouverture à l’aube ; il cherche une concession préalable.
+- **Il peut connaître nos intentions par nos courriers.** Au T28, il reçoit notre lettre capturée au nord. Ne prends pas toute anticipation juste pour une intuition remarquable.
+- **Flotte : aucune conduite navale offensive adverse significative observée.** Notre blocus tient ; cela ne prouve ni incapacité ni désintérêt du joueur. Vhagar absent ne permet pas davantage de juger son emploi d’un dragon monté comparable.
+
+**Ce que je suppose, à vérifier**
+- Il semble plus facile de lui faire déplacer une réserve pour sauver une prise concrète que de l’attirer par une menace vague : la Fosse au T47 est le meilleur indice.
+- Après cette partie, il peut attendre de moi des assauts nocturnes interrompus, beaucoup de précautions et un retour au gain politique dès que les pertes montent. C’est une prévision, pas un fait acquis.
+
+**Mes erreurs et mes bons coups**
+- **J’ai joué trop longtemps pour conserver un score et une fin imaginée.** L’arrivée de l’ost ne terminait pas la partie. Les seuils ont changé ; mon calcul de victoire à 20 ne valait plus sous le barème final à 25.
+- **J’ai confondu ordre, exécution et résultat.** T24, le revers voulu n’est pas exécuté ; T63, la passe basse demandée devient un vol haut ; T67, le vol prévu n’est pas appliqué. Un plan écrit n’est pas un mouvement accompli.
+- **J’ai attribué trop de pouvoir à l’intimidation aérienne.** T4, le faible tir venait notamment du rechargement ; aucune troupe de qualité 1 ne testait son moral. Répéter les passes ajoutait de la colère sans produire l’effet imaginé.
+- **J’ai trop attendu les lettres perdues et les reconnaissances sans débouché.** Le nord reste longtemps sur une vieille consigne ; à la fin, exiger moins de cent défenseurs et aucune batterie revient à ne préparer que la découverte d’une entrée facile.
+- **J’ai laissé mes clauses annuler mes occasions.** T47, la foule hostile aux Verts fait retirer notre bélier et laisse réparer la Fosse. T50, mon repli est propre, mais abandonne une progression réelle sans plan de remplacement capable de prendre le château.
+- **J’ai payé une logistique parfois fictive.** T55, déplacer le grain vers un train vide ne résolvait pas une pénurie locale : les vivres étaient mutualisés hors enceinte isolée. Sauver les stocks du feu restait utile.
+- **Je ne dois pas transformer les défauts du moteur en talents ennemis.** T32, l’encerclement s’efface ; T62, une garde intérieure détecte nos hommes à travers les murs ; T66, la date des secours est corrigée rétroactivement. Ces faits demandent vérification, pas une légende d’Otto omniscient.
+- **Ont fonctionné :** sape et escalade combinées à la Gadoue ; grain dès T9 ; revers nocturne au T31 ; commandement de vive voix au T43 ; décollage conditionnel au T45 ; reddition d’une milice par héraut constatée avant T60. Préserver la reine et nos dragons était juste ; les préserver ne suffisait pas à gagner.
+
+**Huit consignes pour la prochaine fois**
+1. **Fixe d’abord le contrat de victoire actuel :** seuils, plafonds, garnison exigée, fin effective, effet des secours, attribution des incendies. Recalcule après chaque modification annoncée ; n’importe aucun chiffre de cette note.
+2. **Choisis tôt une opération qui mène à l’objectif décisif.** Reconnaissance, neutralisation, ouverture, entrée et relève doivent s’enchaîner. Si le mur est défendu, décide comment le rendre franchissable ; cesse de chercher indéfiniment un mur vide.
+3. **Prépare deux menaces synchronisées sur sa réserve.** Une prise concrète sur un axe, l’entrée principale sur l’autre ; frappe quand son déplacement est confirmé. Il nous a vus menacer plusieurs lieux, beaucoup moins exploiter résolument le transfert entre eux.
+4. **Garde une relève pour exploiter le premier succès.** Avant l’assaut, fixe qui poursuit, qui tient et quand on renonce. Une limite de pertes protège une unité ; elle ne doit pas supprimer automatiquement toute l’opération.
+5. **Commande par faits vérifiables.** Accusé de réception, point atteint, obstacle rencontré, action accomplie ; corrige vite un silence anormal. Vérifie les routes des courriers et distingue les destinataires des signaux.
+6. **Précise les clauses qui peuvent être mal interprétées :** foule hostile à qui, garnisons exclues du mouvement collectif, premier tir ou première blessure, voie réellement suivie. Un rôle écrit dans le texte ne garantissait pas une exception au déplacement.
+7. **Ne lui offre plus la reine au sol près d’une menace aérienne.** Pour commander devant, assure une sortie immédiate et des observations récentes. Emploie les autres dragons avec un effet militaire défini et un risque accepté, pas comme une cérémonie répétée.
+8. **Renouvelle la surprise et contrôle son résultat.** Cherche un autre accès que le Boyau connu ; envisage un assaut après déplacement confirmé de sa réserve plutôt qu’à la nuit attendue. Fais constater les flancs, les encerclements et les ouvertures avant de compter sur eux.
+
+**Ce qui survivra au changement de scénario**
+- Probablement durable : sa protection des personnes et des réserves, ses replis préparés, sa réaction aux enjeux concrets, sa capacité à passer brusquement à un coup dangereux contre une cible majeure.
+- À tester de nouveau : l’oubli des secteurs éloignés, sa retenue envers les foules, son refus de poursuivre et sa préférence défensive. Les cavaliers rares, les batteries, les consignes et le barème expliquaient une part de ces comportements.
+- Propre à cette partie : lieux, effectifs, dragons disponibles, portées, stocks mutualisés, seuils et anomalies du moteur. La leçon durable est de vérifier ce que les règles exécutent et récompensent réellement, puis de transformer cette connaissance en action avant que l’attente décide pour nous.

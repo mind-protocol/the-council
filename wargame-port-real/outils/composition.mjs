@@ -165,6 +165,8 @@ export function creerComposition({ racine, lirePartie, selection, estHumain = ()
       copier('regles/atouts.md');
     }
     poser('composition-de-depart.json', { _: 'Ce que ton camp a déjà, et qu\'il doit garder (les obligatoires).', unites: selection.compositionDe(camp, c).unites });
+    const roster = lireOuNul('donnees', 'commandants.json')?.[camp] || [];
+    poser('commandants-nommes.json', { _: 'Les commandants nommés de ton camp. Organise tes unités en colonnes sous eux. Après installation, nommer explicitement un personnage dans le nom de la colonne l’y affecte ; sinon, le moteur choisit le meilleur accord entre le rôle de la colonne et ses affinités.', commandants: roster.map(({ id, nom, titre, affinites, maniere }) => ({ id, nom, titre, affinites, maniere })) });
     for (const rel of [selection.fichiers.secteurs, selection.fichiers.reperes, selection.fichiers.types, 'donnees/relief-ville.json', 'donnees/fiches-terrain.json', 'regles/livret.md']) copier(rel);
     return { bac, c };
   }
@@ -184,7 +186,15 @@ export function creerComposition({ racine, lirePartie, selection, estHumain = ()
     for (const o of selection.compositionDe(camp, { ...c, liste: c.liste }).unites) if (c.entrees.get(o.ref)?.obligatoire && !unites.some((u) => u.ref === o.ref)) unites.push(o);
     const achats = (Array.isArray(corps.atouts) ? corps.atouts : []).filter((a) => a && typeof a.atout === 'string').slice(0, 40)
       .map((a) => ({ atout: a.atout, ...(a.quantite != null ? { quantite: Number(a.quantite) } : {}), ...(a.choix && typeof a.choix === 'object' ? { choix: a.choix } : {}) }));
-    return { unites, achats, note: typeof corps.plan === 'string' ? corps.plan.slice(0, 2000) : '', batailles: Array.isArray(corps.batailles) ? corps.batailles.slice(0, 12) : null };
+    const calendrier = (Array.isArray(corps.calendrier) ? corps.calendrier : []).slice(0, 8).map((b) => ({
+      dans_h: Number(b?.dans_h), but: String(b?.but || '').trim().slice(0, 240), actions: String(b?.actions || '').trim().slice(0, 500),
+      si: String(b?.si || '').trim().slice(0, 300), repli: String(b?.repli || '').trim().slice(0, 300),
+    })).filter((b) => Number.isInteger(b.dans_h) && b.dans_h >= 0 && b.dans_h <= 42 && b.dans_h % 6 === 0 && b.but && b.actions)
+      .sort((a, b) => a.dans_h - b.dans_h).filter((b, i, a) => i === 0 || b.dans_h !== a[i - 1].dans_h);
+    if (calendrier.length < 4 || calendrier.slice(0, 4).some((b, i) => b.dans_h !== i * 6)) {
+      throw new Error('calendrier : rends au moins quatre blocs complets et successifs aux heures H+0, H+6, H+12 et H+18');
+    }
+    return { unites, achats, note: typeof corps.plan === 'string' ? corps.plan.slice(0, 2400) : '', calendrier, batailles: Array.isArray(corps.batailles) ? corps.batailles.slice(0, 12) : null };
   }
   // Les fautes unité par unité, avec l'`id` que l'IA a donné : le validateur nomme le type, pas l'unité, et deux
   // troupes du même type ne se distinguent pas dans ses messages.
@@ -210,10 +220,11 @@ export function creerComposition({ racine, lirePartie, selection, estHumain = ()
   const TENTATIVES = 3;
   async function composerIA(camp, siege) {
     const lanceur = lireOuNul('lanceur.json') || {};
+    const reglesBatailles = lireOuNul('echelles', 'ville.json')?.commandants || {};
     let raison = '', bac = null, c = null, retour = '';
     try { ({ bac, c } = remplirBac(camp, siege)); } catch (e) { raison = e.message.slice(0, 400); }
     const base = c ? fs.readFileSync(abs('prompts/composition.md'), 'utf8')
-      .replaceAll('{{camp}}', camp).replaceAll('{{joueur}}', siege).replaceAll('{{role}}', c.zones.role === 'defenseur' ? 'défenseur' : 'attaquant').replaceAll('{{budget}}', String(c.budget)).replaceAll('{{plafond_atouts}}', String(lireOuNul('donnees/atouts.json')?.regles_communes?.plafond_points ?? 30))
+      .replaceAll('{{camp}}', camp).replaceAll('{{joueur}}', siege).replaceAll('{{role}}', c.zones.role === 'defenseur' ? 'défenseur' : 'attaquant').replaceAll('{{budget}}', String(c.budget)).replaceAll('{{plafond_atouts}}', String(lireOuNul('donnees/atouts.json')?.regles_communes?.plafond_points ?? 30)).replaceAll('{{batailles_gratuites}}', String(reglesBatailles.batailles_gratuites ?? 2)).replaceAll('{{batailles_max}}', String(reglesBatailles.batailles_max ?? 5))
       + consigneLecons(siege) : '';
     for (let n = 1; c && n <= TENTATIVES; n++) {
       let brut = '';
@@ -221,7 +232,7 @@ export function creerComposition({ racine, lirePartie, selection, estHumain = ()
         journal(`  composition : ${siege} compose l'armée des ${camp} dans ${bac}${n > 1 ? ` (tentative ${n} sur ${TENTATIVES}, après refus)` : ''}`);
         await lancer(lanceur.ia, base + retour, bac, { projet: racine.replaceAll('\\', '/'), bac: bac.replaceAll('\\', '/') });
         try { brut = fs.readFileSync(path.join(bac, 'feuille.json'), 'utf8'); } catch { brut = ''; }
-        const { unites, achats, note, batailles } = lireRendu(bac, camp, siege, c);
+        const { unites, achats, note, calendrier, batailles } = lireRendu(bac, camp, siege, c);
         let [code, r] = selection.enregistrer(camp, siege, c, unites, { achats }), lesErreurs = code === 200 ? [] : r.erreurs || [r.erreur];
         if (code !== 200 && achats.length) {
           // les atouts refusés : l'armée sans eux dit ses propres fautes (un atout faux masque celles des unités)
@@ -238,15 +249,15 @@ export function creerComposition({ racine, lirePartie, selection, estHumain = ()
         // celles d'un humain (outils/batailles-serveur.mjs). Absentes ou fausses, la feuille lui est rendue ; à la
         // dernière tentative seulement, l'armée est gardée sans elles et l'installation les range d'office.
         if (rangerBatailles) {
-          const rb = batailles?.length ? rangerBatailles(camp, siege, batailles) : { erreur: "ta feuille ne range pas tes troupes en batailles : ajoute le champ « batailles » (voir « Les batailles » dans tes consignes)" };
-          const fautes = rb.erreur ? [`batailles : ${rb.erreur}${rb.limite ? ` (tu peux former ${rb.limite} batailles au plus)` : ''}`]
-            : rb.troupes && rb.hors > 4 ? [`batailles : ${rb.hors} de tes ${rb.troupes} troupes ne sont dans aucune bataille — range-les, tu ne commandes en personne que quelques pions`]
-            : rb.detachees?.length ? [...rb.detachees.map((x) => `batailles : ${x}`), "batailles : une troupe hors du secteur de son chef commence DÉTACHÉE (ses ordres n'arrivent que par messager) — pose-la dans le secteur du chef (voir le champ `secteur` de `points-de-pose.json` ou le lieu rendu), ou range-la dans une autre bataille"] : [];
+          const rb = batailles?.length ? rangerBatailles(camp, siege, batailles) : { erreur: "ta feuille ne place pas tes unités en colonnes : ajoute le champ technique « batailles » (voir « Les colonnes de commandants » dans tes consignes)" };
+          const fautes = rb.erreur ? [`colonnes : ${rb.erreur}${rb.limite ? ` (tu peux former ${rb.limite} colonnes au plus)` : ''}`]
+            : rb.troupes && rb.hors > 4 ? [`colonnes : ${rb.hors} de tes ${rb.troupes} troupes ne sont sous aucun commandant — range-les, tu ne commandes en personne que quelques pions`]
+            : rb.detachees?.length ? [...rb.detachees.map((x) => `colonnes : ${x}`), "colonnes : une troupe hors du secteur de la troupe où se tient son commandant commence DÉTACHÉE (ses ordres n'arrivent que par messager) — pose-la dans le secteur du commandant (voir le champ `secteur` de `points-de-pose.json` ou le lieu rendu), ou range-la dans une autre colonne"] : [];
           if (fautes.length && n < TENTATIVES) { const e = new Error(`composition refusée : ${fautes[0]}`); e.erreurs = fautes; throw e; }
-          if (fautes.length) { rangerBatailles(camp, siege, []); journal(`  composition : batailles de ${siege} non rangées par l'IA — l'installation les rangera d'office`); }
-          else journal(`  composition : ${siege} a rangé ${rb.batailles} bataille(s) sur ${rb.limite} possibles, ${rb.hors} troupe(s) hors bataille`);
+          if (fautes.length) { rangerBatailles(camp, siege, []); journal(`  composition : colonnes de ${siege} non rangées par l'IA — l'installation les rangera d'office`); }
+          else journal(`  composition : ${siege} a rangé ${rb.batailles} colonne(s) sur ${rb.limite} possibles, ${rb.hors} troupe(s) hors colonne`);
         }
-        const [code2, r2] = sceller(camp, siege, { par_ia: true, plan_ia: note || undefined, ...(n > 1 ? { tentatives_ia: n } : {}) });
+        const [code2, r2] = sceller(camp, siege, { par_ia: true, plan_ia: note || undefined, calendrier_ia: calendrier, ...(n > 1 ? { tentatives_ia: n } : {}) });
         if (code2 !== 200) throw new Error(r2.erreur);
         if (n > 1) journal(`  composition : l'armée des ${camp} est valide à la tentative ${n}`);
         return;

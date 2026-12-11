@@ -1,16 +1,17 @@
 // Les résolutions du livret, calculées — pour que le MJ juge et n'ait pas à compter.
 //
-//   node outils/resoudre.mjs <commande> [--options]     ajouter --essai pour ne rien écrire (AUCUN dé n'est jeté : chaque dé vaut sa valeur du milieu)
+//   node outils/resoudre.mjs <commande> [--options]     --minute M (début effectif de precher ; sinon ticket de chronologie) ; ajouter --essai pour ne rien écrire
+//                                                       (AUCUN dé n'est jeté : chaque dé vaut sa valeur du milieu)
 //
 // Le MJ décide QUI, CONTRE QUI et DANS QUELLES CIRCONSTANCES ; l'outil lit les fiches, applique la table du
 // livret (regles/livret.md), jette les dés, écrit le résultat dans etat/verite.json et dit ce qui reste à faire.
 // Tout est consigné dans mj/calculs.jsonl ; les dés aussi dans mj/tirages.jsonl.
 //
-//   combat        --attaquants a,b --defenseurs c,d --passage ruelle|rue|porte|pont|artere|quai|breche|escalade|ouvert
+//   combat        --attaquants a,b --defenseurs c,d --passage ruelle|rue|porte|pont|artere|quai|breche|escalade|ouvert [--minute M]
 //                 [--lieu <nom du passage disputé>] [--secteur <id>] [--barricade] [--montee] [--depuis-bateau]
 //                 [--chef-att] [--chef-def] [--appui-tir] [--gene-par-tir] [--dragon-brule] [--dragon-intimide] [--flanc] [--mod N]
 //                 (--barricade demande une barricade enregistrée par « barricader » ; --barricade origine pour celles de la mise en place)
-//   tir           --tireur a --cible b [--exposes N] [--cible-abritee] [--cible-en-colonne] [--tireur-en-hauteur] [--fumee] [--mod N] [--vue "comment elle est vue"]
+//   tir           --tireur a --cible b [--minute M] [--exposes N] [--cible-abritee] [--cible-en-colonne] [--tireur-en-hauteur] [--fumee] [--mod N] [--vue "comment elle est vue"]
 //                 (LA VUE SE LIT SEULE : 500 m de jour, 150 m de nuit, 300 m de nuit sur une troupe qui travaille ou se bat (lumières),
 //                  le jour entier si son quartier brûle, moins par pluie ou brouillard ; une cible cachée ou passée sans être vue ne se
 //                  vise pas. Hors de vue : refusé, sauf --vue "comment" — un guetteur, une fouille, un feu que l'outil ne voit pas)
@@ -88,7 +89,7 @@ import * as M from './meteo.mjs';
 import * as ALARME from './alarme.mjs';
 import { placer, faceVers, FORMATIONS } from '../page/formation.js';
 import { lireOuNul, RACINE } from './moteur.mjs';
-import { issueDuTotal, issuePour, LIBELLE_POINTS } from './issue.mjs';
+import { issueAuSiege, issuePour, LIBELLE_POINTS } from './issue.mjs';
 import fs from 'node:fs';
 import { lireReglages as reglagesRemparts, surRempart, piedDuMur, murDeLaVille, dansLesMurs, coupRetenu } from './remparts.mjs';
 import { vuDenHaut } from './dragon-vu.mjs';
@@ -304,7 +305,8 @@ function combat(j) {
     const s = etatSecteur(j, sid);
     // l'assaillant qui DOMINE déjà le quartier (seul, ou à quatre contre un) n'y livre pas une bataille de rue : il en chasse un reste
     if (domineQuartier(j.verite, sid) === camp(att[0])) changer(j, `secteur ${sid} : combat de rue contre un reste d'ennemi, les ${camp(att[0])} dominent le quartier — la colère ne monte pas (${direColere(s)})`);
-    else { monterColere(s, 1, camp(att[0])); changer(j, `secteur ${sid} : combat de rue, ${direColere(s)}`); }
+    // une foule qui attaque (camp « peuple ») : la colère monte contre ceux qui l'ont reçue, jamais contre le peuple (livret, depuis le tour 48)
+    else { const contre = camp(att[0]) === 'peuple' ? camp(def[0]) : camp(att[0]); monterColere(s, 1, contre); changer(j, `secteur ${sid} : combat de rue${contre !== camp(att[0]) ? `, lancé par une foule — contre les ${contre}` : ''}, ${direColere(s)}`); }
   }
   // SACRILÈGE : on s'est battu dans l'enclos du vieux septuaire (outils/septuaire.mjs)
   try {
@@ -1392,10 +1394,20 @@ function precher(j) {
   if (j.verite.pions.some((q) => q.secteur === id && mele.has(q.id))) { dire(j, `  on se bat dans ${id} ce tour : personne n'écoute un prêche`); return; }
   const s = etatSecteur(j, id);
   p.preche_au_tour = j.tour;
-  // 1d3 PAR HEURE du tour (--heures N, par défaut la durée du tour) : trois heures de prêche ne valent plus une heure.
+  // La chronologie date le début effectif d'un prêche ; sans --minute, on reprend son ticket par pion.
+  const dureeTour = heuresDuTour();
+  const chrono = lireOuNul(`mj/chronologie-tour-${String(j.tour).padStart(2, '0')}.json`);
+  const ticket = chrono?.tickets?.find((t) => t.pions?.includes(p.id) && (t.motifs || []).some((m) => /pr[ée]cher/i.test(m)));
+  const minuteBrute = a.minute === undefined ? Number(ticket?.minute ?? 0) : nombre(a.minute, 0);
+  const minuteDebut = Math.max(0, Math.min(dureeTour * 60, Math.floor(Number.isFinite(minuteBrute) ? minuteBrute : 0)));
+  // Un jet par heure COMPLÈTE de prêche après son début ; un ordre tardif ne reçoit pas l'heure déjà écoulée.
   // Le prêche s'arrête quand la foule est en émeute (elle n'écoute plus) ou quand il n'y a plus de colère à apaiser.
-  const H = Math.max(1, Math.min(24, Math.floor(Number(a.heures) || heuresDuTour())));
-  if (H > 1) dire(j, `  le tour dure ${H} heures : un jet par heure de prêche`);
+  const demandees = Math.max(0, Math.min(24, Math.floor(nombre(a.heures, dureeTour))));
+  const disponibles = Math.floor((dureeTour * 60 - minuteDebut) / 60);
+  const H = Math.min(demandees, disponibles);
+  if (H === 0) { dire(j, `  prêche commencé à la minute ${minuteDebut} : il ne reste aucune heure complète sur les ${dureeTour} h du tour ; aucun jet`); return; }
+  if (H > 1) dire(j, `  il reste ${H} heures complètes de prêche sur les ${dureeTour} heures du tour : un jet par heure`);
+  else if (H < dureeTour) dire(j, `  prêche commencé à la minute ${minuteDebut} : ${H} heure complète de prêche reste sur les ${dureeTour} h du tour`);
   for (let h = 1; h <= H; h++) {
     const tete = H > 1 ? `heure ${h} : ` : '';
     if ((s.colere || 0) >= 6) { dire(j, `  ${tete}${direColere(s)} : la foule est en émeute et n'écoute plus les septons`); return; }
@@ -1502,7 +1514,12 @@ function poser(j) {
   const communs = Object.fromEntries(Object.entries(a).filter(([k]) => !['_', 'lot', 'pion', 'essai'].includes(k)));
   // tout le lot ou rien : un pion inconnu arrête avant la première écriture
   for (const o of lot) pion(j, o.pion ?? o.id);
-  for (const o of lot) poserUn(j, { ...communs, ...o, pion: o.pion ?? o.id, 'a-bord-de': o['a-bord-de'] ?? o.a_bord_de ?? communs['a-bord-de'], 'pour-les-siens': o['pour-les-siens'] ?? o.pour_les_siens ?? communs['pour-les-siens'] });
+  j.pionsPosesCollectivement = [];
+  for (const o of lot) {
+    const id = o.pion ?? o.id;
+    poserUn(j, { ...communs, ...o, pion: id, 'a-bord-de': o['a-bord-de'] ?? o.a_bord_de ?? communs['a-bord-de'], 'pour-les-siens': o['pour-les-siens'] ?? o.pour_les_siens ?? communs['pour-les-siens'] });
+    j.pionsPosesCollectivement.push(id);
+  }
   dire(j, `  ${lot.length} pion(s) posé(s) en un appel.`);
 }
 function poserUn(j, a) {
@@ -1569,34 +1586,77 @@ const dragonEnVol = (p) => /vol/i.test(p.posture || '') && !/^\s*(pos[ée]|au so
 // Oublié, le dragon n'a pas bougé, ses blessures n'existent pas et le compte rendu dit « aucun dragon n'a volé ».
 function volsSansApplication(j) {
   const manque = [];
+  const annulations = new Map();
+  if (a['vol-annule'] === true) throw new Error('--vol-annule doit nommer le dragon et la raison : --vol-annule "dragon:raison".');
+  for (const item of (typeof a['vol-annule'] === 'string' ? a['vol-annule'].split(';') : [])) {
+    const sep = item.indexOf(':'), dragon = (sep < 0 ? '' : item.slice(0, sep)).trim(), raison = (sep < 0 ? '' : item.slice(sep + 1)).trim();
+    if (!dragon || !raison) throw new Error('--vol-annule attend un ou plusieurs couples dragon:raison séparés par des points-virgules ; chaque vol annulé doit avoir sa propre raison.');
+    if (annulations.has(dragon)) throw new Error(`Le vol de ${dragon} est indiqué deux fois dans --vol-annule.`);
+    annulations.set(dragon, raison);
+  }
+  const annulationsRestantes = new Set(annulations.keys());
   try {
     const dossier = path.join(RACINE, 'etat', 'vols'), nn = String(j.tour).padStart(2, '0');
-    if (!fs.existsSync(dossier)) return manque;
-    for (const f of fs.readdirSync(dossier)) {
+    for (const f of (fs.existsSync(dossier) ? fs.readdirSync(dossier) : [])) {
       if (!f.startsWith('tour-' + nn + '-') || !f.endsWith('.json')) continue;
-      let vol; try { vol = JSON.parse(fs.readFileSync(path.join(dossier, f), 'utf8')); } catch { continue; }
-      if (vol.tour !== j.tour || vol.resultat?.applique_le) continue;
+      let vol;
+      try { vol = JSON.parse(fs.readFileSync(path.join(dossier, f), 'utf8')); }
+      catch (e) { throw new Error(`Impossible de vérifier le vol ${f} avant la clôture : ${e.message}`); }
+      if (vol.format !== 'wargame-port-real/vol@1' || vol.tour !== j.tour) throw new Error(`Le fichier de vol ${f} n'est pas lisible au format attendu ; corrige-le avant la clôture.`);
+      if (vol.resultat?.applique_le) continue;
+      if (annulations.has(vol.dragon)) {
+        annulationsRestantes.delete(vol.dragon);
+        dire(j, `  ${vol.dragon_nom || vol.dragon} : vol tracé explicitement annulé par l'arbitre — ${annulations.get(vol.dragon)} (les tirs déjà calculés ne sont pas rejoués).`);
+        continue;
+      }
       const d = j.verite.pions.find((x) => x.id === vol.dragon);
       if (!d || /abattu|mort/.test((d.etat || '') + ' ' + (d.etat_cavalier || ''))) continue;
-      manque.push((vol.dragon_nom || vol.dragon) + ' : vol de reconnaissance tracé ce tour (' + (vol.longueur_m || '?') + ' m), jamais écrit dans la vérité. Lance : node outils/vol.mjs appliquer --dragon ' + vol.dragon + '   (aucun dé à lancer : les tirs sont déjà joués) ; puis raconte le vol aux deux camps.');
+      manque.push((vol.dragon_nom || vol.dragon) + ' : vol de reconnaissance tracé ce tour (' + (vol.longueur_m || '?') + ' m), jamais écrit dans la vérité. Lance : node outils/vol.mjs appliquer --dragon ' + vol.dragon + '   (aucun dé à lancer : les tirs sont déjà joués) ; puis raconte le vol aux deux camps. Si ce vol est réellement sans objet, annule-le explicitement avec fin-de-tour --vol-annule "' + vol.dragon + ':<raison propre à ce vol>".');
     }
-  } catch { /* un contrôle, jamais un obstacle par accident */ }
+  } catch (e) { throw e; }
+  if (annulationsRestantes.size) throw new Error(`--vol-annule ne désigne aucun vol tracé non appliqué du tour ${j.tour} : ${[...annulationsRestantes].join(', ')}.`);
   return manque;
 }
 function ordresSansResolution(j) {
   const manque = [];
   try {
-    const dossier = path.join(RACINE, 'ordres'), nn = String(j.tour).padStart(2, '0');
+    const dossier = path.join(RACINE, 'ordres'), nn = String(j.tour).padStart(2, '0'), ecartes = new Set(liste(a.sans)), raison = typeof a.raison === 'string' ? a.raison.trim() : '';
     if (!fs.existsSync(dossier)) return manque;
     const calculs = (() => { try { return fs.readFileSync(path.join(RACINE, 'mj', 'calculs.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((l) => l && l.tour === j.tour).map((l) => String(l.commande || '')); } catch { return []; } })();
     const horloge = (() => { const vus = new Set(); try { (function voir(x) { if (Array.isArray(x)) x.forEach(voir); else if (x && typeof x === 'object') { if (x.type === 'dragon' && x.dragon && (x.action || x.effet) && !x.motifs) vus.add(x.dragon); Object.values(x).forEach(voir); } })(JSON.parse(fs.readFileSync(path.join(RACINE, 'mj', `chronologie-tour-${nn}.json`), 'utf8'))); } catch { /* pas de chronologie */ } return vus; })();
     const ACT = { 'supprimer-defense': 'supprimer', 'bruler-point': 'bruler', dechainer: 'bruler', intimider: 'intimider' };
-    for (const f of fs.readdirSync(dossier)) {
-      if (!new RegExp(`^tour-${nn}-[\\w-]+\\.json$`).test(f)) continue;
+    const idsDe = (o) => [...new Set([o.unite?.id ?? (typeof o.unite === 'string' ? o.unite : null), ...((o.bataille && !o.reorganisation ? o.bataille.membres : []) || []).map((m) => m?.id)].filter(Boolean))];
+    const textesPreche = (o) => `${o.verbe?.id || ''} ${o.verbe?.libelle || ''} ${o.but || ''} ${o.condition || ''} ${o.arret || ''}`;
+    const estOrdrePreche = (o) => /pr[eê]ch|attis|apais/i.test(`${o.verbe?.id || ''} ${o.verbe?.libelle || ''}`);
+    const arretAtteint = (p, o) => {
+      const colere = Number(j.verite.secteurs?.[p.secteur]?.colere || 0), texte = textesPreche(o);
+      if (colere >= 6) return `la colère de ${p.secteur} a atteint ${colere} : la foule est en émeute et n'écoute plus`;
+      if (colere <= 0 && /apais/i.test(texte) && !/attiser/i.test(texte)) return `il n'y a plus de colère à apaiser dans ${p.secteur}`;
+      return null;
+    };
+    const verifierPreche = (p, o) => {
+      const ref = `preche:${p.id}`;
+      if (arretAtteint(p, o)) { dire(j, `  ${ref} : mission arrêtée — ${arretAtteint(p, o)}.`); return; }
+      if (p.preche_au_tour === j.tour || calculs.some((c) => /^precher\b/.test(c) && c.includes(p.id))) return;
+      if (ecartes.has(ref)) {
+        if (raison) { dire(j, `  ${ref} : arrêté par l'arbitre — raison : ${raison}`); return; }
+        manque.push(`${ref} : --sans demande sa raison (--raison "…")`); return;
+      }
+      manque.push(`${p.nom} : mission de prêche encore active${o.tour ? ` (ordre du tour ${o.tour})` : ''} — aucun calcul de ce tour. Lance node outils/resoudre.mjs precher --pion ${p.id} --sens attiser|apaiser, ou justifie l'arrêt : fin-de-tour --sans ${ref} --raison "…"`);
+    };
+    const fichiers = fs.readdirSync(dossier).filter((f) => /^tour-\d+-[\w-]+\.json$/.test(f)).sort((x, y) => Number(x.match(/^tour-(\d+)-/)?.[1]) - Number(y.match(/^tour-(\d+)-/)?.[1]) || x.localeCompare(y));
+    const ordresCourants = new Set(), derniersOrdres = new Map();
+    for (const f of fichiers) {
+      const tourFichier = Number(f.match(/^tour-(\d+)-/)?.[1]);
+      if (!Number.isFinite(tourFichier) || tourFichier > j.tour) continue;
       let feuille; try { feuille = JSON.parse(fs.readFileSync(path.join(dossier, f), 'utf8')); } catch { continue; }
       for (const o of feuille.ordres || []) {
-        const id = o.unite?.id ?? (typeof o.unite === 'string' ? o.unite : null), verbe = o.verbe?.id || '';
-        const p = id && j.verite.pions.find((x) => x.id === id);
+        if (o.message?.mission || o.reorganisation) continue;
+        const ids = idsDe(o);
+        if (tourFichier === j.tour) for (const id of ids) ordresCourants.add(id);
+        else for (const id of ids) derniersOrdres.set(id, { o, tour: tourFichier });
+        if (tourFichier !== j.tour) continue;
+        const id = o.unite?.id ?? (typeof o.unite === 'string' ? o.unite : null), p = id && j.verite.pions.find((x) => x.id === id), verbe = o.verbe?.id || '';
         if (!p || o.verbe?.libre) continue;
         if (ACT[verbe] && p.taille) {
           if (/abattu|mort/.test(`${p.etat || ''} ${p.etat_cavalier || ''}`)) continue;
@@ -1605,11 +1665,14 @@ function ordresSansResolution(j) {
         } else if (verbe === 'barricader') {
           const fait = Object.values(j.verite.barricades || {}).some((b) => b.tour === j.tour && b.par === id) || calculs.some((c) => /^barricader\b/.test(c) && c.includes(id));
           if (!fait) manque.push(`${p.nom} : « ${o.verbe?.libelle || verbe} » — aucune barricade écrite ce tour. Si elle y a travaillé : node outils/resoudre.mjs barricader --pion ${id} --lieu "clé du passage"`);
-        } else if (p.type === 'septons' && /pr[eê]ch|attis|apais/i.test(`${verbe} ${o.verbe?.libelle || ''}`)) {
-          const fait = p.preche_au_tour === j.tour || calculs.some((c) => /^precher\b/.test(c) && c.includes(id));
-          if (!fait) manque.push(`${p.nom} : « ${o.verbe?.libelle || verbe} » — aucun jet de prêche au journal de ce tour. S'ils ont prêché : node outils/resoudre.mjs precher --pion ${id} --sens attiser|apaiser`);
-        }
+        } else if (p.type === 'septons' && estOrdrePreche(o)) verifierPreche(p, { ...o, tour: tourFichier });
       }
+    }
+    for (const [id, precedent] of derniersOrdres) {
+      if (ordresCourants.has(id)) continue;      // un ordre ultérieur remplace la mission héritée
+      const p = j.verite.pions.find((x) => x.id === id);
+      if (!p || p.type !== 'septons' || !estOrdrePreche(precedent.o)) continue;
+      verifierPreche(p, precedent);
     }
   } catch { /* un contrôle, jamais un obstacle par accident */ }
   return manque;
@@ -1659,7 +1722,9 @@ function arriveesDeLaChronologie(j) {
   try {
     const NN = String(j.tour).padStart(2, '0');
     let chrono; try { chrono = JSON.parse(fs.readFileSync(path.join(RACINE, 'mj', `chronologie-tour-${NN}.json`), 'utf8')); } catch { return manque; }
-    const calculs = lireLignes('mj/calculs.jsonl').filter((l) => l.tour === j.tour).map((l) => String(l.commande || '').split(/[\s,"'\[\]{}:]+/));
+    const calculsTour = lireLignes('mj/calculs.jsonl').filter((l) => l.tour === j.tour);
+    const calculs = calculsTour.map((l) => String(l.commande || '').split(/[\s,"'\[\]{}:]+/));
+    const posesCollectives = new Set(calculsTour.flatMap((l) => Array.isArray(l.pions_poses_collectivement) ? l.pions_poses_collectivement.map(String) : []));
     const nomme = (id) => calculs.some((mots) => mots.includes(id));
     const ecartes = new Set(liste(a.sans)), raison = typeof a.raison === 'string' ? a.raison.trim() : '';
     const dernier = {};      // pion → son dernier pas de la chronologie
@@ -1681,6 +1746,7 @@ function arriveesDeLaChronologie(j) {
       if (!p || !p.secteur || p.a_bord_de || p.secteur === e.secteur || p.marche_au_tour === j.tour) continue;
       if (!(p.effectif > 0 || p.effectif == null) || /d[ée]route|rendu|abattu|d[ée]truit/i.test(p.etat || '')) continue;
       if (!['troupes', 'engins', 'soutiens'].includes(familleDeType(j.types, p.type))) continue;
+      if (posesCollectives.has(id)) continue;      // une pose collective de l'arbitre prime sur l'arrivée automatique à la clôture
       if (nomme(id)) continue;      // l'arbitre l'a jouée ce tour : il sait où elle est
       const ou = secteurCarte(j, e.secteur)?.nom || e.secteur;
       if (prises.has(id) || e.contact) {
@@ -1703,12 +1769,93 @@ function arriveesDeLaChronologie(j) {
   } catch (e) { dire(j, `  (arrivées de la chronologie non lues : ${String(e.message).slice(0, 120)})`); }
   return manque;
 }
+// Une batterie ne recharge que si elle a passé une heure entière au calme et à portée de son train.
+// Les lignes sans minute (ou absentes de la chronologie) ne prouvent pas une heure calme : on refuse alors
+// le bénéfice et on indique à l'arbitre quelle portion du temps manque.
+function heureCalmeRecharge(j, pionRecharge, train, chronologie, calculs, debut, fin) {
+  if (!chronologie || chronologie.tour !== j.tour || !Array.isArray(chronologie.evenements))
+    return { ok: false, raison: 'chronologie de ce tour absente ou illisible' };
+  if (Number(chronologie.heures) * 60 < fin)
+    return { ok: false, raison: 'la chronologie ne couvre pas l’intervalle demandé' };
+  const mouvement = (e) => {
+    const q = String(e.quoi || '').toLowerCase();
+    return /marche|arrive|passe|en route|se d[eé]place/.test(q) || !!e.de;
+  };
+  const arrive = (e) => /^arrive\b/i.test(String(e.quoi || ''));
+  for (const p of [pionRecharge, train]) {
+    const id = String(p.id);
+    const evs = chronologie.evenements.filter((e) => e?.pion === id && Number.isFinite(Number(e.minute)))
+      .sort((a, b) => Number(a.minute) - Number(b.minute));
+    let mobile = false, stableDepuis = 0, dernierSecteur = null;
+    for (const e of evs) {
+      const m = Number(e.minute);
+      if (e.secteur) dernierSecteur = e.secteur;
+      if (mouvement(e)) {
+        if (arrive(e)) { mobile = false; stableDepuis = m; }
+        else { mobile = true; stableDepuis = Infinity; }
+      }
+      if (m >= debut && m <= fin && mouvement(e) && !(arrive(e) && m === debut))
+        return { ok: false, raison: `${p.nom} a bougé à la minute ${m}` };
+    }
+    if ((p.marche_au_tour === j.tour || p.en_marche) && !evs.some((e) => mouvement(e)))
+      return { ok: false, raison: `déplacement de ${p.nom} sans heure connue dans la chronologie` };
+    if (mobile || stableDepuis > debut)
+      return { ok: false, raison: `${p.nom} n'était pas immobile depuis le début de l'heure finale` };
+    if (dernierSecteur && p.secteur && dernierSecteur !== p.secteur)
+      return { ok: false, raison: `position finale de ${p.nom} non confirmée par la chronologie` };
+  }
+
+  const ids = [String(pionRecharge.id), String(train.id)];
+  const activite = /^(tir|combat|porte|bombarde|duel|fuite|dragon|scorpions)\b/i;
+  const concerne = (x) => {
+    const s = JSON.stringify(x || {});
+    return ids.some((id) => s.includes(id));
+  };
+  for (const t of chronologie.tickets || []) {
+    if (!activite.test(String(t.type || '')) || !concerne(t)) continue;
+    const m = Number(t.minute);
+    if (!Number.isFinite(m)) return { ok: false, raison: 'action de combat sans minute connue' };
+    if (m >= debut && m <= fin) return { ok: false, raison: `action ${t.type} à la minute ${m}` };
+  }
+  for (const f of chronologie.faces || []) if (concerne(f)) {
+    const m = Number(f.minute);
+    if (!Number.isFinite(m)) return { ok: false, raison: 'rencontre sans minute connue' };
+    if (m >= debut && m <= fin) return { ok: false, raison: `rencontre signalée à la minute ${m}` };
+  }
+  for (const e of chronologie.evenements || []) {
+    if (!concerne(e) || !/tir|combat|bataille|assaill/i.test(String(e.quoi || ''))) continue;
+    const m = Number(e.minute);
+    if (!Number.isFinite(m)) return { ok: false, raison: 'activité sans minute connue dans la chronologie' };
+    if (m >= debut && m <= fin) return { ok: false, raison: `activité signalée à la minute ${m}` };
+  }
+
+  const ticketCouvre = (l) => {
+    const type = String(l.commande || '').match(/^(\S+)/)?.[1]?.toLowerCase();
+    const types = type === 'dragon' ? ['dragon', 'scorpions'] : [type];
+    return (chronologie.tickets || []).some((t) => types.includes(String(t.type || '').toLowerCase()) && concerne(t));
+  };
+  for (const l of calculs) {
+    const c = String(l.commande || '');
+    if (!activite.test(c) || !ids.some((id) => c.includes(id)) || ticketCouvre(l)) continue;
+    const mm = c.match(/--(?:minute|depuis-minute)\s+(\d+)/i);
+    const minute = Number.isFinite(Number(l.minute)) ? Number(l.minute) : mm ? Number(mm[1]) : null;
+    if (minute === null) return { ok: false, raison: `heure de « ${c.slice(0, 60)} » inconnue` };
+    const genre = c.match(/^(\S+)/)?.[1]?.toLowerCase();
+    const declaree = c.match(/--heures\s+(\d+)/i);
+    const duree = declaree ? Number(declaree[1]) * 60 : ['tir', 'scorpions', 'dragon'].includes(genre) ? 1 : 60;
+    if (minute < fin && minute + Math.max(1, duree) > debut)
+      return { ok: false, raison: `« ${c.slice(0, 48)} » dans l'heure finale` };
+  }
+  return { ok: true };
+}
 function finDeTour(j) {
   for (const p of j.verite.pions || []) if (Number.isFinite(p.escalade_au_tour) && p.escalade_au_tour < j.tour) delete p.escalade_au_tour;      // l'escalade d'un tour passé ne se voit plus
   const arriveesEnSuspens = arriveesDeLaChronologie(j);      // pose les marches libres ; rend celles qui demandent un jugement
+  const volsEnSuspens = volsSansApplication(j);      // contrôle toujours actif, même avec --ordres-vus
+  if (volsEnSuspens.length) throw new Error(`FIN DE TOUR REFUSÉE : ${volsEnSuspens.length} vol(s) de reconnaissance tracé(s) n'ont pas été appliqué(s) ni explicitement annulé(s).\n` + volsEnSuspens.map((m) => '  - ' + m).join('\n') + '\nAucun tir ne sera recalculé : applique le résultat déjà joué, ou annule chaque vol avec --vol-annule "dragon:raison".');
   if (!a['ordres-vus']) {
-    const manque = [...volsSansApplication(j), ...ordresSansResolution(j), ...portesSansResolution(j), ...arriveesEnSuspens];
-    if (manque.length) throw new Error(`FIN DE TOUR REFUSÉE : ${manque.length} ordre(s) de ce tour n'ont laissé aucune résolution au journal des dés.\n` + manque.map((m) => '  - ' + m).join('\n') + `\nUn effet raconté sans jet n'existe pas : ni son bénéfice, ni son coût. Lance la commande, puis rejoue ce qui en dépendait, et relance fin-de-tour. Si tu as JUGÉ que l'ordre ne s'exécute pas ce tour (le moment n'est pas venu, la troupe ne peut pas), dis-le dans ton journal et relance fin-de-tour avec --ordres-vus.`);
+    const manque = [...ordresSansResolution(j), ...portesSansResolution(j), ...arriveesEnSuspens];
+    if (manque.length) throw new Error(`FIN DE TOUR REFUSÉE : ${manque.length} ordre(s) ou mission(s) en cours n'ont laissé aucune résolution au journal des dés.\n` + manque.map((m) => '  - ' + m).join('\n') + `\nUn effet raconté sans jet n'existe pas : ni son bénéfice, ni son coût. Lance la commande, puis rejoue ce qui en dépendait, et relance fin-de-tour. Si tu as JUGÉ qu'un ordre ou une mission ne s'exécute pas ce tour (le moment n'est pas venu, la troupe ne peut pas), dis-le dans ton journal et relance fin-de-tour avec --ordres-vus.`);
   }
   const v = j.verite, t = v.tirages || {};
   // LES HEURES DU TOUR : --heures N, sinon la durée écrite dans partie.json. Tout ce qui suit se compte par heure : repos,
@@ -1730,7 +1877,10 @@ function finDeTour(j) {
     const heures = heuresDuTour;
     const franchis = avancer(v.horloge, heures);
     changer(j, `horloge : +${heures} h → ${momentDe(v.horloge)} (à écrire tel quel dans partie.json, « moment »)`);
-    if (a['sans-aube']) { if (franchis.length) dire(j, `  comptes d'aube NON faits par le moteur — raison donnée par l'arbitre : ${a['sans-aube'] === true ? '(aucune)' : a['sans-aube']}`); }
+    if (a['sans-aube']) {
+      if (franchis.some((m) => m.quoi === 'aube')) dire(j, `  comptes d'aube NON faits par le moteur — raison donnée par l'arbitre : ${a['sans-aube'] === true ? '(aucune)' : a['sans-aube']}`);
+      for (const m of franchis) { if (m.quoi === 'aube') ost(j, m); else comptesDuMoment(j, m); }
+    }
     else for (const m of franchis) comptesDuMoment(j, m);
   }
   if (v.meteo && v.horloge && !a['sans-meteo']) {
@@ -1814,34 +1964,48 @@ function finDeTour(j) {
     }
   }
   // le ravitaillement (chapitre 14 ter) : une troupe au calme à 250 m d'un train de son camp retrouve ses flèches, et une
-  // part de ses blessés revient. « Au calme » se compte comme le repos : ni combat, ni tir, ni marche ce tour, aucun
-  // ennemi dans son secteur. Un train qui s'est battu ce tour, en déroute, rendu ou pris ne ravitaille pas.
+  // part de ses blessés revient. Chaque heure de proximité calme doit être prouvée par la chronologie (positions,
+  // mouvements, tirs et combats) ; les traits exigent toujours la dernière heure entière.
   if (!a['sans-ravitaillement']) {
     const RAYON = 250, PLEIN = 12, hors = ['rendu', 'abattu', 'détruite', 'en déroute'];
+    const calculsTour = lireLignes('mj/calculs.jsonl').filter((l) => l.tour === j.tour);
+    let chronologie = null;
+    try { chronologie = JSON.parse(fs.readFileSync(path.join(RACINE, 'mj', `chronologie-tour-${String(j.tour).padStart(2, '0')}.json`), 'utf8')); } catch { /* signalé au pion qui devrait recharger */ }
+    const minutesFin = heuresDuTour * 60, minutesDebut = Math.max(0, minutesFin - 60);
     const mele = new Set();
-    for (const l of lireLignes('mj/calculs.jsonl')) if (l.tour === j.tour && /^(combat|tir|porte|duel|fuite|dragon|scorpions)\b/.test(String(l.commande || ''))) for (const m of String(l.commande).split(/[\s,]+/)) mele.add(m);
+    for (const l of calculsTour) if (/^(combat|tir|porte|duel|fuite|dragon|scorpions)\b/.test(String(l.commande || ''))) for (const m of String(l.commande).split(/[\s,]+/)) mele.add(m);
     // ce que l'horloge a réglé seule (ses tirs, ses combats) : ses lignes disent qui a agi (acteurs)
-    for (const l of lireLignes('mj/calculs.jsonl')) if (l.tour === j.tour && l.source === 'horloge' && Array.isArray(l.acteurs)) for (const m of l.acteurs) mele.add(m);
-    const trains = v.pions.filter((t) => t.type === 'train' && t.effectif > 0 && t.x != null && !hors.includes(t.etat) && !t.pris && !mele.has(t.id));
+    for (const l of calculsTour) if (l.source === 'horloge' && Array.isArray(l.acteurs)) for (const m of l.acteurs) mele.add(m);
+    const trains = v.pions.filter((t) => t.type === 'train' && t.effectif > 0 && t.x != null && !hors.includes(t.etat) && !t.pris);
     if (trains.length) for (const p of v.pions) {
       // les troupes, et les batteries et engins qui tirent des traits (ceux-là pour leurs traits seulement)
       const famR = fiche(j, p).famille;
       if (!p.effectif || p.type === 'train' || p.x == null || (famR !== 'troupes' && p.fleches === undefined)) continue;
-      if (hors.includes(p.etat) || mele.has(p.id) || p.marche_au_tour === j.tour || p.en_marche) continue;
+      if (hors.includes(p.etat)) continue;
       const aSec = p.fleches !== undefined && p.fleches < PLEIN;
       // hors de combat = pertes − morts ; la moitié sont des blessés légers qui peuvent revenir (`revenus` : ceux déjà rentrés)
       const horsCombat = Math.max(0, (p.effectif_depart ?? p.effectif) - (p.effectif - (p.revenus || 0)) - (p.morts || 0));
       const reste = famR === 'troupes' ? Math.round(horsCombat / 2) - (p.revenus || 0) : 0;
-      if (!aSec && reste <= 0) continue;
+      if ((!aSec || p.fleches >= PLEIN) && reste <= 0) continue;
       const train = trains.find((t) => t.camp === p.camp && Math.hypot(t.x - p.x, t.y - p.y) <= RAYON);
       if (!train) continue;
       if (v.pions.some((x) => x.secteur === p.secteur && x.camp && x.camp !== p.camp && (x.effectif || x.taille) && !hors.includes(x.etat))) continue;
-      if (aSec) { p.fleches = PLEIN; changer(j, `${p.nom} : ravitaillée au ${train.nom} — flèches pour ${PLEIN} tours`); }
-      if (reste > 0) {
-        const n = Math.min(reste, heuresDuTour * Math.max(5, Math.round(horsCombat / 10)));      // par heure passée au calme près du train
+      let heuresCalmes = 0, raisonCalme = null;
+      if (reste > 0) for (let debut = 0; debut + 60 <= minutesFin; debut += 60) {
+        const calme = heureCalmeRecharge(j, p, train, chronologie, calculsTour, debut, debut + 60);
+        if (calme.ok) heuresCalmes++;
+        else raisonCalme ||= calme.raison;
+      }
+      if (aSec && p.fleches < PLEIN) {
+        const calme = heureCalmeRecharge(j, p, train, chronologie, calculsTour, minutesDebut, minutesFin);
+        if (calme.ok) { p.fleches = PLEIN; changer(j, `${p.nom} : une heure continue au calme à portée du ${train.nom} — flèches pour ${PLEIN} tours`); }
+        else dire(j, `  ${p.nom} : pas de recharge des traits — heure continue non établie (${calme.raison})`);
+      }
+      if (reste > 0 && heuresCalmes > 0) {
+        const n = Math.min(reste, heuresCalmes * Math.max(5, Math.round(horsCombat / 10)));      // par heure passée au calme près du train
         p.effectif += n; p.revenus = (p.revenus || 0) + n;
         changer(j, `${p.nom} : ${n} blessés légers reviennent dans les rangs, soignés au ${train.nom} → ${p.effectif} (${reste - n} peuvent encore revenir)`);
-      }
+      } else if (reste > 0) dire(j, `  ${p.nom} : pas de blessés revenus — aucune heure entière de proximité calme établie${raisonCalme ? ` (${raisonCalme})` : ''}.`);
     }
   }
   for (const p of v.pions) {
@@ -1890,7 +2054,8 @@ function finDeTour(j) {
   }
   // un tour où l'on n'a lancé ni combat, ni tir, ni porte, ni dragon, ni moral, ni fuite : le compte rendu prend la forme courte
   const actes = ['combat', 'tir', 'porte', 'duel', 'dragon', 'scorpions', 'moral', 'fuite'];
-  const livres = lireLignes('mj/calculs.jsonl').filter((l) => l.tour === j.tour && actes.includes(String(l.commande || '').split(' ')[0]));
+  const commandeArmee = (l) => String(l.commande || '').replace(/^horloge\s*:\s*/i, '').trim().split(/\s+/)[0];
+  const livres = lireLignes('mj/calculs.jsonl').filter((l) => l.tour === j.tour && actes.includes(commandeArmee(l)));
   if (!livres.length && !a['avec-combat']) {
     dire(j, 'TOUR SANS COMBAT : aucune résolution armée ce tour.');
     ensuite(j, 'FORME COURTE (prompts/mj.md, « Tour sans combat ») : pas de dépêches par zone, pas de .json de gestes ; un compte rendu de huit lignes au plus par camp ; trois lignes au journal.');
@@ -1902,17 +2067,57 @@ function finDeTour(j) {
 function score(j) {
   const v = j.verite, lignes = [];
   const pt = (n, quoi) => { if (n) lignes.push([n, quoi]); };
-  // LE DONJON EN DEUX TEMPS : 4 points dès que les Noirs ont pris pied dans l'enceinte (une troupe noire debout dans le
-  // château, qui n'est pas encore à eux), 12 en tout quand il est tenu. Le reste (personnes sorties, trésor) attend la prise.
-  if (v.secteurs['donjon-rouge']?.tenu_par === 'noirs') pt(12, 'Donjon Rouge tenu');
-  else if (v.pions.some((p) => p.camp === 'noirs' && p.secteur === 'donjon-rouge' && troupeDebout(j, p))) pt(4, 'les Noirs ont pris pied dans l\'enceinte du Donjon Rouge (il n\'est pas encore tenu)');
+  const donjonTenu = v.secteurs['donjon-rouge']?.tenu_par === 'noirs';
+  let pointsPortes = 0;
+  // LE DONJON EN DEUX TEMPS : 6 points dès que les Noirs ont pris pied dans l'enceinte (une troupe noire debout dans le
+  // château, qui n'est pas encore à eux), 18 en tout quand il est tenu. Le reste (personnes sorties, trésor) attend la prise.
+  if (donjonTenu) pt(18, 'Donjon Rouge tenu');
+  else if (v.pions.some((p) => p.camp === 'noirs' && p.secteur === 'donjon-rouge' && troupeDebout(j, p))) pt(6, 'les Noirs ont pris pied dans l\'enceinte du Donjon Rouge (il n\'est pas encore tenu)');
+  // Progression à l'intérieur : les lieux tenus donnent chacun un point, jusqu'à trois.
+  // Il faut au moins 100 hommes noirs en ordre au poste et aucun poste vert au même lieu.
+  {
+    let plan = { lieux: [] };
+    try { plan = lirePlan(); } catch { /* partie sans plan détaillé du château */ }
+    const lieux = new Map((plan.lieux || []).filter((l) => ['cour', 'batiment'].includes(l.genre) && !l.hors_plan && !l.ailleurs).map((l) => [l.id, l]));
+    const noirs = new Set(), verts = new Set();
+    for (const p of v.pions) {
+      if (!troupeDebout(j, p)) continue;
+      for (const q of p.postes || []) if ((q.effectif || 0) >= 100 && lieux.has(q.lieu)) {
+        if (p.camp === 'noirs') noirs.add(q.lieu);
+        else if (p.camp === 'verts') verts.add(q.lieu);
+      }
+    }
+    const tenus = [...noirs].filter((id) => !verts.has(id)).slice(0, 3);
+    pt(tenus.length, `lieux intérieurs du Donjon tenus (${tenus.length}/3 : ${tenus.map((id) => lieux.get(id).nom || id).join(', ') || 'aucun'})`);
+  }
+  // Pression de relève : à partir de la première aube située dans les 24 h avant l'ost,
+  // −1 par aube avant son arrivée, puis −2 par aube après. Le coût cesse dès qu'une force
+  // noire d'au moins 150 hommes en ordre a pris pied dans le Donjon ; plafond : −8.
+  {
+    const o = v.tirages?.ost, h = v.horloge || {}, jour = Number(h.jour), heure = Number(h.heure);
+    const jourOst = o?.arrivee_au_jour || o?.jour_avant_garde;
+    if (Number.isFinite(jour) && Number.isFinite(heure) && Number.isFinite(jourOst) && !donjonTenu) {
+      const heureOst = o?.arrivee_au_jour ? (Number.isFinite(o.arrivee_heure) ? o.arrivee_heure - 1 : (o.arrivee_moment === 'soir' ? 14 : 0)) : (o.demi_journee === 'soir' ? 14 : 0);
+      const arrivee = (jourOst - 1) * 24 + heureOst + (o?.arrivee_au_jour ? 0 : (o.retards_demi_journees || 0) * 12);
+      const maintenant = (jour - 1) * 24 + Math.max(0, heure - 1), debut = arrivee - 24;
+      const piedSolide = v.pions.some((p) => p.camp === 'noirs' && p.secteur === 'donjon-rouge' && (p.effectif || 0) >= 150 && troupeDebout(j, p));
+      let malus = 0;
+      if (!piedSolide) for (let d = 1; d <= jour; d++) {
+        const aube = (d - 1) * 24;
+        if (aube < debut || aube > maintenant) continue;
+        malus += aube >= arrivee ? 2 : 1;
+      }
+      pt(-Math.min(8, malus), `relève du roi : attente sans pied solide dans le Donjon (−${Math.min(8, malus)}, plafond −8)`);
+    }
+  }
   // UNE PORTE DE LA VILLE FORCÉE ET TENUE : enfoncée, ouverte en brèche ou ouverte, avec une troupe noire debout dans son
   // quartier intérieur. 2 points pour chacune des deux premières, 1 point pour chaque suivante.
   {
     const forcees = Object.entries(v.portes || {}).filter(([, P]) => P.dedans && P.dedans !== P.dehors && secteurCarte(j, P.dedans)?.nature !== 'fosse' && (P.points <= 0 || ['enfoncee', 'ouverte'].includes(P.etat) || P.breche) && v.pions.some((p) => p.camp === 'noirs' && p.secteur === P.dedans && troupeDebout(j, p)));
     // 2 points pour chacune des deux premières, 1 point pour chaque porte suivante : au-delà de la deuxième, une porte gardait
     // zéro valeur, donc l'attaquant n'en essayait pas une troisième et le défenseur dégarnissait les autres sans rien payer.
-    if (forcees.length) pt(2 * Math.min(2, forcees.length) + Math.max(0, forcees.length - 2), `porte(s) de la ville forcée(s) et tenue(s) : ${forcees.map(([n]) => n).join(', ')}${forcees.length > 2 ? ' (2 points pour chacune des deux premières, 1 pour chaque suivante)' : ''}`);
+    pointsPortes = Math.min(10, 2 * Math.min(2, forcees.length) + Math.max(0, forcees.length - 2));
+    if (forcees.length) pt(pointsPortes, `porte(s) de la ville forcée(s) et tenue(s) : ${forcees.map(([n]) => n).join(', ')}${forcees.length > 2 ? ' (2 points pour chacune des deux premières, 1 pour chaque suivante)' : ''}`);
   }
   for (const p of v.pions) {
     if (p.type === 'personne' && /pris/i.test(p.statut || '')) pt(p.valeur || 0, `${p.nom} pris`);
@@ -1976,7 +2181,8 @@ function score(j) {
   const garde = (id) => garnisons.has(id);
   const aEux = Object.entries(v.secteurs).filter(([id, s]) => s.tenu_par === 'noirs' && !(s.feu >= 2) && secteurCarte(j, id)?.nature === 'ville' && secteurCarte(j, id)?.dedans);
   const gagnes = aEux.filter(([id]) => garde(id)).length;
-  pt(Math.min(12, gagnes), `quartiers dans les murs tenus par les Noirs avec une garnison dedans (${gagnes}${aEux.length > gagnes ? `, ${aEux.length - gagnes} sans garnison de 150 hommes en ordre` : ''} ; un point par quartier, 12 au plus)`);
+  const pointsQuartiers = Math.min(gagnes, Math.max(0, 10 - pointsPortes));
+  pt(pointsQuartiers, `quartiers dans les murs tenus par les Noirs avec une garnison dedans (${gagnes} garnis ; ${pointsQuartiers} comptés après les portes, plafond partagé de 10 points)`);
   // LE VIEUX SEPTUAIRE (outils/septuaire.mjs) : tenu par une garnison noire en ordre de 150 hommes, sans Verts dedans
   try { if (tenantSeptuaire(v) === 'noirs') { const n = reglesSeptuaire().tenu_points; pt(n, `le vieux septuaire tenu par les Noirs (+${n})`); } } catch { /* pas de plan du septuaire */ }
   const colereVerts = colereDansLesMurs('verts');
@@ -2013,11 +2219,12 @@ function score(j) {
     else if (a['reduit-brule']) pt(-3, 'le réduit pris par le feu');
   }
   const total = lignes.reduce((s, x) => s + x[0], 0);
+  const issue = issueAuSiege(total, donjonTenu);
   dire(j, 'SCORE');
   for (const [n, quoi] of lignes) dire(j, `  ${signe(n).padStart(4)}  ${quoi}`);
-  dire(j, `  total ${total} → ${issueDuTotal(total)}   (${LIBELLE_POINTS} ; l'issue de la table est celle de l'attaquant)`);
+  dire(j, `  total ${total} → ${issue}${!donjonTenu && total >= 35 ? ' (plafonnée : Donjon Rouge non tenu)' : ''}   (${LIBELLE_POINTS} ; l'issue de la table est celle de l'attaquant)`);
   // le même compte, lu par chaque camp : c'est cette phrase qui va dans la section « Fin de la partie » du compte rendu de ce camp
-  dire(j, `  pour les Noirs (attaquant) : ${issuePour({ issue: issueDuTotal(total) }, 'noirs')} ; pour les Verts (défenseur) : ${issuePour({ issue: issueDuTotal(total) }, 'verts')}`);
+  dire(j, `  pour les Noirs (attaquant) : ${issuePour({ issue }, 'noirs')} ; pour les Verts (défenseur) : ${issuePour({ issue }, 'verts')}`);
   dire(j, '  (un dragon vert pris vivant se note sur son pion, statut « pris » : il rapporte sa taille ; à dire par drapeau si c\'est le cas : --rhaenyra-perdue (ou cavalier_etat « tuée » / « prise » sur Syrax), --daemon-perdu, --vhagar-maitre, --tresor-perdu, --reduit-brule, --sorties N pour une sortie victorieuse non comptée par le moteur ; une personne tuée par le fait des Noirs porte mort_par: "noirs")');
 }
 

@@ -34,7 +34,7 @@ const AFFINITES = {
   terre: [/colonne|assaut|renfort/i, /r[ée]serve|rue|garde|d[ée]barquement/i],
 };
 
-export function creerCommandantsNommes({ racine, lirePartie }) {
+export function creerCommandantsNommes({ racine, lirePartie, selection = null, preparation = () => false }) {
   const abs = (...p) => path.join(racine, ...p);
   const lire = (...p) => { try { return JSON.parse(fs.readFileSync(abs(...p), 'utf8')); } catch { return null; } };
   const ecrire = (rel, o) => { const f = abs(rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f + '.tmp', JSON.stringify(o, null, 1)); fs.renameSync(f + '.tmp', f); };
@@ -45,7 +45,18 @@ export function creerCommandantsNommes({ racine, lirePartie }) {
   const roster = () => { const r = lire('donnees', 'commandants.json') || {}; return Object.fromEntries(CAMPS.map((c) => [c, Array.isArray(r[c]) ? r[c] : []])); };
   const perso = (camp, id) => roster()[camp]?.find((p) => p.id === id) || null;
   const fiche = (id) => lire(relFiche(id)) || { id, session: null, partie_en_cours: null, bataille_en_cours: null, parties: [], lecons: '' };
-  const batailles = (camp) => { const b = lire('etat', 'batailles.json'); return Array.isArray(b?.[camp]) ? b[camp] : []; };
+  const batailles = (camp) => {
+    if (preparation() && selection) {
+      try {
+        // compositionDe expose les troupes et les atouts pour le menu, mais retire le champ brut
+        // `batailles`. Les affectations des commandants doivent lire celui-ci directement dans
+        // le fichier qui sert aussi à l'enregistrement de la composition.
+        const f = lire(...selection.relComposition(camp).split('/'));
+        if (Array.isArray(f?.batailles)) return f.batailles;
+      } catch { /* partie déjà installée */ }
+    }
+    const b = lire('etat', 'batailles.json'); return Array.isArray(b?.[camp]) ? b[camp] : [];
+  };
   const idPartie = (partie) => String(partie?.id || partie?.nom || 'partie');
 
   // ------------------------------------------------------------ qui commande quoi
@@ -64,7 +75,12 @@ export function creerCommandantsNommes({ racine, lirePartie }) {
       const sans = bs.filter((b) => !(b.id in a[camp]));
       if (sans.length) {
         const pris = new Set(Object.values(a[camp]).filter(Boolean));
-        const note = (p, b) => (p.affinites || []).reduce((n, af, i) => n + (AFFINITES[af]?.[0].test(b.nom || b.id) ? 20 - 2 * i : AFFINITES[af]?.[1]?.test(b.nom || b.id) ? 10 - i : 0), 0);
+        const normaliser = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        const note = (p, b) => {
+          const nomColonne = normaliser(b.nom || b.id), nomCourt = normaliser(String(p.nom || '').replace(/^(lord|ser)\s+/i, ''));
+          const mentionExplicite = nomColonne.includes(normaliser(p.id.replace(/-/g, ' '))) || (nomCourt.length > 3 && nomColonne.includes(nomCourt));
+          return (mentionExplicite ? 1000 : 0) + (p.affinites || []).reduce((n, af, i) => n + (AFFINITES[af]?.[0].test(b.nom || b.id) ? 20 - 2 * i : AFFINITES[af]?.[1]?.test(b.nom || b.id) ? 10 - i : 0), 0);
+        };
         const paires = sans.flatMap((b, ib) => r.filter((p) => !pris.has(p.id)).map((p, ip) => ({ b, p, n: note(p, b), o: ib * 100 + ip }))).sort((x, y) => y.n - x.n || x.o - y.o);
         for (const { b, p } of paires) { if (b.id in a[camp] || pris.has(p.id)) continue; a[camp][b.id] = p.id; pris.add(p.id); change = true; }
       }
@@ -74,6 +90,13 @@ export function creerCommandantsNommes({ racine, lirePartie }) {
   }
   function pour(camp, bataille) {
     try { const id = affectations()[camp]?.[bataille]; return id ? perso(camp, id) : null; } catch { return null; }
+  }
+  function options(camp) {
+    const a = affectations()[camp] || {};
+    return batailles(camp).map((b) => {
+      const id = a[b.id] ?? null, p = id ? perso(camp, id) : null;
+      return { id: b.id, nom: b.nom, personnage: p ? { id: p.id, nom: p.nom, titre: p.titre } : null };
+    });
   }
   /** Donne une bataille à un personnage (null : capitaine sans nom). S'il en commandait une autre, les deux échangent. */
   function affecter(camp, bataille, personnage) {
@@ -93,6 +116,14 @@ export function creerCommandantsNommes({ racine, lirePartie }) {
     if (!f.session?.id) return { id: crypto.randomUUID(), reprise: '--session-id', neuve: true, complet: true };
     // toutes les consignes sont redonnées au début d'une partie et quand il change de bataille ; sinon un rappel suffit
     return { id: f.session.id, reprise: '--resume', neuve: false, complet: f.partie_en_cours !== pid || f.bataille_en_cours !== bataille };
+  }
+  // La pose partage la session permanente du personnage avec la partie. On l'initialise
+  // dans sa fiche sans marquer la bataille comme commencée : au premier tour, il recevra
+  // donc bien le prompt complet des règles, tout en retrouvant les échanges de préparation.
+  function sessionPreparation(p) {
+    const f = fiche(p.id), neuve = !f.session?.id;
+    if (neuve) { f.session = { id: crypto.randomUUID(), cree_le: new Date().toISOString() }; ecrire(relFiche(p.id), f); }
+    return { id: f.session.id, reprise: neuve ? '--session-id' : '--resume', neuve };
   }
   function noter(p, { session: s, partie, camp, bataille, bataille_nom, tour }) {
     const f = fiche(p.id), pid = idPartie(partie);
@@ -196,5 +227,5 @@ export function creerCommandantsNommes({ racine, lirePartie }) {
     return true;
   }
 
-  return { traiter, pour, affecter, affectations, session, noter, oublierSession, portrait, aDebriefer, consigneDebrief, clore, fiche, roster, ecrireLisible };
+  return { traiter, pour, options, affecter, affectations, session, sessionPreparation, noter, oublierSession, portrait, aDebriefer, consigneDebrief, clore, fiche, roster, ecrireLisible };
 }

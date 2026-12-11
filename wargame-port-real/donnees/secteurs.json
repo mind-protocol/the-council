@@ -208,6 +208,16 @@
    "points": 10,
    "etat": "fermee",
    "ajoute_par": "p112"
+  },
+  {
+   "nom": "La poterne de la Guilde",
+   "x": 3205,
+   "y": 2148,
+   "dedans": "fosse-dragons",
+   "dehors": "guilde",
+   "points": 10,
+   "etat": "fermee",
+   "ajoute_par": "outils/liaison-fosse-guilde.mjs"
   }
  ],
  "secteurs": [
@@ -6508,7 +6518,7 @@
     "contre": null,
     "tenu_par": "verts"
    },
-   "note": "Le grand dôme où l'on enchaîne les dragons. Un seul accès : la porte de la Fosse, à forcer comme une porte de la ville (bélier, haches, sape). Un dragon vert enchaîné ici est pris dès qu'une troupe noire est debout dans la Fosse.",
+   "note": "Le grand dôme où l'on enchaîne les dragons. Deux accès défendus : la porte de la Fosse et la poterne de la Guilde, à forcer comme des portes (bélier, haches, sape). Un dragon vert enchaîné ici est pris dès qu'une troupe noire est debout dans la Fosse.",
    "ajoute_par": "p112 (Fosse aux Dragons, 10 décembre)"
   },
   {
@@ -9057,6 +9067,21 @@
    "distance_m": 191,
    "denivele_m": 0,
    "ajoute_par": "p112"
+  },
+  {
+   "de": "guilde",
+   "vers": "fosse-dragons",
+   "par": "porte",
+   "porte": "La poterne de la Guilde",
+   "distance_m": 410,
+   "denivele_m": 20.9,
+   "arteres": 0,
+   "rues": 0,
+   "ruelles": 1,
+   "axes": [
+    "La poterne de la Guilde"
+   ],
+   "ajoute_par": "outils/liaison-fosse-guilde.mjs"
   }
  ]
 }

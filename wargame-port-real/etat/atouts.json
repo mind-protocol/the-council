@@ -19,62 +19,21 @@
       "role": "defenseur",
       "budget": 297,
       "plafond": 30,
-      "atouts": 18,
-      "handicaps": 1,
-      "points_rendus": 12,
-      "reste_pour_l_armee": 291
+      "atouts": 26,
+      "handicaps": 0,
+      "points_rendus": 0,
+      "reste_pour_l_armee": 271
     }
   },
   "atouts": [
     {
-      "id": "verts-porte-muree",
-      "atout": "porte-muree",
-      "nom": "Porte murée",
+      "id": "verts-reserve-de-vivres",
+      "atout": "reserve-de-vivres",
+      "nom": "Réserve de vivres et d'eau",
       "famille": "preparatifs",
       "camp": "verts",
       "role": "defenseur",
-      "prix": 7,
-      "quantite": 1,
-      "etat": "actif",
-      "usages_restants": null,
-      "duree": {
-        "permanent": true
-      },
-      "choix": {
-        "porte": "La porte de la Gadoue"
-      },
-      "cibles": [
-        {
-          "genre": "porte",
-          "id": "La porte de la Gadoue",
-          "nom": "La porte de la Gadoue",
-          "x": 3384,
-          "y": 612,
-          "servi": false,
-          "revele": true
-        }
-      ],
-      "connu": "jeu",
-      "revele": true,
-      "revele_au_tour": 2,
-      "regle": "Cette porte commence à 16 points et porte `muree: true`. Elle ne s'ouvre plus : ni sortie du défenseur, ni réseau, ni porte achetée. On ne la passe qu'en la détruisant. L'attaquant le voit dès qu'une de ses troupes ou un de ses éclaireurs est à vue de la porte.",
-      "marque": {
-        "icone": "porte-muree",
-        "cible": "porte",
-        "vue_par": [
-          "acheteur"
-        ]
-      },
-      "secret": {}
-    },
-    {
-      "id": "verts-contre-espionnage",
-      "atout": "contre-espionnage",
-      "nom": "Contre-espionnage",
-      "famille": "preparatifs",
-      "camp": "verts",
-      "role": "defenseur",
-      "prix": 7,
+      "prix": 4,
       "quantite": 1,
       "etat": "actif",
       "usages_restants": null,
@@ -86,25 +45,15 @@
       "connu": "jamais",
       "revele": false,
       "revele_au_tour": null,
-      "regle": "Tout jet du réseau adverse où il risque d'être découvert se fait à −2. À la mise en place, outils/atouts.mjs a jeté 1d6 en secret : sur 5 ou 6, une des intelligences achetées par l'adversaire, tirée au sort, a échoué. Son effet de départ n'a pas été appliqué et le registre la porte « déjouée » ; l'adversaire la croit en place et ne l'apprend qu'en s'en servant.",
+      "regle": "Dans chaque secteur dans les murs, les deux premiers points de colère contre le défenseur ne comptent pas : chaque secteur porte `colere_epargnee`, que l'arbitre décompte avant d'ajouter à `colere`. La colère contre l'attaquant monte comme d'habitude. Sans effet dans un secteur dont les greniers ont brûlé (feu de niveau 3).",
       "marque": {
-        "icone": "contre-espionnage",
+        "icone": "reserve-de-vivres",
         "cible": "camp",
         "vue_par": [
           "acheteur"
         ]
       },
-      "secret": {
-        "des": {
-          "dejouer": {
-            "formule": "1d6",
-            "des": [
-              1
-            ],
-            "total": 1
-          }
-        }
-      }
+      "secret": {}
     },
     {
       "id": "verts-cloches-d-alarme",
@@ -136,6 +85,48 @@
       "secret": {}
     },
     {
+      "id": "verts-vhagar-rappele",
+      "atout": "vhagar-rappele",
+      "nom": "Vhagar rappelé",
+      "famille": "ciel",
+      "camp": "verts",
+      "role": "defenseur",
+      "prix": 18,
+      "quantite": 1,
+      "etat": "actif",
+      "usages_restants": 1,
+      "duree": {
+        "usages": 1
+      },
+      "choix": {},
+      "cibles": [],
+      "connu": "jeu",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.",
+      "marque": {
+        "icone": "vhagar-rappele",
+        "cible": "camp",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {
+        "tour": 10,
+        "des": {
+          "tour": {
+            "formule": "2d6",
+            "des": [
+              2,
+              5
+            ],
+            "plus": 3,
+            "total": 10
+          }
+        }
+      }
+    },
+    {
       "id": "noirs-porte-felee",
       "atout": "porte-felee",
       "nom": "Porte fêlée",
@@ -144,7 +135,7 @@
       "role": "attaquant",
       "prix": 10,
       "quantite": 1,
-      "etat": "servi",
+      "etat": "actif",
       "usages_restants": null,
       "duree": {
         "permanent": true
@@ -160,13 +151,13 @@
           "x": 3384,
           "y": 612,
           "servi": false,
-          "revele": true
+          "revele": false
         }
       ],
       "connu": "jeu",
-      "revele": true,
-      "revele_au_tour": 5,
-      "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "Cette porte commence à la moitié des points qu'elle a à la mise en place, arrondie au-dessus : 5 pour une porte ordinaire de 10, davantage si le défenseur l'a renforcée : le sabotage n'entame que le bois, et une porte murée (16 points) garde ses 6 points de mur, soit 11, et reste murée. Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
       "marque": {
         "icone": "porte-felee",
         "cible": "porte",
@@ -174,8 +165,65 @@
           "acheteur"
         ]
       },
-      "secret": {},
-      "servi_au_tour": 5
+      "secret": {}
+    },
+    {
+      "id": "noirs-espions-dans-la-place",
+      "atout": "espions-dans-la-place",
+      "nom": "Espions dans la place",
+      "famille": "intelligences",
+      "camp": "noirs",
+      "role": "attaquant",
+      "prix": 7,
+      "quantite": 1,
+      "etat": "actif",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {
+        "secteur": "donjon-rouge"
+      },
+      "cibles": [
+        {
+          "genre": "lieu",
+          "sorte": "secteur",
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220,
+          "servi": false,
+          "revele": false
+        }
+      ],
+      "connu": "jamais",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "À chaque tour, le camp qui a l'atout apprend le poste et l'effectif exacts d'un pion adverse présent dans ce secteur, tiré au sort (outils/atouts-info.mjs le fait et l'inscrit dans la vue). Rien si le secteur est vide. L'atout s'éteint si le secteur brûle au niveau 2 ou si le contre-espionnage adverse prend les espions.",
+      "marque": {
+        "icone": "espions-dans-la-place",
+        "cible": "lieu",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {
+        "graine": "9930c6e178dcf338",
+        "tires": {
+          "1": "donjon-garde",
+          "2": "reserve-cuirassee",
+          "3": "donjon-macons",
+          "4": "donjon-jures",
+          "5": "donjon-train"
+        },
+        "livres": [
+          "donjon-garde",
+          "reserve-cuirassee",
+          "donjon-macons",
+          "donjon-jures",
+          "donjon-train"
+        ]
+      }
     },
     {
       "id": "noirs-poterne-oubliee",
@@ -186,30 +234,30 @@
       "role": "attaquant",
       "prix": 12,
       "quantite": 1,
-      "etat": "servi",
+      "etat": "actif",
       "usages_restants": null,
       "duree": {
         "permanent": true
       },
       "choix": {
-        "passage": "boyau"
+        "passage": "passage-maegor"
       },
       "cibles": [
         {
           "genre": "lieu",
           "sorte": "chateau",
-          "id": "boyau",
-          "nom": "Le boyau",
-          "x": 3358,
-          "y": 1137,
+          "id": "passage-maegor",
+          "nom": "Le passage dérobé de Maegor",
+          "x": 3459,
+          "y": 1201,
           "servi": false,
-          "revele": true
+          "revele": false
         }
       ],
       "connu": "jeu",
-      "revele": true,
-      "revele_au_tour": 2,
-      "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il le trouve en fouillant : une troupe passe le tour entier à fouiller un lieu sans rien faire d'autre, et le moteur jette (`node outils/resoudre.mjs fouille --pion <troupe> --lieu <lieu> [--avec <personne>]`) — trouvé sur 9+ (2d6) si le passage est à 150 m au plus du lieu fouillé, +1 à 50 hommes, +2 à 150, +1 si un maître-espion mène la fouille, +1 par tour déjà passé à fouiller ce lieu ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
       "marque": {
         "icone": "poterne-oubliee",
         "cible": "lieu",
@@ -221,41 +269,7 @@
         "tire_au_sort": [
           "passage"
         ]
-      },
-      "servi_au_tour": 2
-    },
-    {
-      "id": "noirs-brume-sur-la-baie",
-      "atout": "brume-sur-la-baie",
-      "nom": "Brume sur la baie",
-      "famille": "ciel",
-      "camp": "noirs",
-      "role": "attaquant",
-      "prix": 7,
-      "quantite": 1,
-      "etat": "servi",
-      "usages_restants": null,
-      "duree": {
-        "tours": [
-          1,
-          2
-        ]
-      },
-      "choix": {},
-      "cibles": [],
-      "connu": "jamais",
-      "revele": false,
-      "revele_au_tour": null,
-      "regle": "Aux tours 1 et 2, les navires ne se voient qu'à 250 m (au lieu de 3 000), et toute batterie de scorpions tire à −2 sur une cible au-dessus de l'eau ou des quais. La brume gêne aussi les nefs : un tir d'appui depuis une escadre se fait à −2.",
-      "marque": {
-        "icone": "brume-sur-la-baie",
-        "cible": "camp",
-        "vue_par": [
-          "acheteur"
-        ]
-      },
-      "secret": {},
-      "servi_au_tour": 2
+      }
     }
   ]
 }

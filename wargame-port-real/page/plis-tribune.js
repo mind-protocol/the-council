@@ -10,13 +10,16 @@
 //   pendant un déroulé du commentateur, les bulles s'effacent (règle « .deroule .parole » de style.css)
 //
 //   creerPlisTribune({ carte, svg, esc, etat: () => etat, forces: Map, brancherBulle, couleurDe, tracer, image: (camp) => url })
-//     → { caseCalque() }
+//     → { nombre() }
 
 const STYLE = `
-#plis-tribune { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+#plis-tribune, .calendrier-souverain { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
 #plis-tribune.masque { display: none; }
-#plis-tribune .liens { position: absolute; inset: 0; width: 100%; height: 100%; }
-#plis-tribune .liens line { stroke-width: 1.5; stroke-dasharray: 3 3; }
+.calendrier-souverain.masque { display: none; }
+.calendrier-souverain .chemin-victoire { margin-top: .7em; padding-top: .5em; border-top: 1px solid rgba(0,0,0,.15); }
+.calendrier-souverain .cap { font-style: italic; }
+#plis-tribune .liens, .calendrier-souverain .liens { position: absolute; inset: 0; width: 100%; height: 100%; }
+#plis-tribune .liens line, .calendrier-souverain .liens line { stroke-width: 1.5; stroke-dasharray: 3 3; }
 .parole.pli-tribune { max-width: 300px; text-align: left; border-width: 2px; cursor: pointer; font-size: 12px; line-height: 1.3; }
 .parole.pli-tribune .rang { left: 8px; top: -10px; max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .parole.pli-tribune .dit { margin-top: 5px; display: block !important; -webkit-line-clamp: unset !important; max-height: none !important; overflow: visible !important; white-space: normal; }
@@ -26,7 +29,7 @@ const STYLE = `
 .parole.pli-tribune.plie .rang { position: static; display: inline-block; max-width: 120px; }
 .parole.pli-tribune .complet { display: none; margin-top: 5px; }
 .parole.pli-tribune .complet p { margin: 0 0 5px; }
-.parole.pli-tribune.entier { max-width: 420px; overflow-y: auto; z-index: 6; }
+.parole.pli-tribune.entier { max-width: 420px; max-height: min(65vh, 520px); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; z-index: 6; }
 .parole.pli-tribune.entier .dit { display: none !important; }
 .parole.pli-tribune.entier .complet { display: block; }
 .parole.pli-tribune.entier .rang { position: static; display: inline-block; max-width: 380px; }
@@ -49,16 +52,13 @@ export function creerPlisTribune(d) {
   const gTraces = svg('g', {}, carte.gTraces);
   const plis = new Map();      // clé (tour:siège:bataille) → { el, lien, m, trace, pts, longs, total, t0, x, y, arrive }
   const ouvertA = Date.now();
-  let boucle = 0, prochain = 0;      // prochain : l'heure où la lettre suivante pourra s'ouvrir
+  let boucle = 0, minuterieImage = 0, prochain = 0;      // prochain : l'heure où la lettre suivante pourra s'ouvrir
 
   const monter = () => { if (hote.isConnected) return true; const z = document.getElementById('zone-carte'); if (!z) return false; z.append(hote); return true; };
   function chemin(de, vers) {
     try {
       const pts = d.tracer?.(de, vers);
-      if (Array.isArray(pts) && pts.length > 1) {
-        let l = 0; for (let i = 1; i < pts.length; i++) l += dist(pts[i - 1], pts[i]);
-        if (l <= 3 * dist(de, vers) + 200) return [de, ...pts.slice(1, -1), vers];
-      }
+      if (Array.isArray(pts) && pts.length > 1) return [de, ...pts.slice(1, -1), vers];
     } catch { /* pas de chemin : tout droit */ }
     return [de, vers];
   }
@@ -169,7 +169,7 @@ export function creerPlisTribune(d) {
       }
     }
     for (const cle of [...plis.keys()]) if (!vus.has(cle)) retirer(cle);
-    if (plis.size && !boucle) boucle = requestAnimationFrame(image);
+    if (plis.size && !boucle && !minuterieImage) boucle = requestAnimationFrame(image);
   }
 
   function image() {
@@ -190,7 +190,14 @@ export function creerPlisTribune(d) {
       if (Math.abs(q[0] - c.x) > 0.4 || Math.abs(q[1] - c.y) > 0.4) { carte.deplacerMarque(c.m, q[0], q[1]); [c.x, c.y] = q; bouge = true; }
     }
     if (bouge) placer();
-    boucle = requestAnimationFrame(image);
+    const prochainEvenement = [...plis.values()].reduce((t, c) => {
+      if (maintenant < c.t0) return Math.min(t, c.t0);
+      if (!c.repliee && maintenant < c.t0 + LECTURE_MS) return Math.min(t, c.t0 + LECTURE_MS);
+      return t;
+    }, Infinity);
+    const trajetEnCours = [...plis.values()].some((c) => c.aCheval && maintenant >= c.t0 && maintenant < c.t0 + ALLER_MS);
+    if (trajetEnCours) boucle = requestAnimationFrame(image);
+    else if (Number.isFinite(prochainEvenement)) minuterieImage = setTimeout(() => { minuterieImage = 0; if (!boucle) boucle = requestAnimationFrame(image); }, Math.max(1, prochainEvenement - maintenant));
   }
 
   try { carte.on('vue', placer); } catch { /* carte sans événements : les bulles se replacent en avançant */ }
@@ -207,4 +214,74 @@ export function creerPlisTribune(d) {
     return label;
   }
   return { caseCalque, nombre: () => plis.size };
+}
+
+/** Le calendrier privé du souverain, présenté comme une lettre sur sa propre carte. */
+export function creerCalendrierSouverain(d) {
+  const esc = d.esc || ((t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));      // donné par table.js, comme aux plis
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: STYLE }));
+  const hote = Object.assign(document.createElement('div'), { id: `calendrier-souverain-${d.siege}`, className: 'calendrier-souverain' });
+  const liens = document.createElementNS(NS, 'svg'); liens.setAttribute('class', 'liens'); hote.append(liens);
+  const lien = document.createElementNS(NS, 'line'); lien.setAttribute('stroke', d.couleurDe?.(d.siege) || '#1f4a7a'); liens.append(lien);
+  const bulle = document.createElement('div'); bulle.className = 'parole pli-tribune entier'; hote.append(bulle);
+  const z = document.getElementById('zone-carte'); if (z) z.append(hote);
+  let signature = '', tourAffiche = null;
+
+  function placer() {
+    if (!hote.isConnected) return;
+    const e = d.etat(), ch = e?.chef || e?.sieges?.[d.siege]?.chef;
+    const f = ch?.pion ? d.forces.get(ch.pion) : null;
+    const px = f?.x ?? ch?.x, py = f?.y ?? ch?.y;
+    const L = d.carte.L || hote.clientWidth, H = d.carte.H || hote.clientHeight;
+    if (px == null || py == null) { bulle.style.display = 'none'; lien.style.visibility = 'hidden'; return; }
+    bulle.style.display = '';
+    const [sx, sy] = d.carte.versEcran(px, py), w = bulle.offsetWidth, h = bulle.offsetHeight;
+    if (!w || !L || !H) return;
+    const hors = sx < 0 || sy < 0 || sx > L || sy > H;
+    // Garder le calendrier accessible même si le souverain a quitté le cadrage : la bulle
+    // se pose au bord correspondant et son titre signale que le pion est hors champ.
+    const ax = Math.max(4, Math.min(sx, L - 4)), ay = Math.max(44, Math.min(sy, H - 4));
+    bulle.style.visibility = '';
+    bulle.title = hors ? `${e?.sieges?.[d.siege]?.chef?.pion || d.siege} hors champ` : '';
+    lien.style.visibility = '';
+    const x = Math.max(4, Math.min(ax - w / 2, L - w - 4));
+    const ySource = hors ? ay : sy;
+    const y = Math.max(44, Math.min(ySource - h - 24 >= 44 ? ySource - h - 24 : ySource + 24, H - h - 6));
+    bulle.style.transform = `translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;
+    for (const [k, v] of Object.entries({ x1: ax, y1: ay, x2: Math.max(x + 8, Math.min(ax, x + w - 8)), y2: y < ay ? y + h : y })) lien.setAttribute(k, v.toFixed(1));
+  }
+
+  function actualiser() {
+    const e = d.etat(), cal = e?.arbitre ? e.calendriers_campagne?.[d.siege] : e?.calendrier_campagne;
+    if (!cal?.lignes?.length) { hote.hidden = true; return; }
+    hote.hidden = false;
+    const sig = JSON.stringify(cal);
+    if (sig !== signature) {
+      signature = sig; tourAffiche = cal.tour ?? null;
+      delete bulle.dataset.touchee;
+      const couleur = d.couleurDe?.(d.siege) || '#1f4a7a';
+      const nom = e?.sieges?.[d.siege]?.nom || d.siege;
+      bulle.style.borderColor = couleur;
+      // le chemin vers la victoire (serveur.mjs, cheminVictoire) : le cap du camp, puis ce que le barème lui demande
+      const v = cal.victoire, voie = !v ? '' : `<p class="chemin-victoire"><b>Le chemin vers la victoire</b></p>`
+        + (v.cap || []).map((x) => `<p class="cap">${esc(x)}</p>`).join('') + (v.bareme || []).map((x) => `<p class="bareme">${esc(x)}</p>`).join('');
+      const voieNote = !v ? '' : `<span class="note"><b>Le chemin vers la victoire</b></span>` + [...(v.cap || []), ...(v.bareme || [])].map((x) => `<span class="note">${esc(x)}</span>`).join('');
+      bulle.innerHTML = `<span class="rang" style="background:${esc(couleur)}">✉ Calendrier · ${esc(nom)}</span>`
+        + `<span class="dit">${esc(coupe(cal.lignes[0], 300))}</span>`
+        + `<span class="complet"><p><b>${tourAffiche == null ? 'Calendrier du camp' : `Calendrier actualisé au tour ${esc(tourAffiche)}`}</b></p>${cal.lignes.map((x) => `<p>${esc(x)}</p>`).join('')}${voie}</span>`
+        + `<span class="etat">Prévision du camp · blocs de 6 h</span>`;
+      bulle.classList.add('plie'); bulle.classList.remove('entier');
+      d.brancherBulle?.(bulle, () => `<strong>Calendrier · ${esc(nom)}</strong><span class="type">${tourAffiche == null ? 'Prévision du camp' : `actualisé au tour ${tourAffiche}`}</span>${cal.lignes.map((x) => `<span class="note">${esc(x)}</span>`).join('')}${voieNote}`);
+    }
+    placer();
+  }
+  bulle.addEventListener('click', () => {
+    bulle.dataset.touchee = '1';
+    const ouvrir = !bulle.classList.contains('entier');
+    bulle.classList.toggle('entier', ouvrir); bulle.classList.toggle('plie', !ouvrir); placer();
+  });
+  try { d.carte.on('vue', placer); } catch { /* carte sans événements */ }
+  if (typeof ResizeObserver === 'function') new ResizeObserver(placer).observe(hote);
+  setInterval(actualiser, 1000); actualiser();
+  return { actualiser };
 }

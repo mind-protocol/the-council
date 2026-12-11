@@ -1,0 +1,678 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Chevaliers et lances, qui commande « La garde des routes du couchant » pour les noirs : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "noirs",
+  "tour": 68,
+  "bataille": {
+    "id": "rhaenyra-la-garde-des-routes-du-couchant",
+    "nom": "La garde des routes du couchant",
+    "chef": "le capitaine des Chevaliers et lances",
+    "avec": "o-chevaliers-1",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "o-chevaliers-1",
+      "nom": "Chevaliers et lances (2)",
+      "type": "chevaliers",
+      "joueur": "rhaenyra",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "secteur": "abords-vieille-porte",
+      "lieu": "en marche vers Le rempart du couchant — Le carrefour des Auberges",
+      "posture": "regroupé à extérieur de la Vieille Porte, garde une issue sans franchir la foule",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 1640,
+        "y": 2860,
+        "secteur": "abords-vieille-porte"
+      },
+      "x": 1640,
+      "y": 2860
+    },
+    {
+      "id": "o-chevaliers-2",
+      "nom": "Chevaliers et lances (3)",
+      "type": "chevaliers",
+      "joueur": "rhaenyra",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 1350,
+      "y": 820,
+      "secteur": "baraques-gue",
+      "lieu": "Les baraques du gué — 600 m à l'ouest de : La porte du Roi",
+      "posture": "coupe la route",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre"
+    },
+    {
+      "id": "o-mercenaires",
+      "nom": "Mercenaires",
+      "type": "mercenaires",
+      "joueur": "rhaenyra",
+      "effectif": 300,
+      "notes": "Test de fidélité à chaque revers (déroute voisine, chef tué, solde menacée) : raté, ils cessent le combat et attendent l'offre. Rachetables par l'adversaire avec de l'or : celui qui met le trésor sur la table les retourne.",
+      "effectif_depart": 300,
+      "secteur": "rempart-couchant",
+      "lieu": "Le rempart du couchant — Le carrefour des Auberges",
+      "posture": "tiennent le carrefour des Auberges pour la nuit, en ordre, une patrouille vers les Six-Fours",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "point_pose": {
+        "x": 1921,
+        "y": 2336,
+        "secteur": "rempart-couchant"
+      },
+      "x": 1921,
+      "y": 2336
+    },
+    {
+      "id": "o-eclaireurs-1",
+      "nom": "Éclaireurs à cheval (2)",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "secteur": "abords-vieille-porte",
+      "lieu": "en marche vers La Vieille Porte — Le carrefour des Six-Fours",
+      "posture": "reconnaissance arrêtée dehors devant la foule de la Vieille Porte, issue conservée",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "x": 1720,
+      "y": 2857,
+      "point_pose": {
+        "x": 1720,
+        "y": 2857,
+        "secteur": "abords-vieille-porte"
+      }
+    },
+    {
+      "id": "o-eclaireurs-2",
+      "nom": "Éclaireurs à cheval (3)",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "x": -900,
+      "y": 800,
+      "secteur": "plaine-couchant",
+      "lieu": "La plaine du couchant — 200 m au nord-est de : Vieux-Gué",
+      "posture": "surveille la route",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-fer-arbaletriers",
+      "pion": "fer-arbaletriers",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers",
+      "estimation": "Arbalétriers : perdu de vue",
+      "source": "vu par : Chevaliers et lances (3)",
+      "age": "6 jours",
+      "age_heures": 132,
+      "vu_au_tour": 2,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fer-scorpions",
+      "pion": "fer-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "vu par : Éclaireurs à cheval (2)",
+      "age": "6 jours",
+      "age_heures": 144,
+      "vu_au_tour": 1,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dra-scorpions",
+      "pion": "dra-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "vu par : Éclaireurs à cheval (2)",
+      "age": "1 jour",
+      "age_heures": 26,
+      "vu_au_tour": 55,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-res-garde",
+      "pion": "res-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "vu par : Éclaireurs à cheval (2)",
+      "age": "1 jour",
+      "age_heures": 32,
+      "vu_au_tour": 52,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-res-scorpions-mobiles",
+      "pion": "res-scorpions-mobiles",
+      "pion_type": "scorpions-mobiles",
+      "genre": "engin",
+      "titre": "Batterie de scorpions mobile",
+      "estimation": "Batterie de scorpions mobile : perdu de vue",
+      "source": "vu par : Éclaireurs à cheval (2)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 58,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-roi-manteaux",
+      "pion": "roi-manteaux",
+      "pion_type": "manteaux-d-or",
+      "genre": "troupe",
+      "titre": "Manteaux d'or (Guet)",
+      "estimation": "Manteaux d'or (Guet) : perdu de vue",
+      "source": "vu par : Éclaireurs à cheval (2)",
+      "age": "2 jours",
+      "age_heures": 50,
+      "vu_au_tour": 43,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-lion-milice",
+      "pion": "lion-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "vu par : Éclaireurs à cheval (2)",
+      "age": "2 jours",
+      "age_heures": 52,
+      "vu_au_tour": 42,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dieux-milice",
+      "pion": "dieux-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "vu par : Chevaliers et lances (2)",
+      "age": "2 jours",
+      "age_heures": 50,
+      "vu_au_tour": 43,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-vieille-milice",
+      "pion": "vieille-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine (3)",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "au contact : Mercenaires",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 58,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-foule-porte-vieille",
+      "pion": "foule-porte-vieille",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule de La Vieille Porte",
+      "estimation": "Milice urbaine : perdu de vue",
+      "contre": "verts",
+      "source": "au contact : Mercenaires",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 58,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "portes": [
+    {
+      "porte": "La Vieille Porte",
+      "quartier": "La Vieille Porte",
+      "etat": "ouverte",
+      "on_passe": true,
+      "dit": "elle est ouverte : on passe",
+      "vu_au_tour": 68,
+      "source": "vu par : Chevaliers et lances (2)",
+      "age": "à l'instant"
+    },
+    {
+      "porte": "La porte des Dieux",
+      "quartier": "La porte des Dieux",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 67,
+      "source": "vu par : Chevaliers et lances (2)",
+      "age": "2 heures"
+    },
+    {
+      "porte": "La porte du Lion",
+      "quartier": "La porte du Lion",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 55,
+      "source": "vu par : Éclaireurs à cheval (2)",
+      "age": "1 jour"
+    },
+    {
+      "porte": "La porte du Roi",
+      "quartier": "La porte du Roi",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 68,
+      "source": "vu par : Chevaliers et lances (3)",
+      "age": "à l'instant"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 63,
+      "parti_au_tour": 63,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La réserve reste aux Auberges depuis plusieurs heures et le septuaire demeure inconnu. Changez de moyen : faites venir un de vos éléments d'éclaireurs par la Vieille Porte ouverte, puis reconnaître le chemin des Six-Fours et du Puits-de-la-Vieille-Rue vers le vieux septuaire. Commencez maintenant, sans attendre automatiquement l'aube ; le gros des mercenaires demeure en appui jusqu'au constat du passage. Les lances maintiennent le blocus. — LIMITE : Aucun combat ni effraction au septuaire, à aucun prix. Aucune poursuite de milice en fuite, aucun tir sur la foule. Les éclaireurs n'empruntent ni Lion ni Dieux fermés et ne remplacent pas une reconnaissance par une charge. — DEVANT L'IMPRÉVU : Si le noir interdit l'identification, reconnaissez seulement jusqu'au dernier point sûr et observez de là jusqu'au jour. Si une troupe barre le chemin, cherchez un détour sans combat ; sinon rapportez sa position. Si le sanctuaire est libre et ouvert, la réserve peut l'occuper paisiblement. À la seconde heure, poursuivez la route vérifiée sans vous disperser. — COMPTE RENDU ATTENDU : Point atteint par les éclaireurs, obstacle exact, distance restant au sanctuaire ; sa porte et sa garde seulement si vues. Signalez toute sortie ou approche des secours sans attendre l'aube.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "o-chevaliers-1",
+          "nom": "Chevaliers et lances (2)",
+          "type": "chevaliers",
+          "categorie": "cavalerie",
+          "commandant": "",
+          "position": {
+            "x": 650,
+            "y": 1850,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "faubourg-rose",
+              "nom": "Le faubourg de la Rose"
+            },
+            "repere": {
+              "nom": "La porte des Dieux",
+              "distance_m": 430,
+              "distance_texte": "450 m",
+              "direction": "à l'ouest"
+            },
+            "texte": "Le faubourg de la Rose — 450 m à l'ouest de : La porte des Dieux"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La réserve reste aux Auberges depuis plusieurs heures et le septuaire demeure inconnu. Changez de moyen : faites venir un de vos éléments d'éclaireurs par la Vieille Porte ouverte, puis reconnaître le chemin des Six-Fours et du Puits-de-la-Vieille-Rue vers le vieux septuaire. Commencez maintenant, sans attendre automatiquement l'aube ; le gros des mercenaires demeure en appui jusqu'au constat du passage. Les lances maintiennent le blocus.",
+        "condition": "Si le noir interdit l'identification, reconnaissez seulement jusqu'au dernier point sûr et observez de là jusqu'au jour. Si une troupe barre le chemin, cherchez un détour sans combat ; sinon rapportez sa position. Si le sanctuaire est libre et ouvert, la réserve peut l'occuper paisiblement. À la seconde heure, poursuivez la route vérifiée sans vous disperser.",
+        "suite": null,
+        "arret": "Aucun combat ni effraction au septuaire, à aucun prix. Aucune poursuite de milice en fuite, aucun tir sur la foule. Les éclaireurs n'empruntent ni Lion ni Dieux fermés et ne remplacent pas une reconnaissance par une charge.",
+        "roles": "",
+        "message": {
+          "mission": "La réserve reste aux Auberges depuis plusieurs heures et le septuaire demeure inconnu. Changez de moyen : faites venir un de vos éléments d'éclaireurs par la Vieille Porte ouverte, puis reconnaître le chemin des Six-Fours et du Puits-de-la-Vieille-Rue vers le vieux septuaire. Commencez maintenant, sans attendre automatiquement l'aube ; le gros des mercenaires demeure en appui jusqu'au constat du passage. Les lances maintiennent le blocus.",
+          "limite": "Aucun combat ni effraction au septuaire, à aucun prix. Aucune poursuite de milice en fuite, aucun tir sur la foule. Les éclaireurs n'empruntent ni Lion ni Dieux fermés et ne remplacent pas une reconnaissance par une charge.",
+          "imprevu": "Si le noir interdit l'identification, reconnaissez seulement jusqu'au dernier point sûr et observez de là jusqu'au jour. Si une troupe barre le chemin, cherchez un détour sans combat ; sinon rapportez sa position. Si le sanctuaire est libre et ouvert, la réserve peut l'occuper paisiblement. À la seconde heure, poursuivez la route vérifiée sans vous disperser.",
+          "compte_rendu": "Point atteint par les éclaireurs, obstacle exact, distance restant au sanctuaire ; sa porte et sa garde seulement si vues. Signalez toute sortie ou approche des secours sans attendre l'aube."
+        },
+        "bataille": {
+          "id": "rhaenyra-la-garde-des-routes-du-couchant",
+          "nom": "La garde des routes du couchant",
+          "chef": "le capitaine des Chevaliers et lances",
+          "membres": [
+            {
+              "id": "o-chevaliers-1",
+              "nom": "Chevaliers et lances (2)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "o-chevaliers-2",
+              "nom": "Chevaliers et lances (3)"
+            },
+            {
+              "id": "o-mercenaires",
+              "nom": "Mercenaires"
+            },
+            {
+              "id": "o-eclaireurs-1",
+              "nom": "Éclaireurs à cheval (2)"
+            },
+            {
+              "id": "o-eclaireurs-2",
+              "nom": "Éclaireurs à cheval (3)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "L'escadre",
+          "chef": "le capitaine des Nef amirale",
+          "su_au_tour": 62,
+          "ou": "Le port et ses hangars",
+          "mission": "Le sud est défendu et le Boyau gardé : complétez notre reconnaissance par le côté maritime oriental du château. Sans débarquer, faites observer par une partie de vos barques les abords du Pied des échelles, du Premier b…",
+          "mission_au_tour": 56
+        },
+        {
+          "bataille": "L'assaut du port et de la Gadoue",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 62,
+          "ou": "Le marché aux poissons",
+          "hommes": 1930,
+          "mission": "La reconnaissance a repris le chemin court sous la courtine sud : changez réellement son itinéraire. Rappelez tout observateur engagé près du Boyau, puis cherchez le chemin extérieur du Mur du nord par les casernes du G…",
+          "mission_au_tour": 63
+        },
+        {
+          "bataille": "La colonne du nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 61,
+          "ou": "La Guilde des Alchimistes",
+          "hommes": 1880,
+          "mission": "Une fumée nouvelle montre que le feu a repris aux quartiers du nord après votre rapport. Reprenez immédiatement l'extinction et les coupures de propagation depuis les Trois-Seaux ; sauver les habitants et les vivres pri…",
+          "mission_au_tour": 58
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 65,
+      "parti_au_tour": 65,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : L'avant-garde du roi est annoncée devant la ville ce soir, ses coureurs sont en vue. Poursuivez dès le jour votre reconnaissance vers le vieux septuaire et l'occupation paisible si possible ; ajoutez à votre blocus la surveillance des approches des secours et préparez un repli local de vos lances avant qu'elles soient enveloppées. — LIMITE : Aucun combat ni effraction au septuaire ; pas de poursuite de miliciens en fuite. Ne chargez pas l'ost avec vos seuls postes de cavalerie. Ne forcez aucune porte fermée pour vous retirer. — DEVANT L'IMPRÉVU : Si les secours se présentent en force, observez puis décrochez sur un appui noir par une route vérifiée, sans quitter la carte. Si la route du sanctuaire est barrée, rapportez l'obstacle et gardez la réserve aux Auberges. À la seconde heure continuez seulement sur le chemin reconnu ; gardez les personnes qui se rendent vivantes. — COMPTE RENDU ATTENDU : Avant midi : route parcourue et garde réelle du septuaire, nouvelles des secours, voies de repli des postes. Ne confondez pas une troupe perdue de vue et une porte libre.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "o-chevaliers-1",
+          "nom": "Chevaliers et lances (2)",
+          "type": "chevaliers",
+          "categorie": "cavalerie",
+          "commandant": "",
+          "position": {
+            "x": 650,
+            "y": 1850,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "faubourg-rose",
+              "nom": "Le faubourg de la Rose"
+            },
+            "repere": {
+              "nom": "La porte des Dieux",
+              "distance_m": 430,
+              "distance_texte": "450 m",
+              "direction": "à l'ouest"
+            },
+            "texte": "Le faubourg de la Rose — 450 m à l'ouest de : La porte des Dieux"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "L'avant-garde du roi est annoncée devant la ville ce soir, ses coureurs sont en vue. Poursuivez dès le jour votre reconnaissance vers le vieux septuaire et l'occupation paisible si possible ; ajoutez à votre blocus la surveillance des approches des secours et préparez un repli local de vos lances avant qu'elles soient enveloppées.",
+        "condition": "Si les secours se présentent en force, observez puis décrochez sur un appui noir par une route vérifiée, sans quitter la carte. Si la route du sanctuaire est barrée, rapportez l'obstacle et gardez la réserve aux Auberges. À la seconde heure continuez seulement sur le chemin reconnu ; gardez les personnes qui se rendent vivantes.",
+        "suite": null,
+        "arret": "Aucun combat ni effraction au septuaire ; pas de poursuite de miliciens en fuite. Ne chargez pas l'ost avec vos seuls postes de cavalerie. Ne forcez aucune porte fermée pour vous retirer.",
+        "roles": "",
+        "message": {
+          "mission": "L'avant-garde du roi est annoncée devant la ville ce soir, ses coureurs sont en vue. Poursuivez dès le jour votre reconnaissance vers le vieux septuaire et l'occupation paisible si possible ; ajoutez à votre blocus la surveillance des approches des secours et préparez un repli local de vos lances avant qu'elles soient enveloppées.",
+          "limite": "Aucun combat ni effraction au septuaire ; pas de poursuite de miliciens en fuite. Ne chargez pas l'ost avec vos seuls postes de cavalerie. Ne forcez aucune porte fermée pour vous retirer.",
+          "imprevu": "Si les secours se présentent en force, observez puis décrochez sur un appui noir par une route vérifiée, sans quitter la carte. Si la route du sanctuaire est barrée, rapportez l'obstacle et gardez la réserve aux Auberges. À la seconde heure continuez seulement sur le chemin reconnu ; gardez les personnes qui se rendent vivantes.",
+          "compte_rendu": "Avant midi : route parcourue et garde réelle du septuaire, nouvelles des secours, voies de repli des postes. Ne confondez pas une troupe perdue de vue et une porte libre."
+        },
+        "bataille": {
+          "id": "rhaenyra-la-garde-des-routes-du-couchant",
+          "nom": "La garde des routes du couchant",
+          "chef": "le capitaine des Chevaliers et lances",
+          "membres": [
+            {
+              "id": "o-chevaliers-1",
+              "nom": "Chevaliers et lances (2)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "o-chevaliers-2",
+              "nom": "Chevaliers et lances (3)"
+            },
+            {
+              "id": "o-mercenaires",
+              "nom": "Mercenaires"
+            },
+            {
+              "id": "o-eclaireurs-1",
+              "nom": "Éclaireurs à cheval (2)"
+            },
+            {
+              "id": "o-eclaireurs-2",
+              "nom": "Éclaireurs à cheval (3)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "L'escadre",
+          "chef": "le capitaine des Nef amirale",
+          "su_au_tour": 64,
+          "ou": "Le port et ses hangars",
+          "mission": "J'autorise un débarquement de reconnaissance limité pour résoudre l'observation orientale impossible depuis l'eau. Avec les seuls hommes disponibles de vos barques, vérifiez un point de débarquement puis cherchez à obse…",
+          "mission_au_tour": 65
+        },
+        {
+          "bataille": "L'assaut du port et de la Gadoue",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 64,
+          "ou": "Le marché aux poissons",
+          "hommes": 1930,
+          "mission": "La reconnaissance a repris le chemin court sous la courtine sud : changez réellement son itinéraire. Rappelez tout observateur engagé près du Boyau, puis cherchez le chemin extérieur du Mur du nord par les casernes du G…",
+          "mission_au_tour": 63
+        },
+        {
+          "bataille": "La colonne du nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 63,
+          "ou": "Les quartiers du nord",
+          "hommes": 1880,
+          "mission": "Les coureurs de l'avant-garde royale sont en vue ; elle est annoncée devant la ville ce soir. Préparez la défense des accès que nous tenons et une retraite locale sûre pour vos cavaliers de Rosby, sans quitter maintenan…",
+          "mission_au_tour": 65
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 67,
+      "parti_au_tour": 67,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Les secours sont maintenant vus : environ 800 hommes d'armes en -1750,1700 et 200 archers en -1750,1760, rapport de votre bataille daté T67. La sauvegarde des postes du couchant passe avant le septuaire. Regroupez les éléments extérieurs menacés sur nos appuis sans attendre le soir ; surveillez l'axe de l'avant-garde sans l'engager. Pour rejoindre la ville, reconnaissez le détour extérieur au nord vers la Vieille Porte ouverte, puis les Auberges ; pas la ligne directe à travers la porte des Dieux. — LIMITE : Pas de charge contre ces mille hommes ni de passage forcé aux Dieux ou au Lion. Gardez une issue avant toute approche. Les mercenaires conservent leur appui intérieur. Ni combat au septuaire ni attaque des foules ou de la milice en fuite. Ne quittez pas la carte. — DEVANT L'IMPRÉVU : Si le passage de la Vieille Porte est bouché par une foule, ne vous y empilez pas : gardez l'espace de manœuvre extérieur et choisissez le dernier appui sûr. Si les secours coupent le détour nord, décrochez vers nos postes du gué par une route réellement libre, sans traverser leur colonne. À la seconde heure, poursuivez le regroupement et l'observation ; la reconnaissance du sanctuaire ne continue que si elle ne retient aucun élément nécessaire au décrochage. — COMPTE RENDU ATTENDU : À chaque changement d'axe ennemi : position et direction, flancs et engins vus. Fin du tour : quels postes ont décroché, route effectivement parcourue, obstacles à la Vieille Porte et force demeurée aux Auberges.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "o-chevaliers-1",
+          "nom": "Chevaliers et lances (2)",
+          "type": "chevaliers",
+          "categorie": "cavalerie",
+          "commandant": "",
+          "position": {
+            "x": 650,
+            "y": 1850,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "faubourg-rose",
+              "nom": "Le faubourg de la Rose"
+            },
+            "repere": {
+              "nom": "La porte des Dieux",
+              "distance_m": 430,
+              "distance_texte": "450 m",
+              "direction": "à l'ouest"
+            },
+            "texte": "Le faubourg de la Rose — 450 m à l'ouest de : La porte des Dieux"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Les secours sont maintenant vus : environ 800 hommes d'armes en -1750,1700 et 200 archers en -1750,1760, rapport de votre bataille daté T67. La sauvegarde des postes du couchant passe avant le septuaire. Regroupez les éléments extérieurs menacés sur nos appuis sans attendre le soir ; surveillez l'axe de l'avant-garde sans l'engager. Pour rejoindre la ville, reconnaissez le détour extérieur au nord vers la Vieille Porte ouverte, puis les Auberges ; pas la ligne directe à travers la porte des Dieux.",
+        "condition": "Si le passage de la Vieille Porte est bouché par une foule, ne vous y empilez pas : gardez l'espace de manœuvre extérieur et choisissez le dernier appui sûr. Si les secours coupent le détour nord, décrochez vers nos postes du gué par une route réellement libre, sans traverser leur colonne. À la seconde heure, poursuivez le regroupement et l'observation ; la reconnaissance du sanctuaire ne continue que si elle ne retient aucun élément nécessaire au décrochage.",
+        "suite": null,
+        "arret": "Pas de charge contre ces mille hommes ni de passage forcé aux Dieux ou au Lion. Gardez une issue avant toute approche. Les mercenaires conservent leur appui intérieur. Ni combat au septuaire ni attaque des foules ou de la milice en fuite. Ne quittez pas la carte.",
+        "roles": "",
+        "message": {
+          "mission": "Les secours sont maintenant vus : environ 800 hommes d'armes en -1750,1700 et 200 archers en -1750,1760, rapport de votre bataille daté T67. La sauvegarde des postes du couchant passe avant le septuaire. Regroupez les éléments extérieurs menacés sur nos appuis sans attendre le soir ; surveillez l'axe de l'avant-garde sans l'engager. Pour rejoindre la ville, reconnaissez le détour extérieur au nord vers la Vieille Porte ouverte, puis les Auberges ; pas la ligne directe à travers la porte des Dieux.",
+          "limite": "Pas de charge contre ces mille hommes ni de passage forcé aux Dieux ou au Lion. Gardez une issue avant toute approche. Les mercenaires conservent leur appui intérieur. Ni combat au septuaire ni attaque des foules ou de la milice en fuite. Ne quittez pas la carte.",
+          "imprevu": "Si le passage de la Vieille Porte est bouché par une foule, ne vous y empilez pas : gardez l'espace de manœuvre extérieur et choisissez le dernier appui sûr. Si les secours coupent le détour nord, décrochez vers nos postes du gué par une route réellement libre, sans traverser leur colonne. À la seconde heure, poursuivez le regroupement et l'observation ; la reconnaissance du sanctuaire ne continue que si elle ne retient aucun élément nécessaire au décrochage.",
+          "compte_rendu": "À chaque changement d'axe ennemi : position et direction, flancs et engins vus. Fin du tour : quels postes ont décroché, route effectivement parcourue, obstacles à la Vieille Porte et force demeurée aux Auberges."
+        },
+        "bataille": {
+          "id": "rhaenyra-la-garde-des-routes-du-couchant",
+          "nom": "La garde des routes du couchant",
+          "chef": "le capitaine des Chevaliers et lances",
+          "membres": [
+            {
+              "id": "o-chevaliers-1",
+              "nom": "Chevaliers et lances (2)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "o-chevaliers-2",
+              "nom": "Chevaliers et lances (3)"
+            },
+            {
+              "id": "o-mercenaires",
+              "nom": "Mercenaires"
+            },
+            {
+              "id": "o-eclaireurs-1",
+              "nom": "Éclaireurs à cheval (2)"
+            },
+            {
+              "id": "o-eclaireurs-2",
+              "nom": "Éclaireurs à cheval (3)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "L'escadre",
+          "chef": "le capitaine des Nef amirale",
+          "su_au_tour": 67,
+          "ou": "Le port et ses hangars",
+          "mission": "Corrigez la reconnaissance orientale : Pied des échelles est un objectif d'observation à terre, pas une destination navigable. Les barques cherchent seulement un point d'accostage réel sur la rive extérieure du château.…",
+          "mission_au_tour": 66
+        },
+        {
+          "bataille": "L'assaut du port et de la Gadoue",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 67,
+          "ou": "Le marché aux poissons",
+          "hommes": 1920,
+          "mission": "Fait nouveau : Fumée-des-Mers a essuyé un trait depuis la Voûte de la barbacane à sa première descente hier ; elle a rompu sans confirmer la garde du Mur du nord. Les secours sont annoncés devant la ville ce soir. Achev…",
+          "mission_au_tour": 66
+        },
+        {
+          "bataille": "La colonne du nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 65,
+          "ou": "La Guilde des Alchimistes",
+          "hommes": 1880,
+          "mission": "L'avant-garde est désormais confirmée au couchant : environ 800 hommes d'armes en -1750,1700 et 200 archers en -1750,1760, rapport T67. Préparez la défense de la Vieille Porte depuis nos positions intérieures tout en ga…",
+          "mission_au_tour": 67
+        }
+      ]
+    }
+  ],
+  "souverain": {
+    "nom": "Rhaenyra Targaryen",
+    "dernier_lieu_connu": "Le port et ses hangars"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 68
+  }
+}

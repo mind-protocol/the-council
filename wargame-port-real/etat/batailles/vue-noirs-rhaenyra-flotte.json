@@ -1,0 +1,511 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Galères de guerre, qui commande « Flotte » pour les noirs : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "noirs",
+  "tour": 5,
+  "bataille": {
+    "id": "rhaenyra-flotte",
+    "nom": "Flotte",
+    "chef": "le capitaine des Galères de guerre",
+    "avec": "n2-galeres-1",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "n2-escadre-1",
+      "nom": "Escadre de nefs de guerre (1)",
+      "type": "escadre",
+      "joueur": "rhaenyra",
+      "nefs": 10,
+      "x": 3989,
+      "y": 341,
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 200 m au sud-ouest de : Le quai d'aval",
+      "posture": "en couverture des galères, en eau libre, sans tirer",
+      "a_bord_de": null,
+      "moral": 7,
+      "nefs_depart": 10,
+      "point_pose": {
+        "x": 4000,
+        "y": 400,
+        "secteur": "port"
+      }
+    },
+    {
+      "id": "n2-escadre-2",
+      "nom": "Escadre de nefs de guerre (2)",
+      "type": "escadre",
+      "joueur": "rhaenyra",
+      "nefs": 5,
+      "x": 4213,
+      "y": 239,
+      "secteur": "embouchure",
+      "lieu": "L'embouchure de la Néra — 50 m au nord-ouest de : Le mole des marchands",
+      "posture": "en panne",
+      "a_bord_de": null,
+      "moral": 7,
+      "nefs_depart": 5
+    },
+    {
+      "id": "n2-cogues-1",
+      "nom": "Cogues de transport (1)",
+      "type": "cogues",
+      "joueur": "rhaenyra",
+      "nefs": 4,
+      "notes": "Portent ce que les autres nefs ne portent pas : chevaux, chariots, engins, trésor. 250 hommes par nef.",
+      "x": 3674,
+      "y": 120,
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 50 m à l'est de : Le mole au grain",
+      "posture": "en panne",
+      "a_bord_de": null,
+      "moral": 5,
+      "nefs_depart": 4
+    },
+    {
+      "id": "n2-cogues-2",
+      "nom": "Cogues de transport (2)",
+      "type": "cogues",
+      "joueur": "rhaenyra",
+      "nefs": 4,
+      "notes": "Portent ce que les autres nefs ne portent pas : chevaux, chariots, engins, trésor. 250 hommes par nef.",
+      "x": 4248,
+      "y": 204,
+      "secteur": "embouchure",
+      "lieu": "L'embouchure de la Néra — Le mole des marchands",
+      "posture": "en panne",
+      "a_bord_de": null,
+      "moral": 5,
+      "nefs_depart": 4
+    },
+    {
+      "id": "n2-galeres-1",
+      "nom": "Galères de guerre",
+      "type": "galeres",
+      "joueur": "rhaenyra",
+      "nefs": 4,
+      "notes": "Éperon : +2 en combat naval. Indépendantes du vent : elles vont à la rame aussi vite par calme plat ou vent contraire.",
+      "x": 4088,
+      "y": 357,
+      "secteur": "port",
+      "lieu": "L'embouchure de la Néra — 50 m à l'est de : Le mole des marchands",
+      "posture": "en reconnaissance du quai des marchands depuis l'eau libre, sans accoster ni combattre",
+      "a_bord_de": null,
+      "moral": 7,
+      "nefs_depart": 4,
+      "point_pose": {
+        "x": 4088,
+        "y": 357,
+        "secteur": "port"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-gadoue-scorpions",
+      "pion": "gadoue-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "vu par : Galères de guerre",
+      "age": "1 jour",
+      "age_heures": 26,
+      "vu_au_tour": 2,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "portes": [
+    {
+      "porte": "La porte de la Gadoue",
+      "quartier": "La porte de la Gadoue",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, entamée",
+      "vu_au_tour": 5,
+      "source": "vu par : Escadre de nefs de guerre (1)",
+      "age": "à l'instant"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 1,
+      "parti_au_tour": 1,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Assurez le débarquement, le ravitaillement et l'évacuation.",
+      "ordre": {
+        "rang": 4,
+        "unite": {
+          "id": "n2-galeres-1",
+          "nom": "Galères de guerre",
+          "type": "galeres",
+          "categorie": "navires",
+          "commandant": "",
+          "position": {
+            "x": 4298,
+            "y": 204,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "embouchure",
+              "nom": "L'embouchure de la Néra"
+            },
+            "repere": {
+              "nom": "Le mole des marchands",
+              "distance_m": 50,
+              "distance_texte": "50 m",
+              "direction": "à l'est"
+            },
+            "texte": "L'embouchure de la Néra — 50 m à l'est de : Le mole des marchands"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Assurez le débarquement, le ravitaillement et l'évacuation.",
+        "condition": "",
+        "suite": null,
+        "arret": "",
+        "roles": "",
+        "message": {
+          "mission": "Assurez le débarquement, le ravitaillement et l'évacuation.",
+          "limite": "",
+          "imprevu": "",
+          "compte_rendu": ""
+        },
+        "bataille": {
+          "id": "rhaenyra-flotte",
+          "nom": "Flotte",
+          "chef": "le capitaine des Galères de guerre",
+          "membres": [
+            {
+              "id": "n2-escadre-2",
+              "nom": "Escadre de nefs de guerre (2)"
+            },
+            {
+              "id": "n2-cogues-2",
+              "nom": "Cogues de transport (2)"
+            },
+            {
+              "id": "n2-galeres-1",
+              "nom": "Galères de guerre"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "n2-escadre-1",
+              "nom": "Escadre de nefs de guerre (1)"
+            },
+            {
+              "id": "n2-cogues-1",
+              "nom": "Cogues de transport (1)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Infiltration",
+          "chef": "le capitaine des Coupe-jarrets",
+          "su_au_tour": 1,
+          "ou": "La Néra en amont",
+          "hommes": 280,
+          "mission": "Empruntez le passage confirmé de Maegor pour participer à l'assaut commun. Comptez au moins six heures de franchissement après votre arrivée.",
+          "mission_au_tour": 1
+        },
+        {
+          "bataille": "Barbacane",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 1,
+          "ou": "Le port et ses hangars",
+          "hommes": 1960,
+          "mission": "Débarquez, exploitez la porte de la Gadoue fêlée, puis prenez et tenez le Donjon Rouge. Coordonnez l'assaut commun avec la disponibilité confirmée de l'Infiltration.",
+          "mission_au_tour": 1
+        },
+        {
+          "bataille": "Réserve",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 1,
+          "ou": "L'embouchure de la Néra",
+          "hommes": 400
+        },
+        {
+          "bataille": "Nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 1,
+          "ou": "La plaine du nord",
+          "hommes": 1260,
+          "mission": "Fixez la porte des Dragons et attaquez en situation favorable. Envisagez ensuite le vieux septuaire par un accès reconnu.",
+          "mission_au_tour": 1
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 3,
+      "parti_au_tour": 3,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Lord Corlys, assurez le débarquement, le ravitaillement et l’évacuation de notre armée. Darklyn doit ouvrir la Gadoue ; son dernier rapport ne confirme pas encore un débarquement achevé. Votre signalement de scorpions est complété par la reconnaissance haute de Caraxès, vieille d’environ douze heures : probablement 250 à 450 archers à cette porte. Faites connaître à Darklyn les accès que vous avez réellement reconnus et ce que vous pouvez y débarquer. — LIMITE : Préservez les transports et la voie d’évacuation. Ne prenez ni l’absence de tir sur vos navires actuels pour la sûreté du débarquement, ni le vol de reconnaissance pour une couverture aérienne permanente. Ne poursuivez pas un ennemi au prix de l’abandon des transports. — DEVANT L'IMPRÉVU : Si un accès praticable échappe au tir observé, exploitez-le en liaison avec Darklyn sans attendre une confirmation aérienne qui ne vous a pas été donnée. Si la batterie interdit tous les accès reconnus, maintenez les transports hors de son feu et indiquez précisément ce qui bloque le débarquement. Si un dragon ennemi paraît, interrompez les rassemblements exposés, dégagez les transports vers l’eau libre et signalez sa direction. Si la liaison terrestre est rompue, gardez les moyens d’évacuer sans supposer que le quai est encore tenu. — COMPTE RENDU ATTENDU : Annoncez tout accès reconnu praticable, le débarquement réellement accompli et ce qui reste embarqué. Prévenez Darklyn de toute suspension du soutien. Rendez compte immédiatement d’une menace aérienne ou navale, et à la nuit de l’état du ravitaillement et de l’évacuation.",
+      "ordre": {
+        "rang": 4,
+        "unite": {
+          "id": "n2-galeres-1",
+          "nom": "Galères de guerre",
+          "type": "galeres",
+          "categorie": "navires",
+          "commandant": "",
+          "position": {
+            "x": 3834,
+            "y": 317,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "port",
+              "nom": "Le port et ses hangars"
+            },
+            "repere": {
+              "nom": "Le mole au grain",
+              "distance_m": 288,
+              "distance_texte": "300 m",
+              "direction": "au nord-est"
+            },
+            "texte": "Le port et ses hangars — 300 m au nord-est de : Le mole au grain"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Lord Corlys, assurez le débarquement, le ravitaillement et l’évacuation de notre armée. Darklyn doit ouvrir la Gadoue ; son dernier rapport ne confirme pas encore un débarquement achevé. Votre signalement de scorpions est complété par la reconnaissance haute de Caraxès, vieille d’environ douze heures : probablement 250 à 450 archers à cette porte. Faites connaître à Darklyn les accès que vous avez réellement reconnus et ce que vous pouvez y débarquer.",
+        "condition": "Si un accès praticable échappe au tir observé, exploitez-le en liaison avec Darklyn sans attendre une confirmation aérienne qui ne vous a pas été donnée. Si la batterie interdit tous les accès reconnus, maintenez les transports hors de son feu et indiquez précisément ce qui bloque le débarquement. Si un dragon ennemi paraît, interrompez les rassemblements exposés, dégagez les transports vers l’eau libre et signalez sa direction. Si la liaison terrestre est rompue, gardez les moyens d’évacuer sans supposer que le quai est encore tenu.",
+        "suite": null,
+        "arret": "Préservez les transports et la voie d’évacuation. Ne prenez ni l’absence de tir sur vos navires actuels pour la sûreté du débarquement, ni le vol de reconnaissance pour une couverture aérienne permanente. Ne poursuivez pas un ennemi au prix de l’abandon des transports.",
+        "roles": "",
+        "message": {
+          "mission": "Lord Corlys, assurez le débarquement, le ravitaillement et l’évacuation de notre armée. Darklyn doit ouvrir la Gadoue ; son dernier rapport ne confirme pas encore un débarquement achevé. Votre signalement de scorpions est complété par la reconnaissance haute de Caraxès, vieille d’environ douze heures : probablement 250 à 450 archers à cette porte. Faites connaître à Darklyn les accès que vous avez réellement reconnus et ce que vous pouvez y débarquer.",
+          "limite": "Préservez les transports et la voie d’évacuation. Ne prenez ni l’absence de tir sur vos navires actuels pour la sûreté du débarquement, ni le vol de reconnaissance pour une couverture aérienne permanente. Ne poursuivez pas un ennemi au prix de l’abandon des transports.",
+          "imprevu": "Si un accès praticable échappe au tir observé, exploitez-le en liaison avec Darklyn sans attendre une confirmation aérienne qui ne vous a pas été donnée. Si la batterie interdit tous les accès reconnus, maintenez les transports hors de son feu et indiquez précisément ce qui bloque le débarquement. Si un dragon ennemi paraît, interrompez les rassemblements exposés, dégagez les transports vers l’eau libre et signalez sa direction. Si la liaison terrestre est rompue, gardez les moyens d’évacuer sans supposer que le quai est encore tenu.",
+          "compte_rendu": "Annoncez tout accès reconnu praticable, le débarquement réellement accompli et ce qui reste embarqué. Prévenez Darklyn de toute suspension du soutien. Rendez compte immédiatement d’une menace aérienne ou navale, et à la nuit de l’état du ravitaillement et de l’évacuation."
+        },
+        "bataille": {
+          "id": "rhaenyra-flotte",
+          "nom": "Flotte",
+          "chef": "le capitaine des Galères de guerre",
+          "membres": [
+            {
+              "id": "n2-escadre-1",
+              "nom": "Escadre de nefs de guerre (1)"
+            },
+            {
+              "id": "n2-cogues-1",
+              "nom": "Cogues de transport (1)"
+            },
+            {
+              "id": "n2-galeres-1",
+              "nom": "Galères de guerre"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "n2-escadre-2",
+              "nom": "Escadre de nefs de guerre (2)"
+            },
+            {
+              "id": "n2-cogues-2",
+              "nom": "Cogues de transport (2)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Infiltration",
+          "chef": "le capitaine des Coupe-jarrets",
+          "su_au_tour": 2,
+          "ou": "La Néra en amont",
+          "hommes": 280,
+          "mission": "Luthor, poursuivez l’infiltration par le passage confirmé de Maegor afin de participer à la prise et à la tenue du Donjon Rouge. Ce passage laisse franchir au plus cinquante hommes par heure, à pied et sans engin : comp…",
+          "mission_au_tour": 3
+        },
+        {
+          "bataille": "Barbacane",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 2,
+          "ou": "Le port et ses hangars",
+          "hommes": 1960,
+          "mission": "Ser Steffon, la reine autorise une passe de Caraxès pour faire taire la batterie signalée à la Gadoue, lorsque votre bataille sera prête à exploiter son silence. Préparez cette coordination pour avancer vers la porte co…",
+          "mission_au_tour": 3
+        },
+        {
+          "bataille": "Réserve",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 2,
+          "ou": "L'embouchure de la Néra",
+          "hommes": 400
+        },
+        {
+          "bataille": "Nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 2,
+          "ou": "La plaine du nord",
+          "hommes": 1250,
+          "mission": "Ser Lorent, la reine confirme : prenez la porte des Dragons, et ne vous bornez plus à la fixer. Cette ouverture doit retenir les défenseurs au nord et donner un autre accès à notre armée. Votre rapport de batterie est c…",
+          "mission_au_tour": 3
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 6,
+      "parti_au_tour": 5,
+      "par": "cavalier",
+      "en_cours_de_tour": true,
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Lord Corlys, rapprochez directement votre compte de transport de celui de Darklyn pour permettre le débarquement déjà ordonné. Vos deux rapports, écrits hier à la treizième heure, ne concordent pas : vous ne signalez aucun passager dans les cogues, tandis que Darklyn déclare sa bataille encore embarquée. Il vous demande d’amener les navires au quai praticable ; vous ne confirmez encore aucun accès sûr. Faites-lui connaître votre constat réel, les navires disponibles et l’accès retenu, sans attendre un nouvel arbitrage de la reine sur ces modalités. — LIMITE : Cette lettre ne désigne aucun quai comme sûr et ne garantit aucun appui aérien. Préservez les transports et la voie d’évacuation conformément à votre mission. — DEVANT L'IMPRÉVU : Si le débarquement a déjà eu lieu à réception, confirmez-le à Darklyn et poursuivez le ravitaillement plutôt que de recommencer les préparatifs. Si les comptes divergent encore, établissez ensemble où se trouvent réellement les hommes et les navires qui les portent. Si aucun accès reconnu n’est utilisable, indiquez l’obstacle précis et maintenez les transports hors du feu observé. — COMPTE RENDU ATTENDU : Dès la liaison établie, rapportez le compte commun : ce qui reste embarqué, ce qui a débarqué et l’accès effectivement utilisable. Signalez immédiatement tout obstacle nécessitant une nouvelle décision royale.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "n2-galeres-1",
+          "nom": "Galères de guerre",
+          "type": "galeres",
+          "categorie": "navires",
+          "commandant": "",
+          "position": {
+            "x": 4088,
+            "y": 357,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "port",
+              "nom": "Le port et ses hangars"
+            },
+            "repere": {
+              "nom": "Le quai d'aval",
+              "distance_m": 152,
+              "distance_texte": "150 m",
+              "direction": "au sud"
+            },
+            "texte": "Le port et ses hangars — 150 m au sud de : Le quai d'aval"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Lord Corlys, rapprochez directement votre compte de transport de celui de Darklyn pour permettre le débarquement déjà ordonné. Vos deux rapports, écrits hier à la treizième heure, ne concordent pas : vous ne signalez aucun passager dans les cogues, tandis que Darklyn déclare sa bataille encore embarquée. Il vous demande d’amener les navires au quai praticable ; vous ne confirmez encore aucun accès sûr. Faites-lui connaître votre constat réel, les navires disponibles et l’accès retenu, sans attendre un nouvel arbitrage de la reine sur ces modalités.",
+        "condition": "Si le débarquement a déjà eu lieu à réception, confirmez-le à Darklyn et poursuivez le ravitaillement plutôt que de recommencer les préparatifs. Si les comptes divergent encore, établissez ensemble où se trouvent réellement les hommes et les navires qui les portent. Si aucun accès reconnu n’est utilisable, indiquez l’obstacle précis et maintenez les transports hors du feu observé.",
+        "suite": null,
+        "arret": "Cette lettre ne désigne aucun quai comme sûr et ne garantit aucun appui aérien. Préservez les transports et la voie d’évacuation conformément à votre mission.",
+        "roles": "",
+        "message": {
+          "mission": "Lord Corlys, rapprochez directement votre compte de transport de celui de Darklyn pour permettre le débarquement déjà ordonné. Vos deux rapports, écrits hier à la treizième heure, ne concordent pas : vous ne signalez aucun passager dans les cogues, tandis que Darklyn déclare sa bataille encore embarquée. Il vous demande d’amener les navires au quai praticable ; vous ne confirmez encore aucun accès sûr. Faites-lui connaître votre constat réel, les navires disponibles et l’accès retenu, sans attendre un nouvel arbitrage de la reine sur ces modalités.",
+          "limite": "Cette lettre ne désigne aucun quai comme sûr et ne garantit aucun appui aérien. Préservez les transports et la voie d’évacuation conformément à votre mission.",
+          "imprevu": "Si le débarquement a déjà eu lieu à réception, confirmez-le à Darklyn et poursuivez le ravitaillement plutôt que de recommencer les préparatifs. Si les comptes divergent encore, établissez ensemble où se trouvent réellement les hommes et les navires qui les portent. Si aucun accès reconnu n’est utilisable, indiquez l’obstacle précis et maintenez les transports hors du feu observé.",
+          "compte_rendu": "Dès la liaison établie, rapportez le compte commun : ce qui reste embarqué, ce qui a débarqué et l’accès effectivement utilisable. Signalez immédiatement tout obstacle nécessitant une nouvelle décision royale."
+        },
+        "bataille": {
+          "id": "rhaenyra-flotte",
+          "nom": "Flotte",
+          "chef": "le capitaine des Galères de guerre",
+          "membres": [
+            {
+              "id": "n2-escadre-1",
+              "nom": "Escadre de nefs de guerre (1)"
+            },
+            {
+              "id": "n2-escadre-2",
+              "nom": "Escadre de nefs de guerre (2)"
+            },
+            {
+              "id": "n2-cogues-1",
+              "nom": "Cogues de transport (1)"
+            },
+            {
+              "id": "n2-cogues-2",
+              "nom": "Cogues de transport (2)"
+            },
+            {
+              "id": "n2-galeres-1",
+              "nom": "Galères de guerre"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Infiltration",
+          "chef": "le capitaine des Coupe-jarrets",
+          "su_au_tour": 4,
+          "ou": "La Néra en amont",
+          "hommes": 280,
+          "mission": "Luthor, poursuivez l’infiltration par le passage confirmé de Maegor afin de participer à la prise et à la tenue du Donjon Rouge. Ce passage laisse franchir au plus cinquante hommes par heure, à pied et sans engin : comp…",
+          "mission_au_tour": 3
+        },
+        {
+          "bataille": "Barbacane",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 4,
+          "ou": "Le port et ses hangars",
+          "hommes": 1960,
+          "mission": "Ser Steffon, voici le compte de Corlys écrit hier à la treizième heure : aucun passager ne lui est signalé dans ses cogues et aucun débarquement sûr n’est confirmé. Votre rapport de la même heure vous donne encore embar…",
+          "mission_au_tour": 5
+        },
+        {
+          "bataille": "Réserve",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 4,
+          "ou": "L'embouchure de la Néra",
+          "hommes": 400
+        },
+        {
+          "bataille": "Nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 4,
+          "ou": "Le faubourg royal",
+          "hommes": 1250,
+          "mission": "Ser Lorent, la reine confirme : prenez la porte des Dragons, et ne vous bornez plus à la fixer. Cette ouverture doit retenir les défenseurs au nord et donner un autre accès à notre armée. Votre rapport de batterie est c…",
+          "mission_au_tour": 3
+        }
+      ]
+    }
+  ],
+  "souverain": {
+    "nom": "Rhaenyra Targaryen",
+    "dernier_lieu_connu": "La plaine du couchant"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 5
+  }
+}

@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { preparerTour } from './chronologie.mjs';
+import { dragonsEnVol } from './cavaliers.mjs';
 import { tourParEvenements } from './horloge-boucle.mjs';
 import { dossier } from './horloge-suit.mjs';
 
@@ -23,7 +24,7 @@ const photo = (v) => ({ pions: Object.fromEntries((v.pions || []).map((p) => [p.
 
 export function jouer(racine, tour = null) {
   const P = preparerTour(racine, tour), avant = photo(P.verite);
-  const r = tourParEvenements({ verite: structuredClone(P.verite), carte: P.carte, types: P.types, ordres: P.ordres, horizon: P.horizon, moment: P.moment, tour: P.tour }, { catalogue: lireJson(path.join(racine, 'echelles', 'ville.json')) || lireJson(path.join(ICI, 'echelles', 'ville.json')) });
+  const r = tourParEvenements({ verite: structuredClone(P.verite), carte: P.carte, types: P.types, ordres: P.ordres, horizon: P.horizon, moment: P.moment, tour: P.tour, volsTraces: [...dragonsEnVol(P.tour, racine)] }, { catalogue: lireJson(path.join(racine, 'echelles', 'ville.json')) || lireJson(path.join(ICI, 'echelles', 'ville.json')) });
   const genres = {}; for (const j of r.journal) genres[j.type] = (genres[j.type] || 0) + 1;
   const note = { tour: P.tour, heures: P.heures, joue_le: new Date().toISOString(), fini: r.fini, etapes: r.etapes, arrets: r.arrets, asynchrones: r.asynchrones, regles: genres, suivi: { ...r.suivi, attentes: r.suivi.attentes.length }, avant, horloge: photo(r.verite) };
   const d = path.join(racine, 'mj', 'double');

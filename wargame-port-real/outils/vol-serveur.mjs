@@ -8,7 +8,7 @@
 //   GET    /api/vol?joueur=<siège>[&dragon=<id>]   le dragon demandé (par défaut celui que monte le chef du siège), ce que
 //                                     la règle lui permet, son vol du tour ; et « dragons » : TOUS les dragons de ce siège
 //                                     (vol.mjs, dragonsDuSiege), chacun avec son vol du tour, filtré par pourLaTable
-//   POST   /api/vol?joueur=<siège>[&dragon=<id>]   { points: [[x, y]…], altitudes: ['haut' | 'bas'…] } — trace (ou retrace) son vol
+//   POST   /api/vol?joueur=<siège>[&dragon=<id>]   { points: [[x, y]…], altitudes: ['haut' | 'bas'…], rompre_au_premier_tir?: boolean } — trace (ou retrace) son vol
 //   DELETE /api/vol?joueur=<siège>[&dragon=<id>]   renonce à ce vol, tant qu'il n'est pas parti
 // Un vol par dragon et par tour. Seul le vol du dragon MONTÉ par le chef du siège (« monte ») le met en reconnaissance
 // (outils/cavaliers.mjs, volTrace) ; un autre dragon qui vole ne fait rien d'autre ce tour, et le souverain commande.
@@ -27,7 +27,7 @@
 //
 // QUI PEUT VOLER. Seul un siège tenu par un HUMAIN DESSINE un vol : pour un siège joué par l'IA, l'API ne montre aucun
 // dragon et refuse tout tracé. L'IA, elle, CHOISIT une route toute faite (donnees/routes-de-vol.json, outils/routes-vol.mjs)
-// dans sa feuille : « vols »: [{ dragon, route, altitude }] ; le serveur la trace pour elle (tracerPourIA) une fois la
+// dans sa feuille : « vols »: [{ dragon, route, altitude, rompre_au_premier_tir? }] ; le serveur la trace pour elle (tracerPourIA) une fois la
 // feuille enregistrée. Le vol est ensuite le même que celui d'un humain : mêmes tirs, même entrée dans la vue du camp. Un vol par dragon (un fichier par dragon) : deux sièges ne s'écrasent jamais.
 //
 // LE BROUILLARD. Le fichier du vol (etat/vols/tour-NN-<dragon>.json) porte tout ce que le dragon verra : il ne sort
@@ -120,7 +120,9 @@ export function creerVolServeur({ racine, lirePartie, tour, estHumain = null }) 
     // les sièges dont un vol compte pour ce dragon : celui qui l'a tracé doit le commander lui aussi
     const siegesDe = (p) => Object.keys(partie.sieges || {}).filter((sg) => partie.sieges[sg]?.camp === s.camp && dragonsDuSiege(ctx, sg).some((x) => x.pion.id === p.id));
     if (voulu && !miens.some((x) => x.pion.id === voulu)) return [403, { erreur: "Ce dragon n'est pas à vous." }];
-    const choisi = voulu ? miens.find((x) => x.pion.id === voulu) : miens.find((x) => x.monte) || null;
+    // Au rechargement, retrouver d'abord le dragon dont le vol existe déjà ; sinon la monture
+    // est sélectionnée et le joueur ne voit ni la route ni le bilan de son autre dragon.
+    const choisi = voulu ? miens.find((x) => x.pion.id === voulu) : miens.find((x) => volDuDragon(ctx.tour, x.pion.id, siegesDe(x.pion))) || miens.find((x) => x.monte) || null;
     const dragon = choisi?.pion || null;
     const fige = (vol) => (t.etape !== 'ordres' ? "Le tour se résout : la route ne se change plus." : t.rendues?.[siege] ? 'Votre feuille est rendue : la route ne se change plus.' : vol?.lance_le && !essaiAussitot() ? 'Le dragon est parti : un seul vol par tour.' : null);
     // chaque dragon à moi : sa place (son camp la connaît), s'il peut voler, et son vol du tour, filtré
@@ -148,7 +150,7 @@ export function creerVolServeur({ racine, lirePartie, tour, estHumain = null }) 
     if (!L.possible) return [409, { erreur: L.raison }];
     if (L.fige) return [409, { erreur: L.fige }];
     const ctx = charger(racine);
-    const vol = calculerVol(ctx, { camp: L.camp, dragon: L.dragon.id, points: corps?.points, altitudes: corps?.altitudes });
+    const vol = calculerVol(ctx, { camp: L.camp, dragon: L.dragon.id, points: corps?.points, altitudes: corps?.altitudes, rompre_au_premier_tir: corps?.rompre_au_premier_tir === true });
     if (vol.erreur) return [400, { erreur: vol.erreur }];
     vol.siege = siege; vol.monte = L.monte; vol.donne_le = new Date().toISOString(); vol.lance_le = null;
     ecrire(relVol(vol.tour, vol.dragon), vol);
@@ -172,7 +174,7 @@ export function creerVolServeur({ racine, lirePartie, tour, estHumain = null }) 
     const vols = [];
     for (const n of [tourN, tourN - 1]) for (const v of volsDuTour(racine, n)) vols.push({
       tour: v.tour, dragon: v.dragon, dragon_nom: v.dragon_nom, camp: v.camp, siege: v.siege || null, route: v.route || null,
-      points: v.ordre?.points || [], altitudes: v.ordre?.altitudes || [], longueur_m: v.longueur_m, duree_min: v.duree_min,
+      points: v.ordre?.points || [], altitudes: v.ordre?.altitudes || [], rompre_au_premier_tir: v.ordre?.rompre_au_premier_tir === true, longueur_m: v.longueur_m, duree_min: v.duree_min,
       fin: v.resultat?.fin || null, minute: v.resultat?.minute ?? null, vus: (v.vus || []).length, tirs: (v.tirs || []).filter((t) => t.joue).length,
     });
     return { tour: tourN, vols };
@@ -224,7 +226,7 @@ export function creerVolServeur({ racine, lirePartie, tour, estHumain = null }) 
         if (refus) { dit.push(`vol refusé : ${refus}`); continue; }
         const deja = lireOuNul(relVol(ctx.tour, p.id));
         if (deja?.lance_le || deja?.resultat) { dit.push(`vol refusé : ${p.nom} est déjà parti ce tour`); continue; }
-        const vol = calculerVol(ctx, { camp: s.camp, dragon: p.id, ...routePour(route, p, d?.altitude) });
+        const vol = calculerVol(ctx, { camp: s.camp, dragon: p.id, ...routePour(route, p, d?.altitude), rompre_au_premier_tir: d?.rompre_au_premier_tir === true });
         if (vol.erreur) { dit.push(`vol refusé (${p.nom}, ${route.id}) : ${vol.erreur}`); continue; }
         vol.siege = siege; vol.monte = m.monte; vol.route = route.id; vol.donne_le = new Date().toISOString(); vol.lance_le = null;
         ecrire(relVol(vol.tour, vol.dragon), vol);
@@ -245,8 +247,9 @@ export function creerVolServeur({ racine, lirePartie, tour, estHumain = null }) 
       return [
         '', '---', 'LES VOLS DE RECONNAISSANCE.',
         "- Un de tes dragons peut partir en reconnaissance le long d'une route toute faite : il part d'où il est, suit la route, revient se poser d'où il est parti, dans le tour. Ce qu'il a vu entre dans ta vue au tour suivant.",
-        '- Pour le demander, ajoute à ta feuille, à côté de tes ordres : `"vols": [ { "dragon": "<identifiant du dragon>", "route": "<identifiant de la route>", "altitude": "haut" } ]`. Un vol par dragon et par tour.',
+        '- Pour le demander, ajoute à ta feuille, à côté de tes ordres : `"vols": [ { "dragon": "<identifiant du dragon>", "route": "<identifiant de la route>", "altitude": "bas", "rompre_au_premier_tir": true } ]`. Un vol par dragon et par tour.',
         "- `altitude` : `haut` (hors de portée des scorpions, mais les troupes ne sont que des taches) ou `bas` (on compte et on reconnaît, mais toute batterie à portée tire). L'aller et le retour se font toujours de haut.",
+        "- Si tu choisis `rompre_au_premier_tir: true`, le premier tir réel est résolu entièrement, puis ton dragon rentre si son état le permet. Il ne voit rien après ce tir ; une batterie muette ne déclenche pas la rupture.",
         "- Un dragon qui vole en reconnaissance ne fait rien d'autre ce tour : ne lui donne pas d'autre ordre. Si c'est le dragon que tu montes, tu es en l'air avec lui.",
         `- Tes dragons qui peuvent voler : ${miens.map((x) => `${x.pion.nom} (\`${x.pion.id}\`)${x.monte ? ', ta monture' : ''}`).join(' ; ')}.`,
         '- Les routes :',

@@ -1,0 +1,8 @@
+# Récit du tour 66 — sixième jour, troisième et quatrième heures
+Fumée-des-Mers effectue un vol haut de reconnaissance de 10,6 km et revient se poser au port ; aucune batterie ne peut tirer sur sa route. Le détail de ses observations est conservé dans le vol et versé à la vue noire.
+Au marché aux poissons, les batteries de scorpions vertes (2) et (5) tirent sur les Coupe-jarrets (1). Ils restent à 64 hommes, 9 morts cumulés, ébranlés ; leur repli vers les casernes demeure en marche.
+Les Coupe-jarrets (2), au départ des casernes, se glissent vers le Mur du nord sans être vus de la Garde de maison (2) ; leur présence sur le mur n'est pas établie.
+Les barques quittent la Néra amont à la rame et atteignent le port durant la première heure. Elles sondent depuis l'eau ; aucun débarquement ni observation terrestre du Pied des échelles n'est acquis. La nef amirale, les galères, les cogues et les chalands tiennent déjà leur mouillage de blocus.
+Les maçons verts partis de la rue de Fer rencontrent la foule de Rhaenys et font demi-tour sans combat ; aucune ration n'est distribuée. Les chevaliers noirs (2) restent côté faubourg, la porte des Dieux fermée interdisant le raccourci vers les Auberges. Les éclaireurs montés noirs restent aux abords de la Vieille Porte devant la foule, sans charge.
+Les septons noirs prêchent deux heures à la Gadoue : la colère contre les Verts atteint 6 et la foule n'écoute plus. Une proclamation verte apaise Visenya ; une autre, au marché aux chevaux, est une bévue et aggrave la colère locale. Aucun combat de foule n'a lieu ce tour.
+Le feu demeure violent à la porte des Dragons. Deux heures passent, le vent reste établi. Aucun autre combat n'est lancé à la main.

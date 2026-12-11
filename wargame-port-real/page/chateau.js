@@ -218,7 +218,7 @@ export const MOTIF_BRIQUES = '<pattern id="briques-chateau" width="10" height="8
 
 // `bouton` : { id, texte, titre, touche } — le bouton qui y mène (par défaut celui du Donjon Rouge, touche C). Le vieux
 // septuaire (donnees/septuaire.json) passe par ici avec le sien.
-export function poserChateau({ carte, svg, d, Z = 1, seuil = 0, seuilNoms = 0.6, bouton: B = null }) {      // seuil 0 : le donjon se voit de loin, à tout zoom
+export function poserChateau({ carte, svg, d, Z = 1, seuil = 0, seuilNoms = 0.6, bouton: B = null, classe = '' }) {      // seuil 0 : le donjon se voit de loin, à tout zoom
   const plan = d?.plan;
   if (!plan?.monde || !plan.lieux?.length) return null;
   const [ox, oy] = plan.monde.origine, s = plan.monde.echelle;
@@ -233,7 +233,7 @@ export function poserChateau({ carte, svg, d, Z = 1, seuil = 0, seuilNoms = 0.6,
   };
 
   // ---- le dessin, dans le monde de la carte (il grossit avec le zoom, comme les rues)
-  const g = svg('g', { class: 'plan-chateau' + (plan.riche ? ' riche' : ''), transform: `translate(${ox},${oy}) scale(${s},${-s})` });
+  const g = svg('g', { class: `plan-chateau${plan.riche ? ' riche' : ''}${classe ? ' ' + classe : ''}`, transform: `translate(${ox},${oy}) scale(${s},${-s})` });
   carte.gMonde.insertBefore(g, carte.gTraces);      // au-dessus des aplats de puissance, sous les tracés d'ordres
   const enceinte = plan.enceinte_poly || (plan.enceinte ? [[plan.enceinte[0], plan.enceinte[1]], [plan.enceinte[0] + plan.enceinte[2], plan.enceinte[1]], [plan.enceinte[0] + plan.enceinte[2], plan.enceinte[1] + plan.enceinte[3]], [plan.enceinte[0], plan.enceinte[1] + plan.enceinte[3]]] : null);
   let h = '<defs>'

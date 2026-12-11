@@ -1,0 +1,580 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 54,
+  "phase": "assaut",
+  "moment": "Cinquième jour, troisième heure du jour — accalmie de deux heures",
+  "joueur": "capitaines_verts",
+  "joueur_nom": "Les capitaines des Verts",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-10T14:57:22.670Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "gad-arbaletriers",
+        "nom": "Arbalétriers (3)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3432,
+          "y": 1402,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le coude de la Geôle",
+            "id": "coude-geole",
+            "distance_m": 58,
+            "distance_texte": "60 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le Crochet — 60 m au nord-est de : Le coude de la Geôle"
+        }
+      },
+      "verbe": {
+        "id": "se-reposer",
+        "libelle": "Se reposer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3432,
+        "y": 1402,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le coude de la Geôle",
+          "id": "coude-geole",
+          "distance_m": 58,
+          "distance_texte": "60 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le Crochet — 60 m au nord-est de : Le coude de la Geôle"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement à réception du message, minute 15 du tour",
+      "but": "J'exécute votre message du tour 54 : reformez les arbalétriers à couvert au Crochet, près du coude de la Geôle. Rendez les rangs solides ; aucune attaque avec des hommes encore ébranlés.",
+      "condition": "De la minute 15 à la fin du tour, poursuivre le repos à couvert, y compris à la seconde heure. Si les hommes n'obéissent pas encore, poursuivre le ralliement sur place. Si attaqués, se défendre depuis le couvert, tirer puis recharger, sans avancer devant les hommes d'armes. Faire constater la cohésion et les carreaux à la fin de chaque heure.",
+      "suite": null,
+      "arret": "Ni sortie vers le marché aux poissons, ni poursuite, ni passage par la Poterne barrée ou l'Escalier du boyau muré.",
+      "roles": "Arbalétriers : rassemblement, repos et remise en ordre derrière les hommes d'armes, sentinelles aux approches. La batterie reste détachée sur la Courtine sud selon son ordre direct.",
+      "bataille": {
+        "id": "otto-la-garde-de-la-gadoue-muree",
+        "nom": "La garde de la Gadoue murée",
+        "chef": "le capitaine des Arbalétriers",
+        "membres": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (3)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (5)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 15
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "gad-scorpions",
+        "nom": "Batterie de scorpions (5)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3524,
+          "y": 1112,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 145,
+            "distance_texte": "150 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le Donjon Rouge — 150 m au sud-est de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3523,
+        "y": 1067,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 180,
+          "distance_texte": "200 m",
+          "direction": "au nord"
+        },
+        "texte": "Le marché aux poissons — Courtine sud",
+        "chateau": "courtine-sud"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement à réception du message, minute 15 du tour",
+      "but": "J'exécute votre nouvelle priorité : tenez la Courtine sud et refaites les traits sur place. Gardez la dernière réserve pour une menace immédiate pendant le reste de la première heure ; consacrez la seconde heure entière au ravitaillement si le train est réellement arrivé et le calme assuré.",
+      "condition": "Si le train manque à la seconde heure, conserver les traits et le poste ; commencer le ravitaillement dès son arrivée effective au calme, sans annoncer une heure accomplie si elle ne l'est pas. En cas d'assaut réel, interrompre le ravitaillement et défendre le mur, priorité à un dragon bas menaçant ; reprendre au calme pour une heure complète. Après ravitaillement effectif, reprendre la défense du ciel et du pied du mur sur cibles fraîchement vérifiées. Faire constater à chaque fin d'heure les traits, le ravitaillement réellement effectué et son éventuel obstacle.",
+      "suite": null,
+      "arret": "Ne pas quitter spontanément la Courtine sud, ne pas tirer sur une position ancienne non vérifiée, ne sacrifier ni servants ni engins pour dépenser le dernier trait.",
+      "roles": "Servants aux engins, guetteurs au ciel et au pied du mur. Aucun tir de harcèlement. Dès la minute 60, ravitailler sans tirer jusqu'à la minute 120 si le train ami est à 250 mètres au plus et accessible ; vérifier sa présence, ne pas la déduire de sa mission annoncée.",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 15
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "fer-scorpions",
+        "nom": "Batterie de scorpions (3)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 4443,
+          "y": 1895,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 97,
+            "distance_texte": "100 m",
+            "direction": "au sud"
+          },
+          "texte": "La porte de Fer — 100 m au sud de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "guetter-ciel",
+        "libelle": "Guetter le ciel",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4443,
+        "y": 1895,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 97,
+          "distance_texte": "100 m",
+          "direction": "au sud"
+        },
+        "texte": "La porte de Fer — 100 m au sud de : La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute votre consigne de garder le ciel de la porte de Fer, mon père : il ne reste que six traits à la batterie. Garder les quatre engins à leur poste actuel sur le rempart et réserver ces traits aux dragons qui menacent notre ligne, sans les dépenser contre les éclaireurs de Rosby.",
+      "condition": "Pendant les deux heures, ne pas tirer sur les cavaliers ni descendre du rempart. Si un dragon attaque, tirer lorsqu'une visée utile se présente, puis recharger à couvert ; à la seconde heure, maintenir cette garde et économiser les traits restants. Si le feu masque les engins, abriter les servants sous la pierre et reprendre la veille dès que possible. Aucune sortie, aucune ouverture de la porte.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "dra-piques",
+        "nom": "Piquiers (2)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3272,
+          "y": 2150,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "fosse-dragons",
+            "nom": "La Fosse aux Dragons"
+          },
+          "repere": {
+            "nom": "La porte de la Fosse",
+            "distance_m": 35,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "La Fosse aux Dragons — La porte de la Fosse"
+        }
+      },
+      "verbe": {
+        "id": "ouvrir-porte",
+        "libelle": "Ouvrir une porte aux siens",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3274,
+        "y": 2185,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rhaenys",
+          "nom": "La colline de Rhaenys"
+        },
+        "repere": {
+          "nom": "La porte de la Fosse",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La colline de Rhaenys — La porte de la Fosse"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute votre mission de secours aux habitants : les maçons ont été arrêtés par notre porte fermée. Il serait sage de leur ménager un passage contrôlé pour qu'ils poursuivent leur ordre de distribution, sans retirer les piques de la défense de la Fosse.",
+      "condition": "Manœuvrer la porte depuis le dedans, seulement si aucun soldat ennemi ni foule menaçante ne se présente devant elle. Laisser sortir les seuls maçons, puis refermer dès le dernier passé ; les piquiers restent en garde à l'entrée, sans sortie ni poursuite. Pendant la seconde heure, tenir la porte refermée et surveiller le retour des porteurs ; si la première heure a empêché l'ouverture, rester en défense et ne pas la forcer. Si l'ennemi attaque, le grain attend ; tenir l'entrée en barricade si la porte cède. Ne jamais frapper la foule ni relâcher les dragons. Repli vers la rue de Fer seulement en dernier recours si plus de mille hommes nous débordent.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "dj-garde",
+        "nom": "Garde de maison (1)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3456,
+          "y": 1293,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 73,
+            "distance_texte": "70 m",
+            "direction": "au nord"
+          },
+          "texte": "Le Donjon Rouge — 70 m au nord de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1293,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 73,
+          "distance_texte": "70 m",
+          "direction": "au nord"
+        },
+        "texte": "Le Donjon Rouge — Ses caves",
+        "chateau": "caves-main"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute votre message reçu de vive voix au tour 54 : préparer l'entrée contrôlée du train et refaire les traits sans dégarnir le château. Tenir désigne ici les postes distincts de l'enceinte, sans rassemblement aux caves ; l'accueil commence maintenant, aucune porte ne s'ouvre par anticipation.",
+      "condition": "Première heure : préparer l'accueil, reconnaître visuellement le train avant toute ouverture, tenir tous les accès et rechercher les ennemis depuis les postes. Si le train n'arrive pas cette première heure, à la seconde maintenir les postes et la réception préparée sans ouvrir d'avance. S'il est entré, vérifier la fermeture effective de chaque porte et permettre le ravitaillement calme, prioritairement celui des servants voisins annoncés à court de traits ; ne pas leur donner d'ordres, coordonner avec leur capitaine. Si l'assaut reprend, le ravitaillement cesse et la défense prime. À chaque fin d'heure faire remonter : train entré ou non, portes réellement refermées, traits effectivement reçus, boyau et courtine, nouvelles observations et pertes.",
+      "suite": null,
+      "arret": "Ennemi devant la barbacane : portes fermées, aucune admission. Aucun ennemi ne passe avec le train. Ni Poterne ni boyau ne s'ouvrent, aucune poursuite. Si pénétration dans les caves, défendre sur place et fermer le Pont-levis de Maegor ; la Garde Royale ne quitte pas sa charge. Ne jamais annoncer un ravitaillement accompli sans traits reçus.",
+      "roles": "Garde de maison : conserver exactement les quatre postes de cinquante à la Poterne de l'ouest (3379,1230), au Second bout de parapet (3674,1341), à la Courtine sud (3523,1067) et à Ses caves (3456,1293). Garde jurée (2) : maintenir sa position derrière le mur de l'Escalier du boyau (3393,1276), sans le franchir ni le rouvrir. Maçons : maintenir leurs deux postes à la Poterne et au boyau, étayer et réparer si nécessaire. Garde Royale : rester à Maegor (3456,1147), garder ceux dont j'ai la garde et son Pont-levis (3510,1148), qui n'est pas un accès pour le train. Garde jurée (1) : garder la Seconde porte (3587,1194) et y contrôler le passage du seul train ami et de son escorte reconnue. Compagnie des seaux : depuis la Tour du sud-est (3673,1130), préparer par l'intérieur la manoeuvre de la Voûte de la barbacane (3734,1241) puis de la Herse (3674,1241) et l'accueil dans Les cours (3589,1259) ; vérifier les conducteurs et chargements, exclure tout héraut ou rendu ennemi. N'ouvrir chaque accès qu'à vue du train ami identifié, après vérification de l'absence d'ennemi devant lui ; refermer derrière le dernier des siens. Batterie (1) : rester à la Voûte, couvrir le ciel pendant l'accueil. Batterie (2) : rester à la Courtine sud, assurer la couverture pendant le ravitaillement voisin ; priorité aux dragons bas menaçants puis aux travailleurs ennemis réellement vus, tirer seulement sur cible sûre et recharger. Arbalétriers : rester sur la Courtine sud à couvert, observer de nouveau le pied du mur, le marché et les Rues de la poterne pour retrouver sapeurs et tireurs ; pas de sortie de reconnaissance ni de tir sur leurs anciennes positions. Préparer leur ravitaillement sur place au calme, seulement quand le train est réellement arrivé et en mesure de les servir, sans marcher ni tirer durant l'heure de ravitaillement ; les gardes et la batterie maintiennent alors la défense. Si ce ravitaillement sur place n'est pas possible, garder leurs huit volées et leur poste plutôt que quitter le mur.",
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dj-garde",
+            "nom": "Garde de maison (1)"
+          },
+          {
+            "id": "dj-jures-1",
+            "nom": "Garde jurée (1)"
+          },
+          {
+            "id": "dj-jures-2",
+            "nom": "Garde jurée (2)"
+          },
+          {
+            "id": "dj-garde-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "dj-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dj-scorpions-1",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dj-scorpions-2",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "dj-seaux",
+            "nom": "Compagnie du guet et des seaux"
+          },
+          {
+            "id": "dj-macons",
+            "nom": "Maçons et charpentiers (1)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "res-garde",
+        "nom": "Garde de maison (2)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 2200,
+          "y": 1380,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rue-acier",
+            "nom": "La rue d'Acier"
+          },
+          "repere": {
+            "nom": "Le carrefour des Trempes",
+            "id": "carrefour-trempes",
+            "distance_m": 120,
+            "distance_texte": "100 m",
+            "direction": "au nord"
+          },
+          "texte": "La rue d'Acier — 100 m au nord de : Le carrefour des Trempes"
+        }
+      },
+      "verbe": {
+        "id": "escorter",
+        "libelle": "Escorter",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3589,
+        "y": 1259,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 161,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — Les cours",
+        "chateau": "cours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la minute 15 de la première heure, à réception du message",
+      "but": "Reçu, j'exécute : cessez toute distribution et rejoignez le train aux casernes avec vos deux cents hommes, sans couper le corps. Escortez-le jusqu'aux cours du Donjon ; les sacs et les traits passent avant les discours.",
+      "condition": "Rejoindre d'abord les casernes (2808,1440), puis accompagner réellement les chariots par le Crochet. La Poterne est barrée et le boyau muré : ne pas s'y engager sans confirmation d'un passage praticable aux chariots. Sinon gagner Devant la barbacane (3841,1242), par les rues amies au nord du château, puis la Voûte et la Herse sur ouverture accordée par leurs gardiens. Aucun quartier ennemi, aucun détour par le marché aux poissons. Si le trajet est menacé ou une porte demeure fermée, garder le train derrière nos lignes au Crochet ; à la seconde heure, rester avec lui tant qu'il n'est pas en sûreté dans les cours. Après remise effective à la garnison, revenir en corps garder les casernes seulement si la route est sûre ; sinon rester aux cours.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 15
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "res-train",
+        "nom": "Train de bagages",
+        "type": "train",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 2808,
+          "y": 1440,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "casernes",
+            "nom": "Les casernes du Guet"
+          },
+          "repere": {
+            "nom": "Les casernes du Guet",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Les casernes du Guet — Les casernes du Guet"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Se porter à",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3589,
+        "y": 1259,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 161,
+          "distance_texte": "150 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Donjon Rouge — Les cours",
+        "chateau": "cours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à partir de la minute 15, dès que la garde de maison a rejoint les chariots aux casernes",
+      "but": "J'exécute le nouvel ordre : plus de distribution ; rentrer protégé aux cours dès la première heure si le chemin et les portes le permettent, puis y rester pour ravitailler les défenseurs. Présenter aux gardiens le passage demandé par Otto, sans prendre son ordre pour une porte déjà ouverte.",
+      "condition": "Attendre l'escorte aux casernes, puis marcher avec elle par le Crochet. N'emprunter la Poterne que si les gardiens confirment son ouverture et une voie praticable aux chariots jusqu'aux cours ; ne jamais tenter le boyau muré. À défaut, contourner par les rues amies au nord jusqu'à Devant la barbacane (3841,1242), demander passage par la Voûte (3734,1241) et la Herse (3674,1241), puis gagner les cours. Devant un accès fermé, attendre en retrait derrière nos lignes avec l'escorte, jamais isolé sous la porte. Si le trajet est menacé, s'abriter ensemble au Crochet. À la seconde heure, si l'entrée n'est pas obtenue, conserver cette position sûre et faire porter le nom de l'accès bloqué. Une fois entré, rester immobile aux cours : ravitailler en traits et soins les amis à 250 m ou moins, sans combat ni mouvement pendant l'heure nécessaire et sans ennemi dans le secteur ; faire connaître aux défenseurs de la Courtine sud cette possibilité, sans prétendre les commander. Rapporter voie réellement suivie, heure d'arrivée et rations restantes.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 15
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "res-hommes-2",
+        "nom": "Hommes d'armes (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3306,
+          "y": 1274,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 75,
+            "distance_texte": "80 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le Crochet — 80 m au nord-ouest de : La place des Officiers"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "Placer une réserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3305,
+        "y": 1229,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "La place des Officiers",
+          "id": "place-officiers",
+          "distance_m": 45,
+          "distance_texte": "50 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "Le Crochet — Rues de la poterne",
+        "chateau": "rues-poterne"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "à la minute 15 de la première heure, à réception du message",
+      "but": "J'exécute : rester en corps derrière les hommes d'armes (1), aux Rues de la poterne, en réserve disponible. Si les chariots doivent revenir au Crochet, couvrir leur mise à l'abri sans dégarnir notre ligne ni partir les chercher aux casernes.",
+      "condition": "Les deux heures, garder le second rang à couvert et ne pas poursuivre au marché. Si la ligne est attaquée, soutenir sur place et protéger le repli du train derrière elle ; si la première heure tourne mal, resserrer les rangs sous la pierre et conserver une sortie vers nos lignes, sans tenter la Poterne barrée ni le boyau muré. Aucune charge contre la foule.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 15
+    }
+  ]
+}

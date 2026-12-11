@@ -12,7 +12,11 @@
 export const ATTAQUANT = 'noirs', DEFENSEUR = 'verts';
 export const LIBELLE_POINTS = "points de l'attaquant (les Noirs)";
 
-export const issueDuTotal = (total) => (total >= 45 ? 'TRIOMPHE' : total >= 35 ? 'VICTOIRE' : total >= 20 ? 'VICTOIRE AMÈRE' : 'ÉCHEC');
+export const issueDuTotal = (total) => (total >= 45 ? 'TRIOMPHE' : total >= 35 ? 'VICTOIRE' : total >= 25 ? 'VICTOIRE AMÈRE' : 'ÉCHEC');
+
+// Le score peut monter grâce aux quartiers et aux portes avant que le Donjon tombe ; ces points
+// donnent une victoire amère, jamais le trône. Les deux issues hautes exigent le Donjon tenu.
+export const issueAuSiege = (total, donjonTenu) => donjonTenu ? issueDuTotal(total) : (total >= 25 ? 'VICTOIRE AMÈRE' : 'ÉCHEC');
 
 const sansAccent = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 // le grade de la table, lu dans le texte de l'issue (écrit par l'arbitre, en capitales ou non)

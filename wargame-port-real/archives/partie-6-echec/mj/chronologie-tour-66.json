@@ -1,0 +1,530 @@
+{
+  "tour": 66,
+  "heures": 2,
+  "moment": {
+    "jour": 6,
+    "heure": 3,
+    "heures": 2
+  },
+  "cav": {
+    "voix": 2,
+    "ce_tour": 5,
+    "plus_tard": 0,
+    "pas": 0,
+    "arrives": 0,
+    "recentres": 4,
+    "remises": 0,
+    "ralliements": [],
+    "septuaire_apaise": [],
+    "consignes": 3,
+    "dragons_libres": []
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "interpretation",
+      "par": "arbitre",
+      "secteurs": [
+        "faubourg-rose",
+        "rempart-couchant"
+      ],
+      "pions": [
+        "o-chevaliers-1"
+      ],
+      "motifs": [
+        "Chevaliers et lances (2) reçoit 2 ordres directs. À l'arbitre d'établir la séquence et ses horaires, ou de constater qu'elle manque de temps : 1) immédiatement ; but L'ordre de bataille précédent ne vous a pas déplacés : la porte des Dieux fermée barrait votre route vers les Auberges. Je vous replie vers la fourche des Tonnelles, point de passage du côté ouvert ; de là, rejoignez les mercenaires seulement par l'itinéraire praticable, sans revenir vers la porte des Dieux. ; cible aucune ; ordre Se replier ; condition Si les secours arrivent en force, décrocher vers un appui noir par une route vérifiée, sans quitter la carte. ; arrêt Ne pas attaquer ni forcer une porte fermée, ne pas charger l'ost. | 2) immédiatement ; but Les mercenaires restent en réserve aux Auberges ; le chevalier (2) s'y replie par un itinéraire corrigé. Les autres lances conservent leurs postes de blocus, avec repli si les secours paraissent en force. ; cible aucune ; ordre Tenir ; condition aucune ; arrêt Aucun combat ni effraction au septuaire ; ne pas charger l'ost avec les seuls postes de cavalerie."
+      ],
+      "asynchrone": true,
+      "ordres_directs": [
+        {
+          "rang": 1,
+          "horaire": "immédiatement",
+          "but": "L'ordre de bataille précédent ne vous a pas déplacés : la porte des Dieux fermée barrait votre route vers les Auberges. Je vous replie vers la fourche des Tonnelles, point de passage du côté ouvert ; de là, rejoignez les mercenaires seulement par l'itinéraire praticable, sans revenir vers la porte des Dieux.",
+          "cible": null,
+          "ordre": "Se replier",
+          "condition": "Si les secours arrivent en force, décrocher vers un appui noir par une route vérifiée, sans quitter la carte.",
+          "arret": "Ne pas attaquer ni forcer une porte fermée, ne pas charger l'ost."
+        },
+        {
+          "rang": 2,
+          "horaire": "immédiatement",
+          "but": "Les mercenaires restent en réserve aux Auberges ; le chevalier (2) s'y replie par un itinéraire corrigé. Les autres lances conservent leurs postes de blocus, avec repli si les secours paraissent en force.",
+          "cible": null,
+          "ordre": "Tenir",
+          "condition": null,
+          "arret": "Aucun combat ni effraction au septuaire ; ne pas charger l'ost avec les seuls postes de cavalerie."
+        }
+      ]
+    },
+    {
+      "minute": 0,
+      "type": "navire",
+      "par": "moteur",
+      "secteurs": [
+        "port"
+      ],
+      "pions": [
+        "fl-barques"
+      ],
+      "motifs": [
+        "Barques de reconnaissance : Sonder un quai ou une rive"
+      ]
+    },
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "donjon-rouge",
+        "marche-poissons"
+      ],
+      "pions": [
+        "gad-scorpions",
+        "fl-cj-1"
+      ],
+      "motifs": [
+        "Batterie de scorpions (5) : Tirer sur une colonne"
+      ],
+      "tireur": "gad-scorpions",
+      "cible": "fl-cj-1"
+    },
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "donjon-rouge",
+        "marche-poissons"
+      ],
+      "pions": [
+        "dj-scorpions-2",
+        "fl-cj-1"
+      ],
+      "motifs": [
+        "Batterie de scorpions (2) : Tirer sur une colonne"
+      ],
+      "tireur": "dj-scorpions-2",
+      "cible": "fl-cj-1"
+    },
+    {
+      "minute": 16,
+      "type": "interpretation",
+      "par": "arbitre",
+      "secteurs": [
+        "porte-gadoue"
+      ],
+      "pions": [
+        "septons-nord"
+      ],
+      "motifs": [
+        "Septons et prêcheurs (1) : « Prêcher pour apaiser les habitants et attiser leur opposition aux Verts »"
+      ],
+      "asynchrone": true,
+      "conditionnel": false
+    },
+    {
+      "minute": 18,
+      "type": "rencontre",
+      "par": "arbitre",
+      "secteurs": [
+        "rhaenys"
+      ],
+      "pions": [
+        "fer-macons",
+        "foule-porte-dragons"
+      ],
+      "motifs": [
+        "Maçons et charpentiers (2) : Se porter à — marche sur la foule (Foule de la porte des Dragons)"
+      ]
+    },
+    {
+      "minute": 23,
+      "type": "interpretation",
+      "par": "arbitre",
+      "secteurs": [
+        "casernes"
+      ],
+      "pions": [
+        "fl-cj-2",
+        "res-garde"
+      ],
+      "motifs": [
+        "Coupe-jarrets (2) est une troupe DISCRÈTE et son ordre (« Reconnaître ») le fait passer à 0 m de Garde de maison (2). Ne décide pas à la main s'il est vu : node outils/resoudre.mjs furtif --pion fl-cj-2 --contre res-garde --pour passer  (ajoute --torches ou --fouille si l'adversaire en a ou en fait ; 8+ il reste caché, raté il perd sa cache et l'adversaire a l'initiative)."
+      ],
+      "asynchrone": true,
+      "conditionnel": false
+    }
+  ],
+  "faces": [
+    {
+      "minute": 0,
+      "pion": "n-hda",
+      "secteur": "guilde",
+      "avec": [
+        "foule-quartiers-nord"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "o-eclaireurs-1",
+      "secteur": "porte-vieille",
+      "avec": [
+        "foule-porte-vieille"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 0,
+      "pion": "n-levees",
+      "secteur": "porte-vieille",
+      "avec": [
+        "foule-porte-vieille"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 23,
+      "pion": "fl-cj-1",
+      "secteur": "crochet",
+      "avec": [
+        "gad-arbaletriers",
+        "res-hommes-1",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 30,
+      "pion": "fl-cj-2",
+      "secteur": "crochet",
+      "avec": [
+        "gad-arbaletriers",
+        "res-hommes-1",
+        "res-hommes-2"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    }
+  ],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "plusieurs ordres directs : attend le séquencement de l’arbitre",
+      "pion": "o-chevaliers-1",
+      "secteur": "faubourg-rose"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-amirale",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-galeres",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-cogues",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Bloquer la rade, déjà sur place et sans navire ennemi",
+      "pion": "fl-chalands",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "fl-scorpions",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-vieille:escalade » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:porte » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:rue » : l'assaillant n'est plus là",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « marche-poissons:rue » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « marche-poissons » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « rhaenys » : l'assaillant n'est plus là",
+      "pion": null,
+      "secteur": "rhaenys"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « crochet:artere » : l'assaillant n'est plus là",
+      "pion": null,
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « crochet » : l'assaillant n'est plus là",
+      "pion": null,
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-vieille » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "n-hda",
+      "secteur": "guilde"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n-eclaireurs",
+      "secteur": "faubourg-rosby"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n-chevaliers",
+      "secteur": "faubourg-rosby"
+    },
+    {
+      "minute": 0,
+      "quoi": "arrive",
+      "pion": "o-eclaireurs-1",
+      "secteur": "porte-vieille",
+      "de": "abords-vieille-porte",
+      "contact": true
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "o-eclaireurs-1",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "o-eclaireurs-2",
+      "secteur": "plaine-couchant"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir sans cible désignée : elle prend la troupe ennemie la plus proche à portée (Coupe-jarrets (1), 189 m)",
+      "pion": "gad-scorpions",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gad-arbaletriers",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-piques",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-arbaletriers",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-scorpions",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dra-piques",
+      "secteur": "fosse-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dra-archers",
+      "secteur": "fosse-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dra-scorpions",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dra-macons",
+      "secteur": "fosse-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir sans cible désignée : elle prend la troupe ennemie la plus proche à portée (Coupe-jarrets (1), 144 m)",
+      "pion": "dj-scorpions-2",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-garde",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dj-garde-royale",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-hommes-1",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-hommes-2",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-garde",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "res-train",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "face à face",
+      "pion": "n-levees",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "fl-arbal",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-arbal",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-jures-2",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : personne à portée ni en vue (la troupe ennemie la plus proche est à 430 m ; portée 40 m, vue 500 m)",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-hda-2",
+      "secteur": "culpucier"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fl-sapeurs",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "roi-manteaux",
+      "secteur": "visenya"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "lion-milice",
+      "secteur": "marche-chevaux"
+    },
+    {
+      "minute": 18,
+      "quoi": "arrive",
+      "pion": "fer-macons",
+      "secteur": "rhaenys",
+      "de": "rue-fer",
+      "contact": true
+    },
+    {
+      "minute": 23,
+      "quoi": "face à face",
+      "pion": "fl-cj-1",
+      "secteur": "crochet"
+    },
+    {
+      "minute": 30,
+      "quoi": "arrive",
+      "pion": "fl-cj-2",
+      "secteur": "crochet",
+      "de": "casernes",
+      "contact": true
+    },
+    {
+      "minute": 30,
+      "quoi": "face à face",
+      "pion": "fl-cj-2",
+      "secteur": "crochet"
+    }
+  ],
+  "part_validee": 0.9375502008032128
+}

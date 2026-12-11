@@ -9,7 +9,7 @@
   "joueur_nom": "Ser Otto Hightower",
   "camp": "verts",
   "rendu_par": "ia",
-  "rendu_le": "2026-12-08T21:57:57.258Z",
+  "rendu_le": "2026-12-10T19:36:14.814Z",
   "avertissements": [],
   "signaux": [],
   "plis": [],
@@ -17,7 +17,303 @@
     {
       "rang": 1,
       "unite": {
-        "id": "dj-garde",
+        "id": "gadoue-piques",
+        "nom": "Piquiers (1)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3400,
+          "y": 600,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 20,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Défendre immédiatement la Gadoue et ses courtines des deux côtés contre débarquement, échelles et sape. Porte déjà entamée : réparer avec les maçons hors contact, puis barricader la rue derrière sans dégarnir le mur. Huit cogues au chargement inconnu, quinze nefs et quatre galères sont signalées au sud. Garder le train abrité dans le quartier et assurer la recharge pendant les accalmies. Observer les quais depuis le rempart.",
+      "condition": "Sape active : tirer sur les travailleurs identifiés chaque heure si distance et visibilité le permettent ; échelles : défendre aussi le pan voisin. Porte tombée : tenir la barricade et ses flancs. Revers débordé : repli groupé par le marché aux poissons vers les Rues de la poterne, en emmenant train et blessés si possible. Deuxième heure et suivantes : poursuivre défense, réparation ou recharge selon le contact réel.",
+      "suite": null,
+      "arret": "Porte fermée ; aucune sortie au port ni poursuite sur la grève. Les navires actuellement à 537 et 552 m ne sont pas des cibles de la batterie. Garder au moins la moitié des traits contre les dragons. Ni pillage ni charge des habitants.",
+      "roles": "",
+      "message": {
+        "mission": "Défendre immédiatement la Gadoue et ses courtines des deux côtés contre débarquement, échelles et sape. Porte déjà entamée : réparer avec les maçons hors contact, puis barricader la rue derrière sans dégarnir le mur. Huit cogues au chargement inconnu, quinze nefs et quatre galères sont signalées au sud. Garder le train abrité dans le quartier et assurer la recharge pendant les accalmies. Observer les quais depuis le rempart.",
+        "limite": "Porte fermée ; aucune sortie au port ni poursuite sur la grève. Les navires actuellement à 537 et 552 m ne sont pas des cibles de la batterie. Garder au moins la moitié des traits contre les dragons. Ni pillage ni charge des habitants.",
+        "imprevu": "Sape active : tirer sur les travailleurs identifiés chaque heure si distance et visibilité le permettent ; échelles : défendre aussi le pan voisin. Porte tombée : tenir la barricade et ses flancs. Revers débordé : repli groupé par le marché aux poissons vers les Rues de la poterne, en emmenant train et blessés si possible. Deuxième heure et suivantes : poursuivre défense, réparation ou recharge selon le contact réel.",
+        "compte_rendu": "Après la première heure utile puis avant la fin : réparation, barricade et pans réellement gardés ; débarquements, engins, pertes, munitions et train."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-gadoue",
+        "nom": "La garde de la Gadoue",
+        "chef": "le capitaine des Piquiers",
+        "membres": [
+          {
+            "id": "gadoue-piques",
+            "nom": "Piquiers (1)"
+          },
+          {
+            "id": "gadoue-archers",
+            "nom": "Archers"
+          },
+          {
+            "id": "gadoue-scorpions",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "gadoue-macons",
+            "nom": "Maçons et charpentiers (2)"
+          },
+          {
+            "id": "gadoue-train",
+            "nom": "Train de bagages (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "dragons-piques",
+        "nom": "Piquiers (2)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3200,
+          "y": 3000,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 57,
+            "distance_texte": "60 m",
+            "direction": "à l'est"
+          },
+          "texte": "La porte des Dragons — 60 m à l'est de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Tenir la porte des Dragons, ses courtines des deux côtés et la rue derrière ; dresser une barricade et préparer les réparations. Cent sapeurs vus hier près de la Grange-aux-Dîmes : position actuelle inconnue. Faire prêcher les septons dans le quartier habité hors combat : apaiser contre nous si nécessaire, sinon attiser contre les assaillants. Vérifier la sûreté de la porte de la Fosse et de la poterne de la Guilde ; après les travaux urgents, établir une petite garde à la Fosse sans dégarnir le mur du nord.",
+      "condition": "Attaque immédiate : suspendre les tâches secondaires, viser les travailleurs et porteurs d'échelles identifiés. Brèche : défendre barricade et retraite des septons. Route de la Fosse occupée : ne pas forcer, signaler le danger et conserver la porte du nord. Deuxième heure et suivantes : poursuivre les travaux seulement si le contact le permet.",
+      "suite": null,
+      "arret": "Pas de sortie pour chercher les sapeurs. Portes closes, dragons non libérés. Réserve de traits au ciel. La garde de la Fosse ne doit pas entraîner toute la bataille vers Rhaenys ; défense principale et tireurs restent aux Dragons.",
+      "roles": "",
+      "message": {
+        "mission": "Tenir la porte des Dragons, ses courtines des deux côtés et la rue derrière ; dresser une barricade et préparer les réparations. Cent sapeurs vus hier près de la Grange-aux-Dîmes : position actuelle inconnue. Faire prêcher les septons dans le quartier habité hors combat : apaiser contre nous si nécessaire, sinon attiser contre les assaillants. Vérifier la sûreté de la porte de la Fosse et de la poterne de la Guilde ; après les travaux urgents, établir une petite garde à la Fosse sans dégarnir le mur du nord.",
+        "limite": "Pas de sortie pour chercher les sapeurs. Portes closes, dragons non libérés. Réserve de traits au ciel. La garde de la Fosse ne doit pas entraîner toute la bataille vers Rhaenys ; défense principale et tireurs restent aux Dragons.",
+        "imprevu": "Attaque immédiate : suspendre les tâches secondaires, viser les travailleurs et porteurs d'échelles identifiés. Brèche : défendre barricade et retraite des septons. Route de la Fosse occupée : ne pas forcer, signaler le danger et conserver la porte du nord. Deuxième heure et suivantes : poursuivre les travaux seulement si le contact le permet.",
+        "compte_rendu": "Travaux effectifs, portes, pans garnis, reconnaissance de la Fosse et garde arrivée ou obstacle exact ; sapeurs retrouvés ou non, colère et munitions."
+      },
+      "bataille": {
+        "id": "otto-la-garde-des-dragons",
+        "nom": "La garde des Dragons",
+        "chef": "le capitaine des Piquiers",
+        "membres": [
+          {
+            "id": "dragons-piques",
+            "nom": "Piquiers (2)"
+          },
+          {
+            "id": "dragons-arbaletes",
+            "nom": "Arbalétriers (2)"
+          },
+          {
+            "id": "dragons-scorpion",
+            "nom": "Batterie de scorpions (3)"
+          },
+          {
+            "id": "dragons-macons",
+            "nom": "Maçons et charpentiers (3)"
+          },
+          {
+            "id": "dragons-septons",
+            "nom": "Septons et prêcheurs (1)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "vieille-garde",
+        "nom": "Garde de maison (2)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1752,
+          "y": 2765,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-vieille",
+            "nom": "La Vieille Porte"
+          },
+          "repere": {
+            "nom": "La Vieille Porte",
+            "distance_m": 19,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La Vieille Porte — La Vieille Porte"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Tenir la Vieille Porte fermée et les courtines de part et d'autre. Préparer une barricade derrière pendant que la défense du rempart reste effective. Les septons prêchent dans le quartier hors combat : apaiser contre nous si nécessaire, sinon attiser contre les assaillants. Observer les approches et prévenir toute escalade voisine, même si personne ne bat la porte.",
+      "condition": "Échelles : défendre le pan menacé et empêcher le contournement. Porte perdue : barricade et flancs. Dragon : rester derrière la pierre, préserver les tireurs. Deux flancs perdus : repli groupé par les rues intérieures vers la grande place. Deuxième heure et suivantes : travaux si calme, sinon défense et recharge alternées.",
+      "suite": null,
+      "arret": "Pas de sortie ni de marche vers les Dragons sur la seule rumeur des sapeurs. Garder une réserve locale. Aucun pillage, aucune poursuite hors du quartier ni violence contre une foule non attaquante.",
+      "roles": "",
+      "message": {
+        "mission": "Tenir la Vieille Porte fermée et les courtines de part et d'autre. Préparer une barricade derrière pendant que la défense du rempart reste effective. Les septons prêchent dans le quartier hors combat : apaiser contre nous si nécessaire, sinon attiser contre les assaillants. Observer les approches et prévenir toute escalade voisine, même si personne ne bat la porte.",
+        "limite": "Pas de sortie ni de marche vers les Dragons sur la seule rumeur des sapeurs. Garder une réserve locale. Aucun pillage, aucune poursuite hors du quartier ni violence contre une foule non attaquante.",
+        "imprevu": "Échelles : défendre le pan menacé et empêcher le contournement. Porte perdue : barricade et flancs. Dragon : rester derrière la pierre, préserver les tireurs. Deux flancs perdus : repli groupé par les rues intérieures vers la grande place. Deuxième heure et suivantes : travaux si calme, sinon défense et recharge alternées.",
+        "compte_rendu": "Première heure puis fin : postes du mur, barricade achevée ou non, approches, ennemis identifiés, habitants et retraite possible."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-vieille-porte",
+        "nom": "La garde de la Vieille Porte",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "vieille-garde",
+            "nom": "Garde de maison (2)"
+          },
+          {
+            "id": "vieille-arbaletes",
+            "nom": "Arbalétriers (3)"
+          },
+          {
+            "id": "vieille-septons",
+            "nom": "Septons et prêcheurs (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "fer-garde",
+        "nom": "Garde de maison (3)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4400,
+          "y": 2000,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 41,
+            "distance_texte": "40 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "La porte de Fer — 40 m à l'ouest de : La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Tenir Fer et ses courtines voisines, porte fermée. Placer la batterie sur une tour du rempart identifiée sur place, couverte par la garde, pour défendre ciel et approches. Conserver un poste au battant et une réserve locale ; surveiller les possibilités d'escalade du levant sans disperser toute la garde. Barricader derrière si le mur demeure gardé.",
+      "condition": "Attaque : défendre le passage réel, pas une diversion. Dragon : rester couvert, tirer sur une passe basse vérifiée. Porte tombée : barricade ; quartier tourné : repli par la rue de Fer vers le Donjon. Deuxième heure et suivantes : veille, travaux et repos alternés tant que le contact les permet.",
+      "suite": null,
+      "arret": "Pas de sortie à Rosby ni d'ouverture à un héraut ou une troupe non authentifiée. Ne pas quitter Fer sur alerte lointaine. Ménager au moins la moitié des traits pour les dragons ; pas de tir sur une position ancienne ou les habitants.",
+      "roles": "",
+      "message": {
+        "mission": "Tenir Fer et ses courtines voisines, porte fermée. Placer la batterie sur une tour du rempart identifiée sur place, couverte par la garde, pour défendre ciel et approches. Conserver un poste au battant et une réserve locale ; surveiller les possibilités d'escalade du levant sans disperser toute la garde. Barricader derrière si le mur demeure gardé.",
+        "limite": "Pas de sortie à Rosby ni d'ouverture à un héraut ou une troupe non authentifiée. Ne pas quitter Fer sur alerte lointaine. Ménager au moins la moitié des traits pour les dragons ; pas de tir sur une position ancienne ou les habitants.",
+        "imprevu": "Attaque : défendre le passage réel, pas une diversion. Dragon : rester couvert, tirer sur une passe basse vérifiée. Porte tombée : barricade ; quartier tourné : repli par la rue de Fer vers le Donjon. Deuxième heure et suivantes : veille, travaux et repos alternés tant que le contact les permet.",
+        "compte_rendu": "Nom et position exacte de la tour, battant et pans gardés, barricade, contacts, munitions et état de la rue de Fer."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-fer",
+        "nom": "La garde de Fer",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "fer-garde",
+            "nom": "Garde de maison (3)"
+          },
+          {
+            "id": "fer-scorpion",
+            "nom": "Batterie de scorpions (4)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "donjon-garde",
         "nom": "Garde de maison (1)",
         "type": "garde-de-maison",
         "categorie": "colonne",
@@ -46,324 +342,72 @@
         "libre": true,
         "lourd": false
       },
-      "lieu": {
-        "x": 3456,
-        "y": 1147,
-        "dans_les_murs": true,
-        "secteur": {
-          "id": "marche-poissons",
-          "nom": "Le marché aux poissons"
-        },
-        "repere": {
-          "nom": "Le Donjon Rouge",
-          "distance_m": 81,
-          "distance_texte": "80 m",
-          "direction": "au sud"
-        },
-        "texte": "Le marché aux poissons — 80 m au sud de : Le Donjon Rouge"
-      },
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "immédiatement",
-      "but": "Tenir le Donjon Rouge à tout prix : c'est là que sont le roi, sa famille et l'or. Garde jurée à la Seconde porte et au Second bout de parapet, arbalétriers et seaux à la Tour du sud-est, scorpions à la Voûte de la barbacane : gardez-les en état, ils gardent le ciel. Dès ce matin, les maçons fouillent avec lord Larys Ses caves, l'Escalier du boyau, la Porte ferrée et Le passage dérobé de Maegor ; murez ou barricadez tout débouché souterrain qu'on ne garde pas, puis dressez une barricade derrière la Voûte de la barbacane. La Garde Royale veille sur le roi et les enfants à Maegor. Ramenez la batterie de scorpions (2) au château si le marché aux chevaux n'en a pas besoin.",
-      "condition": "Si un dragon ennemi survole le château : tout le monde à couvert sous la pierre, les scorpions seuls tirent. Si on découvre un passage ou des hommes dans les caves : on tue ou on prend, on mure aussitôt, et on me prévient. Si une porte de la ville tombe : fermez la Voûte et tenez la barbacane, ne descendez pas en ville.",
-      "suite": null,
-      "arret": "Aucune sortie hors du château sans mon ordre. Le Pont-levis de Maegor ne s'ouvre qu'à moi, à la Garde Royale ou à lord Larys. N'écoutez ni héraut, ni rendu, ni parlementaire : on les retient à la porte et on me les amène.",
-      "roles": "",
-      "message": {
-        "mission": "Tenir le Donjon Rouge à tout prix : c'est là que sont le roi, sa famille et l'or. Garde jurée à la Seconde porte et au Second bout de parapet, arbalétriers et seaux à la Tour du sud-est, scorpions à la Voûte de la barbacane : gardez-les en état, ils gardent le ciel. Dès ce matin, les maçons fouillent avec lord Larys Ses caves, l'Escalier du boyau, la Porte ferrée et Le passage dérobé de Maegor ; murez ou barricadez tout débouché souterrain qu'on ne garde pas, puis dressez une barricade derrière la Voûte de la barbacane. La Garde Royale veille sur le roi et les enfants à Maegor. Ramenez la batterie de scorpions (2) au château si le marché aux chevaux n'en a pas besoin.",
-        "limite": "Aucune sortie hors du château sans mon ordre. Le Pont-levis de Maegor ne s'ouvre qu'à moi, à la Garde Royale ou à lord Larys. N'écoutez ni héraut, ni rendu, ni parlementaire : on les retient à la porte et on me les amène.",
-        "imprevu": "Si un dragon ennemi survole le château : tout le monde à couvert sous la pierre, les scorpions seuls tirent. Si on découvre un passage ou des hommes dans les caves : on tue ou on prend, on mure aussitôt, et on me prévient. Si une porte de la ville tombe : fermez la Voûte et tenez la barbacane, ne descendez pas en ville.",
-        "compte_rendu": "Ce que la fouille des caves a trouvé, avant midi. Tout dragon ennemi vu, à l'heure près."
-      },
-      "bataille": {
-        "id": "otto-la-garnison-du-donjon-rouge",
-        "nom": "La garnison du Donjon Rouge",
-        "chef": "le capitaine des Garde de maison",
-        "membres": [
-          {
-            "id": "dj-garde",
-            "nom": "Garde de maison (1)"
-          },
-          {
-            "id": "dj-jures-1",
-            "nom": "Garde jurée (1)"
-          },
-          {
-            "id": "dj-jures-2",
-            "nom": "Garde jurée (2)"
-          },
-          {
-            "id": "dj-garde-royale",
-            "nom": "Garde Royale et escorte"
-          },
-          {
-            "id": "dj-arbaletriers",
-            "nom": "Arbalétriers (1)"
-          },
-          {
-            "id": "dj-scorpions-1",
-            "nom": "Batterie de scorpions (1)"
-          },
-          {
-            "id": "dj-seaux",
-            "nom": "Compagnie du guet et des seaux"
-          },
-          {
-            "id": "dj-macons",
-            "nom": "Maçons et charpentiers (1)"
-          }
-        ],
-        "detachees": [
-          {
-            "id": "dj-scorpions-2",
-            "nom": "Batterie de scorpions (2)"
-          }
-        ]
-      },
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 2,
-      "unite": {
-        "id": "res-hommes-1",
-        "nom": "Hommes d'armes (1)",
-        "type": "hommes-d-armes",
-        "categorie": "colonne",
-        "commandant": "un capitaine de renom",
-        "position": {
-          "x": 1350,
-          "y": 1450,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "porte-lion",
-            "nom": "La porte du Lion"
-          },
-          "repere": {
-            "nom": "La porte du Lion",
-            "distance_m": 268,
-            "distance_texte": "250 m",
-            "direction": "à l'est"
-          },
-          "texte": "La porte du Lion — 250 m à l'est de : La porte du Lion"
-        }
-      },
-      "verbe": {
-        "id": "autre",
-        "libelle": "Message au commandant",
-        "libre": true,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 1350,
-        "y": 1700,
-        "dans_les_murs": true,
-        "secteur": {
-          "id": "marche-chevaux",
-          "nom": "Le marché aux chevaux"
-        },
-        "repere": {
-          "nom": "Le marché aux chevaux",
-          "distance_m": 144,
-          "distance_texte": "150 m",
-          "direction": "au sud-ouest"
-        },
-        "texte": "Le marché aux chevaux — 150 m au sud-ouest de : Le marché aux chevaux"
-      },
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "immédiatement",
-      "but": "Vous êtes la réserve de la ville. L'ennemi s'est montré au couchant : chevaliers et mercenaires devant les portes du Lion et des Dieux, et Syrax au-dessus de la plaine. Tenez-vous derrière ces deux portes, à couvert sous les toits, prêts à rejeter dans l'heure toute troupe qui forcerait une porte ou monterait sur le rempart du couchant. Le train de bagages reste loin du front, à l'abri dans la rue de Fer, et ravitaille qui en a besoin.",
-      "condition": "Si une porte du couchant cède : contre-attaquez la tête de l'ennemi dans la rue et faites dresser une barricade derrière. Si l'attaque vient d'ailleurs (Fer, Dragons, quais) : envoyez la moitié, gardez l'autre au couchant et prévenez-moi. Si un dragon brûle vos rangs : à couvert dans les maisons, ne restez pas en masse sur les places.",
-      "suite": null,
-      "arret": "Ne sortez pas des murs. N'engagez pas toute la réserve sur une fausse alerte : gardez toujours une troupe en main. Le train ne doit jamais approcher d'une porte menacée.",
-      "roles": "",
-      "message": {
-        "mission": "Vous êtes la réserve de la ville. L'ennemi s'est montré au couchant : chevaliers et mercenaires devant les portes du Lion et des Dieux, et Syrax au-dessus de la plaine. Tenez-vous derrière ces deux portes, à couvert sous les toits, prêts à rejeter dans l'heure toute troupe qui forcerait une porte ou monterait sur le rempart du couchant. Le train de bagages reste loin du front, à l'abri dans la rue de Fer, et ravitaille qui en a besoin.",
-        "limite": "Ne sortez pas des murs. N'engagez pas toute la réserve sur une fausse alerte : gardez toujours une troupe en main. Le train ne doit jamais approcher d'une porte menacée.",
-        "imprevu": "Si une porte du couchant cède : contre-attaquez la tête de l'ennemi dans la rue et faites dresser une barricade derrière. Si l'attaque vient d'ailleurs (Fer, Dragons, quais) : envoyez la moitié, gardez l'autre au couchant et prévenez-moi. Si un dragon brûle vos rangs : à couvert dans les maisons, ne restez pas en masse sur les places.",
-        "compte_rendu": "Ce que vous voyez de l'ennemi au couchant, combien et où, dès que vous l'avez vu, puis à chaque changement."
-      },
-      "bataille": {
-        "id": "otto-la-reserve-de-la-rue-de-fer",
-        "nom": "La réserve de la rue de Fer",
-        "chef": "le capitaine des Hommes d'armes",
-        "membres": [
-          {
-            "id": "res-hommes-1",
-            "nom": "Hommes d'armes (1)"
-          },
-          {
-            "id": "res-garde",
-            "nom": "Garde de maison (2)"
-          },
-          {
-            "id": "res-scorpions-mobiles",
-            "nom": "Batterie de scorpions mobile"
-          }
-        ],
-        "detachees": [
-          {
-            "id": "res-hommes-2",
-            "nom": "Hommes d'armes (2)"
-          },
-          {
-            "id": "res-train",
-            "nom": "Train de bagages"
-          }
-        ]
-      },
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 3,
-      "unite": {
-        "id": "fer-piques",
-        "nom": "Piquiers (1)",
-        "type": "piquiers",
-        "categorie": "colonne",
-        "commandant": "",
-        "position": {
-          "x": 4400,
-          "y": 2000,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "porte-fer",
-            "nom": "La porte de Fer"
-          },
-          "repere": {
-            "nom": "La porte de Fer",
-            "distance_m": 41,
-            "distance_texte": "40 m",
-            "direction": "à l'ouest"
-          },
-          "texte": "La porte de Fer — 40 m à l'ouest de : La porte de Fer"
-        }
-      },
-      "verbe": {
-        "id": "autre",
-        "libelle": "Message au commandant",
-        "libre": true,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 4440,
-        "y": 1992,
-        "dans_les_murs": false,
-        "secteur": {
-          "id": "porte-fer",
-          "nom": "La porte de Fer"
-        },
-        "repere": {
-          "nom": "La porte de Fer",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
-        },
-        "texte": "La porte de Fer — La porte de Fer"
-      },
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "immédiatement",
-      "but": "Tenir la porte de Fer et le mur qui la flanque, sur le rempart même. Une flotte est à l'embouchure : galères, cogues et dix chalands qui peuvent débarquer sans quai ; surveillez la rive et les quais du levant. Les maçons dressent dès ce matin une barricade derrière la porte. Vos arbalétriers et scorpions détachés à la porte du Lion y tiennent le rempart du couchant.",
-      "condition": "Si des chalands débarquent près de vous : arbalétriers et scorpions sur les hommes à terre avant qu'ils se forment, piquiers à la porte. Si un dragon frappe : couvert, ne quittez pas le mur. Si quelqu'un parle de vous ouvrir la porte contre de l'or : arrêtez-le et envoyez-le-moi.",
-      "suite": null,
-      "arret": "La porte ne s'ouvre à personne, pas même aux nôtres, sans ordre de ma main. Aucune sortie.",
-      "roles": "",
-      "message": {
-        "mission": "Tenir la porte de Fer et le mur qui la flanque, sur le rempart même. Une flotte est à l'embouchure : galères, cogues et dix chalands qui peuvent débarquer sans quai ; surveillez la rive et les quais du levant. Les maçons dressent dès ce matin une barricade derrière la porte. Vos arbalétriers et scorpions détachés à la porte du Lion y tiennent le rempart du couchant.",
-        "limite": "La porte ne s'ouvre à personne, pas même aux nôtres, sans ordre de ma main. Aucune sortie.",
-        "imprevu": "Si des chalands débarquent près de vous : arbalétriers et scorpions sur les hommes à terre avant qu'ils se forment, piquiers à la porte. Si un dragon frappe : couvert, ne quittez pas le mur. Si quelqu'un parle de vous ouvrir la porte contre de l'or : arrêtez-le et envoyez-le-moi.",
-        "compte_rendu": "Ce que fait la flotte, et tout débarquement, dès qu'il commence."
-      },
-      "bataille": {
-        "id": "otto-la-garde-de-la-porte-de-fer",
-        "nom": "La garde de la porte de Fer",
-        "chef": "le capitaine des Piquiers",
-        "membres": [
-          {
-            "id": "fer-piques",
-            "nom": "Piquiers (1)"
-          },
-          {
-            "id": "fer-manteaux",
-            "nom": "Manteaux d'or (Guet) (1)"
-          },
-          {
-            "id": "fer-macons",
-            "nom": "Maçons et charpentiers (2)"
-          }
-        ],
-        "detachees": [
-          {
-            "id": "fer-arbaletriers",
-            "nom": "Arbalétriers (2)"
-          },
-          {
-            "id": "fer-scorpions",
-            "nom": "Batterie de scorpions (3)"
-          }
-        ]
-      },
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 4,
-      "unite": {
-        "id": "p-orwyle",
-        "nom": "le Grand Mestre Orwyle",
-        "type": "personne",
-        "categorie": "personne",
-        "commandant": "",
-        "position": {
-          "x": 3420,
-          "y": 1235,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "donjon-rouge",
-            "nom": "Le Donjon Rouge"
-          },
-          "repere": {
-            "nom": "Le Donjon Rouge",
-            "distance_m": 16,
-            "distance_texte": "20 m",
-            "direction": null
-          },
-          "texte": "Le Donjon Rouge — Le Donjon Rouge"
-        }
-      },
-      "verbe": {
-        "id": "envoyer-corbeau",
-        "libelle": "envoyer-corbeau",
-        "libre": false,
-        "lourd": false
-      },
       "lieu": null,
       "cible": null,
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "Envoyer un corbeau au prince Aemond : la ville est investie par terre et par mer, Vhagar doit revenir à Port-Réal au plus vite.",
-      "condition": "",
+      "but": "Protéger la famille à Maegor, le trésor à Ses caves et les accès : Poterne de l'ouest, Voûte de la barbacane, Herse, Courtine sud, Mur du nord et Second bout de parapet. Répartir les gardes sans laisser les escaliers donner accès à un mur vide ; conserver une réserve mobile dans Les cours. Mettre le train à couvert dans Les cours, non à la Voûte. Première heure : inspecter Ses caves, Escalier des caves, Escalier du boyau et Porte ferrée ; condamner les débouchés extérieurs découverts après vérification des amis. Étayer la Poterne et préparer les barricades intérieures. La Garde Royale accompagne le roi, pas une salle vide ; couverture antidragon depuis Tour du sud-est ou Tour côté barbacane, seaux protégés.",
+      "condition": "Attaque immédiate : interrompre les travaux non protégés, défendre portes, courtines et escaliers ; contre-attaque locale sur intrusion réelle, sans poursuite au-dehors. Accès perdu : isoler le passage et tenir la ligne intérieure, Maegor toujours gardé. Inspection inachevée à la première heure : sentinelles aux débouchés puis poursuivre ; aucune cave réputée sûre sans visite. Éteindre tout départ de feu avec les seaux.",
       "suite": null,
-      "arret": "",
+      "arret": "Ne pas abandonner les accès pour les travaux ni envoyer toute la réserve au port. Aucune ouverture extérieure pour reconnaître. Vérifier avant de murer, ne pas enfermer des amis. Pas de feu volontaire. Garder la moitié des traits contre les dragons et recharger par rotations au train pendant les accalmies.",
       "roles": "",
-      "bataille": null,
+      "message": {
+        "mission": "Protéger la famille à Maegor, le trésor à Ses caves et les accès : Poterne de l'ouest, Voûte de la barbacane, Herse, Courtine sud, Mur du nord et Second bout de parapet. Répartir les gardes sans laisser les escaliers donner accès à un mur vide ; conserver une réserve mobile dans Les cours. Mettre le train à couvert dans Les cours, non à la Voûte. Première heure : inspecter Ses caves, Escalier des caves, Escalier du boyau et Porte ferrée ; condamner les débouchés extérieurs découverts après vérification des amis. Étayer la Poterne et préparer les barricades intérieures. La Garde Royale accompagne le roi, pas une salle vide ; couverture antidragon depuis Tour du sud-est ou Tour côté barbacane, seaux protégés.",
+        "limite": "Ne pas abandonner les accès pour les travaux ni envoyer toute la réserve au port. Aucune ouverture extérieure pour reconnaître. Vérifier avant de murer, ne pas enfermer des amis. Pas de feu volontaire. Garder la moitié des traits contre les dragons et recharger par rotations au train pendant les accalmies.",
+        "imprevu": "Attaque immédiate : interrompre les travaux non protégés, défendre portes, courtines et escaliers ; contre-attaque locale sur intrusion réelle, sans poursuite au-dehors. Accès perdu : isoler le passage et tenir la ligne intérieure, Maegor toujours gardé. Inspection inachevée à la première heure : sentinelles aux débouchés puis poursuivre ; aucune cave réputée sûre sans visite. Éteindre tout départ de feu avec les seaux.",
+        "compte_rendu": "Après deux heures puis avant la fin : famille escortée, postes exacts et réserve, accès inspectés et condamnés, obstacles, munitions, train abrité et travaux achevés ; alerte immédiate sur intrusion."
+      },
+      "bataille": {
+        "id": "otto-le-donjon-et-sa-reserve",
+        "nom": "Le Donjon et sa réserve",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "donjon-garde",
+            "nom": "Garde de maison (1)"
+          },
+          {
+            "id": "donjon-jures",
+            "nom": "Garde jurée"
+          },
+          {
+            "id": "escorte-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "donjon-arbaletes",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "donjon-scorpions",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "donjon-macons",
+            "nom": "Maçons et charpentiers (1)"
+          },
+          {
+            "id": "donjon-seaux",
+            "nom": "Compagnie du guet et des seaux"
+          },
+          {
+            "id": "donjon-train",
+            "nom": "Train de bagages (1)"
+          },
+          {
+            "id": "reserve-cuirassee",
+            "nom": "Hommes d'armes"
+          }
+        ],
+        "detachees": []
+      },
       "reorganisation": null,
       "transmission": null,
       "porte_ordre": null
     },
     {
-      "rang": 5,
+      "rang": 6,
       "unite": {
         "id": "p-aegon",
         "nom": "Aegon II Targaryen",
@@ -414,70 +458,8 @@
       "axe": null,
       "formation": null,
       "quand": "immédiatement",
-      "but": "Mettre le roi à l'abri derrière le pont-levis de Maegor, sous la garde de la Garde Royale, hors de portée d'un dragon et d'un coup de main.",
-      "condition": "",
-      "suite": null,
-      "arret": "",
-      "roles": "",
-      "bataille": null,
-      "reorganisation": null,
-      "transmission": null,
-      "porte_ordre": null
-    },
-    {
-      "rang": 6,
-      "unite": {
-        "id": "p-larys",
-        "nom": "lord Larys Fort",
-        "type": "personne",
-        "categorie": "personne",
-        "commandant": "",
-        "position": {
-          "x": 3430,
-          "y": 1220,
-          "dans_les_murs": true,
-          "secteur": {
-            "id": "donjon-rouge",
-            "nom": "Le Donjon Rouge"
-          },
-          "repere": {
-            "nom": "Le Donjon Rouge",
-            "distance_m": 4,
-            "distance_texte": "0 m",
-            "direction": null
-          },
-          "texte": "Le Donjon Rouge — Le Donjon Rouge"
-        }
-      },
-      "verbe": {
-        "id": "fouiller-passages",
-        "libelle": "Fouiller les passages secrets du château",
-        "libre": false,
-        "lourd": false
-      },
-      "lieu": {
-        "x": 3456,
-        "y": 1293,
-        "dans_les_murs": true,
-        "secteur": {
-          "id": "donjon-rouge",
-          "nom": "Le Donjon Rouge"
-        },
-        "repere": {
-          "nom": "Le Donjon Rouge",
-          "distance_m": 73,
-          "distance_texte": "70 m",
-          "direction": "au nord"
-        },
-        "texte": "Le Donjon Rouge — Ses caves",
-        "chateau": "caves-main"
-      },
-      "cible": null,
-      "axe": null,
-      "formation": null,
-      "quand": "immédiatement",
-      "but": "Lord Larys conduit les maçons de la garnison dans tous les passages et caves qu'il connaît et cherche ceux qu'il ne connaît pas : aucun débouché sous le château ne doit rester sans garde ni mur. Il garde pour la famille royale le seul passage qui doit rester ouvert.",
-      "condition": "Ne s'expose pas lui-même : s'il trouve des hommes, il se retire et fait prévenir la garnison.",
+      "but": "Gagner Maegor par les circulations intérieures gardées puis rester sous protection ; préparer les affaires nécessaires sans entreprendre de fuite de la ville.",
+      "condition": "Transporter le roi sur litière avec son escorte. Si le chemin est attaqué, rester dans la salle couverte gardée la plus proche et prévenir Otto ; les heures suivantes, rester à couvert sans sortie extérieure.",
       "suite": null,
       "arret": "",
       "roles": "",
@@ -489,8 +471,8 @@
     {
       "rang": 7,
       "unite": {
-        "id": "p-maelor",
-        "nom": "le prince Maelor",
+        "id": "p-alicent",
+        "nom": "Alicent Hightower",
         "type": "personne",
         "categorie": "personne",
         "commandant": "",
@@ -512,44 +494,34 @@
         }
       },
       "verbe": {
-        "id": "fuir",
-        "libelle": "fuir",
+        "id": "mettre-surete",
+        "libelle": "mettre-surete",
         "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 3288,
-        "y": 5040,
-        "dans_les_murs": false,
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
         "secteur": {
-          "id": "plaine-nord",
-          "nom": "La plaine du nord"
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
         },
         "repere": {
-          "nom": "La Haye-le-Roi",
-          "id": "haye-le-roi",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
         },
-        "texte": "La plaine du nord — La Haye-le-Roi"
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
       },
       "cible": null,
       "axe": null,
       "formation": null,
-      "quand": "à la première nuit, si aucun dragon ennemi n'est en l'air",
-      "declencheur": {
-        "tous": [
-          {
-            "fait": "nuit"
-          },
-          {
-            "fait": "aucun-dragon-ennemi-en-vol"
-          }
-        ]
-      },
-      "but": "Sortir le prince Maelor de la ville de nuit, par les passages de lord Larys, vers la Haye-le-Roi, loin de l'eau et de l'ennemi vu au couchant, avant que la ville soit encerclée.",
-      "condition": "Si l'ennemi tient la route ou qu'un dragon ennemi est vu en vol, rester caché à Maegor.",
+      "quand": "immédiatement",
+      "but": "Gagner Maegor par les circulations intérieures gardées puis rester sous protection ; préparer les affaires nécessaires sans entreprendre de fuite de la ville.",
+      "condition": "Transporter le roi sur litière avec son escorte. Si le chemin est attaqué, rester dans la salle couverte gardée la plus proche et prévenir Otto ; les heures suivantes, rester à couvert sans sortie extérieure.",
       "suite": null,
       "arret": "",
       "roles": "",
@@ -560,6 +532,68 @@
     },
     {
       "rang": 8,
+      "unite": {
+        "id": "p-helaena",
+        "nom": "Helaena Targaryen",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "mettre-surete",
+        "libelle": "mettre-surete",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Gagner Maegor par les circulations intérieures gardées puis rester sous protection ; préparer les affaires nécessaires sans entreprendre de fuite de la ville.",
+      "condition": "Transporter le roi sur litière avec son escorte. Si le chemin est attaqué, rester dans la salle couverte gardée la plus proche et prévenir Otto ; les heures suivantes, rester à couvert sans sortie extérieure.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 9,
       "unite": {
         "id": "p-jaehaera",
         "nom": "la princesse Jaehaera",
@@ -584,44 +618,221 @@
         }
       },
       "verbe": {
-        "id": "fuir",
-        "libelle": "fuir",
+        "id": "mettre-surete",
+        "libelle": "mettre-surete",
         "libre": false,
         "lourd": false
       },
       "lieu": {
-        "x": 4680,
-        "y": 3720,
-        "dans_les_murs": false,
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
         "secteur": {
-          "id": "plaine-nord",
-          "nom": "La plaine du nord"
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
         },
         "repere": {
-          "nom": "Les Trois-Ormes",
-          "id": "trois-ormes",
-          "distance_m": 0,
-          "distance_texte": "0 m",
-          "direction": null
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
         },
-        "texte": "La plaine du nord — Les Trois-Ormes"
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
       },
       "cible": null,
       "axe": null,
       "formation": null,
-      "quand": "à la première nuit, si aucun dragon ennemi n'est en l'air",
-      "declencheur": {
-        "tous": [
-          {
-            "fait": "nuit"
+      "quand": "immédiatement",
+      "but": "Gagner Maegor par les circulations intérieures gardées puis rester sous protection ; préparer les affaires nécessaires sans entreprendre de fuite de la ville.",
+      "condition": "Transporter le roi sur litière avec son escorte. Si le chemin est attaqué, rester dans la salle couverte gardée la plus proche et prévenir Otto ; les heures suivantes, rester à couvert sans sortie extérieure.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 10,
+      "unite": {
+        "id": "p-maelor",
+        "nom": "le prince Maelor",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 1250,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
           },
-          {
-            "fait": "aucun-dragon-ennemi-en-vol"
-          }
-        ]
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 27,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
       },
-      "but": "Sortir la princesse Jaehaera de nuit par une autre route que son frère, vers les Trois-Ormes, pour que l'ennemi ne puisse les prendre ensemble.",
-      "condition": "Si l'ennemi tient la route ou qu'un dragon ennemi est vu en vol, rester caché à Maegor.",
+      "verbe": {
+        "id": "mettre-surete",
+        "libelle": "mettre-surete",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1147,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 81,
+          "distance_texte": "80 m",
+          "direction": "au sud"
+        },
+        "texte": "Le marché aux poissons — Maegor",
+        "chateau": "maegor"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Gagner Maegor par les circulations intérieures gardées puis rester sous protection ; préparer les affaires nécessaires sans entreprendre de fuite de la ville.",
+      "condition": "Transporter le roi sur litière avec son escorte. Si le chemin est attaqué, rester dans la salle couverte gardée la plus proche et prévenir Otto ; les heures suivantes, rester à couvert sans sortie extérieure.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 11,
+      "unite": {
+        "id": "p-larys",
+        "nom": "lord Larys Fort",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3430,
+          "y": 1220,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 4,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "inspection-passages",
+        "libelle": "Inspecter et faire garder les passages secrets",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1293,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le Donjon Rouge",
+          "distance_m": 73,
+          "distance_texte": "70 m",
+          "direction": "au nord"
+        },
+        "texte": "Le Donjon Rouge — Ses caves",
+        "chateau": "caves-main"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Guider la recherche des issues des caves et passages oubliés depuis Ses caves et les escaliers connus ; indiquer aux gardes les verrous et débouchés extérieurs à fermer, rapporter les découvertes sans sortir du château.",
+      "condition": "Ne pas explorer seul une issue hostile ni ouvrir vers un ennemi. Après la première inspection, poursuivre avec escorte disponible ou signaler le blocage ; aucun passage supplémentaire présumé connu.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 12,
+      "unite": {
+        "id": "p-orwyle",
+        "nom": "le Grand Mestre Orwyle",
+        "type": "personne",
+        "categorie": "personne",
+        "commandant": "",
+        "position": {
+          "x": 3420,
+          "y": 1235,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 16,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "envoyer-corbeau",
+        "libelle": "envoyer-corbeau",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 1349,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "crochet",
+          "nom": "Le Crochet"
+        },
+        "repere": {
+          "nom": "Le coude de la Geôle",
+          "id": "coude-geole",
+          "distance_m": 60,
+          "distance_texte": "60 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le Crochet — Tour de la Main",
+        "chateau": "tour-main"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Depuis la roukerie, envoyer un corbeau à Aemond pour appeler Vhagar immédiatement à la défense du roi et demander les nouvelles de son ost ; cette voie ordinaire complète le rappel préparé sans supposer son délai accompli.",
+      "condition": "Rester protégé au château. Si aucun corbeau ne peut partir, le signaler ; ne pas sortir des lignes. Soigner ensuite le roi et rendre compte du départ réel.",
       "suite": null,
       "arret": "",
       "roles": "",

@@ -42,13 +42,15 @@ const h = d(2);
 const t = d();
 const vent = { 1: 'nord', 2: 'est', 3: 'sud-est', 4: 'sud-est', 5: 'ouest', 6: 'calme' }[d()];
 
-// L'ost du roi : 1d6 pour le jour d'arrivée de l'avant-garde, 1d6 pour la demi-journée. Fourchette connue des deux camps.
+// L'ost du roi : 1d6 pour le premier jour possible, 1d6 pour le premier créneau (matin/soir).
+// À partir de ce créneau, l'avant-garde ne peut arriver qu'après un jet horaire de 1d6 (5+).
+// Les deux camps connaissent une fenêtre, pas l'heure d'arrivée effective.
 const o = d(), o2 = d();
 const ost = { jet: o, jour_avant_garde: o === 1 ? 4 : o <= 3 ? 5 : o <= 5 ? 6 : 7, demi_journee: o2 <= 3 ? 'matin' : 'soir', retards_demi_journees: 0 };
 ost.jour_gens_de_pied = ost.jour_avant_garde + 2;
 
 verite.tirages = {
-  _: 'MJ SEUL. Tirages de mise en place, chapitre 3 du livret. Ne change que vhagar.corbeau_parti_au_tour et ost.retards_demi_journees.',
+  _: 'MJ SEUL. Tirages de mise en place, chapitre 3 du livret. jour_avant_garde et demi_journee fixent le premier créneau possible, pas une arrivée certaine. Dès ce créneau, un jet horaire de 1d6 réussit sur 5+. Ne change que vhagar.corbeau_parti_au_tour et ost.retards_demi_journees.',
   loyautes,
   vhagar: { jet: v, ...vhagar, corbeau_parti_au_tour: null },
   helaena: { jet: h, peut_monter: h >= 10, rejet_si_enfants_menaces: '8+' },

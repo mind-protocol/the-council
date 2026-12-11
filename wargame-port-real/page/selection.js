@@ -156,8 +156,6 @@ async function demarrer() {
     T.addEventListener('change', () => regler({ taille: T.value }));
     D.addEventListener('change', () => regler({ difficulte: D.value }));
   }
-  $('legende-zone').innerHTML = `<strong>Votre zone : ${esc(zones.zone.nom)}</strong>${esc(zones.zone.description)} Bateaux sur l'eau, troupes à terre.`;
-
   // ------------------------------------------------------------------ la carte
   const carte = new Carte($('carte'), { fond, bati, bornes: B, genre: 'ville', zoomMax: 8 });
   const voirTout = () => carte.cadrer(B[0], B[1], B[2], B[3], 10);
@@ -167,10 +165,45 @@ async function demarrer() {
   for (const b of document.querySelectorAll('#outils-carte [data-zoom]')) b.onclick = () => carte.zoomer(Number(b.dataset.zoom));
 
   const chemin = (anneaux) => anneaux.map((an) => 'M' + an.map((p) => p.join(' ')).join('L') + 'Z').join('');
+  const lignesQuartier = (nom, largeur = 16) => {
+    const lignes = [''];
+    for (const mot of nom.split(/\s+/)) {
+      const i = lignes.length - 1;
+      if (lignes[i] && lignes[i].length + 1 + mot.length > largeur) lignes.push(mot);
+      else lignes[i] += (lignes[i] ? ' ' : '') + mot;
+    }
+    return lignes;
+  };
+  let gFosse = null;
   for (const s of secteurs) {
     const el = s.contour ? svg('path', { d: chemin(s.contour), 'fill-rule': 'evenodd' }, carte.gSecteurs) : svg('circle', { cx: s.centre[0], cy: s.centre[1], r: s.rayon }, carte.gSecteurs);
     if (s.eau) el.setAttribute('class', 'eau');
-    if (s.dedans || !s.centre) continue;      // dans les murs, le plan parle de lui-même ; dehors, on nomme
+    else if (s.dedans && s.nature === 'ville' && !/^(porte-|rempart-)/.test(s.id)) el.setAttribute('class', 'quartier');
+    else if (s.nature === 'fosse') {
+      el.setAttribute('class', 'fosse');
+      gFosse ||= svg('g', { class: 'secteurs fosse-bati' }, carte.gMonde);
+      gFosse.append(el);
+      const centre = s.centre, k = 0.62;
+      if (centre && s.contour) svg('path', { class: 'fosse-arene', d: s.contour.map((an) => 'M' + an.map(([x, y]) => `${centre[0] + (x - centre[0]) * k} ${centre[1] + (y - centre[1]) * k}`).join('L') + 'Z').join('') }, gFosse);
+      for (const porte of (dSecteurs.portes || []).filter((p) => p.dedans === s.id && Number.isFinite(p.x) && Number.isFinite(p.y))) {
+        const angle = centre ? Math.atan2(porte.y - centre[1], porte.x - centre[0]) * 180 / Math.PI : 0;
+        const entree = svg('g', { class: 'fosse-porte', transform: `translate(${porte.x} ${porte.y}) rotate(${angle})` }, gFosse);
+        svg('rect', { class: 'vantail', x: -7, y: -10, width: 14, height: 20 }, entree);
+        svg('line', { class: 'battant', x1: -7, y1: 0, x2: 7, y2: 0 }, entree);
+        for (const dy of [-13, 13]) svg('circle', { class: 'tour', cx: 0, cy: dy, r: 6 }, entree);
+      }
+    }
+    if (!s.centre) continue;
+    if (s.dedans && s.nature === 'ville' && !/^(porte-|rempart-)/.test(s.id)) {
+      const m = carte.marque(carte.gEtiquettes, s.centre[0], s.centre[1], (k) => k >= 0.09);
+      m.el.setAttribute('class', 'nom-quartier');
+      const nom = s.nom.replace(/^(Le |La |Les |L')/, '').toUpperCase();
+      const lignes = lignesQuartier(nom), t = svg('text', {}, m.el);
+      lignes.forEach((ligne, i) => svg('tspan', { x: 0, dy: i ? 11 : -(lignes.length - 1) * 5.5 }, t).textContent = ligne);
+      svg('title', {}, m.el).textContent = s.nom;
+      continue;
+    }
+    if (s.dedans) continue;      // portes, remparts et autres secteurs intérieurs ont leurs propres repères
     const m = carte.marque(carte.gEtiquettes, s.centre[0], s.centre[1], (k) => k < 1.1 && (s.rayon > 500 || k >= 0.11));      // vue de loin, seuls les grands espaces sont nommés
     m.el.setAttribute('class', 'nom-secteur' + (s.eau ? ' eau' : ''));
     svg('text', {}, m.el).textContent = s.nom.replace(/^(Le |La |Les |L')/, '').toUpperCase();
@@ -181,6 +214,15 @@ async function demarrer() {
     m.el.setAttribute('class', 'repere porte');
     svg('rect', { x: -5, y: -5, width: 10, height: 10, transform: 'rotate(45)' }, m.el);
     svg('text', { x: 9, y: 4 }, m.el).textContent = r.nom.replace(/^La /, '');
+  }
+  for (const r of dReperes.reperes) {
+    if (r.genre === 'porte' || !Number.isFinite(r.x) || !Number.isFinite(r.y)) continue;
+    const seuil = r.importance >= 3 ? 0.16 : r.importance >= 2 ? 0.3 : 0.52;
+    const m = carte.marque(carte.gEtiquettes, r.x, r.y, (k) => k >= seuil);
+    m.el.setAttribute('class', 'repere-lieu');
+    const nom = r.nom.replace(/^(Le |La |Les |L')/, '');
+    svg('text', { x: 7, y: -6 }, m.el).textContent = nom;
+    svg('title', {}, m.el).textContent = r.nom;
   }
 
   // Les tours nommées du mur de la ville (page/tours-rempart.js) : le défenseur y poste ses troupes, ses scorpions surtout.
@@ -198,10 +240,18 @@ async function demarrer() {
     feuille.replaceSync(await (await fetch('/page/style.css', { cache: 'no-cache' })).text());
     const regles = [...feuille.cssRules].filter((r) => /chateau/.test(r.selectorText || '')).map((r) => r.cssText).join('\n');
     document.head.append(Object.assign(document.createElement('style'), { id: 'style-chateau', textContent: regles }));
-    poserChateau({ carte, svg, d: dChateau });
+    poserChateau({ carte, svg, d: dChateau, classe: 'donjon-rouge' });
     lieuxChateau = (dChateau?.plan?.monde ? dChateau.plan.lieux : []).filter((l) => l.point && l.nom && !l.sans_nom && !l.ailleurs && !l.hors_plan && !['dehors', 'escalier', 'echelle'].includes(l.genre));      // comme PAS_UN_POSTE_DE_DEPART (outils/lieux-chateau.mjs)
     dessinerPions();      // les pions déjà posés au château disent leur lieu
   }).catch((e) => console.warn('Plan du château non dessiné :', e.message));
+
+  // Le Vieux Septuaire a son plan détaillé propre : nef, logis, tour des cloches, enclos et porte.
+  lire('/donnees/septuaire.json').then((plan) => {
+    poserChateau({ carte, svg, d: { plan, lieux: {}, troupes: [] }, bouton: {
+      id: 'bouton-septuaire-preparation', texte: '✶ Vieux Septuaire',
+      titre: 'Zoomer sur les bâtiments réels du Vieux Septuaire', touche: 's',
+    } });
+  }).catch((e) => console.warn('Plan du Vieux Septuaire non dessiné :', e.message));
 
   // Le lieu du plan qu'une unité posée au château tiendra à l'installation (outils/lieux-chateau.mjs, posterALInstallation) :
   // le lieu nommé le plus proche parmi ceux que ce camp connaît ; dans le Donjon Rouge toujours, et pour le défenseur
@@ -338,12 +388,15 @@ async function demarrer() {
   };
   function dessinerCatalogue() {
     const reste = d.budget - cout();
-    $('cartes').hidden = onglet === 'atouts'; $('onglet-atouts').hidden = onglet !== 'atouts';
+    $('cartes').hidden = ['atouts', 'commandants'].includes(onglet);
+    $('onglet-atouts').hidden = onglet !== 'atouts'; $('onglet-commandants').hidden = onglet !== 'commandants';
     if (onglet === 'atouts' && !$('onglet-atouts').childElementCount) $('onglet-atouts').innerHTML = '<p class="vide">Les atouts — otages, porte fêlée, espions… — viendront plus tard. Rien à acheter ici pour le moment.</p>';
     $('onglets').innerHTML = d.familles.map((f) => {
       const n = unites.filter((u) => E(u)?.famille === f.id).length;
       return `<button type="button" role="tab" aria-selected="${f.id === onglet}" data-onglet="${f.id}">${esc(f.nom)}${n ? `<span class="n">${n}</span>` : ''}</button>`;
-    }).join('');
+    }).join('') + `<button type="button" role="tab" aria-selected="${onglet === 'commandants'}" data-onglet="commandants">Colonnes</button>`;
+    if (onglet === 'commandants') window.dispatchEvent(new CustomEvent('selection-commandants-actif'));
+    if (onglet === 'atouts' || onglet === 'commandants') return;
     const liste = d.catalogue.filter((e) => e.famille === onglet);
     if (!liste.length) {
       $('cartes').innerHTML = `<p class="vide">${onglet === 'atouts' ? 'Les atouts — otages, porte fêlée, espions… — viendront plus tard. Rien à acheter ici pour le moment.' : 'Rien dans cette famille pour votre camp.'}</p>`;
@@ -368,7 +421,7 @@ async function demarrer() {
       </article>`;
     }).join('');
   }
-  $('onglets').addEventListener('click', (ev) => { const b = ev.target.closest('[data-onglet]'); if (b) { onglet = b.dataset.onglet; dessinerCatalogue(); $('cartes').scrollTop = 0; } });
+  $('onglets').addEventListener('click', (ev) => { const b = ev.target.closest('[data-onglet]'); if (b) { onglet = b.dataset.onglet; dessinerCatalogue(); $('cartes').scrollTop = 0; $('onglet-commandants').scrollTop = 0; } });
   $('cartes').addEventListener('click', (ev) => {
     const carteType = ev.target.closest('.carte-type'); if (!carteType) return;
     const e = entrees.get(carteType.dataset.ref);

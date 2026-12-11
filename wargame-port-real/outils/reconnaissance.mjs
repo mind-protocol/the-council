@@ -208,7 +208,7 @@ export function creerReconnaissance({ racine, lirePartie, selection, estHumain =
     let r;
     try { r = selection.enregistrer(camp, siege, selection.contexte(camp), unites); } catch (e) { r = [500, { erreur: e.message }]; }
     if (r[0] !== 200) { ecrire(rel, avant); return r; }
-    ecrire(rel, { ...lireOuNul(rel), ...Object.fromEntries(Object.entries(avant).filter(([k]) => ['par_ia', 'plan_ia', 'par_secours', 'raison_du_secours'].includes(k))), scellee, scellee_le, scellee_par, ...marques });
+    ecrire(rel, { ...lireOuNul(rel), ...Object.fromEntries(Object.entries(avant).filter(([k]) => ['par_ia', 'plan_ia', 'calendrier_ia', 'par_secours', 'raison_du_secours'].includes(k))), scellee, scellee_le, scellee_par, ...marques });
     return r;
   }
 

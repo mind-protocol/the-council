@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { avancer } from './horloge.mjs';
 import { lireMoment } from './horloge-rencontres.mjs';
-import { courrierDuTour, sortDeLOrdre } from './cavaliers.mjs';
+import { courrierDuTour, sortDeLOrdre, dragonsEnVol } from './cavaliers.mjs';
 import { lecturesDe, lire as lireOrdre } from './lecture-ordres.mjs';
 import { lirePlan, enceintesCloses, recentrerOrdres } from './lieux-chateau.mjs';
 import { consignesDuTour, seRemettre } from './consignes.mjs';
@@ -24,7 +24,7 @@ const ICI = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const lireJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
 const deux = (n) => String(n).padStart(2, '0');
 const idsDe = (o) => [o.unite?.id, ...((o.bataille?.membres) || []).map((m) => m.id)].filter(Boolean);
-const NOM_TYPE = { declenchement: 'est-ce le moment ?', interpretation: 'ordre en phrases', personne: 'personne', navire: 'navire', porte: 'porte', bizarre: 'cas imprévu', combat: 'combat', tir: 'tir', dragon: 'dragon', atout: 'atout' };
+const NOM_TYPE = { declenchement: 'est-ce le moment ?', interpretation: 'ordre en phrases', personne: 'personne', navire: 'navire', porte: 'porte', bizarre: 'cas imprévu', combat: 'combat', tir: 'tir', dragon: 'dragon', 'reconnaissance-dragon': 'route de reconnaissance du dragon', atout: 'atout' };
 
 function feuilles(racine, partie, tour) {
   const res = [];
@@ -102,7 +102,7 @@ export function preparerTour(racine, tour = null, { ecrire = false } = {}) {    
 export function chronologie(racine, tour = null) {
   const P = preparerTour(racine, tour), { ech, verite, carte, types, horizon, moment, heures, cav } = P;
   tour = P.tour;
-  const r = avancer({ verite, carte, types, ordres: P.ordres, horizon, moment, tour });
+  const r = avancer({ verite, carte, types, ordres: P.ordres, horizon, moment, tour, volsTraces: [...dragonsEnVol(tour, racine)] });
 
   const nom = (id) => verite.pions.find((p) => p.id === id)?.nom || id, sec = (id) => carte.secteurs.find((s) => s.id === id)?.nom || id;
   const hm = (m) => (heures > 1 ? `${Math.floor(m / 60)} h ${deux(m % 60)}` : `minute ${m}`);

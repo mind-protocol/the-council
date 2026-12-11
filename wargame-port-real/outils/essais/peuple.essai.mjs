@@ -163,6 +163,21 @@ essai('l\'émeute retombe au combat : la foule en déroute est dispersée à l\'
   assert.equal(v.secteurs.q2.colere, 5); assert.equal(fouleDe(v, 'q2').etat, 'hors jeu');
 });
 
+essai('l\'émeute s\'épuise : à l\'aube, une foule qui ne s\'est pas battue depuis l\'aube précédente rentre chez elle, colère à 5 ; une foule qui s\'est battue tient', () => {
+  const v = monde([troupe('g', 'verts', 'q2'), troupe('h', 'verts', 'q3')], { q2: { colere: 6, contre: 'verts' }, q3: { colere: 6, contre: 'verts' } });
+  const r1 = emeutes(v, { aube: true, tour: 10, jour: 2, secteur, voisins, types, RP });
+  assert.deepEqual(r1.nees.sort(), ['foule-q2', 'foule-q3']); assert.deepEqual(r1.retombees, []);      // née à l'aube : pas épuisée le jour même
+  fouleDe(v, 'q3').combat_au_tour = 14;      // celle des forges s'est battue dans la journée (horloge)
+  const r2 = emeutes(v, { aube: true, tour: 18, jour: 3, secteur, voisins, types, RP });
+  assert.deepEqual(r2.retombees, [{ id: 'foule-q2', comment: 'épuisée' }]); assert.deepEqual(r2.nees, []);
+  assert.equal(v.secteurs.q2.colere, 5); assert.equal(fouleDe(v, 'q2').etat, 'hors jeu'); assert.equal(fouleDe(v, 'q3').etat, 'en ordre');
+  const r3 = emeutes(v, { aube: true, tour: 26, jour: 4, secteur, voisins, types, RP });      // pas un combat depuis le tour 18
+  assert.deepEqual(r3.retombees, [{ id: 'foule-q3', comment: 'épuisée' }]);
+  const w = monde([troupe('g', 'verts', 'q2')], { q2: { colere: 6, contre: 'verts' } });      // hors de l'aube (l'arbitre, à la main) : rien ne s'épuise
+  emeutes(w, { tour: 1, secteur, voisins, types, RP });
+  assert.deepEqual(emeutes(w, { tour: 9, secteur, voisins, types, RP }).retombees, []);
+});
+
 essai('une foule posée à la main par l\'arbitre, ou une émeute déjà marquée levée, empêche le moteur d\'en lever une autre', () => {
   const v = monde([troupe('g', 'verts', 'q2'), { id: 'foule-a-la-main', nom: 'Foule', camp: 'peuple', type: 'milice-urbaine', effectif: 500, secteur: 'q2', etat: 'en ordre', posture: 'attroupée' }], { q2: { colere: 6, contre: 'verts' } });
   assert.deepEqual(emeutes(v, { tour: 1, secteur, voisins, types, RP }).nees, []);

@@ -1,0 +1,533 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 6,
+  "phase": "assaut",
+  "moment": "Deuxième jour, quatrième heure du jour — une heure",
+  "joueur": "capitaines_verts",
+  "joueur_nom": "Les capitaines des Verts",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T23:34:55.830Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "gad-arbaletriers",
+        "nom": "Arbalétriers (3)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3363,
+          "y": 625,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 25,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La porte de la Gadoue"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3375,
+        "y": 630,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 20,
+          "distance_texte": "20 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto : la porte a fait brèche. On gagne des heures au roi, on ne meurt pas sur le mur. Tenir la brèche tant que personne ne descend du mur derrière nous, puis se replier en ordre sur la barricade du coin des Fours.",
+      "condition": "",
+      "suite": null,
+      "arret": "Aucune sortie vers le port. Si l'ennemi de l'ouest part vers la porte du Roi, ne pas le suivre. Si les hommes d'armes sont rompus, les arbalétriers se replient avec eux sur le coin des Fours, pas seuls.",
+      "roles": "Hommes d'armes (1), res-hommes-1 : bouchent la brèche de la porte de la Gadoue, de l'intérieur, en rangs serrés, et rejettent tout ce qui y passe. Si l'ennemi ne pousse pas, ils obstruent la brèche derrière avec charrettes, poutres et décombres. Arbalétriers (3) : sur la tour de la porte, tirent à plomb dans la brèche, sur ceux qui s'y engagent, puis sur ceux qui descendent du mur. Ils guettent le chemin de ronde à l'ouest, d'où viennent sept cents hommes d'armes.",
+      "bataille": {
+        "id": "otto-la-garde-de-la-gadoue-muree",
+        "nom": "La garde de la Gadoue murée",
+        "chef": "le capitaine des Arbalétriers",
+        "membres": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (3)"
+          },
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (5)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 25
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "gad-scorpions",
+        "nom": "Batterie de scorpions (5)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3330,
+          "y": 730,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La place des Entrepôts",
+            "id": "place-entrepots",
+            "distance_m": 47,
+            "distance_texte": "50 m",
+            "direction": "au nord"
+          },
+          "texte": "La porte de la Gadoue — 50 m au nord de : La place des Entrepôts"
+        }
+      },
+      "verbe": {
+        "id": "deplacer-engins",
+        "libelle": "Déplacer les engins",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3302,
+        "y": 949,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le coin des Fours",
+          "id": "coin-fours",
+          "distance_m": 1,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le marché aux poissons — Le coin des Fours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise sur l'ordre reçu : la porte a fait brèche et la tour sera prise dans l'heure. Je ne monte pas la batterie sur une tour perdue. Elle va en batterie derrière la barricade du coin des Fours, où la bataille se repliera, et y garde le ciel.",
+      "condition": "Au coin des Fours : tirer d'abord sur tout dragon à portée, sinon sur les colonnes qui débouchent de la brèche vers la barricade. Si le coin des Fours tombe, reculer avec la bataille vers les Rues de la poterne. Si les engins ne peuvent pas être sauvés, les mettre hors d'usage : aucun engin en état ne doit rester à l'ennemi.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 25
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "fer-piques",
+        "nom": "Piquiers (1)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4450,
+          "y": 1992,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 10,
+            "distance_texte": "10 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4440,
+        "y": 1992,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de mon père la Main reçu au tour 1. Il tient toujours, car rien de ce qu'il supposait n'a changé. Les Piquiers tiennent la porte de Fer et sa herse, sur le rempart même, et la gardent close. Ils guettent la flotte, qui se tient toujours devant le port sans débarquer.",
+      "condition": "Si des chalands débarquent ou si une colonne vient sur la porte, les piquiers restent à la porte, piques basses. Si un dragon frappe, ils se couvrent derrière le parapet sans quitter le mur. Si l'on vient parler d'ouvrir la porte contre de l'or, ils saisissent l'homme et l'envoient à ser Otto.",
+      "suite": null,
+      "arret": "La porte ne s'ouvre à personne sans ordre de la main de ser Otto. Aucune sortie.",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "dra-macons",
+        "nom": "Maçons et charpentiers (3)",
+        "type": "macons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3259,
+          "y": 3012,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-royal",
+            "nom": "Le faubourg royal"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 115,
+            "distance_texte": "100 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le faubourg royal — 100 m à l'est de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "renforcer",
+        "libelle": "Renforcer un poste",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise sur l'ordre de Ser Otto. Trois ordres n'ont pas fait descendre les maçons du mur ; il serait plus sage de les employer là où ils sont. Ils passent à la porte des Dragons même, pour l'étayer et la renforcer avant que les hommes d'armes ennemis, qu'on voit se préparer à l'escalade, n'arrivent. Ils répareront ensuite la porte si on la bat.",
+      "condition": "Ils restent à l'abri du rempart et de la porte, sans combattre. Si des échelles se dressent près d'eux, ils s'écartent derrière les piquiers. Si la porte cède, ils se retirent vers le Dragon-Tombé (3084,2916), et ils y barricadent la rue s'ils en ont le temps.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "dj-jures-2",
+        "nom": "Garde jurée (2)",
+        "type": "garde-juree",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3440,
+          "y": 630,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La porte de la Gadoue",
+            "distance_m": 59,
+            "distance_texte": "60 m",
+            "direction": "à l'est"
+          },
+          "texte": "La porte de la Gadoue — 60 m à l'est de : La porte de la Gadoue"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3440,
+        "y": 630,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 59,
+          "distance_texte": "60 m",
+          "direction": "à l'est"
+        },
+        "texte": "La porte de la Gadoue — 60 m à l'est de : La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto du tour 5 : la Garde jurée (2) tient le mur de la Gadoue à l'est de la porte murée, contre les échelles. Les échelles ont changé de place : 700 marins et 250 jurés ennemis escaladent maintenant plus à l'est, et les 700 hommes d'armes sont passés à l'ouest, sur la rive de la Néra. Elle reste à hauteur de la porte sapée, qui est le coup principal. Si l'ennemi prend pied sur le parapet à l'est, à sa portée, elle va l'en rejeter, puis revient au-dessus de la porte.",
+      "condition": "Si la sape fait brèche, elle tient l'escalier du mur, sans descendre vers le port. Si le château est assailli ou qu'un ennemi sort du boyau, elle rentre aussitôt au Second bout de parapet. Au passage d'un dragon, à couvert sous la pierre. Jamais hors des murs, jamais dans les rues du port.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "res-hommes-2",
+        "nom": "Hommes d'armes (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 2700,
+          "y": 2310,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "quartiers-nord",
+            "nom": "Les quartiers du nord"
+          },
+          "repere": {
+            "nom": "La place du Puits-des-Dragons",
+            "id": "puits-dragons",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Les quartiers du nord — La place du Puits-des-Dragons"
+        }
+      },
+      "verbe": {
+        "id": "renforcer",
+        "libelle": "Renforcer un poste",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3302,
+        "y": 949,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le coin des Fours",
+          "id": "coin-fours",
+          "distance_m": 1,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le marché aux poissons — Le coin des Fours"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre d'Otto du t6 : les hommes d'armes (2) quittent le Puits-des-Dragons pour la barricade que les maçons dressent au coin des Fours. Ils ferment la route de la brèche et du marché aux poissons vers le Donjon Rouge, où sont le roi et l'or.",
+      "condition": "Si, avant leur départ, la porte des Dragons est battue au bélier ou escaladée, ils restent et tiennent la barricade du Dragon-Tombé. Au coin des Fours : tenir. S'ils sont débordés, se replier en ordre sur les Rues de la poterne (3305,1229), sous les murs du château, jamais vers les ruelles de l'ouest. Sous un dragon, dans les maisons.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 18
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "res-hommes-1",
+        "nom": "Hommes d'armes (1)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3302,
+          "y": 949,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le coin des Fours",
+            "id": "coin-fours",
+            "distance_m": 1,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le marché aux poissons — Le coin des Fours"
+        }
+      },
+      "verbe": {
+        "id": "barricader",
+        "libelle": "Barricader une rue",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3339,
+        "y": 684,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La place des Entrepôts",
+          "id": "place-entrepots",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La place des Entrepôts"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'applique l'ordre d'Otto du t3 pour une brèche à la Gadoue : contre-attaquer dans la brèche, puis barricader. Je ne sors pas du mur pour me jeter sur 1 100 hommes : je barre la rue à la place des Entrepôts, juste derrière la brèche. Les hommes d'armes du capitaine de renom y font payer chaque pas et rejettent la tête de l'ennemi à chaque fois qu'elle débouche, le temps que la barricade du coin des Fours soit dressée et tenue.",
+      "condition": "Si la tête ennemie débouche de la brèche en désordre ou peu nombreuse, la contre-attaquer, puis revenir derrière la barricade, sans poursuivre au-delà de la brèche ni descendre vers le port. Si nous sommes débordés, ou pris de flanc par ceux qui descendent du mur du fleuve à l'ouest, se replier en ordre sur le coin des Fours (3302,949), avec les hommes d'armes (2), puis sur les Rues de la poterne. Jamais vers les ruelles de l'ouest. Sous un dragon, dans les maisons.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 18
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "res-garde",
+        "nom": "Garde de maison (2)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1350,
+          "y": 1700,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-chevaux",
+            "nom": "Le marché aux chevaux"
+          },
+          "repere": {
+            "nom": "Le marché aux chevaux",
+            "distance_m": 144,
+            "distance_texte": "150 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le marché aux chevaux — 150 m au sud-ouest de : Le marché aux chevaux"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "Placer une réserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1920,
+        "y": 740,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-roi",
+          "nom": "La porte du Roi"
+        },
+        "repere": {
+          "nom": "Le carrefour des Cruches",
+          "id": "carrefour-cruches",
+          "distance_m": 25,
+          "distance_texte": "30 m",
+          "direction": null
+        },
+        "texte": "La porte du Roi — Le carrefour des Cruches"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre d'Otto du t6 : la garde de maison va derrière la porte du Roi, côté ville. Elle tient la rue et les escaliers du mur pour que l'ennemi monté sur le mur du fleuve ne prenne pas la porte à revers ni ne l'ouvre aux siens.",
+      "condition": "Si l'ennemi descend du mur du fleuve dans la ville entre la Gadoue et la porte du Roi, ou vient sur la porte par le chemin de ronde : le tenir dans la rue derrière la porte, au pied des escaliers, sans le poursuivre. Ne pas ouvrir la porte, ne pas sortir des murs. Sous un dragon, dans les maisons.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 18
+    }
+  ]
+}

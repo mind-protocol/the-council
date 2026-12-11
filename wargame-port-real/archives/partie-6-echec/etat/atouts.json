@@ -1,0 +1,261 @@
+{
+  "_lisez_moi": "ARBITRE SEUL. Le registre des atouts de la partie : qui possède quoi, sur quelle cible, servi ou non. Écrit par outils/atouts.mjs, tenu ensuite par l'arbitre (node outils/atouts.mjs servir | eteindre | reveler). `secret` ne sort jamais de ce fichier. Ce qu'un camp en voit : outils/atouts-vue.mjs. etat : actif | servi. `secret.dejoue` : l'atout a échoué à la mise en place et son camp l'ignore.",
+  "roles": {
+    "attaquant": "noirs",
+    "defenseur": "verts"
+  },
+  "premier_tour": 1,
+  "comptes": {
+    "noirs": {
+      "role": "attaquant",
+      "budget": 297,
+      "plafond": 30,
+      "atouts": 29,
+      "handicaps": 0,
+      "points_rendus": 0,
+      "reste_pour_l_armee": 268
+    },
+    "verts": {
+      "role": "defenseur",
+      "budget": 297,
+      "plafond": 30,
+      "atouts": 18,
+      "handicaps": 1,
+      "points_rendus": 12,
+      "reste_pour_l_armee": 291
+    }
+  },
+  "atouts": [
+    {
+      "id": "verts-porte-muree",
+      "atout": "porte-muree",
+      "nom": "Porte murée",
+      "famille": "preparatifs",
+      "camp": "verts",
+      "role": "defenseur",
+      "prix": 7,
+      "quantite": 1,
+      "etat": "actif",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {
+        "porte": "La porte de la Gadoue"
+      },
+      "cibles": [
+        {
+          "genre": "porte",
+          "id": "La porte de la Gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3384,
+          "y": 612,
+          "servi": false,
+          "revele": true
+        }
+      ],
+      "connu": "jeu",
+      "revele": true,
+      "revele_au_tour": 2,
+      "regle": "Cette porte commence à 16 points et porte `muree: true`. Elle ne s'ouvre plus : ni sortie du défenseur, ni réseau, ni porte achetée. On ne la passe qu'en la détruisant. L'attaquant le voit dès qu'une de ses troupes ou un de ses éclaireurs est à vue de la porte.",
+      "marque": {
+        "icone": "porte-muree",
+        "cible": "porte",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {}
+    },
+    {
+      "id": "verts-contre-espionnage",
+      "atout": "contre-espionnage",
+      "nom": "Contre-espionnage",
+      "famille": "preparatifs",
+      "camp": "verts",
+      "role": "defenseur",
+      "prix": 7,
+      "quantite": 1,
+      "etat": "actif",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {},
+      "cibles": [],
+      "connu": "jamais",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "Tout jet du réseau adverse où il risque d'être découvert se fait à −2. À la mise en place, outils/atouts.mjs a jeté 1d6 en secret : sur 5 ou 6, une des intelligences achetées par l'adversaire, tirée au sort, a échoué. Son effet de départ n'a pas été appliqué et le registre la porte « déjouée » ; l'adversaire la croit en place et ne l'apprend qu'en s'en servant.",
+      "marque": {
+        "icone": "contre-espionnage",
+        "cible": "camp",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {
+        "des": {
+          "dejouer": {
+            "formule": "1d6",
+            "des": [
+              1
+            ],
+            "total": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "verts-cloches-d-alarme",
+      "atout": "cloches-d-alarme",
+      "nom": "Cloches d'alarme",
+      "famille": "preparatifs",
+      "camp": "verts",
+      "role": "defenseur",
+      "prix": 4,
+      "quantite": 1,
+      "etat": "actif",
+      "usages_restants": 1,
+      "duree": {
+        "usages": 1
+      },
+      "choix": {},
+      "cibles": [],
+      "connu": "jeu",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "Au premier assaut donné de nuit contre un rempart, une porte ou un quai, l'attaquant n'a aucun bonus de surprise (pas de +2 au combat, pas de −2 aux batteries surprises) et l'alarme du château est donnée aussitôt. Servi après ce premier assaut de nuit.",
+      "marque": {
+        "icone": "cloches-d-alarme",
+        "cible": "camp",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {}
+    },
+    {
+      "id": "noirs-porte-felee",
+      "atout": "porte-felee",
+      "nom": "Porte fêlée",
+      "famille": "intelligences",
+      "camp": "noirs",
+      "role": "attaquant",
+      "prix": 10,
+      "quantite": 1,
+      "etat": "servi",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {
+        "porte": "La porte de la Gadoue"
+      },
+      "cibles": [
+        {
+          "genre": "porte",
+          "id": "La porte de la Gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3384,
+          "y": 612,
+          "servi": false,
+          "revele": true
+        }
+      ],
+      "connu": "jeu",
+      "revele": true,
+      "revele_au_tour": 5,
+      "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+      "marque": {
+        "icone": "porte-felee",
+        "cible": "porte",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {},
+      "servi_au_tour": 5
+    },
+    {
+      "id": "noirs-poterne-oubliee",
+      "atout": "poterne-oubliee",
+      "nom": "Poterne oubliée",
+      "famille": "intelligences",
+      "camp": "noirs",
+      "role": "attaquant",
+      "prix": 12,
+      "quantite": 1,
+      "etat": "servi",
+      "usages_restants": null,
+      "duree": {
+        "permanent": true
+      },
+      "choix": {
+        "passage": "boyau"
+      },
+      "cibles": [
+        {
+          "genre": "lieu",
+          "sorte": "chateau",
+          "id": "boyau",
+          "nom": "Le boyau",
+          "x": 3358,
+          "y": 1137,
+          "servi": false,
+          "revele": true
+        }
+      ],
+      "connu": "jeu",
+      "revele": true,
+      "revele_au_tour": 2,
+      "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+      "marque": {
+        "icone": "poterne-oubliee",
+        "cible": "lieu",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {
+        "tire_au_sort": [
+          "passage"
+        ]
+      },
+      "servi_au_tour": 2
+    },
+    {
+      "id": "noirs-brume-sur-la-baie",
+      "atout": "brume-sur-la-baie",
+      "nom": "Brume sur la baie",
+      "famille": "ciel",
+      "camp": "noirs",
+      "role": "attaquant",
+      "prix": 7,
+      "quantite": 1,
+      "etat": "servi",
+      "usages_restants": null,
+      "duree": {
+        "tours": [
+          1,
+          2
+        ]
+      },
+      "choix": {},
+      "cibles": [],
+      "connu": "jamais",
+      "revele": false,
+      "revele_au_tour": null,
+      "regle": "Aux tours 1 et 2, les navires ne se voient qu'à 250 m (au lieu de 3 000), et toute batterie de scorpions tire à −2 sur une cible au-dessus de l'eau ou des quais. La brume gêne aussi les nefs : un tir d'appui depuis une escadre se fait à −2.",
+      "marque": {
+        "icone": "brume-sur-la-baie",
+        "cible": "camp",
+        "vue_par": [
+          "acheteur"
+        ]
+      },
+      "secret": {},
+      "servi_au_tour": 2
+    }
+  ]
+}

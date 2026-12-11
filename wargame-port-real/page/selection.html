@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La prise de Port-Réal — composer et placer son armée</title>
+<link rel="stylesheet" href="/page/style.css">
 <link rel="stylesheet" href="/page/selection.css">
 <link rel="stylesheet" href="/page/selection-conseil.css">
 <link rel="stylesheet" href="/page/selection-reco.css">
@@ -51,10 +52,12 @@
 
   <!-- Le catalogue du camp : on y prend, on y ramène pour revendre -->
   <aside id="catalogue" aria-label="Catalogue">
+    <button type="button" id="catalogue-plier" aria-expanded="true" aria-label="Replier le catalogue" title="Replier ou déplier le catalogue"><span aria-hidden="true">‹</span></button>
     <nav id="onglets" role="tablist" aria-label="Familles"></nav>
     <div id="cartes" role="tabpanel"></div>
     <!-- L'onglet Atouts : page/selection-atouts.js s'y monte (window.__selection.atouts) -->
     <div id="onglet-atouts" role="tabpanel" hidden></div>
+    <div id="onglet-commandants" role="tabpanel" hidden></div>
     <div id="depot-vente" aria-hidden="true"><strong>Revendre</strong><span id="depot-vente-prix"></span></div>
   </aside>
 
@@ -66,7 +69,6 @@
       <button type="button" id="tout-voir" title="Toute la carte de jeu">Toute la carte</button>
       <button type="button" id="voir-ville" title="Cadrer sur la ville">La ville</button>
     </div>
-    <div id="legende-zone"></div>
     <div id="pose-armee" hidden><span id="pose-armee-texte"></span><button type="button" id="pose-annuler">Annuler (Échap)</button></div>
     <div id="refus" role="status" aria-live="assertive" hidden></div>
     <!-- Le conseil de guerre : la conversation avec le chef des armées (page/selection-conseil.js) -->
@@ -74,17 +76,17 @@
   </section>
 
   <!-- Ce qu'on a acheté -->
-  <aside id="armee" aria-label="L'armée choisie">
+  <aside id="armee" aria-label="Plan et calendrier de campagne">
     <div class="tete-armee">
-      <h2>L'armée <small id="compte-armee"></small></h2>
-      <a id="lien-batailles" href="/page/batailles.html" onclick="this.href='/page/batailles.html'+location.search" title="Ranger vos troupes en batailles : quelles troupes sous quel chef">Batailles</a>
-      <a id="lien-commandants" href="/page/commandants.html" onclick="this.href='/page/commandants.html'+location.search" title="Choisir le personnage qui commande chaque bataille">Commandants</a>
-      <button type="button" id="tout-revendre" title="Revendre tout ce qui peut l'être">Tout revendre</button>
+      <h2>Plan et calendrier</h2>
+      <small id="compte-armee" hidden></small>
+      <button type="button" id="tout-revendre" title="Revendre tout ce qui peut l'être" hidden>Tout revendre</button>
+      <button type="button" id="armee-plier" aria-expanded="true" aria-label="Replier le menu de pose" title="Replier ou déplier le menu de pose"><span aria-hidden="true">›</span></button>
     </div>
     <!-- La reconnaissance : prises, rapport, redéploiement (page/selection-reco.js) -->
     <section id="reco" aria-label="Reconnaissance" hidden></section>
-    <ol id="liste-armee"></ol>
-    <p class="aide">Glissez un pion sur la carte pour l'acheter, reglissez-le pour le déplacer, ramenez-le au catalogue pour le revendre. Une troupe se pose aussi sur une nef, dans la limite de ses places.</p>
+    <ol id="liste-armee" hidden aria-hidden="true"></ol>
+    <p class="aide" hidden>Glissez un pion sur la carte pour l'acheter, reglissez-le pour le déplacer, ramenez-le au catalogue pour le revendre. Une troupe se pose aussi sur une nef, dans la limite de ses places.</p>
   </aside>
 </main>
 

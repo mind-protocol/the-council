@@ -19,8 +19,7 @@ import { creerDeclencheurPage } from './declencheur.js';
 import { creerBatailleRoyaume } from './bataille-royaume.js';
 import { creerMaisonsRoyaume } from './maisons-royaume.js';
 import { creerFilmPage } from './film.js';
-import { creerEstafettesPage } from './estafettes.js';
-import { creerPlisTribune } from './plis-tribune.js';
+import { creerPlisTribune, creerCalendrierSouverain } from './plis-tribune.js';
 import { creerVolsTribune } from './vols-tribune.js';
 import { creerReponsesPage } from './reponses.js';
 
@@ -150,7 +149,7 @@ async function demarrer() {
       const d = await r.json(), avant = JSON.stringify([...cmdNommes].map(([b, p]) => [b, p.id]));
       cmdNommes.clear();
       for (const c of d.camps || []) for (const p of c.personnages || []) if (p.bataille) cmdNommes.set(p.bataille, p);
-      if (avant !== JSON.stringify([...cmdNommes].map(([b, p]) => [b, p.id]))) { try { poserPions(); poserSuite(); } catch { /* la carte n'est pas encore posée : elle lira le registre en se posant */ } }
+      if (avant !== JSON.stringify([...cmdNommes].map(([b, p]) => [b, p.id]))) { try { poserPions(); poserSuite(); msgCmd?.rafraichir?.(); rapCav?.dessiner?.(); } catch { /* la carte n'est pas encore posée : elle lira le registre en se posant */ } }
     } catch { /* sans réseau : les fanions restent */ }
   }
   chargerCommandants(); setInterval(chargerCommandants, 60000);
@@ -196,14 +195,7 @@ async function demarrer() {
   // le chiffre d'effectif est légèrement teinté au camp : rouge pour les Noirs, vert pour les Verts
   racine.setProperty('--chiffre-obs', campAdverse === 'verts' ? '#b9f0c4' : '#ffb9b0');
   racine.setProperty('--vert', couleurAdverse);
-  // les atouts du camp, dans le panneau : les siens, et ce qu'il sait de ceux de l'adversaire (etat.atouts, filtré par le serveur)
-  function majBandeauAtouts() {
-    if (arbitre || !etat.atouts || !((etat.atouts.atouts || []).length || (etat.atouts.adverses || []).length)) return;
-    import('./atouts-marques.js').then(async (m) => { window.__iconesAtouts ||= await m.chargerIcones(); m.bandeauAtouts($('atouts'), etat.atouts, window.__iconesAtouts); $('bloc-atouts').hidden = false; }).catch(() => {});
-  }
-  majBandeauAtouts();
-  // les vivres du camp (etat.vivres, servis au souverain seulement) : ce qu'il faut par jour, ce qui le fournit, combien
-  // de jours on tient, et les troupes qui ont faim. Le bloc est créé ici et ne se montre que si le serveur en donne.
+  // Les vivres du camp : l'urgence et les jours de tenue d'abord, puis les sources du ravitaillement.
   function majVivres() {
     const v = arbitre ? null : etat.vivres;
     let bloc = $('bloc-vivres');
@@ -211,27 +203,45 @@ async function demarrer() {
     if (!bloc) {
       bloc = Object.assign(document.createElement('details'), { id: 'bloc-vivres', open: true });
       bloc.innerHTML = '<summary>Vivres</summary><div id="vivres"></div>';
-      $('bloc-atouts').before(bloc);
+      $('bloc-observations').before(bloc);
     }
     const n = (x) => (Number(x) || 0).toLocaleString('fr-FR');
-    const jours = (j, besoin) => (!besoin ? '—' : j == null ? 'sans limite' : j <= 0 ? 'moins d’un jour' : `${j} jour${j > 1 ? 's' : ''}`);
-    const ligne = (titre, valeur, classe = '') => `<div class="ligne-vivres${classe}"><span>${titre}</span><b>${valeur}</b></div>`;
     const faim = Array.isArray(v.affamees) ? v.affamees : [];
-    const court = (j, besoin) => !!besoin && j != null && j <= 1;
+    const groupes = [
+      { nom: 'Dans le Donjon', besoin: Number(v.dans_l_enceinte) || 0, jours: v.jours_dans_l_enceinte },
+      { nom: 'Hors enceinte', besoin: Number(v.hors_de_l_enceinte) || 0, jours: v.jours_hors_de_l_enceinte },
+    ].filter((g) => g.besoin > 0);
+    const limites = groupes.filter((g) => g.jours != null && Number.isFinite(Number(g.jours))).sort((a, b) => Number(a.jours) - Number(b.jours));
+    const plusCourt = limites[0] || null;
+    const classe = faim.length || (plusCourt && Number(plusCourt.jours) <= 1) ? 'critique' : plusCourt && Number(plusCourt.jours) <= 3 ? 'tendu' : 'favorable';
+    const valeurJours = (j) => Number(j) <= 0 ? 'moins d’un jour' : `${n(j)} jour${Number(j) > 1 ? 's' : ''}`;
+    let titre, sousTitre;
+    if (faim.length) {
+      titre = `${faim.length} troupe${faim.length > 1 ? 's ont' : ' a'} faim`;
+      sousTitre = faim.slice(0, 3).map((t) => t.nom || t.id).filter(Boolean).join(' · ') + (faim.length > 3 ? ` · +${faim.length - 3}` : '');
+    } else if (plusCourt) {
+      titre = valeurJours(plusCourt.jours);
+      sousTitre = `Tenue estimée · ${plusCourt.nom.toLowerCase()}`;
+    } else if (Number(v.besoin_par_jour) > 0) {
+      titre = 'Approvisionnement assuré';
+      sousTitre = 'Les quartiers tenus couvrent le besoin quotidien';
+    } else {
+      titre = 'Aucune troupe à nourrir';
+      sousTitre = 'Aucun besoin quotidien recensé';
+    }
     bloc.hidden = false;
-    bloc.querySelector('summary').textContent = faim.length ? `Vivres — ${faim.length} troupe${faim.length > 1 ? 's ont' : ' a'} faim` : 'Vivres';
-    bloc.classList.toggle('alerte', faim.length > 0 || court(v.jours_dans_l_enceinte, v.dans_l_enceinte) || court(v.jours_hors_de_l_enceinte, v.hors_de_l_enceinte));
-    $('vivres').innerHTML = `<p class="note-vivres">${esc(v._ || 'Une ration nourrit un homme un jour.')}</p>`
-      + ligne('Besoin par jour', `${n(v.besoin_par_jour)} rations`)
-      + (v.dans_l_enceinte ? ligne('dont dans l’enceinte', n(v.dans_l_enceinte), ' sous') : '')
-      + (v.hors_de_l_enceinte ? ligne('dont hors de l’enceinte', n(v.hors_de_l_enceinte), ' sous') : '')
-      + ligne(`Quartiers tenus (${n(v.quartiers_tenus)})`, `${n(v.part_gratuite_par_jour)} par jour`)
-      + ligne('Rations des trains', n(v.rations_des_trains))
-      + ligne('Magasins', n(v.magasins))
-      + (v.reserve_du_donjon != null ? ligne('Réserve du donjon', n(v.reserve_du_donjon) + (v.enceinte_coupee ? ' <small>(enceinte coupée)</small>' : '')) : '')
-      + (v.dans_l_enceinte && v.jours_dans_l_enceinte != null ? ligne('Tenue dans l’enceinte, sur la réserve seule', jours(v.jours_dans_l_enceinte, v.dans_l_enceinte), court(v.jours_dans_l_enceinte, v.dans_l_enceinte) ? ' court' : '') : '')
-      + (v.hors_de_l_enceinte ? ligne('Tenue hors de l’enceinte', jours(v.jours_hors_de_l_enceinte, v.hors_de_l_enceinte), court(v.jours_hors_de_l_enceinte, v.hors_de_l_enceinte) ? ' court' : '') : '')
-      + (faim.length ? `<p class="faim-vivres"><b>Ont faim :</b> ${faim.map((t) => `${esc(t.nom || t.id)} <small>(${Number(t.jours) || 1} j)</small>`).join(' · ')}</p>` : '');
+    bloc.classList.toggle('alerte', classe === 'critique');
+    const nomCampVivres = etat.camp === 'noirs' ? 'Noirs' : 'Verts';
+    const resumeSummary = faim.length ? '' : plusCourt ? `${valeurJours(plusCourt.jours)} · ${plusCourt.nom}` : Number(v.besoin_par_jour) > 0 ? 'approvisionnement assuré' : 'aucune troupe à nourrir';
+    bloc.querySelector('summary').innerHTML = `Vivres des ${nomCampVivres}${resumeSummary ? ` <span class="resume-summary-vivres">${esc(resumeSummary)}</span>` : ''}${faim.length ? ` <span class="badge-vivres">${faim.length} affamée${faim.length > 1 ? 's' : ''}</span>` : ''}`;
+    const tenue = groupes.map((g) => `<span class="tenue-vivres"><span>${esc(g.nom)}</span><b>${g.jours == null ? 'couvert' : valeurJours(g.jours)}</b></span>`).join('');
+    const faimHtml = faim.length ? `<div class="faim-vivres"><b>À nourrir</b><span>${faim.map((t) => `${esc(t.nom || t.id)} <small>· ${Number(t.jours) || 1} j</small>`).join(' ; ')}</span></div>` : '';
+    $('vivres').innerHTML = `<div class="resume-vivres ${classe}"><span class="icone-vivres" aria-hidden="true">${classe === 'critique' ? '⚠' : classe === 'tendu' ? '◷' : '✓'}</span><span class="resume-texte"><b>${esc(titre)}</b><small>${esc(sousTitre)}</small></span></div>`
+      + (tenue ? `<div class="tenues-vivres">${tenue}</div>` : '')
+      + `<div class="sources-vivres"><span><small>Besoin / jour</small><b>${n(v.besoin_par_jour)} rations</b></span><span><small>Trains</small><b>${n(v.rations_des_trains)} rations</b></span><span><small>Quartiers · ${n(v.quartiers_tenus)}</small><b>+${n(v.part_gratuite_par_jour)} / j</b></span><span><small>Magasins</small><b>${n(v.magasins)} rations</b></span></div>`
+      + (v.reserve_du_donjon != null ? `<div class="reserve-vivres"><span>Réserve du Donjon</span><b>${n(v.reserve_du_donjon)}${v.enceinte_coupee ? ' · isolée' : ''}</b></div>` : '')
+      + faimHtml
+      + `<p class="note-vivres" title="${esc(v._ || '')}">Une ration nourrit un homme pour une journée.</p>`;
   }
   majVivres();
   // la carte se teinte selon l'heure (style.css : #carte::before) ; de nuit, toute la page passe en sombre (html[data-ciel="nuit"])
@@ -505,7 +515,7 @@ async function demarrer() {
       ? `<rect x="${-T / 2 - 1.5}" y="${-T / 2 - 1.5}" width="${T + 3}" height="${T + 3}" rx="4" fill="none" stroke="${esc(tr.couleur_pire)}" stroke-width="3"/>` : '';
     // les cavaliers du souverain : un cheval et leur nombre, sur le pion avec lequel il se tient
     const cavMain = etat.cavaliers && etat.chef?.pion === f.id
-      ? `<g class="cavaliers-main" transform="translate(${-L - 2},${-L + 4})"><title>${etat.cavaliers.libres} cavalier(s) libre(s) sur ${etat.cavaliers.total} auprès de vous${etat.cavaliers.en_course?.length ? ` ; ${etat.cavaliers.en_course.length} en course` : ''}</title><rect x="-13" y="-10" width="30" height="19" rx="9"/><text x="-4" y="4">🐎</text><text class="n" x="10" y="4">${etat.cavaliers.libres}</text></g>` : '';
+      ? `<g class="cavaliers-main" transform="translate(${-L - 2},${-L + 4})"><title>${etat.cavaliers.libres} cavalier(s) libre(s) sur ${etat.cavaliers.total} auprès de vous${etat.cavaliers.en_course?.length ? ` ; ${etat.cavaliers.en_course.length} en course` : ''}</title><rect x="-13" y="-10" width="30" height="19" rx="9"/><image href="/pions/${etat.camp}/eclaireurs.svg" x="-12" y="-9" width="14" height="17"/><text class="n" x="10" y="4">${etat.cavaliers.libres}</text></g>` : '';
     m.el.innerHTML = HALO + lisere + corpsPion(f, f.categorie) + bord + fanion
       + (f.effectif ? `<g class="effectif" transform="translate(0,${T / 2 - 3})"><rect x="-15" y="-7" width="30" height="13" rx="3"/><text y="3.5">${abrege(f.effectif)}</text></g>` : '')
       + (aBord ? `<g class="a-bord" transform="translate(${-T / 2 + 2},${-T / 2 + 2})"><circle r="8"/><text y="3.5">+${aBord}</text></g>` : '')
@@ -921,7 +931,21 @@ async function demarrer() {
 
   // Les messagers en route, tels que le MJ les a écrits dans la vue du camp : un petit pion sur son trajet.
   const EMOJI_PORTEUR = { cavalier: '🐎', barque: '🛶', dragon: '🐉', coureur: '🏃' };
-  const gMessagersEnRoute = svg('g', {}, carte.gTraces), marquesMessagers = [];
+  const PION_CAVALIER = 'eclaireurs';
+  const imageMessager = (porteur) => porteur === 'cavalier'
+    ? `<rect class="cavalier-fond" x="-14" y="-14" width="28" height="28" rx="6"/><image href="/pions/${etat.camp}/${PION_CAVALIER}.svg" x="-13" y="-13" width="26" height="26"/>`
+    : `<circle r="10"/><text y="4.5">${EMOJI_PORTEUR[porteur] || '✉️'}</text>`;
+  const marquesMessagers = [], messagersParId = new Map();
+  const hLettresMessagers = Object.assign(document.createElement('div'), { className: 'lettres-messagers-camp' });
+  $('zone-carte').append(hLettresMessagers);
+  const lettresFixes = [];
+  const placerLettreMessager = (el, x, y) => {
+    if (!el || x == null || y == null) return;
+    const [sx, sy] = carte.versEcran(x, y), w = el.offsetWidth, h = el.offsetHeight;
+    if (!w || !h) return;
+    const L = carte.L || hLettresMessagers.clientWidth, H = carte.H || hLettresMessagers.clientHeight;
+    el.style.transform = `translate(${Math.max(4, Math.min(sx - w / 2, L - w - 4))}px,${Math.max(42, Math.min(sy - h - 24, H - h - 4))}px)`;
+  };
   // Pendant que l'arbitre résout, les cavaliers en route avancent le long de leur trajet, en temps réel : le tour
   // en cours va de 0 à 1 entre le lancement de l'arbitre et l'heure estimée de son retour (tour_etat.en_cours :
   // `ecoule_s` ou `depuis`, et `estime_s` ; sans durée estimée, pas de mouvement ni de compteur).
@@ -941,47 +965,8 @@ async function demarrer() {
     if (reste > -Math.max(30, estime * 0.1)) return "d'un instant à l'autre";
     return `plus long que prévu (${Math.max(1, Math.round(-reste / 60))} min de plus)`;
   };
-  // Le trajet d'un cavalier, tel que le serveur le donne, est une suite de centres de secteurs : des droites qui coupent les
-  // murs et l'eau. On le refait ici par les voies, du départ à l'arrivée : A* sur le terrain hors les murs, plus court chemin
-  // sur les rues dedans (page/trajets.js, page/terrain-chemin.js). Sans chemin trouvé, ou s'il fait un détour absurde : les droites.
-  const trajetsCavalier = new Map();
-  function parLesVoies(pts) {
-    if (!Array.isArray(pts) || pts.length < 2) return pts;
-    const A = pts[0], B = pts.at(-1), cle = `${Math.round(A[0])},${Math.round(A[1])}>${Math.round(B[0])},${Math.round(B[1])}`;
-    if (trajetsCavalier.has(cle)) return trajetsCavalier.get(cle);
-    let r = pts;
-    try {
-      const t = reseau.tracer({ categorie: 'cavalerie', vitesses: cfg.commandement?.messager?.cavalier }, A, B)?.points;
-      if (Array.isArray(t) && t.length > 1) {
-        const long = (q) => q.reduce((l, x, i) => (i ? l + Math.hypot(x[0] - q[i - 1][0], x[1] - q[i - 1][1]) : 0), 0);
-        if (long(t) <= 2.5 * long(pts) + 300) r = t;
-      }
-    } catch { /* pas de chemin : les droites du serveur */ }
-    if (trajetsCavalier.size > 200) trajetsCavalier.clear();
-    trajetsCavalier.set(cle, r);
-    return r;
-  }
-  const surLeTrajet = (pts, t) => {
-    const longs = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]));
-    let reste = t * longs.reduce((s, l) => s + l, 0);
-    for (let i = 0; i < longs.length; i++) {
-      if (reste <= longs[i] || i === longs.length - 1) { const u = longs[i] ? Math.min(1, reste / longs[i]) : 0; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u]; }
-      reste -= longs[i];
-    }
-    return pts[0];
-  };
-  const coursiers = [];      // { m, pts, p, a, r } : parti au tour p, arrive au tour a, de retour au début du tour r (null : on ne sait pas)
-  function placerCoursiers() {
-    const tau = partie.tour + (avancement()?.f ?? 0);
-    for (const c of coursiers) {
-      const t1 = c.r != null && c.r <= c.a + 1 ? c.a + 0.5 : c.a + 1;      // l'heure où il atteint sa cible
-      const retour = c.r != null && tau > t1;
-      const t = retour ? 1 - (tau - t1) / Math.max(0.01, c.r - t1) : (tau - c.p) / Math.max(0.01, t1 - c.p);
-      const q = surLeTrajet(c.pts, Math.max(0, Math.min(1, t)));
-      if (Math.abs(q[0] - c.m.x) > 0.5 || Math.abs(q[1] - c.m.y) > 0.5) carte.deplacerMarque(c.m, q[0], q[1]);
-      c.m.el.classList.toggle('retour', retour);
-    }
-  }
+  carte.on('vue', () => { for (const c of lettresFixes) placerLettreMessager(c.el, c.x, c.y); });
+  // Les marqueurs des messagers suivent uniquement les coordonnées de l'état serveur.
   // LA BARRE DE L'ARBITRE avance au temps, et se recale sur le réel. Chaque étape de tour_etat.progression a sa part de la
   // durée d'un tour (mesurée sur les tours 11 à 14 : la fin du tour tombe vers 68 % du temps, les comptes rendus vers 88 %,
   // le reste est la clôture). Dans l'étape en cours la barre avance seconde par seconde, à la vitesse que donne la durée
@@ -1034,39 +1019,21 @@ async function demarrer() {
       if (i.textContent !== dit) i.textContent = dit;
     }
   }
-  setInterval(() => { placerCoursiers(); majCompteArbitre(); }, 1000);
+  setInterval(majCompteArbitre, 1000);
   function poserMessagers() {
     for (const m of marquesMessagers) carte.retirerMarque(m);
-    marquesMessagers.length = 0; coursiers.length = 0; gMessagersEnRoute.replaceChildren();
+    marquesMessagers.length = 0; lettresFixes.length = 0; messagersParId.clear(); hLettresMessagers.replaceChildren();
     for (const mg of etat.messagers || []) poserMessager(mg);
-    // un cavalier du souverain qui a remis son ordre et revient : il n'est plus parmi les messagers, on le dessine sur le retour
-    const centre = (id) => secteurs.find((s) => s.id === id)?.centre;
-    for (const co of etat.cavaliers?.en_course || []) {
-      if (!co.id || co.retour_prevu == null || co.arrive_au_tour == null || !Array.isArray(co.trajet) || (etat.messagers || []).some((mg) => mg.id === co.id)) continue;
-      const pts = parLesVoies(co.trajet.map(centre).filter(Boolean));
-      if (pts.length < 2) continue;
-      svg('path', { class: 'trace-messager en-route', d: 'M' + pts.map((q) => q[0] + ' ' + q[1]).join('L') }, gMessagersEnRoute);
-      const m = carte.marque(carte.gDessus, pts.at(-1)[0], pts.at(-1)[1]);
-      marquesMessagers.push(m);
-      m.el.setAttribute('class', 'messager en-route');
-      m.el.setAttribute('data-prise', '1');
-      m.el.innerHTML = `<circle r="10"/><text y="4.5">${EMOJI_PORTEUR.cavalier || '✉️'}</text>`;
-      brancherBulle(m.el, () => `<strong>Cavalier du souverain</strong><span class="type">sur le retour</span>`
-        + (co.ordre ? `<span>A porté : ${esc(co.ordre)}</span>` : '') + `<span class="note">De retour prévu : au tour ${esc(co.retour_prevu)}</span>`);
-      coursiers.push({ m, pts, p: co.parti_au_tour, a: co.arrive_au_tour, r: co.retour_prevu });
-    }
-    placerCoursiers();
   }
   function poserMessager(mg) {
-    if (mg.x == null || mg.y == null || estafettes?.porte(mg.vers)) return;      // celui-là chevauche en direct (page/estafettes.js)
-    const voie = Array.isArray(mg.trajet) && mg.trajet.length > 1 ? parLesVoies(mg.trajet) : null;      // par les rues et les routes, pas à vol d'oiseau
-    if (voie) svg('path', { class: 'trace-messager en-route', d: 'M' + voie.map((q) => q[0] + ' ' + q[1]).join('L') }, gMessagersEnRoute);
+    if (mg.x == null || mg.y == null) return;
+    const voie = Array.isArray(mg.trajet) && mg.trajet.length > 1 ? mg.trajet : null;
     const m = carte.marque(carte.gDessus, mg.x, mg.y);
     marquesMessagers.push(m);
     const etatMg = String(mg.etat || 'en route');
     m.el.setAttribute('class', 'messager en-route' + (/sans nouvelles/i.test(etatMg) ? ' perdu' : /arriv/i.test(etatMg) ? ' arrive' : ''));
     m.el.setAttribute('data-prise', '1');
-    m.el.innerHTML = `<circle r="10"/><text y="4.5">${EMOJI_PORTEUR[mg.porteur] || '✉️'}</text>`;
+    m.el.innerHTML = imageMessager(mg.porteur || 'cavalier');
     const vers = forces.get(mg.vers)?.nom || mg.vers_nom || mg.vers || '';
     brancherBulle(m.el, () => `<strong>${esc(mg.nom || ('Messager ' + (mg.porteur || '')))}</strong><span class="type">${esc(etatMg)}</span>`
       + (vers ? `<span>Vers : ${esc(vers)}</span>` : '') + (mg.ordre ? `<span>Porte : ${esc(mg.ordre)}</span>` : '')
@@ -1076,12 +1043,36 @@ async function demarrer() {
     const co = (etat.cavaliers?.en_course || []).find((c) => c.id && c.id === mg.id);
     const num = (s) => { const r = /tour (\d+)/.exec(typeof s === 'string' ? s : ''); return r ? Number(r[1]) : null; };
     const p = co?.parti_au_tour ?? num(mg.depart), a = co?.arrive_au_tour ?? num(mg.arrivee_prevue);
-    if (Array.isArray(mg.trajet) && mg.trajet.length > 1 && p != null && a != null && !/sans nouvelles/i.test(etatMg))
-      coursiers.push({ m, pts: voie, p, a, r: co?.retour_prevu ?? null });
+    let lettre = null;
+    if (!arbitre && mg.ordre) {
+      lettre = document.createElement('div'); lettre.className = 'lettre-messager-carte';
+      const contenu = String(mg.ordre).replace(/^MESSAGE AU COMMANDANT\s*[—-]\s*/i, '').replace(/\s+—\s+/g, '\n');
+      const colonne = [...batParId.values()].find((b) => b.chef?.pion === mg.vers), teinteColonne = colonne?.teinte || '#1f4a7a';
+      const couleurStatut = /sans nouvelles|perdu/i.test(etatMg) ? '#6b5f55' : /arriv/i.test(etatMg) ? '#2f6b45' : /retour/i.test(etatMg) ? '#8a5a17' : '#1f4a7a';
+      const horaires = [mg.depart ? 'Départ ' + (typeof mg.depart === 'string' ? mg.depart : mg.depart.quand || '') : '', mg.arrivee_prevue ? 'Arrivée ' + mg.arrivee_prevue : '', mg.progression != null ? mg.progression + ' % du trajet' : ''].filter(Boolean).join(' · ');
+      lettre.style.setProperty('--teinte', teinteColonne);
+      lettre.innerHTML = `<span class="entete"><span class="rang">✉ ${esc(colonne?.nom || (vers ? 'Pour ' + vers : 'Lettre portée'))} · ${esc(etatMg)}</span><i class="statut-point" style="background:${couleurStatut}" title="${esc(etatMg)}"></i></span><span class="resume">${vers ? 'Pour ' + esc(vers) + (horaires ? ' · ' : '') : ''}${esc(horaires)}</span><span class="contenu">${esc(contenu)}</span>`;
+      lettre.title = 'Cliquer pour ouvrir ou replier la lettre';
+      lettre.addEventListener('click', (e) => { e.stopPropagation(); ouvrirCourse(mg.id); });
+      hLettresMessagers.append(lettre); placerLettreMessager(lettre, mg.x, mg.y);
+    }
+    if (lettre) lettresFixes.push({ el: lettre, x: mg.x, y: mg.y });
+    messagersParId.set(mg.id, { m, lettre, pts: voie || mg.trajet || [], x: mg.x, y: mg.y });
+    m.el.addEventListener('click', (ev) => { ev.stopPropagation(); ouvrirCourse(mg.id); });
   }
-  // les cavaliers du souverain en direct : l'aller dure le temps des commandants, le retour suit l'arbitre (page/estafettes.js)
-  const PION_CAVALIER = 'eclaireurs';
-  var estafettes = arbitre ? null : creerEstafettesPage({ carte, svg, esc, etat: () => etat, forces, bulle: brancherBulle, image: () => `/pions/${etat.camp}/${PION_CAVALIER}.svg`, change: () => { try { poserSuite(); } catch { /* la suite n'est pas encore posée */ } }, tracer: (A, B) => reseau.tracer({ categorie: 'cavalerie', vitesses: cfg.commandement?.messager?.cavalier }, A, B)?.points });
+  function ouvrirCourse(id) {
+    const c = messagersParId.get(id); if (!c) return false;
+    const pts = c.pts || [];
+    if (pts.length > 1) {
+      const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), marge = Math.max(100, Math.max(...xs) - Math.min(...xs) + Math.max(...ys) - Math.min(...ys)) * 0.12;
+      glisserVers(Math.min(...xs) - marge, Math.min(...ys) - marge, Math.max(...xs) + marge, Math.max(...ys) + marge, true);
+    }
+    const dejaOuverte = c.lettre?.classList.contains('ouverte');
+    for (const x of messagersParId.values()) x.lettre?.classList.remove('ouverte');
+    if (c.lettre && !dejaOuverte) { c.lettre.classList.add('ouverte'); placerLettreMessager(c.lettre, c.x, c.y); }
+    return true;
+  }
+  // Les marqueurs des messagers sont posés exclusivement depuis etat.messagers, calculé côté serveur.
   poserMessagers();
   // Les atouts qui ont une place sur la carte : un sceau à la porte, sur la rue, au lieu ou au coin du pion visé.
   // etat.atouts.marques ne porte que ce que ce camp a le droit de voir (outils/atouts-vue.mjs).
@@ -1095,7 +1086,7 @@ async function demarrer() {
     import('./atouts-marques.js').then(async (m) => {
       window.__iconesAtouts ||= await m.chargerIcones();
       if (pose !== poseAtouts) return;
-      m.poserMarques({ marques: etat.atouts.marques, icones: window.__iconesAtouts,
+      m.poserMarques({ marques: etat.atouts.marques, icones: window.__iconesAtouts, campPoint: etat.chef,
         poser: (x, y) => { const mq = carte.marque(carte.gDessus, x, y); marquesAtouts.push(mq); return mq.el; },
         trait: (x1, y1, x2, y2) => svg('line', { x1, y1, x2, y2 }, gTraitsAtouts),
         pions: new Map([...etat.forces, ...etat.observations].map((p) => [p.pion ?? p.id, p])) });
@@ -1118,10 +1109,10 @@ async function demarrer() {
   // Les commandants de bataille et les cavaliers du souverain : de vrais jetons sur la carte, qui s'écartent comme des
   // pions. Un commandant se tient à côté de la troupe avec laquelle il marche, à la couleur de sa bataille ; les
   // cavaliers libres se tiennent auprès du souverain (ceux qui sont en course sont dessinés sur leur trajet).
-  let marquesSuite = [];
+  let marquesSuite = [], marquesCommandants = new Map();
   function poserSuite() {
     for (const m of marquesSuite) carte.retirerMarque(m);
-    marquesSuite = [];
+    marquesSuite = []; marquesCommandants.clear();
     if (arbitre) return;
     // chaque jeton a sa propre ancre : c'est elle qui le fait entrer dans l'écartement des pions (carte.js), sans quoi il
     // resterait posé sur l'unité
@@ -1141,12 +1132,28 @@ async function demarrer() {
       const m = jeton('cmd-' + b.id, f.x, f.y, 'commandant', cmdNommes.get(b.id) ? `<circle class="tranche" r="11" cy="2"/><circle class="face" r="11"/><image href="${ecuCmd(cmdNommes.get(b.id))}" x="-7.5" y="-9" width="15" height="17.5"/>` : '<circle class="tranche" r="11" cy="2"/><circle class="face" r="11"/><circle class="filet" r="8.2"/><path class="hampe" d="M-2.6 5.6V-5.8"/><path class="toile" d="M-2.6-5.8L5.2-3.1L-2.6-0.4Z"/>',
         () => `<strong>${esc(cmdNommes.get(b.id)?.nom || b.chef?.nom || 'Le commandant')}</strong><span class="type">commande « ${esc(b.nom)} » (${b.membres.length} troupes)</span><span class="note">Il marche avec ${esc(f.nom)}. Cliquer le fanion de cette troupe : un ordre pour toute la bataille.</span>`);
       m.el.style.setProperty('--bat', b.teinte);
+      m.echelle = 0.9;
+      const portrait = m.el.querySelector('image'); if (portrait) { portrait.setAttribute('x', '-9'); portrait.setAttribute('y', '-11'); portrait.setAttribute('width', '18'); portrait.setAttribute('height', '21'); }
+      m.el.dataset.batailleMessages = b.id;
+      m.el.setAttribute('role', 'button'); m.el.setAttribute('tabindex', '0');
+      m.el.setAttribute('aria-label', 'Ouvrir les messages de la colonne ' + b.nom);
+      // Une vraie surface de clic, plus grande que le dessin de l’écu (qui ne remplissait
+      // que quelques pixels SVG et laissait les clics tomber sur la carte).
+      m.el.insertAdjacentHTML('beforeend', '<circle class="touche-messages" r="20" fill="transparent" pointer-events="all"/>');
+      const ouvrirMessages = (e) => {
+        if (!rapCav?.aMessages(b.id)) return;
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        rapCav.toggleMessages(b.id);
+      };
+      m.el.addEventListener('click', ouvrirMessages, true);
+      m.el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') ouvrirMessages(e); });
+      marquesCommandants.set(b.id, m);
     }
     // Les cavaliers libres du souverain : de vrais petits pions, rangés contre lui, à sa gauche (ils suivent son pion, même écarté).
-    // Ceux qui chevauchent en direct (page/estafettes.js) ne sont plus à son côté.
+    // Les cavaliers libres restent auprès du souverain ; les messagers partis sont dessinés depuis l'état du monde.
     const cav = etat.cavaliers, ch = etat.chef;
     if (cav && ch && ch.x != null && limite !== 60) {
-      const n = Math.max(0, Math.min((cav.libres || 0), (cav.total || 0) - (estafettes?.nombre() || 0), 8));
+      const n = Math.max(0, Math.min((cav.libres || 0), (cav.total || 0), 8));
       for (let i = 0; i < n; i++) {
         const m = carte.marque(carte.gPions, ch.x, ch.y);
         if (ch.pion) m.ancre = ch.pion;
@@ -1165,6 +1172,7 @@ async function demarrer() {
 
   // tracés et marques des ordres
   const gMessagers = svg('g', { class: 'messagers-prevus' }, carte.gTraces);
+  const gTrajetsMessagers = svg('g', { class: 'trajets-messagers' }, carte.gTraces);
   const traceElastique = svg('path', { class: 'trace-elastique' }, carte.gTraces);
   const gTracesOrdres = svg('g', {}, carte.gTraces);
   const traceCoursFond = svg('path', { class: 'trace-cours-fond' }, carte.gTraces);
@@ -1205,6 +1213,37 @@ async function demarrer() {
     }
     return d;
   };
+  function dessinerTrajetsMessagers() {
+    gTrajetsMessagers.replaceChildren();
+    const nomQuartier = new Map(secteurs.map((s) => [String(s.nom || '').trim().toLocaleLowerCase('fr'), s]));
+    const dessiner = (points, nom, teinte) => {
+      if (!points || points.length < 2) return;
+      const p = svg('path', { class: 'trace-messager lettre-route', d: chemin(points), style: `--bat:${teinte || '#1f4a7a'}` }, gTrajetsMessagers);
+      svg('title', {}, p).textContent = nom;
+    };
+    const vrais = etat.messagers || [];
+    for (const mg of vrais) {
+      if (mg.porteur !== 'cavalier' || !Array.isArray(mg.trajet) || mg.trajet.length < 2) continue;
+      const b = [...batParId.values()].find((x) => x.chef?.pion === mg.vers);
+      dessiner(mg.trajet, `Trajet réel du cavalier${b ? ` · colonne ${b.nom}` : ''}`, b?.teinte);
+    }
+    const enCourse = new Set(vrais.filter((m) => m.porteur === 'cavalier').map((m) => m.vers));
+    for (const msg of etat.messages_scelles?.messages || []) {
+      if (msg.acheminement?.moyen !== 'cavalier' || !msg.bataille?.id) continue;
+      const b = batParId.get(msg.bataille.id), destination = forces.get(b?.chef?.pion), origine = etat.chef;
+      if (!b || enCourse.has(b.chef?.pion) || !destination || !Number.isFinite(origine?.x) || !Number.isFinite(origine?.y) || !Number.isFinite(destination.x) || !Number.isFinite(destination.y)) continue;
+      const route = String(msg.acheminement.route || ''), m = /^par (.*?),\s*\d+\s*min\b/i.exec(route);
+      let points = [[origine.x, origine.y]];
+      if (m) {
+        const noms = m[1].split(/,\s*/).filter(Boolean), centres = noms.map((n) => nomQuartier.get(n.trim().toLocaleLowerCase('fr'))?.centre);
+        if (centres.some((c) => !Array.isArray(c) || c.length < 2)) continue;
+        points.push(...centres.map((c) => [c[0], c[1]]));
+      } else if (!/\bdirecte\b/i.test(route)) continue;
+      points.push([destination.x, destination.y]);
+      dessiner(points, `Itinéraire prévu du cavalier · colonne ${b.nom} · ${msg.acheminement.minutes ?? '?'} min`, b.teinte);
+    }
+  }
+  dessinerTrajetsMessagers();
   // ---- la formation d'un ordre de bataille (page/formation.js) : quatre boutons sous le verbe, une flèche à tirer depuis
   // le point de l'ordre pour dire vers où la bataille fait face, et un pion fantôme à la place de chaque troupe en ligne.
   const avecFormations = avecBatailles && !km;      // les places sont en mètres : la carte de la ville seulement
@@ -2134,7 +2173,6 @@ async function demarrer() {
       $('redaction').hidden = true;
       $('boutons-rendre').hidden = true;
       const f = verrou;
-      $('compteur').textContent = f ? `${f.ordres.length} ordres rendus` : "siège tenu par l'IA";
       $('etat-feuille').innerHTML = f
         ? `<div class="verrou">Tour fini pour ce siège : feuille rendue le ${new Date(f.rendu_le).toLocaleString('fr-FR')}, verrouillée jusqu'au tour suivant.</div>`
         : "<div class=\"verrou\">Ce siège est tenu par l'IA dans ce mode de partie : vous regardez, vous n'ordonnez pas.</div>";
@@ -2144,12 +2182,8 @@ async function demarrer() {
       return;
     }
     // la feuille se rouvre sans rechargement quand le tour change (changerDeTour) : ce que le verrou avait caché revient
-    $('redaction').hidden = false;
+    $('redaction').hidden = !!msgCmd;
     $('boutons-rendre').hidden = false;
-    $('compteur').textContent = etat.cavaliers
-      ? `${ordres.length} ordres — à la voix dans votre secteur, sinon par cavalier : ${etat.cavaliers.libres} libre${etat.cavaliers.libres > 1 ? 's' : ''} sur ${etat.cavaliers.total}`
-      : limitePhase ? `${ordres.length} / ${limitePhase} ordres` : `${ordres.length} ordres — un par unité, sans plafond`;
-    $('compteur').classList.toggle('plein', ordres.length >= limite);
     elSignaux.hidden = !enPlan;
     const zone = elSignaux.querySelector('textarea');
     if (document.activeElement !== zone && zone.value !== signaux.join('\n')) zone.value = signaux.join('\n');
@@ -2170,25 +2204,23 @@ async function demarrer() {
   }
 
   // La jauge en bas à droite de la carte : le compte des ordres du tour ; pleine, elle devient « Fin du tour »
-  // (un clic l'arme, un second confirme — la même fin de tour que le bouton du panneau).
-  var jaugeArmee = false, minuterieJauge = 0;      // « var » : majFeuille peut tourner avant cette ligne
+  // La jauge pleine rend directement la feuille, comme le bouton du panneau.
   var finAuto = null, libresJauge = 0;             // finAuto : le compte à rebours de la fin de tour lancée d'office
   function majJauge(nLibres) {
     const j = $('jauge-ordres');
     if (nLibres == null) { annulerFinAuto(false); j.hidden = true; return; }
     libresJauge = nLibres;
     const n = ordres.length, plein = limitePhase ? n >= limitePhase : n > 0 && nLibres === 0;
-    if (!plein) { jaugeArmee = false; annulerFinAuto(false); }
+    if (!plein) annulerFinAuto(false);
     if (finAuto) {
       j.hidden = false; j.disabled = false; j.classList.add('plein', 'arme');
       j.textContent = `Fin du tour dans ${finAuto.reste} s · cliquer pour annuler`;
       j.title = 'Le chef des armées a rempli la feuille : elle part toute seule. Un clic ici, Échap ou une retouche de la feuille annule.';
       return;
     }
-    j.hidden = false; j.disabled = !plein;
-    j.classList.toggle('plein', plein); j.classList.toggle('arme', plein && jaugeArmee);
-    j.textContent = !plein ? (limitePhase ? `${n} / ${limitePhase} ordres` : `${n} ordre${n > 1 ? 's' : ''} · ${nLibres} sans ordre`)
-      : jaugeArmee ? `Confirmer : rendre ${n} ordre${n > 1 ? 's' : ''}` : `Fin du tour · ${n}${limitePhase ? ' / ' + limitePhase : ''} ✓`;
+    j.hidden = !plein; j.disabled = !plein;
+    j.classList.toggle('plein', plein); j.classList.remove('arme');
+    j.textContent = 'Fin du tour';
     j.title = plein ? 'Rendre la feuille et finir le tour' : 'Ordres donnés ce tour';
   }
   // Dès que le chef des armées a inscrit lui-même le dernier ordre d'une feuille pleine, le tour se finit d'office
@@ -2203,7 +2235,7 @@ async function demarrer() {
       finAuto.reste--;
       if (finAuto.reste > 0) return majJauge(libresJauge);
       annulerFinAuto(false);
-      $('confirmer-rendre').click();
+      $('rendre').click();
     }, 1000) };
     majJauge(libresJauge);
   }
@@ -2215,14 +2247,8 @@ async function demarrer() {
   document.addEventListener('keydown', (e) => { if (finAuto && (e.key === 'Escape' || /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) annulerFinAuto(); }, true);
   $('jauge-ordres').addEventListener('click', () => {
     if (finAuto) return annulerFinAuto();
-    clearTimeout(minuterieJauge);
-    if (!jaugeArmee) {
-      jaugeArmee = true; majFeuille();
-      minuterieJauge = setTimeout(() => { jaugeArmee = false; majFeuille(); }, 6000);      // sans confirmation, elle se désarme
-      return;
-    }
-    jaugeArmee = false; $('jauge-ordres').blur();
-    $('confirmer-rendre').click();
+    $('jauge-ordres').blur();
+    $('rendre').click();
   });
 
   $('ordres').addEventListener('click', (e) => {
@@ -2252,18 +2278,10 @@ async function demarrer() {
     carte.cadrer(Math.min(...xs) - m, Math.min(...ys) - m, Math.max(...xs) + m, Math.max(...ys) + m, 60);
   }
 
-  // Fin du tour : rend la feuille de ce siège (en deux temps, sans boîte de dialogue du navigateur).
-  const armer = (oui) => { $('rendre').hidden = oui; $('confirmer-rendre').hidden = !oui; $('annuler-rendre').hidden = !oui; };
-  $('rendre').addEventListener('click', () => {
-    const office = validerSansReponse();
-    $('confirmer-rendre').textContent = (ordres.length ? `Confirmer : rendre ${ordres.length} ordre${ordres.length > 1 ? 's' : ''} et finir le tour` : "Confirmer : finir le tour sans donner d'ordre")
-      + (office ? ` (dont ${office} du chef des armées, validé${office > 1 ? 's' : ''} d'office)` : '');
-    armer(true); $('confirmer-rendre').focus();
-  });
-  $('annuler-rendre').addEventListener('click', () => armer(false));
-  $('confirmer-rendre').addEventListener('click', async () => {
+  // Fin du tour : rend directement la feuille.
+  $('rendre').addEventListener('click', async () => {
     validerSansReponse();      // (la jauge et la fin d'office arrivent ici sans passer par « rendre »)
-    $('confirmer-rendre').disabled = true;
+    $('rendre').disabled = true;
     $('message').className = ''; $('message').textContent = 'Envoi…';
     const depart = (o) => { const f = forces.get(o.unite); return f.x == null ? null : { x: f.x, y: f.y }; };
     try {
@@ -2291,8 +2309,7 @@ async function demarrer() {
     } catch (err) {
       $('message').className = 'erreur';
       $('message').textContent = err.message;
-      $('confirmer-rendre').disabled = false;
-      armer(false);
+      $('rendre').disabled = false;
     }
   });
 
@@ -2337,7 +2354,10 @@ async function demarrer() {
   function tracerSuite(o, id, couleur, classe = '', g = gTracesOrdres, liste = null) {
     const s = o.suite?.lieu, de = o.lieu ? [o.lieu.x, o.lieu.y] : posDe(id);
     if (!s || !de || (de[0] === s.x && de[1] === s.y)) return;
-    const t = [de, [s.x, s.y]];
+    const f = forces.get(id);
+    let t = null;
+    if (f) try { t = reseau.tracer(f, de, [s.x, s.y])?.points || null; } catch { /* certains trajets n'ont pas de voie praticable */ }
+    if (!Array.isArray(t) || t.length < 2) t = [de, [s.x, s.y]];
     svg('path', { class: 'trace-ordre suite' + classe, d: chemin(t), style: couleur ? `stroke:${couleur}` : null }, g);
     pointe(t, 'ordre suite' + classe, couleur, liste);
     const m = carte.marque(carte.gDessus, s.x, s.y);
@@ -2562,7 +2582,7 @@ async function demarrer() {
     const tri = [...etat.observations].sort((a, b) => (a.lieu ? 0 : 1) - (b.lieu ? 0 : 1) || (a.age_heures ?? 0) - (b.age_heures ?? 0));
     $('observations').innerHTML = tri.map((o) => `<li data-id="${esc(o.id)}" tabindex="0"><span class="puce obs"></span><div><strong>${esc(o.titre)}</strong><small>${esc(o.estimation)}</small><small><span class="certitude">${esc(o.certitude)}</span> — ${esc(o.source)}, il y a ${esc(o.age)}${o.lieu ? '' : ' — sans lieu connu'}</small></div></li>`).join('');
     $('bloc-observations').querySelector('summary').textContent = `Ce que l'on sait de l'ennemi (${etat.observations.length})`;
-    $('bloc-observations').hidden = arbitre;
+    $('bloc-observations').hidden = true;      // les observations ennemies sont déjà posées et consultables sur la carte
   }
   const surListe = (ul, f) => {
     const agir = (e) => { const li = e.target.closest('li[data-id]'); if (li) f(li.dataset.id); };
@@ -2614,7 +2634,6 @@ async function demarrer() {
     $('redaction').hidden = true;
     $('boutons-rendre').hidden = true;
     $('question').hidden = true;
-    $('compteur').textContent = `tour ${partie.tour}`;
     // refait sur place quand une feuille arrive (voir « surveiller », en fin de fichier)
     var majFeuillesArbitre = () => { $('etat-feuille').innerHTML = Object.entries(etat.sieges).map(([j, info]) => {
       const f = etat.feuilles[j];
@@ -2632,7 +2651,43 @@ async function demarrer() {
   }
 
   // ---------------------------------------------------------------- le fil du MJ
-  let nbMessages = -1;
+  let nbMessages = -1, dernierModeBullesMJ = null;
+  // Sons courts (sans fichier externe) : le premier signale une nouvelle bulle,
+  // le second les lettres du chef déjà parties aux commandants. Le navigateur déverrouille
+  // l'audio au premier geste de l'utilisateur ; les alertes arrivées avant sont gardées.
+  let audioNotif = null, gesteAudioNotif = false, finNotif = 0;
+  const notificationsEnAttente = [];
+  function jouerSequenceNotif(notes) {
+    if (!audioNotif || audioNotif.state !== 'running') return false;
+    const debut = Math.max(audioNotif.currentTime + 0.015, finNotif);
+    finNotif = debut + notes.length * 0.16;
+    notes.forEach((hz, i) => {
+      const t = debut + i * 0.16, osc = audioNotif.createOscillator(), gain = audioNotif.createGain();
+      osc.type = 'sine'; osc.frequency.value = hz;
+      gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(0.12, t + 0.018); gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+      osc.connect(gain); gain.connect(audioNotif.destination); osc.start(t); osc.stop(t + 0.13);
+    });
+    return true;
+  }
+  function armerAudioNotif() {
+    gesteAudioNotif = true;
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      audioNotif ||= new Audio();
+      if (audioNotif.state === 'suspended') audioNotif.resume();
+      if (audioNotif.state === 'running') while (notificationsEnAttente.length) jouerSequenceNotif(notificationsEnAttente.shift());
+      else audioNotif.addEventListener('statechange', () => { if (audioNotif.state === 'running') while (notificationsEnAttente.length) jouerSequenceNotif(notificationsEnAttente.shift()); }, { once: true });
+    } catch { /* audio indisponible : les bulles restent visibles */ }
+  }
+  document.addEventListener('pointerdown', armerAudioNotif, { once: true, capture: true });
+  document.addEventListener('keydown', armerAudioNotif, { once: true, capture: true });
+  function notifierChef({ bulles, lettres }) {
+    for (const notes of [bulles ? [660, 880] : null, lettres ? [880, 1175] : null].filter(Boolean)) {
+      if (gesteAudioNotif && jouerSequenceNotif(notes)) continue;
+      if (notificationsEnAttente.length < 4) notificationsEnAttente.push(notes);
+    }
+  }
   // Le fil a deux interlocuteurs : l'arbitre (le MJ) et le conseiller de guerre du camp. On choisit à qui l'on parle.
   let destinataire = 'conseiller', conseillerOffert = false, dernierFil = [], sorts = {}, modeConseil = null;
   const choix = document.createElement('div');
@@ -2657,11 +2712,11 @@ async function demarrer() {
   // LA TRIBUNE A DEUX VOIX : le commentateur (le match, pour le public) et l'analyste (les mécaniques du jeu, pour
   // son auteur). DEUX INTERRUPTEURS : les deux voix, une seule, ou aucune. Le choix vaut pour la prochaine prise de
   // parole ; le serveur le garde (/api/tribune-mode). Un serveur d'avant (sans « voix_tribune ») ne sait que basculer.
-  var modeTribune = 'commentateur', barreTribune = null, voixTribune = { commentateur: true, analyste: false, coach: false }, tribuneAncienne = false, versTribuneChoisi = false;
+  var modeTribune = 'commentateur', barreTribune = null, voixTribune = { commentateur: false, analyste: false, coach: false }, tribuneAncienne = false, versTribuneChoisi = false;
   function majModeTribune(mode, voix) {
     if (!arbitre) return;
     tribuneAncienne = !voix;
-    voixTribune = voix ? { commentateur: !!voix.commentateur, analyste: !!voix.analyste, coach: !!voix.coach } : { commentateur: mode !== 'analyste', analyste: mode === 'analyste', coach: false };
+    voixTribune = voix ? { commentateur: !!voix.commentateur, analyste: !!voix.analyste, coach: !!voix.coach } : { commentateur: mode === 'commentateur', analyste: mode === 'analyste', coach: false };
     modeTribune = voixTribune.analyste && !voixTribune.commentateur ? 'analyste' : 'commentateur';
     if (!barreTribune) {
       barreTribune = document.createElement('div');
@@ -2672,9 +2727,9 @@ async function demarrer() {
         const k = b.dataset.mode, actif = !voixTribune[k];
         if (tribuneAncienne && !actif) { avis('Ce serveur ne sait encore que basculer d’une voix à l’autre : relancez-le pour pouvoir les rendre actives ou inactives toutes les deux.'); return; }
         try {
-          const r = await envoyer(api('tribune-mode'), 'POST', { voix: k, actif, mode: k }); majModeTribune(r.mode || k, r.voix);
+          const r = await envoyer(api('tribune-mode'), 'POST', { voix: k, actif, mode: k }); majModeTribune(r.mode || k, r.voix); await majFil();
           const c = voixTribune.commentateur, a = voixTribune.analyste;
-          if (voixTribune.coach || k === 'coach') { const noms = [c && 'le commentateur', voixTribune.coach && 'le coach', a && 'l’analyste'].filter(Boolean); avis(noms.length ? 'Voix actives dès la prochaine prise de parole : ' + noms.join(', puis ') + '.' + (k === 'coach' && voixTribune.coach ? ' Le coach décortique les ordres et les lettres des IA et propose quoi changer.' : '') : 'Aucune voix active : la tribune se tait d’un tour à l’autre. Vos messages partent toujours à qui vous choisissez dans la liste.'); }
+          if (voixTribune.coach || k === 'coach') { const noms = [c && 'le commentateur', voixTribune.coach && 'le coach', a && 'l’analyste'].filter(Boolean); avis(noms.length ? 'Voix actives dès la prochaine prise de parole : ' + noms.join(', ') + '.' + (k === 'coach' && voixTribune.coach ? ' Le coach décortique les ordres et les lettres des IA et propose quoi changer.' : '') : 'Aucune voix active : la tribune se tait d’un tour à l’autre. Vos messages partent toujours à qui vous choisissez dans la liste.'); }
           else avis(c && a ? 'Les deux voix : dès la prochaine prise de parole, le commentateur raconte le match, puis l’analyste démonte les mécaniques.' : a ? 'Analyste seul : dès la prochaine prise de parole, la tribune démonte les mécaniques du jeu.' : c ? 'Commentateur seul : dès la prochaine prise de parole, la tribune raconte le match.' : 'Les deux voix sont inactives : la tribune se tait d’un tour à l’autre. Vos messages partent toujours à qui vous choisissez dans la liste.');
         }
         catch (err) { $('etat-fil').textContent = err.message || String(err); }
@@ -2926,9 +2981,10 @@ async function demarrer() {
   // Sur la carte du royaume, tant que la partie se joue dans la ville, le fil est celui de la BATAILLE : ses présentations
   // (bulles, gestes, déroulé) désignent des lieux de la ville et n'ont rien à faire ici. Le texte reste lisible dans le fil.
   const horsBataille = cfg.genre_fond === 'theatre';
-  const presentable = (m) => !!m && !(horsBataille && etat.bataille_en_cours) && (m.de === 'conseiller' || m.de === 'commentateur' || (m.de === 'mj' && (m.gestes?.length > 0 || m.depeche)));
+  const presentable = (m) => !!m && !(horsBataille && etat.bataille_en_cours) && (m.de === 'conseiller' || m.de === 'commentateur' || (m.de === 'mj' && (m.gestes?.length > 0 || m.depeche || m.compte_rendu)));
+  const texteRiche = (t) => esc(String(t ?? '')).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[\s(«"'’])\*([^*\s][^*]*?)\*(?=[\s.,;:!?»)"'’]|$)/g, '$1<em>$2</em>');
   function texteAvecGestes(m) {
-    const gras = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(«"'’])\*([^*\s][^*]*?)\*(?=[\s.,;:!?»)"'’]|$)/g, '$1<i>$2</i>');      // gras, puis italique
+    const gras = (t) => texteRiche(t);      // gras et italique, après échappement HTML
     if (!m.gestes?.length) return gras(m.texte).replace(/\s*\[\d+\]/g, '');
     const connus = new Set(m.gestes.map((g) => g.n));
     return String(m.texte).split(/(?<=[.!?…»:;])\s+|\n+/).map((ph) => {
@@ -2938,10 +2994,12 @@ async function demarrer() {
     }).join(' ');
   }
   var msgCmd = arbitre || !etat.par_messages ? null : creerMessagesPage({ etat, api, envoyer, esc, hote: $('messages'), fil: () => dernierFil, lectureSeule: () => lectureSeule(),
-    rendre: () => $('confirmer-rendre').click(), dire: (x) => { $('message').className = ''; $('message').textContent = x; },
+    commandant: (id) => cmdNommes.get(id), onChange: () => { poserMessagers(); rapCav?.rafraichir(() => dernierFil); },
+    rendre: () => $('rendre').click(), dire: (x) => { $('message').className = ''; $('message').textContent = x; },
+    auChef: async (texte) => { await envoyer(api('chat'), 'POST', { texte, a: 'conseiller' }); await majFil(); },
     voir: (l) => { try { glisserVers(l.x - 300, l.y - 300, l.x + 300, l.y + 300); } catch { /* hors carte */ } } });
   // ce que les cavaliers disent en arrivant, et ceux qu'on attend (page/rapports.js) : sous le panneau des messages partis
-  var rapCav = arbitre || !etat.cavaliers ? null : creerRapportsPage({ etat, esc, hote: document.getElementById('messages-cmd') || $('messages'), carte, brancherBulle, tour: () => etat.partie?.tour ?? partie.tour,
+  var rapCav = (arbitre ? !etat.correspondances_commandants : !etat.cavaliers) ? null : creerRapportsPage({ etat, esc, hote: document.getElementById('messages-cmd') || $('messages'), carte, coucheCarte: $('zone-carte'), positionCommandant: (id) => { const b = batParId.get(id), f = b && forces.get(b.chef?.pion); return f && f.x != null ? { x: f.x, y: f.y } : null; }, marqueCommandant: (id) => marquesCommandants.get(id), modifierMessage: (id, champs) => msgCmd?.modifierMessage(id, champs), commandant: (id) => cmdNommes.get(id), etatMessager: () => null, ouvrirMessage: (id) => ouvrirCourse('pret-' + id), ouvrirCourse: (id) => ouvrirCourse(id), tour: () => etat.partie?.tour ?? partie.tour,
     versFil: (q) => { const li = [...$('messages').querySelectorAll('li[data-quand]')].find((x) => x.dataset.quand === q); if (li) { li.scrollIntoView({ block: 'center' }); li.classList.add('vif'); setTimeout(() => li.classList.remove('vif'), 2500); } } });
   rapCav?.rafraichir(() => dernierFil);
   // ce que le chef des armées croit de l'ennemi, posé sur la carte (page/hypothese.js)
@@ -2953,24 +3011,23 @@ async function demarrer() {
   batRoyaume?.rafraichir(etat.bataille_en_cours);
   // les demandes des commandants et la réponse proposée par le chef, à valider d'un clic (page/reponses.js)
   var repCmd = arbitre || !etat.par_messages ? null : creerReponsesPage({ etat, api, envoyer, esc, hote: $('messages'), fil: () => dernierFil, lectureSeule: () => lectureSeule() });
-  // Le souverain qui commande par messages : dans le panneau de droite, « Messages partis » et « Cavaliers en route »
-  // prennent la place de « Nouvel ordre » et « Feuille d'ordres ». L'ordre direct (dragons, troupes hors bataille)
-  // reste dessous, replié ; il s'ouvre dès qu'on choisit un pion. La fin du tour ne bouge pas.
+  // Le souverain qui commande par messages : le panneau de droite est réservé aux lettres, aux cavaliers et à la fin
+  // du tour. La rédaction « Nouvel ordre », la feuille brute et « Mes forces » n'y sont pas affichées.
   if (msgCmd) {
     const mc = document.getElementById('messages-cmd'), cr = document.getElementById('cavaliers-route');
     const tete = Object.assign(document.createElement('section'), { id: 'commandement' });
-    tete.innerHTML = '<h2>Messages partis</h2><p class="vide">Aucun message n’est parti ce tour : ils partent quand vous adoptez un plan, ou sur votre demande au chef des armées.</p><h2>Cavaliers en route</h2><p class="vide">Aucun cavalier en route.</p>';
-    const [h1, h2] = tete.querySelectorAll('h2');
-    if (mc) h1.after(mc);
-    if (cr) h2.after(cr);
+    tete.innerHTML = '<h2>Cavaliers en route</h2><p class="vide">Aucun cavalier en route.</p>';
+    if (mc) { mc.hidden = true; mc.remove(); }
+    if (cr) tete.append(cr);
     const st = document.getElementById('section-tour');      // l'état du tour reste tout en haut du panneau
     if (st) st.after(tete); else $('panneau').prepend(tete);
     // « Fin du tour » monte avec l'état du tour, en haut du panneau : sous les messages, les cavaliers et le plan, il fallait le chercher très bas
     if (st) st.append($('boutons-rendre'), $('message'));
-    const dd =Object.assign(document.createElement('details'), { id: 'ordres-directs' });
-    dd.innerHTML = '<summary>Donner un ordre direct <small>(dragon, troupe hors bataille)</small></summary>';
-    $('redaction').before(dd); dd.append($('redaction'));
-    const hf = $('feuille').querySelector('h2'); if (hf?.firstChild) hf.firstChild.textContent = 'Ordres directs ';
+    // Dans le panneau souverain, la rédaction des ordres et la liste brute des forces
+    // cèdent la place aux lettres envoyées. Les actions de carte restent disponibles.
+    $('redaction').hidden = true;
+    $('feuille').hidden = true;
+    $('bloc-forces').hidden = true;
   }
   // L'image du tour (le commentateur en décrit une après chaque résolution, outils/image-tour.mjs) : une vignette dans
   // le fil, et une grande bulle sur la carte quand ses commentaires ont fini de se dérouler. Un clic l'agrandit.
@@ -3029,19 +3086,21 @@ async function demarrer() {
   }
   function dessinerFil() {
     dessinerFrise();
-    const liste = dernierFil, vivantes = propositionsVivantes();
+    const liste = dernierFil.filter((m) => m.de !== 'cavalier'), vivantes = propositionsVivantes();
     $('messages').innerHTML = liste.length ? liste.map((m) => {
       const conseil = m.fil === 'conseiller';
-      const qui = m.de === 'cavalier' ? (rapCav?.quiFil(m) || 'Un cavalier') : m.de === 'parole' ? `${m.nom}${m.a ? ' → ' + m.a : ''}, de vive voix` : m.parole ? `${etat.sieges[m.de]?.nom || m.de}${m.au_nom_de ? ' (' + m.au_nom_de + ')' : ''} → ${m.vers?.nom || '?'}, de vive voix` : m.de === 'mj' ? (m.compte_rendu ? `L'arbitre — compte rendu du tour ${m.tour}` : m.depeche ? `L'arbitre — tour ${m.tour}${m.zone ? ' — ' + m.zone : ''}` : "L'arbitre") + (m.pour_camp ? `, aux ${m.pour_camp}` : '') : m.de === 'public' ? 'Vous → ' + ({ coach: 'le coach', analyste: 'l’analyste', deux: 'le commentateur et l’analyste', tous: 'les trois voix', commentateur: 'le commentateur' }[m.vers] || 'la tribune') : m.de === 'commentateur' ? (m.moment === 'question' ? (m.mode === 'analyste' ? 'L’analyste' : m.mode === 'coach' ? 'Le coach' : 'Le commentateur') : `${m.mode === 'analyste' ? 'L’analyste' : m.mode === 'coach' ? 'Le coach' : 'Le commentateur'} — ${m.moment === 'avant' ? 'avant' : 'après'} le tour ${m.tour}`) : m.de === 'conseiller' ? 'Le chef des armées' : m.de === 'table' ? 'La table'
+      const qui = m.vers_commandant ? `${m.de === 'conseiller' ? 'Le chef des armées' : etat.sieges[m.de]?.nom || m.de} → ${m.vers_commandant.nom}` : m.de === 'cavalier' ? (rapCav?.quiFil(m) || 'Un cavalier') : m.de === 'parole' ? `${m.nom}${m.a ? ' → ' + m.a : ''}, de vive voix` : m.parole ? `${etat.sieges[m.de]?.nom || m.de}${m.au_nom_de ? ' (' + m.au_nom_de + ')' : ''} → ${m.vers?.nom || '?'}, de vive voix` : m.de === 'mj' ? (m.compte_rendu ? `L'arbitre — compte rendu du tour ${m.tour}` : m.depeche ? `L'arbitre — tour ${m.tour}${m.zone ? ' — ' + m.zone : ''}` : "L'arbitre") + (m.pour_camp ? `, aux ${m.pour_camp}` : '') : m.de === 'public' ? 'Vous → ' + ({ coach: 'le coach', analyste: 'l’analyste', deux: 'le commentateur et l’analyste', tous: 'les trois voix', commentateur: 'le commentateur' }[m.vers] || 'la tribune') : m.de === 'commentateur' ? (m.moment === 'question' ? (m.mode === 'analyste' ? 'L’analyste' : m.mode === 'coach' ? 'Le coach' : 'Le commentateur') : `${m.mode === 'analyste' ? 'L’analyste' : m.mode === 'coach' ? 'Le coach' : 'Le commentateur'} — ${m.moment === 'avant' ? 'avant' : 'après'} le tour ${m.tour}`) : m.de === 'conseiller' ? 'Le chef des armées' : m.de === 'table' ? 'La table'
         : (etat.sieges[m.de]?.nom || m.de) + (conseil ? ' → le chef des armées' : " → l'arbitre");
       const classe = m.de === 'cavalier' ? 'du-cavalier' : m.de === 'parole' ? 'de-personnage' + (m.silence ? ' silence' : '') : m.parole ? 'de-moi vers-parole' : m.de === 'mj' ? (m.compte_rendu ? 'compte-rendu de-arbitre' : 'de-arbitre') : m.de === 'commentateur' ? 'du-commentateur' : m.de === 'conseiller' ? 'du-conseiller' : m.de === 'table' ? 'de-table' : 'de-moi ' + (conseil ? 'vers-conseiller' : 'vers-arbitre');
+      const commandantFil = m.vers_commandant ? { id: m.vers_commandant.id, nom: m.vers_commandant.nom, titre: 'Commandant de ' + (m.vers_commandant.bataille_nom || '') } : m.de === 'cavalier' ? cmdNommes.get(m.bulle?.bataille) : null;
+      const quiHTML = commandantFil ? `<span class="qui-identite"><img src="/page/icones-commandants/${encodeURIComponent(commandantFil.id)}.svg" alt=""><span>${esc(commandantFil.nom)}<small>${esc(commandantFil.titre || '')} · ${esc(qui)}</small></span></span>` : esc(qui);
       const ajoutees = m.carte?.ajouter || [];
       const encore = ajoutees.filter((pr) => vivantes.get(pr.id) === pr && !sorts[pr.id]);
       const props = ajoutees.length ? `<div class="propositions"><span class="pose">${inscritSeul(m) ? `⚔ ${ajoutees.length > 1 ? 'Ses ordres, inscrits' : 'Son ordre, inscrit'} dans la feuille (« ↶ Annuler » ou un mot pour corriger) :` : `${ajoutees.length} proposition${ajoutees.length > 1 ? 's posées' : ' posée'} sur la carte, au-dessus de ${ajoutees.length > 1 ? 'nos unités' : "l'unité"} :`}</span>${ajoutees.map((pr) => htmlProposition(pr, vivantes.get(pr.id) === pr)).join('')}`
         + (encore.length > 1 && !lectureSeule() ? '<span class="actions tout"><button type="button" class="oui" data-prop="tout-valider">✓ Tout valider</button><button type="button" class="non" data-prop="tout-supprimer">✕ Tout supprimer</button></span>' : '') + '</div>' : '';
       const retraits = m.carte?.retirer?.length ? `<span class="retraits">Retiré de la carte : ${esc(m.carte.retirer.join(', '))}</span>` : '';
       const designe = m.surbrillance?.length ? `<span class="designe" title="Cliquez pour rallumer sur la carte">${m.de === 'conseiller' ? '📍' : '👉'} ${m.surbrillance.filter((e) => e.nom).slice(0, 5).map((e) => `<b class="ton-${esc(e.ton)}">${esc(e.nom)}</b>`).join(' · ')}</span>` : '';
-      return `<li class="${classe}${presentable(m) || m.surbrillance?.length ? ' rallumable' : ''}" data-quand="${esc(m.quand)}"><span class="qui">${esc(qui)}</span>${htmlEtatPlan(m.de === 'conseiller' ? m.plan_etat : null, true)}${m.de === 'cavalier' && rapCav ? rapCav.htmlFil(m) : presentable(m) ? texteAvecGestes(m) : esc(m.texte).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}${designe}${retraits}${props}${htmlPlans(m)}${msgCmd?.resume(m) || ''}${htmlParisDuMessage(m)}${htmlImageTour(m)}</li>`;
+      return `<li class="${classe}${presentable(m) || m.surbrillance?.length ? ' rallumable' : ''}" data-quand="${esc(m.quand)}"><span class="qui">${quiHTML}</span>${htmlEtatPlan(m.de === 'conseiller' ? m.plan_etat : null, true)}${m.de === 'cavalier' && rapCav ? rapCav.htmlFil(m) : presentable(m) ? texteAvecGestes(m) : texteRiche(m.texte)}${designe}${retraits}${props}${htmlPlans(m)}${htmlCalendrier(m.calendrier, m.calendrier_base)}${htmlParisDuMessage(m)}${htmlImageTour(m)}</li>`;
     }).join('') : "<li class=\"vide\">Rien encore. L'arbitre y rend ses comptes rendus et répond aux questions ; le chef des armées y répond à vos consignes, inscrit ses ordres dans la feuille, et ce qu'il désigne s'allume sur la carte.</li>";
     if (arbitre && !liste.length) $('messages').innerHTML = "<li class=\"vide\">La tribune : les comptes rendus de l'arbitre aux deux camps, et le commentateur, qui parle quand une partie se joue « tout en IA » et répond quand on lui écrit. On ne voit tout cela qu'ici.</li>";
   }
@@ -3066,6 +3125,18 @@ async function demarrer() {
     return s?.centre ? { x: s.centre[0], y: s.centre[1], texte: s.nom, secteur: { id: s.id, nom: s.nom } } : null;
   };
   const nomLieuPlan = (l) => (l ? (l.repere?.direction === null ? l.repere.nom : l.secteur?.nom) || l.texte || '' : '');      // court, comme sur les bulles de la carte ; le texte entier est dans l'infobulle
+  function htmlCalendrier(cal, base) {
+    if (!Array.isArray(cal) || !cal.length) return '';
+    const heureDate = (offset) => {
+      if (!base || !Number.isInteger(Number(base.jour)) || !Number.isInteger(Number(base.heure))) return `H+${offset}`;
+      const n = (Number(base.jour) - 1) * 24 + Number(base.heure) - 1 + offset;
+      return `J${Math.floor(n / 24) + 1} h${(n % 24) + 1}`;
+    };
+    return `<section class="calendrier-plan"><b>Déroulé indicatif · tranches de 6 h</b>${cal.map((b) => {
+      const debut = heureDate(b.dans_h), fin = heureDate(b.dans_h + 6), plage = debut.startsWith('H+') ? `${debut}–H+${b.dans_h + 6}` : `${debut} → ${fin}`;
+      return `<div><b>${esc(plage)}</b> — ${esc(b.but || '')}. ${esc(b.actions || '')}${b.si ? ` <i>Si</i> ${esc(b.si)}.` : ''}${b.repli ? ` <i>Sinon</i> ${esc(b.repli)}.` : ''}</div>`;
+    }).join('')}</section>`;
+  }
   // Le plan tel que la page le lit : chaque ligne avec sa bataille (ou sa troupe) d'ici, et ses lieux résolus.
   const plansNets = new WeakMap();
   function planNet(p) {
@@ -3126,7 +3197,7 @@ async function demarrer() {
       const p = planNet(brut), cle = `${m.quand}|${p.id}`, enCours = !!planCampagne && planCampagne.nom === p.nom;
       return `<div class="carte-plan${enCours ? ' en-cours' : ''}" data-plan-id="${esc(p.id)}"><span class="tete"><b class="option">${esc(p.id)}</b><b>${esc(p.nom)}</b></span>`
         + (p.idee ? `<span class="idee">${esc(p.idee)}</span>` : '') + (p.effort ? `<span class="effort"><i>Effort</i> ${esc(p.effort)}</span>` : '')
-        + htmlLignesPlan(p, false) + htmlPiedPlan(p)
+        + htmlLignesPlan(p, false) + htmlCalendrier(p.calendrier) + htmlPiedPlan(p)
         + `<span class="actions"><button type="button" data-plan="voir" data-cle="${esc(cle)}" aria-pressed="${planVu === cle}">Voir sur la carte</button>`
         + (enCours ? '<span class="plan-adopte">Plan en cours</span>' : peutAdopter ? `<button type="button" class="${ancien ? 'discret' : 'oui'}" data-plan="adopter">${ancien ? 'Reprendre ce plan' : 'Adopter ce plan'}</button>` : '') + '</span></div>';
     }).join('')}</div>`;
@@ -3240,6 +3311,7 @@ async function demarrer() {
       + (p.idee ? `<p class="idee">${esc(p.idee)}</p>` : '') + (p.effort ? `<p class="effort"><i>Effort</i> ${esc(p.effort)}</p>` : '')
       + (dernier ? `<p>${htmlEtatPlan(dernier, false)}${dernier.tour != null ? ` <small>(tour ${esc(dernier.tour)})</small>` : ''}</p>` : '')
       + htmlLignesPlan(p, true)
+      + htmlCalendrier(p.calendrier, p.calendrier_base)
       + `<span class="actions"><button type="button" data-plan="voir" data-cle="cours" aria-pressed="${planVu === 'cours'}">Voir sur la carte</button>`
       + (!peutAdopter ? '' : abandonArme ? '<button type="button" class="non" data-plan="confirmer-abandon">Confirmer : abandonner ce plan</button><button type="button" data-plan="garder">Le garder</button>' : '<button type="button" class="discret" data-plan="abandonner">Abandonner le plan</button>') + '</span>';
   }
@@ -3431,9 +3503,9 @@ async function demarrer() {
   // Ce que ce poste a vraiment vu de l'arbitre : un message compte comme lu quand on arrive à son dernier passage
   // (ou qu'on quitte par Échap), pas quand il arrive. La page se recharge au changement de tour, souvent au milieu
   // d'une présentation : au retour, elle reprend au premier message non lu.
-  const cleVu = `wpr-compte-rendu-${siege}`;
-  const deLArbitre = (m) => m?.de === (arbitre ? 'commentateur' : 'mj');
-  const noterVu = (quand) => { try { if (quand && quand > (localStorage.getItem(cleVu) || '')) localStorage.setItem(cleVu, quand); } catch { /* stockage refusé */ } };
+  const cleVu = () => `wpr-compte-rendu-${siege}${arbitre && !voixTribune.commentateur ? '-mj' : ''}`;
+  const deLArbitre = (m) => m?.de === (arbitre ? (voixTribune.commentateur ? 'commentateur' : 'mj') : 'mj');
+  const noterVu = (quand) => { try { if (quand && quand > (localStorage.getItem(cleVu()) || '')) localStorage.setItem(cleVu(), quand); } catch { /* stockage refusé */ } };
   // Au donjon : quand ce qu'on montre tient (presque) tout dans le château, on cadre plus serré, et la présentation
   // finie laisse la vue sur le château entier plutôt que sur la ville.
   const dansChateau = ([x, y], marge = 130) => { const c = planChateau?.cadre; return !!c && x >= c[0] - marge && x <= c[2] + marge && y >= c[1] - marge && y <= c[3] + marge; };
@@ -3447,7 +3519,10 @@ async function demarrer() {
     const p = paroles[i], seg = p.seg, pts = [[p.x, p.y]];
     // la lecture à voix haute (page/dire.js) : la bulle courante, et la suivante pour qu'elle soit prête
     document.dispatchEvent(new CustomEvent('parole-courante', { detail: { texte: seg.phrases.join(' '), suivant: paroles[i + 1]?.seg.phrases.join(' ') || '', el: p.el, de: deroule.message.de } }));
-    paroles.forEach((q, k) => q.el.classList.toggle('courante', k === i));
+    paroles.forEach((q, k) => {
+      q.el.classList.toggle('courante', k === i);
+      if (k !== i) q.lien.style.display = q.point.style.display = 'none';
+    });
     for (const el of document.querySelectorAll('#zone-carte [data-n]')) el.classList.toggle('courant', seg.ns.includes(Number(el.dataset.n)));
     for (const g of deroule.message.gestes || []) if (seg.ns.includes(g.n)) for (const r of [g.de, g.vers, g.sur, ...(g.secteurs || [])]) if (r) pts.push([r.x, r.y]);
     const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]), pres = !km && auChateau(pts), m = Math.max(km ? 18 : pres ? 75 : 200, (Math.max(...xs) - Math.min(...xs)) * (pres ? 0.22 : 0.3), (Math.max(...ys) - Math.min(...ys)) * (pres ? 0.22 : 0.3));      // la marge autour de ce dont parle la bulle
@@ -3636,7 +3711,8 @@ async function demarrer() {
   // Chaque bulle se range près de son ancre, sans recouvrir les autres ; un trait la relie à l'endroit.
   function placerParoles() {
     const pris = [], L = carte.L, H = carte.H;
-    for (const p of paroles) {
+    const visibles = deroule ? [paroles[deroule.i]].filter(Boolean) : paroles;
+    for (const p of visibles) {
       const [sx, sy] = carte.versEcran(p.x, p.y), w = p.el.offsetWidth, h = p.el.offsetHeight;
       p.lien.style.display = p.point.style.display = w ? '' : 'none';
       if (!w) continue;
@@ -3835,7 +3911,7 @@ async function demarrer() {
       } catch { /* sans mémoire */ }
     }
   }
-  const dernierDuConseiller = () => [...dernierFil].reverse().find(presentable);      // le dernier message qui se présente sur la carte
+  const dernierDuConseiller = () => [...dernierFil].reverse().find((m) => presentable(m) && !(arbitre && m.de === 'mj' && voixTribune.commentateur));      // le dernier message qui se présente sur la carte
 
   $('messages').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-prop]');
@@ -3959,15 +4035,15 @@ async function demarrer() {
     const sg = (n) => (n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0');
     const H = S.historique || [], dernier = H.at(-1), avant = H.at(-2);
     const delta = dernier && avant ? dernier.total - avant.total : null;
-    const grade = S.total >= 45 ? 'triomphe' : S.total >= 35 ? 'victoire' : S.total >= 20 ? 'amere' : 'echec';
+    const grade = S.total >= 45 ? 'triomphe' : S.total >= 35 ? 'victoire' : S.total >= 25 ? 'amere' : 'echec';
     const issue = { triomphe: 'Triomphe des Noirs', victoire: 'Victoire des Noirs', amere: 'Victoire amère des Noirs', echec: 'La défense tient' }[grade];
-    const palier = S.total >= 35 ? 45 : S.total >= 20 ? 35 : 20;
-    const prochain = S.total >= 45 ? '' : `encore ${palier - S.total} point${palier - S.total > 1 ? 's' : ''} pour « ${S.total >= 35 ? 'triomphe' : S.total >= 20 ? 'victoire' : 'victoire amère'} »`;
+    const palier = S.total >= 35 ? 45 : S.total >= 25 ? 35 : 25;
+    const prochain = S.total >= 45 ? '' : `encore ${palier - S.total} point${palier - S.total > 1 ? 's' : ''} pour « ${S.total >= 35 ? 'triomphe' : S.total >= 25 ? 'victoire' : 'victoire amère'} »`;
     const part = Math.max(0, Math.min(100, (S.total + 10) / 60 * 100));      // la jauge va de −10 à +50
     s.className = grade;
     s.innerHTML = `<h2>Le score <span class="compteur">en direct</span></h2>`
       + `<div class="total"><b>${sg(S.total)}</b><span><strong>${issue}</strong>${delta == null ? '' : `<em class="${delta > 0 ? 'hausse' : delta < 0 ? 'baisse' : ''}">${sg(delta)} au tour ${esc(dernier.tour)}</em>`}</span></div>`
-      + `<div class="jauge" title="Seuils : 20 victoire amère, 35 victoire, 45 triomphe"><span style="width:${part}%"></span><i style="left:${30 / 60 * 100}%">20</i><i style="left:${45 / 60 * 100}%">35</i><i style="left:${55 / 60 * 100}%">45</i></div>`
+      + `<div class="jauge" title="Seuils : 25 victoire amère, 35 victoire, 45 triomphe"><span style="width:${part}%"></span><i style="left:${35 / 60 * 100}%">25</i><i style="left:${45 / 60 * 100}%">35</i><i style="left:${55 / 60 * 100}%">45</i></div>`
       + `<p class="note">Points de l'attaquant (les Noirs)${prochain ? ' · ' + prochain : ''}</p>`
       + (S.lignes.length ? `<ul>${S.lignes.map((l) => `<li class="${l.points > 0 ? 'plus' : 'moins'}"><b>${sg(l.points)}</b><span>${esc(l.quoi)}</span></li>`).join('')}</ul>` : '<p class="vide">Rien n\'est encore marqué.</p>')
       + (H.length > 1 ? `<p class="fil-tours">${H.slice(-10).map((t) => `<span title="Tour ${esc(t.tour)}">T${esc(t.tour)} <b>${sg(t.total)}</b></span>`).join('')}</p>` : '')
@@ -3988,26 +4064,36 @@ async function demarrer() {
     if (!conseillerOffert) destinataire = 'mj';
     majDestinataire();
     if (conseillerOffert && (modeConseil !== f.mode || !Object.keys(modesOfferts).length)) { modesOfferts = f.modes || {}; modeConseil = f.mode; dessinerModes(); }
-    const quoi = { mj: "L'arbitre résout le tour", ia: "L'IA adverse joue", question: "L'arbitre répond à une question", conseil: 'Le chef des armées réfléchit', parole: 'On vous a entendu, la réponse vient', commentaire: [voixTribune.commentateur, voixTribune.analyste, voixTribune.coach].filter(Boolean).length > 1 ? 'La tribune prépare sa parole' : voixTribune.coach ? 'Le coach relit les ordres et les lettres' : modeTribune === 'analyste' ? 'L’analyste lit le moteur' : 'Le commentateur réfléchit' }[f.occupe_a] || "L'arbitre est occupé";
+    const quoi = f.occupe_a === 'commentaire' ? (f.voix_occupees?.length > 1 ? 'La tribune prépare sa parole (' + f.voix_occupees.map((v) => ({ analyste: "l'analyste", coach: 'le coach', commentateur: 'le commentateur' }[v] || v)).join(', ') + ')' : { analyste: 'L’analyste est en train de réfléchir', coach: 'Le coach relit les ordres et les lettres', commentateur: 'Le commentateur réfléchit' }[f.voix_occupee] || 'La tribune prépare sa parole') : { mj: "L'arbitre résout le tour", ia: "L'IA adverse joue", question: "L'arbitre répond à une question", conseil: 'Le chef des armées réfléchit', parole: 'On vous a entendu, la réponse vient' }[f.occupe_a] || "L'arbitre est occupé";
     $('etat-fil').textContent = f.mj_occupe ? `${quoi}…` + (arbitre || f.occupe_a === 'conseil' || f.occupe_a === 'parole' ? '' : destinataire === 'mj' ? ' votre question à l\'arbitre attendra son tour.' : ' votre chef des armées vous répond quand même.')
       : f.lanceur_actif ? '' : arbitre ? 'Partie en pause : la tribune vous répond quand même.' : 'Lancement automatique coupé (lanceur.json) : la demande est notée dans le fil, la réponse viendra quand on le lancera.';
-    if (f.messages.length === nbMessages) return;
+    const bullesMJ = false, modeBullesChange = bullesMJ !== dernierModeBullesMJ;
+    if (f.messages.length === nbMessages && !modeBullesChange) return;
     // Ce qui vient d'arriver et se joue sur la carte, dans l'ordre : les dépêches de l'arbitre (zone par zone), son
     // compte rendu s'il n'a pas envoyé de dépêches ce tour-là, et le dernier message du chef des armées.
     const dejaLa = new Set(dernierFil.map((m) => m.quand)), premiere = nbMessages < 0;
     const aDepeches = (t) => f.messages.some((m) => m.depeche && m.tour === t);
-    const seJoue = (m) => presentable(m) && !(m.compte_rendu && aDepeches(m.tour)) && !(arbitre && m.de === 'mj');
+    const seJoue = (m) => presentable(m) && !(m.compte_rendu && aDepeches(m.tour)) && !(arbitre && m.de === 'mj');      // la vue arbitre ne joue jamais les bulles du MJ sur la carte (le fil les garde)
     let nouveaux = premiere || PHOTO ? [] : f.messages.filter((m) => !dejaLa.has(m.quand) && seJoue(m));
+    if (modeBullesChange && bullesMJ && !premiere) {
+      const mjs = f.messages.filter((m) => deLArbitre(m) && seJoue(m));
+      let vu = null; try { vu = localStorage.getItem(cleVu()); } catch { /* stockage refusé */ }
+      nouveaux = vu ? mjs.filter((m) => m.quand > vu) : mjs.filter((m) => m.tour === mjs.at(-1)?.tour);
+    }
     const chefs = nouveaux.filter((m) => m.de === 'conseiller');
+    const lettresChef = chefs.some((m) => m.partis?.tour === m.tour || m.messages?.length);
+    if (arbitre && !premiere && nouveaux.length) notifierChef({ bulles: true, lettres: lettresChef });
+    else if (chefs.length) notifierChef({ bulles: true, lettres: lettresChef });
     nouveaux = nouveaux.filter((m) => m.de !== 'conseiller' || m === chefs.at(-1));
     // l'arbitre : ce que ce poste n'a pas encore vu se joue une fois (la page se recharge au changement de tour)
     if (premiere) {
       const mjs = f.messages.filter((m) => deLArbitre(m) && seJoue(m));
-      let vu = null; try { vu = localStorage.getItem(cleVu); } catch { /* stockage refusé */ }
+      let vu = null; try { vu = localStorage.getItem(cleVu()); } catch { /* stockage refusé */ }
       if (mjs.length) nouveaux = vu ? mjs.filter((m) => m.quand > vu) : mjs.filter((m) => m.tour === mjs.at(-1).tour);
     }
     if (PHOTO) nouveaux = [];      // en photo, aucun compte rendu ne se déroule sur la carte
     nbMessages = f.messages.length;
+    dernierModeBullesMJ = bullesMJ;
     dernierFil = f.messages;
     sorts = { ...(f.sorts || {}), ...sorts };
     inscrireOrdresDuChef();
@@ -4101,7 +4187,7 @@ async function demarrer() {
       b.title = `${replie ? 'Rouvrir' : 'Replier'} ${b.dataset.titre} (touche ${b.dataset.raccourci})`;
       b.setAttribute('aria-label', b.title);
       const pastille = b.querySelector('.pastille');
-      const texte = !replie ? '' : cote === 'fil' ? (nonLus ? String(nonLus) : '') : (($('compteur').textContent.match(/\d+\s*\/\s*\d+/) || $('compteur').textContent.match(/\d+/) || [''])[0]);
+      const texte = cote === 'fil' && replie && nonLus ? String(nonLus) : '';
       pastille.hidden = !texte; pastille.textContent = texte;
       b.classList.toggle('attention', cote === 'fil' && replie && nonLus > 0);
     }
@@ -4110,7 +4196,7 @@ async function demarrer() {
     $('replier-fil').title = replis.fil ? 'Déplier le fil' : 'Replier le fil';
     $('replier-panneau').textContent = replis.panneau ? '‹' : '›';
     $('replier-panneau').setAttribute('aria-expanded', String(!replis.panneau));
-    $('pastille-titre-panneau').textContent = replis.panneau ? $('compteur').textContent : '';
+    $('pastille-titre-panneau').textContent = '';
   }
   function replier(cote, valeur = !replis[cote]) {
     if (!!replis[cote] === !!valeur) return;
@@ -4171,7 +4257,7 @@ async function demarrer() {
   legende.id = 'legende';
   const verbesVus = new Map();
   for (const liste of Object.values(verbesDePhase)) for (const v of liste) if (!verbesVus.has(v.id)) verbesVus.set(v.id, v);
-  legende.innerHTML = `<summary>Légende</summary>
+  legende.innerHTML = `<summary>Légende</summary><div class="legende-contenu">
     <h4>Les traits</h4>
     <ul class="traits">
       <li><svg width="54" height="10"><line x1="2" y1="5" x2="52" y2="5" class="trace-ordre"/></svg> ordre retenu (trait plein)</li>
@@ -4183,8 +4269,8 @@ async function demarrer() {
     <h4>Les icônes des ordres (${esc(phase.nom)})</h4>
     <ul class="icones">${[...verbesVus.values()].map((v) => `<li><span class="emoji-verbe">${esc(v.emoji || '')}</span> ${esc(v.libelle)}</li>`).join('')}</ul>
     <h4>Sur la carte</h4>
-    <ul class="icones"><li>👑 la place du chef</li><li>🐎 🛶 🐉 un messager en route</li><li>📍 un lieu dont parle le chef des armées</li><li>⚔ un ordre inscrit par le chef des armées</li>${Object.entries(cfg.equipements || {}).map(([n, e]) => `<li>${esc(e.emoji)} ${esc(n)}</li>`).join('')}</ul>`;
-  $('panneau').appendChild(legende);
+    <ul class="icones"><li>👑 la place du chef</li><li>🐎 🛶 🐉 un messager en route</li><li>📍 un lieu dont parle le chef des armées</li><li>⚔ un ordre inscrit par le chef des armées</li>${Object.entries(cfg.equipements || {}).map(([n, e]) => `<li>${esc(e.emoji)} ${esc(n)}</li>`).join('')}</ul></div>`;
+  $('zone-carte').appendChild(legende);
 
   // ------------------------------------------------------------ départ
   majListes();
@@ -4202,7 +4288,7 @@ async function demarrer() {
   // bouge pas ; la zone affichée, l'unité choisie, l'ordre en rédaction, la feuille, le fil et son déroulé restent.
   // Tout le reste (tour, phase, mode, sièges, fin de partie, lieux cachés du château…) recharge la page, comme avant, et
   // de même toute erreur pendant la mise à jour.
-  const SUR_PLACE = ['forces', 'observations', 'feux', 'messagers', 'zones', 'batailles', 'chef', 'atouts', 'ordres_en_cours', 'ordres_allies', 'cavaliers', 'vivres'];
+  const SUR_PLACE = ['forces', 'observations', 'feux', 'messagers', 'zones', 'batailles', 'chef', 'atouts', 'ordres_en_cours', 'ordres_allies', 'cavaliers', 'correspondances_commandants', 'vivres'];
   const empreinte = (e) => JSON.stringify(SUR_PLACE.map((k) => e[k] ?? null));
   const structure = (e) => JSON.stringify([e.partie.id, e.echelle?.id, e.sieges, e.camp, e.limite_ordres, (e.batailles || []).length > 0, e.tour_etat?.etape === 'finie', e.plan ?? null]);
   const structureChateau = (ch) => JSON.stringify(ch?.cache ?? null);
@@ -4269,12 +4355,13 @@ async function demarrer() {
       }
     }
     if (change('feux') && !km) { feuxPoses?.retirer(); feuxPoses = poserFeux({ carte, svg, feux: etat.feux, secteurs, brancherBulle }); }
-    if (change('messagers') || change('cavaliers')) { poserMessagers(); rapCav?.rafraichir(() => dernierFil); }
+    if (change('messagers') || change('cavaliers')) { poserMessagers(); dessinerTrajetsMessagers(); rapCav?.rafraichir(() => dernierFil); }
+    else if (change('messages_scelles')) { dessinerTrajetsMessagers(); rapCav?.rafraichir(() => dernierFil); }
     if (change('signal')) boutonSignal?.maj(etat.signal);
     if (change('bataille_en_cours')) batRoyaume?.rafraichir(etat.bataille_en_cours);
-    if (change('atouts') || pionsRefaits) { poserAtouts(); majBandeauAtouts(); }
+    if (change('atouts') || pionsRefaits) poserAtouts();
     if (change('vivres')) majVivres();
-    if (pionsRefaits || change('cavaliers') || change('chef')) poserSuite();      // commandants et cavaliers suivent leurs troupes sans rechargement
+    if (pionsRefaits || change('cavaliers') || change('chef')) { poserSuite(); dessinerTrajetsMessagers(); }      // commandants et cavaliers suivent leurs troupes sans rechargement
     carte.ecarter();
 
     // ---- l'ordre en rédaction et la feuille : rien n'est effacé en silence
@@ -4343,7 +4430,7 @@ async function demarrer() {
       ordres = (e.brouillon.ordres || []).filter(gardeOrdre).slice(0, limitePhase || 80);
       signaux = Array.isArray(e.brouillon.signaux) ? e.brouillon.signaux : [];
     }
-    $('confirmer-rendre').disabled = false; armer(false);
+    $('rendre').disabled = false;
     $('message').className = ''; $('message').textContent = '';
     venuesARefaire = neuf;
     appliquerEtat(e, ch);
@@ -4351,7 +4438,7 @@ async function demarrer() {
     ordres = ordres.filter(gardeOrdre);      // les pions sont ceux du tour neuf
     synchro = JSON.stringify(ordres);
     majListes(); majRedaction(); majFeuille(); majAnnuler();
-    if (arbitre) { $('compteur').textContent = `tour ${partie.tour}`; majFeuillesArbitre(); majCarte(); majEtatTour(); }
+    if (arbitre) { majFeuillesArbitre(); majCarte(); majEtatTour(); }
     if (neuf) {
       avis(`Tour ${partie.tour}${partie.moment ? ' — ' + partie.moment : ''}.${lectureSeule() ? '' : ' À vous de donner vos ordres.'}`);
       // le film du tour se joue une fois de lui-même, comme à l'arrivée sur un tour neuf (page/film.js)
@@ -4392,7 +4479,7 @@ async function demarrer() {
       // où en est chaque zone (etat.tour_etat.zones) : une zone qui vient d'être publiée est marquée sur la barre
       const etatsAvant = new Map(zonesCombat.map((z) => [z.id, etatZone(z)])), tourZonesAvant = JSON.stringify(etat.tour_etat?.zones ?? null);
       etat.tour_etat = e.tour_etat; etatRecuA = Date.now();
-      etat.messages_scelles = e.messages_scelles ?? null; etat.rythme = e.rythme ?? etat.rythme;      // pour les cavaliers en direct (page/estafettes.js)
+      etat.messages_scelles = e.messages_scelles ?? null; etat.rythme = e.rythme ?? etat.rythme;
       majEtatTour();
       // l'état a changé en cours de tour : on l'applique sur place (pas pendant qu'on trace un ordre depuis un pion : au prochain passage)
       if ((empreinte(e) !== empreinteVue || (ch && vivantChateau(ch) !== vivantChateau(dChateau))) && !$('carte').classList.contains('trace')) {
@@ -4425,5 +4512,16 @@ async function demarrer() {
   if (arbitre && !km) { try { creerVolsTribune({ carte, svg, esc, couleurDe, brancherBulle, nomSiege: (s) => etat.sieges[s]?.nom }); } catch (err) { console.error('vols de la tribune', err); } }
   // la tribune : les lettres des deux camps, chacune en bulle sur son cavalier, dès que la feuille du souverain est rendue (page/plis-tribune.js)
   if (arbitre && !km) { try { const plis = creerPlisTribune({ carte, svg, esc, etat: () => etat, forces, brancherBulle, couleurDe, image: (camp) => `/pions/${camp}/${PION_CAVALIER}.svg`, tracer: (A, B) => reseau.tracer({ categorie: 'cavalerie', vitesses: cfg.commandement?.messager?.cavalier }, A, B)?.points }); const gPlis = Object.assign(document.createElement('div'), { className: 'groupe' }); gPlis.append(plis.caseCalque()); $('outils-carte').append(gPlis); } catch (err) { console.error('lettres de la tribune', err); } }
+  // Les calendriers à six heures : privés sur la vue de chaque souverain, les deux visibles sur la carte de l'arbitre.
+  if (!km) {
+    // Instancier selon les sièges souverains, même si le premier état reçu n'a pas encore les calendriers
+    // (serveur ancien pendant un rechargement, ou plans absents). Chaque bulle relit ensuite l'état.
+    const siegesCalendrier = arbitre
+      ? Object.entries(etat.sieges || {}).filter(([, s]) => s?.camp && !s.etat_major && !s.pose_par).map(([id]) => id)
+      : [siege];
+    for (const siegeCal of siegesCalendrier) try {
+      creerCalendrierSouverain({ carte, svg, esc, etat: () => etat, forces, brancherBulle, couleurDe, siege: siegeCal });
+    } catch (err) { console.error(`calendrier du souverain ${siegeCal}`, err); }
+  }
   window.__table = { carte, reseau, rattacher, etat, surveiller, get ordres() { return ordres; }, get cours() { return cours; } };
 }

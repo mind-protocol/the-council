@@ -30,7 +30,7 @@ export function vuePour(registre, camp) {
 export function marquesPour(vu) {
   const liste = [];
   const pousser = (e, aSoi) => {
-    const base = { atout: e.atout, entree: e.id, nom: e.nom, icone: e.marque?.icone || e.atout, camp: e.camp, a_soi: aSoi, etat: e.etat, regle: e.regle, usages_restants: e.usages_restants ?? null, quantite: e.quantite ?? 1 };
+    const base = { atout: e.atout, entree: e.id, nom: e.nom, icone: e.marque?.icone || e.atout, camp: e.camp, a_soi: aSoi, revele: e.revele === true, etat: e.etat, regle: e.regle, usages_restants: e.usages_restants ?? null, quantite: e.quantite ?? 1 };
     if (e.marque?.cible === 'camp' || !(e.cibles || []).length) liste.push({ ...base, cible: { genre: 'camp' } });
     else for (const c of e.cibles) liste.push({ ...base, cible: c, etat: c.servi ? 'servi' : e.etat });
   };

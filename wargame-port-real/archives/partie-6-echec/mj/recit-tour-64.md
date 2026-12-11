@@ -1,0 +1,7 @@
+# Tour 64 — récit complet, non communiqué
+
+Pendant les deux dernières heures de la nuit, les Barques de reconnaissance restent au mouillage de la Néra en amont : leur ordre de repli vise leur position actuelle. La Nef amirale, les Galères de guerre, les Cogues de transport et les Chalands de débarquement maintiennent leur blocus au port, sans combat.
+
+Les Hommes d'armes (4) traversent prudemment les quartiers du nord, longent deux foules hostiles aux Verts mais non aux Noirs et prennent garde au dépôt de la Guilde des Alchimistes, sans frapper. Les Éclaireurs à cheval (2) s'arrêtent aux abords de la Vieille Porte : de nuit, la foule empêche de vérifier sans risque la route des Six-Fours. Les Piquiers restent aux Trois-Seaux et surveillent les braises ; aucun feu actif n'y réclame une nouvelle extinction. Les Coupe-jarrets (2) passent par le Culpucier vers les casernes ; les Septons et prêcheurs (2) gagnent la rive de la Néra.
+
+Aucun combat ni tir nouveau. À l'aube du sixième jour, le feu de la porte des Dragons reste au même niveau. La foule de la Guilde rentre chez elle, celle du Culpucier est dispersée, et une foule se lève sur la grande place contre les Verts. La nouvelle de la charge contre la foule du Culpucier accroît la colère contre les Verts dans la ville. Les coureurs de l'avant-garde du roi sont en vue ; elle sera devant la ville ce soir. Le corbeau est parti mais Aemond demeure introuvable ; Vhagar ne reviendra pas de la journée.

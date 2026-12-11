@@ -1,0 +1,940 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Hommes d'armes, qui commande « La colonne du nord » pour les noirs : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "noirs",
+  "tour": 68,
+  "bataille": {
+    "id": "rhaenyra-la-colonne-du-nord",
+    "nom": "La colonne du nord",
+    "chef": "le capitaine des Hommes d'armes",
+    "avec": "n-hda",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "n-hda",
+      "nom": "Hommes d'armes (4)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "chef": "un capitaine de renom",
+      "capitaine_de_renom": true,
+      "effectif": 400,
+      "equipements": [
+        "bélier",
+        "mantelets",
+        "échelles"
+      ],
+      "effectif_depart": 400,
+      "secteur": "guilde",
+      "lieu": "La Guilde des Alchimistes — La Guilde des Alchimistes",
+      "posture": "en garde du dépôt de grain, sans frapper les foules",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 2832,
+        "y": 1848,
+        "secteur": "guilde"
+      },
+      "x": 2832,
+      "y": 1848
+    },
+    {
+      "id": "n-piques",
+      "nom": "Piquiers",
+      "type": "piquiers",
+      "joueur": "rhaenyra",
+      "effectif": 400,
+      "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
+      "effectif_depart": 400,
+      "secteur": "quartiers-nord",
+      "lieu": "Les quartiers du nord",
+      "posture": "en garnison aux Trois-Seaux après le recul du feu, seaux et haches conservés, foyers surveillés",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 2705,
+        "y": 2466,
+        "secteur": "quartiers-nord"
+      },
+      "x": 2705,
+      "y": 2466
+    },
+    {
+      "id": "n-archers",
+      "nom": "Archers",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 274,
+      "effectif_depart": 300,
+      "x": 2377,
+      "y": 1869,
+      "secteur": "grande-place",
+      "lieu": "La grande place — La grande place",
+      "posture": "en garnison à la grande place, sans nouvelle proclamation",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "a_tire_au_tour": 26,
+      "a_tire_heures": 1,
+      "point_pose": {
+        "x": 2376,
+        "y": 1824,
+        "secteur": "grande-place"
+      },
+      "morts": 18,
+      "revenus": 9,
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 67
+      }
+    },
+    {
+      "id": "n-levees",
+      "nom": "Levées",
+      "type": "levees",
+      "joueur": "rhaenyra",
+      "effectif": 402,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 450,
+      "x": 1757,
+      "y": 2775,
+      "secteur": "porte-vieille",
+      "lieu": "La Vieille Porte — La Vieille Porte",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 12,
+      "morts": 33,
+      "combat_arbitre_au_tour": 8,
+      "point_pose": {
+        "x": 1760,
+        "y": 2730,
+        "secteur": "porte-vieille"
+      },
+      "sur_rempart": true,
+      "tour": "tours-la-vieille-porte",
+      "revenus": 15
+    },
+    {
+      "id": "n-sapeurs",
+      "nom": "Sapeurs (2)",
+      "type": "sapeurs",
+      "joueur": "rhaenyra",
+      "effectif": 100,
+      "notes": "Retirent 1d3+1 points par heure à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois heures de sape au même endroit.",
+      "effectif_depart": 100,
+      "secteur": "porte-gadoue",
+      "lieu": "La Guilde des Alchimistes — 250 m à l'est de : La place des Boulangers",
+      "posture": "escorte du convoi à la Gadoue, en garde",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 3290,
+        "y": 730,
+        "secteur": "porte-gadoue"
+      },
+      "x": 3290,
+      "y": 730,
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 67
+      }
+    },
+    {
+      "id": "n-train",
+      "nom": "Train de bagages (2)",
+      "type": "train",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La place des Entrepôts",
+      "posture": "convoi parvenu à la Gadoue par le Culpucier, vivres remis au train local",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "rations": 0,
+      "point_pose": {
+        "x": 3320,
+        "y": 715,
+        "secteur": "porte-gadoue"
+      },
+      "x": 3319,
+      "y": 670,
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 67
+      }
+    },
+    {
+      "id": "n-chevaliers",
+      "nom": "Chevaliers et lances (1)",
+      "type": "chevaliers",
+      "joueur": "rhaenyra",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 4450,
+      "y": 2100,
+      "secteur": "faubourg-rosby",
+      "lieu": "Le faubourg de Rosby — 350 m au nord-est de : La porte de Fer",
+      "posture": "reconnaissance extérieure de la route de retrait vers le port, sans engager",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 4450,
+        "y": 2100,
+        "secteur": "faubourg-rosby"
+      }
+    },
+    {
+      "id": "n-eclaireurs",
+      "nom": "Éclaireurs à cheval (1)",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 48,
+      "effectif_depart": 60,
+      "secteur": "faubourg-rosby",
+      "lieu": "Le faubourg de Rosby — 150 m à l'est de : La porte de Fer",
+      "posture": "replié auprès des chevaliers de Rosby, hors de portée de la porte de Fer",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "x": 4600,
+      "y": 2330,
+      "point_pose": {
+        "x": 4600,
+        "y": 2330,
+        "secteur": "faubourg-rosby"
+      },
+      "morts": 6
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-dreamfyre",
+      "pion": "dreamfyre",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Dreamfyre",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Train de bagages (2)",
+      "age": "1 jour",
+      "age_heures": 44,
+      "vu_au_tour": 46,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-foule-porte-dragons",
+      "pion": "foule-porte-dragons",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule de la porte des Dragons",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "au contact : Hommes d'armes (4)",
+      "age": "1 jour",
+      "age_heures": 44,
+      "vu_au_tour": 46,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-foule-quartiers-nord",
+      "pion": "foule-quartiers-nord",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule des quartiers du nord",
+      "estimation": "Milice urbaine — environ 420 hommes — La Guilde des Alchimistes — au pillage — foule levée contre les Verts, pas contre vous",
+      "contre": "verts",
+      "source": "au contact : Hommes d'armes (4)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "confirmé",
+      "x": 2940,
+      "y": 2310,
+      "secteur": "guilde"
+    },
+    {
+      "id": "obs-fer-piques",
+      "pion": "fer-piques",
+      "pion_type": "piquiers",
+      "genre": "troupe",
+      "titre": "Piquiers",
+      "estimation": "Piquiers — environ 400 hommes — La porte de Fer — sur le rempart",
+      "source": "vu par : Éclaireurs à cheval (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 4440,
+      "y": 1992,
+      "secteur": "porte-fer"
+    },
+    {
+      "id": "obs-fer-arbaletriers",
+      "pion": "fer-arbaletriers",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers",
+      "estimation": "Arbalétriers — environ 200 hommes — La porte de Fer — sur le rempart",
+      "source": "vu par : Éclaireurs à cheval (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 4444,
+      "y": 1940,
+      "secteur": "porte-fer"
+    },
+    {
+      "id": "obs-fer-scorpions",
+      "pion": "fer-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "vu par : Éclaireurs à cheval (1)",
+      "age": "4 jours",
+      "age_heures": 92,
+      "vu_au_tour": 22,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dra-piques",
+      "pion": "dra-piques",
+      "pion_type": "piquiers",
+      "genre": "troupe",
+      "titre": "Piquiers (2)",
+      "estimation": "Piquiers : perdu de vue",
+      "source": "au contact : Hommes d'armes (4)",
+      "age": "1 jour",
+      "age_heures": 46,
+      "vu_au_tour": 45,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dra-archers",
+      "pion": "dra-archers",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers : perdu de vue",
+      "source": "au contact : Hommes d'armes (4)",
+      "age": "1 jour",
+      "age_heures": 46,
+      "vu_au_tour": 45,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dra-scorpions",
+      "pion": "dra-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "vu par : Éclaireurs à cheval (1)",
+      "age": "5 jours",
+      "age_heures": 114,
+      "vu_au_tour": 11,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dra-macons",
+      "pion": "dra-macons",
+      "pion_type": "macons",
+      "genre": "troupe",
+      "titre": "Maçons et charpentiers (3)",
+      "estimation": "Maçons et charpentiers : n'est plus là où on l'avait vu (La porte des Dragons) — parti on ne sait où",
+      "source": "lieu revu vide par Hommes d'armes (4) au tour 13",
+      "age": "5 jours",
+      "age_heures": 112,
+      "vu_au_tour": 12,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 13
+    },
+    {
+      "id": "obs-res-scorpions-mobiles",
+      "pion": "res-scorpions-mobiles",
+      "pion_type": "scorpions-mobiles",
+      "genre": "engin",
+      "titre": "Batterie de scorpions mobile",
+      "estimation": "Batterie de scorpions mobile : perdu de vue",
+      "source": "vu par : Éclaireurs à cheval (1)",
+      "age": "5 jours",
+      "age_heures": 114,
+      "vu_au_tour": 11,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dieux-milice",
+      "pion": "dieux-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "vu par : Éclaireurs à cheval (1)",
+      "age": "5 jours",
+      "age_heures": 114,
+      "vu_au_tour": 11,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-vieille-milice",
+      "pion": "vieille-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine (3)",
+      "estimation": "Milice urbaine — environ 280 hommes — La Vieille Porte",
+      "source": "au contact : Levées",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "confirmé",
+      "x": 1950,
+      "y": 2380,
+      "secteur": "porte-vieille"
+    },
+    {
+      "id": "obs-foule-porte-vieille",
+      "pion": "foule-porte-vieille",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule de La Vieille Porte",
+      "estimation": "Milice urbaine — environ 460 hommes — La Vieille Porte — foule levée contre les Verts, pas contre vous",
+      "contre": "verts",
+      "source": "au contact : Levées",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "confirmé",
+      "x": 1830,
+      "y": 2620,
+      "secteur": "porte-vieille"
+    },
+    {
+      "id": "obs-foule-guilde",
+      "pion": "foule-guilde",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule de La Guilde des Alchimistes",
+      "estimation": "Milice urbaine : perdu de vue",
+      "contre": "verts",
+      "source": "au contact : Hommes d'armes (4)",
+      "age": "12 heures",
+      "age_heures": 12,
+      "vu_au_tour": 62,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-foule-grande-place",
+      "pion": "foule-grande-place",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule de La grande place",
+      "estimation": "Milice urbaine — environ 500 hommes — La grande place — foule levée contre les Verts, pas contre vous",
+      "contre": "verts",
+      "source": "au contact : Archers",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "confirmé",
+      "x": 2376,
+      "y": 1824,
+      "secteur": "grande-place"
+    }
+  ],
+  "portes": [
+    {
+      "porte": "La porte des Dragons",
+      "quartier": "La porte des Dragons",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 46,
+      "source": "vu par : Train de bagages (2)",
+      "age": "1 jour"
+    },
+    {
+      "porte": "La Vieille Porte",
+      "quartier": "La Vieille Porte",
+      "etat": "ouverte",
+      "on_passe": true,
+      "dit": "elle est ouverte : on passe",
+      "vu_au_tour": 68,
+      "source": "vu par : Levées",
+      "age": "à l'instant"
+    },
+    {
+      "porte": "La porte de la Gadoue",
+      "quartier": "La porte de la Gadoue",
+      "etat": "brèche",
+      "on_passe": true,
+      "dit": "la sape y a ouvert une brèche : on passe (tombée au tour 5)",
+      "vu_au_tour": 68,
+      "source": "vu par : Sapeurs (2)",
+      "age": "à l'instant"
+    },
+    {
+      "porte": "La porte de Fer",
+      "quartier": "La porte de Fer",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 68,
+      "source": "vu par : Chevaliers et lances (1)",
+      "age": "à l'instant"
+    },
+    {
+      "porte": "La porte de la Fosse",
+      "quartier": "La Fosse aux Dragons",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, entamée",
+      "vu_au_tour": 46,
+      "source": "vu par : Hommes d'armes (4)",
+      "age": "1 jour"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 58,
+      "parti_au_tour": 58,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Une fumée nouvelle montre que le feu a repris aux quartiers du nord après votre rapport. Reprenez immédiatement l'extinction et les coupures de propagation depuis les Trois-Seaux ; sauver les habitants et les vivres prime sur rester dans une maison en flammes. Gardez nos garnisons et vérifiez effectivement la garde et la quantité du dépôt de la Guilde. Le convoi a livré : n'en renvoyez pas un autre par le Culpucier maintenant en émeute. — LIMITE : Les foules de la Vieille Porte, de la Guilde et du Culpucier sont levées contre les Verts : pas de tir à vue sur elles, pas de charge ni de poursuite. Garder les accès sans se mêler aux pillards. Ne pas entrer dans le foyer de la porte des Dragons ni laisser le grain sans garde. — DEVANT L'IMPRÉVU : Si le feu encercle les piquiers, gagnez en ordre la lisière sûre et poursuivez l'extinction depuis là ; ne sacrifiez pas la troupe à un quartier. Si le dépôt manque, rapportez le manque réel plutôt que le reconstituer sur papier. À la seconde heure, maintenez la lutte tant que le foyer menace ; s'il recule, surveillez les braises et gardez une issue de retrait. — COMPTE RENDU ATTENDU : Fin des deux heures : étendue du feu, pertes, position des piquiers, habitants évacués, dépôt réellement compté et gardé. Porteur par le détour annoncé via Crochet et marché, en vérifiant la route, pas à travers la foule du Culpucier.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "n-hda",
+          "nom": "Hommes d'armes (4)",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "un capitaine de renom",
+          "position": {
+            "x": 2950,
+            "y": 2200,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "guilde",
+              "nom": "La Guilde des Alchimistes"
+            },
+            "repere": {
+              "nom": "La place des Boulangers",
+              "id": "place-boulangers",
+              "distance_m": 271,
+              "distance_texte": "250 m",
+              "direction": "à l'est"
+            },
+            "texte": "La Guilde des Alchimistes — 250 m à l'est de : La place des Boulangers"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Une fumée nouvelle montre que le feu a repris aux quartiers du nord après votre rapport. Reprenez immédiatement l'extinction et les coupures de propagation depuis les Trois-Seaux ; sauver les habitants et les vivres prime sur rester dans une maison en flammes. Gardez nos garnisons et vérifiez effectivement la garde et la quantité du dépôt de la Guilde. Le convoi a livré : n'en renvoyez pas un autre par le Culpucier maintenant en émeute.",
+        "condition": "Si le feu encercle les piquiers, gagnez en ordre la lisière sûre et poursuivez l'extinction depuis là ; ne sacrifiez pas la troupe à un quartier. Si le dépôt manque, rapportez le manque réel plutôt que le reconstituer sur papier. À la seconde heure, maintenez la lutte tant que le foyer menace ; s'il recule, surveillez les braises et gardez une issue de retrait.",
+        "suite": null,
+        "arret": "Les foules de la Vieille Porte, de la Guilde et du Culpucier sont levées contre les Verts : pas de tir à vue sur elles, pas de charge ni de poursuite. Garder les accès sans se mêler aux pillards. Ne pas entrer dans le foyer de la porte des Dragons ni laisser le grain sans garde.",
+        "roles": "",
+        "message": {
+          "mission": "Une fumée nouvelle montre que le feu a repris aux quartiers du nord après votre rapport. Reprenez immédiatement l'extinction et les coupures de propagation depuis les Trois-Seaux ; sauver les habitants et les vivres prime sur rester dans une maison en flammes. Gardez nos garnisons et vérifiez effectivement la garde et la quantité du dépôt de la Guilde. Le convoi a livré : n'en renvoyez pas un autre par le Culpucier maintenant en émeute.",
+          "limite": "Les foules de la Vieille Porte, de la Guilde et du Culpucier sont levées contre les Verts : pas de tir à vue sur elles, pas de charge ni de poursuite. Garder les accès sans se mêler aux pillards. Ne pas entrer dans le foyer de la porte des Dragons ni laisser le grain sans garde.",
+          "imprevu": "Si le feu encercle les piquiers, gagnez en ordre la lisière sûre et poursuivez l'extinction depuis là ; ne sacrifiez pas la troupe à un quartier. Si le dépôt manque, rapportez le manque réel plutôt que le reconstituer sur papier. À la seconde heure, maintenez la lutte tant que le foyer menace ; s'il recule, surveillez les braises et gardez une issue de retrait.",
+          "compte_rendu": "Fin des deux heures : étendue du feu, pertes, position des piquiers, habitants évacués, dépôt réellement compté et gardé. Porteur par le détour annoncé via Crochet et marché, en vérifiant la route, pas à travers la foule du Culpucier."
+        },
+        "bataille": {
+          "id": "rhaenyra-la-colonne-du-nord",
+          "nom": "La colonne du nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "n-hda",
+              "nom": "Hommes d'armes (4)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "n-piques",
+              "nom": "Piquiers"
+            },
+            {
+              "id": "n-archers",
+              "nom": "Archers"
+            },
+            {
+              "id": "n-levees",
+              "nom": "Levées"
+            },
+            {
+              "id": "n-sapeurs",
+              "nom": "Sapeurs (2)"
+            },
+            {
+              "id": "n-train",
+              "nom": "Train de bagages (2)"
+            },
+            {
+              "id": "n-chevaliers",
+              "nom": "Chevaliers et lances (1)"
+            },
+            {
+              "id": "n-eclaireurs",
+              "nom": "Éclaireurs à cheval (1)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "L'escadre",
+          "chef": "le capitaine des Nef amirale",
+          "su_au_tour": 57,
+          "ou": "Le port et ses hangars",
+          "mission": "Le sud est défendu et le Boyau gardé : complétez notre reconnaissance par le côté maritime oriental du château. Sans débarquer, faites observer par une partie de vos barques les abords du Pied des échelles, du Premier b…",
+          "mission_au_tour": 56
+        },
+        {
+          "bataille": "L'assaut du port et de la Gadoue",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 57,
+          "ou": "Le marché aux poissons",
+          "hommes": 1930,
+          "mission": "Je retiens le Mur du nord comme objectif de reconnaissance, pas encore d'assaut. Faites vérifier par une petite reconnaissance discrète l'itinéraire depuis nos appuis du marché vers l'extérieur de ce mur, son état et sa…",
+          "mission_au_tour": 58
+        },
+        {
+          "bataille": "La garde des routes du couchant",
+          "chef": "le capitaine des Chevaliers et lances",
+          "su_au_tour": 57,
+          "ou": "Le faubourg de la Rose",
+          "hommes": 820,
+          "mission": "La proximité de miliciens en fuite a suspendu votre réserve. Faites reconnaître un contournement local vers les rues déjà tenues, puis reprenez la progression vers le vieux septuaire si le chemin est effectivement libre…",
+          "mission_au_tour": 58
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 65,
+      "parti_au_tour": 65,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Les coureurs de l'avant-garde royale sont en vue ; elle est annoncée devant la ville ce soir. Préparez la défense des accès que nous tenons et une retraite locale sûre pour vos cavaliers de Rosby, sans quitter maintenant leurs observations. Rétablissez la garde réelle de la Guilde, abandonnée par erreur : point de garnison 2832,1848, pas les quartiers du nord. Faites reconnaître l'axe des secours et préserver les vivres. — LIMITE : Ne livrez pas bataille rangée aux secours avec une patrouille. Pas d'entrée par Fer fermée ni par un incendie. Les foules contre les Verts ne sont pas nos ennemies. Conservez les garnisons et au moins une issue de retrait. — DEVANT L'IMPRÉVU : Si une colonne supérieure approche des cavaliers, décrochez avant enveloppement par la dernière route reconnue vers un appui noir ; ne forcez pas une porte pour rentrer. Si la Guilde est devenue dangereuse, tenez son accès sûr et protégez le grain sans attaquer les habitants. À la seconde heure, achevez ces dispositions et rapportez ce qui est effectivement en place. — COMPTE RENDU ATTENDU : Position, direction et force approximative des secours si vus ; route de retrait réellement praticable ; retour des hommes d'armes à la Guilde, quantité de grain et garde effectives. Signalez tout obstacle au porteur.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "n-hda",
+          "nom": "Hommes d'armes (4)",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "un capitaine de renom",
+          "position": {
+            "x": 2450,
+            "y": 2600,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "quartiers-nord",
+              "nom": "Les quartiers du nord"
+            },
+            "repere": {
+              "nom": "La place des Trois-Seaux",
+              "id": "trois-seaux",
+              "distance_m": 288,
+              "distance_texte": "300 m",
+              "direction": "au nord-ouest"
+            },
+            "texte": "Les quartiers du nord — 300 m au nord-ouest de : La place des Trois-Seaux"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Les coureurs de l'avant-garde royale sont en vue ; elle est annoncée devant la ville ce soir. Préparez la défense des accès que nous tenons et une retraite locale sûre pour vos cavaliers de Rosby, sans quitter maintenant leurs observations. Rétablissez la garde réelle de la Guilde, abandonnée par erreur : point de garnison 2832,1848, pas les quartiers du nord. Faites reconnaître l'axe des secours et préserver les vivres.",
+        "condition": "Si une colonne supérieure approche des cavaliers, décrochez avant enveloppement par la dernière route reconnue vers un appui noir ; ne forcez pas une porte pour rentrer. Si la Guilde est devenue dangereuse, tenez son accès sûr et protégez le grain sans attaquer les habitants. À la seconde heure, achevez ces dispositions et rapportez ce qui est effectivement en place.",
+        "suite": null,
+        "arret": "Ne livrez pas bataille rangée aux secours avec une patrouille. Pas d'entrée par Fer fermée ni par un incendie. Les foules contre les Verts ne sont pas nos ennemies. Conservez les garnisons et au moins une issue de retrait.",
+        "roles": "",
+        "message": {
+          "mission": "Les coureurs de l'avant-garde royale sont en vue ; elle est annoncée devant la ville ce soir. Préparez la défense des accès que nous tenons et une retraite locale sûre pour vos cavaliers de Rosby, sans quitter maintenant leurs observations. Rétablissez la garde réelle de la Guilde, abandonnée par erreur : point de garnison 2832,1848, pas les quartiers du nord. Faites reconnaître l'axe des secours et préserver les vivres.",
+          "limite": "Ne livrez pas bataille rangée aux secours avec une patrouille. Pas d'entrée par Fer fermée ni par un incendie. Les foules contre les Verts ne sont pas nos ennemies. Conservez les garnisons et au moins une issue de retrait.",
+          "imprevu": "Si une colonne supérieure approche des cavaliers, décrochez avant enveloppement par la dernière route reconnue vers un appui noir ; ne forcez pas une porte pour rentrer. Si la Guilde est devenue dangereuse, tenez son accès sûr et protégez le grain sans attaquer les habitants. À la seconde heure, achevez ces dispositions et rapportez ce qui est effectivement en place.",
+          "compte_rendu": "Position, direction et force approximative des secours si vus ; route de retrait réellement praticable ; retour des hommes d'armes à la Guilde, quantité de grain et garde effectives. Signalez tout obstacle au porteur."
+        },
+        "bataille": {
+          "id": "rhaenyra-la-colonne-du-nord",
+          "nom": "La colonne du nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "n-hda",
+              "nom": "Hommes d'armes (4)"
+            },
+            {
+              "id": "n-piques",
+              "nom": "Piquiers"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "n-archers",
+              "nom": "Archers"
+            },
+            {
+              "id": "n-levees",
+              "nom": "Levées"
+            },
+            {
+              "id": "n-sapeurs",
+              "nom": "Sapeurs (2)"
+            },
+            {
+              "id": "n-train",
+              "nom": "Train de bagages (2)"
+            },
+            {
+              "id": "n-chevaliers",
+              "nom": "Chevaliers et lances (1)"
+            },
+            {
+              "id": "n-eclaireurs",
+              "nom": "Éclaireurs à cheval (1)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "L'escadre",
+          "chef": "le capitaine des Nef amirale",
+          "su_au_tour": 64,
+          "ou": "Le port et ses hangars",
+          "mission": "J'autorise un débarquement de reconnaissance limité pour résoudre l'observation orientale impossible depuis l'eau. Avec les seuls hommes disponibles de vos barques, vérifiez un point de débarquement puis cherchez à obse…",
+          "mission_au_tour": 65
+        },
+        {
+          "bataille": "L'assaut du port et de la Gadoue",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 64,
+          "ou": "Le marché aux poissons",
+          "hommes": 1930,
+          "mission": "La reconnaissance a repris le chemin court sous la courtine sud : changez réellement son itinéraire. Rappelez tout observateur engagé près du Boyau, puis cherchez le chemin extérieur du Mur du nord par les casernes du G…",
+          "mission_au_tour": 63
+        },
+        {
+          "bataille": "La garde des routes du couchant",
+          "chef": "le capitaine des Chevaliers et lances",
+          "su_au_tour": 64,
+          "ou": "Le faubourg de la Rose",
+          "hommes": 820,
+          "mission": "L'avant-garde du roi est annoncée devant la ville ce soir, ses coureurs sont en vue. Poursuivez dès le jour votre reconnaissance vers le vieux septuaire et l'occupation paisible si possible ; ajoutez à votre blocus la s…",
+          "mission_au_tour": 65
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 67,
+      "parti_au_tour": 67,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : L'avant-garde est désormais confirmée au couchant : environ 800 hommes d'armes en -1750,1700 et 200 archers en -1750,1760, rapport T67. Préparez la défense de la Vieille Porte depuis nos positions intérieures tout en gardant la Guilde et les quartiers. Votre éclaireur de Fer est signalé à 98 m des arbalétriers ennemis : éloignez-le de leur tir, cessez cette observation rapprochée et faites vérifier un retrait sûr des cavaliers de Rosby vers nos appuis du port par l'extérieur. — LIMITE : Ni attaque de Fer fermée ni traversée du feu des Dragons. Ne videz pas les quartiers pour former une colonne extérieure. La Vieille Porte reste défendue ; les foules contre les Verts ne sont pas nos cibles. Ne comptez pas sur une intervention de dragon ou d'une autre bataille. — DEVANT L'IMPRÉVU : Si les secours gagnent la Vieille Porte, défendez ses accès et les rues depuis les abris sans sortie en plaine. Si un retrait de Rosby est barré, conservez l'espace pour éviter l'encerclement et choisissez un détour reconnu, jamais une porte fermée. À la seconde heure, maintenez les garnisons et achevez la mise en sûreté des observateurs. Aucun rapport depuis deux tours : envoyez une réponse par la Gadoue dès réception. — COMPTE RENDU ATTENDU : Position réelle des cavaliers et route de retrait vérifiée ; état de la Vieille Porte, défense et circulation ; garde et quantité des vivres à la Guilde ; pertes. Rapport daté dès réception puis en fin de tour.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "n-hda",
+          "nom": "Hommes d'armes (4)",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "un capitaine de renom",
+          "position": {
+            "x": 2832,
+            "y": 1848,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "guilde",
+              "nom": "La Guilde des Alchimistes"
+            },
+            "repere": {
+              "nom": "La Guilde des Alchimistes",
+              "distance_m": 0,
+              "distance_texte": "0 m",
+              "direction": null
+            },
+            "texte": "La Guilde des Alchimistes — La Guilde des Alchimistes"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "L'avant-garde est désormais confirmée au couchant : environ 800 hommes d'armes en -1750,1700 et 200 archers en -1750,1760, rapport T67. Préparez la défense de la Vieille Porte depuis nos positions intérieures tout en gardant la Guilde et les quartiers. Votre éclaireur de Fer est signalé à 98 m des arbalétriers ennemis : éloignez-le de leur tir, cessez cette observation rapprochée et faites vérifier un retrait sûr des cavaliers de Rosby vers nos appuis du port par l'extérieur.",
+        "condition": "Si les secours gagnent la Vieille Porte, défendez ses accès et les rues depuis les abris sans sortie en plaine. Si un retrait de Rosby est barré, conservez l'espace pour éviter l'encerclement et choisissez un détour reconnu, jamais une porte fermée. À la seconde heure, maintenez les garnisons et achevez la mise en sûreté des observateurs. Aucun rapport depuis deux tours : envoyez une réponse par la Gadoue dès réception.",
+        "suite": null,
+        "arret": "Ni attaque de Fer fermée ni traversée du feu des Dragons. Ne videz pas les quartiers pour former une colonne extérieure. La Vieille Porte reste défendue ; les foules contre les Verts ne sont pas nos cibles. Ne comptez pas sur une intervention de dragon ou d'une autre bataille.",
+        "roles": "",
+        "message": {
+          "mission": "L'avant-garde est désormais confirmée au couchant : environ 800 hommes d'armes en -1750,1700 et 200 archers en -1750,1760, rapport T67. Préparez la défense de la Vieille Porte depuis nos positions intérieures tout en gardant la Guilde et les quartiers. Votre éclaireur de Fer est signalé à 98 m des arbalétriers ennemis : éloignez-le de leur tir, cessez cette observation rapprochée et faites vérifier un retrait sûr des cavaliers de Rosby vers nos appuis du port par l'extérieur.",
+          "limite": "Ni attaque de Fer fermée ni traversée du feu des Dragons. Ne videz pas les quartiers pour former une colonne extérieure. La Vieille Porte reste défendue ; les foules contre les Verts ne sont pas nos cibles. Ne comptez pas sur une intervention de dragon ou d'une autre bataille.",
+          "imprevu": "Si les secours gagnent la Vieille Porte, défendez ses accès et les rues depuis les abris sans sortie en plaine. Si un retrait de Rosby est barré, conservez l'espace pour éviter l'encerclement et choisissez un détour reconnu, jamais une porte fermée. À la seconde heure, maintenez les garnisons et achevez la mise en sûreté des observateurs. Aucun rapport depuis deux tours : envoyez une réponse par la Gadoue dès réception.",
+          "compte_rendu": "Position réelle des cavaliers et route de retrait vérifiée ; état de la Vieille Porte, défense et circulation ; garde et quantité des vivres à la Guilde ; pertes. Rapport daté dès réception puis en fin de tour."
+        },
+        "bataille": {
+          "id": "rhaenyra-la-colonne-du-nord",
+          "nom": "La colonne du nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "n-hda",
+              "nom": "Hommes d'armes (4)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "n-piques",
+              "nom": "Piquiers"
+            },
+            {
+              "id": "n-archers",
+              "nom": "Archers"
+            },
+            {
+              "id": "n-levees",
+              "nom": "Levées"
+            },
+            {
+              "id": "n-sapeurs",
+              "nom": "Sapeurs (2)"
+            },
+            {
+              "id": "n-train",
+              "nom": "Train de bagages (2)"
+            },
+            {
+              "id": "n-chevaliers",
+              "nom": "Chevaliers et lances (1)"
+            },
+            {
+              "id": "n-eclaireurs",
+              "nom": "Éclaireurs à cheval (1)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "L'escadre",
+          "chef": "le capitaine des Nef amirale",
+          "su_au_tour": 67,
+          "ou": "Le port et ses hangars",
+          "mission": "Corrigez la reconnaissance orientale : Pied des échelles est un objectif d'observation à terre, pas une destination navigable. Les barques cherchent seulement un point d'accostage réel sur la rive extérieure du château.…",
+          "mission_au_tour": 66
+        },
+        {
+          "bataille": "L'assaut du port et de la Gadoue",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 67,
+          "ou": "Le marché aux poissons",
+          "hommes": 1920,
+          "mission": "Fait nouveau : Fumée-des-Mers a essuyé un trait depuis la Voûte de la barbacane à sa première descente hier ; elle a rompu sans confirmer la garde du Mur du nord. Les secours sont annoncés devant la ville ce soir. Achev…",
+          "mission_au_tour": 66
+        },
+        {
+          "bataille": "La garde des routes du couchant",
+          "chef": "le capitaine des Chevaliers et lances",
+          "su_au_tour": 67,
+          "ou": "Le faubourg de la Rose",
+          "hommes": 820,
+          "mission": "Les secours sont maintenant vus : environ 800 hommes d'armes en -1750,1700 et 200 archers en -1750,1760, rapport de votre bataille daté T67. La sauvegarde des postes du couchant passe avant le septuaire. Regroupez les é…",
+          "mission_au_tour": 67
+        }
+      ]
+    }
+  ],
+  "souverain": {
+    "nom": "Rhaenyra Targaryen",
+    "dernier_lieu_connu": "Le port et ses hangars"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 68
+  }
+}

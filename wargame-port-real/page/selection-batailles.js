@@ -1,8 +1,8 @@
-// Les batailles, rangées dans le menu de droite de l'écran de sélection (serveur : outils/batailles-serveur.mjs,
-// /api/batailles). Module autonome : le lien « Batailles » de l'en-tête de « L'armée » bascule le panneau de droite entre
-// la liste de l'armée et les batailles. On range en GLISSANT une troupe sur une bataille (ou sur « nouvelle bataille ») ;
-// le bouton « Retirer », à droite de chaque troupe rangée, la remet hors bataille. L'étoile désigne la troupe du chef.
-// Le bouton « Ajouter » d'une bataille arme l'ajout au clic : chaque pion cliqué sur la carte entre dans cette bataille
+// Les colonnes de commandants (serveur : outils/batailles-serveur.mjs, /api/batailles). Elles occupent l'onglet « Colonnes »
+// du menu de gauche. On range en GLISSANT une troupe dans la colonne de son commandant ; les données conservent leur nom
+// historique « batailles » pour rester compatibles avec le moteur. L'étoile désigne la troupe auprès de laquelle le
+// commandant se tient. Le bouton « Ajouter » d'une colonne arme l'ajout au clic : chaque pion cliqué sur la carte entre
+// dans cette colonne
 // (un pion qui y est déjà en sort) ; un second clic sur le bouton, ou Échap, en sort. Sur la carte, chaque pion rangé
 // porte en permanence une bordure à la couleur de sa bataille, la même que le bord gauche de la bataille dans le menu.
 // Un clic sur la ligne d'une troupe la met en évidence sur la carte (la page la choisit et y recentre la carte) ; la
@@ -14,11 +14,23 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const siege = (new URLSearchParams(location.search).get('joueur') || '').toLowerCase();
 const API = `/api/batailles?joueur=${encodeURIComponent(siege)}`;
+const API_COMMANDANTS = `/api/commandants?joueur=${encodeURIComponent(siege)}`;
 
 const STYLE = `
 #batailles-panneau { flex: 1; overflow-y: auto; margin: 0; padding: 4px 8px 10px; font-size: 13px; }
-#batailles-panneau[hidden], #armee .cache-par-batailles { display: none !important; }
+#batailles-panneau[hidden] { display: none !important; }
 #batailles-panneau .regle { margin: 6px 0; color: var(--encre-douce); font-size: 12px; line-height: 1.35; }
+#batailles-panneau .cmd-roster { margin: 5px 0 8px; padding: 6px; border: 1px solid var(--filet); border-radius: 6px; background: var(--papier); }
+#batailles-panneau .cmd-roster > summary { cursor: pointer; font-weight: 700; }
+#batailles-panneau .cmd-roster-list { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 6px; }
+#batailles-panneau .cmd-profil-carte { padding: 4px 6px; border: 1px solid var(--filet); border-radius: 5px; background: #fffdf6; }
+#batailles-panneau .cmd-profil-carte > summary { cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 12px; }
+#batailles-panneau .cmd-profil-carte img { width: 25px; height: 29px; object-fit: contain; }
+#batailles-panneau .cmd-profil-carte small { display: block; color: var(--encre-douce); }
+#batailles-panneau .cmd-profil-carte p { margin: 4px 0; font-size: 11.5px; }
+#batailles-panneau .cmd-traits { color: var(--encre-douce); }
+#batailles-panneau .icone-unite { width: 28px; height: 28px; object-fit: contain; pointer-events: none; }
+#batailles-panneau li.sans-icone > span:first-child { width: 28px; }
 #batailles-panneau .etat { float: right; color: var(--encre-douce); font-size: 12px; }
 #batailles-panneau .etat.erreur, #batailles-panneau .avis { color: var(--refus, #a3182b); }
 #batailles-panneau .bat { margin: 8px 0; padding: 6px; border: 1px solid var(--filet); border-left: 4px solid var(--encre); border-radius: 6px; background: #fffdf6; }
@@ -29,11 +41,21 @@ const STYLE = `
 #batailles-panneau .tete input { flex: 1; min-width: 0; font: inherit; font-weight: 700; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 2px 4px; }
 #batailles-panneau .tete input:hover, #batailles-panneau .tete input:focus { border-color: var(--filet); background: #fff; }
 #batailles-panneau .tete strong { flex: 1; }
+#batailles-panneau .cmd-identite { display: flex; align-items: center; gap: 7px; margin: 3px 0; }
+#batailles-panneau .cmd-identite img { width: 30px; height: 34px; object-fit: contain; }
+#batailles-panneau .cmd-identite strong, #batailles-panneau .cmd-identite small { display: block; }
+#batailles-panneau .cmd-identite small, #batailles-panneau .cmd-sans { color: var(--encre-douce); font-size: 11px; }
+#batailles-panneau .cmd-sans { margin: 3px 0; }
+#batailles-panneau .cmd-colonne { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 5px; margin: 4px 0 6px; color: var(--encre-douce); font-size: 12px; }
+#batailles-panneau .cmd-colonne select { width: 100%; max-width: none; }
+#batailles-panneau .cmd-profil { margin: 3px 0 6px; color: var(--encre-douce); font-size: 11px; }
+#batailles-panneau .cmd-profil summary { cursor: pointer; }
+#batailles-panneau .cmd-profil p { margin: 3px 0; }
 #batailles-panneau .total { color: var(--encre-douce); font-size: 12px; white-space: nowrap; }
 #batailles-panneau ul { list-style: none; margin: 0; padding: 0; }
-#batailles-panneau li { display: grid; grid-template-columns: auto 1fr auto; gap: 0 6px; align-items: center; margin: 3px 0; padding: 4px 6px; border: 1px solid var(--filet); border-radius: 5px; background: var(--papier, #f6f0e0); cursor: grab; }
+#batailles-panneau li { display: grid; grid-template-columns: auto 28px minmax(0, 1fr) auto; gap: 0 6px; align-items: center; margin: 3px 0; padding: 4px 6px; border: 1px solid var(--filet); border-radius: 5px; background: var(--papier, #f6f0e0); cursor: grab; }
 #batailles-panneau li.est-chef { border-color: #c9a24d; }
-#batailles-panneau li small { grid-column: 2 / 4; color: var(--encre-douce); font-size: 11.5px; }
+#batailles-panneau li small { grid-column: 3 / 5; color: var(--encre-douce); font-size: 11.5px; }
 #batailles-panneau li .eff { color: var(--encre-douce); font-size: 12px; white-space: nowrap; }
 #batailles-panneau li .droite { display: flex; gap: 6px; align-items: center; }
 #batailles-panneau li.vide { display: block; cursor: default; border: 0; background: none; color: var(--encre-douce); font-style: italic; }
@@ -43,9 +65,8 @@ const STYLE = `
 #batailles-panneau select { font: inherit; font-size: 12px; max-width: 120px; }
 #batailles-panneau.fige li { cursor: default; }
 #batailles-panneau.fige button, #batailles-panneau.fige select, #batailles-panneau.fige .nouvelle { display: none; }
-#batailles-panneau .detachee { grid-column: 2 / 4; color: var(--refus, #a3182b); font-size: 11.5px; }
+#batailles-panneau .detachee { grid-column: 3 / 5; color: var(--refus, #a3182b); font-size: 11.5px; }
 #batailles-panneau .alerte { margin: 2px 0 4px; color: var(--refus, #a3182b); font-size: 12px; line-height: 1.3; }
-#lien-batailles.actif { font-weight: 700; }
 #batailles-panneau li.vue { outline: 2px solid #c9a24d; background: #fbf3dc; }
 #batailles-panneau button.revendre { border: 0; background: none; padding: 0 3px; font-size: 13px; color: var(--refus, #a3182b); }
 #batailles-panneau button.revendre:disabled { color: #b9b0a0; cursor: default; }
@@ -59,18 +80,16 @@ body.ajout-bataille #carte .pion { cursor: copy; }
 #carte .pion .lisere-bat-fond { fill: none; stroke: #fffdf6; stroke-width: 6; pointer-events: none; }
 `;
 
-if (siege && $('lien-batailles') && $('liste-armee')) installer();
+if (siege && $('onglet-commandants') && $('liste-armee')) installer();
 
 function installer() {
-  const lien = $('lien-batailles'), liste = $('liste-armee'), aide = document.querySelector('#armee .aide');
+  const liste = $('liste-armee'), racine = $('onglet-commandants');
   document.head.append(Object.assign(document.createElement('style'), { textContent: STYLE }));
-  const P = Object.assign(document.createElement('section'), { id: 'batailles-panneau', hidden: true });
-  P.setAttribute('aria-label', 'Les batailles');
-  liste.before(P);
-  lien.removeAttribute('onclick');
-  lien.title = 'Ranger vos troupes en batailles : glissez une troupe sur une bataille';
+  const P = Object.assign(document.createElement('section'), { id: 'batailles-panneau' });
+  P.setAttribute('aria-label', 'Les colonnes commandées');
+  racine.replaceChildren(P);
 
-  let d = null, batailles = [], ouvert = false, glisse = null, minuterie = null, enAttente = false, etat = '', erreur = false;
+  let d = null, dc = null, batailles = [], ouvert = false, glisse = null, minuterie = null, enAttente = false, etat = '', erreur = false;
   const troupe = (id) => d.troupes.find((t) => t.id === id);
   // une couleur par bataille, dans l'ordre du menu : des tons francs, pour vérifier d'un coup d'œil qui est avec qui
   const TEINTES = ['#2f5f95', '#b8860b', '#8a3ea0', '#2f8f6a', '#c0492f', '#3aa0c8', '#7a7a2a', '#d05a9a'];
@@ -125,21 +144,18 @@ function installer() {
 
   function basculer(vers) {
     ouvert = vers;
-    P.hidden = !ouvert;
-    liste.classList.toggle('cache-par-batailles', ouvert);
-    aide?.classList.toggle('cache-par-batailles', ouvert);
-    lien.textContent = ouvert ? "← L'armée" : 'Batailles';
-    lien.classList.toggle('actif', ouvert);
     if (ouvert) charger();
   }
-  lien.addEventListener('click', (ev) => { ev.preventDefault(); basculer(!ouvert); });
+  window.addEventListener('selection-commandants-actif', () => basculer(true));
 
   async function charger() {
     try {
       const r = await fetch(API, { cache: 'no-cache' }), j = await r.json();
       if (!r.ok) { P.innerHTML = `<p class="avis">${esc(j.erreur || `Erreur ${r.status}`)}</p>`; return; }
       d = j;
-      batailles = d.batailles.map((b) => ({ nom: b.nom, chef: b.chef?.pion, membres: b.membres.filter((m) => troupe(m)) })).filter((b) => b.membres.length);
+      const rc = await fetch(API_COMMANDANTS, { cache: 'no-store' }), cj = await rc.json();
+      dc = rc.ok ? cj.camps?.[0] || null : null;
+      batailles = d.batailles.map((b) => ({ id: b.id, nom: b.nom, chef: b.chef?.pion, membres: b.membres.filter((m) => troupe(m)) })).filter((b) => b.membres.length);
       dessiner();
     } catch (e) { P.innerHTML = `<p class="avis">${esc(e.message)}</p>`; }
   }
@@ -157,23 +173,35 @@ function installer() {
       return true;
     };
     const pres = etendue ? ` ni à ${etendue} m d’elle` : '';
+  const commandantDu = (b) => dc?.batailles.find((x) => x.id === b.id)?.personnage || '';
+  const nomCommandant = (id) => dc?.personnages.find((p) => p.id === id)?.nom || '';
+  const choixCommandant = (b, i) => {
+    const actif = dc?.personnages.find((p) => p.id === commandantDu(b));
+    return `${actif ? `<div class="cmd-identite"><img src="/page/icones-commandants/${esc(actif.id)}.svg" alt=""><span><strong>${esc(actif.nom)}</strong><small>${esc(actif.titre)}</small></span></div>` : '<p class="cmd-sans">Aucun commandant nommé</p>'}
+      <label class="cmd-colonne"><span>Commandant</span><select data-commandant="${i}" aria-label="Commandant de ${esc(b.nom)}" ${fige || !b.id || !dc?.modifiable ? 'disabled' : ''}><option value="">Capitaine sans nom</option>${(dc?.personnages || []).map((p) => {
+        const ailleurs = dc.batailles.find((x) => x.personnage === p.id && x.id !== b.id);
+        return `<option value="${esc(p.id)}"${commandantDu(b) === p.id ? ' selected' : ''}>${esc(p.nom)}${ailleurs ? ` · échange avec ${esc(ailleurs.nom)}` : ''}</option>`;
+      }).join('')}</select></label>${actif ? `<details class="cmd-profil"><summary>Profil du commandant</summary><p>${esc(actif.portrait)}</p><p>${esc(actif.maniere)}</p>${actif.lecons ? `<p><b>Leçons :</b> ${esc(actif.lecons)}</p>` : ''}</details>` : ''}`;
+  };
     // la croix : revendre l'unité (points rendus), comme dans la liste de l'armée ; grisée pour un pion obligatoire
     const croix = (id, nom) => `<button type="button" class="revendre" data-revendre="${esc(id)}" title="Revendre cette unité : elle quitte l'armée, ses points sont rendus" aria-label="Revendre ${esc(nom)}" ${ligneArmee(id)?.querySelector('.vendre:not([disabled])') ? '' : 'disabled'}>✕</button>`;
+    const iconeUnite = (t) => t?.dessin ? `<img class="icone-unite" src="/pions/${esc(t.dessin)}" alt="" draggable="false" onerror="this.remove()">` : '<span></span>';
+    const listeCommandants = dc?.personnages?.length ? `<details class="cmd-roster" open><summary>Portraits et compétences des commandants (${dc.personnages.length})</summary><div class="cmd-roster-list">${dc.personnages.map((p) => `<details class="cmd-profil-carte"><summary><img src="/page/icones-commandants/${esc(p.id)}.svg" alt=""><span>${esc(p.nom)}<small>${esc(p.titre)}</small><small class="cmd-resume">${esc(p.caractere || 'Caractère non précisé')} · Affinités : ${esc((p.affinites || []).join(', ') || 'aucune')}</small></span></summary><p>${esc(p.portrait)}</p><p><b>Manière :</b> ${esc(p.maniere)}</p>${p.parties?.length ? `<p><b>Expérience :</b> ${esc(p.parties.at(-1).resume || p.parties.at(-1).nom || '')}</p>` : ''}${p.lecons ? `<p><b>Leçons :</b> ${esc(p.lecons)}</p>` : ''}</details>`).join('')}</div></details>` : '';
     const membre = (id, chef, b) => { const t = troupe(id); return `<li draggable="${!fige}" data-id="${esc(id)}" class="${chef ? 'est-chef' : ''}${id === vue ? ' vue' : ''}">
-      <button type="button" class="etoile" data-chef="${esc(id)}" title="${chef ? 'Le commandant se tient avec cette troupe' : 'Placer le commandant avec cette troupe'}" aria-label="Chef">${chef ? '★' : '☆'}</button>
-      <span>${esc(t.nom)}</span>
-      <span class="droite"><span class="eff">${eff(t)}</span><button type="button" data-retirer="${esc(id)}" title="Retirer de cette bataille">Retirer</button>${croix(id, t.nom)}</span>
-      <small>${esc(t.lieu || '')}</small>${loin(id, b) ? `<span class="detachee" title="Elle n’est pas dans le même secteur que la troupe du chef${pres} : les ordres de la bataille ne lui arriveront que par messager, avec son délai. Posez-la dans le secteur du chef${etendue ? ` ou à ${etendue} m de sa troupe` : ''}, ou changez de chef.">⚠ ${etendue ? 'loin du chef' : 'hors du secteur du chef'} : commencera détachée</span>` : ''}</li>`; };
-    const libre = (t) => `<li draggable="${!fige}" data-id="${esc(t.id)}" class="${t.id === vue ? 'vue' : ''}"><span></span><span>${esc(t.nom)}</span>
-      <span class="droite"><span class="eff">${eff(t)}</span><select data-ranger="${esc(t.id)}" aria-label="Ranger ${esc(t.nom)}"><option value="">Ranger…</option>${batailles.map((b, i) => `<option value="${i}">${esc(b.nom)}</option>`).join('')}${batailles.length < d.limite ? '<option value="nouvelle">Nouvelle bataille</option>' : ''}</select>${croix(t.id, t.nom)}</span>
+      <button type="button" class="etoile" data-chef="${esc(id)}" title="${chef ? 'Le commandant est avec cette troupe' : 'Installer le commandant avec cette troupe'}" aria-label="Position du commandant">${chef ? '★' : '☆'}</button>
+      ${iconeUnite(t)}<span>${esc(t.nom)}</span>
+      <span class="droite"><span class="eff">${eff(t)}</span><button type="button" data-retirer="${esc(id)}" title="Retirer de cette colonne">Retirer</button>${croix(id, t.nom)}</span>
+      <small>${esc(t.lieu || '')}</small>${loin(id, b) ? `<span class="detachee" title="Elle n’est pas dans le même secteur que la troupe où se tient le commandant${pres} : ses ordres ne lui arriveront que par messager, avec son délai. Posez-la dans le secteur du commandant${etendue ? ` ou à ${etendue} m de sa troupe` : ''}, ou changez de point de ralliement.">⚠ ${etendue ? 'loin du commandant' : 'hors du secteur du commandant'} : commencera détachée</span>` : ''}</li>`; };
+    const libre = (t) => `<li draggable="${!fige}" data-id="${esc(t.id)}" class="${t.id === vue ? 'vue' : ''}"><span class="cmd-spacer"></span>${iconeUnite(t)}<span>${esc(t.nom)}</span>
+      <span class="droite"><span class="eff">${eff(t)}</span><select data-ranger="${esc(t.id)}" aria-label="Placer ${esc(t.nom)} sous un commandant"><option value="">Placer sous…</option>${batailles.map((b, i) => `<option value="${i}">${esc(nomCommandant(commandantDu(b)) || b.nom)}</option>`).join('')}${batailles.length < d.limite ? '<option value="nouvelle">Nouvelle colonne</option>' : ''}</select>${croix(t.id, t.nom)}</span>
       <small>${esc(t.lieu || '')}</small></li>`;
     if (ajoutA && !batailles.includes(ajoutA)) { ajoutA = null; document.body.classList.remove('ajout-bataille'); }
-    P.innerHTML = `<p class="regle"><span class="etat${erreur ? ' erreur' : ''}">${esc(etat)}</span>${d.limite} bataille${d.limite > 1 ? 's' : ''} au plus. Glissez une troupe sur une bataille ; « Retirer » la remet hors bataille ; l'étoile place le commandant. Une bataille reçoit un seul ordre pour toutes ses troupes.</p>`
-      + (ajoutA ? `<p class="mode-ajout" role="status">Ajout à <strong>${esc(ajoutA.nom)}</strong> : cliquez sur la carte les unités à y mettre (un clic sur une unité qui y est déjà l'en retire). Échap, ou le bouton de nouveau, pour finir.</p>` : '')
+    P.innerHTML = `<p class="regle"><span class="etat${erreur ? ' erreur' : ''}">${esc(etat)}</span>Une colonne rassemble les troupes d’un commandant. Glissez les unités sous leur commandant ; choisissez aussi où il se tient avec son étoile. ${d.limite} colonnes au plus.</p>${listeCommandants}`
+      + (ajoutA ? `<p class="mode-ajout" role="status">Ajout à <strong>${esc(nomCommandant(commandantDu(ajoutA)) || ajoutA.nom)}</strong> : cliquez sur la carte les unités à placer dans cette colonne (un clic sur une unité qui y est déjà l'en retire). Échap, ou le bouton de nouveau, pour finir.</p>` : '')
       + (d.raison ? `<p class="avis">${esc(d.raison)}</p>` : '')
-      + batailles.map((b, i) => `<div class="bat${b === ajoutA ? ' ajout' : ''}" data-col="${i}" style="--bat:${teinte(i)};border-left-color:${teinte(i)}"><div class="tete">${fige ? `<strong>${esc(b.nom)}</strong>` : `<input data-nom="${i}" value="${esc(b.nom)}" maxlength="40" aria-label="Nom de la bataille">`}<span class="total">${b.membres.length} tr., ${effectif(b.membres)} h.</span><button type="button" class="ajouter" data-ajouter="${i}" aria-pressed="${b === ajoutA}" title="Puis cliquez sur la carte les unités à mettre dans cette bataille">${b === ajoutA ? 'Terminer' : 'Ajouter'}</button><button type="button" data-dissoudre="${i}" title="Dissoudre cette bataille : ses troupes repassent hors bataille">✕</button></div>${b.membres.some((m) => loin(m, b)) ? `<p class="alerte">${b.membres.filter((m) => loin(m, b)).length} troupe(s) ${etendue ? 'loin du chef' : 'hors du secteur du chef'} : elles ne recevront les ordres que par messager.</p>` : ''}<ul>${b.membres.map((m) => membre(m, m === b.chef, b)).join('')}</ul></div>`).join('')
-      + (!fige && batailles.length < d.limite ? '<div class="bat nouvelle" data-col="nouvelle">Glissez ici une troupe pour former une nouvelle bataille</div>' : '')
-      + `<div class="bat libres" data-col="-1"><div class="tete"><strong>Hors bataille</strong><span class="total">${libres.length} tr.</span></div><ul>${libres.map(libre).join('') || '<li class="vide">Toutes vos troupes sont rangées.</li>'}</ul></div>`;
+      + batailles.map((b, i) => `<div class="bat${b === ajoutA ? ' ajout' : ''}" data-col="${i}" style="--bat:${teinte(i)};border-left-color:${teinte(i)}"><div class="tete">${fige ? `<strong>${esc(b.nom)}</strong>` : `<input data-nom="${i}" value="${esc(b.nom)}" maxlength="40" aria-label="Nom de la colonne">`}<span class="total">${b.membres.length} tr., ${effectif(b.membres)} h.</span><button type="button" class="ajouter" data-ajouter="${i}" aria-pressed="${b === ajoutA}" title="Puis cliquez sur la carte les unités à placer dans cette colonne">${b === ajoutA ? 'Terminer' : 'Ajouter'}</button><button type="button" data-dissoudre="${i}" title="Dissoudre cette colonne : ses troupes seront libres">✕</button></div>${choixCommandant(b, i)}${b.membres.some((m) => loin(m, b)) ? `<p class="alerte">${b.membres.filter((m) => loin(m, b)).length} troupe(s) ${etendue ? 'loin du commandant' : 'hors du secteur du commandant'} : elles ne recevront ses ordres que par messager.</p>` : ''}<ul>${b.membres.map((m) => membre(m, m === b.chef, b)).join('')}</ul></div>`).join('')
+      + (!fige && batailles.length < d.limite ? '<div class="bat nouvelle" data-col="nouvelle">Glissez ici une troupe pour former une nouvelle colonne</div>' : '')
+      + `<div class="bat libres" data-col="-1"><div class="tete"><strong>Sans colonne</strong><span class="total">${libres.length} tr.</span></div><ul>${libres.map(libre).join('') || '<li class="vide">Toutes les unités sont sous un commandant.</li>'}</ul></div>`;
     liserer();
   }
 
@@ -183,7 +211,7 @@ function installer() {
     if (vers === dans) return;
     const cible = vers === 'nouvelle' || vers === -1 ? null : batailles[vers];
     for (const b of batailles) { b.membres = b.membres.filter((m) => m !== id); if (b.chef === id) b.chef = plusForte(b.membres); }
-    if (vers === 'nouvelle') { if (batailles.filter((b) => b.membres.length).length < d.limite) batailles.push({ nom: `Bataille ${batailles.length + 1}`, chef: id, membres: [id] }); }
+    if (vers === 'nouvelle') { if (batailles.filter((b) => b.membres.length).length < d.limite) batailles.push({ nom: `Colonne ${batailles.length + 1}`, chef: id, membres: [id] }); }
     else if (cible) { cible.membres.push(id); cible.chef ||= id; }
     batailles = batailles.filter((b) => b.membres.length);
     dessiner(); sauver();
@@ -198,15 +226,24 @@ function installer() {
         const r = await fetch(API, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ batailles }) }), j = await r.json().catch(() => ({}));
         enAttente = false;
         if (!r.ok) { await charger(); dire(j.erreur || `Erreur ${r.status}`, true); return; }
-        dire('Enregistré');
+        await charger(); dire('Colonne enregistrée');
       } catch (e) { enAttente = false; dire(`Non enregistré : ${e.message}`, true); }
     }, delai);
   }
 
-  P.addEventListener('change', (ev) => {
+  P.addEventListener('change', async (ev) => {
     const t = ev.target;
     if (t.dataset.ranger) { if (t.value !== '') deplacer(t.dataset.ranger, t.value === 'nouvelle' ? 'nouvelle' : Number(t.value)); }
-    else if (t.dataset.nom) { const i = Number(t.dataset.nom); batailles[i].nom = t.value.trim() || `Bataille ${i + 1}`; sauver(); }
+    else if (t.dataset.nom) { const i = Number(t.dataset.nom); batailles[i].nom = t.value.trim() || `Colonne ${i + 1}`; sauver(); }
+    else if (t.dataset.commandant) {
+      const b = batailles[Number(t.dataset.commandant)]; if (!b?.id) return;
+      t.disabled = true; dire('Affectation du commandant…');
+      try {
+        const r = await fetch(API_COMMANDANTS, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ camp: d.siege.camp, bataille: b.id, personnage: t.value || null }) });
+        const j = await r.json(); if (!r.ok) throw new Error(j.erreur || `Erreur ${r.status}`);
+        dc = j.camps?.[0] || dc; dessiner(); dire('Commandant affecté à la colonne');
+      } catch (e) { await charger(); dire(`Affectation refusée : ${e.message}`, true); }
+    }
   });
   P.addEventListener('click', (ev) => {
     const li = ev.target.closest('li[data-id]');

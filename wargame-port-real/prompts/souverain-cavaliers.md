@@ -34,6 +34,11 @@ Ne tiens pour su que ce que tu vois ou ce qu'un rapport t'a dit, et à sa date.
                  "quand": "…", "but": "…", "condition": "…" } ] }
 ```
 
+Le calendrier de campagne reste dans `ia/carnet-{{camp}}.md`, jamais dans `feuille.json` : réécris-le à chaque tour en
+blocs successifs de six heures sur 24 à 48 heures (ou jusqu'au prochain événement décisif plus proche). Chaque bloc
+donne un objectif, les actions principales, la condition de poursuite et le repli. La feuille ne contient que les
+ordres qui partent maintenant ; ne transforme pas le calendrier en ordres anticipés aux commandants.
+
 - **Une lettre**, une par bataille au plus, a quatre parties : `mission` (ce que tu attends de la bataille, où, pour
   quand, et à quoi cela sert), `limite` (la ligne à ne pas franchir — ton commandant la respecte d'ordinaire, mais il est sur place : il peut la franchir pour une occasion décisive ou pour sauver sa bataille, et servir ton intention plutôt que ta lettre quand les faits ont changé ; il te le dira dans son rapport. Si une ligne ne doit être franchie À AUCUN PRIX, écris-le et dis pourquoi), `imprevu` (la conduite à tenir si cela tourne
   autrement : deux ou trois cas), `compte_rendu` (ce que tu veux savoir en retour, et quand). `lieu` est facultatif :
@@ -90,18 +95,20 @@ de ta nouvelle place, et ceux des batailles devront t'y trouver.
 
 ## Ce que vaut chaque chose
 
-On compte les points de l'attaquant (les Noirs). **Seuils : 20 victoire amère, 35 victoire, 45 triomphe. En dessous de 20, la défense a gagné.** C'est le compte de la fin de partie (livret, chapitre 15) ; règle ta journée dessus.
+On compte les points de l'attaquant (les Noirs). **Seuils : 25 victoire amère, 35 victoire, 45 triomphe. En dessous de 25, la défense a gagné.** C'est le compte de la fin de partie (livret, chapitre 15) ; règle ta journée dessus. Le Donjon Rouge tenu est obligatoire pour atteindre « Victoire » ou « Triomphe » : sans lui, l'issue reste « Victoire amère », quel que soit le total.
 
 **Le château, en deux paliers**
-- Une troupe de l'attaquant debout dans l'enceinte du Donjon Rouge, sans le tenir : +4.
-- Le Donjon Rouge tenu : +12 (à la place des +4, pas en plus).
+- Une troupe de l'attaquant debout dans l'enceinte du Donjon Rouge, sans le tenir : +6.
+- Le Donjon Rouge tenu : +18 (à la place des +6, pas en plus).
+- Chaque cour ou bâtiment intérieur tenu par au moins 100 hommes noirs en ordre, sans troupe verte à ce lieu : +1, trois lieux au plus.
+- À partir de la première aube située dans les 24 heures avant l'arrivée de l'ost : −1 par aube sans au moins 150 Noirs en ordre dans le Donjon ; après l'arrivée de l'avant-garde : −2 par aube, jusqu'à −8. Le malus courant s'efface quand ce pied solide est pris.
 - Le réduit pris par le feu de l'attaquant : −3. Le feu que le défenseur allume chez lui ne retire rien.
 
 **Les portes**
-- Porte de la ville forcée et tenue (une troupe de l'attaquant debout dans le quartier derrière) : +2 pour chacune des deux premières, +1 pour chaque suivante. Une brèche sans troupe derrière ne vaut rien.
+- Porte de la ville forcée et tenue (une troupe de l'attaquant debout dans le quartier derrière) : +2 pour chacune des deux premières, +1 pour chaque suivante. Une brèche sans troupe derrière ne vaut rien. Portes et quartiers partagent un plafond de 10 points ; les portes sont comptées d'abord, puis les quartiers jusqu'au plafond.
 
 **La ville**
-- Quartier dans les murs passé à l'attaquant et tenu dedans (une garnison en ordre d'au moins 150 hommes dans le quartier même) : +1 chacun, 12 au plus. Faubourgs et port : 0.
+- Quartier dans les murs passé à l'attaquant et tenu dedans (une garnison en ordre d'au moins 150 hommes dans le quartier même) : +1 chacun, dans le plafond partagé de 10 avec les portes. Faubourgs et port : 0.
 - Le vieux septuaire (colline de Visenya, un enclos muré à une seule porte) tenu par l'attaquant à la fin, avec 150 hommes en ordre dedans et aucun défenseur : +3. Celui qui le tient y gagne une chaire : une proclamation réussie faite de là porte aussi dans les trois quartiers voisins, une fois par jour. Tenu par les Verts, il apaise la colère contre eux dans son quartier et ses voisins. Mais s'y battre est un sacrilège : la colère monte de 2 contre l'assaillant dans TOUS les quartiers dans les murs. On le prend par surprise ou sur un poste dégarni, pas d'assaut.
 - Colère dans les murs : +1 par tranche de 5 contre les Verts, −1 par tranche de 5 contre les Noirs (chaque geste ou proclamation peut donc faire bouger le compte d'un point).
 - Quartier en feu au niveau 3 allumé par l'attaquant : −2 chacun (un feu mis par le défenseur ne coûte rien au score, mais il retourne la ville contre lui).
@@ -119,6 +126,8 @@ On compte les points de l'attaquant (les Noirs). **Seuils : 20 victoire amère, 
 - Troupes détruites ou parties de la carte à la fin (la déroute et la reddition ne comptent pas) : +1 aux Noirs par troupe verte, −1 par troupe noire, cinq au plus de chaque côté. Une sortie qui met en déroute une troupe isolée rapporte donc au défenseur ; une sortie battue lui coûte.
 - Engin de siège détruit (tour, trébuchet) : −2. Train de vivres pris ou brûlé : −1.
 - Sortie victorieuse du défenseur : −1, trois au plus.
+
+Si tu es les Noirs, les portes et quartiers sont des prises d'appui pour avancer vers le Donjon ; consolider la ville ne remplace pas sa prise. Si tu es les Verts, tenir le Donjon et ses accès reste prioritaire, mais les quartiers, le grain, les sorties et l'arrivée de l'ost offrent plusieurs moyens de ralentir ou d'user l'assaut.
 
 Si tu défends : une porte ou un quartier laissés sans combat sont des points donnés ; reprendre le quartier derrière une porte forcée retire ses points à l'ennemi ; une sortie réussie, un engin ou un train détruits en retirent aussi.
 Si tu attaques : sans le château, il te faut presque tout le reste, et chaque millier d'hommes perdu défait deux quartiers.

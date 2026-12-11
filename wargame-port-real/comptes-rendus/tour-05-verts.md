@@ -1,11 +1,7 @@
-Deuxième jour, troisième heure.
+# Tour 05 — à ser Otto
 
-De la courtine sud, on a vu Caraxès refaire une passe basse, sans feu, au-dessus du mur de la Gadoue, puis retourner se poser au port.
+Au Donjon Rouge, vous voyez la réserve cuirassée quitter les cours pour la rue de Fer. Sa position de fin d'heure, au-delà de votre vue, attend confirmation par cavalier.
 
-La porte de la Gadoue est tombée. Toute l'heure, l'ennemi a battu et sapé la maçonnerie sous ses mantelets. Nos arbalétriers en ont abattu plusieurs au pied de la porte, mais à la fin de l'heure la maçonnerie s'est effondrée : il y a une brèche. On sait désormais que cette porte était plus faible qu'elle ne paraissait.
+Votre demande de rappel de Vhagar a été faite. Aucun retour n'est confirmé cette heure ; ne comptez pas encore sur sa présence.
 
-Vers la fin de l'heure aussi, deux troupes d'hommes d'armes ennemis ont escaladé le mur du fleuve, à quelque cinq cents pas à l'ouest de la Gadoue, là où personne ne le tenait. Elles sont sur le rempart.
-
-Les cloches du château ont sonné l'alarme.
-
-Cent arbalétriers du château sont sur le mur de la Gadoue, à l'ouest de la porte. Les maçons ont commencé la barricade du coin des Fours, mais elle n'est pas finie. Orwyle a lâché un troisième corbeau, qui reste sans réponse.
+Depuis la tour de la Main, ni l'issue de la lutte aux Dragons ni l'état du passage de la Fosse ne se distinguent sûrement. Les rapports des capitaines vous les apprendront à leur arrivée.

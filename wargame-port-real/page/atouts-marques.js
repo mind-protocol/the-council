@@ -33,8 +33,10 @@ export function sceauSvg(m, icones) {
   const ic = icones.parId.get(m.icone) || icones.parId.get(m.atout);
   const fam = icones.familles[ic?.famille] || { accent: '#d9a92b' };
   const etrangere = !m.a_soi, servie = m.etat === 'servi';
-  return `<g class="marque-atout${etrangere ? ' adverse' : ''}${servie ? ' servie' : ''}" opacity="${servie ? 0.45 : 1}">`
-    + `<title>${esc(m.nom)}${m.cible?.nom ? ' — ' + esc(m.cible.nom) : ''}${etrangere ? ' (atout adverse)' : ''}${servie ? ' — servi' : ''}\n${esc(m.regle || '')}</title>`
+  const usage = m.usages_restants == null ? '' : `${m.usages_restants} usage${m.usages_restants > 1 ? 's' : ''} restant${m.usages_restants > 1 ? 's' : ''}`;
+  const description = [m.nom, m.cible?.nom || (m.cible?.genre === 'camp' ? 'effet sur le camp' : ''), etrangere ? 'atout adverse révélé' : m.revele ? 'connu de l’ennemi' : '', servie ? 'servi' : '', usage, m.regle].filter(Boolean).join(' — ');
+  return `<g class="marque-atout${etrangere ? ' adverse' : ''}${servie ? ' servie' : ''}" opacity="${servie ? 0.45 : 1}" tabindex="0" role="img" aria-label="${esc(description)}">`
+    + `<title>${esc(description)}</title>`
     + `<path d="${HEX}" transform="scale(1.16)" fill="${CAMP[m.camp] || '#000'}" opacity="0.9"/>`
     + `<path d="${HEX}" fill="${icones.fond}" stroke="${fam.accent}" stroke-width="1.6" stroke-linejoin="round"${etrangere ? ' stroke-dasharray="3 2"' : ''}/>`
     + `<g transform="translate(-8.6 -8.6) scale(0.27)">${ic?.glyphe || ''}</g>`
@@ -56,10 +58,13 @@ function placeDe(c, pions) {
  * Pose les marques qui ont une place sur la carte. Rend { posees, sans_place } : les marques sans place (cible « camp »,
  * ou pion que ce camp ne voit pas) sont à donner à bandeauAtouts.
  */
-export function poserMarques({ marques, icones, poser, trait = null, pions = null }) {
+export function poserMarques({ marques, icones, poser, trait = null, pions = null, campPoint = null }) {
+  styles();
   const posees = [], sansPlace = [], rang = new Map();
   for (const m of marques || []) {
-    const c = m.cible || { genre: 'camp' }, place = c.genre === 'camp' ? null : placeDe(c, pions);
+    const c = m.cible || { genre: 'camp' }, place = c.genre === 'camp' && campPoint?.x != null && campPoint?.y != null
+      ? { x: campPoint.x, y: campPoint.y, dx: 0, dy: -20 }
+      : placeDe(c, pions);
     if (!place) { sansPlace.push(m); continue; }
     const cle = `${c.genre}:${c.id}`, n = rang.get(cle) || 0;
     rang.set(cle, n + 1);
@@ -69,6 +74,7 @@ export function poserMarques({ marques, icones, poser, trait = null, pions = nul
       l?.setAttribute('class', 'rue-atout' + (m.etat === 'servi' ? ' servie' : ''));
     }
     const g = poser(place.x, place.y);
+    if (c.genre === 'camp' && campPoint?.pion && g?._marque) g._marque.ancre = campPoint.pion;
     g.classList?.add('porte-marque-atout');
     const interieur = document.createElementNS(NS, 'g');
     interieur.setAttribute('transform', `translate(${place.dx + n * 25} ${place.dy})`);
@@ -104,6 +110,7 @@ function styles() {
 .bandeau-atouts li.adverse{border-style:dashed;border-color:#7a3a33}.bandeau-atouts li.servi{opacity:.5}.bandeau-atouts li.rien{color:#a9a391;font-style:italic;border:0;background:none;padding:0}
 .bandeau-atouts b{display:block;font:600 14px Georgia,serif;color:#e8e4da}.bandeau-atouts small{display:block;font:12px/1.3 system-ui,sans-serif;color:#a9a391}
 .bandeau-atouts small .servie{text-decoration:line-through}.bandeau-atouts small.su{color:#e0a15a}.bandeau-atouts em{font:600 11.5px system-ui,sans-serif;font-style:normal;color:color-mix(in srgb, #16181c var(--part-texte, 100%), var(--nuit-texte, #efe7d6));background:color-mix(in srgb, #d9a92b var(--part-jour, 100%), var(--nuit-fond, #1c1917));border-radius:9px;padding:0 7px}
+.marque-atout{cursor:help;pointer-events:all}.marque-atout:focus{filter:drop-shadow(0 0 3px #fff);outline:none}
 .rue-atout{stroke:#8fb7a2;stroke-width:5;stroke-dasharray:3 7;stroke-linecap:round;fill:none}.rue-atout.servie{opacity:.4}`;
   document.head.appendChild(s);
 }

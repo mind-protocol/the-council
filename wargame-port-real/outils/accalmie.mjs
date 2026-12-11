@@ -28,6 +28,7 @@ import { fileURLToPath } from 'node:url';
 import { preparerTour } from './chronologie.mjs';
 import { pairesDeTir, horsTirsInstalles } from './tirs-installes.mjs';
 import { tourParEvenements } from './horloge-boucle.mjs';
+import { dragonsEnVol } from './cavaliers.mjs';
 import { HEURES_DE_JOUR, HEURES_PAR_JOUR } from './auto.mjs';
 
 const ICI = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -109,7 +110,7 @@ export function calculer(racine, { force = false } = {}) {
     const v = structuredClone(P.verite), r = { questions: [], journal: [], faces: [] };
     let minute = 0, etat = { vus: new Set() }, ordres = P.ordres;
     for (let b = 60; b <= 60 * max; b += 60) {
-      const x = tourParEvenements({ verite: v, carte, types, ordres, horizon: b, moment: { ...P.moment, heures: max }, tour: P.tour }, { catalogue, reprise: { minute, etat }, unArret: true });
+      const x = tourParEvenements({ verite: v, carte, types, ordres, horizon: b, moment: { ...P.moment, heures: max }, tour: P.tour, volsTraces: [...dragonsEnVol(P.tour, racine)] }, { catalogue, reprise: { minute, etat }, unArret: true });
       const neuves = (x.faces || []).filter((f) => !installe(f)); installes += (x.faces || []).length - neuves.length;
       const faits = horsTirsInstalles(x.journal, pairesDAvant, x.deplaces); tirsInstalles += x.journal.length - faits.length;
       r.questions.push(...x.questions); r.journal.push(...faits); r.faces.push(...neuves);

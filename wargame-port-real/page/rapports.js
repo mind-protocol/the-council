@@ -17,15 +17,20 @@ const STYLE = `
 #cavaliers-route { margin: 6px 0; padding: 7px 9px; background: color-mix(in srgb, #fffdf6 var(--part-jour, 100%), var(--nuit-fond, #1c1917)); border: 1px solid #d9c79a; border-left: 4px solid #8a5a17; border-radius: 4px; font-size: 12.5px; line-height: 1.35; }
 #cavaliers-route[hidden] { display: none; }
 #cavaliers-route h4 { margin: 0 0 4px; font: 600 13.5px Georgia, serif; }
-#cavaliers-route ul { margin: 0; padding: 0; list-style: none; }
-#cavaliers-route li { margin: 2px 0; padding-left: 20px; position: relative; }
-#cavaliers-route li::before { content: "🐎"; position: absolute; left: 0; }
-#cavaliers-route li.silence { color: color-mix(in srgb, #a3182b var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); font-weight: 600; }
-#cavaliers-route li.silence::before { content: "…"; font-weight: 700; }
-#cavaliers-route li.personne { color: color-mix(in srgb, #6b5f55 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); }
-#cavaliers-route li.personne::before { content: "·"; }
-#cavaliers-route .note-cav { margin: 0 0 4px; color: color-mix(in srgb, #6b5f55 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); font-size: 11.5px; }
-#cavaliers-route .note-cav.vol { color: color-mix(in srgb, #1f4a7a var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); font-weight: 600; }
+#cavaliers-route .liste-messagers { display: grid; gap: 7px; }
+#cavaliers-route .carte-messager { display: grid; grid-template-columns: 38px minmax(0,1fr); gap: 7px; width: 100%; padding: 7px; text-align: left; color: inherit; background: color-mix(in srgb, #fff var(--part-jour, 100%), var(--nuit-fond, #1c1917)); border: 1px solid #d9c79a; border-radius: 6px; cursor: pointer; }
+#cavaliers-route .carte-messager:hover, #cavaliers-route .carte-messager:focus-visible { border-color: #1f4a7a; box-shadow: 0 0 0 2px #1f4a7a33; outline: none; }
+#cavaliers-route .carte-messager img { width: 36px; height: 40px; object-fit: contain; grid-row: span 2; }
+#cavaliers-route .identite-messager { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; }
+#cavaliers-route .identite-messager b { font: 700 13px Georgia,serif; }
+#cavaliers-route .identite-messager small { flex-basis: 100%; color: color-mix(in srgb, #6b5f55 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); }
+#cavaliers-route .etat-messager { padding: 2px 6px; border-radius: 9px; background: #dce8f2; color: #1f4a7a; font-size: 10px; font-weight: 700; }
+#cavaliers-route .etat-messager.attend { background: #f3e7c9; color: #73520b; }
+#cavaliers-route .etat-messager.retour { background: #ead9c8; color: #7a4a1f; }
+#cavaliers-route .horaires-messager { display: flex; flex-wrap: wrap; gap: 3px; grid-column: 2; }
+#cavaliers-route .horaire-messager { padding: 2px 5px; border: 1px solid #e1dac9; border-radius: 4px; background: #faf8f2; font-size: 10px; }
+#cavaliers-route .horaire-messager b { color: #6b5f55; }
+#cavaliers-route .vide-messagers { margin: 2px 0; color: color-mix(in srgb, #6b5f55 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); font-size: 12px; }
 #messages li.du-cavalier { background: color-mix(in srgb, #fbf8ef var(--part-jour, 100%), var(--nuit-fond, #1c1917)); border-color: #d9c79a; border-left: 4px solid #8a5a17; max-width: 100%; cursor: pointer; }
 #messages li.du-cavalier .qui { color: color-mix(in srgb, #8a5a17 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); opacity: 1; font-weight: 700; }
 .rapport-cav { display: block; }
@@ -45,6 +50,24 @@ const STYLE = `
 .bulle-cavalier text { font-size: 12px; text-anchor: middle; stroke: none; }
 .bulle-cavalier text.nombre { font: 700 10px sans-serif; fill: #8a5a17; }
 #cavaliers-route { max-height: 24vh; overflow-y: auto; }
+#commandant-messages-carte { position:absolute; inset:0; z-index:5; overflow:hidden; pointer-events:none; }
+.cartouche-commandant-carte { position:absolute; left:0; top:0; width:max-content; max-width:135px; padding:2px 6px; transform:translate(-50%,-100%); pointer-events:auto; color:#251f19; background:#fffdf8; border:1.5px solid var(--teinte,#1f4a7a); border-radius:10px; box-shadow:0 2px 8px #0005; font:12px/1.3 system-ui,sans-serif; cursor:pointer; }
+.cartouche-commandant-carte .rang { position:static; display:inline-block; min-width:0; max-width:120px; height:18px; padding:0 4px; overflow:hidden; border-radius:9px; color:#fff; font-size:10.5px; font-weight:700; line-height:18px; text-align:center; text-overflow:ellipsis; white-space:nowrap; }
+.cartouche-commandant-carte .statut-point { display:inline-block; width:7px; height:7px; margin-left:3px; border:1px solid #fff; border-radius:50%; vertical-align:1px; box-shadow:0 0 0 1px #0004; }
+.cartouche-commandant-carte .dit { display:none; margin-top:5px; }
+.cartouche-commandant-carte .complet { display:none; margin-top:5px; }
+.cartouche-commandant-carte .complet p { margin:0 0 5px; }
+.cartouche-commandant-carte .etat { display:none; margin-top:3px; font-size:10.5px; font-style:italic; opacity:.75; }
+.cartouche-commandant-carte.ouverte { width:max-content; max-width:min(420px,70vw); max-height:min(65vh,520px); overflow-y:auto; overscroll-behavior:contain; padding:7px 10px 7px 12px; z-index:6; }
+.cartouche-commandant-carte.ouverte .rang { display:inline-block; max-width:min(380px,65vw); padding:0 4px; border-radius:9px; }
+.cartouche-commandant-carte.ouverte .dit, .cartouche-commandant-carte.ouverte .complet, .cartouche-commandant-carte.ouverte .etat { display:block; }
+.jeton.commandant.messages-disponibles { cursor:pointer; pointer-events:all; }
+.jeton.commandant .touche-messages { fill:transparent; pointer-events:all; cursor:pointer; }
+.jeton.commandant.messages-disponibles:focus-visible { filter:drop-shadow(0 0 4px #d39b28); }
+.cartouche-commandant-carte .lettre-carte { margin:5px; padding:6px 7px; border-left:3px solid #1f4a7a; background:#f0f4f7; white-space:pre-wrap; }
+.cartouche-commandant-carte .lettre-carte.rec { border-left-color:#8a5a17; background:#faf3e6; }
+.cartouche-commandant-carte .lettre-carte.prep { border-left-color:#c46a24; background:#fff0df; }
+.cartouche-commandant-carte .lettre-carte b { display:block; margin-bottom:3px; font-size:10px; text-transform:uppercase; letter-spacing:.04em; }
 #rapport-ouvert { position: fixed; z-index: 60; left: 50%; top: 12vh; transform: translateX(-50%); width: min(560px, 92vw); max-height: 72vh; display: flex; flex-direction: column; background: color-mix(in srgb, #fffdf6 var(--part-jour, 100%), var(--nuit-fond, #1c1917)); border: 1px solid #d9c79a; border-top: 4px solid #8a5a17; border-radius: 6px; box-shadow: 0 10px 34px rgba(0, 0, 0, .35); font-size: 13.5px; line-height: 1.4; }
 #rapport-ouvert[hidden] { display: none; }
 #rapport-ouvert header { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-bottom: 1px solid #e6d9b8; }
@@ -57,9 +80,21 @@ const STYLE = `
 
 export function creerRapportsPage(d) {
   const { etat, esc } = d;
+  // Markdown sûr pour les lettres : échapper d'abord tout HTML, puis ne rendre que gras/italique.
+  const miseEnForme = (t) => esc(String(t ?? ''))
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(«"'’])\*([^*\s][^*]*?)\*(?=[\s.,;:!?»)"'’]|$)/g, '$1<em>$2</em>');
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: STYLE }));
+  const coucheCommandants = Object.assign(document.createElement('div'), { id: 'commandant-messages-carte' });
+  (d.coucheCarte || document.getElementById('zone-carte'))?.append(coucheCommandants);
   const el = Object.assign(document.createElement('div'), { id: 'cavaliers-route', hidden: true });
   d.hote.after(el);
+  el.addEventListener('click', (e) => {
+    const carte = e.target.closest('[data-ouvrir-message]');
+    if (carte) { d.ouvrirMessage?.(carte.dataset.ouvrirMessage); return; }
+    const course = e.target.closest('[data-ouvrir-course]');
+    if (course) d.ouvrirCourse?.(course.dataset.ouvrirCourse);
+  });
   const marques = [];
   // le rapport ouvert : un clic sur une bulle de la carte le montre en entier, ‹ › passent aux autres du même tour
   const ouvert = Object.assign(document.createElement('div'), { id: 'rapport-ouvert', hidden: true });
@@ -87,6 +122,50 @@ export function creerRapportsPage(d) {
   document.addEventListener('pointerdown', (e) => { if (!ouvert.hidden && !ouvert.contains(e.target) && !e.target.closest?.('.bulle-cavalier')) ouvert.hidden = true; }, true);
   let signature = '';
 
+  function dessinerMessagesCommandants() {
+    const correspondances = etat.correspondances_commandants;
+    const battles = (etat.batailles || []).filter((b) => (etat.arbitre || b.a_moi) && b.chef?.pion);
+    const rentres = correspondances?.rentres || etat.cavaliers?.rentres || [], rapports = correspondances?.rapports || etat.cavaliers?.rapports || [];
+    const scelles = correspondances?.messages || etat.messages_scelles?.messages || [];
+    const actifs = new Map(scelles.filter((m) => m.bataille?.id && ['cavalier', 'voix'].includes(m.acheminement?.moyen)).map((m) => [m.bataille.id, m]));
+    const porteursEnRoute = new Set((etat.messagers || []).map((m) => m.vers));
+    const vus = new Set();
+    for (const b of battles) {
+      const position = d.positionCommandant?.(b.id);
+      if (!position || position.x == null || position.y == null) continue;
+      const p = d.commandant?.(b.id), membres = new Set((b.membres || []).map((u) => u.id));
+      const recu = rapports.filter((r) => r.bataille === b.id && r.commandant?.texte).sort((a, z) => (z.remis_au_tour || 0) - (a.remis_au_tour || 0))[0];
+      const ancien = rentres.filter((r) => membres.has(r.vers) && r.ordre).sort((a, z) => (z.parti_au_tour || 0) - (a.parti_au_tour || 0))[0];
+      const courant = actifs.get(b.id), dernierEnvoye = ancien;
+      if (!recu && !dernierEnvoye && !courant) continue;
+      const details = coucheCommandants.querySelector('[data-bataille="' + CSS.escape(b.id) + '"]') || document.createElement('div');
+      const ouvert = details.classList.contains('ouverte');
+      details.className = 'cartouche-commandant-carte ' + (ouvert ? 'ouverte' : 'plie'); details.dataset.bataille = b.id; details.style.setProperty('--teinte', b.teinte || '#76603d');
+      const identite = p?.nom || b.chef.nom || 'Commandant';
+      const texteEnvoye = String(ancien?.ordre || '').replace(/^MESSAGE AU COMMANDANT\s*[—-]\s*/i, '');
+      const sent = dernierEnvoye ? '<div class="lettre-carte"><b>Dernier message envoyé · tour ' + esc(ancien?.parti_au_tour ?? '') + '</b>' + miseEnForme(texteEnvoye || 'Message envoyé.') + '</div>' : '';
+      const received = recu ? '<div class="lettre-carte rec"><b>Reçu · tour ' + esc(recu.remis_au_tour ?? '') + '</b>' + miseEnForme(recu.commandant.texte) + '</div>' : '';
+      const ditDeViveVoix = courant?.acheminement?.moyen === 'voix';
+      const aConfirmer = !!courant && !ditDeViveVoix && !porteursEnRoute.has(b.chef?.pion);
+      const texteCourant = courant ? [['mission', 'Mission'], ['limite', 'Limite'], ['imprevu', 'Imprévu'], ['compte_rendu', 'Compte rendu']].map(([k, nom]) => courant[k] ? '<b>' + nom + ' :</b> ' + miseEnForme(courant[k]) : '').filter(Boolean).join('<br>') : '';
+      const enPreparation = courant ? '<div class="lettre-carte ' + (aConfirmer ? 'prep' : '') + '"><b>' + (aConfirmer ? 'Lettre prête · à confirmer' : ditDeViveVoix ? 'Transmis de vive voix' : 'Lettre en route') + '</b>' + (texteCourant || 'Message sans texte.') + '</div>' : '';
+      const statut = courant ? (ditDeViveVoix ? 'De vive voix' : aConfirmer ? 'À confirmer' : 'En route') : recu ? 'Reçu' : 'Envoyé';
+      const couleurStatut = courant ? (ditDeViveVoix ? '#1f4a7a' : aConfirmer ? '#c46a24' : '#6b2fa0') : recu ? '#8a5a17' : '#1f4a7a';
+      const contenu = enPreparation + sent + received;
+      details.innerHTML = '<span class="rang" style="background:' + esc(b.teinte || '#1f4a7a') + '">✉ ' + esc(b.nom) + ' · ' + esc(statut) + '<i class="statut-point" style="background:' + couleurStatut + '" title="' + esc(statut) + '"></i></span><span class="dit">' + esc(identite) + '</span><span class="complet">' + contenu + '</span><span class="etat">' + esc(identite) + ' · ' + esc(statut) + '</span>';
+      details.classList.toggle('ouverte', ouvert); details.classList.toggle('plie', !ouvert);
+      if (!details.isConnected) coucheCommandants.append(details);
+      const point = d.carte.versEcran(position.x, position.y);
+      details._placer = () => { const largeur = details.offsetWidth || (details.classList.contains('ouverte') ? 300 : 132), hauteur = details.offsetHeight || (details.classList.contains('ouverte') ? 200 : 24), x = Math.max(4, Math.min(point[0] - largeur / 2, (d.carte.L || 800) - largeur - 4)); details.style.transform = 'translate(' + x + 'px,' + Math.max(46, point[1] - hauteur - 24) + 'px)'; };
+      if (!details._ecouteClick) { details.addEventListener('click', (e) => { if (e.target.closest('button,a,textarea')) return; e.stopPropagation(); details.classList.toggle('ouverte'); details.classList.toggle('plie'); details._placer?.(); }); details._ecouteClick = true; }
+      requestAnimationFrame(() => details._placer?.());
+      d.marqueCommandant?.(b.id)?.el?.classList.add('messages-disponibles');
+      vus.add(b.id);
+    }
+    for (const el of [...coucheCommandants.children]) if (!vus.has(el.dataset.bataille)) el.remove();
+    for (const b of battles) if (!vus.has(b.id)) d.marqueCommandant?.(b.id)?.el?.classList.remove('messages-disponibles');
+  }
+
   // ---- les mots
   const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
   /** « à la fin de ce tour », « à la fin du tour suivant », « dans 3 tours » : un tour d'assaut dure une heure, sauf accalmie. */
@@ -104,10 +183,10 @@ export function creerRapportsPage(d) {
       + (b.attendait_depuis_tour != null ? ` · vous attendait au quartier général depuis la fin du tour ${esc(b.attendait_depuis_tour)}` : '') + '</span>';
     const ordre = b.genre === 'retour' ? `<span class="depart">Ordre porté : ${esc(b.ordre || '?')}</span>` : '';
     const introuvable = b.genre === 'retour' && !b.trouve ? '<span class="alerte">Il n\'a pas trouvé le commandant : l\'ordre n\'est pas remis.</span>' : '';
-    const avant = (b.lettre_en_main ? `<span class="avant">${esc(b.lettre_en_main.texte)}</span>` : '') + (b.ecrit_avant_ordre || []).map((o) => `<span class="avant">Écrit avant de recevoir votre ordre parti au tour ${esc(o.parti_au_tour)} (« ${esc(o.ordre || '')} »).</span>`).join('');
+    const avant = (b.lettre_en_main ? `<span class="avant">${miseEnForme(b.lettre_en_main.texte)}</span>` : '') + (b.ecrit_avant_ordre || []).map((o) => `<span class="avant">Écrit avant de recevoir votre ordre parti au tour ${esc(o.parti_au_tour)} (« ${miseEnForme(o.ordre || '')} »).</span>`).join('');
     const voixCmd = c
-      ? `<span class="voix commandant"><b class="titre">Ce que ${esc(nom)} lui a confié${c.ecrit_au_tour != null ? ` — écrit au début du tour ${esc(c.ecrit_au_tour)}` : ''}</b>${c.texte ? `« ${esc(c.texte)} »` : ''}`
-        + (c.intention ? `<span class="plus"><b>Son intention :</b> ${esc(c.intention)}</span>` : '') + (c.demande ? `<span class="plus"><b>Il demande :</b> ${esc(c.demande)}</span>` : '') + (c.ordres?.length ? `<span class="plus"><b>Ses ordres à sa bataille :</b> ${c.ordres.map(esc).join(' · ')}</span>` : '') + '</span>'
+      ? `<span class="voix commandant"><b class="titre">Ce que ${esc(nom)} lui a confié${c.ecrit_au_tour != null ? ` — écrit au début du tour ${esc(c.ecrit_au_tour)}` : ''}</b>${c.texte ? `« ${miseEnForme(c.texte)} »` : ''}`
+        + (c.intention ? `<span class="plus"><b>Son intention :</b> ${miseEnForme(c.intention)}</span>` : '') + (c.demande ? `<span class="plus"><b>Il demande :</b> ${miseEnForme(c.demande)}</span>` : '') + (c.ordres?.length ? `<span class="plus"><b>Ses ordres à sa bataille :</b> ${c.ordres.map(miseEnForme).join(' · ')}</span>` : '') + '</span>'
       : b.genre === 'retour' && b.trouve ? `<span class="voix commandant"><b class="titre">${esc(nom)}</b>Ordre remis ; ${b.reponse_dans ? 'sa réponse est dans le rapport de son propre cavalier.' : 'il ne lui a rien confié.'}</span>`
         : b.genre === 'rapport' ? `<span class="voix commandant"><b class="titre">${esc(nom)}</b>Rien confié de vive voix.</span>` : '';
     const voixCav = b.cavalier ? `<span class="voix temoin"><b class="titre">Ce que le cavalier a vu lui-même en route</b>${esc(b.cavalier)}</span>` : '';
@@ -135,7 +214,7 @@ export function creerRapportsPage(d) {
       m.el.innerHTML = `<g transform="translate(${dx},-34)"><path d="M-11,-10 h22 a3,3 0 0 1 3,3 v12 a3,3 0 0 1 -3,3 h-9 l-4,6 l-1,-6 h-8 a3,3 0 0 1 -3,-3 v-12 a3,3 0 0 1 3,-3 z"/><text y="3.5">${b.genre === 'retour' && !b.trouve ? '❓' : '💬'}</text></g>`;
       d.brancherBulle(m.el, () => `<strong>${esc(titre(b))}</strong><span class="type">parti au tour ${esc(b.parti_au_tour)}${b.heure_depart ? ' — ' + esc(b.heure_depart) : ''}</span>`
         + (b.genre === 'retour' && !b.trouve ? '<span>N\'a pas trouvé le commandant : ordre non remis.</span>' : '')
-        + (b.commandant?.texte ? `<span>${esc(b.commandant_nom || 'Le commandant')} : « ${esc(b.commandant.texte.length > 260 ? b.commandant.texte.slice(0, 259) + '…' : b.commandant.texte)} »</span>` : '')
+        + (b.commandant?.texte ? `<span>${esc(b.commandant_nom || 'Le commandant')} : « ${miseEnForme(b.commandant.texte.length > 260 ? b.commandant.texte.slice(0, 259) + '…' : b.commandant.texte)} »</span>` : '')
         + (b.cavalier ? `<span class="note"><i>Vu en route : ${esc(b.cavalier)}</i></span>` : '') + '<span class="note">Cliquez : le rapport entier.</span>');
       m.el.addEventListener('click', () => { liste = bs; montrer(i); const msg = (fil() || []).find((x) => x.bulle?.id === b.id); if (msg) d.versFil(msg.quand); });
     });
@@ -144,35 +223,46 @@ export function creerRapportsPage(d) {
   // ---- 3. le cartouche « Cavaliers en route »
   function dessiner() {
     const cav = etat.cavaliers, at = cav?.attendus;
-    if (!cav || !at) { el.hidden = true; return; }
-    const lignes = [];
-    for (const x of at.les_miens || []) {
-      const silence = x.silence_tours > 0;
-      lignes.push(`<li class="${silence ? 'silence' : ''}">Votre cavalier${x.ordre ? ` (${esc(x.ordre.length > 70 ? x.ordre.slice(0, 69) + '…' : x.ordre)})` : ''} : `
-        + (silence ? `sans nouvelles depuis ${pluriel(x.silence_tours, 'tour')} — on l'attendait à la fin du tour ${esc(x.attendu_au_tour)}` : `parti au tour ${esc(x.parti_au_tour)}, attendu de retour ${quand(x.attendu_au_tour)}`) + '</li>');
+    if (!cav) { el.hidden = true; if (etat.arbitre) dessinerMessagesCommandants(); return; }
+    const scelles = etat.messages_scelles, actuels = (scelles?.messages || []).filter((m) => m.acheminement?.moyen === 'cavalier' && m.bataille?.id);
+    const courses = new Map((at.les_miens || []).map((x) => [x.id, x]));
+    const courriers = (etat.messagers || []).filter((m) => m.porteur === 'cavalier');
+    const affiches = new Set(), cartes = [];
+    const tourTexte = (t) => Number.isFinite(Number(t)) ? `Tour ${Number(t)}` : '—';
+    const texteStatut = (etat, sansNouvelles) => sansNouvelles ? 'En retard' : /sans nouvelles/i.test(etat || '') ? 'Sans nouvelles' : /attend|retour/i.test(etat || '') ? 'Retour attendu' : /arriv/i.test(etat || '') ? 'Auprès du commandant' : 'En route';
+    const carteHTML = ({ id, bataille, battleId, nom, titre, statut, depart, arrivee, retour, editable, courseId }) => `<button type="button" class="carte-messager" ${editable ? `data-ouvrir-message="${esc(battleId || bataille)}"` : `data-ouvrir-course="${esc(courseId || '')}"`} title="Cadrer le trajet${editable ? ' et ouvrir la lettre modifiable' : ' et lire le pli'}"><img src="/page/icones-commandants/${encodeURIComponent(id)}.svg" alt=""><span class="identite-messager"><b>${esc(nom)}</b><span class="etat-messager ${/retour|attend/i.test(statut) ? 'retour' : /retard|sans/i.test(statut) ? 'attend' : ''}">${esc(statut)}</span><small>${esc(titre || '')} · ${esc(bataille || '')}</small></span><span class="horaires-messager"><span class="horaire-messager"><b>Départ</b> ${esc(tourTexte(depart))}</span><span class="horaire-messager"><b>Arrivée</b> ${esc(tourTexte(arrivee))}</span><span class="horaire-messager"><b>Retour</b> ${esc(tourTexte(retour))}</span></span></button>`;
+    for (const mg of courriers) {
+      const course = courses.get(mg.id), bataille = course?.bataille || actuels.find((m) => m.id === mg.id)?.bataille?.id || '';
+      const ficheBataille = (etat.batailles || []).find((b) => b.id === bataille), msg = actuels.find((m) => m.bataille?.id === bataille), p = d.commandant?.(bataille);
+      if (!p || affiches.has(bataille)) continue;
+      affiches.add(bataille);
+      const statut = course?.genre === 'retour' ? ((course?.silence_tours || 0) > 0 ? 'Retour en retard' : 'Retour attendu') : texteStatut(course?.etat || mg.etat, (course?.silence_tours || 0) > 0);
+      cartes.push(carteHTML({ id: p.id, nom: p.nom, titre: p.titre, battleId: bataille, bataille: ficheBataille?.nom || bataille, statut, depart: course?.parti_au_tour ?? Number(/tour\s+(\d+)/i.exec(mg.depart || '')?.[1]), arrivee: course?.arrivee_prevue_au_tour ?? Number(/tour\s+(\d+)/i.exec(mg.arrivee_prevue || '')?.[1]), retour: course?.attendu_au_tour ?? course?.retour_prevu, editable: !!msg && !!scelles, courseId: mg.id }));
     }
-    for (const x of at.des_batailles || []) {
-      const dernier = x.dernier_rapport_au_tour != null ? `dernières nouvelles : tour ${esc(x.dernier_rapport_au_tour)}` : 'aucune nouvelle encore';
-      const silence = x.silence_tours > 0;
-      lignes.push(x.cavalier
-        ? `<li class="${silence ? 'silence' : ''}"><b>${esc(x.nom)}</b> : ${silence ? `son cavalier se tait depuis ${pluriel(x.silence_tours, 'tour')} (attendu à la fin du tour ${esc(x.attendu_au_tour)})` : `son cavalier est en route, attendu ${quand(x.attendu_au_tour)}`} — ${dernier}</li>`
-        : `<li class="personne"><b>${esc(x.nom)}</b> : ${x.premier_cavalier_a_venir ? 'aucun cavalier encore parti — le premier quitte le commandant à la fin de ce tour, avec ce qu\'il a écrit' : 'aucun cavalier en route (commandant auprès de vous, coupé de vous, ou son cavalier pas rentré)'} — ${dernier}</li>`);
+    for (const m of actuels) {
+      if (affiches.has(m.bataille.id)) continue;
+      const p = d.commandant?.(m.bataille.id); if (!p) continue;
+      affiches.add(m.bataille.id);
+      cartes.push(carteHTML({ id: p.id, nom: p.nom, titre: p.titre, battleId: m.bataille.id, bataille: m.bataille.nom, statut: d.etatMessager?.(m.bataille.id)?.etat === 'retour' ? 'Retour en cours' : 'En route', depart: Number(etat.partie?.tour), arrivee: m.acheminement?.agit_au_tour, retour: Number(m.acheminement?.agit_au_tour) + 1, editable: true, courseId: m.bataille.id }));
     }
-    const vol = cav.en_reconnaissance ? '<p class="note-cav vol">Vous êtes en vol de reconnaissance : aucun cavalier ne vous trouve. Ceux qui arrivent vous attendent au quartier général et parleront à votre retour.</p>' : '';
-    const rien = !(cav.rapports || []).length && (at.des_batailles || []).length
-      ? '<p class="note-cav">Aucun rapport ne vous est encore parvenu : un commandant écrit au début du tour, son cavalier part à la fin du tour et vous parle en arrivant. Le tout premier état d\'une bataille se pose sur la carte sans cavalier.</p>' : '';
-    const note = cav.bulles ? '<p class="note-cav">Les nouvelles de vos batailles arrivent par eux, pas par l\'arbitre.</p>' : '';
-    el.hidden = !lignes.length && !vol;
-    el.innerHTML = `<h4>Cavaliers en route</h4>${vol}${note}${rien}<ul>${lignes.join('') || '<li class="personne">Personne en route.</li>'}</ul>`;
+    const vol = cav.en_reconnaissance ? '<p class="vide-messagers">Reconnaissance en cours : les cavaliers attendent votre retour.</p>' : '';
+    el.hidden = !cartes.length && !vol;
+    el.innerHTML = `<h4>Cavaliers en route</h4>${vol}<div class="liste-messagers">${cartes.join('') || '<p class="vide-messagers">Aucun cavalier en route.</p>'}</div>`;
   }
 
   /** À rappeler quand la vue change (etat.cavaliers) : cartouche et bulles de la carte. */
   function rafraichir(fil) {
-    const s = JSON.stringify([d.tour(), etat.cavaliers?.attendus || null, (etat.cavaliers?.rapports || []).map((b) => b.id), !!etat.cavaliers?.en_reconnaissance]);
+    const s = JSON.stringify([d.tour(), etat.messages_scelles?.scelles_le || null, (etat.cavaliers?.rentres || []).map((m) => [m.id, m.rentre_au_tour]), (etat.messages_scelles?.messages || []).map((m) => [m.id, m.bataille?.id, m.mission, m.limite, m.imprevu, m.compte_rendu]), etat.messagers?.map((m) => [m.id, m.etat, m.depart, m.arrivee_prevue, m.vers]), etat.cavaliers?.attendus || null, (etat.cavaliers?.rapports || []).map((b) => b.id), etat.correspondances_commandants || null, !!etat.cavaliers?.en_reconnaissance]);
     if (s === signature) return;
     signature = s;
     dessiner();
+    dessinerMessagesCommandants();
     try { poserBulles(fil); } catch { /* la carte n'est pas prête : on réessaiera au prochain changement */ signature = ''; }
   }
-  return { quiFil, htmlFil, htmlBulle, rafraichir, dessiner };
+  d.carte?.on('vue', dessinerMessagesCommandants);
+  const zone = d.coucheCarte || document.getElementById('zone-carte');
+  if (typeof ResizeObserver === 'function' && zone) new ResizeObserver(dessinerMessagesCommandants).observe(zone);
+  const cartouche = (id) => coucheCommandants.querySelector('[data-bataille="' + CSS.escape(id) + '"]');
+  const toggleMessages = (id) => { const el = cartouche(id); if (!el) return false; el.classList.toggle('ouverte'); el.classList.toggle('plie'); el._placer?.(); return true; };
+  return { quiFil, htmlFil, htmlBulle, rafraichir, dessiner, dessinerMessagesCommandants, aMessages: (id) => !!cartouche(id), toggleMessages };
 }

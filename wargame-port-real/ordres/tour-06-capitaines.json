@@ -1,0 +1,491 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 6,
+  "phase": "assaut",
+  "moment": "Troisième jour, deuxième heure du jour — une heure",
+  "joueur": "capitaines",
+  "joueur_nom": "Les capitaines des Noirs",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-11T12:26:33.472Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "n2-hommes-d-armes-2",
+        "nom": "Hommes d'armes (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3674,
+          "y": 120,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole au grain",
+            "distance_m": 50,
+            "distance_texte": "50 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le port et ses hangars — 50 m à l'est de : Le mole au grain"
+        }
+      },
+      "verbe": {
+        "id": "debarquer",
+        "libelle": "Débarquer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3456,
+        "y": 384,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'amont",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le port et ses hangars — Le quai d'amont"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la mission reçue : établir réellement une tête de pont au quai d'amont avant de pousser vers la Gadoue. Les comptes reçus montrent que nous sommes encore embarqués ; je demande à Corlys, par la liaison de commandement, de confirmer et d'acheminer les transports jusqu'à un accès praticable.",
+      "condition": "",
+      "suite": null,
+      "arret": "Si les transports ne peuvent atteindre le quai ou si le débarquement est contesté, rester à bord ou au dernier point sûr ; ne pas supposer le quai sûr du seul fait qu'aucun tir ne nous atteint.",
+      "roles": "Les marins armés prennent pied les premiers et sécurisent le quai ; les hommes d'armes et les archers débarquent ensuite en ordre pour les couvrir. Les sapeurs et le train débarquent après eux, sans être envoyés vers la porte tant que l'accès terrestre et la sûreté du quai ne sont pas établis.",
+      "bataille": {
+        "id": "rhaenyra-barbacane",
+        "nom": "Barbacane",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "n2-marins-armes-1",
+            "nom": "Marins armés"
+          },
+          {
+            "id": "n2-hommes-d-armes-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "n2-archers-1",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "n2-hommes-d-armes-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "n2-hommes-d-armes-3",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "n2-sapeurs-1",
+            "nom": "Sapeurs (1)"
+          },
+          {
+            "id": "n2-train-1",
+            "nom": "Train de bagages (1)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n2-galeres-1",
+        "nom": "Galères de guerre",
+        "type": "galeres",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 4088,
+          "y": 357,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'aval",
+            "distance_m": 152,
+            "distance_texte": "150 m",
+            "direction": "au sud"
+          },
+          "texte": "Le port et ses hangars — 150 m au sud de : Le quai d'aval"
+        }
+      },
+      "verbe": {
+        "id": "reconnaitre",
+        "libelle": "Reconnaître",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4152,
+        "y": 380,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'aval",
+          "distance_m": 126,
+          "distance_texte": "150 m",
+          "direction": "au sud"
+        },
+        "texte": "Le port et ses hangars — 150 m au sud de : Le quai d'aval"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : confirmer depuis l'eau libre si le quai des marchands est réellement atteignable et praticable, et relever toute garde ou obstacle avant d'y conduire les cogues.",
+      "condition": "Ne pas accoster sous un tir ou devant une défense. Si la nuit approche sans accès confirmé, rester en eau libre et poursuivre l'observation sans entraîner les transports.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n2-cogues-2",
+        "nom": "Cogues de transport (2)",
+        "type": "cogues",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 4248,
+          "y": 204,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole des marchands",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "L'embouchure de la Néra — Le mole des marchands"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Faire voile vers",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4152,
+        "y": 380,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'aval",
+          "distance_m": 126,
+          "distance_texte": "150 m",
+          "direction": "au sud"
+        },
+        "texte": "Le port et ses hangars — 150 m au sud de : Le quai d'aval"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre reçu : rapprocher ce compte de quatre cogues de Darklyn et tenir au quai des marchands, mais seulement comme approche contrôlée, sans débarquer avant confirmation réelle de l'accès.",
+      "condition": "Demeurer en eau libre si la reconnaissance n'a pas confirmé un accostage sûr ; si un tir ou un dragon apparaît, dégager la côte et préserver la route d'évacuation.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "n2-escadre-1",
+        "nom": "Escadre de nefs de guerre (1)",
+        "type": "escadre",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 3989,
+          "y": 341,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'aval",
+            "distance_m": 214,
+            "distance_texte": "200 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "Le port et ses hangars — 200 m au sud-ouest de : Le quai d'aval"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3989,
+        "y": 341,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'aval",
+          "distance_m": 214,
+          "distance_texte": "200 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "Le port et ses hangars — 200 m au sud-ouest de : Le quai d'aval"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise le maintien de la couverture rapprochée des galères et des transports, sans poursuivre ni tirer.",
+      "condition": "Couvrir le dégagement des cogues vers l'eau libre si une menace aérienne ou navale paraît.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "n2-escadre-2",
+        "nom": "Escadre de nefs de guerre (2)",
+        "type": "escadre",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 4213,
+          "y": 239,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole des marchands",
+            "distance_m": 49,
+            "distance_texte": "50 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "L'embouchure de la Néra — 50 m au nord-ouest de : Le mole des marchands"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4213,
+        "y": 239,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "embouchure",
+          "nom": "L'embouchure de la Néra"
+        },
+        "repere": {
+          "nom": "Le mole des marchands",
+          "distance_m": 49,
+          "distance_texte": "50 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "L'embouchure de la Néra — 50 m au nord-ouest de : Le mole des marchands"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la mission de préserver la voie d'évacuation : garder l'embouchure et le passage de retour, sans quitter ce poste pour une poursuite.",
+      "condition": "Signaler toute menace navale ; ne pas s'engager sous le feu des remparts.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "n2-cogues-1",
+        "nom": "Cogues de transport (1)",
+        "type": "cogues",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 3674,
+          "y": 120,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole au grain",
+            "distance_m": 50,
+            "distance_texte": "50 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le port et ses hangars — 50 m à l'est de : Le mole au grain"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3674,
+        "y": 120,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le mole au grain",
+          "distance_m": 50,
+          "distance_texte": "50 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le port et ses hangars — 50 m à l'est de : Le mole au grain"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise une réserve de quatre cogues : leur position près du mole au grain conserve un second compte de transport sans exposer tout le train à l'abordage.",
+      "condition": "Ne pas avancer ni débarquer sans accès confirmé et ordre coordonné de transport ; au moindre dragon, gagner l'eau libre.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "n2-hommes-d-armes-4",
+        "nom": "Hommes d'armes (4)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4213,
+          "y": 239,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole des marchands",
+            "distance_m": 49,
+            "distance_texte": "50 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "L'embouchure de la Néra — 50 m au nord-ouest de : Le mole des marchands"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "Placer une réserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4213,
+        "y": 239,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "embouchure",
+          "nom": "L'embouchure de la Néra"
+        },
+        "repere": {
+          "nom": "Le mole des marchands",
+          "distance_m": 49,
+          "distance_texte": "50 m",
+          "direction": "au nord-ouest"
+        },
+        "texte": "L'embouchure de la Néra — 50 m au nord-ouest de : Le mole des marchands"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Aucun ordre royal n'est arrivé et aucun ennemi n'est observé ici ; je maintiens les 400 hommes d'armes embarqués comme réserve, sans les engager ni les débarquer de moi-même.",
+      "condition": "",
+      "suite": null,
+      "arret": "Ne pas débarquer ni engager au combat sans ordre ou menace directe contre l'escadre.",
+      "roles": "Rester à bord de l'Escadre de nefs de guerre, en ordre, prêts à renforcer l'effort désigné par la reine.",
+      "bataille": {
+        "id": "rhaenyra-reserve",
+        "nom": "Réserve",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "n2-hommes-d-armes-4",
+            "nom": "Hommes d'armes (4)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

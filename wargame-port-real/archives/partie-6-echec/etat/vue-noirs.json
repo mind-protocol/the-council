@@ -1,0 +1,3873 @@
+{
+  "_lisez_moi": "Ce que le camp des Noirs voit et sait. forces : les pions du camp, recopiés de la vérité. observations : ce que le camp croit savoir de l'autre (certitude : confirmé | probable | douteux | rumeur ; x, y null = sans lieu). RECALCULÉ à chaque tour par outils/vues.mjs ; une observation portant \"mj\": true appartient au MJ et n'est jamais recalculée.",
+  "camp": "noirs",
+  "tour": 68,
+  "situation": "Aube. L'armée de la reine a pris ses positions pendant la nuit, hors de portée des murs. La ville est fermée ; personne ne sait encore ce que l'autre a rassemblé.",
+  "soutiens": [
+    {
+      "type": "messagers",
+      "nom": "Messagers montés",
+      "quantite": 1,
+      "capacite": "Deux cavaliers de plus à la main du souverain (camp qui commande par cavaliers) ; sinon deux ordres par tour sans délai.",
+      "joueur": "rhaenyra"
+    },
+    {
+      "type": "messagers",
+      "nom": "Messagers montés",
+      "quantite": 1,
+      "capacite": "Deux cavaliers de plus à la main du souverain (camp qui commande par cavaliers) ; sinon deux ordres par tour sans délai.",
+      "joueur": "rhaenyra"
+    }
+  ],
+  "forces": [
+    {
+      "id": "reseau-mysaria",
+      "nom": "Les gens de Mysaria",
+      "type": "reseau",
+      "joueur": "rhaenyra",
+      "chef": "Mysaria, le Ver blanc",
+      "notes": "Position donnée pour l'arbitre seulement. Jamais posé sur la carte des Verts.",
+      "secteur": "culpucier",
+      "lieu": "dans la ville, autour de Culpucier",
+      "posture": "cachés au poste ami, arrivés par la Guilde et les casernes ; informateurs laissés rue de Fer, aucune entrée au Boyau",
+      "a_bord_de": null,
+      "point_pose": {
+        "x": 2950,
+        "y": 1150,
+        "secteur": "culpucier"
+      },
+      "x": 2950,
+      "y": 1150
+    },
+    {
+      "id": "syrax",
+      "nom": "Syrax",
+      "type": "dragon",
+      "joueur": "rhaenyra",
+      "cavalier": "Rhaenyra Targaryen",
+      "taille": 3,
+      "feu": 3,
+      "endurance": 3,
+      "experience": 1,
+      "blessures": 0,
+      "notes": "Grande et bien nourrie, jamais menée au combat. La reine est dessus : sa perte finit la partie.",
+      "endurance_max": 3,
+      "secteur": "port",
+      "lieu": "La plaine du couchant — 700 m à l'est de : La futaie de la Crête",
+      "posture": "posé au quai d'amont près des nefs à scorpions, la reine en selle ; a repris l'air des Trois-Seaux quand Dreamfyre s'est levée",
+      "a_bord_de": null,
+      "repos_tours": 0,
+      "vol_heures": 0,
+      "vol_au_tour": 20,
+      "point_pose": {
+        "x": 3639,
+        "y": 255,
+        "secteur": "port"
+      },
+      "entendu_au_tour": 45,
+      "x": 3639,
+      "y": 255
+    },
+    {
+      "id": "caraxes",
+      "nom": "Caraxès",
+      "type": "dragon",
+      "joueur": "rhaenyra",
+      "cavalier": "Daemon Targaryen",
+      "taille": 3,
+      "feu": 4,
+      "endurance": 4,
+      "experience": 5,
+      "blessures": 0,
+      "notes": "Le Ver de sang : maigre, vif, rompu à la guerre. Le meilleur couple cavalier-dragon du plateau.",
+      "endurance_max": 4,
+      "secteur": "port",
+      "lieu": "La porte des Dragons — Le carrefour de l'Auberge-Grise",
+      "posture": "posé au quai d'amont près de Syrax, sous la couverture des nefs à scorpions",
+      "a_bord_de": null,
+      "repos_tours": 0,
+      "vu_agir": {
+        "tour": 4,
+        "secteur": "porte-gadoue",
+        "x": 3363,
+        "y": 625,
+        "quoi": "passer bas pour intimider"
+      },
+      "point_pose": {
+        "x": 3600,
+        "y": 300,
+        "secteur": "port"
+      },
+      "vol_heures": 0,
+      "x": 3600,
+      "y": 300,
+      "entendu_au_tour": 46
+    },
+    {
+      "id": "fumee-des-mers",
+      "nom": "Fumée-des-Mers",
+      "type": "dragon",
+      "joueur": "rhaenyra",
+      "cavalier": "Addam Velaryon",
+      "taille": 2,
+      "feu": 2,
+      "endurance": 4,
+      "experience": 2,
+      "blessures": 0,
+      "notes": "Petit, rapide, endurant. Semence : loyauté tirée en secret.",
+      "endurance_max": 4,
+      "secteur": "port",
+      "lieu": "La rive sud de la Néra — 150 m au nord de : Le Bois-du-Roi, lisière du levant",
+      "posture": "posé, retour de vol",
+      "a_bord_de": null,
+      "repos_tours": 0,
+      "vol_heures": 0,
+      "vol_au_tour": 66,
+      "point_pose": {
+        "x": 3580,
+        "y": 300,
+        "secteur": "port"
+      },
+      "entendu_au_tour": 63,
+      "x": 3581,
+      "y": 345
+    },
+    {
+      "id": "septons-nord",
+      "nom": "Septons et prêcheurs (1)",
+      "type": "septons",
+      "joueur": "rhaenyra",
+      "effectif": 20,
+      "notes": "Font monter ou descendre la colère de leur quartier de 1d3 par tour, au choix de leur camp.",
+      "effectif_depart": 20,
+      "x": 3149,
+      "y": 1065,
+      "secteur": "marche-poissons",
+      "lieu": "Le marché aux poissons — 50 m à l'ouest de : Le carrefour des Fours-Bas",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "preche_au_tour": 66,
+      "point_pose": {
+        "x": 2832,
+        "y": 1848,
+        "secteur": "guilde"
+      }
+    },
+    {
+      "id": "septons-couchant",
+      "nom": "Septons et prêcheurs (2)",
+      "type": "septons",
+      "joueur": "rhaenyra",
+      "effectif": 20,
+      "notes": "Font monter ou descendre la colère de leur quartier de 1d3 par tour, au choix de leur camp.",
+      "effectif_depart": 20,
+      "x": 2501,
+      "y": 705,
+      "secteur": "rive-nera",
+      "lieu": "La rive de la Néra — 350 m au nord-ouest de : L'aire de bris",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "preche_au_tour": 65
+    },
+    {
+      "id": "fl-amirale",
+      "nom": "Nef amirale",
+      "type": "nef-amirale",
+      "joueur": "rhaenyra",
+      "nefs": 1,
+      "notes": "+1 au moral des escadres amies à vue. Commande la flotte sans délai de transmission.",
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain",
+      "posture": "bloque la rade",
+      "a_bord_de": null,
+      "moral": 8,
+      "nefs_depart": 1,
+      "x": 3700,
+      "y": 250,
+      "point_pose": {
+        "x": 3700,
+        "y": 250,
+        "secteur": "port"
+      }
+    },
+    {
+      "id": "fl-galeres",
+      "nom": "Galères de guerre",
+      "type": "galeres",
+      "joueur": "rhaenyra",
+      "nefs": 8,
+      "notes": "Éperon : +2 en combat naval. Indépendantes du vent : elles vont à la rame aussi vite par calme plat ou vent contraire.",
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain",
+      "posture": "bloque la rade",
+      "a_bord_de": null,
+      "moral": 7,
+      "nefs_depart": 8,
+      "x": 3700,
+      "y": 250,
+      "point_pose": {
+        "x": 3700,
+        "y": 250,
+        "secteur": "port"
+      }
+    },
+    {
+      "id": "fl-cogues",
+      "nom": "Cogues de transport",
+      "type": "cogues",
+      "joueur": "rhaenyra",
+      "nefs": 6,
+      "notes": "Portent ce que les autres nefs ne portent pas : chevaux, chariots, engins, trésor. 250 hommes par nef.",
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain",
+      "posture": "bloque la rade",
+      "a_bord_de": null,
+      "moral": 5,
+      "nefs_depart": 6,
+      "x": 3700,
+      "y": 250,
+      "point_pose": {
+        "x": 3700,
+        "y": 250,
+        "secteur": "port"
+      }
+    },
+    {
+      "id": "fl-scorpions",
+      "nom": "Nefs à scorpions",
+      "type": "nefs-a-scorpions",
+      "joueur": "rhaenyra",
+      "nefs": 2,
+      "notes": "Tir 3 à 350 m. Tirent sur un dragon qui vole bas, à −1.",
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 150 m au sud-est de : Le quai d'amont",
+      "posture": "bloque la rade",
+      "a_bord_de": null,
+      "moral": 7,
+      "nefs_depart": 2,
+      "x": 3589,
+      "y": 272,
+      "point_pose": {
+        "x": 3600,
+        "y": 300,
+        "secteur": "port"
+      }
+    },
+    {
+      "id": "fl-chalands",
+      "nom": "Chalands de débarquement",
+      "type": "chalands",
+      "joueur": "rhaenyra",
+      "nefs": 10,
+      "notes": "Débarquent sans quai : sur une grève, une berge, un banc de vase.",
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 150 m au nord-est de : Le mole au grain",
+      "posture": "bloque la rade",
+      "a_bord_de": null,
+      "moral": 5,
+      "nefs_depart": 10,
+      "x": 3700,
+      "y": 250,
+      "point_pose": {
+        "x": 3700,
+        "y": 250,
+        "secteur": "port"
+      }
+    },
+    {
+      "id": "fl-barques",
+      "nom": "Barques de reconnaissance",
+      "type": "barques",
+      "joueur": "rhaenyra",
+      "nefs": 6,
+      "secteur": "port",
+      "lieu": "La Néra en amont — 150 m au sud-ouest de : Le quai d'amont",
+      "posture": "au mouillage ; équipages rembarqués après sondage du quai extérieur, sans accès vérifié au château",
+      "a_bord_de": null,
+      "moral": 6,
+      "nefs_depart": 6,
+      "x": 3700,
+      "y": 250,
+      "point_pose": {
+        "x": 3700,
+        "y": 250,
+        "secteur": "port"
+      }
+    },
+    {
+      "id": "fl-hda-1",
+      "nom": "Hommes d'armes (1)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "chef": "un capitaine de renom",
+      "capitaine_de_renom": true,
+      "effectif": 287,
+      "equipements": [
+        "bélier",
+        "mantelets"
+      ],
+      "effectif_depart": 400,
+      "secteur": "marche-poissons",
+      "lieu": "Le marché aux poissons — 50 m à l'ouest de : Le carrefour des Fours-Bas",
+      "posture": "à couvert derrière les maçonneries des Fours-Bas, en défense",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "morts": 77,
+      "revenus": 36,
+      "point_pose": {
+        "x": 3202,
+        "y": 1122,
+        "secteur": "marche-poissons"
+      },
+      "combat_arbitre_au_tour": 37,
+      "remise_au_tour": 29,
+      "x": 3150,
+      "y": 1110
+    },
+    {
+      "id": "fl-hda-2",
+      "nom": "Hommes d'armes (2)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 267,
+      "morts": 90,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 400,
+      "secteur": "culpucier",
+      "lieu": "Le Culpucier — 70 m au sud-est de : La fourche des Meuniers",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "combat_arbitre_au_tour": 37,
+      "point_pose": {
+        "x": 3310,
+        "y": 1200,
+        "secteur": "crochet"
+      },
+      "revenus": 44,
+      "remise_au_tour": 29,
+      "x": 3110,
+      "y": 1150
+    },
+    {
+      "id": "fl-hda-3",
+      "nom": "Hommes d'armes (3)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 268,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 400,
+      "secteur": "culpucier",
+      "lieu": "Le Culpucier — 70 m au sud-ouest de : Le carrefour des Fours-Bas",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "morts": 82,
+      "combat_arbitre_au_tour": 25,
+      "revenus": 27,
+      "point_pose": {
+        "x": 3165,
+        "y": 1100,
+        "secteur": "marche-poissons"
+      },
+      "remise_au_tour": 29,
+      "x": 3140,
+      "y": 1080,
+      "occupe_au_tour": 34
+    },
+    {
+      "id": "fl-marins-1",
+      "nom": "Marins armés (1)",
+      "type": "marins-armes",
+      "joueur": "rhaenyra",
+      "effectif": 248,
+      "effectif_depart": 300,
+      "secteur": "rive-nera",
+      "lieu": "La rive de la Néra — 350 m au nord-ouest de : L'aire de bris",
+      "posture": "fait une proclamation",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "point_pose": {
+        "x": 3405,
+        "y": 863,
+        "secteur": "marche-poissons"
+      },
+      "morts": 34,
+      "gene_par_tir_au_tour": 22,
+      "revenus": 13,
+      "x": 2500,
+      "y": 660,
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 67
+      }
+    },
+    {
+      "id": "fl-marins-2",
+      "nom": "Marins armés (2)",
+      "type": "marins-armes",
+      "joueur": "rhaenyra",
+      "effectif": 224,
+      "effectif_depart": 300,
+      "secteur": "culpucier",
+      "lieu": "Le Culpucier — 300 m à l'ouest de : Le coin des Fours",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "morts": 52,
+      "combat_arbitre_au_tour": 25,
+      "point_pose": {
+        "x": 3280,
+        "y": 850,
+        "secteur": "marche-poissons"
+      },
+      "revenus": 25,
+      "x": 3000,
+      "y": 850,
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 67
+      }
+    },
+    {
+      "id": "fl-arbal",
+      "nom": "Arbalétriers",
+      "type": "arbaletriers",
+      "joueur": "rhaenyra",
+      "effectif": 196,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "secteur": "porte-gadoue",
+      "lieu": "le rempart, La porte de la Gadoue",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "a_tire_au_tour": 49,
+      "a_tire_heures": 2,
+      "point_pose": {
+        "x": 3384,
+        "y": 672,
+        "secteur": "porte-gadoue"
+      },
+      "morts": 3,
+      "revenus": 2,
+      "x": 3591,
+      "y": 644,
+      "consigne": {
+        "id": "tir-a-vue",
+        "libelle": "tire à vue du haut du rempart",
+        "tour": 67
+      },
+      "sur_rempart": true
+    },
+    {
+      "id": "fl-jures-1",
+      "nom": "Garde jurée (1)",
+      "type": "garde-juree",
+      "joueur": "rhaenyra",
+      "effectif": 91,
+      "morts": 7,
+      "notes": "Ne teste jamais le moral, ne se rend pas : elle tient ou elle meurt sur place.",
+      "effectif_depart": 100,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "gardent la brèche de la Gadoue",
+      "a_bord_de": null,
+      "moral": 10,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "combat_arbitre_au_tour": 25,
+      "x": 3384,
+      "y": 612,
+      "point_pose": {
+        "x": 3384,
+        "y": 612,
+        "secteur": "porte-gadoue"
+      },
+      "revenus": 3,
+      "sur_rempart": true,
+      "tour": "tours-la-porte-de-la-gadoue",
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 67
+      }
+    },
+    {
+      "id": "fl-jures-2",
+      "nom": "Garde jurée (2)",
+      "type": "garde-juree",
+      "joueur": "rhaenyra",
+      "effectif": 54,
+      "morts": 34,
+      "notes": "Ne teste jamais le moral, ne se rend pas : elle tient ou elle meurt sur place.",
+      "effectif_depart": 100,
+      "secteur": "porte-gadoue",
+      "lieu": "le rempart, La porte de la Gadoue",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 10,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 3400,
+        "y": 1130,
+        "secteur": "marche-poissons"
+      },
+      "x": 3592,
+      "y": 689,
+      "combat_arbitre_au_tour": 37,
+      "revenus": 13,
+      "consigne": {
+        "id": "rempart-porte",
+        "libelle": "tient le rempart de la porte",
+        "tour": 67,
+        "porte": "La porte de la Gadoue",
+        "x": 3591,
+        "y": 644
+      }
+    },
+    {
+      "id": "fl-cj-1",
+      "nom": "Coupe-jarrets (1)",
+      "type": "coupe-jarrets",
+      "joueur": "rhaenyra",
+      "effectif": 55,
+      "morts": 14,
+      "notes": "Discrets ; de nuit, invisibles tant qu'ils n'ont pas frappé. Mêlée 5 quand ils frappent par surprise.",
+      "effectif_depart": 80,
+      "secteur": "marche-poissons",
+      "lieu": "Le marché aux poissons — Le carrefour des Fours-Bas",
+      "posture": "repliée, en rangs",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "ébranlé",
+      "fleches": 12,
+      "point_pose": {
+        "x": 3340,
+        "y": 870,
+        "secteur": "marche-poissons"
+      },
+      "x": 3202,
+      "y": 1122,
+      "revenus": 1,
+      "ebranle": {
+        "tour": 67,
+        "effectif": 64,
+        "heure": 149
+      }
+    },
+    {
+      "id": "fl-cj-2",
+      "nom": "Coupe-jarrets (2)",
+      "type": "coupe-jarrets",
+      "joueur": "rhaenyra",
+      "effectif": 77,
+      "morts": 2,
+      "notes": "Discrets ; de nuit, invisibles tant qu'ils n'ont pas frappé. Mêlée 5 quand ils frappent par surprise.",
+      "effectif_depart": 80,
+      "secteur": "crochet",
+      "lieu": "au contact, devant Le Crochet",
+      "posture": "replié à couvert après découverte de la garde au Mur du nord ; accès jugé trop défendu",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "point_pose": {
+        "x": 3250,
+        "y": 1420,
+        "secteur": "crochet"
+      },
+      "repere_au_tour": 67,
+      "repere_par": "verts",
+      "repere_de": "res-garde",
+      "revenus": 1,
+      "furtif_au_tour": 66,
+      "furtif_contre": "verts",
+      "x": 3250,
+      "y": 1420
+    },
+    {
+      "id": "fl-sapeurs",
+      "nom": "Sapeurs (1)",
+      "type": "sapeurs",
+      "joueur": "rhaenyra",
+      "effectif": 81,
+      "morts": 14,
+      "notes": "Retirent 1d3+1 points par heure à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois heures de sape au même endroit.",
+      "effectif_depart": 100,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — 40 m au nord-est de : La porte de la Gadoue",
+      "posture": "prépare échelles et béliers",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 3439,
+      "y": 672,
+      "revenus": 6,
+      "point_pose": {
+        "x": 3400,
+        "y": 650,
+        "secteur": "porte-gadoue"
+      },
+      "remise_au_tour": 52
+    },
+    {
+      "id": "fl-train",
+      "nom": "Train de bagages (1)",
+      "type": "train",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "à couvert derrière les maçonneries de la Gadoue, repli achevé après la minute 23",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 3353,
+      "y": 707,
+      "rations": 4000,
+      "point_pose": {
+        "x": 3422,
+        "y": 650,
+        "secteur": "porte-gadoue"
+      },
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 67
+      }
+    },
+    {
+      "id": "n-hda",
+      "nom": "Hommes d'armes (4)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "chef": "un capitaine de renom",
+      "capitaine_de_renom": true,
+      "effectif": 400,
+      "equipements": [
+        "bélier",
+        "mantelets",
+        "échelles"
+      ],
+      "effectif_depart": 400,
+      "secteur": "guilde",
+      "lieu": "La Guilde des Alchimistes — La Guilde des Alchimistes",
+      "posture": "en garde du dépôt de grain, sans frapper les foules",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 2832,
+        "y": 1848,
+        "secteur": "guilde"
+      },
+      "x": 2832,
+      "y": 1848,
+      "nouvelles_du_tour": 66,
+      "nouvelles": "d'après le rapport de le capitaine des Hommes d'armes, au tour 66"
+    },
+    {
+      "id": "n-piques",
+      "nom": "Piquiers",
+      "type": "piquiers",
+      "joueur": "rhaenyra",
+      "effectif": 400,
+      "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
+      "effectif_depart": 400,
+      "secteur": "quartiers-nord",
+      "lieu": "Les quartiers du nord",
+      "posture": "en garnison aux Trois-Seaux après le recul du feu, seaux et haches conservés, foyers surveillés",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 2705,
+        "y": 2466,
+        "secteur": "quartiers-nord"
+      },
+      "x": 2705,
+      "y": 2466,
+      "nouvelles_du_tour": 66,
+      "nouvelles": "d'après le rapport de le capitaine des Hommes d'armes, au tour 66"
+    },
+    {
+      "id": "n-archers",
+      "nom": "Archers",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 274,
+      "effectif_depart": 300,
+      "x": 2377,
+      "y": 1869,
+      "secteur": "grande-place",
+      "lieu": "La grande place — La grande place",
+      "posture": "en garnison à la grande place, sans nouvelle proclamation",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "a_tire_au_tour": 26,
+      "a_tire_heures": 1,
+      "point_pose": {
+        "x": 2376,
+        "y": 1824,
+        "secteur": "grande-place"
+      },
+      "morts": 18,
+      "revenus": 9,
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 66
+      },
+      "nouvelles_du_tour": 66,
+      "nouvelles": "d'après le rapport de le capitaine des Hommes d'armes, au tour 66"
+    },
+    {
+      "id": "n-levees",
+      "nom": "Levées",
+      "type": "levees",
+      "joueur": "rhaenyra",
+      "effectif": 402,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 450,
+      "x": 1757,
+      "y": 2775,
+      "secteur": "porte-vieille",
+      "lieu": "La Vieille Porte — La Vieille Porte",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "fleches": 12,
+      "morts": 33,
+      "combat_arbitre_au_tour": 8,
+      "point_pose": {
+        "x": 1760,
+        "y": 2730,
+        "secteur": "porte-vieille"
+      },
+      "sur_rempart": true,
+      "tour": "tours-la-vieille-porte",
+      "revenus": 15,
+      "nouvelles_du_tour": 66,
+      "nouvelles": "d'après le rapport de le capitaine des Hommes d'armes, au tour 66"
+    },
+    {
+      "id": "n-sapeurs",
+      "nom": "Sapeurs (2)",
+      "type": "sapeurs",
+      "joueur": "rhaenyra",
+      "effectif": 100,
+      "notes": "Retirent 1d3+1 points par heure à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois heures de sape au même endroit.",
+      "effectif_depart": 100,
+      "secteur": "porte-gadoue",
+      "lieu": "La Guilde des Alchimistes — 250 m à l'est de : La place des Boulangers",
+      "posture": "escorte du convoi à la Gadoue, en garde",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 3290,
+        "y": 730,
+        "secteur": "porte-gadoue"
+      },
+      "x": 3290,
+      "y": 730,
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 67
+      }
+    },
+    {
+      "id": "n-train",
+      "nom": "Train de bagages (2)",
+      "type": "train",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La place des Entrepôts",
+      "posture": "convoi parvenu à la Gadoue par le Culpucier, vivres remis au train local",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "rations": 0,
+      "point_pose": {
+        "x": 3320,
+        "y": 715,
+        "secteur": "porte-gadoue"
+      },
+      "x": 3319,
+      "y": 670,
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 67
+      }
+    },
+    {
+      "id": "n-chevaliers",
+      "nom": "Chevaliers et lances (1)",
+      "type": "chevaliers",
+      "joueur": "rhaenyra",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 4600,
+      "y": 2330,
+      "secteur": "faubourg-rosby",
+      "lieu": "Le faubourg de Rosby — 350 m au nord-est de : La porte de Fer",
+      "posture": "coupe la route",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "nouvelles_du_tour": 66,
+      "nouvelles": "d'après le rapport de le capitaine des Hommes d'armes, au tour 66"
+    },
+    {
+      "id": "n-eclaireurs",
+      "nom": "Éclaireurs à cheval (1)",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 48,
+      "effectif_depart": 60,
+      "secteur": "faubourg-rosby",
+      "lieu": "Le faubourg de Rosby — 150 m à l'est de : La porte de Fer",
+      "posture": "en reconnaissance",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "x": 4590,
+      "y": 2040,
+      "point_pose": {
+        "x": 1858,
+        "y": 2438,
+        "secteur": "porte-vieille"
+      },
+      "morts": 6,
+      "nouvelles_du_tour": 66,
+      "nouvelles": "d'après le rapport de le capitaine des Hommes d'armes, au tour 66"
+    },
+    {
+      "id": "o-chevaliers-1",
+      "nom": "Chevaliers et lances (2)",
+      "type": "chevaliers",
+      "joueur": "rhaenyra",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 650,
+      "y": 1850,
+      "secteur": "faubourg-rose",
+      "lieu": "en marche vers Le rempart du couchant — Le carrefour des Auberges",
+      "posture": "halte devant la porte des Dieux fermée ; recherche un détour praticable vers la fourche des Tonnelles, sans forcer la porte",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 650,
+        "y": 1850,
+        "secteur": "faubourg-rose"
+      },
+      "nouvelles_du_tour": 67,
+      "nouvelles": "d'après le rapport de le capitaine des Chevaliers et lances, au tour 67"
+    },
+    {
+      "id": "o-chevaliers-2",
+      "nom": "Chevaliers et lances (3)",
+      "type": "chevaliers",
+      "joueur": "rhaenyra",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 1350,
+      "y": 820,
+      "secteur": "baraques-gue",
+      "lieu": "Les baraques du gué — 600 m à l'ouest de : La porte du Roi",
+      "posture": "coupe la route",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 66
+      },
+      "nouvelles_du_tour": 67,
+      "nouvelles": "d'après le rapport de le capitaine des Chevaliers et lances, au tour 67"
+    },
+    {
+      "id": "o-mercenaires",
+      "nom": "Mercenaires",
+      "type": "mercenaires",
+      "joueur": "rhaenyra",
+      "effectif": 300,
+      "notes": "Test de fidélité à chaque revers (déroute voisine, chef tué, solde menacée) : raté, ils cessent le combat et attendent l'offre. Rachetables par l'adversaire avec de l'or : celui qui met le trésor sur la table les retourne.",
+      "effectif_depart": 300,
+      "secteur": "rempart-couchant",
+      "lieu": "Le rempart du couchant — Le carrefour des Auberges",
+      "posture": "tiennent le carrefour des Auberges pour la nuit, en ordre, une patrouille vers les Six-Fours",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "point_pose": {
+        "x": 1921,
+        "y": 2336,
+        "secteur": "rempart-couchant"
+      },
+      "x": 1921,
+      "y": 2336,
+      "nouvelles_du_tour": 67,
+      "nouvelles": "d'après le rapport de le capitaine des Chevaliers et lances, au tour 67"
+    },
+    {
+      "id": "o-eclaireurs-1",
+      "nom": "Éclaireurs à cheval (2)",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "secteur": "abords-vieille-porte",
+      "lieu": "en marche vers La Vieille Porte — Le carrefour des Six-Fours",
+      "posture": "en marche",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "x": 1720,
+      "y": 2857,
+      "point_pose": {
+        "x": 1720,
+        "y": 2857,
+        "secteur": "abords-vieille-porte"
+      },
+      "nouvelles_du_tour": 67,
+      "nouvelles": "d'après le rapport de le capitaine des Chevaliers et lances, au tour 67"
+    },
+    {
+      "id": "o-eclaireurs-2",
+      "nom": "Éclaireurs à cheval (3)",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "x": -900,
+      "y": 800,
+      "secteur": "plaine-couchant",
+      "lieu": "La plaine du couchant — 200 m au nord-est de : Vieux-Gué",
+      "posture": "surveille la route",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "nouvelles_du_tour": 67,
+      "nouvelles": "d'après le rapport de le capitaine des Chevaliers et lances, au tour 67"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-vhagar",
+      "pion": "vhagar",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Vhagar",
+      "estimation": "Dragon monté : on sait qu'il existe, ni où ni combien",
+      "source": "bruits de la ville",
+      "age": "10 jours",
+      "age_heures": 240,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dreamfyre",
+      "pion": "dreamfyre",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Dreamfyre",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "au contact : rapport sûr",
+      "age": "1 jour",
+      "age_heures": 44,
+      "vu_au_tour": 46,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-shrykos",
+      "pion": "shrykos",
+      "pion_type": "dragon-enchaine",
+      "genre": "dragon",
+      "titre": "Shrykos",
+      "estimation": "Dragon sans cavalier, à la chaîne — La Fosse aux Dragons — à la chaîne",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "7 jours",
+      "age_heures": 168,
+      "certitude": "confirmé",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys"
+    },
+    {
+      "id": "obs-morghul",
+      "pion": "morghul",
+      "pion_type": "dragon-enchaine",
+      "genre": "dragon",
+      "titre": "Morghul",
+      "estimation": "Dragon sans cavalier, à la chaîne — La Fosse aux Dragons — à la chaîne",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "7 jours",
+      "age_heures": 168,
+      "certitude": "confirmé",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys"
+    },
+    {
+      "range_au_tour": 47,
+      "id": "obs-foule-porte-dragons",
+      "pion": "foule-porte-dragons",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule de la porte des Dragons",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 46)",
+      "age": "1 jour",
+      "age_heures": 44,
+      "vu_au_tour": 46,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "range_au_tour": 67,
+      "id": "obs-foule-quartiers-nord",
+      "pion": "foule-quartiers-nord",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule des quartiers du nord",
+      "estimation": "Milice urbaine — environ 420 hommes — La Guilde des Alchimistes — au pillage — foule levée contre les Verts, pas contre vous",
+      "contre": "verts",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 66)",
+      "age": "4 heures",
+      "age_heures": 4,
+      "vu_au_tour": 66,
+      "certitude": "douteux",
+      "x": 2940,
+      "y": 2310,
+      "secteur": "guilde"
+    },
+    {
+      "id": "obs-p-aegon",
+      "pion": "p-aegon",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Aegon II Targaryen",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "7 jours",
+      "age_heures": 168,
+      "certitude": "douteux",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-alicent",
+      "pion": "p-alicent",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Alicent Hightower",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "7 jours",
+      "age_heures": 168,
+      "certitude": "douteux",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-otto",
+      "pion": "p-otto",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "ser Otto Hightower",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "7 jours",
+      "age_heures": 168,
+      "certitude": "douteux",
+      "x": 3450,
+      "y": 1230,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-helaena",
+      "pion": "p-helaena",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Helaena Targaryen",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "7 jours",
+      "age_heures": 168,
+      "certitude": "douteux",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-jaehaera",
+      "pion": "p-jaehaera",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "la princesse Jaehaera",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "7 jours",
+      "age_heures": 168,
+      "certitude": "douteux",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-maelor",
+      "pion": "p-maelor",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "le prince Maelor",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "7 jours",
+      "age_heures": 168,
+      "certitude": "douteux",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-larys",
+      "pion": "p-larys",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "lord Larys Fort",
+      "estimation": "Personne clé : on sait qu'il existe, ni où ni combien",
+      "source": "bruits de la ville",
+      "age": "10 jours",
+      "age_heures": 240,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-p-tyland",
+      "pion": "p-tyland",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "ser Tyland Lannister",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "7 jours",
+      "age_heures": 168,
+      "certitude": "douteux",
+      "x": 3430,
+      "y": 1220,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-orwyle",
+      "pion": "p-orwyle",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "le Grand Mestre Orwyle",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "7 jours",
+      "age_heures": 168,
+      "certitude": "douteux",
+      "x": 3420,
+      "y": 1235,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-tresor",
+      "pion": "p-tresor",
+      "pion_type": "tresor",
+      "genre": "lieu",
+      "titre": "Le trésor royal",
+      "estimation": "Trésor : on sait qu'il existe, ni où ni combien",
+      "source": "bruits de la ville",
+      "age": "10 jours",
+      "age_heures": 240,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dj-garde",
+      "pion": "dj-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison — peut-être 250 hommes — Le Donjon Rouge — sur le rempart",
+      "source": "vu par : Fumée-des-Mers",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3456,
+      "y": 1293,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "range_au_tour": 49,
+      "id": "obs-dj-jures-2",
+      "pion": "dj-jures-2",
+      "pion_type": "garde-juree",
+      "genre": "troupe",
+      "titre": "Garde jurée (2)",
+      "estimation": "Garde jurée : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 49)",
+      "age": "1 jour",
+      "age_heures": 38,
+      "vu_au_tour": 49,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dj-arbaletriers",
+      "pion": "dj-arbaletriers",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers",
+      "estimation": "Arbalétriers — environ 140 hommes — Le Donjon Rouge — sur le rempart",
+      "source": "vu par : Barques de reconnaissance",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3523,
+      "y": 1067,
+      "secteur": "donjon-rouge",
+      "postes": [
+        {
+          "lieu": "courtine-sud",
+          "effectif": 134
+        }
+      ]
+    },
+    {
+      "id": "obs-dj-scorpions-1",
+      "pion": "dj-scorpions-1",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "vu du ciel par Fumée-des-Mers, de haut, à la 1ᵉ minute du vol",
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 1,
+      "vu_au_tour": 12,
+      "age_heures": 113.98,
+      "age": "5 jours"
+    },
+    {
+      "id": "obs-dj-scorpions-2",
+      "pion": "dj-scorpions-2",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions — 4 engins — Le Donjon Rouge — sur le rempart",
+      "source": "vu par : Barques de reconnaissance",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3524,
+      "y": 1112,
+      "secteur": "donjon-rouge",
+      "postes": [
+        {
+          "lieu": "courtine-sud",
+          "effectif": 16
+        }
+      ]
+    },
+    {
+      "id": "obs-dj-seaux",
+      "pion": "dj-seaux",
+      "pion_type": "guet-et-seaux",
+      "genre": "troupe",
+      "titre": "Compagnie du guet et des seaux",
+      "estimation": "Compagnie du guet et des seaux — environ 200 hommes — Le Donjon Rouge — sur le rempart",
+      "source": "vu par : Barques de reconnaissance",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3673,
+      "y": 1130,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-fer-piques",
+      "pion": "fer-piques",
+      "pion_type": "piquiers",
+      "genre": "troupe",
+      "titre": "Piquiers",
+      "estimation": "Piquiers — peut-être 400 hommes (entre 300 et 500) — La porte de Fer",
+      "source": "vu du ciel par Fumée-des-Mers, de haut, à la 1ᵉ minute du vol",
+      "certitude": "douteux",
+      "x": 4500,
+      "y": 2000,
+      "secteur": "porte-fer",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 0.2,
+      "vu_au_tour": 66,
+      "age_heures": 4,
+      "age": "4 heures"
+    },
+    {
+      "id": "obs-fer-arbaletriers",
+      "pion": "fer-arbaletriers",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers",
+      "estimation": "Arbalétriers — peut-être 250 hommes (entre 200 et 350) — La porte de Fer",
+      "source": "vu du ciel par Fumée-des-Mers, de haut, à la 1ᵉ minute du vol",
+      "certitude": "douteux",
+      "x": 4500,
+      "y": 2000,
+      "secteur": "porte-fer",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 0.2,
+      "vu_au_tour": 66,
+      "age_heures": 4,
+      "age": "4 heures"
+    },
+    {
+      "id": "obs-fer-manteaux",
+      "pion": "fer-manteaux",
+      "pion_type": "manteaux-d-or",
+      "genre": "troupe",
+      "titre": "Manteaux d'or (Guet)",
+      "estimation": "Manteaux d'or (Guet) : perdu de vue",
+      "source": "vu du ciel par Fumée-des-Mers, de haut, à la 4ᵉ minute du vol",
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 3.1,
+      "vu_au_tour": 8,
+      "age_heures": 121.95,
+      "age": "5 jours"
+    },
+    {
+      "range_au_tour": 23,
+      "id": "obs-fer-scorpions",
+      "pion": "fer-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 22)",
+      "age": "4 jours",
+      "age_heures": 92,
+      "vu_au_tour": 22,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "range_au_tour": 43,
+      "id": "obs-fer-macons",
+      "pion": "fer-macons",
+      "pion_type": "macons",
+      "genre": "troupe",
+      "titre": "Maçons et charpentiers (2)",
+      "estimation": "Maçons et charpentiers : perdu de vue",
+      "source": "votre réseau (tour 42)",
+      "age": "2 jours",
+      "age_heures": 52,
+      "vu_au_tour": 42,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dra-piques",
+      "pion": "dra-piques",
+      "pion_type": "piquiers",
+      "genre": "troupe",
+      "titre": "Piquiers (2)",
+      "estimation": "Piquiers : perdu de vue",
+      "source": "au contact : Syrax",
+      "age": "1 jour",
+      "age_heures": 46,
+      "vu_au_tour": 45,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-dra-archers",
+      "pion": "dra-archers",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers — peut-être 300 hommes (entre 200 et 400) — La Fosse aux Dragons",
+      "source": "vu du ciel par Fumée-des-Mers, de haut, à la 4ᵉ minute du vol",
+      "certitude": "douteux",
+      "x": 3250,
+      "y": 2250,
+      "secteur": "fosse-dragons",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 3.7,
+      "vu_au_tour": 67,
+      "age_heures": 3.94,
+      "age": "4 heures"
+    },
+    {
+      "id": "obs-dra-scorpions",
+      "pion": "dra-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions — La porte des Dieux",
+      "source": "vu du ciel par Fumée-des-Mers, de haut, à la 2ᵉ minute du vol",
+      "certitude": "douteux",
+      "x": 1250,
+      "y": 2000,
+      "secteur": "porte-dieux",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 1.3,
+      "vu_au_tour": 67,
+      "age_heures": 3.98,
+      "age": "4 heures"
+    },
+    {
+      "id": "obs-dra-macons",
+      "pion": "dra-macons",
+      "pion_type": "macons",
+      "genre": "troupe",
+      "titre": "Maçons et charpentiers (3)",
+      "estimation": "Maçons et charpentiers : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 12)",
+      "age": "5 jours",
+      "age_heures": 112,
+      "vu_au_tour": 12,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "range_au_tour": 68,
+      "id": "obs-gad-arbaletriers",
+      "pion": "gad-arbaletriers",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers (3)",
+      "estimation": "Arbalétriers — environ 140 hommes — Le Crochet",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 68)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "confirmé",
+      "x": 3432,
+      "y": 1402,
+      "secteur": "crochet"
+    },
+    {
+      "id": "obs-gad-scorpions",
+      "pion": "gad-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions — 3 engins — Le Donjon Rouge — sur le rempart",
+      "source": "vu par : Barques de reconnaissance",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3572,
+      "y": 1143,
+      "secteur": "donjon-rouge",
+      "postes": [
+        {
+          "lieu": "courtine-sud",
+          "effectif": 11
+        }
+      ]
+    },
+    {
+      "range_au_tour": 68,
+      "id": "obs-res-hommes-1",
+      "pion": "res-hommes-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (1)",
+      "estimation": "Hommes d'armes — environ 380 hommes — Le Crochet",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 68)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "confirmé",
+      "x": 3331,
+      "y": 1369,
+      "secteur": "crochet"
+    },
+    {
+      "range_au_tour": 68,
+      "id": "obs-res-hommes-2",
+      "pion": "res-hommes-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (2)",
+      "estimation": "Hommes d'armes — environ 250 hommes — Le Crochet",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 68)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "confirmé",
+      "x": 3419,
+      "y": 1369,
+      "secteur": "crochet"
+    },
+    {
+      "id": "obs-res-garde",
+      "pion": "res-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison — peut-être 250 hommes — Le Donjon Rouge — sur le rempart",
+      "source": "vu par : Fumée-des-Mers",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3530,
+      "y": 1391,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-res-scorpions-mobiles",
+      "pion": "res-scorpions-mobiles",
+      "pion_type": "scorpions-mobiles",
+      "genre": "engin",
+      "titre": "Batterie de scorpions mobile",
+      "estimation": "Batterie de scorpions mobile — La porte du Lion",
+      "source": "vu du ciel par Fumée-des-Mers, de haut, à la 1ᵉ minute du vol",
+      "certitude": "douteux",
+      "x": 1250,
+      "y": 1750,
+      "secteur": "porte-lion",
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 0.8,
+      "vu_au_tour": 67,
+      "age_heures": 3.99,
+      "age": "4 heures"
+    },
+    {
+      "range_au_tour": 44,
+      "id": "obs-roi-manteaux",
+      "pion": "roi-manteaux",
+      "pion_type": "manteaux-d-or",
+      "genre": "troupe",
+      "titre": "Manteaux d'or (Guet)",
+      "estimation": "Manteaux d'or (Guet) : perdu de vue",
+      "source": "rapport de le capitaine des Chevaliers et lances (tour 43)",
+      "age": "2 jours",
+      "age_heures": 50,
+      "vu_au_tour": 43,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "range_au_tour": 42,
+      "id": "obs-lion-milice",
+      "pion": "lion-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "rapport de le capitaine des Chevaliers et lances (tour 42)",
+      "age": "2 jours",
+      "age_heures": 52,
+      "vu_au_tour": 42,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "range_au_tour": 44,
+      "id": "obs-dieux-milice",
+      "pion": "dieux-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine : perdu de vue",
+      "source": "rapport de le capitaine des Chevaliers et lances (tour 43)",
+      "age": "2 jours",
+      "age_heures": 50,
+      "vu_au_tour": 43,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "range_au_tour": 67,
+      "id": "obs-vieille-milice",
+      "pion": "vieille-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine (3)",
+      "estimation": "Milice urbaine — environ 280 hommes — La Vieille Porte",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 66)",
+      "age": "4 heures",
+      "age_heures": 4,
+      "vu_au_tour": 66,
+      "certitude": "douteux",
+      "x": 1950,
+      "y": 2380,
+      "secteur": "porte-vieille"
+    },
+    {
+      "range_au_tour": 67,
+      "id": "obs-foule-porte-vieille",
+      "pion": "foule-porte-vieille",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule de La Vieille Porte",
+      "estimation": "Milice urbaine — environ 460 hommes — La Vieille Porte — foule levée contre les Verts, pas contre vous",
+      "contre": "verts",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 66)",
+      "age": "4 heures",
+      "age_heures": 4,
+      "vu_au_tour": 66,
+      "certitude": "douteux",
+      "x": 1830,
+      "y": 2620,
+      "secteur": "porte-vieille"
+    },
+    {
+      "range_au_tour": 63,
+      "id": "obs-foule-guilde",
+      "pion": "foule-guilde",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule de La Guilde des Alchimistes",
+      "estimation": "Milice urbaine : perdu de vue",
+      "contre": "verts",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 62)",
+      "age": "12 heures",
+      "age_heures": 12,
+      "vu_au_tour": 62,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "range_au_tour": 63,
+      "id": "obs-foule-culpucier",
+      "pion": "foule-culpucier",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule de Le Culpucier",
+      "estimation": "Milice urbaine : perdu de vue",
+      "contre": "verts",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 63)",
+      "age": "10 heures",
+      "age_heures": 10,
+      "vu_au_tour": 63,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "range_au_tour": 67,
+      "id": "obs-foule-grande-place",
+      "pion": "foule-grande-place",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule de La grande place",
+      "estimation": "Milice urbaine — environ 500 hommes — La grande place — foule levée contre les Verts, pas contre vous",
+      "contre": "verts",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 66)",
+      "age": "4 heures",
+      "age_heures": 4,
+      "vu_au_tour": 66,
+      "certitude": "douteux",
+      "x": 2376,
+      "y": 1824,
+      "secteur": "grande-place"
+    },
+    {
+      "id": "obs-reco-n2-espion-r3",
+      "genre": "troupe",
+      "titre": "Rapport d'espion : Scorpions et chasseurs de dragons",
+      "estimation": "Rien de tel dans leur armée.",
+      "source": "votre espion",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": null,
+      "certitude": "probable",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "mj": true
+    },
+    {
+      "id": "obs-mj-t13-fuite-porte-fer",
+      "genre": "personne",
+      "titre": "Une sortie tentée du château par la porte de Fer",
+      "estimation": "Dans la première heure de la nuit, une troupe à torches est descendue du château par la rue de Fer jusqu'à la porte de Fer, qu'on a commencé d'ouvrir, puis tout est rentré. La ville dit qu'on a voulu faire sortir quelqu'un du château, et qu'on n'y est pas arrivé ; on ne sait pas qui.",
+      "source": "la rumeur de la ville, les guetteurs de la rade",
+      "age": "1 heure",
+      "age_heures": 1,
+      "vu_au_tour": 13,
+      "certitude": "probable",
+      "x": 4440,
+      "y": 1992,
+      "secteur": "porte-fer",
+      "mj": true
+    }
+  ],
+  "atouts": {
+    "camp": "noirs",
+    "role": "attaquant",
+    "compte": {
+      "role": "attaquant",
+      "budget": 297,
+      "plafond": 30,
+      "atouts": 29,
+      "handicaps": 0,
+      "points_rendus": 0,
+      "reste_pour_l_armee": 268
+    },
+    "atouts": [
+      {
+        "id": "noirs-porte-felee",
+        "atout": "porte-felee",
+        "nom": "Porte fêlée",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "role": "attaquant",
+        "prix": 10,
+        "quantite": 1,
+        "etat": "servi",
+        "usages_restants": null,
+        "duree": {
+          "permanent": true
+        },
+        "choix": {
+          "porte": "La porte de la Gadoue"
+        },
+        "cibles": [
+          {
+            "genre": "porte",
+            "id": "La porte de la Gadoue",
+            "nom": "La porte de la Gadoue",
+            "x": 3384,
+            "y": 612,
+            "servi": false,
+            "revele": true
+          }
+        ],
+        "connu": "jeu",
+        "revele": true,
+        "revele_au_tour": 5,
+        "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+        "marque": {
+          "icone": "porte-felee",
+          "cible": "porte",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "servi_au_tour": 5
+      },
+      {
+        "id": "noirs-poterne-oubliee",
+        "atout": "poterne-oubliee",
+        "nom": "Poterne oubliée",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "role": "attaquant",
+        "prix": 12,
+        "quantite": 1,
+        "etat": "servi",
+        "usages_restants": null,
+        "duree": {
+          "permanent": true
+        },
+        "choix": {
+          "passage": "boyau"
+        },
+        "cibles": [
+          {
+            "genre": "lieu",
+            "sorte": "chateau",
+            "id": "boyau",
+            "nom": "Le boyau",
+            "x": 3358,
+            "y": 1137,
+            "servi": false,
+            "revele": true
+          }
+        ],
+        "connu": "jeu",
+        "revele": true,
+        "revele_au_tour": 2,
+        "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+        "marque": {
+          "icone": "poterne-oubliee",
+          "cible": "lieu",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "servi_au_tour": 2
+      },
+      {
+        "id": "noirs-brume-sur-la-baie",
+        "atout": "brume-sur-la-baie",
+        "nom": "Brume sur la baie",
+        "famille": "ciel",
+        "camp": "noirs",
+        "role": "attaquant",
+        "prix": 7,
+        "quantite": 1,
+        "etat": "servi",
+        "usages_restants": null,
+        "duree": {
+          "tours": [
+            1,
+            2
+          ]
+        },
+        "choix": {},
+        "cibles": [],
+        "connu": "jamais",
+        "revele": false,
+        "revele_au_tour": null,
+        "regle": "Aux tours 1 et 2, les navires ne se voient qu'à 250 m (au lieu de 3 000), et toute batterie de scorpions tire à −2 sur une cible au-dessus de l'eau ou des quais. La brume gêne aussi les nefs : un tir d'appui depuis une escadre se fait à −2.",
+        "marque": {
+          "icone": "brume-sur-la-baie",
+          "cible": "camp",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "servi_au_tour": 2
+      }
+    ],
+    "adverses": [
+      {
+        "id": "verts-porte-muree",
+        "atout": "porte-muree",
+        "nom": "Porte murée",
+        "famille": "preparatifs",
+        "camp": "verts",
+        "etat": "actif",
+        "regle": "Cette porte commence à 16 points et porte `muree: true`. Elle ne s'ouvre plus : ni sortie du défenseur, ni réseau, ni porte achetée. On ne la passe qu'en la détruisant. L'attaquant le voit dès qu'une de ses troupes ou un de ses éclaireurs est à vue de la porte.",
+        "revele_au_tour": 2,
+        "marque": {
+          "icone": "porte-muree",
+          "cible": "porte",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "cibles": [
+          {
+            "genre": "porte",
+            "id": "La porte de la Gadoue",
+            "nom": "La porte de la Gadoue",
+            "x": 3384,
+            "y": 612,
+            "servi": false,
+            "revele": true
+          }
+        ]
+      }
+    ],
+    "marques": [
+      {
+        "atout": "porte-felee",
+        "entree": "noirs-porte-felee",
+        "nom": "Porte fêlée",
+        "icone": "porte-felee",
+        "camp": "noirs",
+        "a_soi": true,
+        "etat": "servi",
+        "regle": "Cette porte commence à la moitié de ses points (5 au lieu de 10). Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "porte",
+          "id": "La porte de la Gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3384,
+          "y": 612,
+          "servi": false,
+          "revele": true
+        }
+      },
+      {
+        "atout": "poterne-oubliee",
+        "entree": "noirs-poterne-oubliee",
+        "nom": "Poterne oubliée",
+        "icone": "poterne-oubliee",
+        "camp": "noirs",
+        "a_soi": true,
+        "etat": "servi",
+        "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il fouille le lieu voisin pendant un tour entier ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "lieu",
+          "sorte": "chateau",
+          "id": "boyau",
+          "nom": "Le boyau",
+          "x": 3358,
+          "y": 1137,
+          "servi": false,
+          "revele": true
+        }
+      },
+      {
+        "atout": "brume-sur-la-baie",
+        "entree": "noirs-brume-sur-la-baie",
+        "nom": "Brume sur la baie",
+        "icone": "brume-sur-la-baie",
+        "camp": "noirs",
+        "a_soi": true,
+        "etat": "servi",
+        "regle": "Aux tours 1 et 2, les navires ne se voient qu'à 250 m (au lieu de 3 000), et toute batterie de scorpions tire à −2 sur une cible au-dessus de l'eau ou des quais. La brume gêne aussi les nefs : un tir d'appui depuis une escadre se fait à −2.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "camp"
+        }
+      },
+      {
+        "atout": "porte-muree",
+        "entree": "verts-porte-muree",
+        "nom": "Porte murée",
+        "icone": "porte-muree",
+        "camp": "verts",
+        "a_soi": false,
+        "etat": "actif",
+        "regle": "Cette porte commence à 16 points et porte `muree: true`. Elle ne s'ouvre plus : ni sortie du défenseur, ni réseau, ni porte achetée. On ne la passe qu'en la détruisant. L'attaquant le voit dès qu'une de ses troupes ou un de ses éclaireurs est à vue de la porte.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "porte",
+          "id": "La porte de la Gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3384,
+          "y": 612,
+          "servi": false,
+          "revele": true
+        }
+      }
+    ]
+  },
+  "chefs": {},
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas. Un lieu qui porte `etat` (enfoncé, muré, en brèche, battu) a été vu ainsi au tour `etat_vu_au_tour` par une de tes troupes postée là ou à 150 m.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "boyau",
+        "nom": "Le boyau",
+        "genre": "passage",
+        "x": 3358,
+        "y": 1137
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  },
+  "vivres": {
+    "_": "Vos vivres. Une ration nourrit un homme un jour ; le compte se fait à chaque aube. Une troupe qui ne mange pas perd du moral. Hors enceinte isolée, les rations des magasins et trains nourrissent collectivement votre camp à l’aube, sans condition de distance ; un train local vide ne signifie pas que ses voisins auront faim.",
+    "besoin_par_jour": 4532,
+    "dans_l_enceinte": 0,
+    "hors_de_l_enceinte": 4532,
+    "reserve_du_donjon": null,
+    "enceinte_coupee": null,
+    "quartiers_tenus": 17,
+    "part_gratuite_par_jour": 3900,
+    "magasins": 7952,
+    "rations_des_trains": 4000,
+    "jours_dans_l_enceinte": null,
+    "jours_hors_de_l_enceinte": 18,
+    "affamees": []
+  },
+  "cavaliers": {
+    "total": 6,
+    "libres": 6,
+    "en_course": [
+      {
+        "id": "cav-n-40-193",
+        "siege": "rhaenyra",
+        "vers": "n-hda",
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Je n'ai plus de vos nouvelles depuis trois heures. Votre mission ne change pas : tenez la Vieille Porte et son quartier en ordre, fixez la barricade du Dragon-Tombé et la porte des Dragons sans les attaquer, et gardez avec vos chevaliers la sortie de la porte de Fer. À l'aube, proclamez au nom de la reine dans le quartier de la Vieille Porte, et donnez du grain du train si sa colère tourne contre nous. Vos archers restent hors de portée du parapet. — LIMITE : Ni feu, ni pillage, ni réquisition. Pas d'assaut contre la barricade ni la porte des Dragons. La Vieille Porte ne reste jamais sans garde. — DEVANT L'IMPRÉVU : Si la garnison des Dragons sort : piquiers devant, sans la poursuivre sous le mur. Si quelque chose sort de la porte de Fer : arrêtez-le, les personnes prises vivantes, et prévenez-moi aussitôt. Si un dragon ennemi paraît : à couvert. — COMPTE RENDU ATTENDU : Dès réception, puis à chaque heure : vos effectifs, la Vieille Porte et sa colère, la barricade, la porte de Fer, vos pertes. Envoyez-le par le dehors des murs.",
+        "parti_au_tour": 40,
+        "arrive_au_tour": 41,
+        "arrivee_prevue_au_tour": 41,
+        "retour_prevu": null,
+        "attendu_au_tour": 42,
+        "non_rentre": true,
+        "non_rentre_depuis_tours": 27,
+        "etat": "cavalier NON RENTRÉ depuis 27 tours (attendu au tour 42) : rien ne te dit que la lettre est arrivée",
+        "trajet": [
+          "port",
+          "baraques-gue",
+          "faubourg-lion",
+          "faubourg-rose",
+          "abords-vieille-porte",
+          "porte-vieille",
+          "quartiers-nord",
+          "porte-dragons"
+        ]
+      },
+      {
+        "id": "cav-n-42-205",
+        "siege": "rhaenyra",
+        "vers": "n-hda",
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Nouvelle tâche, à faire de jour, dans ces heures : prenez en ordre les quartiers du nord, voisins de la Vieille Porte vers le centre (place des Trois-Seaux, Puits-des-Dragons, vers 2700, 2400), s'ils ne sont tenus par aucune troupe verte en force. Envoyez-y vos piquiers et vos archers ; qu'ils s'y établissent sans combat et y proclament au nom de la reine. Vos hommes d'armes continuent de fixer la barricade du Dragon-Tombé, les levées gardent la Vieille Porte, les chevaliers la porte de Fer. Chaque quartier tenu en ordre vaut à la reine. — LIMITE : Ni feu, ni pillage, ni réquisition. Pas d'assaut contre la barricade ni la porte des Dragons. N'entrez pas dans un quartier tenu en force : arrêtez-vous en vue et dites-le-moi. La Vieille Porte jamais sans garde. — DEVANT L'IMPRÉVU : Si les quartiers du nord sont tenus en force : tenez leur lisière, sans attaquer. Si la garnison des Dragons sort contre vos hommes d'armes : piquiers en soutien, sans poursuivre sous le mur. Si une foule se lève : reculez sans frapper. — COMPTE RENDU ATTENDU : À la fin de ces deux heures : quels quartiers vous tenez seuls, leur colère, ce que vous voyez vers la grande place, vos pertes. Rapport par le dehors des murs.",
+        "parti_au_tour": 42,
+        "arrive_au_tour": 42,
+        "arrivee_prevue_au_tour": 42,
+        "retour_prevu": null,
+        "attendu_au_tour": 43,
+        "non_rentre": true,
+        "non_rentre_depuis_tours": 26,
+        "etat": "cavalier NON RENTRÉ depuis 26 tours (attendu au tour 43) : rien ne te dit que la lettre est arrivée",
+        "trajet": [
+          "port",
+          "baraques-gue",
+          "faubourg-lion",
+          "faubourg-rose",
+          "abords-vieille-porte",
+          "porte-vieille",
+          "quartiers-nord",
+          "porte-dragons"
+        ]
+      },
+      {
+        "id": "cav-n-44-221",
+        "siege": "rhaenyra",
+        "vers": "fl-hda-1",
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Bien joué au Culpucier. Pendant ces deux heures : chaque quartier que nous tenons doit garder dedans une troupe en ordre d'au moins 150 hommes. Mettez les marins (1) en garnison dans la rive de la Néra, à l'ouest du Culpucier, en ordre et sans combat. Gardez les marins (2) au Culpucier avec les coupe-jarrets. Le marché aux poissons et la Gadoue gardent leurs hommes d'armes, la brèche sa garde jurée. Faites proclamer au nom de la reine dans le Culpucier, la rive de la Néra et le marché aux poissons, une proclamation par quartier, par une troupe qui n'est pas au contact. — LIMITE : Ni feu, ni pillage, ni réquisition, ni coup porté aux habitants. Pas sous la courtine sud ni au pied du Donjon. La brèche toujours gardée. — DEVANT L'IMPRÉVU : Si la rive de la Néra est tenue en force : tenez sa lisière. Si l'ennemi sort du Donjon : recevez-le derrière les barricades. Si une foule se lève : reculez sans frapper. — COMPTE RENDU ATTENDU : À la fin des deux heures : la troupe en garnison dans chaque quartier tenu, la colère de chacun, vos pertes.",
+        "parti_au_tour": 44,
+        "arrive_au_tour": 44,
+        "arrivee_prevue_au_tour": 44,
+        "retour_prevu": null,
+        "attendu_au_tour": 45,
+        "non_rentre": true,
+        "non_rentre_depuis_tours": 24,
+        "etat": "cavalier NON RENTRÉ depuis 24 tours (attendu au tour 45) : rien ne te dit que la lettre est arrivée",
+        "trajet": [
+          "porte-dragons",
+          "quartiers-nord",
+          "grande-place",
+          "casernes",
+          "culpucier",
+          "marche-poissons"
+        ]
+      },
+      {
+        "id": "cav-n-58-314",
+        "siege": "rhaenyra",
+        "vers": "fl-hda-1",
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Je retiens le Mur du nord comme objectif de reconnaissance, pas encore d'assaut. Faites vérifier par une petite reconnaissance discrète l'itinéraire depuis nos appuis du marché vers l'extérieur de ce mur, son état et sa garde ; le Crochet n'est pas présumé vide parce que ses arbalétriers ont été perdus de vue. Les échelles existent chez vos hommes d'armes : gardez-les préparées et la réserve à la Gadoue. Le point de ma lettre précédente n'ordonnait pas de déplacer les garnisons du marché : leur immobilité à couvert convient. — LIMITE : Pas d'entrée dans le château, pas d'échelles dressées ni de sape ce tour. Ni passage par le Boyau ni attaque du Crochet ou de la Courtine sud. Au moins 150 hommes en ordre restent dans chacun de nos quartiers. Ne tirez pas sur la foule du Culpucier, levée contre les Verts ; gardez les vivres et les abris. — DEVANT L'IMPRÉVU : Si la reconnaissance est repérée ou l'itinéraire gardé, rentrez sans combattre et nommez le premier obstacle précis ; ne répétez pas une approche sous le tir. Si la foule barre une liaison, détournez le courrier ou attendez à couvert sans la disperser. À la seconde heure, ramenez les observateurs et gardez la réserve : aucune absence de rapport n'autorise l'assaut. — COMPTE RENDU ATTENDU : Avant la nuit : itinéraire effectivement parcouru, premier obstacle avec point et heure, garde visible du Mur du nord, temps de marche depuis la Gadoue. Distinguez mur non observé et mur réellement vide ; pertes éventuelles malgré les abris.",
+        "parti_au_tour": 58,
+        "arrive_au_tour": 58,
+        "arrivee_prevue_au_tour": 58,
+        "retour_prevu": null,
+        "attendu_au_tour": 59,
+        "non_rentre": true,
+        "non_rentre_depuis_tours": 10,
+        "etat": "cavalier NON RENTRÉ depuis 10 tours (attendu au tour 59) : rien ne te dit que la lettre est arrivée",
+        "trajet": [
+          "port",
+          "porte-gadoue",
+          "marche-poissons"
+        ]
+      }
+    ],
+    "rentres": [
+      {
+        "id": "cav-n-66-354",
+        "siege": "rhaenyra",
+        "vers": "fl-hda-1",
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : Fumée-des-Mers a essuyé un trait depuis la Voûte de la barbacane à sa première descente hier ; elle a rompu sans confirmer la garde du Mur du nord. Les secours sont annoncés devant la ville ce soir. Achevez la reconnaissance terrestre du Mur du nord depuis les casernes et le nord du Crochet, sans reprendre la route du Boyau. Priorité immédiate : soustraire vos observateurs encore exposés au sud aux batteries, puis conserver une réserve disponible contre une sortie. Avant la fin de ces deux heures, je veux un obstacle identifié ou une observation réelle, pas une nouvelle intention de départ. — LIMITE : N'approchez pas par la barbacane ni la Courtine sud. L'autorisation conditionnelle d'entrée au Mur du nord reste limitée à une garde effectivement vue de moins de cent hommes, avec échelles et sans batterie battant l'accès ; jamais sur une absence de renseignement. Gardez nos quartiers garnis et les vivres protégés. Aucun coup contre les foules dirigées contre les Verts. — DEVANT L'IMPRÉVU : Si le retour direct d'un observateur est battu, qu'il gagne d'abord le plus proche abri réel et emprunte les rues masquées, plutôt que répéter la même marche impossible. Si la reconnaissance rencontre une défense forte, cessez l'approche et gardez les échelles pour un autre accès. Si une entrée sûre est réellement trouvée, établissez au moins 150 hommes en ordre au Mur du nord sans pousser vers Maegor ; à la seconde heure consolidez ou ramenez la reconnaissance si elle n'a rien établi. — COMPTE RENDU ATTENDU : Fin de ces deux heures : position réelle des observateurs, premier obstacle et garde du Mur du nord, éventuelles pertes sous les batteries, réserve disponible. Distinguez nettement un mur non vu d'un mur vide.",
+        "parti_au_tour": 66,
+        "rentre_au_tour": 67,
+        "etat": "cavalier rentré au tour 67 : la lettre est arrivée"
+      },
+      {
+        "id": "cav-n-66-355",
+        "siege": "rhaenyra",
+        "vers": "septons-nord",
+        "ordre": "Prêcher pour apaiser les habitants et attiser leur opposition aux Verts — La porte de la Gadoue — Le carrefour des Marées ; but : Depuis votre poste de la Gadoue, employer votre capacité de septons dans ce quartier habité : apaiser les gri…",
+        "parti_au_tour": 66,
+        "rentre_au_tour": 67,
+        "etat": "cavalier rentré au tour 67 : la lettre est arrivée"
+      },
+      {
+        "id": "cav-n-66-356",
+        "siege": "rhaenyra",
+        "vers": "septons-couchant",
+        "ordre": "tenir — La rive de la Néra — 350 m au nord-ouest de : L'aire de bris ; but : Suspendre le prêche sur la rive de la Néra désormais en émeute. Rester auprès de la garnison et protéger vos gens, sans tenter de haranguer ou disperser la foule.",
+        "parti_au_tour": 66,
+        "rentre_au_tour": 67,
+        "etat": "cavalier rentré au tour 67 : la lettre est arrivée"
+      },
+      {
+        "id": "cav-n-67-363",
+        "siege": "rhaenyra",
+        "vers": "o-chevaliers-1",
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Les secours sont maintenant vus : environ 800 hommes d'armes en -1750,1700 et 200 archers en -1750,1760, rapport de votre bataille daté T67. La sauvegarde des postes du couchant passe avant le septuaire. Regroupez les éléments extérieurs menacés sur nos appuis sans attendre le soir ; surveillez l'axe de l'avant-garde sans l'engager. Pour rejoindre la ville, reconnaissez le détour extérieur au nord vers la Vieille Porte ouverte, puis les Auberges ; pas la ligne directe à travers la porte des Dieux. — LIMITE : Pas de charge contre ces mille hommes ni de passage forcé aux Dieux ou au Lion. Gardez une issue avant toute approche. Les mercenaires conservent leur appui intérieur. Ni combat au septuaire ni attaque des foules ou de la milice en fuite. Ne quittez pas la carte. — DEVANT L'IMPRÉVU : Si le passage de la Vieille Porte est bouché par une foule, ne vous y empilez pas : gardez l'espace de manœuvre extérieur et choisissez le dernier appui sûr. Si les secours coupent le détour nord, décrochez vers nos postes du gué par une route réellement libre, sans traverser leur colonne. À la seconde heure, poursuivez le regroupement et l'observation ; la reconnaissance du sanctuaire ne continue que si elle ne retient aucun élément nécessaire au décrochage. — COMPTE RENDU ATTENDU : À chaque changement d'axe ennemi : position et direction, flancs et engins vus. Fin du tour : quels postes ont décroché, route effectivement parcourue, obstacles à la Vieille Porte et force demeurée aux Auberges.",
+        "parti_au_tour": 67,
+        "rentre_au_tour": 68,
+        "etat": "cavalier rentré au tour 68 : la lettre est arrivée"
+      },
+      {
+        "id": "cav-n-67-364",
+        "siege": "rhaenyra",
+        "vers": "n-hda",
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : L'avant-garde est désormais confirmée au couchant : environ 800 hommes d'armes en -1750,1700 et 200 archers en -1750,1760, rapport T67. Préparez la défense de la Vieille Porte depuis nos positions intérieures tout en gardant la Guilde et les quartiers. Votre éclaireur de Fer est signalé à 98 m des arbalétriers ennemis : éloignez-le de leur tir, cessez cette observation rapprochée et faites vérifier un retrait sûr des cavaliers de Rosby vers nos appuis du port par l'extérieur. — LIMITE : Ni attaque de Fer fermée ni traversée du feu des Dragons. Ne videz pas les quartiers pour former une colonne extérieure. La Vieille Porte reste défendue ; les foules contre les Verts ne sont pas nos cibles. Ne comptez pas sur une intervention de dragon ou d'une autre bataille. — DEVANT L'IMPRÉVU : Si les secours gagnent la Vieille Porte, défendez ses accès et les rues depuis les abris sans sortie en plaine. Si un retrait de Rosby est barré, conservez l'espace pour éviter l'encerclement et choisissez un détour reconnu, jamais une porte fermée. À la seconde heure, maintenez les garnisons et achevez la mise en sûreté des observateurs. Aucun rapport depuis deux tours : envoyez une réponse par la Gadoue dès réception. — COMPTE RENDU ATTENDU : Position réelle des cavaliers et route de retrait vérifiée ; état de la Vieille Porte, défense et circulation ; garde et quantité des vivres à la Guilde ; pertes. Rapport daté dès réception puis en fin de tour.",
+        "parti_au_tour": 67,
+        "rentre_au_tour": 68,
+        "etat": "cavalier rentré au tour 68 : la lettre est arrivée"
+      },
+      {
+        "id": "cav-n-67-365",
+        "siege": "rhaenyra",
+        "vers": "septons-nord",
+        "ordre": "se-porter — Le marché aux poissons — 50 m à l'ouest de : Le carrefour des Fours-Bas ; but : Quitter le prêche devenu inutile dans la Gadoue en émeute et rejoindre les hommes d'armes à couvert au marché aux poissons. Préparer une présence a…",
+        "parti_au_tour": 67,
+        "rentre_au_tour": 68,
+        "etat": "cavalier rentré au tour 68 : la lettre est arrivée"
+      }
+    ],
+    "bulles": false,
+    "en_reconnaissance": false,
+    "rapports": [
+      {
+        "id": "bulle-voix-rhaenyra-l-escadre-65",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 65,
+        "parti_au_tour": 65,
+        "heure_depart": null,
+        "bataille": "rhaenyra-l-escadre",
+        "bataille_nom": "L'escadre",
+        "commandant_nom": "le capitaine des Nef amirale",
+        "qui": "le capitaine des Nef amirale",
+        "vient_de": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Ma reine, votre ordre de débarquement limité vient d'arriver. La rade tient et aucun ennemi ne se voit près de nos navires. Les barques sont au mouillage en amont. La dernière observation, au tour 64, signalait sur la courtine sud environ 134 arbalétriers, quatre scorpions et 200 hommes du guet, ainsi que trois autres scorpions ; elle ne décrit pas le point de débarquement oriental. Je n'ai pas d'effectif distinct d'infanterie embarquée : seuls les équipages des barques peuvent être mis à terre. La brèche de la Gadoue est toujours ouverte.",
+          "intention": "Je maintiens la rade et vos deux nefs à scorpions près de vous. J'envoie les barques sonder le rivage à l'est ; leurs équipages ne débarqueront que si le point est praticable et non défendu, pour une observation brève, puis rembarqueront à la seconde heure. Toute présence hostile fera avorter l'approche.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Bloquer la rade — J'exécute le nouvel ordre : maintenir le blocus, les transports au mouillage et la protection du quai. Aucune approche des batteries ni tir de provocation.",
+            "fl-scorpions Tenir — Exception : garder les deux nefs à scorpions auprès de la reine, sans engager les défenses du Donjon.",
+            "fl-barques Sonder un quai ou une rive — J'exécute l'autorisation reçue : vérifier depuis l'eau ce point de débarquement à distance des batteries repérées sur la courtine sud. Si la rive n'est pas gardée et l'accès prati…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-cav-n-64-344",
+        "course": "cav-n-64-344",
+        "remis_au_tour": 65,
+        "parti_au_tour": 64,
+        "heure_depart": "Cinquième jour, la nuit — neuvième heure de la nuit",
+        "bataille": null,
+        "bataille_nom": null,
+        "commandant_nom": null,
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "grande-place",
+          "nom": "La grande place",
+          "x": 2376,
+          "y": 1824
+        },
+        "ordre": "se-porter — La rive de la Néra — 350 m au nord-ouest de : L'aire de bris ; but : Quitter la grande place déjà en émeute contre les Verts et rejoindre les marins de la rive de la Néra pour y préparer votre prochain prêche. Emprunter les rue…",
+        "trouve": true,
+        "commandant": null
+      },
+      {
+        "id": "bulle-rap-n-64-345",
+        "course": "rap-n-64-345",
+        "remis_au_tour": 65,
+        "parti_au_tour": 64,
+        "heure_depart": "Sixième jour, l'aube — première heure du jour",
+        "bataille": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+        "bataille_nom": "L'assaut du port et de la Gadoue",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3456,
+          "y": 950
+        },
+        "commandant": {
+          "texte": "Reçu. L'observateur n'a pas bougé vers les casernes au tour précédent ; l'autre coupe-jarrets a atteint les casernes du Guet et reconnaît. Le Donjon montre encore environ 250 gardes sur un rempart, 150 arbalétriers et une batterie au sud ; aucune observation ne constate le Mur du nord. La brèche de la Gadoue tient. Le train a 4 000 rations ; les hommes n'ont pas de pertes nouvelles rapportées dans cette vue.",
+          "intention": "Je fais reprendre à l'observateur retardé la route des casernes, et poursuis la reconnaissance déjà là vers le nord, avec arrêt avant tout poste gardé. L'aube ne change pas la condition : pas d'escalade sans constat local sûr ; la réserve et les sapeurs restent à couvert.",
+          "demande": null,
+          "ordres": [
+            "fl-cj-1 Se replier — J'exécute l'ordre reçu : l'observateur n'a pas rejoint les casernes au tour passé. Il reprend l'itinéraire nord vers les casernes du Guet, sans revenir au Boyau ni passer sous la courtine sud.",
+            "fl-cj-2 Reconnaître — J'exécute l'ordre reçu : depuis les casernes du Guet, poursuivez la reconnaissance par les rues au nord du Crochet vers le Mur du nord ; nommez les points atteints et le premier obstacle. Le mur et…",
+            "fl-sapeurs Préparer échelles et béliers — J'exécute l'ordre reçu : continuez à préparer à couvert les échelles et vérifiez le matériel réellement disponible. Restez derrière nos maçonneries.",
+            "fl-hda-2 Tenir — J'exécute l'ordre reçu : tenez votre quartier et restez réserve avec les échelles. Aucun accès au Mur du nord n'est constaté comme franchissable ou faiblement tenu ; ne partez pas à l'assaut."
+          ]
+        },
+        "releve": "12 troupes, 1930 hommes — Le marché aux poissons, Le Culpucier, La rive de la Néra, La porte de la Gadoue, Les casernes du Guet ; 6 ennemis en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 63,
+          "recu_au_tour": 63,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 63, reçue au tour 63 ; aucune autre ne m'est parvenue depuis (1 tour)."
+        }
+      },
+      {
+        "id": "bulle-rap-n-64-346",
+        "course": "rap-n-64-346",
+        "remis_au_tour": 65,
+        "parti_au_tour": 64,
+        "heure_depart": "Sixième jour, l'aube — première heure du jour",
+        "bataille": "rhaenyra-la-colonne-du-nord",
+        "bataille_nom": "La colonne du nord",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "guilde",
+          "nom": "La Guilde des Alchimistes",
+          "x": 2850,
+          "y": 1900
+        },
+        "commandant": {
+          "texte": "Message de Rhaenyra reçu à la minute 38. Les hommes d'armes sont à la Guilde, 400 en ordre ; le dépôt y est gardé, mais sa quantité réelle n'est pas renseignée dans ma vue. Les chevaliers (200) et éclaireurs (48, 12 flèches) sont à Rosby, à proximité de la porte de Fer, qui est fermée ; les éclaireurs n'ont pas de colonne de secours observée dans leur vue. Les piquiers et arbalétriers verts, vus la veille au rempart de Fer, étaient environ 400 et 200 ; rien ne permet de les confondre avec l'avant-garde royale. Les archers sont 274 à la grande place ; une foule d'environ 500 y est au contact, levée contre les Verts, non contre nous. Les piquiers noirs (400) restent aux Trois-Seaux et les levées (402) à la Vieille Porte. Le train a livré à la Gadoue et est vide.",
+          "intention": "Je rétablis la garnison de la Guilde, garde le dépôt, et fais reconnaître l'axe des secours sans déplacer les cavaliers de leur observation. À Rosby, les cavaliers gardent une route de décrochage et n'engageront pas une colonne supérieure.",
+          "demande": null,
+          "ordres": [
+            "n-hda Se porter à — J'exécute l'ordre reçu : rétablir réellement la garnison au point de la Guilde, 2832,1848, et garder le grain. Depuis la minute 38, marcher directement au point et y rester en ordre ; protéger le dép…",
+            "n-eclaireurs Reconnaître — J'exécute l'ordre : reconnaître l'axe des secours depuis Rosby et rapporter direction et force. Ne pas s'approcher pour engager ; cette troupe n'a pas vu de colonne de secours à la minute de t…",
+            "n-chevaliers Tenir — J'exécute l'ordre : tenir l'observation à Rosby sans quitter la place et préparer un décrochage local par la route reconnue si une force supérieure approche. Ne livrer aucune bataille rangée aux sec…"
+          ]
+        },
+        "releve": "8 troupes, 1884 hommes — La Guilde des Alchimistes, Les quartiers du nord, La grande place, La Vieille Porte, La porte de la Gadoue, Le faubourg de Rosby ; 6 ennemis en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 58,
+          "recu_au_tour": 58,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 58, reçue au tour 58 ; aucune autre ne m'est parvenue depuis (6 tours)."
+        },
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-65-348",
+            "parti_au_tour": 65,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Les coureurs de l'avant-garde royale sont en vue ; elle est annoncée devant la ville ce soir. Préparez la défense des accès que nous tenons et une retraite locale sûre pour vos cavaliers de Rosby, sans quitter maintenant leurs observations. Rétablissez la garde réelle de la Guilde, abandonnée par erreur : point de garnison 2832,1848, pas les quartiers du nord. Faites reconnaître l'axe des secours et préserver les vivres. — LIMITE : Ne livrez pas bataille rangée aux secours avec une patrouille. Pas d'entrée par Fer fermée ni par un incendie. Les foules contre les Verts ne sont pas nos ennemies. Conservez les garnisons et au moins une issue de retrait. — DEVANT L'IMPRÉVU : Si une colonne supérieure approche des cavaliers, décrochez avant enveloppement par la dernière route reconnue vers un appui noir ; ne forcez pas une porte pour rentrer. Si la Guilde est devenue dangereuse, tenez son accès sûr et protégez le grain sans attaquer les habitants. À la seconde heure, achevez ces dispositions et rapportez ce qui est effectivement en place. — COMPTE RENDU ATTENDU : Position, direction et force approximative des secours si vus ; route de retrait réellement praticable ; retour des hommes d'armes à la Guilde, quantité de grain et garde effectives. Signalez tout obstacle au porteur."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-64-347",
+        "course": "rap-n-64-347",
+        "remis_au_tour": 65,
+        "parti_au_tour": 64,
+        "heure_depart": "Sixième jour, l'aube — première heure du jour",
+        "bataille": "rhaenyra-la-garde-des-routes-du-couchant",
+        "bataille_nom": "La garde des routes du couchant",
+        "commandant_nom": "le capitaine des Chevaliers et lances",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Chevaliers et lances",
+        "vient_de": {
+          "secteur": "faubourg-rose",
+          "nom": "Le faubourg de la Rose",
+          "x": 850,
+          "y": 1950
+        },
+        "commandant": {
+          "texte": "Reçu, ma reine : l'avant-garde du roi est annoncée devant la ville ce soir, ses coureurs sont en vue selon votre message. Ici, rien ne me donne encore leur position. Les éclaireurs ont fait 254 m au dernier tour puis se sont arrêtés face à face : foule et obscurité barraient l'entrée sûre. Ils restent aux abords de la Vieille Porte ; sa dernière observation la donnait ouverte, mais cela ne prouve pas qu'une route soit libre aujourd'hui. Les mercenaires tiennent les Auberges ; les lances gardent leurs postes. Aucune garde du septuaire n'est connue.",
+          "intention": "J'exécute votre message : la reconnaissance reprend au jour, un élément surveille les approches des secours, et je prépare le décrochage local des lances. Nous ne chargerons pas l'ost ni ne forcerons de porte.",
+          "demande": null,
+          "ordres": [
+            "o-eclaireurs-1 Reconnaître — J'exécute la mission renouvelée : reprenez la reconnaissance des Six-Fours vers le Puits et le vieux septuaire. Au tour précédent, vous avez progressé de 254 m puis fait halte face à face, f…",
+            "o-eclaireurs-2 Surveiller une route — J'exécute l'ordre reçu : surveillez les approches du couchant et les mouvements de secours. Observez et donnez l'alerte, sans engager ni charger l'avant-garde royale.",
+            "toute la bataille Tenir — J'exécute la mission : les mercenaires restent en réserve aux Auberges ; les lances tiennent leurs postes de blocus et préparent un repli local, sans marcher vers cette position."
+          ]
+        },
+        "releve": "5 troupes, 820 hommes — Le faubourg de la Rose, Les baraques du gué, Le rempart du couchant, Les abords de la Vieille Porte, La plaine du couchant ; aucun ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 63,
+          "recu_au_tour": 63,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 63, reçue au tour 63 ; aucune autre ne m'est parvenue depuis (1 tour)."
+        },
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-65-349",
+            "parti_au_tour": 65,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : L'avant-garde du roi est annoncée devant la ville ce soir, ses coureurs sont en vue. Poursuivez dès le jour votre reconnaissance vers le vieux septuaire et l'occupation paisible si possible ; ajoutez à votre blocus la surveillance des approches des secours et préparez un repli local de vos lances avant qu'elles soient enveloppées. — LIMITE : Aucun combat ni effraction au septuaire ; pas de poursuite de miliciens en fuite. Ne chargez pas l'ost avec vos seuls postes de cavalerie. Ne forcez aucune porte fermée pour vous retirer. — DEVANT L'IMPRÉVU : Si les secours se présentent en force, observez puis décrochez sur un appui noir par une route vérifiée, sans quitter la carte. Si la route du sanctuaire est barrée, rapportez l'obstacle et gardez la réserve aux Auberges. À la seconde heure continuez seulement sur le chemin reconnu ; gardez les personnes qui se rendent vivantes. — COMPTE RENDU ATTENDU : Avant midi : route parcourue et garde réelle du septuaire, nouvelles des secours, voies de repli des postes. Ne confondez pas une troupe perdue de vue et une porte libre."
+          }
+        ]
+      },
+      {
+        "id": "bulle-voix-rhaenyra-l-escadre-66",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 66,
+        "parti_au_tour": 66,
+        "heure_depart": null,
+        "bataille": "rhaenyra-l-escadre",
+        "bataille_nom": "L'escadre",
+        "commandant_nom": "le capitaine des Nef amirale",
+        "qui": "le capitaine des Nef amirale",
+        "vient_de": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Ma reine, l'ordre précédent visait un point intérieur à 1 259 m : les barques n'ont pas bougé, aucun rivage n'a été abordé et personne n'a débarqué. Je corrige l'axe conformément à votre message : elles sonderont désormais un point côtier extérieur, pas le Pied des échelles lui-même. À cette heure, nous n'avons pas encore constaté si ce point est accessible ni s'il est gardé. Les dernières observations du Donjon (tour 65) ne décrivent que la courtine sud ; elles ne prouvent rien sur la rive orientale. La rade tient et la brèche de la Gadoue demeure ouverte.",
+          "intention": "Je maintiens le blocus et vos deux nefs à scorpions auprès de vous. Les barques cherchent un véritable point d'accostage extérieur ; elles ne débarqueront des équipages que si la rive est praticable et non défendue, resteront reliées aux embarcations, et rembarqueront à la première menace ou à la seconde heure.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Bloquer la rade — J'exécute l'ordre royal : maintenir le blocus, les transports au mouillage et la protection du quai. Aucune approche des batteries ni tir de provocation.",
+            "fl-scorpions Tenir — Exception : garder les deux nefs à scorpions auprès de la reine, sans engager les défenses du Donjon.",
+            "fl-barques Sonder un quai ou une rive — J'exécute la correction reçue : ce point est un point côtier de reconnaissance, non le Pied des échelles intérieur. Depuis l'eau, vérifier si la rive extérieure est réellement acc…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-cav-n-65-348",
+        "course": "cav-n-65-348",
+        "remis_au_tour": 66,
+        "parti_au_tour": 65,
+        "heure_depart": "Sixième jour, l'aube — première heure du jour",
+        "bataille": "rhaenyra-la-colonne-du-nord",
+        "bataille_nom": "La colonne du nord",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "guilde",
+          "nom": "La Guilde des Alchimistes",
+          "x": 2850,
+          "y": 1900
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Les coureurs de l'avant-garde royale sont en vue ; elle est annoncée devant la ville ce soir. Préparez la défense des accès que nous tenons et une retraite locale sûre pour vos cavaliers de Rosby, sans quitter maintenant leurs observations. Rétablissez la garde réelle de la Guilde, abandonnée par erreur : point de garnison 2832,1848, pas les quartiers du nord. Faites reconnaître l'axe des secours et préserver les vivres. — LIMITE : Ne livrez pas bataille rangée aux secours avec une patrouille. Pas d'entrée par Fer fermée ni par un incendie. Les foules contre les Verts ne sont pas nos ennemies. Conservez les garnisons et au moins une issue de retrait. — DEVANT L'IMPRÉVU : Si une colonne supérieure approche des cavaliers, décrochez avant enveloppement par la dernière route reconnue vers un appui noir ; ne forcez pas une porte pour rentrer. Si la Guilde est devenue dangereuse, tenez son accès sûr et protégez le grain sans attaquer les habitants. À la seconde heure, achevez ces dispositions et rapportez ce qui est effectivement en place. — COMPTE RENDU ATTENDU : Position, direction et force approximative des secours si vus ; route de retrait réellement praticable ; retour des hommes d'armes à la Guilde, quantité de grain et garde effectives. Signalez tout obstacle au porteur.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-n-65-352"
+      },
+      {
+        "id": "bulle-cav-n-65-349",
+        "course": "cav-n-65-349",
+        "remis_au_tour": 66,
+        "parti_au_tour": 65,
+        "heure_depart": "Sixième jour, l'aube — première heure du jour",
+        "bataille": "rhaenyra-la-garde-des-routes-du-couchant",
+        "bataille_nom": "La garde des routes du couchant",
+        "commandant_nom": "le capitaine des Chevaliers et lances",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "faubourg-rose",
+          "nom": "Le faubourg de la Rose",
+          "x": 850,
+          "y": 1950
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : L'avant-garde du roi est annoncée devant la ville ce soir, ses coureurs sont en vue. Poursuivez dès le jour votre reconnaissance vers le vieux septuaire et l'occupation paisible si possible ; ajoutez à votre blocus la surveillance des approches des secours et préparez un repli local de vos lances avant qu'elles soient enveloppées. — LIMITE : Aucun combat ni effraction au septuaire ; pas de poursuite de miliciens en fuite. Ne chargez pas l'ost avec vos seuls postes de cavalerie. Ne forcez aucune porte fermée pour vous retirer. — DEVANT L'IMPRÉVU : Si les secours se présentent en force, observez puis décrochez sur un appui noir par une route vérifiée, sans quitter la carte. Si la route du sanctuaire est barrée, rapportez l'obstacle et gardez la réserve aux Auberges. À la seconde heure continuez seulement sur le chemin reconnu ; gardez les personnes qui se rendent vivantes. — COMPTE RENDU ATTENDU : Avant midi : route parcourue et garde réelle du septuaire, nouvelles des secours, voies de repli des postes. Ne confondez pas une troupe perdue de vue et une porte libre.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-n-65-353"
+      },
+      {
+        "id": "bulle-cav-n-65-350",
+        "course": "cav-n-65-350",
+        "remis_au_tour": 66,
+        "parti_au_tour": 65,
+        "heure_depart": "Sixième jour, l'aube — première heure du jour",
+        "bataille": null,
+        "bataille_nom": null,
+        "commandant_nom": null,
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "rive-nera",
+          "nom": "La rive de la Néra",
+          "x": 2500,
+          "y": 660
+        },
+        "ordre": "Prêcher pour apaiser les habitants et attiser leur opposition aux Verts — La rive de la Néra — 350 m au nord-ouest de : L'aire de bris ; but : Maintenant arrivés sur la rive de la Néra auprès des marins, employer votre capacité de septons …",
+        "trouve": true,
+        "commandant": null
+      },
+      {
+        "id": "bulle-rap-n-65-351",
+        "course": "rap-n-65-351",
+        "remis_au_tour": 66,
+        "parti_au_tour": 65,
+        "heure_depart": "Sixième jour, troisième heure du jour",
+        "bataille": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+        "bataille_nom": "L'assaut du port et de la Gadoue",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3456,
+          "y": 950
+        },
+        "commandant": {
+          "texte": "Reçu. La Gadoue reste en brèche. Le coupe-jarrets (2), aux casernes selon sa position, est encore donné au contact devant le Crochet ; son mouvement n'a pas identifié le Mur du nord. Le coupe-jarrets (1), toujours sur la route du sud, n'a pas répondu au repli. Des batteries le tiennent sous leur tir d'après le relevé précédent. Le Donjon reste fortement gardé sur les positions observées ; le Mur du nord est non vu, non pas vide. Je maintiens une réserve au Culpucier et protège les vivres ; aucune perte récente n'est rapportée dans ma vue.",
+          "intention": "Je retire d'abord l'observateur exposé vers le plus proche abri réel, puis lui fais gagner les casernes par les rues masquées si possible. L'autre reprend une reconnaissance terrestre réelle depuis les casernes ; la réserve reste en place, car le mur n'a pas été constaté faible.",
+          "demande": null,
+          "ordres": [
+            "fl-cj-1 Se replier — J'exécute l'ordre reçu : soustrayez l'observateur exposé au sud aux batteries. Le rappel direct n'a pas bougé ; gagnez d'abord le plus proche abri réel par les rues masquées, puis rejoignez les case…",
+            "fl-cj-2 Reconnaître — J'exécute l'ordre reçu : depuis les casernes du Guet, reconnaissez réellement les rues au nord du Crochet et l'approche terrestre du Mur du nord. Si vous rencontrez une défense forte, arrêtez et id…",
+            "fl-hda-2 Tenir — J'exécute l'ordre reçu : gardez le Culpucier en réserve, en ordre et prêt contre une sortie. Ne quittez pas le quartier pour l'escalade ; l'accès au Mur du nord n'est pas constaté.",
+            "fl-sapeurs Préparer échelles et béliers — Je poursuis l'ordre reçu : tenez les échelles préparées à couvert et vérifiez le matériel, sans gagner le pied d'un mur."
+          ]
+        },
+        "releve": "12 troupes, 1930 hommes — Le marché aux poissons, Le Culpucier, La rive de la Néra, La porte de la Gadoue, Les casernes du Guet ; 6 ennemis en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 63,
+          "recu_au_tour": 63,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 63, reçue au tour 63 ; aucune autre ne m'est parvenue depuis (2 tours)."
+        },
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-66-354",
+            "parti_au_tour": 66,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : Fumée-des-Mers a essuyé un trait depuis la Voûte de la barbacane à sa première descente hier ; elle a rompu sans confirmer la garde du Mur du nord. Les secours sont annoncés devant la ville ce soir. Achevez la reconnaissance terrestre du Mur du nord depuis les casernes et le nord du Crochet, sans reprendre la route du Boyau. Priorité immédiate : soustraire vos observateurs encore exposés au sud aux batteries, puis conserver une réserve disponible contre une sortie. Avant la fin de ces deux heures, je veux un obstacle identifié ou une observation réelle, pas une nouvelle intention de départ. — LIMITE : N'approchez pas par la barbacane ni la Courtine sud. L'autorisation conditionnelle d'entrée au Mur du nord reste limitée à une garde effectivement vue de moins de cent hommes, avec échelles et sans batterie battant l'accès ; jamais sur une absence de renseignement. Gardez nos quartiers garnis et les vivres protégés. Aucun coup contre les foules dirigées contre les Verts. — DEVANT L'IMPRÉVU : Si le retour direct d'un observateur est battu, qu'il gagne d'abord le plus proche abri réel et emprunte les rues masquées, plutôt que répéter la même marche impossible. Si la reconnaissance rencontre une défense forte, cessez l'approche et gardez les échelles pour un autre accès. Si une entrée sûre est réellement trouvée, établissez au moins 150 hommes en ordre au Mur du nord sans pousser vers Maegor ; à la seconde heure consolidez ou ramenez la reconnaissance si elle n'a rien établi. — COMPTE RENDU ATTENDU : Fin de ces deux heures : position réelle des observateurs, premier obstacle et garde du Mur du nord, éventuelles pertes sous les batteries, réserve disponible. Distinguez nettement un mur non vu d'un mur vide."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-65-352",
+        "course": "rap-n-65-352",
+        "remis_au_tour": 66,
+        "parti_au_tour": 65,
+        "heure_depart": "Sixième jour, troisième heure du jour",
+        "bataille": "rhaenyra-la-colonne-du-nord",
+        "bataille_nom": "La colonne du nord",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "guilde",
+          "nom": "La Guilde des Alchimistes",
+          "x": 2850,
+          "y": 1900
+        },
+        "commandant": {
+          "texte": "Aucun nouveau message n'est reçu au tour 66. Les hommes d'armes (400) sont à la Guilde, en ordre, au point demandé 2832,1848 ; garde du dépôt en place, mais je ne connais toujours pas la quantité réelle du grain. Les chevaliers (200) et éclaireurs (48, 12 flèches) demeurent à Rosby ; aucun secours n'est observé dans ma vue, et aucune route de retraite effectivement parcourue n'est confirmée. Porte de Fer toujours fermée. Piquiers noirs (400) aux Trois-Seaux, archers (274) grande place, levées (402) sur le rempart de la Vieille Porte ; sapeurs à la Gadoue et train vide après livraison. Les foules vues hier contre les Verts ne sont pas nos ennemies.",
+          "intention": "Je poursuis les dispositions ordonnées : garder la Guilde, reconnaître l'axe sans engager, et tenir les cavaliers à Rosby avec ordre de décrocher si une force supérieure approche. Je ne prétends pas qu'une route soit praticable avant reconnaissance réelle.",
+          "demande": null,
+          "ordres": [
+            "n-hda Tenir — J'exécute la mission reçue : garder le point de garnison de la Guilde, 2832,1848, et protéger le grain. J'y suis déjà revenu ; le message n'apporte aucune quantité vérifiable du dépôt. Maintenir une garde…",
+            "n-eclaireurs Reconnaître — J'exécute la reconnaissance de l'axe des secours depuis Rosby. À présent aucun secours n'est observé dans ma vue ; reconnaître à distance, préciser direction et force si elles apparaissent, sa…",
+            "n-chevaliers Tenir — J'exécute l'ordre de conserver les cavaliers à Rosby pour l'observation tout en préparant une retraite locale sûre. Ne livrer aucune bataille rangée aux secours ; aucune route de retrait réellement…"
+          ]
+        },
+        "releve": "8 troupes, 1884 hommes — La Guilde des Alchimistes, Les quartiers du nord, La grande place, La Vieille Porte, La porte de la Gadoue, Le faubourg de Rosby ; 6 ennemis en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 65,
+          "recu_au_tour": 65,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 65, reçue au tour 65 ; aucune autre ne m'est parvenue depuis."
+        }
+      },
+      {
+        "id": "bulle-rap-n-65-353",
+        "course": "rap-n-65-353",
+        "remis_au_tour": 66,
+        "parti_au_tour": 65,
+        "heure_depart": "Sixième jour, troisième heure du jour",
+        "bataille": "rhaenyra-la-garde-des-routes-du-couchant",
+        "bataille_nom": "La garde des routes du couchant",
+        "commandant_nom": "le capitaine des Chevaliers et lances",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Chevaliers et lances",
+        "vient_de": {
+          "secteur": "faubourg-rose",
+          "nom": "Le faubourg de la Rose",
+          "x": 850,
+          "y": 1950
+        },
+        "commandant": {
+          "texte": "Reçu, ma reine : l'avant-garde royale est annoncée devant la ville ce soir, ses coureurs sont en vue selon votre message, mais aucun n'est observé dans mon secteur. Le dernier ordre de reconnaissance n'a pas fait avancer les éclaireurs, toujours à 721 m des Six-Fours ; ils sont arrêtés par foule et obscurité selon leur observation. La porte des Dieux a bloqué le mouvement du chevalier (2) vers les Auberges : il n'a pas bougé et demeure au faubourg de la Rose. Le chevalier (3) reste au gué du Roi ; mercenaires aux Auberges. Je corrige l'itinéraire du premier par la route ouverte, sans forcer la porte. Aucun renseignement frais sur le septuaire.",
+          "intention": "Je relance l'éclaireur au jour, ordonne au chevalier arrêté de rejoindre les Auberges par la route praticable et maintiens le blocus avec l'autre lance et la patrouille du couchant. Si l'ost approche en force, nous observons et décrochons par une route vérifiée, sans charge.",
+          "demande": null,
+          "ordres": [
+            "o-eclaireurs-1 Reconnaître — Je renouvelle la reconnaissance vers Six-Fours : l'ordre précédent n'a pas fait avancer l'éclaireur (il reste à 721 m), arrêté par foule et obscurité. Au jour, observez l'approche et cherche…",
+            "o-chevaliers-1 Se replier — L'ordre de bataille précédent ne vous a pas déplacés : la porte des Dieux fermée barrait votre route vers les Auberges. Je vous replie vers la fourche des Tonnelles, point de passage du côté…",
+            "o-eclaireurs-2 Surveiller une route — J'exécute la mission : surveillez les approches du couchant et les mouvements de secours. Observez et donnez l'alerte, sans engager ni charger l'avant-garde royale.",
+            "toute la bataille Tenir — Les mercenaires restent en réserve aux Auberges ; le chevalier (2) s'y replie par un itinéraire corrigé. Les autres lances conservent leurs postes de blocus, avec repli si les secours paraissen…"
+          ]
+        },
+        "releve": "5 troupes, 820 hommes — Le faubourg de la Rose, Les baraques du gué, Le rempart du couchant, Les abords de la Vieille Porte, La plaine du couchant ; aucun ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 65,
+          "recu_au_tour": 65,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 65, reçue au tour 65 ; aucune autre ne m'est parvenue depuis."
+        }
+      },
+      {
+        "id": "bulle-cav-n-66-354",
+        "course": "cav-n-66-354",
+        "remis_au_tour": 67,
+        "parti_au_tour": 66,
+        "heure_depart": "Sixième jour, troisième heure du jour",
+        "bataille": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+        "bataille_nom": "L'assaut du port et de la Gadoue",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3456,
+          "y": 950
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Fait nouveau : Fumée-des-Mers a essuyé un trait depuis la Voûte de la barbacane à sa première descente hier ; elle a rompu sans confirmer la garde du Mur du nord. Les secours sont annoncés devant la ville ce soir. Achevez la reconnaissance terrestre du Mur du nord depuis les casernes et le nord du Crochet, sans reprendre la route du Boyau. Priorité immédiate : soustraire vos observateurs encore exposés au sud aux batteries, puis conserver une réserve disponible contre une sortie. Avant la fin de ces deux heures, je veux un obstacle identifié ou une observation réelle, pas une nouvelle intention de départ. — LIMITE : N'approchez pas par la barbacane ni la Courtine sud. L'autorisation conditionnelle d'entrée au Mur du nord reste limitée à une garde effectivement vue de moins de cent hommes, avec échelles et sans batterie battant l'accès ; jamais sur une absence de renseignement. Gardez nos quartiers garnis et les vivres protégés. Aucun coup contre les foules dirigées contre les Verts. — DEVANT L'IMPRÉVU : Si le retour direct d'un observateur est battu, qu'il gagne d'abord le plus proche abri réel et emprunte les rues masquées, plutôt que répéter la même marche impossible. Si la reconnaissance rencontre une défense forte, cessez l'approche et gardez les échelles pour un autre accès. Si une entrée sûre est réellement trouvée, établissez au moins 150 hommes en ordre au Mur du nord sans pousser vers Maegor ; à la seconde heure consolidez ou ramenez la reconnaissance si elle n'a rien établi. — COMPTE RENDU ATTENDU : Fin de ces deux heures : position réelle des observateurs, premier obstacle et garde du Mur du nord, éventuelles pertes sous les batteries, réserve disponible. Distinguez nettement un mur non vu d'un mur vide.",
+        "trouve": true,
+        "commandant": null
+      },
+      {
+        "id": "bulle-cav-n-66-355",
+        "course": "cav-n-66-355",
+        "remis_au_tour": 67,
+        "parti_au_tour": 66,
+        "heure_depart": "Sixième jour, troisième heure du jour",
+        "bataille": null,
+        "bataille_nom": null,
+        "commandant_nom": null,
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "ordre": "Prêcher pour apaiser les habitants et attiser leur opposition aux Verts — La porte de la Gadoue — Le carrefour des Marées ; but : Depuis votre poste de la Gadoue, employer votre capacité de septons dans ce quartier habité : apaiser les gri…",
+        "trouve": true,
+        "commandant": null
+      },
+      {
+        "id": "bulle-cav-n-66-356",
+        "course": "cav-n-66-356",
+        "remis_au_tour": 67,
+        "parti_au_tour": 66,
+        "heure_depart": "Sixième jour, troisième heure du jour",
+        "bataille": null,
+        "bataille_nom": null,
+        "commandant_nom": null,
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "rive-nera",
+          "nom": "La rive de la Néra",
+          "x": 2500,
+          "y": 660
+        },
+        "ordre": "tenir — La rive de la Néra — 350 m au nord-ouest de : L'aire de bris ; but : Suspendre le prêche sur la rive de la Néra désormais en émeute. Rester auprès de la garnison et protéger vos gens, sans tenter de haranguer ou disperser la foule.",
+        "trouve": true,
+        "commandant": null
+      },
+      {
+        "id": "bulle-rap-n-66-357",
+        "course": "rap-n-66-357",
+        "remis_au_tour": 67,
+        "parti_au_tour": 66,
+        "heure_depart": "Sixième jour, cinquième heure du jour",
+        "bataille": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+        "bataille_nom": "L'assaut du port et de la Gadoue",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3456,
+          "y": 950
+        },
+        "commandant": null,
+        "releve": "12 troupes, 1917 hommes — Le marché aux poissons, Le Culpucier, La rive de la Néra, La porte de la Gadoue, Les casernes du Guet ; Coupe-jarrets (1) (ébranlé) ; 6 ennemis en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 66,
+          "recu_au_tour": 66,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 66, reçue au tour 66 ; aucune autre ne m'est parvenue depuis."
+        }
+      },
+      {
+        "id": "bulle-rap-n-66-359",
+        "course": "rap-n-66-359",
+        "remis_au_tour": 67,
+        "parti_au_tour": 66,
+        "heure_depart": "Sixième jour, cinquième heure du jour",
+        "bataille": "rhaenyra-la-garde-des-routes-du-couchant",
+        "bataille_nom": "La garde des routes du couchant",
+        "commandant_nom": "le capitaine des Chevaliers et lances",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Chevaliers et lances",
+        "vient_de": {
+          "secteur": "faubourg-rose",
+          "nom": "Le faubourg de la Rose",
+          "x": 850,
+          "y": 1950
+        },
+        "commandant": null,
+        "releve": "5 troupes, 820 hommes — Le faubourg de la Rose, Les baraques du gué, Le rempart du couchant, Les abords de la Vieille Porte, La plaine du couchant ; aucun ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 65,
+          "recu_au_tour": 65,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 65, reçue au tour 65 ; aucune autre ne m'est parvenue depuis (1 tour)."
+        }
+      },
+      {
+        "id": "bulle-voix-rhaenyra-l-escadre-67",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 67,
+        "parti_au_tour": 67,
+        "heure_depart": null,
+        "bataille": "rhaenyra-l-escadre",
+        "bataille_nom": "L'escadre",
+        "commandant_nom": "le capitaine des Nef amirale",
+        "qui": "le capitaine des Nef amirale",
+        "vient_de": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Ma reine, les barques ont progressé jusqu'à la rive du port : elles sont à la rame devant un quai accessible à l'eau, aux coordonnées (3834, 317). Elles n'ont encore débarqué aucun équipage et n'ont pas fait de reconnaissance terrestre ; le point du tour précédent était encore à 227 m. Aucun obstacle matériel ni défenseur sur ce quai n'est rapporté dans ma vue, je ne le tiens donc pas pour vide ou sûr avant vérification. La courtine sud du Donjon reste le seul pan dont les défenses ont été observées récemment ; l'est n'est pas constaté vide. Le blocus tient, la brèche de la Gadoue est ouverte.",
+          "intention": "Je maintiens la rade et vos deux nefs à scorpions auprès de vous. J'ordonne aux barques de vérifier à présent ce quai réellement atteint ; les équipages ne débarqueront que si le quai est constaté libre et le rembarquement sûr, puis reviendront à la première menace ou au plus tard à la seconde heure.",
+          "demande": null,
+          "ordres": [
+            "toute la bataille Bloquer la rade — J'exécute l'ordre royal : maintenir le blocus, les transports au mouillage et la protection du quai. Aucune approche des batteries ni tir de provocation.",
+            "fl-scorpions Tenir — Exception : garder les deux nefs à scorpions auprès de la reine, sans engager les défenses du Donjon.",
+            "fl-barques Sonder un quai ou une rive — J'exécute la correction reçue. Les barques ont atteint devant le port un quai accessible à l'eau, à 227 m du point précédent, sans débarquer ; c'est un point côtier réel, non le P…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-rap-n-66-358",
+        "course": "rap-n-66-358",
+        "remis_au_tour": 67,
+        "parti_au_tour": 66,
+        "heure_depart": "Sixième jour, cinquième heure du jour",
+        "bataille": "rhaenyra-la-colonne-du-nord",
+        "bataille_nom": "La colonne du nord",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "guilde",
+          "nom": "La Guilde des Alchimistes",
+          "x": 2850,
+          "y": 1900
+        },
+        "commandant": {
+          "texte": "Message reçu à la minute 38. Les secours sont confirmés par la reine au couchant : environ 800 hommes d'armes en -1750,1700 et 200 archers en -1750,1760 ; ce ne sont pas des observations de ma propre bataille. À Rosby, chevaliers 200 et éclaireurs 48 ; la porte de Fer reste fermée et ses remparts ont environ 400 piquiers et 200 arbalétriers verts au dernier constat. Le message signale l'éclaireur à 98 m des arbalétriers : je le retire vers les chevaliers et fais vérifier l'axe extérieur vers les appuis du port. À la Vieille Porte, 402 levées tiennent le rempart ; porte ouverte. Une foule d'environ 460 s'y trouve, levée contre les Verts, non contre nous ; elle ne sera pas attaquée. À la Guilde, 400 hommes d'armes gardent le point 2832,1848 ; quantité réelle du grain toujours inconnue. Les piquiers (400) restent aux Trois-Seaux ; archers (274) Grande Place. Aucune perte nouvelle visible.",
+          "intention": "Je réponds dès réception : défense intérieure de la Vieille Porte, retrait de l'éclaireur hors du tir de Fer et vérification extérieure de la route de Rosby vers le port, sans engager les cavaliers contre les secours.",
+          "demande": null,
+          "ordres": [
+            "n-eclaireurs Se replier — J'exécute l'ordre reçu : cesser l'observation rapprochée de Fer. Les arbalétriers ennemis y sont sur le rempart ; le message dit que l'éclaireur est à 98 m de leurs traits. Rejoindre la positio…",
+            "n-chevaliers Reconnaître — J'exécute l'ordre reçu : vérifier par l'extérieur un retrait sûr de Rosby vers les appuis du port et conserver l'espace pour éviter l'encerclement. Ne partez pas en colonne ni ne livrez batail…",
+            "n-levees Tenir un rempart — J'exécute la mission reçue : défendre la Vieille Porte depuis nos positions intérieures. Tenir le rempart et ses accès en ordre ; protéger la circulation et ne pas sortir en plaine. Les foule…"
+          ]
+        },
+        "releve": "8 troupes, 1884 hommes — La Guilde des Alchimistes, Les quartiers du nord, La grande place, La Vieille Porte, La porte de la Gadoue, Le faubourg de Rosby ; 6 ennemis en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 65,
+          "recu_au_tour": 65,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 65, reçue au tour 65 ; aucune autre ne m'est parvenue depuis (1 tour)."
+        },
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-67-364",
+            "parti_au_tour": 67,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : L'avant-garde est désormais confirmée au couchant : environ 800 hommes d'armes en -1750,1700 et 200 archers en -1750,1760, rapport T67. Préparez la défense de la Vieille Porte depuis nos positions intérieures tout en gardant la Guilde et les quartiers. Votre éclaireur de Fer est signalé à 98 m des arbalétriers ennemis : éloignez-le de leur tir, cessez cette observation rapprochée et faites vérifier un retrait sûr des cavaliers de Rosby vers nos appuis du port par l'extérieur. — LIMITE : Ni attaque de Fer fermée ni traversée du feu des Dragons. Ne videz pas les quartiers pour former une colonne extérieure. La Vieille Porte reste défendue ; les foules contre les Verts ne sont pas nos cibles. Ne comptez pas sur une intervention de dragon ou d'une autre bataille. — DEVANT L'IMPRÉVU : Si les secours gagnent la Vieille Porte, défendez ses accès et les rues depuis les abris sans sortie en plaine. Si un retrait de Rosby est barré, conservez l'espace pour éviter l'encerclement et choisissez un détour reconnu, jamais une porte fermée. À la seconde heure, maintenez les garnisons et achevez la mise en sûreté des observateurs. Aucun rapport depuis deux tours : envoyez une réponse par la Gadoue dès réception. — COMPTE RENDU ATTENDU : Position réelle des cavaliers et route de retrait vérifiée ; état de la Vieille Porte, défense et circulation ; garde et quantité des vivres à la Guilde ; pertes. Rapport daté dès réception puis en fin de tour."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-67-360",
+        "course": "rap-n-67-360",
+        "remis_au_tour": 67,
+        "parti_au_tour": 67,
+        "heure_depart": "Sixième jour, cinquième heure du jour",
+        "bataille": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+        "bataille_nom": "L'assaut du port et de la Gadoue",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3456,
+          "y": 950
+        },
+        "commandant": {
+          "texte": "Reçu. Le coupe-jarrets (1) reste à 3383,1142, en marche au sud ; il n'a pas rejoint les casernes et les batteries le tiennent sous leur portée. Le coupe-jarrets (2) est aux casernes, mais sa dernière reconnaissance n'a pas avancé : le Mur du nord reste non vu, non vide. La garde et les batteries du Donjon demeurent visibles sur les autres pans. La brèche de la Gadoue tient ; la vue ne rapporte pas de pertes nouvelles. Le train garde 4 000 rations.",
+          "intention": "Je fais gagner au premier observateur l'abri réel des Fours-Bas, sans répéter la route des casernes sous le tir. L'autre reprend une reconnaissance terrestre vers le nord et doit rapporter un obstacle ou une observation réelle ; la réserve reste en place.",
+          "demande": null,
+          "ordres": [
+            "fl-cj-1 Se replier — J'exécute l'ordre reçu : gagnez l'abri réel des Fours-Bas par le chemin masqué le plus proche. Votre marche vers les casernes n'a pas progressé et les batteries du Donjon vous tiennent sous leur por…",
+            "fl-cj-2 Reconnaître — J'exécute l'ordre reçu : depuis les casernes, poursuivez réellement la reconnaissance terrestre au nord du Crochet et vers le Mur du nord. Vous n'avez pas bougé au tour précédent : identifiez le pr…",
+            "fl-hda-2 Tenir — Je garde cette force disponible contre une sortie : restez en ordre dans le Culpucier, sans quitter votre poste. Aucune information ne permet de lancer une escalade.",
+            "fl-sapeurs Préparer échelles et béliers — Je maintiens les échelles et béliers en préparation à couvert ; vérifiez et préservez le matériel pour un accès sûr futur."
+          ],
+          "ecrit_au_tour": 67
+        },
+        "releve": "12 troupes, 1917 hommes — Le marché aux poissons, Le Culpucier, La rive de la Néra, La porte de la Gadoue, Les casernes du Guet ; Coupe-jarrets (1) (ébranlé) ; 6 ennemis en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 66,
+          "recu_au_tour": 66,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 66, reçue au tour 66 ; aucune autre ne m'est parvenue depuis (1 tour)."
+        }
+      },
+      {
+        "id": "bulle-rap-n-67-362",
+        "course": "rap-n-67-362",
+        "remis_au_tour": 67,
+        "parti_au_tour": 67,
+        "heure_depart": "Sixième jour, cinquième heure du jour",
+        "bataille": "rhaenyra-la-garde-des-routes-du-couchant",
+        "bataille_nom": "La garde des routes du couchant",
+        "commandant_nom": "le capitaine des Chevaliers et lances",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Chevaliers et lances",
+        "vient_de": {
+          "secteur": "faubourg-rose",
+          "nom": "Le faubourg de la Rose",
+          "x": 850,
+          "y": 1950
+        },
+        "commandant": {
+          "texte": "Reçu, ma reine : votre message place environ 800 hommes d'armes et 200 archers à -1750,1700 et -1750,1760. Dans ma vue, les lances royales sont confirmées à -1750,1700 ; je n'ai pas encore de constat local des archers ni de leur axe. Mon éclaireur (3) les avait rencontrées ; aucune attaque. L'éclaireur (2) n'a pas bougé au tour précédent, et le chevalier (2) est toujours au faubourg de la Rose : son repli vers les Auberges a été bloqué par la porte des Dieux fermée et les ordres en attente. Je fais passer la sauvegarde des postes avant la reconnaissance du septuaire ; les mercenaires restent aux Auberges. La Vieille Porte est déclarée ouverte, mais la foule et son accès doivent encore être vérifiés.",
+          "intention": "Je regroupe les éléments extérieurs par le détour nord et la fourche des Tonnelles, sans les pousser contre la foule ni la colonne. L'éclaireur du couchant surveille l'axe royal ; le poste du gué reste une issue de repli, et les mercenaires gardent leur appui intérieur.",
+          "demande": null,
+          "ordres": [
+            "o-eclaireurs-1 Reconnaître — J'exécute la nouvelle priorité : la sauvegarde du couchant prime le septuaire. L'ordre de reconnaissance précédent n'a pas bougé ; rejoignez d'abord le point de regroupement sûr à la fourche…",
+            "o-chevaliers-1 Reconnaître — J'exécute la priorité nouvelle : vous êtes restés au faubourg de la Rose, la porte des Dieux fermée et les ordres précédents en attente ayant bloqué le repli. Reconnaissez le détour extérieu…",
+            "o-eclaireurs-2 Surveiller une route — J'exécute l'ordre reçu : les lances royales ont été vues à l'instant en plaine du couchant, environ 800 hommes ; surveillez leur axe et leur progression sans les engager, et signale…",
+            "o-chevaliers-2 Tenir — Je maintiens le poste du gué et garde cette issue ouverte pour le repli local ; ne descendez pas vers la colonne royale. Observez les approches et préparez à recevoir les éléments qui décrochent s…",
+            "o-mercenaires Tenir — J'exécute la limite reçue : les 300 mercenaires conservent leur appui intérieur aux Auberges. Ils ne bougent pas pour la reconnaissance ni pour aller à la rencontre de la foule."
+          ],
+          "ecrit_au_tour": 67
+        },
+        "releve": "5 troupes, 820 hommes — Le faubourg de la Rose, Les baraques du gué, Le rempart du couchant, Les abords de la Vieille Porte, La plaine du couchant ; 2 ennemis en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 67,
+          "recu_au_tour": 67,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 67, reçue au tour 67 ; aucune autre ne m'est parvenue depuis."
+        }
+      },
+      {
+        "id": "bulle-cav-n-67-363",
+        "course": "cav-n-67-363",
+        "remis_au_tour": 68,
+        "parti_au_tour": 67,
+        "heure_depart": "Sixième jour, cinquième heure du jour",
+        "bataille": "rhaenyra-la-garde-des-routes-du-couchant",
+        "bataille_nom": "La garde des routes du couchant",
+        "commandant_nom": "le capitaine des Chevaliers et lances",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "faubourg-rose",
+          "nom": "Le faubourg de la Rose",
+          "x": 850,
+          "y": 1950
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Les secours sont maintenant vus : environ 800 hommes d'armes en -1750,1700 et 200 archers en -1750,1760, rapport de votre bataille daté T67. La sauvegarde des postes du couchant passe avant le septuaire. Regroupez les éléments extérieurs menacés sur nos appuis sans attendre le soir ; surveillez l'axe de l'avant-garde sans l'engager. Pour rejoindre la ville, reconnaissez le détour extérieur au nord vers la Vieille Porte ouverte, puis les Auberges ; pas la ligne directe à travers la porte des Dieux. — LIMITE : Pas de charge contre ces mille hommes ni de passage forcé aux Dieux ou au Lion. Gardez une issue avant toute approche. Les mercenaires conservent leur appui intérieur. Ni combat au septuaire ni attaque des foules ou de la milice en fuite. Ne quittez pas la carte. — DEVANT L'IMPRÉVU : Si le passage de la Vieille Porte est bouché par une foule, ne vous y empilez pas : gardez l'espace de manœuvre extérieur et choisissez le dernier appui sûr. Si les secours coupent le détour nord, décrochez vers nos postes du gué par une route réellement libre, sans traverser leur colonne. À la seconde heure, poursuivez le regroupement et l'observation ; la reconnaissance du sanctuaire ne continue que si elle ne retient aucun élément nécessaire au décrochage. — COMPTE RENDU ATTENDU : À chaque changement d'axe ennemi : position et direction, flancs et engins vus. Fin du tour : quels postes ont décroché, route effectivement parcourue, obstacles à la Vieille Porte et force demeurée aux Auberges.",
+        "trouve": true,
+        "commandant": {
+          "texte": "Reçu, ma reine : j'exécute la sauvegarde des postes avant le septuaire. Le chevalier (2) a gagné 1 414 m et se trouve maintenant aux abords extérieurs de la Vieille Porte ; il lui reste 475 m jusqu'au point demandé, mais il garde une issue et ne franchit pas la foule. L'éclaireur (2) n'a pas bougé ; il est arrêté dehors par cette foule. La porte est notée ouverte, mais le passage est de fait bouché. Les 300 mercenaires tiennent toujours les Auberges. L'éclaireur du couchant surveille les lances royales, environ 800 hommes signalés à -1750,1700, observation probable ; aucun changement d'axe n'est constaté. Le poste du gué reste en place.",
+          "intention": "Je renonce pour l'instant à la reconnaissance du sanctuaire : je replie le chevalier et l'éclaireur bloqués vers la fourche des Tonnelles, dernier appui sûr, et maintiens l'observation de l'ost sans l'engager. Les mercenaires restent aux Auberges.",
+          "demande": null,
+          "ordres": [
+            "o-chevaliers-1 Se replier — J'exécute le regroupement ordonné : vous avez rejoint les abords extérieurs de la Vieille Porte, mais l'accès est bouché par la foule. N'y poussez pas ; repliez-vous vers la fourche des Tonne…",
+            "o-eclaireurs-1 Se replier — La reconnaissance du sanctuaire ne doit plus retenir un élément nécessaire au repli. Vous êtes arrêtés dehors par la foule à la Vieille Porte ; repliez-vous vers la fourche des Tonnelles et t…",
+            "o-eclaireurs-2 Surveiller une route — J'exécute l'ordre de surveiller l'axe royal : les lances, environ 800 hommes, sont signalées à -1750,1700, observation probable et fraîche. Suivez leur direction et signalez tout ch…",
+            "o-chevaliers-2 Tenir — Tenez le poste du gué comme issue de repli pour les éléments du couchant ; surveillez l'approche royale et recevez les nôtres si le détour nord est coupé.",
+            "o-mercenaires Tenir — Les 300 mercenaires conservent leur appui intérieur aux Auberges, conformément à la limite reçue. Le chemin du sanctuaire demeure inconnu et ne justifie pas de quitter cet appui."
+          ]
+        }
+      },
+      {
+        "id": "bulle-cav-n-67-364",
+        "course": "cav-n-67-364",
+        "remis_au_tour": 68,
+        "parti_au_tour": 67,
+        "heure_depart": "Sixième jour, cinquième heure du jour",
+        "bataille": "rhaenyra-la-colonne-du-nord",
+        "bataille_nom": "La colonne du nord",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "guilde",
+          "nom": "La Guilde des Alchimistes",
+          "x": 2850,
+          "y": 1900
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : L'avant-garde est désormais confirmée au couchant : environ 800 hommes d'armes en -1750,1700 et 200 archers en -1750,1760, rapport T67. Préparez la défense de la Vieille Porte depuis nos positions intérieures tout en gardant la Guilde et les quartiers. Votre éclaireur de Fer est signalé à 98 m des arbalétriers ennemis : éloignez-le de leur tir, cessez cette observation rapprochée et faites vérifier un retrait sûr des cavaliers de Rosby vers nos appuis du port par l'extérieur. — LIMITE : Ni attaque de Fer fermée ni traversée du feu des Dragons. Ne videz pas les quartiers pour former une colonne extérieure. La Vieille Porte reste défendue ; les foules contre les Verts ne sont pas nos cibles. Ne comptez pas sur une intervention de dragon ou d'une autre bataille. — DEVANT L'IMPRÉVU : Si les secours gagnent la Vieille Porte, défendez ses accès et les rues depuis les abris sans sortie en plaine. Si un retrait de Rosby est barré, conservez l'espace pour éviter l'encerclement et choisissez un détour reconnu, jamais une porte fermée. À la seconde heure, maintenez les garnisons et achevez la mise en sûreté des observateurs. Aucun rapport depuis deux tours : envoyez une réponse par la Gadoue dès réception. — COMPTE RENDU ATTENDU : Position réelle des cavaliers et route de retrait vérifiée ; état de la Vieille Porte, défense et circulation ; garde et quantité des vivres à la Guilde ; pertes. Rapport daté dès réception puis en fin de tour.",
+        "trouve": true,
+        "commandant": null
+      },
+      {
+        "id": "bulle-cav-n-67-365",
+        "course": "cav-n-67-365",
+        "remis_au_tour": 68,
+        "parti_au_tour": 67,
+        "heure_depart": "Sixième jour, cinquième heure du jour",
+        "bataille": null,
+        "bataille_nom": null,
+        "commandant_nom": null,
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "ordre": "se-porter — Le marché aux poissons — 50 m à l'ouest de : Le carrefour des Fours-Bas ; but : Quitter le prêche devenu inutile dans la Gadoue en émeute et rejoindre les hommes d'armes à couvert au marché aux poissons. Préparer une présence a…",
+        "trouve": true,
+        "commandant": null
+      },
+      {
+        "id": "bulle-rap-n-68-366",
+        "course": "rap-n-68-366",
+        "remis_au_tour": 68,
+        "parti_au_tour": 68,
+        "heure_depart": "Sixième jour, septième heure du jour",
+        "bataille": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+        "bataille_nom": "L'assaut du port et de la Gadoue",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3639,
+          "y": 255
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "marche-poissons",
+          "nom": "Le marché aux poissons",
+          "x": 3456,
+          "y": 950
+        },
+        "commandant": {
+          "texte": "Reçu. Le coupe-jarrets (1) est enfin aux Fours-Bas, mais a perdu neuf hommes et son moral est tombé à 4 ; il se repose à couvert. Le coupe-jarrets (2), au Crochet, a vu environ 380 hommes d'armes, 250 autres hommes d'armes et 140 arbalétriers ennemis. C'est l'obstacle identifié. Le Mur du nord n'est pas constaté vide ; l'approche est trop défendue. La brèche de la Gadoue tient. Aucune perte nouvelle n'est rapportée ailleurs ; le train conserve 4 000 rations selon la dernière vue.",
+          "intention": "J'exécute l'ordre : le premier observateur reste sous abri et se remet, le second se replie sans combattre devant la force ennemie au Crochet. Je garde les hommes d'armes en réserve ; aucune entrée n'est tentée.",
+          "demande": null,
+          "ordres": [
+            "fl-cj-1 Se reposer — J'exécute l'ordre reçu : le coupe-jarrets a gagné l'abri des Fours-Bas après ses pertes et son moral ébranlé. Restez à couvert pour vous rétablir ; ne retournez pas vers les batteries ni les caserne…",
+            "fl-cj-2 Se replier — J'exécute l'ordre reçu : vous avez identifié l'obstacle du détour — environ 380 hommes d'armes, 250 autres hommes d'armes et 140 arbalétriers ennemis au Crochet. Le Mur du nord est trop défendu pour…",
+            "fl-hda-2 Tenir — Je garde cette force disponible contre une sortie. Tenez le Culpucier en ordre avec vos échelles ; le Crochet est occupé par une force ennemie importante, et le Mur du nord n'offre aucun accès sûr const…"
+          ],
+          "ecrit_au_tour": 68
+        },
+        "releve": "12 troupes, 1908 hommes — Le marché aux poissons, Le Culpucier, La rive de la Néra, La porte de la Gadoue, Le Crochet ; Coupe-jarrets (1) (ébranlé) ; 9 ennemis en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 66,
+          "recu_au_tour": 66,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 66, reçue au tour 66 ; aucune autre ne m'est parvenue depuis (2 tours)."
+        }
+      }
+    ],
+    "attendus": {
+      "les_miens": [
+        {
+          "id": "cav-n-40-193",
+          "genre": "retour",
+          "vers": "n-hda",
+          "bataille": "rhaenyra-la-colonne-du-nord",
+          "ordre": "MESSAGE AU COMMANDANT — MISSION : Je n'ai plus de vos nouvelles depuis trois heures. Votre mission ne change pas : tenez la Vieille Porte et son quartier en ordre, fixez la barricade du Dragon-Tombé et la porte des Dragons sans les attaquer, et gardez avec vos chevaliers la sortie de la porte de Fer. À l'aube, proclamez au nom de la reine dans le quartier de la Vieille Porte, et donnez du grain du train si sa colère tourne contre nous. Vos archers restent hors de portée du parapet. — LIMITE : Ni feu, ni pillage, ni réquisition. Pas d'assaut contre la barricade ni la porte des Dragons. La Vieille Porte ne reste jamais sans garde. — DEVANT L'IMPRÉVU : Si la garnison des Dragons sort : piquiers devant, sans la poursuivre sous le mur. Si quelque chose sort de la porte de Fer : arrêtez-le, les personnes prises vivantes, et prévenez-moi aussitôt. Si un dragon ennemi paraît : à couvert. — COMPTE RENDU ATTENDU : Dès réception, puis à chaque heure : vos effectifs, la Vieille Porte et sa colère, la barricade, la porte de Fer, vos pertes. Envoyez-le par le dehors des murs.",
+          "parti_au_tour": 40,
+          "arrivee_prevue_au_tour": 41,
+          "attendu_au_tour": 42,
+          "silence_tours": 27,
+          "etat": "sans nouvelles"
+        },
+        {
+          "id": "cav-n-42-205",
+          "genre": "retour",
+          "vers": "n-hda",
+          "bataille": "rhaenyra-la-colonne-du-nord",
+          "ordre": "MESSAGE AU COMMANDANT — MISSION : Nouvelle tâche, à faire de jour, dans ces heures : prenez en ordre les quartiers du nord, voisins de la Vieille Porte vers le centre (place des Trois-Seaux, Puits-des-Dragons, vers 2700, 2400), s'ils ne sont tenus par aucune troupe verte en force. Envoyez-y vos piquiers et vos archers ; qu'ils s'y établissent sans combat et y proclament au nom de la reine. Vos hommes d'armes continuent de fixer la barricade du Dragon-Tombé, les levées gardent la Vieille Porte, les chevaliers la porte de Fer. Chaque quartier tenu en ordre vaut à la reine. — LIMITE : Ni feu, ni pillage, ni réquisition. Pas d'assaut contre la barricade ni la porte des Dragons. N'entrez pas dans un quartier tenu en force : arrêtez-vous en vue et dites-le-moi. La Vieille Porte jamais sans garde. — DEVANT L'IMPRÉVU : Si les quartiers du nord sont tenus en force : tenez leur lisière, sans attaquer. Si la garnison des Dragons sort contre vos hommes d'armes : piquiers en soutien, sans poursuivre sous le mur. Si une foule se lève : reculez sans frapper. — COMPTE RENDU ATTENDU : À la fin de ces deux heures : quels quartiers vous tenez seuls, leur colère, ce que vous voyez vers la grande place, vos pertes. Rapport par le dehors des murs.",
+          "parti_au_tour": 42,
+          "arrivee_prevue_au_tour": 42,
+          "attendu_au_tour": 43,
+          "silence_tours": 26,
+          "etat": "sans nouvelles"
+        },
+        {
+          "id": "cav-n-44-221",
+          "genre": "retour",
+          "vers": "fl-hda-1",
+          "bataille": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+          "ordre": "MESSAGE AU COMMANDANT — MISSION : Bien joué au Culpucier. Pendant ces deux heures : chaque quartier que nous tenons doit garder dedans une troupe en ordre d'au moins 150 hommes. Mettez les marins (1) en garnison dans la rive de la Néra, à l'ouest du Culpucier, en ordre et sans combat. Gardez les marins (2) au Culpucier avec les coupe-jarrets. Le marché aux poissons et la Gadoue gardent leurs hommes d'armes, la brèche sa garde jurée. Faites proclamer au nom de la reine dans le Culpucier, la rive de la Néra et le marché aux poissons, une proclamation par quartier, par une troupe qui n'est pas au contact. — LIMITE : Ni feu, ni pillage, ni réquisition, ni coup porté aux habitants. Pas sous la courtine sud ni au pied du Donjon. La brèche toujours gardée. — DEVANT L'IMPRÉVU : Si la rive de la Néra est tenue en force : tenez sa lisière. Si l'ennemi sort du Donjon : recevez-le derrière les barricades. Si une foule se lève : reculez sans frapper. — COMPTE RENDU ATTENDU : À la fin des deux heures : la troupe en garnison dans chaque quartier tenu, la colère de chacun, vos pertes.",
+          "parti_au_tour": 44,
+          "arrivee_prevue_au_tour": 44,
+          "attendu_au_tour": 45,
+          "silence_tours": 24,
+          "etat": "sans nouvelles"
+        },
+        {
+          "id": "cav-n-58-314",
+          "genre": "retour",
+          "vers": "fl-hda-1",
+          "bataille": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+          "ordre": "MESSAGE AU COMMANDANT — MISSION : Je retiens le Mur du nord comme objectif de reconnaissance, pas encore d'assaut. Faites vérifier par une petite reconnaissance discrète l'itinéraire depuis nos appuis du marché vers l'extérieur de ce mur, son état et sa garde ; le Crochet n'est pas présumé vide parce que ses arbalétriers ont été perdus de vue. Les échelles existent chez vos hommes d'armes : gardez-les préparées et la réserve à la Gadoue. Le point de ma lettre précédente n'ordonnait pas de déplacer les garnisons du marché : leur immobilité à couvert convient. — LIMITE : Pas d'entrée dans le château, pas d'échelles dressées ni de sape ce tour. Ni passage par le Boyau ni attaque du Crochet ou de la Courtine sud. Au moins 150 hommes en ordre restent dans chacun de nos quartiers. Ne tirez pas sur la foule du Culpucier, levée contre les Verts ; gardez les vivres et les abris. — DEVANT L'IMPRÉVU : Si la reconnaissance est repérée ou l'itinéraire gardé, rentrez sans combattre et nommez le premier obstacle précis ; ne répétez pas une approche sous le tir. Si la foule barre une liaison, détournez le courrier ou attendez à couvert sans la disperser. À la seconde heure, ramenez les observateurs et gardez la réserve : aucune absence de rapport n'autorise l'assaut. — COMPTE RENDU ATTENDU : Avant la nuit : itinéraire effectivement parcouru, premier obstacle avec point et heure, garde visible du Mur du nord, temps de marche depuis la Gadoue. Distinguez mur non observé et mur réellement vide ; pertes éventuelles malgré les abris.",
+          "parti_au_tour": 58,
+          "arrivee_prevue_au_tour": 58,
+          "attendu_au_tour": 59,
+          "silence_tours": 10,
+          "etat": "sans nouvelles"
+        }
+      ],
+      "des_batailles": [
+        {
+          "bataille": "rhaenyra-l-escadre",
+          "nom": "L'escadre",
+          "commandant": "le capitaine des Nef amirale",
+          "dernier_rapport_au_tour": 68,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        },
+        {
+          "bataille": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+          "nom": "L'assaut du port et de la Gadoue",
+          "commandant": "le capitaine des Hommes d'armes",
+          "dernier_rapport_au_tour": 68,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        },
+        {
+          "bataille": "rhaenyra-la-colonne-du-nord",
+          "nom": "La colonne du nord",
+          "commandant": "le capitaine des Hommes d'armes",
+          "dernier_rapport_au_tour": 66,
+          "sans_rapport_depuis_tours": 2,
+          "cavalier": "rap-n-68-367",
+          "parti_au_tour": 68,
+          "attendu_au_tour": 69,
+          "silence_tours": 0,
+          "etat": "en route"
+        },
+        {
+          "bataille": "rhaenyra-la-garde-des-routes-du-couchant",
+          "nom": "La garde des routes du couchant",
+          "commandant": "le capitaine des Chevaliers et lances",
+          "dernier_rapport_au_tour": 67,
+          "sans_rapport_depuis_tours": 1,
+          "cavalier": "rap-n-68-368",
+          "parti_au_tour": 68,
+          "attendu_au_tour": 69,
+          "silence_tours": 0,
+          "etat": "en route"
+        }
+      ]
+    },
+    "batailles": [
+      {
+        "id": "rhaenyra-l-escadre",
+        "nom": "L'escadre",
+        "chef": "le capitaine des Nef amirale",
+        "rapport_du_tour": 68,
+        "cavalier_en_route": false
+      },
+      {
+        "id": "rhaenyra-l-assaut-du-port-et-de-la-gadoue",
+        "nom": "L'assaut du port et de la Gadoue",
+        "chef": "le capitaine des Hommes d'armes",
+        "rapport_du_tour": 68,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "rhaenyra-la-colonne-du-nord",
+        "nom": "La colonne du nord",
+        "chef": "le capitaine des Hommes d'armes",
+        "rapport_du_tour": 66,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "rhaenyra-la-garde-des-routes-du-couchant",
+        "nom": "La garde des routes du couchant",
+        "chef": "le capitaine des Chevaliers et lances",
+        "rapport_du_tour": 67,
+        "cavalier_en_route": true
+      }
+    ]
+  },
+  "messagers": [
+    {
+      "id": "cav-n-58-314",
+      "porteur": "cavalier",
+      "nom": "Cavalier du souverain",
+      "vers": "fl-hda-1",
+      "ordre": "MESSAGE AU COMMANDANT — MISSION : Je retiens le Mur du nord comme objectif de reconnaissance, pas encore d'assaut. Faites vérifier par une petite reconnaissance discrète l'itinéraire depuis nos appuis du marché vers l'extérieur de ce mur, son état et sa garde ; le Crochet n'est pas présumé vide parce que ses arbalétriers ont été perdus de vue. Les échelles existent chez vos hommes d'armes : gardez-les préparées et la réserve à la Gadoue. Le point de ma lettre précédente n'ordonnait pas de déplacer les garnisons du marché : leur immobilité à couvert convient. — LIMITE : Pas d'entrée dans le château, pas d'échelles dressées ni de sape ce tour. Ni passage par le Boyau ni attaque du Crochet ou de la Courtine sud. Au moins 150 hommes en ordre restent dans chacun de nos quartiers. Ne tirez pas sur la foule du Culpucier, levée contre les Verts ; gardez les vivres et les abris. — DEVANT L'IMPRÉVU : Si la reconnaissance est repérée ou l'itinéraire gardé, rentrez sans combattre et nommez le premier obstacle précis ; ne répétez pas une approche sous le tir. Si la foule barre une liaison, détournez le courrier ou attendez à couvert sans la disperser. À la seconde heure, ramenez les observateurs et gardez la réserve : aucune absence de rapport n'autorise l'assaut. — COMPTE RENDU ATTENDU : Avant la nuit : itinéraire effectivement parcouru, premier obstacle avec point et heure, garde visible du Mur du nord, temps de marche depuis la Gadoue. Distinguez mur non observé et mur réellement vide ; pertes éventuelles malgré les abris.",
+      "x": 3639,
+      "y": 255,
+      "depart": "au tour 58",
+      "arrivee_prevue": "attendu depuis 10 tours",
+      "etat": "sans nouvelles",
+      "trajet": [
+        [
+          3860,
+          480
+        ],
+        [
+          3330,
+          730
+        ],
+        [
+          3456,
+          950
+        ]
+      ]
+    }
+  ],
+  "peuple": {
+    "_": "La colère des quartiers où vous avez des troupes ou que vous tenez : 0 à 6, et le camp qu'elle vise. 4–5 : troubles ; 6 : émeute. « tenu » : vous y êtes seuls, ou à quatre contre un : vous pouvez y distribuer du grain, proclamer, pendre vos pillards SANS attendre d'avoir chassé le dernier ennemi. Un combat de rue monte la colère de 1 contre l'assaillant, sauf s'il domine déjà le quartier ainsi.",
+    "quartiers": [
+      {
+        "id": "porte-vieille",
+        "nom": "La Vieille Porte",
+        "colere": 6,
+        "contre": "verts",
+        "etat": "émeute",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "porte-gadoue",
+        "nom": "La porte de la Gadoue",
+        "colere": 6,
+        "contre": "verts",
+        "etat": "émeute",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "rempart-couchant",
+        "nom": "Le rempart du couchant",
+        "colere": 3,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "grande-place",
+        "nom": "La grande place",
+        "colere": 6,
+        "contre": "verts",
+        "etat": "émeute",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "quartiers-nord",
+        "nom": "Les quartiers du nord",
+        "colere": 6,
+        "contre": "verts",
+        "etat": "émeute",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "guilde",
+        "nom": "La Guilde des Alchimistes",
+        "colere": 5,
+        "contre": "verts",
+        "etat": "troubles",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "casernes",
+        "nom": "Les casernes du Guet",
+        "colere": 2,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "culpucier",
+        "nom": "Le Culpucier",
+        "colere": 5,
+        "contre": "verts",
+        "etat": "troubles",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "rive-nera",
+        "nom": "La rive de la Néra",
+        "colere": 6,
+        "contre": "verts",
+        "etat": "émeute",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "marche-poissons",
+        "nom": "Le marché aux poissons",
+        "colere": 2,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "crochet",
+        "nom": "Le Crochet",
+        "colere": 1,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": false,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "faubourg-royal",
+        "nom": "Le faubourg royal",
+        "colere": 1,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "abords-vieille-porte",
+        "nom": "Les abords de la Vieille Porte",
+        "colere": 1,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "faubourg-rose",
+        "nom": "Le faubourg de la Rose",
+        "colere": 2,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "faubourg-lion",
+        "nom": "Le faubourg du Lion",
+        "colere": 1,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "baraques-gue",
+        "nom": "Les baraques du gué",
+        "colere": 1,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "port",
+        "nom": "Le port et ses hangars",
+        "colere": 1,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "faubourg-rosby",
+        "nom": "Le faubourg de Rosby",
+        "colere": 1,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      }
+    ]
+  },
+  "portes": [
+    {
+      "porte": "La porte des Dragons",
+      "quartier": "La porte des Dragons",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 46,
+      "source": "rapport de le capitaine des Hommes d'armes (tour 46)",
+      "age": "1 jour"
+    },
+    {
+      "porte": "La Vieille Porte",
+      "quartier": "La Vieille Porte",
+      "etat": "ouverte",
+      "on_passe": true,
+      "dit": "elle est ouverte : on passe",
+      "vu_au_tour": 67,
+      "source": "rapport de le capitaine des Chevaliers et lances (tour 67)",
+      "age": "2 heures"
+    },
+    {
+      "porte": "La porte des Dieux",
+      "quartier": "La porte des Dieux",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 67,
+      "source": "rapport de le capitaine des Chevaliers et lances (tour 67)",
+      "age": "2 heures"
+    },
+    {
+      "porte": "La porte du Lion",
+      "quartier": "La porte du Lion",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 55,
+      "source": "rapport de le capitaine des Chevaliers et lances (tour 55)",
+      "age": "1 jour"
+    },
+    {
+      "porte": "La porte du Roi",
+      "quartier": "La porte du Roi",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 67,
+      "source": "rapport de le capitaine des Chevaliers et lances (tour 67)",
+      "age": "2 heures"
+    },
+    {
+      "porte": "La porte de la Gadoue",
+      "quartier": "La porte de la Gadoue",
+      "etat": "brèche",
+      "on_passe": true,
+      "dit": "la sape y a ouvert une brèche : on passe (tombée au tour 5)",
+      "vu_au_tour": 68,
+      "source": "vu par : Syrax",
+      "age": "à l'instant"
+    },
+    {
+      "porte": "La porte de Fer",
+      "quartier": "La porte de Fer",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 66,
+      "source": "rapport de le capitaine des Hommes d'armes (tour 66)",
+      "age": "4 heures"
+    },
+    {
+      "porte": "La porte de la Fosse",
+      "quartier": "La Fosse aux Dragons",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, entamée",
+      "vu_au_tour": 46,
+      "source": "rapport de le capitaine des Hommes d'armes (tour 46)",
+      "age": "1 jour"
+    }
+  ],
+  "plis": {
+    "recus": [
+      {
+        "id": "pli-v-26-2",
+        "de": "Ser Otto Hightower",
+        "texte": "Princesse, le roi Aegon, second du nom, a lu votre lettre. Le Donjon Rouge ne s'ouvre pas sur la parole de ceux qui l'assiègent, et nul héraut ne passera une porte de Sa Grâce pour y chercher une reddition. Vos hommes l'ont appris ce matin sous la courtine sud. Si vous voulez épargner la ville et le sang des vôtres, retirez vos troupes de ses murs : alors seulement Sa Grâce entendra un envoyé, à visage découvert et sous drapeau blanc, devant la Voûte de la barbacane. D'ici là, la guerre continue, et c'est vous qui en répondrez devant le peuple de Port-Réal. Ser Otto Hightower, Main du roi.",
+        "parti_au_tour": 26,
+        "recu_au_tour": 27,
+        "remis_a": {
+          "jour": 3,
+          "heure": 4,
+          "minute": 31,
+          "dit": "jour 3, 4 h 31"
+        },
+        "messager": "reparti"
+      },
+      {
+        "id": "pli-v-34-4",
+        "de": "Ser Otto Hightower",
+        "texte": "Princesse, votre seconde lettre ne change rien à la première réponse. Le pont de la barbacane ne s'abaisse pas devant des hérauts, ni avant midi ni après. Le roi Aegon garde son château, sa famille et sa couronne. Le marché aux poissons vous a coûté cette nuit plus d'hommes qu'il ne vaut, et chaque rue que vous prenez au pied de ces murs vous coûtera de même. Si vous cherchez la paix, faites d'abord sortir vos troupes de la ville ; Sa Grâce entendra ensuite un envoyé, à visage découvert. Ser Otto Hightower, Main du roi.",
+        "parti_au_tour": 34,
+        "recu_au_tour": 35,
+        "remis_a": {
+          "jour": 3,
+          "heure": 18,
+          "minute": 31,
+          "dit": "jour 3, 18 h 31"
+        },
+        "messager": "reparti"
+      }
+    ],
+    "envoyes": [
+      {
+        "id": "pli-n-21-1",
+        "siege": "rhaenyra",
+        "vers": "Ser Otto Hightower",
+        "texte": "Ser Otto, la ville est fermée : la Gadoue, la Vieille Porte, les routes, le fleuve et le ciel sont à moi. Je vous offre ceci, une seule fois : remettez le Donjon Rouge, et le roi Aegon, la reine Alicent et tous les leurs auront la vie sauve, leur rang et une garde d'honneur, sous ma parole de reine et celle du prince Daemon. Gage demandé : ouvrez la porte du Donjon côté marché aux poissons à mes hérauts avant midi. Pas de trêve sans ce gage : sans lui, la guerre continue. Rhaenyra.",
+        "parti_au_tour": 21,
+        "arrivee_prevue": 22,
+        "retour_prevu": 22,
+        "etat": "remis : le cavalier est rentré"
+      },
+      {
+        "id": "pli-n-33-3",
+        "siege": "rhaenyra",
+        "vers": "Ser Otto Hightower",
+        "texte": "Ser Otto, le marché aux poissons est à moi cette nuit, avec la Gadoue, la Vieille Porte, les routes, le fleuve et le ciel. Ma première offre tient encore, une seule fois : remettez le Donjon Rouge, et le roi Aegon, la reine Alicent et tous les leurs auront la vie sauve, leur rang et une garde d'honneur, sur ma parole et celle du prince Daemon, et sous la garantie de lord Corlys Velaryon. Gage : abaissez le pont de la barbacane à mes hérauts avant midi. Je ne retire rien. Sans gage, pas de trêve. Rhaenyra.",
+        "parti_au_tour": 33,
+        "arrivee_prevue": 34,
+        "retour_prevu": 34,
+        "etat": "remis : le cavalier est rentré"
+      }
+    ]
+  }
+}

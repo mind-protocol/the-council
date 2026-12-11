@@ -125,8 +125,10 @@ const tenu = (siege, defaut) => (avant?.composition?.choix?.spectateur ? 'ia' : 
 // Daemon tenu par l'IA dans un camp qui commande par cavaliers : il n'a plus de siège. Un lieutenant y ferait double
 // emploi avec les commandants de bataille. Ses troupes et Caraxès passent à la reine ; les commandants sont joués par
 // le siège « capitaines_noirs », que la table pose d'elle-même dès que le camp est rangé en batailles (outils/souverain-ia.mjs).
-// Tenu par un humain, Daemon reste un second souverain ; sans commandement par cavaliers, il reste le lieutenant de la reine.
-const SANS_DAEMON = (avant?.mode || 'ia') === 'ia' && tenu('daemon', 'humain') === 'ia' && (lire('echelles/ville.json').commandants?.camps || []).includes('noirs');
+// En partie avec commandement par cavaliers, Daemon n'est pas un siège : ses forces relèvent des commandants.
+// Une partie versus peut toujours le garder comme second souverain humain.
+const daemonTenu = (avant?.mode || 'ia') === 'ia' ? 'ia' : tenu('daemon', 'humain');
+const SANS_DAEMON = (avant?.mode || 'ia') === 'ia' && daemonTenu === 'ia' && (lire('echelles/ville.json').commandants?.camps || []).includes('noirs');
 const siegeDe = (j) => (SANS_DAEMON && j === 'daemon' ? 'rhaenyra' : j);
 if (SANS_DAEMON) for (const x of soutiens.noirs) if (x.joueur === 'daemon') x.joueur = 'rhaenyra';
 const types = lire('donnees/types-pions.json');
@@ -148,11 +150,11 @@ ecrire('partie.json', {
   },
   sieges: {
     rhaenyra: { nom: 'Rhaenyra Targaryen', role: 'La reine, la flotte Velaryon et les dragons de Peyredragon', camp: 'noirs', couleur: '#a3182b', tenu_par: tenu('rhaenyra', 'humain'), chef: { pion: 'syrax' } },
-    ...(SANS_DAEMON ? {} : { daemon: { nom: 'Daemon Targaryen', role: "Le prince consort, l'ost des Conflans et Caraxès", camp: 'noirs', couleur: '#c2571a', tenu_par: tenu('daemon', 'humain'), chef: { pion: 'caraxes' } } }),
+    ...(SANS_DAEMON ? {} : { daemon: { nom: 'Daemon Targaryen', role: "Le prince consort, l'ost des Conflans et Caraxès", camp: 'noirs', couleur: '#c2571a', tenu_par: daemonTenu, chef: { pion: 'caraxes' } } }),
     // deux attaquants humains dans un camp qui commande par cavaliers : il n'y a plus de lieutenant IA pour jouer les
     // commandants de bataille, un siège d'état-major tenu par l'IA s'en charge (outils/sieges.mjs)
-    ...(tenu('rhaenyra', 'humain') === 'humain' && tenu('daemon', 'humain') === 'humain' && (avant?.mode || 'ia') === 'ia' && (lire('echelles/ville.json').commandants?.camps || []).includes('noirs')
-      ? { capitaines: { nom: 'Les capitaines des Noirs', role: "Les commandants de bataille des deux souverains, joués par l'IA : chacun ne sait que ce que sa bataille voit", camp: 'noirs', couleur: '#6b5a4a', tenu_par: 'ia', etat_major: 'rhaenyra' } } : {}),
+    ...((SANS_DAEMON || (tenu('rhaenyra', 'humain') === 'humain' && tenu('daemon', 'humain') === 'humain' && (avant?.mode || 'ia') === 'ia' && (lire('echelles/ville.json').commandants?.camps || []).includes('noirs'))
+      ? { capitaines: { nom: 'Les capitaines des Noirs', role: "Les commandants de bataille des Noirs, joués par l'IA : chacun ne sait que ce que sa bataille voit", camp: 'noirs', couleur: '#6b5a4a', tenu_par: 'ia', etat_major: 'rhaenyra' } } : {})),
     [SIEGE_VERT]: { nom: 'Ser Otto Hightower', role: 'La Main du roi : le Guet, le Donjon Rouge, toute la défense', camp: 'verts', couleur: '#2f6b45', tenu_par: tenu(SIEGE_VERT, 'ia'), chef: { x: 3450, y: 1230, lieu: 'la tour de la Main, au Donjon Rouge' } },
   },
   ...(compositions ? { composition: { ouverte: false, veille, installee_le: new Date().toISOString(), ...(avant?.composition?.choix?.spectateur ? { spectateur: true } : {}) } } : {}),

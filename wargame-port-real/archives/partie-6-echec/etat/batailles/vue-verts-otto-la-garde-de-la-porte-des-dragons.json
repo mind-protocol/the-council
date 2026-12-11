@@ -1,0 +1,843 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Piquiers, qui commande « La garde de la porte des Dragons » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 68,
+  "bataille": {
+    "id": "otto-la-garde-de-la-porte-des-dragons",
+    "nom": "La garde de la porte des Dragons",
+    "chef": "le capitaine des Piquiers",
+    "avec": "dra-piques",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "dra-piques",
+      "nom": "Piquiers (2)",
+      "type": "piquiers",
+      "joueur": "otto",
+      "effectif": 400,
+      "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
+      "effectif_depart": 400,
+      "secteur": "fosse-dragons",
+      "lieu": "La Fosse aux Dragons — La porte de la Fosse",
+      "posture": "tient",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 11,
+      "point_pose": {
+        "x": 3272,
+        "y": 2150,
+        "secteur": "fosse-dragons"
+      },
+      "x": 3271,
+      "y": 2105
+    },
+    {
+      "id": "dra-archers",
+      "nom": "Archers",
+      "type": "archers",
+      "joueur": "otto",
+      "effectif": 232,
+      "effectif_depart": 300,
+      "secteur": "fosse-dragons",
+      "lieu": "La Fosse aux Dragons — La porte de la Fosse",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 6,
+      "morts": 35,
+      "gene_par_tir_au_tour": 24,
+      "point_pose": {
+        "x": 3250,
+        "y": 2080,
+        "secteur": "fosse-dragons"
+      },
+      "a_tire_au_tour": 26,
+      "a_tire_heures": 1,
+      "remise_au_tour": 29,
+      "x": 3272,
+      "y": 2150
+    },
+    {
+      "id": "dra-scorpions",
+      "nom": "Batterie de scorpions (4)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 4,
+      "x": 1250,
+      "y": 1950,
+      "secteur": "porte-dieux",
+      "lieu": "La porte des Dieux — 90 m au nord-est de : Le carrefour des Harnais",
+      "posture": "en batterie",
+      "a_bord_de": null,
+      "effectif": 16,
+      "effectif_depart": 16,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "dra-macons",
+      "nom": "Maçons et charpentiers (3)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 150,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "secteur": "fosse-dragons",
+      "posture": "en reconnaissance",
+      "a_bord_de": null,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 14,
+      "x": 3303,
+      "y": 2062,
+      "point_pose": {
+        "x": 3303,
+        "y": 2062,
+        "secteur": "fosse-dragons"
+      },
+      "lieu": "La Fosse aux Dragons — 60 m au sud-est de : La Fosse aux Dragons"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "au contact : Piquiers (2)",
+      "age": "1 jour",
+      "age_heures": 46,
+      "vu_au_tour": 45,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Piquiers (2)",
+      "age": "4 jours",
+      "age_heures": 90,
+      "vu_au_tour": 23,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fumee-des-mers",
+      "pion": "fumee-des-mers",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Fumée-des-Mers",
+      "estimation": "Dragon monté — Le port et ses hangars — en vol",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3581,
+      "y": 345,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-septons-nord",
+      "pion": "septons-nord",
+      "pion_type": "septons",
+      "genre": "troupe",
+      "titre": "Septons et prêcheurs",
+      "estimation": "Septons et prêcheurs : n'est plus là où on l'avait vu (Le faubourg royal) — parti on ne sait où",
+      "source": "lieu revu vide par Piquiers (2) au tour 9",
+      "age": "5 jours",
+      "age_heures": 120,
+      "vu_au_tour": 8,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 9
+    },
+    {
+      "id": "obs-septons-couchant",
+      "pion": "septons-couchant",
+      "pion_type": "septons",
+      "genre": "troupe",
+      "titre": "Septons et prêcheurs",
+      "estimation": "Septons et prêcheurs : n'est plus là où on l'avait vu (Le faubourg de la Rose) — parti on ne sait où",
+      "source": "lieu revu vide par Batterie de scorpions (4) au tour 42",
+      "age": "2 jours",
+      "age_heures": 54,
+      "vu_au_tour": 41,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 42
+    },
+    {
+      "id": "obs-fl-amirale",
+      "pion": "fl-amirale",
+      "pion_type": "nef-amirale",
+      "genre": "navires",
+      "titre": "Nef amirale",
+      "estimation": "Nef amirale — 1 nefs — Le port et ses hangars",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-galeres",
+      "pion": "fl-galeres",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre — 8 nefs — Le port et ses hangars",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-cogues",
+      "pion": "fl-cogues",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport — 6 nefs — Le port et ses hangars",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-scorpions",
+      "pion": "fl-scorpions",
+      "pion_type": "nefs-a-scorpions",
+      "genre": "navires",
+      "titre": "Nefs à scorpions",
+      "estimation": "Nefs à scorpions — 2 nefs — Le port et ses hangars",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3589,
+      "y": 272,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-chalands",
+      "pion": "fl-chalands",
+      "pion_type": "chalands",
+      "genre": "navires",
+      "titre": "Chalands de débarquement",
+      "estimation": "Chalands de débarquement — 10 nefs — Le port et ses hangars",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-n-hda",
+      "pion": "n-hda",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (4)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Piquiers (2)",
+      "age": "1 jour",
+      "age_heures": 46,
+      "vu_au_tour": 45,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n-piques",
+      "pion": "n-piques",
+      "pion_type": "piquiers",
+      "genre": "troupe",
+      "titre": "Piquiers",
+      "estimation": "Piquiers : n'est plus là où on l'avait vu (La porte des Dragons) — parti on ne sait où",
+      "source": "lieu revu vide par Piquiers (2) au tour 43",
+      "age": "2 jours",
+      "age_heures": 52,
+      "vu_au_tour": 42,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 43
+    },
+    {
+      "id": "obs-n-archers",
+      "pion": "n-archers",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers : n'est plus là où on l'avait vu (Le faubourg royal) — parti on ne sait où",
+      "source": "lieu revu vide par Piquiers (2) au tour 43",
+      "age": "2 jours",
+      "age_heures": 52,
+      "vu_au_tour": 42,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 43
+    },
+    {
+      "id": "obs-n-levees",
+      "pion": "n-levees",
+      "pion_type": "levees",
+      "genre": "troupe",
+      "titre": "Levées",
+      "estimation": "Levées : n'est plus là où on l'avait vu (Le faubourg royal) — parti on ne sait où",
+      "source": "lieu revu vide par Piquiers (2) au tour 3",
+      "age": "6 jours",
+      "age_heures": 132,
+      "vu_au_tour": 2,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 3
+    },
+    {
+      "id": "obs-n-sapeurs",
+      "pion": "n-sapeurs",
+      "pion_type": "sapeurs",
+      "genre": "troupe",
+      "titre": "Sapeurs",
+      "estimation": "Sapeurs : perdu de vue",
+      "source": "vu par : Piquiers (2)",
+      "age": "1 jour",
+      "age_heures": 46,
+      "vu_au_tour": 45,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n-train",
+      "pion": "n-train",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages",
+      "estimation": "Train de bagages : perdu de vue",
+      "source": "vu par : Piquiers (2)",
+      "age": "1 jour",
+      "age_heures": 46,
+      "vu_au_tour": 45,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n-chevaliers",
+      "pion": "n-chevaliers",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances",
+      "estimation": "Chevaliers et lances : perdu de vue",
+      "source": "vu par : Piquiers (2)",
+      "age": "5 jours",
+      "age_heures": 114,
+      "vu_au_tour": 11,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-o-chevaliers-1",
+      "pion": "o-chevaliers-1",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances",
+      "estimation": "Chevaliers et lances : n'est plus là où on l'avait vu (Le faubourg de la Rose) — parti on ne sait où",
+      "source": "lieu revu vide par Batterie de scorpions (4) au tour 68",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 67,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 68
+    },
+    {
+      "id": "obs-o-mercenaires",
+      "pion": "o-mercenaires",
+      "pion_type": "mercenaires",
+      "genre": "troupe",
+      "titre": "Mercenaires",
+      "estimation": "Mercenaires : n'est plus là où on l'avait vu (Le faubourg de la Rose) — parti on ne sait où",
+      "source": "lieu revu vide par Batterie de scorpions (4) au tour 56",
+      "age": "1 jour",
+      "age_heures": 26,
+      "vu_au_tour": 55,
+      "certitude": "rumeur",
+      "vu_en_marche": true,
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 56
+    }
+  ],
+  "portes": [
+    {
+      "porte": "La porte des Dragons",
+      "quartier": "La porte des Dragons",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 45,
+      "source": "vu par : Piquiers (2)",
+      "age": "1 jour"
+    },
+    {
+      "porte": "La porte des Dieux",
+      "quartier": "La porte des Dieux",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 68,
+      "source": "vu par : Batterie de scorpions (4)",
+      "age": "à l'instant"
+    },
+    {
+      "porte": "La porte de la Fosse",
+      "quartier": "La Fosse aux Dragons",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 68,
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 55,
+      "parti_au_tour": 55,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Le grain n'a toujours pas atteint le quartier des Dragons, où la colère demeure à six et le feu persiste. Priorité au secours de ce quartier, avant de recommencer à Rhaenys. Débloquez le passage des maçons par une ouverture contrôlée de la porte de la Fosse si ses abords sont libres, puis faites-les marcher réellement dans le quartier des Dragons, côté ville. Leur mission est d'y éteindre les foyers accessibles et distribuer le grain royal aux habitants ; pas de distribution comptée depuis l'intérieur de la Fosse. Première heure : sortie et approche ; seconde : secours sur place si le quartier est sûr. — LIMITE : La porte de la Fosse reste défendue par vos piquiers et archers, sans fractionner leurs corps ; elle se referme après les porteurs. N'ouvrez pas la porte extérieure de la ville. Pas d'attaque de la foule, pas d'incendie volontaire, pas de marche dans les flammes ou au contact de soldats ennemis. Budget maximal : 600 rations pour cette mission, sans réquisition. — DEVANT L'IMPRÉVU : Si les maçons sont déjà sortis, ne les rappelez pas pour répéter la sortie : achevez le secours. Si un ennemi empêche l'ouverture ou si la foule menace les porteurs, gardez la Fosse et repliez les maçons à couvert sans combattre la foule. Si le feu interdit la distribution, secourez d'abord les habitants et combattez le feu depuis une zone sûre ; si tout accès est impossible, rapportez le point exact plutôt que répéter une distribution à la Fosse. — COMPTE RENDU ATTENDU : Fin de chaque heure : porte franchie ou non, position exacte des maçons et quartier réellement secouru, rations données, feu et humeur observés, ennemis rencontrés. Distinguez une intention de livraison d'une livraison accomplie.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "dra-piques",
+          "nom": "Piquiers (2)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3272,
+            "y": 2150,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "fosse-dragons",
+              "nom": "La Fosse aux Dragons"
+            },
+            "repere": {
+              "nom": "La porte de la Fosse",
+              "distance_m": 35,
+              "distance_texte": "40 m",
+              "direction": null
+            },
+            "texte": "La Fosse aux Dragons — La porte de la Fosse"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3144,
+          "y": 3012,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Le grain n'a toujours pas atteint le quartier des Dragons, où la colère demeure à six et le feu persiste. Priorité au secours de ce quartier, avant de recommencer à Rhaenys. Débloquez le passage des maçons par une ouverture contrôlée de la porte de la Fosse si ses abords sont libres, puis faites-les marcher réellement dans le quartier des Dragons, côté ville. Leur mission est d'y éteindre les foyers accessibles et distribuer le grain royal aux habitants ; pas de distribution comptée depuis l'intérieur de la Fosse. Première heure : sortie et approche ; seconde : secours sur place si le quartier est sûr.",
+        "condition": "Si les maçons sont déjà sortis, ne les rappelez pas pour répéter la sortie : achevez le secours. Si un ennemi empêche l'ouverture ou si la foule menace les porteurs, gardez la Fosse et repliez les maçons à couvert sans combattre la foule. Si le feu interdit la distribution, secourez d'abord les habitants et combattez le feu depuis une zone sûre ; si tout accès est impossible, rapportez le point exact plutôt que répéter une distribution à la Fosse.",
+        "suite": null,
+        "arret": "La porte de la Fosse reste défendue par vos piquiers et archers, sans fractionner leurs corps ; elle se referme après les porteurs. N'ouvrez pas la porte extérieure de la ville. Pas d'attaque de la foule, pas d'incendie volontaire, pas de marche dans les flammes ou au contact de soldats ennemis. Budget maximal : 600 rations pour cette mission, sans réquisition.",
+        "roles": "",
+        "message": {
+          "mission": "Le grain n'a toujours pas atteint le quartier des Dragons, où la colère demeure à six et le feu persiste. Priorité au secours de ce quartier, avant de recommencer à Rhaenys. Débloquez le passage des maçons par une ouverture contrôlée de la porte de la Fosse si ses abords sont libres, puis faites-les marcher réellement dans le quartier des Dragons, côté ville. Leur mission est d'y éteindre les foyers accessibles et distribuer le grain royal aux habitants ; pas de distribution comptée depuis l'intérieur de la Fosse. Première heure : sortie et approche ; seconde : secours sur place si le quartier est sûr.",
+          "limite": "La porte de la Fosse reste défendue par vos piquiers et archers, sans fractionner leurs corps ; elle se referme après les porteurs. N'ouvrez pas la porte extérieure de la ville. Pas d'attaque de la foule, pas d'incendie volontaire, pas de marche dans les flammes ou au contact de soldats ennemis. Budget maximal : 600 rations pour cette mission, sans réquisition.",
+          "imprevu": "Si les maçons sont déjà sortis, ne les rappelez pas pour répéter la sortie : achevez le secours. Si un ennemi empêche l'ouverture ou si la foule menace les porteurs, gardez la Fosse et repliez les maçons à couvert sans combattre la foule. Si le feu interdit la distribution, secourez d'abord les habitants et combattez le feu depuis une zone sûre ; si tout accès est impossible, rapportez le point exact plutôt que répéter une distribution à la Fosse.",
+          "compte_rendu": "Fin de chaque heure : porte franchie ou non, position exacte des maçons et quartier réellement secouru, rations données, feu et humeur observés, ennemis rencontrés. Distinguez une intention de livraison d'une livraison accomplie."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-porte-des-dragons",
+          "nom": "La garde de la porte des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "dra-piques",
+              "nom": "Piquiers (2)"
+            },
+            {
+              "id": "dra-archers",
+              "nom": "Archers"
+            },
+            {
+              "id": "dra-macons",
+              "nom": "Maçons et charpentiers (3)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "dra-scorpions",
+              "nom": "Batterie de scorpions (4)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 54,
+          "ou": "Le Donjon Rouge",
+          "hommes": 930,
+          "mission": "Préparez dès maintenant l'accueil du train ami dans Les cours et le ravitaillement de la Courtine sud, où la batterie de la Gadoue n'a qu'un trait. Autorisez son passage contrôlé par la Voûte de la barbacane, la Herse e…",
+          "mission_au_tour": 54
+        },
+        {
+          "bataille": "La garde de la porte de Fer",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 54,
+          "ou": "La porte de Fer",
+          "hommes": 1070,
+          "mission": "L'assaut de cette nuit a été repoussé sous le Donjon Rouge. Ce qui décide maintenant, c'est le peuple : la ville gronde contre nous, et chaque point de colère compte. Ces deux heures, vos maçons, escortés d'une compagni…",
+          "mission_au_tour": 51
+        },
+        {
+          "bataille": "La garde de la Gadoue murée",
+          "chef": "le capitaine des Arbalétriers",
+          "su_au_tour": 54,
+          "ou": "Le Crochet",
+          "hommes": 150,
+          "mission": "Vos arbalétriers sont signalés ralliés mais ébranlés : rassemblez-les au Crochet et remettez-les en ordre à couvert, sans les lancer à l'attaque. La priorité est désormais de refaire les traits de votre batterie à la Co…",
+          "mission_au_tour": 54
+        },
+        {
+          "bataille": "La réserve de la rue de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 54,
+          "ou": "Le Crochet",
+          "hommes": 860,
+          "mission": "Le train et son escorte sont maintenant au Crochet, mais l'entrée a buté sur la Poterne barrée. Changez l'axe : dès réception, gagnez Devant la barbacane par la rue de Fer et les voies amies au nord du château, sans rev…",
+          "mission_au_tour": 55
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 56,
+      "parti_au_tour": 56,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La foule interdit maintenant la sortie : suspendez la marche forcée vers le quartier des Dragons et tentez d'abord de dégager pacifiquement les abords de la Fosse. Depuis le rempart, proposez du pain et de l'eau aux familles, au nom du roi, sans demander d'allégeance. Autorisez de nouveau les paniers descendus depuis une position protégée : secours réel aux personnes présentes, sans prétendre avoir livré le quartier lointain. Demandez à la foule de laisser un passage libre aux secours. Consacrez ces deux heures à cette tentative, avec au plus 600 rations non encore dépensées sur le budget précédent. — LIMITE : La porte reste fermée tant que la foule la presse. Ni tir sur la foule, ni dragon, ni charge pour ouvrir la route. Les piquiers et les archers restent à leurs postes ; les maçons ne sortent pas au milieu d'une foule hostile. Aucun inconnu n'entre dans la Fosse. — DEVANT L'IMPRÉVU : Si les paniers sont reçus, poursuivez sans ouvrir prématurément. Si la foule recule et laisse réellement un passage sûr, vous pouvez reprendre la sortie contrôlée des secours déjà prévue, en refermant derrière eux. Si elle attaque ou refuse, protégez les hommes, cessez les gestes qui les exposent et gardez la porte pendant la seconde heure ; ne dépensez pas tout le grain à vide. — COMPTE RENDU ATTENDU : Fin de chaque heure : foule précisément localisée, pain effectivement reçu, quantité dépensée, passage libre ou non. N'attribuez aucun apaisement au quartier des Dragons sans observation ; dites quel lieu et quelles personnes ont réellement été secourus.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "dra-piques",
+          "nom": "Piquiers (2)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3272,
+            "y": 2150,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "fosse-dragons",
+              "nom": "La Fosse aux Dragons"
+            },
+            "repere": {
+              "nom": "La porte de la Fosse",
+              "distance_m": 35,
+              "distance_texte": "40 m",
+              "direction": null
+            },
+            "texte": "La Fosse aux Dragons — La porte de la Fosse"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La foule interdit maintenant la sortie : suspendez la marche forcée vers le quartier des Dragons et tentez d'abord de dégager pacifiquement les abords de la Fosse. Depuis le rempart, proposez du pain et de l'eau aux familles, au nom du roi, sans demander d'allégeance. Autorisez de nouveau les paniers descendus depuis une position protégée : secours réel aux personnes présentes, sans prétendre avoir livré le quartier lointain. Demandez à la foule de laisser un passage libre aux secours. Consacrez ces deux heures à cette tentative, avec au plus 600 rations non encore dépensées sur le budget précédent.",
+        "condition": "Si les paniers sont reçus, poursuivez sans ouvrir prématurément. Si la foule recule et laisse réellement un passage sûr, vous pouvez reprendre la sortie contrôlée des secours déjà prévue, en refermant derrière eux. Si elle attaque ou refuse, protégez les hommes, cessez les gestes qui les exposent et gardez la porte pendant la seconde heure ; ne dépensez pas tout le grain à vide.",
+        "suite": null,
+        "arret": "La porte reste fermée tant que la foule la presse. Ni tir sur la foule, ni dragon, ni charge pour ouvrir la route. Les piquiers et les archers restent à leurs postes ; les maçons ne sortent pas au milieu d'une foule hostile. Aucun inconnu n'entre dans la Fosse.",
+        "roles": "",
+        "message": {
+          "mission": "La foule interdit maintenant la sortie : suspendez la marche forcée vers le quartier des Dragons et tentez d'abord de dégager pacifiquement les abords de la Fosse. Depuis le rempart, proposez du pain et de l'eau aux familles, au nom du roi, sans demander d'allégeance. Autorisez de nouveau les paniers descendus depuis une position protégée : secours réel aux personnes présentes, sans prétendre avoir livré le quartier lointain. Demandez à la foule de laisser un passage libre aux secours. Consacrez ces deux heures à cette tentative, avec au plus 600 rations non encore dépensées sur le budget précédent.",
+          "limite": "La porte reste fermée tant que la foule la presse. Ni tir sur la foule, ni dragon, ni charge pour ouvrir la route. Les piquiers et les archers restent à leurs postes ; les maçons ne sortent pas au milieu d'une foule hostile. Aucun inconnu n'entre dans la Fosse.",
+          "imprevu": "Si les paniers sont reçus, poursuivez sans ouvrir prématurément. Si la foule recule et laisse réellement un passage sûr, vous pouvez reprendre la sortie contrôlée des secours déjà prévue, en refermant derrière eux. Si elle attaque ou refuse, protégez les hommes, cessez les gestes qui les exposent et gardez la porte pendant la seconde heure ; ne dépensez pas tout le grain à vide.",
+          "compte_rendu": "Fin de chaque heure : foule précisément localisée, pain effectivement reçu, quantité dépensée, passage libre ou non. N'attribuez aucun apaisement au quartier des Dragons sans observation ; dites quel lieu et quelles personnes ont réellement été secourus."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-porte-des-dragons",
+          "nom": "La garde de la porte des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "dra-piques",
+              "nom": "Piquiers (2)"
+            },
+            {
+              "id": "dra-archers",
+              "nom": "Archers"
+            },
+            {
+              "id": "dra-macons",
+              "nom": "Maçons et charpentiers (3)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "dra-scorpions",
+              "nom": "Batterie de scorpions (4)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 55,
+          "ou": "Le Donjon Rouge",
+          "hommes": 930,
+          "mission": "Le train est enfin dans Les cours, accès refermés. Achevez le ravitaillement de la Courtine sud pendant la première heure calme, sans dégarnir ses postes ni interrompre la surveillance des dessous. Fait nouveau : quatre…",
+          "mission_au_tour": 56
+        },
+        {
+          "bataille": "La garde de la porte de Fer",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 55,
+          "ou": "La porte de Fer",
+          "hommes": 1070,
+          "mission": "L'assaut de cette nuit a été repoussé sous le Donjon Rouge. Ce qui décide maintenant, c'est le peuple : la ville gronde contre nous, et chaque point de colère compte. Ces deux heures, vos maçons, escortés d'une compagni…",
+          "mission_au_tour": 51
+        },
+        {
+          "bataille": "La garde de la Gadoue murée",
+          "chef": "le capitaine des Arbalétriers",
+          "su_au_tour": 55,
+          "ou": "Le Crochet",
+          "hommes": 150,
+          "mission": "Vos arbalétriers sont signalés ralliés mais ébranlés : rassemblez-les au Crochet et remettez-les en ordre à couvert, sans les lancer à l'attaque. La priorité est désormais de refaire les traits de votre batterie à la Co…",
+          "mission_au_tour": 54
+        },
+        {
+          "bataille": "La réserve de la rue de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 55,
+          "ou": "Le Crochet",
+          "hommes": 860,
+          "mission": "Notre train est entré dans Les cours : il y reste pour le ravitaillement, protégé. Fait nouveau : un train ennemi d'environ cinquante hommes a été signalé au tour 55 aux casernes, en (2939,1372), en marche. Tentez un co…",
+          "mission_au_tour": 56
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 58,
+      "parti_au_tour": 58,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La Fosse est désormais à quatre de colère contre les Noirs, mais le secours n'a pas apaisé le quartier des Dragons. Les maçons venus de Fer ont aussi rebroussé chemin devant une foule hostile à Rhaenys. Cessez les distributions répétées dans la Fosse et toute dépense au-delà du budget de 600 rations déjà accordé. Votre priorité devient de préserver la Fosse et de reconnaître depuis ses abris la foule et le feu : distinguez leur quartier réel et les accès encore praticables. Gardez la porte et préparez eau et moyens d'extinction contre une propagation à votre enceinte. — LIMITE : Pas de sortie dans la foule, pas de tirs contre des habitants, aucun dragon déchaîné. Ne prenez pas la colère contre les Noirs dans la Fosse pour la preuve que Rhaenys est dégagée. Les piquiers et les archers restent aux défenses. Aucune nouvelle ration autorisée par cette lettre. — DEVANT L'IMPRÉVU : Si les paniers ont déjà été reçus, comptez-les et arrêtez la distribution, sans retirer le secours donné. Si le feu gagne votre enceinte, éteignez depuis les zones protégées et mettez les hommes à l'abri sans livrer la porte. Si la foule se retire réellement, observez le passage ouvert mais n'y envoyez pas les maçons avant d'avoir vérifié l'absence de soldats et de flammes, pendant les deux heures. — COMPTE RENDU ATTENDU : Localisez foule et foyers avec repères visibles, en distinguant Fosse, Rhaenys et Dragons. Donnez le total des rations dépensées depuis T56, ce qui a été reçu, le sort des paniers et la sécurité de chaque accès. Pas de nouveau succès déduit du seul ordre.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "dra-piques",
+          "nom": "Piquiers (2)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3272,
+            "y": 2150,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "fosse-dragons",
+              "nom": "La Fosse aux Dragons"
+            },
+            "repere": {
+              "nom": "La porte de la Fosse",
+              "distance_m": 35,
+              "distance_texte": "40 m",
+              "direction": null
+            },
+            "texte": "La Fosse aux Dragons — La porte de la Fosse"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La Fosse est désormais à quatre de colère contre les Noirs, mais le secours n'a pas apaisé le quartier des Dragons. Les maçons venus de Fer ont aussi rebroussé chemin devant une foule hostile à Rhaenys. Cessez les distributions répétées dans la Fosse et toute dépense au-delà du budget de 600 rations déjà accordé. Votre priorité devient de préserver la Fosse et de reconnaître depuis ses abris la foule et le feu : distinguez leur quartier réel et les accès encore praticables. Gardez la porte et préparez eau et moyens d'extinction contre une propagation à votre enceinte.",
+        "condition": "Si les paniers ont déjà été reçus, comptez-les et arrêtez la distribution, sans retirer le secours donné. Si le feu gagne votre enceinte, éteignez depuis les zones protégées et mettez les hommes à l'abri sans livrer la porte. Si la foule se retire réellement, observez le passage ouvert mais n'y envoyez pas les maçons avant d'avoir vérifié l'absence de soldats et de flammes, pendant les deux heures.",
+        "suite": null,
+        "arret": "Pas de sortie dans la foule, pas de tirs contre des habitants, aucun dragon déchaîné. Ne prenez pas la colère contre les Noirs dans la Fosse pour la preuve que Rhaenys est dégagée. Les piquiers et les archers restent aux défenses. Aucune nouvelle ration autorisée par cette lettre.",
+        "roles": "",
+        "message": {
+          "mission": "La Fosse est désormais à quatre de colère contre les Noirs, mais le secours n'a pas apaisé le quartier des Dragons. Les maçons venus de Fer ont aussi rebroussé chemin devant une foule hostile à Rhaenys. Cessez les distributions répétées dans la Fosse et toute dépense au-delà du budget de 600 rations déjà accordé. Votre priorité devient de préserver la Fosse et de reconnaître depuis ses abris la foule et le feu : distinguez leur quartier réel et les accès encore praticables. Gardez la porte et préparez eau et moyens d'extinction contre une propagation à votre enceinte.",
+          "limite": "Pas de sortie dans la foule, pas de tirs contre des habitants, aucun dragon déchaîné. Ne prenez pas la colère contre les Noirs dans la Fosse pour la preuve que Rhaenys est dégagée. Les piquiers et les archers restent aux défenses. Aucune nouvelle ration autorisée par cette lettre.",
+          "imprevu": "Si les paniers ont déjà été reçus, comptez-les et arrêtez la distribution, sans retirer le secours donné. Si le feu gagne votre enceinte, éteignez depuis les zones protégées et mettez les hommes à l'abri sans livrer la porte. Si la foule se retire réellement, observez le passage ouvert mais n'y envoyez pas les maçons avant d'avoir vérifié l'absence de soldats et de flammes, pendant les deux heures.",
+          "compte_rendu": "Localisez foule et foyers avec repères visibles, en distinguant Fosse, Rhaenys et Dragons. Donnez le total des rations dépensées depuis T56, ce qui a été reçu, le sort des paniers et la sécurité de chaque accès. Pas de nouveau succès déduit du seul ordre."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-porte-des-dragons",
+          "nom": "La garde de la porte des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "dra-piques",
+              "nom": "Piquiers (2)"
+            },
+            {
+              "id": "dra-archers",
+              "nom": "Archers"
+            },
+            {
+              "id": "dra-macons",
+              "nom": "Maçons et charpentiers (3)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "dra-scorpions",
+              "nom": "Batterie de scorpions (4)"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 57,
+          "ou": "Le Donjon Rouge",
+          "hommes": 940,
+          "mission": "Le train est enfin dans Les cours, accès refermés. Achevez le ravitaillement de la Courtine sud pendant la première heure calme, sans dégarnir ses postes ni interrompre la surveillance des dessous. Fait nouveau : quatre…",
+          "mission_au_tour": 56
+        },
+        {
+          "bataille": "La garde de la porte de Fer",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 57,
+          "ou": "La porte de Fer",
+          "hommes": 1070,
+          "mission": "La barricade des Courtines préparée, affectez votre capacité de secours disponible à la colline de Rhaenys, où la colère reste à deux contre nous. La sortie des secours de la Fosse est bloquée par une foule : approchez …",
+          "mission_au_tour": 57
+        },
+        {
+          "bataille": "La garde de la Gadoue murée",
+          "chef": "le capitaine des Arbalétriers",
+          "su_au_tour": 57,
+          "ou": "Le Crochet",
+          "hommes": 150,
+          "mission": "Vos arbalétriers sont signalés ralliés mais ébranlés : rassemblez-les au Crochet et remettez-les en ordre à couvert, sans les lancer à l'attaque. La priorité est désormais de refaire les traits de votre batterie à la Co…",
+          "mission_au_tour": 54
+        },
+        {
+          "bataille": "La réserve de la rue de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 57,
+          "ou": "Le Crochet",
+          "hommes": 860,
+          "mission": "La garde n'a pas pu sortir des cours en sécurité et le train ennemi n'est plus confirmé depuis plusieurs heures. Annulez ce coup devenu incertain. Préparez maintenant la défense nocturne du Mur du nord : votre garde dis…",
+          "mission_au_tour": 58
+        }
+      ]
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 68
+  }
+}

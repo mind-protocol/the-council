@@ -1,18 +1,11 @@
-# Récit du tour 03 — deuxième jour, première heure (arbitre seul)
+# Tour 03 — récit de l'arbitre
 
-**La Gadoue.** La bataille du port marche du quai d'amont à la porte murée de la Gadoue, à peu près une demi-heure de route.
-- Les Arbalétriers (3) du rempart tirent sur les Hommes d'armes (1), qui sont sous leurs mantelets : 4 hommes touchés, dont 2 morts. Il en reste 396.
-- Les Arbalétriers noirs tirent sur le parapet : 12 hommes touchés, dont 6 morts. Il reste 188 arbalétriers verts.
-- Les Marins armés (1) tirent aussi : sans effet.
-- Le bélier frappe la porte, qui est murée (1d3) : −2 points. Il lui en reste 9.
-- Pas d'escalade : la lettre de la reine n'arrive qu'au tour 4.
+À l'aube, les galères noires reconnaissent le quai d'aval depuis l'eau libre ; la première escadre de nefs se place en couverture, sans ouvrir le feu. Elles ne rencontrent aucun navire ennemi.
 
-**Le ciel.** Syrax vole haut de la plaine du couchant au quai d'amont et s'y pose, la reine avec elle. Aucune batterie n'est à portée. Caraxès n'a pas bougé : son ordre n'arrive qu'au tour 4.
+La colonne du nord — Hommes d'armes (5) et (6), Archers (2), Sapeurs (2) — atteint le faubourg royal en début d'heure et demeure devant la porte des Dragons, sans assaut. Le train reste en arrière. À l'intérieur, les maçons verts achèvent la barricade du carrefour du Dragon-Tombé. Les autres gardes tiennent leurs positions.
 
-**La porte des Dragons.** L'horloge a réglé la sape des Sapeurs (2) : arrêtée par le tir du rempart, faute de mantelets, 0 heure sur 3. Les Levées se rangent devant la Vieille Porte.
+Le quai d'amont reste menacé par la batterie et les tireurs de la Gadoue. Les cogues de Barbacane ne viennent pas décharger sous ce feu possible : les hommes d'armes (2) et (3), les sapeurs (1) et le train restent à bord. Les marins et coupe-jarrets restent eux aussi embarqués dans l'escadre partie couvrir le quai d'aval. La réserve demeure embarquée à l'embouchure, conformément à son ordre.
 
-**Les barricades.** Les maçons en ont monté trois : au Dragon-Tombé, à la fourche des Courtines derrière la porte de Fer, et derrière la Voûte de la barbacane.
+Caraxès demeure posé : la passe unique contre la batterie de la Gadoue attend une confirmation de disponibilité et un déclenchement coordonné, qui ne sont pas venus. Aucun tir, combat ni action de dragon n'a lieu pendant les douze heures.
 
-**Le château.** Les postes sont tenus : courtine sud, tour du sud-est, poterne, mur du boyau. Orwyle envoie un second corbeau. Aemond est introuvable aujourd'hui.
-
-**Le peuple.** Les Noirs gagnent la faveur des habitants au faubourg royal et au faubourg de la Rose.
+À la Vieille Porte, la proclamation des septons verts réussit ; la colère locale se tourne légèrement contre les Noirs. Le tour finit à la treizième heure du deuxième jour.

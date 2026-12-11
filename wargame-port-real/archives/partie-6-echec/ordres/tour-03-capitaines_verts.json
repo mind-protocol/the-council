@@ -1,0 +1,830 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 3,
+  "phase": "assaut",
+  "moment": "Deuxième jour, l'aube — première heure du jour — une heure",
+  "joueur": "capitaines_verts",
+  "joueur_nom": "Les capitaines des Verts",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-08T22:36:06.732Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "gad-arbaletriers",
+        "nom": "Arbalétriers (3)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3200,
+          "y": 600,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La place des Entrepôts",
+            "id": "place-entrepots",
+            "distance_m": 162,
+            "distance_texte": "150 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "La porte de la Gadoue — 150 m au sud-ouest de : La place des Entrepôts"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3330,
+        "y": 625,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 56,
+          "distance_texte": "60 m",
+          "direction": "à l'ouest"
+        },
+        "texte": "La porte de la Gadoue — 60 m à l'ouest de : La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto : tenir le mur de la Gadoue sur le rempart même, au plus près de la porte murée. Les sapeurs prennent nos carreaux à chaque heure : chaque heure de sape qu'on leur coûte compte.",
+      "condition": "",
+      "suite": null,
+      "arret": "Aucune sortie : la porte reste murée. Ne pas quitter le mur pour la rue. Seul cas : si les arbalétriers sont au corps à corps sur le parapet et vont être détruits, reculer le long du mur vers l'ouest, sans descendre.",
+      "roles": "Arbalétriers : sur le mur, à cinquante pas à l'ouest de la porte murée, à portée de son pied. Priorité de tir : les sapeurs, puis qui porte échelles ou mantelets, puis la garde jurée cuirassée. Ne pas tirer hors de portée : ils ne tirent qu'un tour sur deux. Scorpions : quitter le marché aux chevaux et remonter par l'intérieur de la ville sur la tour de la porte de la Gadoue, à côté des arbalétrie",
+      "bataille": {
+        "id": "otto-la-garde-de-la-gadoue-muree",
+        "nom": "La garde de la Gadoue murée",
+        "chef": "le capitaine des Arbalétriers",
+        "membres": [
+          {
+            "id": "gad-arbaletriers",
+            "nom": "Arbalétriers (3)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "gad-scorpions",
+            "nom": "Batterie de scorpions (5)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null,
+      "parvient_min": 25
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "fer-piques",
+        "nom": "Piquiers (1)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4450,
+          "y": 1992,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "La porte de Fer",
+            "distance_m": 10,
+            "distance_texte": "10 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — La porte de Fer"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4440,
+        "y": 1992,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La porte de Fer",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La porte de Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de mon père la Main reçu au tour 1. Nous tenons la porte de Fer et le mur qui la flanque, sur le rempart même. La flotte ennemie est maintenant à quai au port, au nord : nous guettons tout ce qui en descend vers le levant, par la rive comme par les rues.",
+      "condition": "Si des chalands débarquent ou si une colonne ennemie arrive du port vers nous : les manteaux d'or tirent sur les hommes avant qu'ils se forment, les piquiers restent à la porte. Si un dragon frappe : tous à couvert derrière le parapet, sans quitter le mur. Si l'on vient parler d'ouvrir la porte contre de l'or : on saisit l'homme et on l'envoie à ser Otto.",
+      "suite": null,
+      "arret": "La porte ne s'ouvre à personne, pas même aux nôtres, sans ordre de la main de ser Otto. Aucune sortie.",
+      "roles": "Piquiers (1) : à la porte de Fer et à la herse ; eux seuls gardent la porte close. Manteaux d'or (1) : sur le mur qui flanque la porte au sud. Ils guettent la rive et les rues qui montent du port, et tirent sur toute troupe ennemie qui approche du mur ou de la porte. Maçons (2) : barricade derrière la porte, sur ordre séparé.",
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-de-fer",
+        "nom": "La garde de la porte de Fer",
+        "chef": "le capitaine des Piquiers",
+        "membres": [
+          {
+            "id": "fer-piques",
+            "nom": "Piquiers (1)"
+          },
+          {
+            "id": "fer-manteaux",
+            "nom": "Manteaux d'or (Guet) (1)"
+          },
+          {
+            "id": "fer-macons",
+            "nom": "Maçons et charpentiers (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "fer-arbaletriers",
+            "nom": "Arbalétriers (2)"
+          },
+          {
+            "id": "fer-scorpions",
+            "nom": "Batterie de scorpions (3)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "fer-macons",
+        "nom": "Maçons et charpentiers (2)",
+        "type": "macons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4250,
+          "y": 1989,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-fer",
+            "nom": "La porte de Fer"
+          },
+          "repere": {
+            "nom": "Le carrefour des Dix-Tavernes",
+            "id": "carrefour-dix-tavernes",
+            "distance_m": 31,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "La porte de Fer — Le carrefour des Dix-Tavernes"
+        }
+      },
+      "verbe": {
+        "id": "barricader",
+        "libelle": "Barricader une rue",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4348,
+        "y": 1982,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-fer",
+          "nom": "La porte de Fer"
+        },
+        "repere": {
+          "nom": "La fourche des Courtines",
+          "id": "fourche-courtines",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de Fer — La fourche des Courtines"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de mon père la Main : les maçons dressent une barricade en travers de la rue, derrière la porte de Fer, à la fourche des Courtines. Si la porte cède, cette barricade est notre seconde ligne.",
+      "condition": "La barricade dressée, ils restent derrière elle, prêts à aller rendre ses points à la porte si elle est battue. Si un dragon frappe, ils s'abritent derrière la barricade.",
+      "suite": null,
+      "arret": "Ils ne sortent pas de la ville et n'ouvrent pas la porte.",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "fer-arbaletriers",
+        "nom": "Arbalétriers (2)",
+        "type": "arbaletriers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 1100,
+          "y": 1420,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-lion",
+            "nom": "La porte du Lion"
+          },
+          "repere": {
+            "nom": "La porte du Lion",
+            "distance_m": 21,
+            "distance_texte": "20 m",
+            "direction": null
+          },
+          "texte": "La porte du Lion — La porte du Lion"
+        }
+      },
+      "verbe": {
+        "id": "couvrir",
+        "libelle": "Couvrir par le tir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 1086,
+        "y": 1404,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-lion",
+          "nom": "La porte du Lion"
+        },
+        "repere": {
+          "nom": "La porte du Lion",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte du Lion — La porte du Lion"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de mon père la Main : les Arbalétriers restent sur le rempart de la porte du Lion et couvrent la porte. Deux corps de chevaliers ennemis sont à notre vue, l'un d'environ deux cents hommes au faubourg du Lion, l'autre d'environ deux cent cinquante au faubourg de la Rose. Dès que l'un d'eux s'avance à portée de la porte ou du mur, ils tirent sur lui, cavaliers cuirassés d'abord : leurs carreaux percent l'armure.",
+      "condition": "On tire seulement sur un ennemi qui approche à portée, pour ménager les douze traits. On tire, puis on recharge. Si le dragon Syrax prend son vol et vient sur nous, on se couvre derrière le parapet sans quitter le mur, et on laisse les scorpions tirer sur lui.",
+      "suite": null,
+      "arret": "On ne descend pas du mur. Aucune sortie. La porte du Lion ne s'ouvre pas sur notre parole.",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "dra-piques",
+        "nom": "Piquiers (2)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3174,
+          "y": 3012,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 30,
+            "distance_texte": "30 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de Ser Otto : tenir la porte des Dragons et le mur qui la flanque, sur le rempart même, contre la colonne massée dans le faubourg royal, à quatre ou cinq cents pas.",
+      "condition": "Si l'ennemi vient avec bélier, échelles ou sapeurs, les piquiers tiennent le mur au-dessus. Si un dragon frappe le rempart, ils vont à couvert dans les tours sans quitter le mur. Si la porte cède, à la seconde heure comprise, ils se replient en ordre derrière la barricade du Dragon-Tombé et la tiennent ; on prévient la réserve de la rue de Fer et Ser Otto.",
+      "suite": {
+        "verbe": "tenir-rempart",
+        "lieu": {
+          "x": 3144,
+          "y": 3012,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons"
+        },
+        "si": ""
+      },
+      "arret": "La porte ne s'ouvre à personne sans ordre de la main de Ser Otto. Aucune sortie.",
+      "roles": "Piquiers : tiennent le rempart et les tours de la porte des Dragons, au-dessus du passage et de part et d'autre. Ils repoussent toute échelle et tiennent la porte. Maçons : voir l'ordre qui leur est propre ; ils descendent du mur pour barricader derrière la porte.",
+      "bataille": {
+        "id": "otto-la-garde-de-la-porte-des-dragons",
+        "nom": "La garde de la porte des Dragons",
+        "chef": "le capitaine des Piquiers",
+        "membres": [
+          {
+            "id": "dra-piques",
+            "nom": "Piquiers (2)"
+          },
+          {
+            "id": "dra-archers",
+            "nom": "Archers"
+          },
+          {
+            "id": "dra-macons",
+            "nom": "Maçons et charpentiers (3)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "dra-scorpions",
+            "nom": "Batterie de scorpions (4)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "dra-macons",
+        "nom": "Maçons et charpentiers (3)",
+        "type": "macons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3259,
+          "y": 3012,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-royal",
+            "nom": "Le faubourg royal"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 115,
+            "distance_texte": "100 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le faubourg royal — 100 m à l'est de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "barricader",
+        "libelle": "Barricader une rue",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3084,
+        "y": 2916,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "Le carrefour du Dragon-Tombé",
+          "id": "dragon-tombe",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — Le carrefour du Dragon-Tombé"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de Ser Otto. Je crains que les maçons ne soient montés sur le mur par erreur : leur place est derrière la porte. Ils descendent et dressent une barricade en travers de la rue au carrefour du Dragon-Tombé, pour qu'on ait où tenir si la porte cède.",
+      "condition": "Barricade faite : ils se tiennent au pied de la porte, côté ville, pour la réparer dès qu'on la bat ou qu'on la sape. Si la porte cède, ils se retirent derrière la barricade et ne combattent pas.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "dra-archers",
+        "nom": "Archers",
+        "type": "archers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3110,
+          "y": 3000,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 36,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "tenir-rempart",
+        "libelle": "Tenir un rempart",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3110,
+        "y": 3000,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 36,
+          "distance_texte": "40 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de Ser Otto : archers sur le rempart à l'ouest de la porte. Il serait sage de garder nos douze volées pour ce qui menace la porte : les sapeurs, un bélier ou des échelles, d'abord.",
+      "condition": "Ils ne tirent pas tant que l'ennemi reste hors de portée, au-delà de cent quatre-vingts pas. Dès que des sapeurs, un bélier ou des porteurs d'échelles entrent à portée, ils tirent sur eux en priorité ; sinon, ils tirent sur la colonne de tête qui monte au mur. Si les archers ennemis les prennent à partie, ils restent à couvert des créneaux. Si la porte cède, ils se retirent derrière la barricade du Dragon-Tombé et tirent de là.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "dj-garde",
+        "nom": "Garde de maison (1)",
+        "type": "garde-de-maison",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3379,
+          "y": 1230,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "La place des Officiers",
+            "id": "place-officiers",
+            "distance_m": 38,
+            "distance_texte": "40 m",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — La place des Officiers"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3523,
+        "y": 1067,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 180,
+          "distance_texte": "200 m",
+          "direction": "au nord"
+        },
+        "texte": "Le marché aux poissons — Courtine sud",
+        "chateau": "courtine-sud"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto du tour 3 : tenir le Donjon Rouge pour le roi et les enfants, face aux quelque 2 300 hommes débarqués au port, sous la Courtine sud. Des tireurs sur la Courtine sud et à la Tour du sud-est, le mur du boyau gardé nuit et jour, Maegor jamais dégarni.",
+      "condition": "Si un dragon vient sur le château : tous à couvert sous la pierre, les batteries seules tirent.",
+      "suite": null,
+      "arret": "Aucune sortie du château, aucune porte ouverte sans un ordre de la bouche de ser Otto. On ne dégarnit jamais le mur du boyau ni le Pont-levis de Maegor, même sur une fausse alerte. Héraut, rendu ou parlementaire : retenu et mené à ser Otto.",
+      "roles": "Courtine sud : 50 de la Garde de maison et 100 des Arbalétriers (1), avec la batterie (2) ; ils tirent sur les porteurs d'échelles et les sapeurs qui montent du marché aux poissons ; la Garde de maison tient le parapet si des échelles se dressent. Tour du sud-est : les 100 autres arbalétriers et la Compagnie du guet et des seaux, qui éteint tout feu dans l'enceinte. Poterne de l'ouest : 100 de la ",
+      "bataille": {
+        "id": "otto-la-garnison-du-donjon-rouge",
+        "nom": "La garnison du Donjon Rouge",
+        "chef": "le capitaine des Garde de maison",
+        "membres": [
+          {
+            "id": "dj-garde",
+            "nom": "Garde de maison (1)"
+          },
+          {
+            "id": "dj-jures-1",
+            "nom": "Garde jurée (1)"
+          },
+          {
+            "id": "dj-jures-2",
+            "nom": "Garde jurée (2)"
+          },
+          {
+            "id": "dj-garde-royale",
+            "nom": "Garde Royale et escorte"
+          },
+          {
+            "id": "dj-arbaletriers",
+            "nom": "Arbalétriers (1)"
+          },
+          {
+            "id": "dj-scorpions-1",
+            "nom": "Batterie de scorpions (1)"
+          },
+          {
+            "id": "dj-scorpions-2",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "dj-seaux",
+            "nom": "Compagnie du guet et des seaux"
+          },
+          {
+            "id": "dj-macons",
+            "nom": "Maçons et charpentiers (1)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 9,
+      "unite": {
+        "id": "dj-macons",
+        "nom": "Maçons et charpentiers (1)",
+        "type": "macons",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3393,
+          "y": 1276,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 65,
+            "distance_texte": "70 m",
+            "direction": "au nord-ouest"
+          },
+          "texte": "Le Crochet — 70 m au nord-ouest de : Le Donjon Rouge"
+        }
+      },
+      "verbe": {
+        "id": "barricader",
+        "libelle": "Barricader une rue",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3734,
+        "y": 1241,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Le sommet d'Aegon",
+          "distance_m": 93,
+          "distance_texte": "90 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "Le Donjon Rouge — Voûte de la barbacane",
+        "chateau": "voute"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto : 100 maçons dressent maintenant la barricade derrière la Voûte de la barbacane, côté des cours, pour qu'une Voûte forcée ne livre pas la Herse. Les 50 autres restent dans Ses caves, au mur de l'Escalier du boyau, nuit et jour, avec les gardes.",
+      "condition": "Les 50 du mur du boyau ne le quittent jamais. S'ils entendent creuser, ils prennent les armes avec les gardes et font prévenir ser Otto, sans descendre au-devant. Si l'ennemi arrive devant la Voûte avant que la barricade soit faite, les 100 se replient derrière la Herse.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 10,
+      "unite": {
+        "id": "dj-scorpions-2",
+        "nom": "Batterie de scorpions (2)",
+        "type": "batterie-de-scorpions",
+        "categorie": "defense",
+        "commandant": "",
+        "position": {
+          "x": 3523,
+          "y": 1067,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 180,
+            "distance_texte": "200 m",
+            "direction": "au nord"
+          },
+          "texte": "Le marché aux poissons — 200 m au nord de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "tirer-vue",
+        "libelle": "Tirer à vue",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3523,
+        "y": 1067,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Le marché aux poissons",
+          "distance_m": 180,
+          "distance_texte": "200 m",
+          "direction": "au nord"
+        },
+        "texte": "Le marché aux poissons — Courtine sud",
+        "chateau": "courtine-sud"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre de ser Otto : depuis la Courtine sud, la batterie (2) tire sur les sapeurs et les navires dès qu'ils sont à portée. Le port est à sept cents pas, au-delà de ses 350 m : elle ne gâche pas un trait d'ici là.",
+      "condition": "Un dragon passe avant tout : s'il en vient un, elle tire sur lui. Elle garde au moins quatre traits pour le ciel.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 11,
+      "unite": {
+        "id": "res-train",
+        "nom": "Train de bagages",
+        "type": "train",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3800,
+          "y": 1600,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rue-fer",
+            "nom": "La rue de Fer"
+          },
+          "repere": {
+            "nom": "La place du Puits-de-Fer",
+            "id": "puits-fer",
+            "distance_m": 229,
+            "distance_texte": "250 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La rue de Fer — 250 m au sud-est de : La place du Puits-de-Fer"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3800,
+        "y": 1600,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "rue-fer",
+          "nom": "La rue de Fer"
+        },
+        "repere": {
+          "nom": "La place du Puits-de-Fer",
+          "id": "puits-fer",
+          "distance_m": 229,
+          "distance_texte": "250 m",
+          "direction": "au sud-est"
+        },
+        "texte": "La rue de Fer — 250 m au sud-est de : La place du Puits-de-Fer"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre d'Otto : le train reste à l'abri dans la rue de Fer et ravitaille qui vient à lui. Des nefs ennemies sont signalées à quai au port : il ne descend pas vers les quais.",
+      "condition": "Si l'ennemi débarqué monte du port vers la rue de Fer et arrive à moins de 300 m, se replier vers la place du Puits-de-Fer (3592,1696), en s'éloignant des portes et des quais. Ne jamais approcher une porte menacée.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

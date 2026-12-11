@@ -96,7 +96,7 @@ export function calculer(types, att, def, e) {
   const mods = [], m = (n, pourquoi) => { if (n) mods.push([n, pourquoi]); };
   if (passage === 'escalade') m(RR().escalade_mod ?? -2,'défenseur sur un rempart attaqué à l\'échelle');
   if (passage === 'porte') m(-2, 'défenseur dans une porte');
-  if (e.barricade) m(-2, 'défenseur derrière une barricade');
+  if (e.barricade && passage !== 'porte') m(-2, 'défenseur derrière une barricade');
   if (e.montee) m(-1, 'attaque en montée');
   if (e.depuisBateau) m(-1, 'attaque depuis un bateau');
   const q = Math.round(moyenne(fa.map((f) => f.qualite || 3), engA) - moyenne(fd.map((f) => f.qualite || 3), engD));
@@ -276,11 +276,12 @@ export function entreesParDefaut({ verite, carte, types, attaquants, defenseurs,
   // le rempart ». Elle se bat sur le chemin de ronde, étroit comme une ruelle : ni malus d'escalade, ni demi-heure à dresser.
   if (passage === 'escalade' && att.length && att.every((p) => surRempart(p, { types, R: RR() }))) { passage = 'ruelle'; pourquoi.passage = 'l\'assaillant est déjà sur le rempart : plus d\'échelle, on se bat sur le chemin de ronde'; }
   if (passage === 'escalade' && !att.some((p) => (p.equipements || []).includes('échelles'))) { passage = PASSAGE_DU_QUARTIER[S.nature] || 'rue'; pourquoi.passage = 'pas d\'échelles : pas d\'escalade, le passage ordinaire du quartier'; }
-  // la barricade : enregistrée dans la vérité pour ce quartier, ou dite dans la posture ou le lieu du défenseur
+  // La barricade ne se cumule pas avec une porte : ce sont deux obstacles successifs, et la porte suffit pour cette mêlée.
+  // Sinon, elle est enregistrée dans la vérité pour ce quartier, ou dite dans la posture ou le lieu du défenseur.
   // une barricade seulement commencée ne compte pas ; celle qui a un quartier écrit (outils/resoudre.mjs, barricader) compte dans ce quartier
   const enregistree = Object.keys(verite.barricades || {}).find((k) => verite.barricades[k]?.etat !== 'commencee' && (verite.barricades[k]?.secteur === secteur || plat(k).includes(plat(secteur)) || plat(k).includes(plat(S.nom))));
   const dite = def.find((p) => /barricad/.test(plat(`${p.posture} ${p.lieu}`)));
-  const barricade = passage !== 'escalade' && (enregistree ? true : dite ? 'origine' : false);
+  const barricade = passage !== 'escalade' && passage !== 'porte' && (enregistree ? true : dite ? 'origine' : false);
   if (barricade) pourquoi.barricade = enregistree ? `barricade enregistrée : ${enregistree}` : `le défenseur ${dite.nom} est dit barricadé`;
   const montee = !!(lien && lien.monte > 15);
   if (montee) pourquoi.montee = `le lien monte de ${Math.round(lien.monte)} m`;

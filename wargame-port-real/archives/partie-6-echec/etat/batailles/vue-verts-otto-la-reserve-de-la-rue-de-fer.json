@@ -1,0 +1,1292 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Hommes d'armes, qui commande « La réserve de la rue de Fer » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 68,
+  "bataille": {
+    "id": "otto-la-reserve-de-la-rue-de-fer",
+    "nom": "La réserve de la rue de Fer",
+    "chef": "le capitaine des Hommes d'armes",
+    "avec": "res-hommes-1",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "res-hommes-1",
+      "nom": "Hommes d'armes (1)",
+      "type": "hommes-d-armes",
+      "joueur": "otto",
+      "chef": "un capitaine de renom",
+      "capitaine_de_renom": true,
+      "effectif": 381,
+      "effectif_depart": 400,
+      "secteur": "crochet",
+      "lieu": "Le Crochet — Rues de la poterne",
+      "posture": "distribue du grain",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 7,
+      "point_pose": {
+        "x": 3305,
+        "y": 1229,
+        "secteur": "crochet"
+      },
+      "morts": 12,
+      "combat_arbitre_au_tour": 58,
+      "x": 3331,
+      "y": 1369,
+      "postes": [
+        {
+          "lieu": "rues-poterne",
+          "effectif": 384
+        }
+      ],
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "revenus": 5
+    },
+    {
+      "id": "res-hommes-2",
+      "nom": "Hommes d'armes (2)",
+      "type": "hommes-d-armes",
+      "joueur": "otto",
+      "effectif": 245,
+      "morts": 107,
+      "effectif_depart": 400,
+      "secteur": "crochet",
+      "lieu": "Le Crochet — Le coude de la Geôle",
+      "posture": "en réserve",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "combat_arbitre_au_tour": 37,
+      "point_pose": {
+        "x": 3306,
+        "y": 1274,
+        "secteur": "crochet"
+      },
+      "revenus": 49,
+      "remise_au_tour": 52,
+      "x": 3419,
+      "y": 1369,
+      "postes": [
+        {
+          "lieu": "rues-poterne",
+          "effectif": 206
+        }
+      ],
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "res-garde",
+      "nom": "Garde de maison (2)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Crochet — Mur du nord",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "point_pose": {
+        "x": 3589,
+        "y": 1259,
+        "secteur": "donjon-rouge"
+      },
+      "x": 3530,
+      "y": 1391,
+      "postes": [
+        {
+          "lieu": "mur-nord",
+          "effectif": 200
+        }
+      ],
+      "sur_rempart": true
+    },
+    {
+      "id": "res-scorpions-mobiles",
+      "nom": "Batterie de scorpions mobile",
+      "type": "scorpions-mobiles",
+      "joueur": "otto",
+      "engins": 2,
+      "notes": "Tir 3 à 350 m, comme la batterie fixe. Bouge d'un secteur par tour ; ne tire pas le tour où elle roule.",
+      "x": 1250,
+      "y": 1650,
+      "secteur": "porte-lion",
+      "lieu": "La porte du Lion — 250 m au sud de : Le carrefour des Maréchaux",
+      "posture": "en batterie",
+      "a_bord_de": null,
+      "effectif": 8,
+      "effectif_depart": 8,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "res-train",
+      "nom": "Train de bagages",
+      "type": "train",
+      "joueur": "otto",
+      "effectif": 60,
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Les cours",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "rations": 0,
+      "point_pose": {
+        "x": 3589,
+        "y": 1259,
+        "secteur": "donjon-rouge"
+      },
+      "x": 3589,
+      "y": 1259,
+      "postes": [
+        {
+          "lieu": "cours",
+          "effectif": 60
+        }
+      ],
+      "arrivee_mj": {
+        "minute": 94,
+        "tour": 55,
+        "lieu": "cours"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "2 jours",
+      "age_heures": 52,
+      "vu_au_tour": 42,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "4 jours",
+      "age_heures": 90,
+      "vu_au_tour": 23,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fumee-des-mers",
+      "pion": "fumee-des-mers",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Fumée-des-Mers",
+      "estimation": "Dragon monté — Le port et ses hangars — en vol",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3581,
+      "y": 345,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-amirale",
+      "pion": "fl-amirale",
+      "pion_type": "nef-amirale",
+      "genre": "navires",
+      "titre": "Nef amirale",
+      "estimation": "Nef amirale — 1 nefs — Le port et ses hangars",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-galeres",
+      "pion": "fl-galeres",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre — 8 nefs — Le port et ses hangars",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-cogues",
+      "pion": "fl-cogues",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport — 6 nefs — Le port et ses hangars",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-scorpions",
+      "pion": "fl-scorpions",
+      "pion_type": "nefs-a-scorpions",
+      "genre": "navires",
+      "titre": "Nefs à scorpions",
+      "estimation": "Nefs à scorpions — 2 nefs — Le port et ses hangars",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3589,
+      "y": 272,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-chalands",
+      "pion": "fl-chalands",
+      "pion_type": "chalands",
+      "genre": "navires",
+      "titre": "Chalands de débarquement",
+      "estimation": "Chalands de débarquement — 10 nefs — Le port et ses hangars",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "probable",
+      "x": 3700,
+      "y": 250,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-fl-hda-1",
+      "pion": "fl-hda-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (1)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "1 jour",
+      "age_heures": 26,
+      "vu_au_tour": 55,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fl-hda-2",
+      "pion": "fl-hda-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (2)",
+      "estimation": "Hommes d'armes : n'est plus là où on l'avait vu (Le Crochet) — parti on ne sait où",
+      "source": "lieu revu vide par Hommes d'armes (1) au tour 50",
+      "age": "1 jour",
+      "age_heures": 38,
+      "vu_au_tour": 49,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 50
+    },
+    {
+      "id": "obs-fl-hda-3",
+      "pion": "fl-hda-3",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (3)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "1 jour",
+      "age_heures": 32,
+      "vu_au_tour": 52,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fl-marins-1",
+      "pion": "fl-marins-1",
+      "pion_type": "marins-armes",
+      "genre": "troupe",
+      "titre": "Marins armés (1)",
+      "estimation": "Marins armés : perdu de vue",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "1 jour",
+      "age_heures": 44,
+      "vu_au_tour": 46,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fl-marins-2",
+      "pion": "fl-marins-2",
+      "pion_type": "marins-armes",
+      "genre": "troupe",
+      "titre": "Marins armés (2)",
+      "estimation": "Marins armés : n'est plus là où on l'avait vu (Le marché aux poissons) — parti on ne sait où",
+      "source": "lieu revu vide par Hommes d'armes (2) au tour 36",
+      "age": "3 jours",
+      "age_heures": 74,
+      "vu_au_tour": 31,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 36
+    },
+    {
+      "id": "obs-fl-arbal",
+      "pion": "fl-arbal",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers",
+      "estimation": "Arbalétriers : perdu de vue",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "2 jours",
+      "age_heures": 58,
+      "vu_au_tour": 39,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fl-jures-1",
+      "pion": "fl-jures-1",
+      "pion_type": "garde-juree",
+      "genre": "troupe",
+      "titre": "Garde jurée (1)",
+      "estimation": "Garde jurée : perdu de vue",
+      "source": "vu par : Hommes d'armes (2)",
+      "age": "4 jours",
+      "age_heures": 86,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fl-jures-2",
+      "pion": "fl-jures-2",
+      "pion_type": "garde-juree",
+      "genre": "troupe",
+      "titre": "Garde jurée (2)",
+      "estimation": "Garde jurée : perdu de vue",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "2 jours",
+      "age_heures": 56,
+      "vu_au_tour": 40,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-fl-cj-1",
+      "pion": "fl-cj-1",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets (1)",
+      "estimation": "Coupe-jarrets — peut-être 50 hommes — Le marché aux poissons — en marche",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 67,
+      "certitude": "probable",
+      "x": 3383,
+      "y": 1142,
+      "secteur": "marche-poissons"
+    },
+    {
+      "id": "obs-fl-cj-2",
+      "pion": "fl-cj-2",
+      "pion_type": "coupe-jarrets",
+      "genre": "troupe",
+      "titre": "Coupe-jarrets (2)",
+      "estimation": "Coupe-jarrets — environ 80 hommes — Le Crochet — en marche",
+      "source": "au contact : Hommes d'armes (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 68,
+      "certitude": "confirmé",
+      "x": 3250,
+      "y": 1420,
+      "secteur": "crochet"
+    },
+    {
+      "id": "obs-fl-sapeurs",
+      "pion": "fl-sapeurs",
+      "pion_type": "sapeurs",
+      "genre": "troupe",
+      "titre": "Sapeurs",
+      "estimation": "Sapeurs : n'est plus là où on l'avait vu (Le port et ses hangars) — parti on ne sait où",
+      "source": "lieu revu vide par Hommes d'armes (2) au tour 26",
+      "age": "4 jours",
+      "age_heures": 86,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 26
+    },
+    {
+      "id": "obs-fl-train",
+      "pion": "fl-train",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages",
+      "estimation": "Train de bagages : n'est plus là où on l'avait vu (Le port et ses hangars) — parti on ne sait où",
+      "source": "lieu revu vide par Hommes d'armes (2) au tour 24",
+      "age": "4 jours",
+      "age_heures": 90,
+      "vu_au_tour": 23,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 24
+    },
+    {
+      "id": "obs-n-train",
+      "pion": "n-train",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages",
+      "estimation": "Train de bagages : perdu de vue",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "1 jour",
+      "age_heures": 26,
+      "vu_au_tour": 55,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-o-chevaliers-2",
+      "pion": "o-chevaliers-2",
+      "pion_type": "chevaliers",
+      "genre": "troupe",
+      "titre": "Chevaliers et lances",
+      "estimation": "Chevaliers et lances : perdu de vue",
+      "source": "vu par : Garde de maison (2)",
+      "age": "1 jour",
+      "age_heures": 32,
+      "vu_au_tour": 52,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-o-mercenaires",
+      "pion": "o-mercenaires",
+      "pion_type": "mercenaires",
+      "genre": "troupe",
+      "titre": "Mercenaires",
+      "estimation": "Mercenaires : n'est plus là où on l'avait vu (Le faubourg de la Rose) — parti on ne sait où",
+      "source": "lieu revu vide par Batterie de scorpions mobile au tour 56",
+      "age": "1 jour",
+      "age_heures": 26,
+      "vu_au_tour": 55,
+      "certitude": "rumeur",
+      "vu_en_marche": true,
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 56
+    },
+    {
+      "id": "obs-foule-porte-dragons",
+      "pion": "foule-porte-dragons",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Foule de la porte des Dragons",
+      "estimation": "Milice urbaine : perdu de vue",
+      "contre": "vous",
+      "source": "au contact : Hommes d'armes (1)",
+      "age": "1 jour",
+      "age_heures": 38,
+      "vu_au_tour": 49,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-foule-culpucier",
+      "pion": "foule-culpucier",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine : perdu de vue",
+      "contre": "vous",
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "20 heures",
+      "age_heures": 20,
+      "vu_au_tour": 58,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "portes": [
+    {
+      "porte": "La porte du Lion",
+      "quartier": "La porte du Lion",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 68,
+      "source": "vu par : Batterie de scorpions mobile",
+      "age": "à l'instant"
+    },
+    {
+      "porte": "La porte du Roi",
+      "quartier": "La porte du Roi",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 52,
+      "source": "vu par : Garde de maison (2)",
+      "age": "1 jour"
+    },
+    {
+      "porte": "La porte de la Fosse",
+      "quartier": "La Fosse aux Dragons",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 49,
+      "source": "vu par : Hommes d'armes (1)",
+      "age": "1 jour"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 59,
+      "parti_au_tour": 59,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Vous avez brisé la foule du Culpucier aux Rues de la poterne : c'est bien. Mais le Crochet gronde à présent contre nous. Avant la nuit, une compagnie des hommes d'armes (1), sans quitter la ligne des Rues de la poterne, distribue du grain aux habitants du Crochet, autour du puits du Crochet, sur les vivres du roi, en disant que le roi nourrit ceux qui restent chez eux. Puis, toute la nuit, tenez les Rues de la poterne et le Crochet comme avant, torches allumées, la réserve derrière. — LIMITE : On ne frappe pas une foule qui ne frappe pas. Personne ne poursuit au Culpucier ni au marché aux poissons. La ligne des Rues de la poterne ne se dégarnit pas de plus d'une compagnie. — DEVANT L'IMPRÉVU : Si une foule revient : on la repousse en ordre sous la courtine, sans la poursuivre. Si l'ennemi assaille de nuit : le grain attend, tout le monde en ligne, la Poterne ne s'ouvre qu'à rue libre. Si les vivres manquent, donnez moins, mais donnez. — COMPTE RENDU ATTENDU : À la tombée de la nuit : le grain donné au Crochet, l'humeur du quartier, ce que fait l'ennemi au marché aux poissons.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "res-hommes-1",
+          "nom": "Hommes d'armes (1)",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "un capitaine de renom",
+          "position": {
+            "x": 3305,
+            "y": 1229,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "crochet",
+              "nom": "Le Crochet"
+            },
+            "repere": {
+              "nom": "La place des Officiers",
+              "id": "place-officiers",
+              "distance_m": 45,
+              "distance_texte": "50 m",
+              "direction": "au nord-ouest"
+            },
+            "texte": "Le Crochet — 50 m au nord-ouest de : La place des Officiers"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3374,
+          "y": 1503,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "crochet",
+            "nom": "Le Crochet"
+          },
+          "repere": {
+            "nom": "Le puits du Crochet",
+            "id": "puits-crochet",
+            "distance_m": 1,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le Crochet — Le puits du Crochet"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Vous avez brisé la foule du Culpucier aux Rues de la poterne : c'est bien. Mais le Crochet gronde à présent contre nous. Avant la nuit, une compagnie des hommes d'armes (1), sans quitter la ligne des Rues de la poterne, distribue du grain aux habitants du Crochet, autour du puits du Crochet, sur les vivres du roi, en disant que le roi nourrit ceux qui restent chez eux. Puis, toute la nuit, tenez les Rues de la poterne et le Crochet comme avant, torches allumées, la réserve derrière.",
+        "condition": "Si une foule revient : on la repousse en ordre sous la courtine, sans la poursuivre. Si l'ennemi assaille de nuit : le grain attend, tout le monde en ligne, la Poterne ne s'ouvre qu'à rue libre. Si les vivres manquent, donnez moins, mais donnez.",
+        "suite": null,
+        "arret": "On ne frappe pas une foule qui ne frappe pas. Personne ne poursuit au Culpucier ni au marché aux poissons. La ligne des Rues de la poterne ne se dégarnit pas de plus d'une compagnie.",
+        "roles": "",
+        "message": {
+          "mission": "Vous avez brisé la foule du Culpucier aux Rues de la poterne : c'est bien. Mais le Crochet gronde à présent contre nous. Avant la nuit, une compagnie des hommes d'armes (1), sans quitter la ligne des Rues de la poterne, distribue du grain aux habitants du Crochet, autour du puits du Crochet, sur les vivres du roi, en disant que le roi nourrit ceux qui restent chez eux. Puis, toute la nuit, tenez les Rues de la poterne et le Crochet comme avant, torches allumées, la réserve derrière.",
+          "limite": "On ne frappe pas une foule qui ne frappe pas. Personne ne poursuit au Culpucier ni au marché aux poissons. La ligne des Rues de la poterne ne se dégarnit pas de plus d'une compagnie.",
+          "imprevu": "Si une foule revient : on la repousse en ordre sous la courtine, sans la poursuivre. Si l'ennemi assaille de nuit : le grain attend, tout le monde en ligne, la Poterne ne s'ouvre qu'à rue libre. Si les vivres manquent, donnez moins, mais donnez.",
+          "compte_rendu": "À la tombée de la nuit : le grain donné au Crochet, l'humeur du quartier, ce que fait l'ennemi au marché aux poissons."
+        },
+        "bataille": {
+          "id": "otto-la-reserve-de-la-rue-de-fer",
+          "nom": "La réserve de la rue de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "res-hommes-1",
+              "nom": "Hommes d'armes (1)"
+            },
+            {
+              "id": "res-hommes-2",
+              "nom": "Hommes d'armes (2)"
+            },
+            {
+              "id": "res-garde",
+              "nom": "Garde de maison (2)"
+            },
+            {
+              "id": "res-train",
+              "nom": "Train de bagages"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "res-scorpions-mobiles",
+              "nom": "Batterie de scorpions mobile"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 58,
+          "ou": "Le Donjon Rouge",
+          "hommes": 940,
+          "mission": "Le train est enfin dans Les cours, accès refermés. Achevez le ravitaillement de la Courtine sud pendant la première heure calme, sans dégarnir ses postes ni interrompre la surveillance des dessous. Fait nouveau : quatre…",
+          "mission_au_tour": 56
+        },
+        {
+          "bataille": "La garde de la porte de Fer",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 58,
+          "ou": "La porte de Fer",
+          "hommes": 1070,
+          "mission": "La barricade des Courtines préparée, affectez votre capacité de secours disponible à la colline de Rhaenys, où la colère reste à deux contre nous. La sortie des secours de la Fosse est bloquée par une foule : approchez …",
+          "mission_au_tour": 57
+        },
+        {
+          "bataille": "La garde de la porte des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 58,
+          "ou": "La Fosse aux Dragons",
+          "hommes": 800,
+          "mission": "La Fosse est désormais à quatre de colère contre les Noirs, mais le secours n'a pas apaisé le quartier des Dragons. Les maçons venus de Fer ont aussi rebroussé chemin devant une foule hostile à Rhaenys. Cessez les distr…",
+          "mission_au_tour": 58
+        },
+        {
+          "bataille": "La garde de la Gadoue murée",
+          "chef": "le capitaine des Arbalétriers",
+          "su_au_tour": 58,
+          "ou": "Le Crochet",
+          "hommes": 150,
+          "mission": "Vos arbalétriers sont signalés ralliés mais ébranlés : rassemblez-les au Crochet et remettez-les en ordre à couvert, sans les lancer à l'attaque. La priorité est désormais de refaire les traits de votre batterie à la Co…",
+          "mission_au_tour": 54
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 61,
+      "parti_au_tour": 61,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Le train et la garde de maison (2) sont au Crochet pour le grain. Dès que le grain est donné, et au plus tard à la fin de la deuxième heure de ce tour, ils rentrent tous deux aux Cours du château par le chemin le plus sûr, derrière nos lignes : le train est notre dernier grain, il ne doit pas passer la nuit hors des murs. Les hommes d'armes (1) et (2) tiennent les Rues de la poterne et le Crochet jusqu'à l'aube, torches allumées, la réserve derrière. — LIMITE : Le train ne reste jamais seul ni à découvert ; la garde de maison (2) l'escorte jusqu'aux Cours. Personne ne poursuit au Culpucier ni au marché aux poissons. — DEVANT L'IMPRÉVU : Si l'ennemi ou une foule menace le train : il rentre aussitôt, la distribution s'arrête, et les hommes d'armes le couvrent. Si l'on vous assaille de nuit : tenez sous la Courtine sud, la Poterne ne s'ouvre qu'à rue libre. — COMPTE RENDU ATTENDU : Dès que le train est rentré : ce qui reste de rations, le grain donné au Crochet, ce que fait l'ennemi.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "res-hommes-1",
+          "nom": "Hommes d'armes (1)",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "un capitaine de renom",
+          "position": {
+            "x": 3331,
+            "y": 1369,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "crochet",
+              "nom": "Le Crochet"
+            },
+            "repere": {
+              "nom": "Le coude de la Geôle",
+              "id": "coude-geole",
+              "distance_m": 66,
+              "distance_texte": "70 m",
+              "direction": "à l'ouest"
+            },
+            "texte": "Le Crochet — 70 m à l'ouest de : Le coude de la Geôle"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": {
+          "x": 3589,
+          "y": 1259,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Le Donjon Rouge",
+            "distance_m": 161,
+            "distance_texte": "150 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le Donjon Rouge — 150 m à l'est de : Le Donjon Rouge"
+        },
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Le train et la garde de maison (2) sont au Crochet pour le grain. Dès que le grain est donné, et au plus tard à la fin de la deuxième heure de ce tour, ils rentrent tous deux aux Cours du château par le chemin le plus sûr, derrière nos lignes : le train est notre dernier grain, il ne doit pas passer la nuit hors des murs. Les hommes d'armes (1) et (2) tiennent les Rues de la poterne et le Crochet jusqu'à l'aube, torches allumées, la réserve derrière.",
+        "condition": "Si l'ennemi ou une foule menace le train : il rentre aussitôt, la distribution s'arrête, et les hommes d'armes le couvrent. Si l'on vous assaille de nuit : tenez sous la Courtine sud, la Poterne ne s'ouvre qu'à rue libre.",
+        "suite": null,
+        "arret": "Le train ne reste jamais seul ni à découvert ; la garde de maison (2) l'escorte jusqu'aux Cours. Personne ne poursuit au Culpucier ni au marché aux poissons.",
+        "roles": "",
+        "message": {
+          "mission": "Le train et la garde de maison (2) sont au Crochet pour le grain. Dès que le grain est donné, et au plus tard à la fin de la deuxième heure de ce tour, ils rentrent tous deux aux Cours du château par le chemin le plus sûr, derrière nos lignes : le train est notre dernier grain, il ne doit pas passer la nuit hors des murs. Les hommes d'armes (1) et (2) tiennent les Rues de la poterne et le Crochet jusqu'à l'aube, torches allumées, la réserve derrière.",
+          "limite": "Le train ne reste jamais seul ni à découvert ; la garde de maison (2) l'escorte jusqu'aux Cours. Personne ne poursuit au Culpucier ni au marché aux poissons.",
+          "imprevu": "Si l'ennemi ou une foule menace le train : il rentre aussitôt, la distribution s'arrête, et les hommes d'armes le couvrent. Si l'on vous assaille de nuit : tenez sous la Courtine sud, la Poterne ne s'ouvre qu'à rue libre.",
+          "compte_rendu": "Dès que le train est rentré : ce qui reste de rations, le grain donné au Crochet, ce que fait l'ennemi."
+        },
+        "bataille": {
+          "id": "otto-la-reserve-de-la-rue-de-fer",
+          "nom": "La réserve de la rue de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "res-hommes-1",
+              "nom": "Hommes d'armes (1)"
+            },
+            {
+              "id": "res-hommes-2",
+              "nom": "Hommes d'armes (2)"
+            },
+            {
+              "id": "res-garde",
+              "nom": "Garde de maison (2)"
+            },
+            {
+              "id": "res-train",
+              "nom": "Train de bagages"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "res-scorpions-mobiles",
+              "nom": "Batterie de scorpions mobile"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 60,
+          "ou": "Le Donjon Rouge",
+          "hommes": 940,
+          "mission": "Le train est enfin dans Les cours, accès refermés. Achevez le ravitaillement de la Courtine sud pendant la première heure calme, sans dégarnir ses postes ni interrompre la surveillance des dessous. Fait nouveau : quatre…",
+          "mission_au_tour": 56
+        },
+        {
+          "bataille": "La garde de la porte de Fer",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 60,
+          "ou": "La porte de Fer",
+          "hommes": 1070,
+          "mission": "La barricade des Courtines préparée, affectez votre capacité de secours disponible à la colline de Rhaenys, où la colère reste à deux contre nous. La sortie des secours de la Fosse est bloquée par une foule : approchez …",
+          "mission_au_tour": 57
+        },
+        {
+          "bataille": "La garde de la porte des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 60,
+          "ou": "La Fosse aux Dragons",
+          "hommes": 800,
+          "mission": "La Fosse est désormais à quatre de colère contre les Noirs, mais le secours n'a pas apaisé le quartier des Dragons. Les maçons venus de Fer ont aussi rebroussé chemin devant une foule hostile à Rhaenys. Cessez les distr…",
+          "mission_au_tour": 58
+        },
+        {
+          "bataille": "La garde de la Gadoue murée",
+          "chef": "le capitaine des Arbalétriers",
+          "su_au_tour": 60,
+          "ou": "Le Crochet",
+          "hommes": 150,
+          "mission": "Vos arbalétriers sont signalés ralliés mais ébranlés : rassemblez-les au Crochet et remettez-les en ordre à couvert, sans les lancer à l'attaque. La priorité est désormais de refaire les traits de votre batterie à la Co…",
+          "mission_au_tour": 54
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 63,
+      "parti_au_tour": 63,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La Garde Royale a décelé au tour 62 environ quatre-vingts coupe-jarrets au pied du Donjon côté Crochet ; ils ont décroché vers le marché aux poissons, dernière position aux Fours-Bas (3202,1122). Ne tenez donc plus le marché pour vide. Terminez les tâches de grain et vérifiez dès réception la couverture effective des Rues de la poterne (3305,1229), face à ces approches, avec une réserve disponible. Le train vide reste dans Les cours et la garde au Mur du nord. Pendant les deux heures, interdisez le retour des infiltrateurs vers le pied du château sans descendre les poursuivre au marché. — LIMITE : Pas de poursuite vers les Fours-Bas, pas de sortie du train, pas d'ouverture de la Poterne barrée. Ne déplacez pas toute la bataille sur la dernière position ennemie. La Garde Royale ne quitte pas le roi : ne comptez pas sur elle comme renfort extérieur. Aucun coup contre des habitants pris pour des infiltrateurs. — DEVANT L'IMPRÉVU : Si l'ennemi revient sous vos yeux, repoussez-le à la ligne et restez en liaison avec le château ; ne le suivez pas dans le noir. Si les Rues de la poterne sont déjà bien couvertes, maintenez leur défense et surveillez les rues latérales, sans marche inutile. Si un assaut supérieur survient, gardez la réserve pour couvrir le repli sous les murs et signalez aussitôt la menace ; la seconde heure prolonge la garde, pas une chasse. — COMPTE RENDU ATTENDU : Position exacte de la ligne et de la réserve dès installation ; passage utilisé par les infiltrateurs s'il est observé ; tout contact, pertes et dernier lieu confirmé. Distinguez une rue non observée d'une rue vide.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "res-hommes-1",
+          "nom": "Hommes d'armes (1)",
+          "type": "hommes-d-armes",
+          "categorie": "colonne",
+          "commandant": "un capitaine de renom",
+          "position": {
+            "x": 3331,
+            "y": 1369,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "crochet",
+              "nom": "Le Crochet"
+            },
+            "repere": {
+              "nom": "Le coude de la Geôle",
+              "id": "coude-geole",
+              "distance_m": 66,
+              "distance_texte": "70 m",
+              "direction": "à l'ouest"
+            },
+            "texte": "Le Crochet — 70 m à l'ouest de : Le coude de la Geôle"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La Garde Royale a décelé au tour 62 environ quatre-vingts coupe-jarrets au pied du Donjon côté Crochet ; ils ont décroché vers le marché aux poissons, dernière position aux Fours-Bas (3202,1122). Ne tenez donc plus le marché pour vide. Terminez les tâches de grain et vérifiez dès réception la couverture effective des Rues de la poterne (3305,1229), face à ces approches, avec une réserve disponible. Le train vide reste dans Les cours et la garde au Mur du nord. Pendant les deux heures, interdisez le retour des infiltrateurs vers le pied du château sans descendre les poursuivre au marché.",
+        "condition": "Si l'ennemi revient sous vos yeux, repoussez-le à la ligne et restez en liaison avec le château ; ne le suivez pas dans le noir. Si les Rues de la poterne sont déjà bien couvertes, maintenez leur défense et surveillez les rues latérales, sans marche inutile. Si un assaut supérieur survient, gardez la réserve pour couvrir le repli sous les murs et signalez aussitôt la menace ; la seconde heure prolonge la garde, pas une chasse.",
+        "suite": null,
+        "arret": "Pas de poursuite vers les Fours-Bas, pas de sortie du train, pas d'ouverture de la Poterne barrée. Ne déplacez pas toute la bataille sur la dernière position ennemie. La Garde Royale ne quitte pas le roi : ne comptez pas sur elle comme renfort extérieur. Aucun coup contre des habitants pris pour des infiltrateurs.",
+        "roles": "",
+        "message": {
+          "mission": "La Garde Royale a décelé au tour 62 environ quatre-vingts coupe-jarrets au pied du Donjon côté Crochet ; ils ont décroché vers le marché aux poissons, dernière position aux Fours-Bas (3202,1122). Ne tenez donc plus le marché pour vide. Terminez les tâches de grain et vérifiez dès réception la couverture effective des Rues de la poterne (3305,1229), face à ces approches, avec une réserve disponible. Le train vide reste dans Les cours et la garde au Mur du nord. Pendant les deux heures, interdisez le retour des infiltrateurs vers le pied du château sans descendre les poursuivre au marché.",
+          "limite": "Pas de poursuite vers les Fours-Bas, pas de sortie du train, pas d'ouverture de la Poterne barrée. Ne déplacez pas toute la bataille sur la dernière position ennemie. La Garde Royale ne quitte pas le roi : ne comptez pas sur elle comme renfort extérieur. Aucun coup contre des habitants pris pour des infiltrateurs.",
+          "imprevu": "Si l'ennemi revient sous vos yeux, repoussez-le à la ligne et restez en liaison avec le château ; ne le suivez pas dans le noir. Si les Rues de la poterne sont déjà bien couvertes, maintenez leur défense et surveillez les rues latérales, sans marche inutile. Si un assaut supérieur survient, gardez la réserve pour couvrir le repli sous les murs et signalez aussitôt la menace ; la seconde heure prolonge la garde, pas une chasse.",
+          "compte_rendu": "Position exacte de la ligne et de la réserve dès installation ; passage utilisé par les infiltrateurs s'il est observé ; tout contact, pertes et dernier lieu confirmé. Distinguez une rue non observée d'une rue vide."
+        },
+        "bataille": {
+          "id": "otto-la-reserve-de-la-rue-de-fer",
+          "nom": "La réserve de la rue de Fer",
+          "chef": "le capitaine des Hommes d'armes",
+          "membres": [
+            {
+              "id": "res-hommes-1",
+              "nom": "Hommes d'armes (1)"
+            },
+            {
+              "id": "res-hommes-2",
+              "nom": "Hommes d'armes (2)"
+            },
+            {
+              "id": "res-garde",
+              "nom": "Garde de maison (2)"
+            },
+            {
+              "id": "res-train",
+              "nom": "Train de bagages"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "res-scorpions-mobiles",
+              "nom": "Batterie de scorpions mobile"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garnison du Donjon Rouge",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 62,
+          "ou": "Le Donjon Rouge",
+          "hommes": 940,
+          "mission": "L'alerte donnée par la Garde Royale au tour 62 révèle une approche de coupe-jarrets côté Crochet, puis leur décrochage vers les Fours-Bas. Vérifiez depuis l'intérieur la Poterne de l'ouest, Ses caves, l'Escalier du boya…",
+          "mission_au_tour": 63
+        },
+        {
+          "bataille": "La garde de la porte de Fer",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 62,
+          "ou": "La porte de Fer",
+          "hommes": 1070,
+          "mission": "La barricade des Courtines préparée, affectez votre capacité de secours disponible à la colline de Rhaenys, où la colère reste à deux contre nous. La sortie des secours de la Fosse est bloquée par une foule : approchez …",
+          "mission_au_tour": 57
+        },
+        {
+          "bataille": "La garde de la porte des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 62,
+          "ou": "La Fosse aux Dragons",
+          "hommes": 800,
+          "mission": "La Fosse est désormais à quatre de colère contre les Noirs, mais le secours n'a pas apaisé le quartier des Dragons. Les maçons venus de Fer ont aussi rebroussé chemin devant une foule hostile à Rhaenys. Cessez les distr…",
+          "mission_au_tour": 58
+        },
+        {
+          "bataille": "La garde de la Gadoue murée",
+          "chef": "le capitaine des Arbalétriers",
+          "su_au_tour": 62,
+          "ou": "Le Crochet",
+          "hommes": 150,
+          "mission": "Vos arbalétriers sont signalés ralliés mais ébranlés : rassemblez-les au Crochet et remettez-les en ordre à couvert, sans les lancer à l'attaque. La priorité est désormais de refaire les traits de votre batterie à la Co…",
+          "mission_au_tour": 54
+        }
+      ]
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 68
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas. Un lieu qui porte `etat` (enfoncé, muré, en brèche, battu) a été vu ainsi au tour `etat_vu_au_tour` par une de tes troupes postée là ou à 150 m.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241,
+        "etat": "fermee",
+        "etat_vu_au_tour": 68
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241,
+        "etat": "herse",
+        "etat_vu_au_tour": 68
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230,
+        "etat": "barree",
+        "etat_vu_au_tour": 68
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276,
+        "etat": "muré : on ne passe pas",
+        "etat_vu_au_tour": 68
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  }
+}

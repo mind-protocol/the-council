@@ -24,11 +24,12 @@ import { creerRattacheur, normaliserSecteur } from '../page/geo.js';
 
 export const relFil = (camp) => `mise-en-place/v2/conseil-${camp}.jsonl`;
 export const relSession = (camp) => `mise-en-place/v2/conseil-session-${camp}.json`;
+export const relCalendrier = (camp) => `mise-en-place/v2/calendrier-${camp}.json`;
 const ECART_M = 45;          // deux pions ne se posent pas l'un sur l'autre
 const PAS_M = 50, RAYON_MAX_M = 2500;
 
 // lecons : (siège) => le texte des leçons du chef des armées aux parties passées (memoire/lecons-chef-<siège>.md), ou ''.
-export function creerConseilPlacement({ racine, sieges, selection, lancer = null, lecons = null }) {
+export function creerConseilPlacement({ racine, sieges, selection, lancer = null, lecons = null, rangerBatailles = null, commandants = null }) {
   const abs = (rel) => path.join(racine, ...rel.split('/'));
   const lire = (rel) => JSON.parse(fs.readFileSync(abs(rel), 'utf8'));
   const lireOuNul = (rel) => { try { return lire(rel); } catch { return null; } };
@@ -52,6 +53,40 @@ export function creerConseilPlacement({ racine, sieges, selection, lancer = null
     return ligne;
   }
   const planDe = (fil) => [...fil].reverse().find((m) => m.de === 'conseiller' && typeof m.plan === 'string' && m.plan)?.plan || '';
+  const calendrierDuFil = (fil) => [...fil].reverse().find((m) => m.de === 'conseiller' && Array.isArray(m.calendrier) && m.calendrier.length)?.calendrier || [];
+  function calendrierDe(fil, camp) {
+    const fichier = camp ? lireOuNul(relCalendrier(camp)) : null;
+    return Array.isArray(fichier?.blocs) ? fichier.blocs : calendrierDuFil(fil);
+  }
+  function enregistrerCalendrier(camp, siege, blocs) {
+    fs.mkdirSync(path.dirname(abs(relCalendrier(camp))), { recursive: true });
+    fs.writeFileSync(abs(relCalendrier(camp)), JSON.stringify({ camp, siege, mis_a_jour: new Date().toISOString(), blocs }, null, 2) + '\n');
+  }
+  const commandantsDuCamp = (camp) => { try { return commandants()?.options(camp) || []; } catch { return []; } };
+  async function ecrireAuCommandant(camp, siege, bataille, contenu, origine) {
+    const affecte = commandantsDuCamp(camp).find((b) => b.id === bataille);
+    if (!affecte?.personnage) throw new Error('Cette bataille n’a pas de commandant nommé.');
+    const service = commandants(), personnage = service.roster()[camp]?.find((p) => p.id === affecte.personnage.id);
+    if (!personnage) throw new Error('Commandant introuvable pour cette bataille.');
+    const entree = ajouterAuFil(camp, { de: origine || 'conseiller', vers_commandant: { id: personnage.id, nom: personnage.nom, bataille, bataille_nom: affecte.nom }, texte: contenu });
+    const session = service.sessionPreparation(personnage), dossier = path.join(ATELIER, `cmd-${personnage.id}`);
+    const lc = lireOuNul('lanceur.json') || {}, conf = lc.commandants || lc.ia;
+    if (!conf) throw new Error('lanceur.json ne définit pas le fournisseur des commandants.');
+    const confSession = (conf.arguments || []).includes('{session}') ? conf : { ...conf, arguments: (() => { const a = [...(conf.arguments || [])], i = a.indexOf('-p'); if (i >= 0) a.splice(i + 1, 0, '{reprise}', '{session}'); return a; })() };
+    const comp = selection.compositionDe(camp, selection.contexte(camp)), pose = lireOuNul(selection.relComposition(camp)), colonne = (pose?.batailles || []).find((b) => b.id === bataille);
+    const idsTroupes = new Set([...(colonne?.membres || []), ...(colonne?.chef ? [colonne.chef] : [])]);
+    const mesTroupes = comp.unites.filter((u) => idsTroupes.has(u.id)).map((u) => ({ id: u.id, ref: u.ref, quantite: u.quantite, x: u.x, y: u.y }));
+    const historique = lireFil(camp).filter((m) => m.vers_commandant?.id === personnage.id || (m.de === 'commandant' && m.commandant_id === personnage.id) || m.de === 'conseiller').slice(-12).map((m) => `${m.de === 'commandant' ? personnage.nom : m.de === 'conseiller' ? 'Chef des armées' : m.de}: ${m.texte}`).join('\n');
+    const prompt = `Tu es ${personnage.nom}, ${personnage.titre || 'commandant'}, responsable de « ${affecte.nom} » pour le camp ${camp}. Pendant la pose, tu échanges avec le chef des armées pour convenir de signaux, confirmer les premiers ordres, signaler une incohérence tactique et préciser les contingences. Tu ne déplaces ni n’ajoutes aucune troupe : tu réponds comme un commandant compétent, brièvement et concrètement. Ne demandes jamais au MJ de décider. Respecte tes connaissances et ta manière de commander.\n${personnage.portrait || ''}\nCaractère : ${personnage.caractere || ''}\nManière : ${personnage.maniere || ''}\n\nTes troupes connues pour cette bataille : ${JSON.stringify(mesTroupes)}\nÉchanges récents du conseil de guerre :\n${historique}\n\nMessage du chef des armées : ${contenu}\nRéponds uniquement en français, en 1 à 3 paragraphes. Propose des signaux simples, accusés de réception et premières consignes cohérentes avec les troupes et le plan connus. Ne prétends pas avoir transmis un ordre aux troupes : tu conviens ici des dispositions avec ton chef.`;
+    fs.mkdirSync(dossier, { recursive: true });
+    const sortie = await (lancer || lancerDefaut)(confSession, prompt, dossier, { projet: racine.replaceAll('\\', '/'), bac: dossier.replaceAll('\\', '/'), session: session.id, reprise: session.reprise });
+    return ajouterAuFil(camp, { de: 'commandant', commandant_id: personnage.id, commandant_nom: personnage.nom, bataille, bataille_nom: affecte.nom, en_reponse_a: entree.quand, texte: texte(sortie, 2500) });
+  }
+  const nettoyerCalendrier = (valeur) => (Array.isArray(valeur) ? valeur : []).slice(0, 32).map((b) => ({
+    dans_h: Number(b?.dans_h), but: texte(b?.but, 180), actions: texte(b?.actions, 500),
+    si: texte(b?.si, 240), repli: texte(b?.repli, 240),
+  })).filter((b) => Number.isInteger(b.dans_h) && b.dans_h >= 0 && b.dans_h <= 720 && b.dans_h % 6 === 0 && b.but && b.actions)
+    .sort((a, b) => a.dans_h - b.dans_h);
 
   // ---------------------------------------------------------------- les lieux
   function outilsDeLieu(c) {
@@ -236,13 +271,32 @@ export function creerConseilPlacement({ racine, sieges, selection, lancer = null
     }
 
     const montrer = liste(d.montrer).map((l) => { const p = L.resoudre(l); return p ? { x: Math.round(p.x), y: Math.round(p.y), nom: p.dit || L.rattacher(p.x, p.y)?.texte || '' } : null; }).filter(Boolean).slice(0, 12);
+    const pointGeste = (ref) => {
+      if (!ref || typeof ref !== 'object') return null;
+      const id = ref.unite?.id ?? ref.unite;
+      if (id != null) { const u = unites.find((x) => x.id === String(id)); return u?.x != null ? { x: u.x, y: u.y, nom: nomDe(u), id: u.id } : null; }
+      const p = L.resoudre(ref);
+      return p ? { x: Math.round(p.x), y: Math.round(p.y), nom: p.dit || L.rattacher(p.x, p.y)?.texte || '' } : null;
+    };
+    const gestes = liste(d.gestes).slice(0, 12).map((g, i) => {
+      const type = String(g?.type || '').toLowerCase(), n = Number.isInteger(Number(g?.n)) && Number(g.n) > 0 ? Number(g.n) : i + 1, dit = texte(g?.texte, 80);
+      if (type === 'fleche' || type === 'mesure') {
+        const de = pointGeste(g.de), vers = pointGeste(g.vers);
+        if (de && vers) return { n, type, de, vers, texte: dit };
+      } else if (['rond', 'croix', 'etiquette'].includes(type)) {
+        const sur = pointGeste(g.sur ?? g.vers ?? g.de);
+        if (sur) return { n, type, sur, texte: dit };
+      }
+      rejets.push(`geste ${n} : type ou lieu inconnu, ou unité sans place sur la carte`);
+      return null;
+    }).filter(Boolean);
     let enregistre = null;
     if (faits.length) {
       const [code, r] = selection.enregistrer(camp, siege, c, unites, { achats });
       if (code !== 200) { rejets.push(`rien n'a été enregistré : ${r.erreur}`); return { faits: [], rejets, montrer, unites: null }; }
       enregistre = r;
     }
-    return { faits, rejets, montrer, unites: faits.length ? unites : null, achats: faits.length ? achats : null, reserve_atouts: reserve, cout: enregistre?.cout ?? coutDe(unites, c.entrees), lieuTexte };
+    return { faits, rejets, montrer, gestes, unites: faits.length ? unites : null, achats: faits.length ? achats : null, reserve_atouts: reserve, cout: enregistre?.cout ?? coutDe(unites, c.entrees), lieuTexte };
   }
 
   // ---------------------------------------------------------------- le dossier de travail du chef
@@ -265,6 +319,16 @@ export function creerConseilPlacement({ racine, sieges, selection, lancer = null
           prix: e ? prixDe(e, u.quantite) : undefined, obligatoire: e?.obligatoire || undefined, joueur: u.joueur, x: u.x ?? undefined, y: u.y ?? undefined,
           lieu: u.x != null ? L.rattacher(u.x, u.y)?.texte : hote ? `${u.a_bord_de ? 'à bord de' : 'avec'} ${c.entrees.get(hote.ref)?.nom} (${hote.id})` : 'pas encore posé' };
       }),
+    });
+    const rosterCommandants = lireOuNul('donnees/commandants.json')?.[camp] || [];
+    ecrire('placement/commandants.json', {
+      _: "Les commandants nommés disponibles pour notre camp. Une colonne rassemble les troupes conduites par l'un d'eux ; dans le format technique `batailles`, le champ `chef` est la troupe auprès de laquelle il se tient. À l'installation, le moteur affecte automatiquement les commandants selon les noms tactiques et leurs affinités ; le joueur peut corriger ce choix dans l'onglet Colonnes.",
+      commandants: rosterCommandants.map(({ id, nom, titre, portrait, maniere, caractere, affinites }) => ({ id, nom, titre, portrait, maniere, caractere, affinites })),
+      batailles: commandantsDuCamp(camp),
+    });
+    ecrire('placement/calendrier.json', {
+      _: "Calendrier de campagne du camp, tenu par le chef des armées en blocs successifs de six heures. Consulte-le à chaque réponse. Pour le mettre à jour, renvoie le tableau complet dans le champ JSON `calendrier` ; le serveur réécrit ce fichier et l'affiche dans la phase de pose.",
+      camp, blocs: calendrierDe(lireFil(camp), camp),
     });
     const permis = (x, y) => dansZone(c.zones, x, y);
     // pour chaque porte et chaque grand repère qui nous est interdit : le point permis le plus proche, à terre et sur l'eau
@@ -293,7 +357,54 @@ export function creerConseilPlacement({ racine, sieges, selection, lancer = null
     ecrire('placement/fil.jsonl', lireFil(camp).map((m) => JSON.stringify(m)).join('\n'));
     for (const f of [selection.fichiers.secteurs, selection.fichiers.reperes, selection.fichiers.types, 'donnees/savoir-capitaine.md', 'donnees/fiches-terrain.json']) copier(f);
     if (existe('regles/livret.md')) copier('regles/livret.md');
-    // la partie précédente, vue de notre camp : les comptes rendus restés en place, sinon ceux de la dernière archive
+    // Archives fermées : matière d'étude, jamais du renseignement sur la partie en cours.
+    // On ne copie ni états, ni ordres adverses, ni anciennes règles ; les journaux d'arbitrage sont
+    // conservés comme vérité rétrospective, clairement séparée des comptes rendus accessibles en jeu.
+    const archives = existe('archives') ? fs.readdirSync(abs('archives')).sort() : [];
+    const lireJsonl = (p) => {
+      try { return fs.readFileSync(p, 'utf8').split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l)); }
+      catch { return []; }
+    };
+    for (const nom of archives.filter((a) => a.startsWith('partie-'))) {
+      const source = path.join(abs('archives'), nom), cible = path.join(bac, 'archives-parties', nom);
+      if (!fs.statSync(source).isDirectory()) continue;
+      fs.mkdirSync(cible, { recursive: true });
+      const copierArchive = (rel, destination = rel) => {
+        const src = path.join(source, ...rel.split('/'));
+        if (!fs.existsSync(src) || !fs.statSync(src).isFile()) return false;
+        const dst = path.join(cible, ...destination.split('/'));
+        fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.copyFileSync(src, dst); return true;
+      };
+      copierArchive('LISEZ-MOI.md');
+      copierArchive('palmares/palmares.json');
+      copierArchive('mj/journal.md', 'arbitre/journal.md');
+      copierArchive('mj/reponses.md', 'arbitre/reponses.md');
+      copierArchive(`ia/carnet-${camp}.md`, `camp/carnet-${camp}.md`);
+      // Fils rétrospectifs : on garde les interventions des voix d'analyse, pas les messages du public.
+      const tribune = path.join(source, 'chat', 'commentaire.jsonl');
+      if (fs.existsSync(tribune)) {
+        const lignes = lireJsonl(tribune).filter((m) => m.de === 'commentateur');
+        if (lignes.length) {
+          const dst = path.join(cible, 'commentateur-coach-analyste.jsonl');
+          fs.writeFileSync(dst, lignes.map((m) => JSON.stringify(m)).join('\n') + '\n');
+        }
+      }
+      // Conseil de composition antérieur du même camp, quel que soit le format de rangement historique.
+      for (const dossier of ['mise-en-place-v2', 'mise-en-place/v2']) {
+        const dir = path.join(source, ...dossier.split('/'));
+        if (!fs.existsSync(dir)) continue;
+        for (const f of fs.readdirSync(dir).filter((x) => x.startsWith(`conseil-${camp}`) && x.endsWith('.jsonl'))) {
+          copierArchive(`${dossier}/${f}`, `camp/conseil-pose-${f}`);
+        }
+      }
+      // Comptes rendus du camp et feuilles de ses commandants : décisions et résultats utiles à comparer.
+      const cr = path.join(source, 'comptes-rendus');
+      if (fs.existsSync(cr)) for (const f of fs.readdirSync(cr).filter((x) => x.endsWith(`-${camp}.md`))) copierArchive(`comptes-rendus/${f}`, `camp/comptes-rendus/${f}`);
+      const chefs = path.join(source, 'ia', 'commandants');
+      if (fs.existsSync(chefs)) for (const f of fs.readdirSync(chefs).filter((x) => x.startsWith(`${camp}-`) && x.endsWith('.md'))) copierArchive(`ia/commandants/${f}`, `camp/commandants/${f}`);
+    }
+    ecrire('archives-parties/LISEZ-MOI.md', `# Archives de parties précédentes\n\nCes dossiers viennent de parties terminées. Ils réunissent les fils du commentateur (y compris les passages marqués coach ou analyste), les échanges de pose de notre camp, ses carnets et comptes rendus, les feuilles de ses commandants, et les notes de l'arbitre.\n\nLes journaux et réponses de l'arbitre sont rétrospectifs et peuvent révéler des informations qui étaient cachées aux camps à l'époque. Ils servent à évaluer après coup les choix, les erreurs d'information et les règles appliquées ; ils ne renseignent jamais sur la composition, le plan ou les intentions de l'ennemi dans la partie actuelle. Les règles et prompts archivés ne sont pas fournis : seuls les fichiers courants font autorité. Les parties arrêtées sans victoire restent des expériences, pas des précédents de résultat.\n`);
+    // La partie précédente, vue de notre camp : comptes rendus restés en place, sinon ceux de la dernière archive.
     const sources = ['comptes-rendus', ...(existe('archives') ? fs.readdirSync(abs('archives')).sort().reverse().map((a) => `archives/${a}/comptes-rendus`) : [])];
     for (const d of sources) {
       if (!existe(d)) continue;
@@ -338,15 +449,17 @@ export function creerConseilPlacement({ racine, sieges, selection, lancer = null
     const base = consignes.replaceAll('{{camp}}', camp).replaceAll('{{joueur}}', siege).replaceAll('{{joueur_nom}}', s.nom).replaceAll('{{role}}', role).replaceAll('{{budget}}', String(c.budget));
     const fil = lireFil(camp), cout = coutDe(selection.compositionDe(camp, c).unites, c.entrees);
     const dernier = [...fil].reverse().find((m) => m.de === 'conseiller');
+    const calendrierActuel = calendrierDe(fil, camp);
     const suite = `\n\n---\nBudget : ${c.budget} points ; dépensé : ${Math.round(cout * 10) / 10} ; reste : ${Math.round((c.budget - cout) * 10) / 10}. La composition à jour est dans \`placement/composition.json\` (ton souverain a pu bouger des pions de sa main depuis ta dernière réponse : relis-la avant d'agir).`
       + `\nLe plan retenu jusqu'ici : ${planDe(fil) || '(rien de décidé encore)'}`
+      + `\nCALENDRIER — FICHIER À CONSULTER : \`placement/calendrier.json\`. Le serveur met ce fichier à jour après chacune de tes réponses à partir de ton champ JSON \`calendrier\`. État actuel : ${calendrierActuel.length ? JSON.stringify(calendrierActuel) + ' Recale-le et redonne le tableau complet dans ta réponse.' : 'aucun calendrier enregistré : établis-le maintenant et renvoie le tableau complet dans ta réponse.'} Tu dois toujours fournir le champ \`calendrier\`, même si tu ne changes que le texte ou la composition. Ne prétends pas l’avoir écrit si ce champ manque.`
       + (dernier?.rejets?.length ? `\nCE QUE LA TABLE A REFUSÉ de tes derniers gestes :\n- ${dernier.rejets.join('\n- ')}` : '')
       + `\n\nTON SOUVERAIN TE PARLE (${s.nom}, siège « ${siege} ») :\n${question}\n`;
     const bac = remplirBac(camp, c);
     // ses leçons des parties passées : une fois par session (avec la consigne entière, ou au premier message d'une session déjà ouverte)
     let notes = ''; try { notes = lecons ? String(lecons(siege) || '') : ''; } catch { notes = ''; }
     const aDonner = notes && !(connue && connue.lecons) ? notes : '';
-    const sortie = await (lancer || lancerDefaut)(conf, (connue ? "Rappel : tu es le chef des armées des " + camp + ", au conseil de guerre d'avant la partie ; tu réponds par l'objet JSON (texte, plan, montrer, acheter, deplacer, revendre, atouts_prendre, atouts_rendre)." : base) + aDonner + suite,
+    const sortie = await (lancer || lancerDefaut)(conf, (connue ? "Rappel : tu es le chef des armées des " + camp + ", au conseil de guerre d'avant la partie ; tu réponds par l'objet JSON (texte, plan, calendrier, montrer, gestes, acheter, deplacer, revendre, atouts_prendre, atouts_rendre). Le champ calendrier est obligatoire. Chaque renvoi [n] dans ton texte renvoie à un geste de carte." : base) + aDonner + suite,
       bac, { projet: racine.replaceAll('\\', '/'), bac: bac.replaceAll('\\', '/'), session: session.id, reprise: connue ? '--resume' : '--session-id' });
     if (!connue || aDonner) { fs.mkdirSync(path.dirname(abs(relSession(camp))), { recursive: true }); fs.writeFileSync(abs(relSession(camp)), JSON.stringify({ ...session, ...(notes ? { lecons: true } : {}) }, null, 1)); }
     const i = sortie.indexOf('{'), j = sortie.lastIndexOf('}');
@@ -354,13 +467,35 @@ export function creerConseilPlacement({ racine, sieges, selection, lancer = null
     if (i >= 0 && j > i) { try { d = JSON.parse(sortie.slice(i, j + 1)); } catch { d = null; } }
     if (!d || typeof d !== 'object') d = { texte: sortie };
     const r = appliquerGestes(camp, siege, selection.contexte(camp), d);
-    const message = ajouterAuFil(camp, { de: 'conseiller', pour: siege, texte: texte(typeof d.texte === 'string' ? d.texte : '', 4000), plan: texte(typeof d.plan === 'string' ? d.plan : planDe(fil), 800), faits: r.faits, rejets: r.rejets, montrer: r.montrer });
+    const propositionBatailles = Array.isArray(d.batailles) ? d.batailles.slice(0, 8).map((b, i) => ({
+      nom: texte(b?.nom, 40) || `Bataille ${i + 1}`,
+      chef: texte(b?.chef, 120),
+      membres: [...new Set((Array.isArray(b?.membres) ? b.membres : []).slice(0, 40).map((id) => texte(id, 120)).filter(Boolean))],
+    })).filter((b) => b.chef && b.membres.length) : [];
+    let bataillesAppliquees = [];
+    if (propositionBatailles.length) {
+      const rangement = rangerBatailles?.(camp, siege, propositionBatailles);
+      if (rangement?.erreur) r.rejets.push(`batailles non appliquées : ${rangement.erreur}`);
+      else if (rangement) bataillesAppliquees = propositionBatailles;
+      else r.rejets.push('batailles non appliquées : le service de rangement est indisponible');
+    }
+    const calendrierPropose = nettoyerCalendrier(d.calendrier);
+    const calendrier = calendrierPropose.length ? calendrierPropose : calendrierActuel;
+    enregistrerCalendrier(camp, siege, calendrier);
+    const messagesCommandants = Array.isArray(d.messages_commandants) ? d.messages_commandants.slice(0, 5) : [];
+    const message = ajouterAuFil(camp, { de: 'conseiller', pour: siege, texte: texte(typeof d.texte === 'string' ? d.texte : '', 4000), plan: texte(typeof d.plan === 'string' ? d.plan : planDe(fil), 2400), calendrier, ...(bataillesAppliquees.length ? { batailles: bataillesAppliquees } : {}), faits: r.faits, rejets: r.rejets, montrer: r.montrer, gestes: r.gestes });
+    for (const m of messagesCommandants) {
+      const bataille = texte(m?.bataille, 120), contenu = texte(m?.texte, 1200);
+      if (!bataille || !contenu || !commandantsDuCamp(camp).some((b) => b.id === bataille && b.personnage)) continue;
+      try { await ecrireAuCommandant(camp, siege, bataille, contenu, 'conseiller'); }
+      catch (e) { ajouterAuFil(camp, { de: 'table', texte: `Message au commandant de ${bataille} non transmis : ${e.message.slice(0, 150)}` }); }
+    }
     return { message, unites: r.unites, achats: r.achats, reserve_atouts: r.reserve_atouts };
   }
 
   function etat(camp, c) {
     const fil = lireFil(camp);
-    return { fil: fil.slice(-80), plan: planDe(fil), en_cours: enCours.get(camp) || null, composition: selection.compositionDe(camp, c) };
+    return { fil: fil.slice(-80), plan: planDe(fil), calendrier: calendrierDe(fil, camp), commandants: commandantsDuCamp(camp), en_cours: enCours.get(camp) || null, composition: selection.compositionDe(camp, c) };
   }
 
   async function traiter(req, res, url) {
@@ -375,9 +510,16 @@ export function creerConseilPlacement({ racine, sieges, selection, lancer = null
       const corps = await corpsDe(req), question = texte(corps.texte, 3000);
       if (!question) { repondre(res, 400, { erreur: 'Message vide.' }); return true; }
       if (enCours.has(camp)) { repondre(res, 409, { erreur: 'Le chef des armées répond déjà : un instant.' }); return true; }
+      const commandantId = texte(corps.commandant_id, 120);
       enCours.set(camp, new Date().toISOString());
-      ajouterAuFil(camp, { de: siege, texte: question });
+      if (!commandantId) ajouterAuFil(camp, { de: siege, texte: question });
       try {
+        if (commandantId) {
+          const choix = commandantsDuCamp(camp).find((b) => b.personnage?.id === commandantId);
+          if (!choix) { enCours.delete(camp); repondre(res, 422, { erreur: 'Ce commandant ne dirige aucune de vos batailles.' }); return true; }
+          await ecrireAuCommandant(camp, siege, choix.id, question, siege);
+          enCours.delete(camp); repondre(res, 200, etat(camp, selection.contexte(camp))); return true;
+        }
         const r = await demander(camp, siege, question);
         enCours.delete(camp);
         repondre(res, 200, { ...etat(camp, selection.contexte(camp)), message: r.message, unites: r.unites, achats: r.achats, reserve_atouts: r.reserve_atouts });
@@ -392,5 +534,5 @@ export function creerConseilPlacement({ racine, sieges, selection, lancer = null
     return true;
   }
 
-  return { traiter, appliquerGestes, remplirBac, relFil, relSession };
+  return { traiter, appliquerGestes, remplirBac, relFil, relSession, relCalendrier };
 }

@@ -1,5 +1,5 @@
-// LE SUIVI — ce que le moteur de tour (outils/executer.mjs) écrivait en plus des quartiers, repris pour la boucle par
-// événements. HORS PARTIE : rien ici n'est branché sur le serveur.
+// LE SUIVI — ce que le moteur de tour (outils/executer.mjs) écrivait en plus des quartiers, repris par la boucle par
+// événements (outils/horloge-tour.mjs, activée dans echelles/ville.json).
 //
 // L'horloge (horloge.mjs + horloge-resout.mjs) sait dans quel QUARTIER est chaque troupe à chaque minute. Le moteur de
 // tour, lui, écrivait aussi :
@@ -15,13 +15,73 @@
 //     → { poses, postures, en_marche, rangees, suites: [{ pion, ordre }], attentes: [{ pion, raison }] }
 //   dossier({ tour, heures, resultat, verite })  → le texte du dossier
 import { positions } from './horloge-ecrit.mjs';
-import { familleDe } from './horloge-rencontres.mjs';
+import { familleDe, ficheDe } from './horloge-rencontres.mjs';
+import { capVers, ventDe, vitesseNavire } from './meteo.mjs';
 import { placer, faceVers, FORMATIONS } from '../page/formation.js';
+import fs from 'node:fs';
 import { lireReglages as reglagesVivres, requisitionner } from './vivres.mjs';
 import { postesDesRoles } from './roles-chateau.mjs';
 import { lireReglages as reglagesPeuple, jouerGeste, GESTES, ligneDuDossier } from './peuple.mjs';
 import { marquer as marquerRemparts, lireReglages as reglagesRemparts } from './remparts.mjs';
 import { lirePlan, enceintesCloses, trouverLieu, lieuAuPoint, pointLieu, connuDe, poster, sansPoste } from './lieux-chateau.mjs';
+
+const reperesLittoraux = (() => { try { return JSON.parse(fs.readFileSync(new URL('../donnees/reperes.json', import.meta.url), 'utf8')).reperes || []; } catch { return []; } })();
+const platLittoral = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+function lieuDeDebarquement(lieu) {
+  const repere = lieu?.repere;
+  if (!repere?.nom || !Number.isFinite(lieu?.x) || !Number.isFinite(lieu?.y)) return null;
+  const ref = reperesLittoraux.find((r) => platLittoral(r.nom) === platLittoral(repere.nom));
+  if (!ref || !Number.isFinite(ref.x) || !Number.isFinite(ref.y)) return null;
+  if (Math.hypot(lieu.x - ref.x, lieu.y - ref.y) > 60) return null;
+  const nature = platLittoral(`${ref.genre || ''} ${ref.nom}`);
+  const quai = /quai|mole/.test(nature);
+  return quai ? { ref, quai } : null;
+}
+function routeAuQuai(navire, secteurBut, pointBut, { carte, types, verite }) {
+  const centre = (id) => carte?.secteurs?.find((s) => s.id === id)?.centre;
+  const origine = Number.isFinite(navire.x) && Number.isFinite(navire.y) ? [navire.x, navire.y] : centre(navire.secteur);
+  if (!origine || !Number.isFinite(pointBut?.x) || !Number.isFinite(pointBut?.y)) return null;
+  const but = [pointBut.x, pointBut.y];
+  const vent = ventDe(verite), meilleurs = new Map([[navire.secteur, 0]]), precedents = new Map(), fermes = new Set();
+  if (navire.secteur === secteurBut) {
+    const cap = capVers({ x: origine[0], y: origine[1] }, { x: but[0], y: but[1] });
+    const kmh = vitesseNavire(ficheDe(types, navire), navire.type, cap, vent).kmh;
+    return kmh > 0 ? [{ de: navire.secteur, vers: secteurBut, a: origine, b: but, kmh }] : null;
+  }
+  while (true) {
+    let u = null;
+    for (const [id, cout] of meilleurs) if (!fermes.has(id) && (u === null || cout < meilleurs.get(u))) u = id;
+    if (u === null || u === secteurBut) break;
+    fermes.add(u);
+    const A = u === navire.secteur ? origine : centre(u);
+    if (!A) continue;
+    for (const lien of carte.liens || []) {
+      const vers = lien.de === u ? lien.vers : lien.vers === u ? lien.de : null;
+      if (!vers || (lien.par !== 'eau' && !(vers === secteurBut && lien.par === 'quai'))) continue;
+      const B = vers === secteurBut ? but : centre(vers);
+      if (!B) continue;
+      const distance = Math.hypot(B[0] - A[0], B[1] - A[1]);
+      const cap = capVers({ x: A[0], y: A[1] }, { x: B[0], y: B[1] });
+      const kmh = vitesseNavire(ficheDe(types, navire), navire.type, cap, vent).kmh;
+      if (!(kmh > 0)) continue;
+      const cout = meilleurs.get(u) + distance / (kmh * 1000) * 60;
+      if (cout < (meilleurs.get(vers) ?? Infinity)) { meilleurs.set(vers, cout); precedents.set(vers, { de: u, a: A, b: B, kmh }); }
+    }
+  }
+  if (!meilleurs.has(secteurBut)) return null;
+  const route = [];
+  for (let v = secteurBut; v !== navire.secteur;) {
+    const etape = precedents.get(v);
+    if (!etape) return null;
+    route.unshift({ ...etape, vers: v }); v = etape.de;
+  }
+  return route;
+}
+function distancePointSegment(p, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], n = dx * dx + dy * dy || 1;
+  const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / n));
+  return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
+}
 
 // le plan du château et les enceintes closes, lus une fois ; `chateau: null` passé à tenir() n'écrit aucun poste
 let CHATEAU = undefined;
@@ -78,7 +138,7 @@ export function libelles(catalogue) {
  */
 export function tenir(verite, r, { ordres = [], carte = null, types = null, jusqu = Infinity, base = 0, tour = 0, catalogue = null, etat = {}, chateau = undefined } = {}) {
   const suitesPrises = (etat.suites ||= new Set());
-  const bilan = { poses: 0, postures: 0, en_marche: 0, rangees: 0, postees: 0, suites: [], attentes: [], portes: [] };
+  const bilan = { poses: 0, postures: 0, en_marche: 0, rangees: 0, postees: 0, debarques: [], suites: [], attentes: [], portes: [] };
   const ch = chateau === undefined ? chateauParDefaut() : chateau;      // { plan, enceintes } : au Donjon Rouge, toute troupe tient un lieu du plan
   const L = libelles(catalogue), parId = Object.fromEntries((verite.pions || []).map((p) => [p.id, p]));
   const sect = (id) => carte?.secteurs?.find((s) => s.id === id), nomDe = (id) => sect(id)?.nom || id;
@@ -113,7 +173,10 @@ export function tenir(verite, r, { ordres = [], carte = null, types = null, jusq
   }
 
   // sans ordre neuf, la troupe poursuit sa marche gardée, ou reçoit l'ordre parti au tour d'avant (comme le fait l'horloge)
-  const deBut = (id, b) => ({ siege: null, depart: 0, sans_feuille: true, o: { unite: { id }, verbe: { id: b.verbe in POSTURE ? b.verbe : 'se-porter' }, lieu: { secteur: { id: b.vers }, x: b.x, y: b.y, texte: b.lieu } } });
+  const deBut = (id, b) => {
+    const repere = b.verbe === 'debarquer' ? reperesLittoraux.find((r) => platLittoral(r.nom) === platLittoral(b.lieu)) : null;
+    return { siege: null, depart: 0, sans_feuille: true, o: { unite: { id }, verbe: { id: b.verbe === 'debarquer' || b.verbe in POSTURE ? b.verbe : 'se-porter' }, lieu: { secteur: { id: b.vers }, x: b.x, y: b.y, texte: b.lieu, ...(repere ? { repere: { nom: repere.nom } } : {}) } } };
+  };
   for (const d of verite.ordres_differes || []) if (d?.but?.vers && (d.tour == null || d.tour === tour) && (!ordreDe[d.pion] || ordreDe[d.pion].ancien)) ordreDe[d.pion] = deBut(d.pion, d.but);
   for (const p of verite.pions || []) if (p.en_marche?.vers && (!ordreDe[p.id] || ordreDe[p.id].ancien)) ordreDe[p.id] = deBut(p.id, p.en_marche);
 
@@ -123,6 +186,91 @@ export function tenir(verite, r, { ordres = [], carte = null, types = null, jusq
   // les troupes dont l'ordre attend encore son moment (« à la nuit tombée », un signal…) : l'horloge ne les a pas fait
   // partir, le suivi ne les met ni en marche ni à un autre point
   const attendent = new Set(r.attendent || []);
+  // DÉBARQUER : l'ordre du passager entraîne son navire porteur jusqu'au quai, selon vent, vitesse et route maritime.
+  // Une rencontre navale sur la route laisse le mouvement à l'arbitre ; le navire n'est jamais téléporté au quai.
+  // Le livret limite le débarquement à un pion par quai et par heure, même si plusieurs unités reçoivent le même ordre.
+  const vus = (etat.vus ||= new Set()), mouvementsNavires = new Map();
+  const signalerDebarquement = (id, raison) => {
+    const cle = `debarquement-attente|${id}|${raison}`;
+    if (vus.has(cle)) return;
+    vus.add(cle); bilan.attentes.push({ pion: id, raison, laisse: true });
+  };
+  const candidatsDebarquement = Object.entries(ordreDe).map(([id, x], ordre) => ({ id, x, ordre }))
+    .filter(({ id, x }) => ordreDe[id] === x && x.o?.verbe?.id === 'debarquer' && parId[id]?.a_bord_de)
+    .sort((a, b) => (a.x.depart || 0) - (b.x.depart || 0) || a.ordre - b.ordre);
+  for (const [id, x] of Object.entries(ordreDe)) if (!x.sans_feuille && x.o?.verbe?.id !== 'debarquer' && parId[id]?.en_marche?.verbe === 'debarquer') delete parId[id].en_marche;
+  for (const { id, x } of candidatsDebarquement) {
+    const p = parId[id], o = x.o;
+    if (!p || NOBEIT.includes(p.etat) || !(p.effectif > 0) || prises.has(id) || attendent.has(id) || (x.depart || 0) > jusqu) continue;
+    const navire = parId[p.a_bord_de], cible = lieuDeDebarquement(o.lieu), secteur = o.lieu?.secteur?.id;
+    if (!navire || !types || familleDe(types, navire.type) !== 'navires' || navire.camp !== p.camp) {
+      signalerDebarquement(id, `débarquement refusé : le navire porteur « ${p.a_bord_de} » est introuvable ou n'appartient pas à ce camp`); continue;
+    }
+    if (!cible || !secteur) {
+      signalerDebarquement(id, 'débarquement en attente : choisis un quai connu'); continue;
+    }
+    if (!cible.quai && !['chalands', 'barques'].includes(navire.type)) {
+      signalerDebarquement(id, `débarquement refusé : ${navire.nom} ne peut débarquer qu'à un quai`); continue;
+    }
+    const cleMouvement = `${navire.id}|${cible.ref.id || platLittoral(cible.ref.nom)}`;
+    let mouvement = mouvementsNavires.get(navire.id);
+    if (mouvement && mouvement.cible !== cleMouvement) { signalerDebarquement(id, `${navire.nom} reçoit des ordres de débarquement vers plusieurs quais dans le même tour ; chaque navire ne peut suivre qu'une destination implicite à la fois`); continue; }
+    if (!mouvement) {
+      mouvement = { cible: cleMouvement, atteint: false, minute: x.depart || 0, bloque: null };
+      const distanceInitiale = Number.isFinite(navire.x) && Number.isFinite(navire.y) ? Math.hypot(navire.x - cible.ref.x, navire.y - cible.ref.y) : Infinity;
+      if (navire.secteur === secteur && distanceInitiale <= 90) mouvement.atteint = true;
+      else if (ordreDe[navire.id]) mouvement.bloque = `${navire.nom} a déjà un ordre propre ; le moteur ne détourne pas son navire pour ce débarquement`;
+      else {
+        const route = routeAuQuai(navire, secteur, cible.ref, { carte, types, verite });
+        if (!route?.length) mouvement.bloque = `${navire.nom} ne trouve pas de route navigable vers ${cible.ref.nom}`;
+        else {
+          const ennemis = (verite.pions || []).filter((q) => q.id !== navire.id && q.camp && q.camp !== navire.camp && q.camp !== 'peuple' && (q.effectif > 0 || q.nefs > 0) && familleDe(types, q.type) === 'navires' && Number.isFinite(q.x) && Number.isFinite(q.y));
+          const rencontre = route.map((e) => ennemis.find((q) => [e.de, e.vers].includes(q.secteur) && distancePointSegment([q.x, q.y], e.a, e.b) <= 200)).find(Boolean);
+          if (rencontre) mouvement.bloque = `la route de ${navire.nom} vers ${cible.ref.nom} passe à portée de ${rencontre.nom} ; résous d'abord la rencontre navale`;
+          else {
+            let reste = Math.max(0, jusqu - (x.depart || 0)), ecoule = 0;
+            for (const e of route) {
+              if (!reste) break;
+              const distance = Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]), duree = distance / (e.kmh * 1000) * 60;
+              if (reste >= duree) { navire.x = e.b[0]; navire.y = e.b[1]; navire.secteur = e.vers; reste -= duree; ecoule += duree; }
+              else { const part = reste / duree; navire.x = Math.round(e.a[0] + (e.b[0] - e.a[0]) * part); navire.y = Math.round(e.a[1] + (e.b[1] - e.a[1]) * part); ecoule += reste; reste = 0; }
+            }
+            const distanceFinale = Math.hypot(navire.x - cible.ref.x, navire.y - cible.ref.y);
+            mouvement.atteint = navire.secteur === secteur && distanceFinale <= 90;
+            mouvement.minute = (x.depart || 0) + ecoule;
+            if (ecoule > 0) {
+              navire.marche_au_tour = tour;
+              navire.posture = mouvement.atteint ? `accosté à ${cible.ref.nom}` : `en route vers ${cible.ref.nom} pour débarquer`;
+              navire.lieu = mouvement.atteint ? cible.ref.nom : `${nomDe(navire.secteur)} — en route vers ${cible.ref.nom}`;
+              for (const q of verite.pions || []) if (q.a_bord_de === navire.id) { q.x = navire.x; q.y = navire.y; q.secteur = navire.secteur; q.lieu = navire.lieu; }
+            }
+            if (!mouvement.atteint) mouvement.bloque = `${navire.nom} a fait route vers ${cible.ref.nom}, mais il lui reste ${Math.round(distanceFinale)} m ; les troupes restent à bord jusqu'à l'arrivée`;
+          }
+        }
+      }
+      mouvementsNavires.set(navire.id, mouvement);
+    }
+    if (!mouvement.atteint) {
+      if (!mouvement.ordrePropre) p.en_marche = { vers: secteur, x: cible.ref.x, y: cible.ref.y, lieu: cible.ref.nom, verbe: 'debarquer', depuis: p.en_marche?.depuis ?? tour, avance: 0 };
+      signalerDebarquement(id, mouvement.bloque || `${navire.nom} n'a pas atteint ${cible.ref.nom}`); continue;
+    }
+    const xTerre = Number.isFinite(o.lieu.x) ? o.lieu.x : cible.ref.x, yTerre = Number.isFinite(o.lieu.y) ? o.lieu.y : cible.ref.y;
+    const ennemi = (verite.pions || []).find((q) => q.id !== id && q.camp && q.camp !== p.camp && q.camp !== 'peuple' && q.effectif > 0 && !q.a_bord_de && !NOBEIT.includes(q.etat)
+      && q.secteur === secteur && Number.isFinite(q.x) && Number.isFinite(q.y) && Math.hypot(q.x - xTerre, q.y - yTerre) <= 100);
+    if (ennemi) { signalerDebarquement(id, `${cible.ref.nom} est contesté par ${ennemi.nom} ; le débarquement demande d'abord la résolution du combat`); continue; }
+    const debut = base + Math.max(x.depart || 0, mouvement.minute), fin = Number.isFinite(jusqu) ? base + jusqu : base + 720;
+    const premiereHeure = Math.floor(debut / 60), derniereHeure = Math.floor(Math.max(debut, fin - 1e-6) / 60);
+    const quai = cible.ref.id || platLittoral(cible.ref.nom);
+    let heure = premiereHeure;
+    while (heure <= derniereHeure && vus.has(`debarquement|${quai}|${heure}`)) heure++;
+    if (heure > derniereHeure) { signalerDebarquement(id, `${cible.ref.nom} a déjà reçu un pion cette heure ; le suivant attend l'heure prochaine`); continue; }
+    vus.add(`debarquement|${quai}|${heure}`); dits[id] = true;
+    p.x = xTerre; p.y = yTerre; p.secteur = secteur; p.lieu = o.lieu.texte || cible.ref.nom;
+    delete p.a_bord_de; delete p.en_marche;
+    p.posture = cible.quai ? 'débarqué au quai' : 'débarqué en désordre';
+    bilan.poses++;
+    bilan.debarques.push({ pion: id, navire: navire.id, lieu: p.lieu, minute: heure * 60, quai: cible.ref.nom, en_desordre: !cible.quai });
+  }
   // l'état d'avant ce morceau : une troupe déjà en formation, ou déjà au lieu que dit son ordre, n'est pas replacée
   const avant = Object.fromEntries((verite.pions || []).map((p) => [p.id, { lieu: p.lieu, formation: !!p.formation }]));
   const laisser = (id, x, raison) => {
@@ -131,7 +279,7 @@ export function tenir(verite, r, { ordres = [], carte = null, types = null, jusq
     dits[id] = true;
     bilan.attentes.push({ pion: id, raison: `ordre non exécuté par l'horloge (${x.o.verbe?.libelle || x.o.verbe?.id || '?'}) : ${raison}`, laisse: true });
   };
-  // CE QUE L'HORLOGE NE DÉPLACE PAS : un dragon, un navire, une troupe embarquée. Leur ordre neuf est dit une fois à
+  // CE QUE L'HORLOGE NE DÉPLACE PAS : un dragon, un navire, une troupe embarquée sans débarquement valide. Leur ordre neuf est dit une fois à
   // l'arbitre (section « à toi » du dossier) au lieu d'être passé sous silence : sans cela il croit la chose faite, et
   // ne la découvre qu'en relisant les ordres (« HORLOGE FAUSSE : le dragon n'a pas été posé », « n'a pas débarqué »).
   if (types) {
@@ -142,6 +290,7 @@ export function tenir(verite, r, { ordres = [], carte = null, types = null, jusq
       if (NOBEIT.includes(p.etat)) continue;
       const fam = familleDe(types, p.type), embarquee = !!p.a_bord_de;
       if (!embarquee && fam !== 'dragons' && fam !== 'navires') continue;
+      if (verbe === 'debarquer') continue;      // traité plus haut avec le navire porteur et le quai demandé
       const lib = o.verbe?.libelle || verbe || '?', dest = o.lieu?.secteur?.id || p.secteur;
       const ou_ = o.lieu?.texte || o.lieu?.secteur?.nom || nomDe(dest);
       // une question à l'arbitre (ou un arrêt du temps sur un navire) porte déjà cet ordre : rien à redire
@@ -163,6 +312,7 @@ export function tenir(verite, r, { ordres = [], carte = null, types = null, jusq
     if (!p || !p.secteur || p.a_bord_de || NOBEIT.includes(p.etat) || !(p.effectif > 0 || p.effectif == null)) continue;
     if (prises.has(id) || (x.depart || 0) > jusqu || attendent.has(id)) continue;
     if (refuses.has(id)) { laisser(id, x, (r.refus || []).find((y) => y.pion === id)?.raison || 'refusé'); continue; }
+    if (verbe === 'debarquer') continue;      // déjà à terre, ou motif précis consigné par le résolveur de débarquement
     if (o.verbe?.libre) { laisser(id, x, 'ordre en phrases'); continue; }
     if (r.rangs?.[id] === 'couverture' || r.rangs?.[id] === 'réserve') continue;      // rangée par l'horloge dans l'assaut de sa bataille : elle couvre ou reste, rien à poser ni à signaler
     // UN ORDRE DE TIR : si l'horloge a ouvert le tir, l'ordre EST exécuté — le dossier disait « non exécuté » d'un tir joué

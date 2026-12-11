@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Port-Réal brûla, le Donjon tint — fin de partie</title>
+<style>
+  /* pour le PDF : les fonds sombres et les images s'impriment, sans marge blanche ; un moment ne se coupe pas entre deux pages */
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 0; }
+  @media print { .moment, .paire, blockquote, .tribune figure { break-inside: avoid; } }
+  :root { --fond: #14110f; --encre: #efe6d6; --pale: #a89c88; --or: #c9a24a; --rouge: #a3182b; --vert: #2f6b45; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--fond); color: var(--encre); font: 18px/1.55 Georgia, 'Times New Roman', serif; }
+  header { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 6vh 6vw;
+    background: radial-gradient(ellipse at 50% 30%, #2a211a 0%, var(--fond) 70%); }
+  .fin { letter-spacing: .5em; text-transform: uppercase; color: var(--pale); font-size: .8rem; }
+  h1 { font-size: clamp(2.6rem, 8vw, 7rem); line-height: 1.02; font-weight: 400; margin: 2vh 0; text-wrap: balance; }
+  .issue { font-size: clamp(1.4rem, 3.4vw, 2.6rem); color: var(--or); letter-spacing: .12em; text-transform: uppercase; }
+  .sous { color: var(--pale); max-width: 46rem; margin-top: 2vh; font-style: italic; text-wrap: balance; }
+  .points { font-size: clamp(3rem, 9vw, 7rem); color: var(--or); line-height: 1; margin-top: 4vh; }
+  .points small { display: block; font-size: .9rem; letter-spacing: .3em; text-transform: uppercase; color: var(--pale); margin-top: .6rem; }
+  main { max-width: 1180px; margin: 0 auto; padding: 0 5vw 12vh; }
+  h2 { font-weight: 400; font-size: .85rem; letter-spacing: .45em; text-transform: uppercase; color: var(--pale); text-align: center; margin: 10vh 0 5vh; }
+  .moment { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; margin-bottom: 9vh; }
+  .moment:nth-child(even) { grid-template-columns: 1fr 1.35fr; } .moment:nth-child(even) .vue { order: 2; }
+  .vue img, .sans-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #3a2f25; background: #1d1814; }
+  .rang { font-size: clamp(4rem, 9vw, 7.5rem); line-height: .85; color: var(--or); }
+  .rang sup { font-size: .22em; letter-spacing: .3em; color: var(--pale); vertical-align: top; margin-left: .5em; text-transform: uppercase; }
+  .moment h3 { font-weight: 400; font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.15; margin: 1rem 0 .9rem; text-wrap: balance; }
+  .camp { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--pale); }
+  .camp.noirs { color: #d9727f; } .camp.verts { color: #7fc29a; }
+  .premier { display: block; } .premier .vue { margin-bottom: 2.5rem; } .premier .dit { text-align: center; max-width: 48rem; margin: 0 auto; }
+  table { margin: 0 auto; border-collapse: collapse; min-width: min(36rem, 100%); }
+  td { padding: .55rem 1rem; border-bottom: 1px solid #2c241d; } td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--or); white-space: nowrap; }
+  tr.total td { border-top: 2px solid var(--or); border-bottom: 0; font-size: 1.4rem; padding-top: 1rem; }
+  .paire { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 8vh; }
+  .paire h4 { font-weight: 400; font-size: .75rem; letter-spacing: .35em; text-transform: uppercase; color: var(--pale); margin-bottom: .6rem; }
+  .paire strong { display: block; font-weight: 400; font-size: 1.5rem; color: var(--or); margin-bottom: .4rem; }
+  blockquote { margin: 14vh auto 0; max-width: 52rem; text-align: center; font-size: clamp(1.5rem, 3.6vw, 2.7rem); line-height: 1.3; font-style: italic; text-wrap: balance; }
+  .tribune { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 2rem; }
+  .tribune figure { margin: 0; } .tribune img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #3a2f25; background: #1d1814; }
+  .tribune figcaption { margin-top: .7rem; font-size: .95rem; line-height: 1.45; color: var(--encre); }
+  .tribune figcaption b { display: block; font-weight: 400; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--or); margin-bottom: .25rem; }
+  @media (max-width: 800px) { .tribune, .moment, .moment:nth-child(even), .paire { grid-template-columns: 1fr; gap: 1.5rem; } .moment:nth-child(even) .vue { order: 0; } }
+</style></head><body>
+<header>
+  <p class="fin">Fin de la partie</p>
+  <h1>Port-Réal brûla, le Donjon tint</h1>
+  <p class="issue">Échec des Noirs — victoire de la défense</p>
+  <p class="sous">Les Verts remportèrent la victoire au sixième jour : les Noirs avaient pris des quartiers, mais le Donjon Rouge tenait encore.</p>
+  <p class="points">+19<small>points de l'attaquant (les Noirs)</small></p>
+</header>
+<main>
+  <h2>Les cinq moments de la partie</h2>
+  <section class="moment">
+    <div class="vue"><img src="moment-5.png" alt=""></div>
+    <div class="dit"><p class="rang">5<sup>tour 9</sup></p><h3>Le grain contre la foule</h3><p class="camp noirs">noirs</p><p>À la Gadoue, les habitants s'étaient soulevés contre les Noirs entrés par la brèche. Les marins distribuèrent du grain, et la foule se défit avant d'en venir aux mains : les sacs avaient obtenu ce que les épées auraient payé de sang.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-4.png" alt=""></div>
+    <div class="dit"><p class="rang">4<sup>tour 5</sup></p><h3>La Gadoue céda</h3><p class="camp noirs">noirs</p><p>Sous les mantelets, les sapeurs poursuivirent leur ouvrage malgré les carreaux qui leur enlevèrent une douzaine d'hommes. À la fin de l'heure, la maçonnerie de la Gadoue s'effondra ; plus à l'ouest, deux troupes noires prirent pied sur le rempart désert.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-3.png" alt=""></div>
+    <div class="dit"><p class="rang">3<sup>tour 32</sup></p><h3>Les Fours changèrent de maîtres</h3><p class="camp les deux">les deux</p><p>Encerclés depuis l'assaut nocturne, les hommes d'armes verts du coin des Fours décrochèrent en ordre au premier quart de l'heure. Une contre-attaque venue de la poterne les recueillit place des Officiers, sans nouveau combat ; derrière eux, la barricade resta aux Noirs.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-2.png" alt=""></div>
+    <div class="dit"><p class="rang">2<sup>tour 45</sup></p><h3>Le feu dévora les siens</h3><p class="camp verts">verts</p><p>Otto fit déchaîner Dreamfyre pour surprendre Syrax au sol, mais Rhaenyra reprit l'air dès qu'elle vit le dragon s'élever. Sans cavalière, Dreamfyre incendia le quartier de la porte des Dragons puis partit se poser hors des murs ; la foule se souleva contre les Verts.</p></div>
+  </section>
+  <section class="moment premier">
+    <div class="vue"><img src="moment-1.png" alt=""></div>
+    <div class="dit"><p class="rang">1<sup>tour 50</sup></p><h3>La poterne resta fermée</h3><p class="camp verts">verts</p><p>Les Noirs avaient disputé sept manches aux défenseurs des Rues de la poterne ; leurs jurés, amputés de plus d'un tiers de leur troupe, avaient déjà quitté la mêlée. Lorsque l'ordre de Rhaenyra arriva, l'assaut rompit en ordre vers le marché aux poissons, sans poursuite. Les Verts gardèrent le pied du château, et la poterne ne s'ouvrit pas.</p></div>
+  </section>
+  <h2>Le compte de l'arbitre</h2>
+  <table><tr><td>relève du roi, attente sans pied solide dans le Donjon</td><td>-3</td></tr><tr><td>Vieille Porte et porte de la Gadoue forcées et tenues</td><td>+4</td></tr><tr><td>colère contre les Noirs dans les murs</td><td>-1</td></tr><tr><td>quartiers garnis tenus par les Noirs, après plafond partagé avec les portes</td><td>+6</td></tr><tr><td>colère contre les Verts dans les murs</td><td>+13</td></tr>
+    <tr class="total"><td>Échec (points de l'attaquant (les Noirs))</td><td>+19</td></tr></table>
+  <div class="paire">
+    <div><h4>Le héros de la partie</h4><strong>Les Hommes d'armes (2) des Verts</strong><p>Ils repoussèrent l'assaut du coin des Fours, sortirent ensuite de l'encerclement nocturne et tinrent encore les Rues de la poterne, ébranlés mais présents, jusqu'au repli des Noirs.</p></div>
+    <div><h4>La décision la plus chère</h4><strong>Otto Hightower</strong><p>Déchaîner Dreamfyre contre Syrax : la reine échappa au piège, le quartier de la porte des Dragons brûla, ses habitants se soulevèrent contre les Verts et le dragon resta hors des murs, sans cavalière pour le ramener.</p></div>
+  </div>
+  
+  <blockquote>La ville avait crié contre ses maîtres, mais le roi dormait encore derrière leurs murs.</blockquote>
+</main></body></html>

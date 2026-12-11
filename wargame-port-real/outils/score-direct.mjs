@@ -15,14 +15,27 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 export const REL = path.join('etat', 'score.json');
-export const SEUILS = [{ a: 45, nom: 'Triomphe' }, { a: 35, nom: 'Victoire' }, { a: 20, nom: 'Victoire amère' }];
+export const SEUILS = [{ a: 45, nom: 'Triomphe' }, { a: 35, nom: 'Victoire' }, { a: 25, nom: 'Victoire amère' }];
 const HORS_COMPTE = 'Rhaenyra tuée ou prise (−10, si l\'arbitre ne l\'a pas encore notée sur Syrax), Daemon tué ou pris (−6), Vhagar maître du ciel (−6), trésor brûlé ou pillé (−2), réduit incendié (−3)';
+
+/** Tranche de sept points non centrée sur le score : les seuils restent au cœur de leurs tranches. */
+export function fourchette(total) {
+  const seuil = SEUILS.find((s) => Math.abs(total - s.a) <= 3);
+  const min = seuil ? seuil.a - 3 : Math.floor(total / 7) * 7;
+  const max = min + 6;
+  const fmt = (n) => n < 0 ? `−${Math.abs(n)}` : String(n);
+  return { min, max, texte: `${fmt(min)}–${fmt(max)}` };
+}
 
 let cache = { cle: '', valeur: null };
 export function calculer(racine) {
   const verite = path.join(racine, 'etat', 'verite.json');
   let cle = '';
-  try { cle = racine + '|' + fs.statSync(verite).mtimeMs; } catch { return { erreur: 'pas de vérité du terrain' }; }
+  try {
+    cle = racine + '|' + fs.statSync(verite).mtimeMs
+      + '|' + fs.statSync(path.join(racine, 'outils', 'resoudre.mjs')).mtimeMs
+      + '|' + fs.statSync(path.join(racine, 'outils', 'issue.mjs')).mtimeMs;
+  } catch { return { erreur: 'état ou règles de score introuvables' }; }
   if (cache.cle === cle) return cache.valeur;
   const r = spawnSync(process.execPath, [path.join(racine, 'outils', 'resoudre.mjs'), 'score', '--essai'],
     { cwd: racine, env: { ...process.env, WARGAME_RACINE: racine }, encoding: 'utf8', windowsHide: true, timeout: 20000 });
@@ -69,7 +82,8 @@ const signe = (n) => (n > 0 ? '+' + n : String(n));
 export function consigne(S) {
   if (!S || S.erreur) return '';
   const h = (S.historique || []).slice(-6).map((t) => `tour ${t.tour} : ${signe(t.total)}`).join(' ; ');
-  return `\n\nLE SCORE À CET INSTANT (points de l'attaquant, les Noirs ; le public le voit à l'écran) : ${signe(S.total)} → ${S.issue}. Seuils : 20 victoire amère, 35 victoire, 45 triomphe ; en dessous de 20, la défense a gagné.\n`
+  return `\n\nLE SCORE À CET INSTANT (points de l'attaquant, les Noirs ; le public le voit à l'écran) : ${signe(S.total)} → ${S.issue}. Seuils : 25 victoire amère, 35 victoire, 45 triomphe ; en dessous de 25, la défense a gagné.\n`
+    + `Le Donjon Rouge tenu est obligatoire pour les issues « Victoire » et « Triomphe » ; sans lui, l'issue est plafonnée à « Victoire amère ». Portes et quartiers partagent un plafond de 10 points, les portes étant comptées d'abord. La pression de l'ost et les lieux intérieurs tenus sont déjà compris dans le total.\n`
     + (S.lignes.length ? S.lignes.map((l) => `  ${signe(l.points).padStart(4)}  ${l.quoi}`).join('\n') + '\n' : '  (rien n\'est encore marqué)\n')
     + (h ? `Aux tours précédents : ${h}.\n` : '')
     + `Ce compte est provisoire : il ignore ce que l'arbitre ne déclare qu'à la fin (${HORS_COMPTE}). Si l'un de ces faits est arrivé, dis-le et corrige de tête.\n`;

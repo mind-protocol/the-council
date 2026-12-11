@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { preparerTour } from './chronologie.mjs';
+import { dragonsEnVol } from './cavaliers.mjs';
 import { pairesDeTir, horsTirsInstalles } from './tirs-installes.mjs';
 import { tourParEvenements } from './horloge-boucle.mjs';
 import { dossier } from './horloge-suit.mjs';
@@ -95,7 +96,7 @@ export function avancerLeTour(racine, tour = null, { sansArret = false } = {}) {
   let r; const regle = [];      // ce que l'horloge règle pendant cet appel : écrit au journal de l'arbitre à la fin
   for (;;) {
     const borne = parHeure ? Math.min(M.horizon, Math.max(60 * base, (Math.floor(M.minute / 60) + 1) * 60)) : M.horizon;
-    r = tourParEvenements({ verite, carte, types, ordres: M.ordres, horizon: borne, moment: M.moment, tour: M.tour },
+    r = tourParEvenements({ verite, carte, types, ordres: M.ordres, horizon: borne, moment: M.moment, tour: M.tour, volsTraces: [...dragonsEnVol(M.tour, racine)] },
       { catalogue, reprise: { minute: M.minute, etat: deJson(M.etat) }, unArret: !sansArret });
     M.minute = r.minute; M.etat = enJson(r.etat); M.ordres = r.ordres; M.fini = r.fini; M.arrets += r.arrets.length;
     M.questions.push(...r.questions); M.journal.push(...r.journal); M.deplaces.push(...r.deplaces); regle.push(...r.journal);
@@ -104,7 +105,7 @@ export function avancerLeTour(racine, tour = null, { sansArret = false } = {}) {
     if (!r.fini || borne >= M.horizon) break;      // un arrêt du temps (l'arbitre répond, puis on reprend), ou le bout du tour
     // un échange de tirs installé (les mêmes se tiraient déjà dessus au tour d'avant, sans bouger) ne coupe pas : il se rejoue chaque heure
     const pairesDAvant = pairesDeTir(lireJson(path.join(racine, 'mj', 'evenements', `tour-${deux(M.tour - 1)}.json`)));
-    if (horsTirsInstalles(M.journal, pairesDAvant, M.deplaces).length || M.questions.some(AU_CONTACT)) {      // l'heure a fini et l'on s'est battu : le tour s'arrête ici
+    if (horsTirsInstalles(M.journal, pairesDAvant, M.deplaces).length || r.questions.some(AU_CONTACT)) {      // seules les questions nouvelles de cette heure signalent un contact ; celles déjà arbitrées ne recoupent pas le tour
       M.coupe = { heures: borne / 60, prevues: M.heures };
       M.horizon = borne; M.heures = borne / 60; if (M.moment) M.moment = { ...M.moment, heures: M.heures };
       break;
