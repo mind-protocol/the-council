@@ -1,7 +1,7 @@
 {
   "_lisez_moi": "Ce que sait le capitaine des Galères de guerre, qui commande « Flotte » pour les noirs : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
   "camp": "noirs",
-  "tour": 5,
+  "tour": 6,
   "bataille": {
     "id": "rhaenyra-flotte",
     "nom": "Flotte",
@@ -109,7 +109,7 @@
       "estimation": "Batterie de scorpions : perdu de vue",
       "source": "vu par : Galères de guerre",
       "age": "1 jour",
-      "age_heures": 26,
+      "age_heures": 28,
       "vu_au_tour": 2,
       "certitude": "rumeur",
       "x": null,
@@ -124,7 +124,7 @@
       "etat": "fermée",
       "on_passe": false,
       "dit": "fermée, entamée",
-      "vu_au_tour": 5,
+      "vu_au_tour": 6,
       "source": "vu par : Escadre de nefs de guerre (1)",
       "age": "à l'instant"
     }
@@ -378,7 +378,6 @@
       "recu_au_tour": 6,
       "parti_au_tour": 5,
       "par": "cavalier",
-      "en_cours_de_tour": true,
       "texte": "MESSAGE AU COMMANDANT — MISSION : Lord Corlys, rapprochez directement votre compte de transport de celui de Darklyn pour permettre le débarquement déjà ordonné. Vos deux rapports, écrits hier à la treizième heure, ne concordent pas : vous ne signalez aucun passager dans les cogues, tandis que Darklyn déclare sa bataille encore embarquée. Il vous demande d’amener les navires au quai praticable ; vous ne confirmez encore aucun accès sûr. Faites-lui connaître votre constat réel, les navires disponibles et l’accès retenu, sans attendre un nouvel arbitrage de la reine sur ces modalités. — LIMITE : Cette lettre ne désigne aucun quai comme sûr et ne garantit aucun appui aérien. Préservez les transports et la voie d’évacuation conformément à votre mission. — DEVANT L'IMPRÉVU : Si le débarquement a déjà eu lieu à réception, confirmez-le à Darklyn et poursuivez le ravitaillement plutôt que de recommencer les préparatifs. Si les comptes divergent encore, établissez ensemble où se trouvent réellement les hommes et les navires qui les portent. Si aucun accès reconnu n’est utilisable, indiquez l’obstacle précis et maintenez les transports hors du feu observé. — COMPTE RENDU ATTENDU : Dès la liaison établie, rapportez le compte commun : ce qui reste embarqué, ce qui a débarqué et l’accès effectivement utilisable. Signalez immédiatement tout obstacle nécessitant une nouvelle décision royale.",
       "ordre": {
         "rang": 2,
@@ -494,6 +493,131 @@
           "mission": "Ser Lorent, la reine confirme : prenez la porte des Dragons, et ne vous bornez plus à la fixer. Cette ouverture doit retenir les défenseurs au nord et donner un autre accès à notre armée. Votre rapport de batterie est c…",
           "mission_au_tour": 3
         }
+      ],
+      "deja_lu": true
+    },
+    {
+      "recu_au_tour": 7,
+      "parti_au_tour": 6,
+      "par": "cavalier",
+      "en_cours_de_tour": true,
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Lord Corlys, la reine fait du débarquement une priorité immédiate : ache minez les batailles embarquées et la réserve vers un accès praticable, puis assurez leur mise à terre au plus vite, avant l’arrivée des renforts ennemis. Votre reconnaissance doit déboucher sur un accès utilisable, non sur une attente indéfinie. Choisissez-le selon votre vue, communiquez-le directement aux commandants concernés et coordonnez avec eux l’arrivée des transports et le débarquement. Notre dernier compte annonce l’avant-garde du roi à environ deux jours et demi ou trois jours de marche, avec incertitude. — LIMITE : Préservez les transports, le ravitaillement et une voie d’évacuation. Cette priorité ne vaut pas ordre de forcer aveuglément un quai battu. Aucune couverture aérienne permanente ni passe de suppression ne vous est promise. — DEVANT L'IMPRÉVU : Si un accès est praticable à réception, exploitez-le sans attendre une nouvelle permission royale. Si l’accès choisi est interdit, recherchez une solution de remplacement avec les commandants transportés ; si aucune n’est utilisable, rapportez immédiatement l’obstacle précis et l’appui nécessaire. Si les comptes de passagers divergent encore, vérifiez directement les embarquements : ne tenez pas un navire pour vide sur la seule absence de mention dans un rapport. — COMPTE RENDU ATTENDU : Annoncez dès qu’il est choisi l’accès utilisable et le délai estimé de mise à terre. Rapportez ensuite les batailles effectivement débarquées, ce qui reste embarqué et tout obstacle qui empêche de poursuivre. Prévenez aussitôt les commandants concernés d’un changement d’accès.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "n2-galeres-1",
+          "nom": "Galères de guerre",
+          "type": "galeres",
+          "categorie": "navires",
+          "commandant": "",
+          "position": {
+            "x": 4088,
+            "y": 357,
+            "dans_les_murs": false,
+            "secteur": {
+              "id": "port",
+              "nom": "Le port et ses hangars"
+            },
+            "repere": {
+              "nom": "Le quai d'aval",
+              "distance_m": 152,
+              "distance_texte": "150 m",
+              "direction": "au sud"
+            },
+            "texte": "Le port et ses hangars — 150 m au sud de : Le quai d'aval"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Lord Corlys, la reine fait du débarquement une priorité immédiate : ache minez les batailles embarquées et la réserve vers un accès praticable, puis assurez leur mise à terre au plus vite, avant l’arrivée des renforts ennemis. Votre reconnaissance doit déboucher sur un accès utilisable, non sur une attente indéfinie. Choisissez-le selon votre vue, communiquez-le directement aux commandants concernés et coordonnez avec eux l’arrivée des transports et le débarquement. Notre dernier compte annonce l’avant-garde du roi à environ deux jours et demi ou trois jours de marche, avec incertitude.",
+        "condition": "Si un accès est praticable à réception, exploitez-le sans attendre une nouvelle permission royale. Si l’accès choisi est interdit, recherchez une solution de remplacement avec les commandants transportés ; si aucune n’est utilisable, rapportez immédiatement l’obstacle précis et l’appui nécessaire. Si les comptes de passagers divergent encore, vérifiez directement les embarquements : ne tenez pas un navire pour vide sur la seule absence de mention dans un rapport.",
+        "suite": null,
+        "arret": "Préservez les transports, le ravitaillement et une voie d’évacuation. Cette priorité ne vaut pas ordre de forcer aveuglément un quai battu. Aucune couverture aérienne permanente ni passe de suppression ne vous est promise.",
+        "roles": "",
+        "message": {
+          "mission": "Lord Corlys, la reine fait du débarquement une priorité immédiate : ache minez les batailles embarquées et la réserve vers un accès praticable, puis assurez leur mise à terre au plus vite, avant l’arrivée des renforts ennemis. Votre reconnaissance doit déboucher sur un accès utilisable, non sur une attente indéfinie. Choisissez-le selon votre vue, communiquez-le directement aux commandants concernés et coordonnez avec eux l’arrivée des transports et le débarquement. Notre dernier compte annonce l’avant-garde du roi à environ deux jours et demi ou trois jours de marche, avec incertitude.",
+          "limite": "Préservez les transports, le ravitaillement et une voie d’évacuation. Cette priorité ne vaut pas ordre de forcer aveuglément un quai battu. Aucune couverture aérienne permanente ni passe de suppression ne vous est promise.",
+          "imprevu": "Si un accès est praticable à réception, exploitez-le sans attendre une nouvelle permission royale. Si l’accès choisi est interdit, recherchez une solution de remplacement avec les commandants transportés ; si aucune n’est utilisable, rapportez immédiatement l’obstacle précis et l’appui nécessaire. Si les comptes de passagers divergent encore, vérifiez directement les embarquements : ne tenez pas un navire pour vide sur la seule absence de mention dans un rapport.",
+          "compte_rendu": "Annoncez dès qu’il est choisi l’accès utilisable et le délai estimé de mise à terre. Rapportez ensuite les batailles effectivement débarquées, ce qui reste embarqué et tout obstacle qui empêche de poursuivre. Prévenez aussitôt les commandants concernés d’un changement d’accès."
+        },
+        "bataille": {
+          "id": "rhaenyra-flotte",
+          "nom": "Flotte",
+          "chef": "le capitaine des Galères de guerre",
+          "membres": [
+            {
+              "id": "n2-escadre-1",
+              "nom": "Escadre de nefs de guerre (1)"
+            },
+            {
+              "id": "n2-escadre-2",
+              "nom": "Escadre de nefs de guerre (2)"
+            },
+            {
+              "id": "n2-cogues-1",
+              "nom": "Cogues de transport (1)"
+            },
+            {
+              "id": "n2-cogues-2",
+              "nom": "Cogues de transport (2)"
+            },
+            {
+              "id": "n2-galeres-1",
+              "nom": "Galères de guerre"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Infiltration",
+          "chef": "le capitaine des Coupe-jarrets",
+          "su_au_tour": 4,
+          "ou": "La Néra en amont",
+          "hommes": 280,
+          "mission": "Luthor, poursuivez l’infiltration par le passage confirmé de Maegor afin de participer à la prise et à la tenue du Donjon Rouge. Ce passage laisse franchir au plus cinquante hommes par heure, à pied et sans engin : comp…",
+          "mission_au_tour": 3
+        },
+        {
+          "bataille": "Barbacane",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 4,
+          "ou": "Le port et ses hangars",
+          "hommes": 1960,
+          "mission": "Ser Steffon, voici le compte de Corlys écrit hier à la treizième heure : aucun passager ne lui est signalé dans ses cogues et aucun débarquement sûr n’est confirmé. Votre rapport de la même heure vous donne encore embar…",
+          "mission_au_tour": 5
+        },
+        {
+          "bataille": "Réserve",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 4,
+          "ou": "L'embouchure de la Néra",
+          "hommes": 400,
+          "mission": "Capitaine, la reine vous ordonne de débarquer vos 400 hommes au plus vite, avant l’arrivée des renforts ennemis. Établissez directement la liaison avec Corlys, qui reçoit l’ordre d’assurer votre acheminement et de vous …",
+          "mission_au_tour": 6
+        },
+        {
+          "bataille": "Nord",
+          "chef": "le capitaine des Hommes d'armes",
+          "su_au_tour": 4,
+          "ou": "Le faubourg royal",
+          "hommes": 1250,
+          "mission": "Ser Lorent, la reine confirme : prenez la porte des Dragons, et ne vous bornez plus à la fixer. Cette ouverture doit retenir les défenseurs au nord et donner un autre accès à notre armée. Votre rapport de batterie est c…",
+          "mission_au_tour": 3
+        }
       ]
     }
   ],
@@ -505,7 +629,12 @@
     "ton_cavalier": "il part avec ce que tu écris",
     "part": true,
     "de_vive_voix": false,
-    "cavalier_du_souverain": null,
-    "dernier_rapport_parti_au_tour": 5
+    "cavalier_du_souverain": [
+      {
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Lord Corlys, rapprochez directement votre compte de transport de celui de Darklyn pour permettre le débarquement déjà ordonné. Vos deux rapports, écrits hier à la treizième heure, ne concordent pas : vous ne signalez aucun passager dans les cogues, tandis que Darklyn déclare sa bataille encore embarquée. Il vous demande d’amener les navires au quai praticable ; vous ne confirmez encore aucun accès sûr. Faites-lui connaître votre constat réel, les navires disponibles et l’accès retenu, sans attendre un nouvel arbitrage de la reine sur ces modalités. — LIMITE : Cette lettre ne désigne aucun quai comme sûr et ne garantit aucun appui aérien. Préservez les transports et la voie d’évacuation conformément à votre mission. — DEVANT L'IMPRÉVU : Si le débarquement a déjà eu lieu à réception, confirmez-le à Darklyn et poursuivez le ravitaillement plutôt que de recommencer les préparatifs. Si les comptes divergent encore, établissez ensemble où se trouvent réellement les hommes et les navires qui les portent. Si aucun accès reconnu n’est utilisable, indiquez l’obstacle précis et maintenez les transports hors du feu observé. — COMPTE RENDU ATTENDU : Dès la liaison établie, rapportez le compte commun : ce qui reste embarqué, ce qui a débarqué et l’accès effectivement utilisable. Signalez immédiatement tout obstacle nécessitant une nouvelle décision royale.",
+        "parti_au_tour": 5
+      }
+    ],
+    "dernier_rapport_parti_au_tour": 6
   }
 }

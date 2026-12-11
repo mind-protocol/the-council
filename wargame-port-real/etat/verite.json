@@ -6,7 +6,7 @@
   },
   "horloge": {
     "jour": 3,
-    "heure": 2
+    "heure": 3
   },
   "assaillant": "noirs",
   "soutiens": {
@@ -90,7 +90,7 @@
         "posture": "en vol"
       },
       "vol_heures": 0,
-      "repos_tours": 1,
+      "repos_tours": 0,
       "point_pose": {
         "x": 723,
         "y": 373,
@@ -125,7 +125,7 @@
         "y": 351,
         "posture": "posé"
       },
-      "repos_tours": 0,
+      "repos_tours": 1,
       "vol_heures": 0,
       "vol_au_tour": 5
     },
@@ -850,7 +850,7 @@
         "lieu": "hors carte, quelque part entre Harrenhal et la ville",
         "posture": "absent"
       },
-      "repos_tours": 1,
+      "repos_tours": 0,
       "vol_heures": 0
     },
     {
@@ -882,7 +882,7 @@
         "y": 2040,
         "posture": "posé, à la chaîne"
       },
-      "repos_tours": 1,
+      "repos_tours": 0,
       "vol_heures": 0
     },
     {
@@ -4929,7 +4929,8 @@
           "prevu": {
             "arrive": 5,
             "retour": 6
-          }
+          },
+          "remis": 6
         },
         {
           "id": "cav-n-5-34",
@@ -5276,54 +5277,9 @@
             "jour": 3,
             "heure": 2
           },
-          "charge": {
-            "tour": 5,
-            "bataille": "rhaenyra-infiltration",
-            "nom": "Infiltration",
-            "chef": "le capitaine des Coupe-jarrets",
-            "forces": {
-              "n2-coupe-jarrets-1": {
-                "id": "n2-coupe-jarrets-1",
-                "nom": "Coupe-jarrets",
-                "type": "coupe-jarrets",
-                "joueur": "rhaenyra",
-                "effectif": 80,
-                "notes": "Discrets ; de nuit, invisibles tant qu'ils n'ont pas frappé. Mêlée 5 quand ils frappent par surprise.",
-                "effectif_depart": 80,
-                "x": 3624,
-                "y": 120,
-                "secteur": "nera-amont",
-                "lieu": "à bord : Escadre de nefs de guerre",
-                "posture": "embarqué",
-                "a_bord_de": "n2-escadre-1",
-                "moral": 6,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "fleches": 12
-              },
-              "n2-garde-de-maison-1": {
-                "id": "n2-garde-de-maison-1",
-                "nom": "Garde de maison",
-                "type": "garde-de-maison",
-                "joueur": "rhaenyra",
-                "effectif": 200,
-                "effectif_depart": 200,
-                "x": 4213,
-                "y": 239,
-                "secteur": "embouchure",
-                "lieu": "à bord : Escadre de nefs de guerre",
-                "posture": "embarqué",
-                "a_bord_de": "n2-escadre-2",
-                "moral": 8,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "fleches": 12
-              }
-            },
-            "observations": {},
-            "portes": []
-          },
-          "releve": "2 troupes, 280 hommes — La Néra en amont, L'embouchure de la Néra ; aucun ennemi en vue"
+          "releve": "2 troupes, 280 hommes — La Néra en amont, L'embouchure de la Néra ; aucun ennemi en vue",
+          "livre": true,
+          "remis": 6
         },
         {
           "id": "rap-n-5-37",
@@ -5349,153 +5305,9 @@
             "jour": 3,
             "heure": 2
           },
-          "charge": {
-            "tour": 5,
-            "bataille": "rhaenyra-barbacane",
-            "nom": "Barbacane",
-            "chef": "le capitaine des Hommes d'armes",
-            "forces": {
-              "n2-marins-armes-1": {
-                "id": "n2-marins-armes-1",
-                "nom": "Marins armés",
-                "type": "marins-armes",
-                "joueur": "rhaenyra",
-                "effectif": 300,
-                "effectif_depart": 300,
-                "x": 3624,
-                "y": 120,
-                "secteur": "nera-amont",
-                "lieu": "à bord : Escadre de nefs de guerre",
-                "posture": "embarqué",
-                "a_bord_de": "n2-escadre-1",
-                "moral": 7,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "fleches": 12
-              },
-              "n2-hommes-d-armes-1": {
-                "id": "n2-hommes-d-armes-1",
-                "nom": "Hommes d'armes (1)",
-                "type": "hommes-d-armes",
-                "joueur": "rhaenyra",
-                "effectif": 400,
-                "equipements": [
-                  "échelles"
-                ],
-                "effectif_depart": 400,
-                "x": 3624,
-                "y": 120,
-                "secteur": "nera-amont",
-                "lieu": "à bord : Escadre de nefs de guerre",
-                "posture": "embarqué",
-                "a_bord_de": "n2-escadre-1",
-                "moral": 7,
-                "fatigue": 0,
-                "etat": "en ordre"
-              },
-              "n2-archers-1": {
-                "id": "n2-archers-1",
-                "nom": "Archers (1)",
-                "type": "archers",
-                "joueur": "rhaenyra",
-                "effectif": 300,
-                "effectif_depart": 300,
-                "x": 3624,
-                "y": 120,
-                "secteur": "nera-amont",
-                "lieu": "à bord : Escadre de nefs de guerre",
-                "posture": "embarqué",
-                "a_bord_de": "n2-escadre-1",
-                "moral": 6,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "fleches": 12
-              },
-              "n2-hommes-d-armes-2": {
-                "id": "n2-hommes-d-armes-2",
-                "nom": "Hommes d'armes (2)",
-                "type": "hommes-d-armes",
-                "joueur": "rhaenyra",
-                "chef": "un capitaine de renom",
-                "capitaine_de_renom": true,
-                "effectif": 400,
-                "equipements": [
-                  "bélier",
-                  "mantelets"
-                ],
-                "effectif_depart": 400,
-                "x": 3674,
-                "y": 120,
-                "secteur": "port",
-                "lieu": "à bord : Cogues de transport",
-                "posture": "embarqué",
-                "a_bord_de": "n2-cogues-1",
-                "moral": 7,
-                "fatigue": 0,
-                "etat": "en ordre"
-              },
-              "n2-hommes-d-armes-3": {
-                "id": "n2-hommes-d-armes-3",
-                "nom": "Hommes d'armes (3)",
-                "type": "hommes-d-armes",
-                "joueur": "rhaenyra",
-                "effectif": 400,
-                "effectif_depart": 400,
-                "x": 3674,
-                "y": 120,
-                "secteur": "port",
-                "lieu": "à bord : Cogues de transport",
-                "posture": "embarqué",
-                "a_bord_de": "n2-cogues-1",
-                "moral": 7,
-                "fatigue": 0,
-                "etat": "en ordre"
-              },
-              "n2-sapeurs-1": {
-                "id": "n2-sapeurs-1",
-                "nom": "Sapeurs (1)",
-                "type": "sapeurs",
-                "joueur": "rhaenyra",
-                "effectif": 100,
-                "equipements": [
-                  "mantelets"
-                ],
-                "notes": "Retirent 1d3+1 points par heure à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois heures de sape au même endroit.",
-                "effectif_depart": 100,
-                "x": 3674,
-                "y": 120,
-                "secteur": "port",
-                "lieu": "à bord : Cogues de transport",
-                "posture": "embarqué",
-                "a_bord_de": "n2-cogues-1",
-                "moral": 6,
-                "fatigue": 0,
-                "etat": "en ordre"
-              },
-              "n2-train-1": {
-                "id": "n2-train-1",
-                "nom": "Train de bagages (1)",
-                "type": "train",
-                "joueur": "rhaenyra",
-                "effectif": 60,
-                "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
-                "effectif_depart": 60,
-                "x": 3674,
-                "y": 120,
-                "secteur": "port",
-                "lieu": "à bord : Cogues de transport",
-                "posture": "embarqué",
-                "a_bord_de": "n2-cogues-1",
-                "moral": 4,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "rations": 769
-              }
-            },
-            "observations": {},
-            "portes": []
-          },
-          "releve": "7 troupes, 1960 hommes — La Néra en amont, Le port et ses hangars ; aucun ennemi en vue"
+          "releve": "7 troupes, 1960 hommes — La Néra en amont, Le port et ses hangars ; aucun ennemi en vue",
+          "livre": true,
+          "remis": 6
         },
         {
           "id": "rap-n-5-38",
@@ -5521,41 +5333,9 @@
             "jour": 3,
             "heure": 2
           },
-          "charge": {
-            "tour": 5,
-            "bataille": "rhaenyra-reserve",
-            "nom": "Réserve",
-            "chef": "le capitaine des Hommes d'armes",
-            "forces": {
-              "n2-hommes-d-armes-4": {
-                "id": "n2-hommes-d-armes-4",
-                "nom": "Hommes d'armes (4)",
-                "type": "hommes-d-armes",
-                "joueur": "rhaenyra",
-                "effectif": 400,
-                "effectif_depart": 400,
-                "x": 4213,
-                "y": 239,
-                "secteur": "embouchure",
-                "lieu": "à bord : Escadre de nefs de guerre",
-                "posture": "embarqué",
-                "a_bord_de": "n2-escadre-2",
-                "moral": 7,
-                "fatigue": 0,
-                "etat": "en ordre"
-              }
-            },
-            "observations": {},
-            "portes": []
-          },
           "releve": "1 troupe, 400 hommes — L'embouchure de la Néra ; aucun ennemi en vue",
-          "dit": {
-            "texte": "Majesté, aucun ordre ne m'est parvenu. Les 400 hommes d'armes restent embarqués à l'embouchure sur l'Escadre de nefs de guerre, en ordre, sans perte ni fatigue. Aucun ennemi n'est observé dans ma bataille. Je garde cette réserve intacte ; rien ne me manque.",
-            "ordres": [
-              "toute la bataille Placer une réserve — Aucun ordre royal n'est arrivé et aucun ennemi n'est observé ici ; je maintiens les 400 hommes d'armes embarqués comme réserve, sans les engager ni les débarquer de moi-même."
-            ],
-            "ecrit_au_tour": 5
-          }
+          "livre": true,
+          "remis": 6
         },
         {
           "id": "rap-n-5-39",
@@ -5581,209 +5361,9 @@
             "jour": 3,
             "heure": 2
           },
-          "charge": {
-            "tour": 5,
-            "bataille": "rhaenyra-nord",
-            "nom": "Nord",
-            "chef": "le capitaine des Hommes d'armes",
-            "forces": {
-              "n2-hommes-d-armes-5": {
-                "id": "n2-hommes-d-armes-5",
-                "nom": "Hommes d'armes (5)",
-                "type": "hommes-d-armes",
-                "joueur": "rhaenyra",
-                "effectif": 377,
-                "equipements": [
-                  "bélier",
-                  "mantelets"
-                ],
-                "effectif_depart": 400,
-                "secteur": "faubourg-royal",
-                "lieu": "Le faubourg royal — 400 m au nord-est de : La porte des Dragons",
-                "posture": "au pied de la brèche, couvrent les sapeurs",
-                "a_bord_de": null,
-                "moral": 7,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "x": 3150,
-                "y": 3055,
-                "point_pose": {
-                  "x": 3150,
-                  "y": 3055,
-                  "secteur": "faubourg-royal"
-                },
-                "combat_au_tour": 5,
-                "morts": 13,
-                "engage": "melee"
-              },
-              "n2-hommes-d-armes-6": {
-                "id": "n2-hommes-d-armes-6",
-                "nom": "Hommes d'armes (6)",
-                "type": "hommes-d-armes",
-                "joueur": "rhaenyra",
-                "effectif": 390,
-                "equipements": [
-                  "échelles"
-                ],
-                "effectif_depart": 400,
-                "x": 3181,
-                "y": 3125,
-                "secteur": "faubourg-royal",
-                "lieu": "Le faubourg royal — 400 m au nord-est de : La porte des Dragons",
-                "posture": "bélier en réserve derrière la brèche",
-                "a_bord_de": null,
-                "moral": 7,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "morts": 7,
-                "revenus": 4,
-                "point_pose": {
-                  "x": 3180,
-                  "y": 3080,
-                  "secteur": "faubourg-royal"
-                },
-                "combat_au_tour": 5
-              },
-              "n2-archers-2": {
-                "id": "n2-archers-2",
-                "nom": "Archers (2)",
-                "type": "archers",
-                "joueur": "rhaenyra",
-                "effectif": 300,
-                "effectif_depart": 300,
-                "x": 3220,
-                "y": 3100,
-                "secteur": "faubourg-royal",
-                "lieu": "Le faubourg royal — 400 m au nord-est de : La porte des Dragons",
-                "posture": "en couverture derrière la tête de colonne",
-                "a_bord_de": null,
-                "moral": 6,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "fleches": 11,
-                "point_pose": {
-                  "x": 3220,
-                  "y": 3100,
-                  "secteur": "faubourg-royal"
-                },
-                "engage": "tir"
-              },
-              "n2-sapeurs-2": {
-                "id": "n2-sapeurs-2",
-                "nom": "Sapeurs (2)",
-                "type": "sapeurs",
-                "joueur": "rhaenyra",
-                "effectif": 95,
-                "equipements": [
-                  "mantelets"
-                ],
-                "notes": "Retirent 1d3+1 points par heure à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois heures de sape au même endroit.",
-                "effectif_depart": 100,
-                "x": 3102,
-                "y": 3063,
-                "secteur": "faubourg-royal",
-                "lieu": "Le faubourg royal — 400 m au nord-est de : La porte des Dragons",
-                "posture": "au pied de la porte des Dragons, brèche achevée",
-                "a_bord_de": null,
-                "moral": 6,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "point_pose": {
-                  "x": 3140,
-                  "y": 3040,
-                  "secteur": "faubourg-royal"
-                },
-                "combat_au_tour": 5,
-                "morts": 3,
-                "engage": "melee"
-              },
-              "n2-train-2": {
-                "id": "n2-train-2",
-                "nom": "Train de bagages (2)",
-                "type": "train",
-                "joueur": "rhaenyra",
-                "effectif": 60,
-                "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
-                "effectif_depart": 60,
-                "x": 3637,
-                "y": 3797,
-                "secteur": "plaine-nord",
-                "lieu": "La plaine du nord — 80 m au sud-ouest de : La Grange-aux-Dîmes",
-                "posture": "au camp",
-                "a_bord_de": null,
-                "moral": 4,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "rations": 3115
-              }
-            },
-            "observations": {
-              "dragons-arbaletes": {
-                "id": "obs-dragons-arbaletes",
-                "pion": "dragons-arbaletes",
-                "pion_type": "arbaletriers",
-                "genre": "troupe",
-                "titre": "Arbalétriers",
-                "estimation": "Arbalétriers — peut-être 150 hommes — La porte des Dragons — sur le rempart",
-                "source": "vu par : Hommes d'armes (5)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 3144,
-                "y": 3012,
-                "secteur": "porte-dragons",
-                "engage": "melee"
-              },
-              "dragons-scorpion": {
-                "id": "obs-dragons-scorpion",
-                "pion": "dragons-scorpion",
-                "pion_type": "batterie-de-scorpions",
-                "genre": "engin",
-                "titre": "Batterie de scorpions",
-                "estimation": "Batterie de scorpions — La porte des Dragons — sur le rempart",
-                "source": "vu par : Hommes d'armes (5)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 3200,
-                "y": 3000,
-                "secteur": "porte-dragons",
-                "engage": "tir"
-              },
-              "dragons-macons": {
-                "id": "obs-dragons-macons",
-                "pion": "dragons-macons",
-                "pion_type": "macons",
-                "genre": "troupe",
-                "titre": "Maçons et charpentiers",
-                "estimation": "Maçons et charpentiers — peut-être 200 hommes — La porte des Dragons — retranchés",
-                "source": "vu par : Hommes d'armes (5)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 3084,
-                "y": 2916,
-                "secteur": "porte-dragons",
-                "engage": "melee"
-              }
-            },
-            "portes": [
-              {
-                "porte": "La porte des Dragons",
-                "quartier": "La porte des Dragons",
-                "etat": "brèche",
-                "on_passe": true,
-                "dit": "la sape y a ouvert une brèche : on passe",
-                "vu_au_tour": 5,
-                "source": "vu par : Hommes d'armes (5)",
-                "age": "à l'instant"
-              }
-            ]
-          },
-          "releve": "5 troupes, 1222 hommes — Le faubourg royal, La plaine du nord ; 3 ennemis en vue"
+          "releve": "5 troupes, 1222 hommes — Le faubourg royal, La plaine du nord ; 3 ennemis en vue",
+          "livre": true,
+          "remis": 6
         },
         {
           "id": "rap-n-5-40",
@@ -5809,116 +5389,9 @@
             "jour": 3,
             "heure": 2
           },
-          "charge": {
-            "tour": 5,
-            "bataille": "rhaenyra-flotte",
-            "nom": "Flotte",
-            "chef": "le capitaine des Galères de guerre",
-            "forces": {
-              "n2-escadre-1": {
-                "id": "n2-escadre-1",
-                "nom": "Escadre de nefs de guerre (1)",
-                "type": "escadre",
-                "joueur": "rhaenyra",
-                "nefs": 10,
-                "x": 3989,
-                "y": 341,
-                "secteur": "port",
-                "lieu": "Le port et ses hangars — 200 m au sud-ouest de : Le quai d'aval",
-                "posture": "en couverture des galères, en eau libre, sans tirer",
-                "a_bord_de": null,
-                "moral": 7,
-                "nefs_depart": 10,
-                "point_pose": {
-                  "x": 4000,
-                  "y": 400,
-                  "secteur": "port"
-                }
-              },
-              "n2-escadre-2": {
-                "id": "n2-escadre-2",
-                "nom": "Escadre de nefs de guerre (2)",
-                "type": "escadre",
-                "joueur": "rhaenyra",
-                "nefs": 5,
-                "x": 4213,
-                "y": 239,
-                "secteur": "embouchure",
-                "lieu": "L'embouchure de la Néra — 50 m au nord-ouest de : Le mole des marchands",
-                "posture": "en panne",
-                "a_bord_de": null,
-                "moral": 7,
-                "nefs_depart": 5
-              },
-              "n2-cogues-1": {
-                "id": "n2-cogues-1",
-                "nom": "Cogues de transport (1)",
-                "type": "cogues",
-                "joueur": "rhaenyra",
-                "nefs": 4,
-                "notes": "Portent ce que les autres nefs ne portent pas : chevaux, chariots, engins, trésor. 250 hommes par nef.",
-                "x": 3674,
-                "y": 120,
-                "secteur": "port",
-                "lieu": "Le port et ses hangars — 50 m à l'est de : Le mole au grain",
-                "posture": "en panne",
-                "a_bord_de": null,
-                "moral": 5,
-                "nefs_depart": 4
-              },
-              "n2-cogues-2": {
-                "id": "n2-cogues-2",
-                "nom": "Cogues de transport (2)",
-                "type": "cogues",
-                "joueur": "rhaenyra",
-                "nefs": 4,
-                "notes": "Portent ce que les autres nefs ne portent pas : chevaux, chariots, engins, trésor. 250 hommes par nef.",
-                "x": 4248,
-                "y": 204,
-                "secteur": "embouchure",
-                "lieu": "L'embouchure de la Néra — Le mole des marchands",
-                "posture": "en panne",
-                "a_bord_de": null,
-                "moral": 5,
-                "nefs_depart": 4
-              },
-              "n2-galeres-1": {
-                "id": "n2-galeres-1",
-                "nom": "Galères de guerre",
-                "type": "galeres",
-                "joueur": "rhaenyra",
-                "nefs": 4,
-                "notes": "Éperon : +2 en combat naval. Indépendantes du vent : elles vont à la rame aussi vite par calme plat ou vent contraire.",
-                "x": 4088,
-                "y": 357,
-                "secteur": "port",
-                "lieu": "L'embouchure de la Néra — 50 m à l'est de : Le mole des marchands",
-                "posture": "en reconnaissance du quai des marchands depuis l'eau libre, sans accoster ni combattre",
-                "a_bord_de": null,
-                "moral": 7,
-                "nefs_depart": 4,
-                "point_pose": {
-                  "x": 4088,
-                  "y": 357,
-                  "secteur": "port"
-                }
-              }
-            },
-            "observations": {},
-            "portes": [
-              {
-                "porte": "La porte de la Gadoue",
-                "quartier": "La porte de la Gadoue",
-                "etat": "fermée",
-                "on_passe": false,
-                "dit": "fermée, entamée",
-                "vu_au_tour": 5,
-                "source": "vu par : Escadre de nefs de guerre (1)",
-                "age": "à l'instant"
-              }
-            ]
-          },
-          "releve": "5 troupes — Le port et ses hangars, L'embouchure de la Néra ; aucun ennemi en vue"
+          "releve": "5 troupes — Le port et ses hangars, L'embouchure de la Néra ; aucun ennemi en vue",
+          "livre": true,
+          "remis": 6
         },
         {
           "id": "guet-n-5-41",
@@ -6280,18 +5753,680 @@
               "passe à 120 m de Archers (La porte de la Gadoue), qui tire à 180 m : 5+"
             ]
           }
+        },
+        {
+          "id": "rap-n-6-44",
+          "sens": "rapport",
+          "camp": "noirs",
+          "bataille": "rhaenyra-infiltration",
+          "part": 6,
+          "arrive": 7,
+          "retour": 7,
+          "minutes": 40,
+          "de": "nera-amont",
+          "vers": "plaine-couchant",
+          "siege": "rhaenyra",
+          "par": [
+            "baraques-gue",
+            "faubourg-lion",
+            "plaine-couchant"
+          ],
+          "prevu": {
+            "arrive": 7
+          },
+          "horloge": {
+            "jour": 3,
+            "heure": 3
+          },
+          "charge": {
+            "tour": 6,
+            "bataille": "rhaenyra-infiltration",
+            "nom": "Infiltration",
+            "chef": "le capitaine des Coupe-jarrets",
+            "forces": {
+              "n2-coupe-jarrets-1": {
+                "id": "n2-coupe-jarrets-1",
+                "nom": "Coupe-jarrets",
+                "type": "coupe-jarrets",
+                "joueur": "rhaenyra",
+                "effectif": 80,
+                "notes": "Discrets ; de nuit, invisibles tant qu'ils n'ont pas frappé. Mêlée 5 quand ils frappent par surprise.",
+                "effectif_depart": 80,
+                "x": 3624,
+                "y": 120,
+                "secteur": "nera-amont",
+                "lieu": "à bord : Escadre de nefs de guerre",
+                "posture": "embarqué",
+                "a_bord_de": "n2-escadre-1",
+                "moral": 6,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "fleches": 12
+              },
+              "n2-garde-de-maison-1": {
+                "id": "n2-garde-de-maison-1",
+                "nom": "Garde de maison",
+                "type": "garde-de-maison",
+                "joueur": "rhaenyra",
+                "effectif": 200,
+                "effectif_depart": 200,
+                "x": 4213,
+                "y": 239,
+                "secteur": "embouchure",
+                "lieu": "à bord : Escadre de nefs de guerre",
+                "posture": "embarqué",
+                "a_bord_de": "n2-escadre-2",
+                "moral": 8,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "fleches": 12
+              }
+            },
+            "observations": {},
+            "portes": []
+          },
+          "releve": "2 troupes, 280 hommes — La Néra en amont, L'embouchure de la Néra ; aucun ennemi en vue"
+        },
+        {
+          "id": "rap-n-6-45",
+          "sens": "rapport",
+          "camp": "noirs",
+          "bataille": "rhaenyra-barbacane",
+          "part": 6,
+          "arrive": 7,
+          "retour": 7,
+          "minutes": 34,
+          "de": "port",
+          "vers": "plaine-couchant",
+          "siege": "rhaenyra",
+          "par": [
+            "baraques-gue",
+            "faubourg-lion",
+            "plaine-couchant"
+          ],
+          "prevu": {
+            "arrive": 7
+          },
+          "horloge": {
+            "jour": 3,
+            "heure": 3
+          },
+          "charge": {
+            "tour": 6,
+            "bataille": "rhaenyra-barbacane",
+            "nom": "Barbacane",
+            "chef": "le capitaine des Hommes d'armes",
+            "forces": {
+              "n2-marins-armes-1": {
+                "id": "n2-marins-armes-1",
+                "nom": "Marins armés",
+                "type": "marins-armes",
+                "joueur": "rhaenyra",
+                "effectif": 300,
+                "effectif_depart": 300,
+                "x": 3624,
+                "y": 120,
+                "secteur": "nera-amont",
+                "lieu": "à bord : Escadre de nefs de guerre",
+                "posture": "embarqué",
+                "a_bord_de": "n2-escadre-1",
+                "moral": 7,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "fleches": 12
+              },
+              "n2-hommes-d-armes-1": {
+                "id": "n2-hommes-d-armes-1",
+                "nom": "Hommes d'armes (1)",
+                "type": "hommes-d-armes",
+                "joueur": "rhaenyra",
+                "effectif": 400,
+                "equipements": [
+                  "échelles"
+                ],
+                "effectif_depart": 400,
+                "x": 3624,
+                "y": 120,
+                "secteur": "nera-amont",
+                "lieu": "à bord : Escadre de nefs de guerre",
+                "posture": "embarqué",
+                "a_bord_de": "n2-escadre-1",
+                "moral": 7,
+                "fatigue": 0,
+                "etat": "en ordre"
+              },
+              "n2-archers-1": {
+                "id": "n2-archers-1",
+                "nom": "Archers (1)",
+                "type": "archers",
+                "joueur": "rhaenyra",
+                "effectif": 300,
+                "effectif_depart": 300,
+                "x": 3624,
+                "y": 120,
+                "secteur": "nera-amont",
+                "lieu": "à bord : Escadre de nefs de guerre",
+                "posture": "embarqué",
+                "a_bord_de": "n2-escadre-1",
+                "moral": 6,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "fleches": 12
+              },
+              "n2-hommes-d-armes-2": {
+                "id": "n2-hommes-d-armes-2",
+                "nom": "Hommes d'armes (2)",
+                "type": "hommes-d-armes",
+                "joueur": "rhaenyra",
+                "chef": "un capitaine de renom",
+                "capitaine_de_renom": true,
+                "effectif": 400,
+                "equipements": [
+                  "bélier",
+                  "mantelets"
+                ],
+                "effectif_depart": 400,
+                "x": 3674,
+                "y": 120,
+                "secteur": "port",
+                "lieu": "à bord : Cogues de transport",
+                "posture": "embarqué",
+                "a_bord_de": "n2-cogues-1",
+                "moral": 7,
+                "fatigue": 0,
+                "etat": "en ordre"
+              },
+              "n2-hommes-d-armes-3": {
+                "id": "n2-hommes-d-armes-3",
+                "nom": "Hommes d'armes (3)",
+                "type": "hommes-d-armes",
+                "joueur": "rhaenyra",
+                "effectif": 400,
+                "effectif_depart": 400,
+                "x": 3674,
+                "y": 120,
+                "secteur": "port",
+                "lieu": "à bord : Cogues de transport",
+                "posture": "embarqué",
+                "a_bord_de": "n2-cogues-1",
+                "moral": 7,
+                "fatigue": 0,
+                "etat": "en ordre"
+              },
+              "n2-sapeurs-1": {
+                "id": "n2-sapeurs-1",
+                "nom": "Sapeurs (1)",
+                "type": "sapeurs",
+                "joueur": "rhaenyra",
+                "effectif": 100,
+                "equipements": [
+                  "mantelets"
+                ],
+                "notes": "Retirent 1d3+1 points par heure à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois heures de sape au même endroit.",
+                "effectif_depart": 100,
+                "x": 3674,
+                "y": 120,
+                "secteur": "port",
+                "lieu": "à bord : Cogues de transport",
+                "posture": "embarqué",
+                "a_bord_de": "n2-cogues-1",
+                "moral": 6,
+                "fatigue": 0,
+                "etat": "en ordre"
+              },
+              "n2-train-1": {
+                "id": "n2-train-1",
+                "nom": "Train de bagages (1)",
+                "type": "train",
+                "joueur": "rhaenyra",
+                "effectif": 60,
+                "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+                "effectif_depart": 60,
+                "x": 3674,
+                "y": 120,
+                "secteur": "port",
+                "lieu": "à bord : Cogues de transport",
+                "posture": "embarqué",
+                "a_bord_de": "n2-cogues-1",
+                "moral": 4,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "rations": 769
+              }
+            },
+            "observations": {},
+            "portes": []
+          },
+          "releve": "7 troupes, 1960 hommes — La Néra en amont, Le port et ses hangars ; aucun ennemi en vue"
+        },
+        {
+          "id": "rap-n-6-46",
+          "sens": "rapport",
+          "camp": "noirs",
+          "bataille": "rhaenyra-reserve",
+          "part": 6,
+          "arrive": 7,
+          "retour": 7,
+          "minutes": 40,
+          "de": "embouchure",
+          "vers": "plaine-couchant",
+          "siege": "rhaenyra",
+          "par": [
+            "baraques-gue",
+            "faubourg-lion",
+            "plaine-couchant"
+          ],
+          "prevu": {
+            "arrive": 7
+          },
+          "horloge": {
+            "jour": 3,
+            "heure": 3
+          },
+          "charge": {
+            "tour": 6,
+            "bataille": "rhaenyra-reserve",
+            "nom": "Réserve",
+            "chef": "le capitaine des Hommes d'armes",
+            "forces": {
+              "n2-hommes-d-armes-4": {
+                "id": "n2-hommes-d-armes-4",
+                "nom": "Hommes d'armes (4)",
+                "type": "hommes-d-armes",
+                "joueur": "rhaenyra",
+                "effectif": 400,
+                "effectif_depart": 400,
+                "x": 4213,
+                "y": 239,
+                "secteur": "embouchure",
+                "lieu": "à bord : Escadre de nefs de guerre",
+                "posture": "embarqué",
+                "a_bord_de": "n2-escadre-2",
+                "moral": 7,
+                "fatigue": 0,
+                "etat": "en ordre"
+              }
+            },
+            "observations": {},
+            "portes": []
+          },
+          "releve": "1 troupe, 400 hommes — L'embouchure de la Néra ; aucun ennemi en vue"
+        },
+        {
+          "id": "rap-n-6-47",
+          "sens": "rapport",
+          "camp": "noirs",
+          "bataille": "rhaenyra-nord",
+          "part": 6,
+          "arrive": 7,
+          "retour": 7,
+          "minutes": 31,
+          "de": "faubourg-royal",
+          "vers": "plaine-couchant",
+          "siege": "rhaenyra",
+          "par": [
+            "abords-vieille-porte",
+            "faubourg-rose",
+            "plaine-couchant"
+          ],
+          "prevu": {
+            "arrive": 7
+          },
+          "horloge": {
+            "jour": 3,
+            "heure": 3
+          },
+          "charge": {
+            "tour": 6,
+            "bataille": "rhaenyra-nord",
+            "nom": "Nord",
+            "chef": "le capitaine des Hommes d'armes",
+            "forces": {
+              "n2-hommes-d-armes-5": {
+                "id": "n2-hommes-d-armes-5",
+                "nom": "Hommes d'armes (5)",
+                "type": "hommes-d-armes",
+                "joueur": "rhaenyra",
+                "effectif": 377,
+                "equipements": [
+                  "bélier",
+                  "mantelets"
+                ],
+                "effectif_depart": 400,
+                "secteur": "faubourg-royal",
+                "lieu": "Le faubourg royal — 400 m au nord-est de : La porte des Dragons",
+                "posture": "au pied de la brèche, couvrent les sapeurs",
+                "a_bord_de": null,
+                "moral": 7,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "x": 3150,
+                "y": 3055,
+                "point_pose": {
+                  "x": 3150,
+                  "y": 3055,
+                  "secteur": "faubourg-royal"
+                },
+                "combat_au_tour": 5,
+                "morts": 13,
+                "engage": "melee"
+              },
+              "n2-hommes-d-armes-6": {
+                "id": "n2-hommes-d-armes-6",
+                "nom": "Hommes d'armes (6)",
+                "type": "hommes-d-armes",
+                "joueur": "rhaenyra",
+                "effectif": 390,
+                "equipements": [
+                  "échelles"
+                ],
+                "effectif_depart": 400,
+                "x": 3181,
+                "y": 3125,
+                "secteur": "faubourg-royal",
+                "lieu": "Le faubourg royal — 400 m au nord-est de : La porte des Dragons",
+                "posture": "bélier en réserve derrière la brèche",
+                "a_bord_de": null,
+                "moral": 7,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "morts": 7,
+                "revenus": 4,
+                "point_pose": {
+                  "x": 3180,
+                  "y": 3080,
+                  "secteur": "faubourg-royal"
+                },
+                "combat_au_tour": 5
+              },
+              "n2-archers-2": {
+                "id": "n2-archers-2",
+                "nom": "Archers (2)",
+                "type": "archers",
+                "joueur": "rhaenyra",
+                "effectif": 300,
+                "effectif_depart": 300,
+                "x": 3220,
+                "y": 3100,
+                "secteur": "faubourg-royal",
+                "lieu": "Le faubourg royal — 400 m au nord-est de : La porte des Dragons",
+                "posture": "en couverture derrière la tête de colonne",
+                "a_bord_de": null,
+                "moral": 6,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "fleches": 11,
+                "point_pose": {
+                  "x": 3220,
+                  "y": 3100,
+                  "secteur": "faubourg-royal"
+                },
+                "engage": "tir"
+              },
+              "n2-sapeurs-2": {
+                "id": "n2-sapeurs-2",
+                "nom": "Sapeurs (2)",
+                "type": "sapeurs",
+                "joueur": "rhaenyra",
+                "effectif": 95,
+                "equipements": [
+                  "mantelets"
+                ],
+                "notes": "Retirent 1d3+1 points par heure à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois heures de sape au même endroit.",
+                "effectif_depart": 100,
+                "x": 3102,
+                "y": 3063,
+                "secteur": "faubourg-royal",
+                "lieu": "Le faubourg royal — 400 m au nord-est de : La porte des Dragons",
+                "posture": "au pied de la porte des Dragons, brèche achevée",
+                "a_bord_de": null,
+                "moral": 6,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "point_pose": {
+                  "x": 3140,
+                  "y": 3040,
+                  "secteur": "faubourg-royal"
+                },
+                "combat_au_tour": 5,
+                "morts": 3,
+                "engage": "melee"
+              },
+              "n2-train-2": {
+                "id": "n2-train-2",
+                "nom": "Train de bagages (2)",
+                "type": "train",
+                "joueur": "rhaenyra",
+                "effectif": 60,
+                "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+                "effectif_depart": 60,
+                "x": 3637,
+                "y": 3797,
+                "secteur": "plaine-nord",
+                "lieu": "La plaine du nord — 80 m au sud-ouest de : La Grange-aux-Dîmes",
+                "posture": "au camp",
+                "a_bord_de": null,
+                "moral": 4,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "rations": 3115
+              }
+            },
+            "observations": {
+              "dragons-arbaletes": {
+                "id": "obs-dragons-arbaletes",
+                "pion": "dragons-arbaletes",
+                "pion_type": "arbaletriers",
+                "genre": "troupe",
+                "titre": "Arbalétriers",
+                "estimation": "Arbalétriers — peut-être 150 hommes — La porte des Dragons — sur le rempart",
+                "source": "vu par : Hommes d'armes (5)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 3144,
+                "y": 3012,
+                "secteur": "porte-dragons",
+                "engage": "melee"
+              },
+              "dragons-scorpion": {
+                "id": "obs-dragons-scorpion",
+                "pion": "dragons-scorpion",
+                "pion_type": "batterie-de-scorpions",
+                "genre": "engin",
+                "titre": "Batterie de scorpions",
+                "estimation": "Batterie de scorpions — La porte des Dragons — sur le rempart",
+                "source": "vu par : Hommes d'armes (5)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 3200,
+                "y": 3000,
+                "secteur": "porte-dragons",
+                "engage": "tir"
+              },
+              "dragons-macons": {
+                "id": "obs-dragons-macons",
+                "pion": "dragons-macons",
+                "pion_type": "macons",
+                "genre": "troupe",
+                "titre": "Maçons et charpentiers",
+                "estimation": "Maçons et charpentiers — peut-être 200 hommes — La porte des Dragons — retranchés",
+                "source": "vu par : Hommes d'armes (5)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 3084,
+                "y": 2916,
+                "secteur": "porte-dragons",
+                "engage": "melee"
+              }
+            },
+            "portes": [
+              {
+                "porte": "La porte des Dragons",
+                "quartier": "La porte des Dragons",
+                "etat": "brèche",
+                "on_passe": true,
+                "dit": "la sape y a ouvert une brèche : on passe",
+                "vu_au_tour": 6,
+                "source": "vu par : Hommes d'armes (5)",
+                "age": "à l'instant"
+              }
+            ]
+          },
+          "releve": "5 troupes, 1222 hommes — Le faubourg royal, La plaine du nord ; 3 ennemis en vue"
+        },
+        {
+          "id": "rap-n-6-48",
+          "sens": "rapport",
+          "camp": "noirs",
+          "bataille": "rhaenyra-flotte",
+          "part": 6,
+          "arrive": 7,
+          "retour": 7,
+          "minutes": 34,
+          "de": "port",
+          "vers": "plaine-couchant",
+          "siege": "rhaenyra",
+          "par": [
+            "baraques-gue",
+            "faubourg-lion",
+            "plaine-couchant"
+          ],
+          "prevu": {
+            "arrive": 7
+          },
+          "horloge": {
+            "jour": 3,
+            "heure": 3
+          },
+          "charge": {
+            "tour": 6,
+            "bataille": "rhaenyra-flotte",
+            "nom": "Flotte",
+            "chef": "le capitaine des Galères de guerre",
+            "forces": {
+              "n2-escadre-1": {
+                "id": "n2-escadre-1",
+                "nom": "Escadre de nefs de guerre (1)",
+                "type": "escadre",
+                "joueur": "rhaenyra",
+                "nefs": 10,
+                "x": 3989,
+                "y": 341,
+                "secteur": "port",
+                "lieu": "Le port et ses hangars — 200 m au sud-ouest de : Le quai d'aval",
+                "posture": "en couverture des galères, en eau libre, sans tirer",
+                "a_bord_de": null,
+                "moral": 7,
+                "nefs_depart": 10,
+                "point_pose": {
+                  "x": 4000,
+                  "y": 400,
+                  "secteur": "port"
+                }
+              },
+              "n2-escadre-2": {
+                "id": "n2-escadre-2",
+                "nom": "Escadre de nefs de guerre (2)",
+                "type": "escadre",
+                "joueur": "rhaenyra",
+                "nefs": 5,
+                "x": 4213,
+                "y": 239,
+                "secteur": "embouchure",
+                "lieu": "L'embouchure de la Néra — 50 m au nord-ouest de : Le mole des marchands",
+                "posture": "en panne",
+                "a_bord_de": null,
+                "moral": 7,
+                "nefs_depart": 5
+              },
+              "n2-cogues-1": {
+                "id": "n2-cogues-1",
+                "nom": "Cogues de transport (1)",
+                "type": "cogues",
+                "joueur": "rhaenyra",
+                "nefs": 4,
+                "notes": "Portent ce que les autres nefs ne portent pas : chevaux, chariots, engins, trésor. 250 hommes par nef.",
+                "x": 3674,
+                "y": 120,
+                "secteur": "port",
+                "lieu": "Le port et ses hangars — 50 m à l'est de : Le mole au grain",
+                "posture": "en panne",
+                "a_bord_de": null,
+                "moral": 5,
+                "nefs_depart": 4
+              },
+              "n2-cogues-2": {
+                "id": "n2-cogues-2",
+                "nom": "Cogues de transport (2)",
+                "type": "cogues",
+                "joueur": "rhaenyra",
+                "nefs": 4,
+                "notes": "Portent ce que les autres nefs ne portent pas : chevaux, chariots, engins, trésor. 250 hommes par nef.",
+                "x": 4248,
+                "y": 204,
+                "secteur": "embouchure",
+                "lieu": "L'embouchure de la Néra — Le mole des marchands",
+                "posture": "en panne",
+                "a_bord_de": null,
+                "moral": 5,
+                "nefs_depart": 4
+              },
+              "n2-galeres-1": {
+                "id": "n2-galeres-1",
+                "nom": "Galères de guerre",
+                "type": "galeres",
+                "joueur": "rhaenyra",
+                "nefs": 4,
+                "notes": "Éperon : +2 en combat naval. Indépendantes du vent : elles vont à la rame aussi vite par calme plat ou vent contraire.",
+                "x": 4088,
+                "y": 357,
+                "secteur": "port",
+                "lieu": "L'embouchure de la Néra — 50 m à l'est de : Le mole des marchands",
+                "posture": "en reconnaissance du quai des marchands depuis l'eau libre, sans accoster ni combattre",
+                "a_bord_de": null,
+                "moral": 7,
+                "nefs_depart": 4,
+                "point_pose": {
+                  "x": 4088,
+                  "y": 357,
+                  "secteur": "port"
+                }
+              }
+            },
+            "observations": {},
+            "portes": [
+              {
+                "porte": "La porte de la Gadoue",
+                "quartier": "La porte de la Gadoue",
+                "etat": "fermée",
+                "on_passe": false,
+                "dit": "fermée, entamée",
+                "vu_au_tour": 6,
+                "source": "vu par : Escadre de nefs de guerre (1)",
+                "age": "à l'instant"
+              }
+            ]
+          },
+          "releve": "5 troupes — Le port et ses hangars, L'embouchure de la Néra ; aucun ennemi en vue"
         }
       ],
-      "n": 43,
-      "rapports_au_tour": 5,
+      "n": 48,
+      "rapports_au_tour": 6,
       "fin_des_tours": {
         "1": 37,
         "2": 49,
         "3": 61,
         "4": 73,
-        "5": 74
+        "5": 74,
+        "6": 75
       },
-      "guets_au_tour": 5,
+      "guets_au_tour": 6,
       "bulles": [
         {
           "id": "bulle-rap-n-1-1",
@@ -7456,6 +7591,244 @@
               "course": "cav-n-5-34",
               "parti_au_tour": 5,
               "ordre": "MESSAGE AU COMMANDANT — MISSION : Lord Corlys, rapprochez directement votre compte de transport de celui de Darklyn pour permettre le débarquement déjà ordonné. Vos deux rapports, écrits hier à la treizième heure, ne concordent pas : vous ne signalez aucun passager dans les cogues, tandis que Darklyn déclare sa bataille encore embarquée. Il vous demande d’amener les navires au quai praticable ; vous ne confirmez encore aucun accès sûr. Faites-lui connaître votre constat réel, les navires disponibles et l’accès retenu, sans attendre un nouvel arbitrage de la reine sur ces modalités. — LIMITE : Cette lettre ne désigne aucun quai comme sûr et ne garantit aucun appui aérien. Préservez les transports et la voie d’évacuation conformément à votre mission. — DEVANT L'IMPRÉVU : Si le débarquement a déjà eu lieu à réception, confirmez-le à Darklyn et poursuivez le ravitaillement plutôt que de recommencer les préparatifs. Si les comptes divergent encore, établissez ensemble où se trouvent réellement les hommes et les navires qui les portent. Si aucun accès reconnu n’est utilisable, indiquez l’obstacle précis et maintenez les transports hors du feu observé. — COMPTE RENDU ATTENDU : Dès la liaison établie, rapportez le compte commun : ce qui reste embarqué, ce qui a débarqué et l’accès effectivement utilisable. Signalez immédiatement tout obstacle nécessitant une nouvelle décision royale."
+            }
+          ]
+        },
+        {
+          "id": "bulle-cav-n-5-33",
+          "course": "cav-n-5-33",
+          "remis_au_tour": 6,
+          "parti_au_tour": 5,
+          "heure_depart": "Troisième jour, l'aube — première heure du jour",
+          "bataille": null,
+          "bataille_nom": null,
+          "commandant_nom": null,
+          "arrive_a": {
+            "secteur": "plaine-couchant",
+            "nom": "La plaine du couchant",
+            "x": 723,
+            "y": 373
+          },
+          "cavalier": null,
+          "genre": "retour",
+          "qui": "Votre cavalier",
+          "vient_de": {
+            "secteur": "baraques-gue",
+            "nom": "Les baraques du gué",
+            "x": 1694,
+            "y": 480
+          },
+          "ordre": "Reconnaître — La porte de la Gadoue — La porte de la Gadoue ; but : Reconnaître de haut la porte et ses approches maritimes : rechercher la batterie précédemment signalée, situer les défenseurs visibles et observer les navires au contact d…",
+          "trouve": true,
+          "commandant": null
+        },
+        {
+          "id": "bulle-rap-n-5-36",
+          "course": "rap-n-5-36",
+          "remis_au_tour": 6,
+          "parti_au_tour": 5,
+          "heure_depart": "Troisième jour, deuxième heure du jour",
+          "bataille": "rhaenyra-infiltration",
+          "bataille_nom": "Infiltration",
+          "commandant_nom": "le capitaine des Coupe-jarrets",
+          "arrive_a": {
+            "secteur": "plaine-couchant",
+            "nom": "La plaine du couchant",
+            "x": 723,
+            "y": 373
+          },
+          "cavalier": null,
+          "genre": "rapport",
+          "qui": "Le cavalier du capitaine des Coupe-jarrets",
+          "vient_de": {
+            "secteur": "nera-amont",
+            "nom": "La Néra en amont",
+            "x": 2400,
+            "y": -300
+          },
+          "commandant": null,
+          "releve": "2 troupes, 280 hommes — La Néra en amont, L'embouchure de la Néra ; aucun ennemi en vue",
+          "lettre_en_main": {
+            "parti_au_tour": 3,
+            "recu_au_tour": 3,
+            "moyen": "cavalier",
+            "texte": "J'ai en main votre lettre partie au tour 3, reçue au tour 3 ; aucune autre ne m'est parvenue depuis (2 tours)."
+          }
+        },
+        {
+          "id": "bulle-rap-n-5-37",
+          "course": "rap-n-5-37",
+          "remis_au_tour": 6,
+          "parti_au_tour": 5,
+          "heure_depart": "Troisième jour, deuxième heure du jour",
+          "bataille": "rhaenyra-barbacane",
+          "bataille_nom": "Barbacane",
+          "commandant_nom": "le capitaine des Hommes d'armes",
+          "arrive_a": {
+            "secteur": "plaine-couchant",
+            "nom": "La plaine du couchant",
+            "x": 723,
+            "y": 373
+          },
+          "cavalier": null,
+          "genre": "rapport",
+          "qui": "Le cavalier du capitaine des Hommes d'armes",
+          "vient_de": {
+            "secteur": "port",
+            "nom": "Le port et ses hangars",
+            "x": 3860,
+            "y": 480
+          },
+          "commandant": {
+            "texte": "Reçu. Nous sommes encore tous embarqués : 300 marins, 1 100 hommes d'armes, 300 archers, 100 sapeurs et le train. Aucun ennemi ne nous tient sous son tir, mais le quai n'est pas reconnu sûr. J'ordonne le débarquement au quai d'amont et demande à Corlys de confirmer directement l'accès et l'état des transports ; je ne prétends pas que la liaison soit déjà faite. Je ne demande pas encore la passe de Caraxès : il faut d'abord une tête de pont et une position de batterie vérifiée. Le train ne porte que 769 rations selon la vue ; la jonction avec l'Infiltration reste à confirmer avant l'assaut du Donjon.",
+            "intention": null,
+            "demande": null,
+            "ordres": [
+              "toute la bataille Débarquer — J'exécute la mission reçue : établir réellement une tête de pont au quai d'amont avant de pousser vers la Gadoue. Les comptes reçus montrent que nous sommes encore embarqués ; je demande à…"
+            ]
+          },
+          "releve": "7 troupes, 1960 hommes — La Néra en amont, Le port et ses hangars ; aucun ennemi en vue",
+          "lettre_en_main": {
+            "parti_au_tour": 3,
+            "recu_au_tour": 3,
+            "moyen": "cavalier",
+            "texte": "J'ai en main votre lettre partie au tour 3, reçue au tour 3 ; aucune autre ne m'est parvenue depuis (2 tours)."
+          },
+          "ecrit_avant_ordre": [
+            {
+              "course": "cav-n-5-35",
+              "parti_au_tour": 5,
+              "ordre": "MESSAGE AU COMMANDANT — MISSION : Ser Steffon, voici le compte de Corlys écrit hier à la treizième heure : aucun passager ne lui est signalé dans ses cogues et aucun débarquement sûr n’est confirmé. Votre rapport de la même heure vous donne encore embarqué et demande l’acheminement des navires. Rapprochez directement vos comptes avec lui et établissez l’accès réel pour poursuivre votre mission de débarquement puis de prise de la Gadoue. Corlys reçoit la même demande de liaison ; vous restez maîtres de l’exécution dans vos commandements respectifs. — LIMITE : L’absence de tir sur votre position ne prouve pas qu’un quai soit sûr. Ne comptez pas sur une passe aérienne non coordonnée ; la reconnaissance proposée ne vaut ni suppression de la batterie ni signal d’assaut. — DEVANT L'IMPRÉVU : Si vous avez déjà débarqué à réception, transmettez votre position réelle à Corlys et poursuivez votre mission sans revenir en arrière. Si vous êtes encore embarqué, faites établir avec lui le transport et l’accès effectivement disponibles. Si cet accès reste interdit, précisez ce qui vous arrête ; si seul l’appui aérien manque, annoncez l’obstacle identifié et votre disponibilité réelle pour l’exploiter. — COMPTE RENDU ATTENDU : Rapportez dès accord avec Corlys ce qui est à terre, ce qui demeure embarqué et ce qui bloque encore. Confirmez à Daemon et à la reine votre disponibilité avant toute demande de passe coordonnée."
+            }
+          ]
+        },
+        {
+          "id": "bulle-rap-n-5-38",
+          "course": "rap-n-5-38",
+          "remis_au_tour": 6,
+          "parti_au_tour": 5,
+          "heure_depart": "Troisième jour, deuxième heure du jour",
+          "bataille": "rhaenyra-reserve",
+          "bataille_nom": "Réserve",
+          "commandant_nom": "le capitaine des Hommes d'armes",
+          "arrive_a": {
+            "secteur": "plaine-couchant",
+            "nom": "La plaine du couchant",
+            "x": 723,
+            "y": 373
+          },
+          "cavalier": null,
+          "genre": "rapport",
+          "qui": "Le cavalier du capitaine des Hommes d'armes",
+          "vient_de": {
+            "secteur": "embouchure",
+            "nom": "L'embouchure de la Néra",
+            "x": 5300,
+            "y": -200
+          },
+          "commandant": {
+            "texte": "Majesté, aucun ordre ne m'est parvenu. Les 400 hommes d'armes restent embarqués à l'embouchure sur l'Escadre de nefs de guerre, en ordre, sans perte ni fatigue. Aucun ennemi n'est observé dans ma bataille. Je garde cette réserve intacte ; rien ne me manque.",
+            "intention": null,
+            "demande": null,
+            "ordres": [
+              "toute la bataille Placer une réserve — Aucun ordre royal n'est arrivé et aucun ennemi n'est observé ici ; je maintiens les 400 hommes d'armes embarqués comme réserve, sans les engager ni les débarquer de moi-même."
+            ]
+          },
+          "releve": "1 troupe, 400 hommes — L'embouchure de la Néra ; aucun ennemi en vue",
+          "ecrit_avant_ordre": [
+            {
+              "course": "cav-n-6-43",
+              "parti_au_tour": 6,
+              "ordre": "MESSAGE AU COMMANDANT — MISSION : Capitaine, la reine vous ordonne de débarquer vos 400 hommes au plus vite, avant l’arrivée des renforts ennemis. Établissez directement la liaison avec Corlys, qui reçoit l’ordre d’assurer votre acheminement et de vous désigner un accès praticable. Une fois à terre, conservez votre bataille réunie et disponible comme réserve : nous voulons pouvoir l’engager sans subir encore le délai d’un débarquement. — LIMITE : Ne lancez aucune offensive autonome après la mise à terre. Ne supposez ni le quai tenu ni un appui aérien acquis ; coordonnez votre débarquement avec la flotte et préservez la capacité de votre bataille à recevoir sa prochaine mission. — DEVANT L'IMPRÉVU : Si vous avez déjà débarqué à réception, restez disponible et transmettez votre position réelle à Corlys et à la reine, sans rembarquer pour exécuter cette lettre. Si le transport n’a pas encore atteint un accès utilisable, demandez directement à Corlys l’acheminement nécessaire. Si l’accès devient impraticable ou subit une attaque, concertez avec lui un autre débarquement ou un dégagement qui conserve votre force. — COMPTE RENDU ATTENDU : Annoncez dès la liaison établie le lieu de débarquement convenu et votre délai estimé. Dès la mise à terre, rapportez votre position, l’effectif disponible et votre capacité à rejoindre l’effort que la reine désignera ; signalez immédiatement tout blocage."
+            }
+          ]
+        },
+        {
+          "id": "bulle-rap-n-5-39",
+          "course": "rap-n-5-39",
+          "remis_au_tour": 6,
+          "parti_au_tour": 5,
+          "heure_depart": "Troisième jour, deuxième heure du jour",
+          "bataille": "rhaenyra-nord",
+          "bataille_nom": "Nord",
+          "commandant_nom": "le capitaine des Hommes d'armes",
+          "arrive_a": {
+            "secteur": "plaine-couchant",
+            "nom": "La plaine du couchant",
+            "x": 723,
+            "y": 373
+          },
+          "cavalier": null,
+          "genre": "rapport",
+          "qui": "Le cavalier du capitaine des Hommes d'armes",
+          "vient_de": {
+            "secteur": "faubourg-royal",
+            "nom": "Le faubourg royal",
+            "x": 3283,
+            "y": 3200
+          },
+          "commandant": null,
+          "releve": "5 troupes, 1222 hommes — Le faubourg royal, La plaine du nord ; 3 ennemis en vue",
+          "lettre_en_main": {
+            "parti_au_tour": 3,
+            "recu_au_tour": 3,
+            "moyen": "cavalier",
+            "texte": "J'ai en main votre lettre partie au tour 3, reçue au tour 3 ; aucune autre ne m'est parvenue depuis (2 tours)."
+          }
+        },
+        {
+          "id": "bulle-rap-n-5-40",
+          "course": "rap-n-5-40",
+          "remis_au_tour": 6,
+          "parti_au_tour": 5,
+          "heure_depart": "Troisième jour, deuxième heure du jour",
+          "bataille": "rhaenyra-flotte",
+          "bataille_nom": "Flotte",
+          "commandant_nom": "le capitaine des Galères de guerre",
+          "arrive_a": {
+            "secteur": "plaine-couchant",
+            "nom": "La plaine du couchant",
+            "x": 723,
+            "y": 373
+          },
+          "cavalier": null,
+          "genre": "rapport",
+          "qui": "Le cavalier du capitaine des Galères de guerre",
+          "vient_de": {
+            "secteur": "port",
+            "nom": "Le port et ses hangars",
+            "x": 3860,
+            "y": 480
+          },
+          "commandant": {
+            "texte": "Ma reine, reçu. À cette heure, aucun débarquement n'est constaté : les deux comptes de quatre cogues sont vides de passagers, tandis que le rapport de Darklyn les disait encore embarqués ; je n'ai donc pas de compte commun confirmé. Je fais reconnaître le quai des marchands, à portée de nos galères, et approche un seul compte de quatre cogues sans l'engager à l'accostage avant vérification. Les quatre autres restent près du mole au grain ; une escadre couvre les approches et l'autre garde l'embouchure. La Gadoue est toujours fermée, entamée ; la batterie est perdue de vue depuis un jour et aucun tir ennemi ne tient actuellement nos navires. Je fais transmettre à Darklyn : huit cogues disponibles, capacité théorique 2 000 hommes, aucun passager constaté chez moi, aucun débarquement confirmé, quai des marchands en reconnaissance et non encore déclaré sûr.",
+            "intention": null,
+            "demande": null,
+            "ordres": [
+              "n2-galeres-1 Reconnaître — J'exécute l'ordre reçu : confirmer depuis l'eau libre si le quai des marchands est réellement atteignable et praticable, et relever toute garde ou obstacle avant d'y conduire les cogues.",
+              "n2-cogues-2 Faire voile vers — J'exécute l'ordre reçu : rapprocher ce compte de quatre cogues de Darklyn et tenir au quai des marchands, mais seulement comme approche contrôlée, sans débarquer avant confirmation réelle…",
+              "n2-escadre-1 Tenir — J'improvise le maintien de la couverture rapprochée des galères et des transports, sans poursuivre ni tirer.",
+              "n2-escadre-2 Tenir — J'exécute la mission de préserver la voie d'évacuation : garder l'embouchure et le passage de retour, sans quitter ce poste pour une poursuite.",
+              "n2-cogues-1 Tenir — J'improvise une réserve de quatre cogues : leur position près du mole au grain conserve un second compte de transport sans exposer tout le train à l'abordage."
+            ]
+          },
+          "releve": "5 troupes — Le port et ses hangars, L'embouchure de la Néra ; aucun ennemi en vue",
+          "lettre_en_main": {
+            "parti_au_tour": 3,
+            "recu_au_tour": 3,
+            "moyen": "cavalier",
+            "texte": "J'ai en main votre lettre partie au tour 3, reçue au tour 3 ; aucune autre ne m'est parvenue depuis (2 tours)."
+          },
+          "ecrit_avant_ordre": [
+            {
+              "course": "cav-n-5-34",
+              "parti_au_tour": 5,
+              "ordre": "MESSAGE AU COMMANDANT — MISSION : Lord Corlys, rapprochez directement votre compte de transport de celui de Darklyn pour permettre le débarquement déjà ordonné. Vos deux rapports, écrits hier à la treizième heure, ne concordent pas : vous ne signalez aucun passager dans les cogues, tandis que Darklyn déclare sa bataille encore embarquée. Il vous demande d’amener les navires au quai praticable ; vous ne confirmez encore aucun accès sûr. Faites-lui connaître votre constat réel, les navires disponibles et l’accès retenu, sans attendre un nouvel arbitrage de la reine sur ces modalités. — LIMITE : Cette lettre ne désigne aucun quai comme sûr et ne garantit aucun appui aérien. Préservez les transports et la voie d’évacuation conformément à votre mission. — DEVANT L'IMPRÉVU : Si le débarquement a déjà eu lieu à réception, confirmez-le à Darklyn et poursuivez le ravitaillement plutôt que de recommencer les préparatifs. Si les comptes divergent encore, établissez ensemble où se trouvent réellement les hommes et les navires qui les portent. Si aucun accès reconnu n’est utilisable, indiquez l’obstacle précis et maintenez les transports hors du feu observé. — COMPTE RENDU ATTENDU : Dès la liaison établie, rapportez le compte commun : ce qui reste embarqué, ce qui a débarqué et l’accès effectivement utilisable. Signalez immédiatement tout obstacle nécessitant une nouvelle décision royale."
+            },
+            {
+              "course": "cav-n-6-42",
+              "parti_au_tour": 6,
+              "ordre": "MESSAGE AU COMMANDANT — MISSION : Lord Corlys, la reine fait du débarquement une priorité immédiate : ache minez les batailles embarquées et la réserve vers un accès praticable, puis assurez leur mise à terre au plus vite, avant l’arrivée des renforts ennemis. Votre reconnaissance doit déboucher sur un accès utilisable, non sur une attente indéfinie. Choisissez-le selon votre vue, communiquez-le directement aux commandants concernés et coordonnez avec eux l’arrivée des transports et le débarquement. Notre dernier compte annonce l’avant-garde du roi à environ deux jours et demi ou trois jours de marche, avec incertitude. — LIMITE : Préservez les transports, le ravitaillement et une voie d’évacuation. Cette priorité ne vaut pas ordre de forcer aveuglément un quai battu. Aucune couverture aérienne permanente ni passe de suppression ne vous est promise. — DEVANT L'IMPRÉVU : Si un accès est praticable à réception, exploitez-le sans attendre une nouvelle permission royale. Si l’accès choisi est interdit, recherchez une solution de remplacement avec les commandants transportés ; si aucune n’est utilisable, rapportez immédiatement l’obstacle précis et l’appui nécessaire. Si les comptes de passagers divergent encore, vérifiez directement les embarquements : ne tenez pas un navire pour vide sur la seule absence de mention dans un rapport. — COMPTE RENDU ATTENDU : Annoncez dès qu’il est choisi l’accès utilisable et le délai estimé de mise à terre. Rapportez ensuite les batailles effectivement débarquées, ce qui reste embarqué et tout obstacle qui empêche de poursuivre. Prévenez aussitôt les commandants concernés d’un changement d’accès."
             }
           ]
         }
@@ -12488,7 +12861,8 @@
           "prevu": {
             "arrive": 5,
             "retour": 6
-          }
+          },
+          "remis": 6
         },
         {
           "id": "rap-v-5-46",
@@ -12514,7 +12888,8 @@
             "heure": 2
           },
           "releve": "5 troupes, 918 hommes — La porte de la Gadoue ; 6 ennemis en vue",
-          "livre": true
+          "livre": true,
+          "remis": 6
         },
         {
           "id": "rap-v-5-47",
@@ -12540,331 +12915,9 @@
             "jour": 3,
             "heure": 2
           },
-          "charge": {
-            "tour": 5,
-            "bataille": "otto-la-garde-des-dragons",
-            "nom": "La garde des Dragons",
-            "chef": "le capitaine des Piquiers",
-            "forces": {
-              "dragons-piques": {
-                "id": "dragons-piques",
-                "nom": "Piquiers (2)",
-                "type": "piquiers",
-                "joueur": "otto",
-                "effectif": 391,
-                "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
-                "effectif_depart": 400,
-                "x": 3258,
-                "y": 3000,
-                "secteur": "porte-dragons",
-                "lieu": "La porte des Dragons — La porte des Dragons",
-                "posture": "en garnison",
-                "a_bord_de": null,
-                "sur_rempart": true,
-                "formation": {
-                  "id": "ligne",
-                  "rang": "front"
-                },
-                "moral": 7,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "combat_au_tour": 5,
-                "morts": 6,
-                "engage": "melee"
-              },
-              "dragons-arbaletes": {
-                "id": "dragons-arbaletes",
-                "nom": "Arbalétriers (2)",
-                "type": "arbaletriers",
-                "joueur": "otto",
-                "effectif": 196,
-                "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
-                "effectif_depart": 200,
-                "x": 3144,
-                "y": 3012,
-                "secteur": "porte-dragons",
-                "lieu": "La porte des Dragons — 150 m au sud-est de : Le carrefour du Dragon-Tombé",
-                "posture": "sur le rempart de la porte des Dragons",
-                "a_bord_de": null,
-                "formation": {
-                  "id": "ligne",
-                  "rang": "tir"
-                },
-                "moral": 6,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "fleches": 11,
-                "point_pose": {
-                  "x": 3144,
-                  "y": 3012,
-                  "secteur": "porte-dragons"
-                },
-                "sur_rempart": true,
-                "tour": "tours-la-porte-des-dragons",
-                "combat_au_tour": 5,
-                "morts": 3,
-                "engage": "melee"
-              },
-              "dragons-scorpion": {
-                "id": "dragons-scorpion",
-                "nom": "Batterie de scorpions (3)",
-                "type": "batterie-de-scorpions",
-                "joueur": "otto",
-                "engins": 1,
-                "x": 3200,
-                "y": 3000,
-                "secteur": "porte-dragons",
-                "lieu": "La porte des Dragons — 60 m à l'est de : La porte des Dragons",
-                "posture": "en batterie",
-                "a_bord_de": null,
-                "sur_rempart": true,
-                "effectif": 4,
-                "effectif_depart": 4,
-                "moral": 5,
-                "fatigue": 0,
-                "etat": "ébranlé",
-                "fleches": 10,
-                "engage": "tir"
-              },
-              "dragons-macons": {
-                "id": "dragons-macons",
-                "nom": "Maçons et charpentiers (3)",
-                "type": "macons",
-                "joueur": "otto",
-                "effectif": 147,
-                "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
-                "effectif_depart": 150,
-                "x": 3084,
-                "y": 2916,
-                "secteur": "porte-dragons",
-                "lieu": "La porte des Dragons — 60 m à l'est de : La porte des Dragons",
-                "posture": "à la barricade achevée du Dragon-Tombé",
-                "a_bord_de": null,
-                "formation": {
-                  "id": "ligne",
-                  "rang": "front"
-                },
-                "moral": 5,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "occupe_au_tour": 3,
-                "point_pose": {
-                  "x": 3084,
-                  "y": 2916,
-                  "secteur": "porte-dragons"
-                },
-                "combat_au_tour": 5,
-                "morts": 3,
-                "engage": "melee"
-              },
-              "dragons-septons": {
-                "id": "dragons-septons",
-                "nom": "Septons et prêcheurs (1)",
-                "type": "septons",
-                "joueur": "otto",
-                "effectif": 20,
-                "notes": "Font monter ou descendre la colère de leur quartier de 1d3 par tour, au choix de leur camp.",
-                "effectif_depart": 20,
-                "x": 2951,
-                "y": 2853,
-                "secteur": "porte-dragons",
-                "lieu": "La porte des Dragons — Le carrefour du Dragon-Tombé",
-                "posture": "à couvert près des Neuf-Tavernes",
-                "a_bord_de": null,
-                "formation": {
-                  "id": "ligne",
-                  "rang": "front"
-                },
-                "moral": 6,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "point_pose": {
-                  "x": 2951,
-                  "y": 2853,
-                  "secteur": "porte-dragons"
-                },
-                "preche_au_tour": 4
-              }
-            },
-            "observations": {
-              "n2-escadre-1": {
-                "id": "obs-n2-escadre-1",
-                "pion": "n2-escadre-1",
-                "pion_type": "escadre",
-                "genre": "navires",
-                "titre": "Escadre de nefs de guerre",
-                "estimation": "Escadre de nefs de guerre — 10 nefs — Le port et ses hangars — en batterie",
-                "source": "vu par : Piquiers (2)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 3989,
-                "y": 341,
-                "secteur": "port"
-              },
-              "n2-cogues-1": {
-                "id": "obs-n2-cogues-1",
-                "pion": "n2-cogues-1",
-                "pion_type": "cogues",
-                "genre": "navires",
-                "titre": "Cogues de transport",
-                "estimation": "Cogues de transport — 4 nefs — Le port et ses hangars",
-                "source": "vu par : Piquiers (2)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 3674,
-                "y": 120,
-                "secteur": "port"
-              },
-              "n2-cogues-2": {
-                "id": "obs-n2-cogues-2",
-                "pion": "n2-cogues-2",
-                "pion_type": "cogues",
-                "genre": "navires",
-                "titre": "Cogues de transport",
-                "estimation": "Cogues de transport — 4 nefs — L'embouchure de la Néra",
-                "source": "vu par : Piquiers (2)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 4248,
-                "y": 204,
-                "secteur": "embouchure"
-              },
-              "n2-galeres-1": {
-                "id": "obs-n2-galeres-1",
-                "pion": "n2-galeres-1",
-                "pion_type": "galeres",
-                "genre": "navires",
-                "titre": "Galères de guerre",
-                "estimation": "Galères de guerre — 4 nefs — Le port et ses hangars — au combat",
-                "source": "vu par : Piquiers (2)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 4088,
-                "y": 357,
-                "secteur": "port"
-              },
-              "n2-hommes-d-armes-5": {
-                "id": "obs-n2-hommes-d-armes-5",
-                "pion": "n2-hommes-d-armes-5",
-                "pion_type": "hommes-d-armes",
-                "genre": "troupe",
-                "titre": "Hommes d'armes",
-                "estimation": "Hommes d'armes — peut-être 450 hommes — Le faubourg royal — au travail de sape",
-                "source": "vu par : Piquiers (2)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 3150,
-                "y": 3055,
-                "secteur": "faubourg-royal",
-                "engage": "melee"
-              },
-              "n2-hommes-d-armes-6": {
-                "id": "obs-n2-hommes-d-armes-6",
-                "pion": "n2-hommes-d-armes-6",
-                "pion_type": "hommes-d-armes",
-                "genre": "troupe",
-                "titre": "Hommes d'armes",
-                "estimation": "Hommes d'armes — peut-être 350 hommes — Le faubourg royal",
-                "source": "vu par : Piquiers (2)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 3181,
-                "y": 3125,
-                "secteur": "faubourg-royal"
-              },
-              "n2-archers-2": {
-                "id": "obs-n2-archers-2",
-                "pion": "n2-archers-2",
-                "pion_type": "archers",
-                "genre": "troupe",
-                "titre": "Archers",
-                "estimation": "Archers — peut-être 350 hommes — Le faubourg royal — en marche",
-                "source": "vu par : Piquiers (2)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 3220,
-                "y": 3100,
-                "secteur": "faubourg-royal",
-                "engage": "tir"
-              },
-              "n2-sapeurs-2": {
-                "id": "obs-n2-sapeurs-2",
-                "pion": "n2-sapeurs-2",
-                "pion_type": "sapeurs",
-                "genre": "troupe",
-                "titre": "Sapeurs",
-                "estimation": "Sapeurs — peut-être 100 hommes — Le faubourg royal",
-                "source": "vu par : Piquiers (2)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 3102,
-                "y": 3063,
-                "secteur": "faubourg-royal",
-                "engage": "melee"
-              },
-              "n2-train-2": {
-                "id": "obs-n2-train-2",
-                "pion": "n2-train-2",
-                "pion_type": "train",
-                "genre": "troupe",
-                "titre": "Train de bagages",
-                "estimation": "Train de bagages — peut-être 50 hommes — La plaine du nord",
-                "source": "vu par : Arbalétriers (2)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 3637,
-                "y": 3797,
-                "secteur": "plaine-nord"
-              },
-              "n2-escadre-2": {
-                "id": "obs-n2-escadre-2",
-                "pion": "n2-escadre-2",
-                "pion_type": "escadre",
-                "genre": "navires",
-                "titre": "Escadre de nefs de guerre",
-                "estimation": "Escadre de nefs de guerre — 5 nefs — L'embouchure de la Néra",
-                "source": "vu par : Piquiers (2)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 4213,
-                "y": 239,
-                "secteur": "embouchure"
-              }
-            },
-            "portes": [
-              {
-                "porte": "La porte des Dragons",
-                "quartier": "La porte des Dragons",
-                "etat": "brèche",
-                "on_passe": true,
-                "dit": "la sape y a ouvert une brèche : on passe",
-                "vu_au_tour": 5,
-                "source": "vu par : Piquiers (2)",
-                "age": "à l'instant"
-              }
-            ]
-          },
-          "releve": "5 troupes, 758 hommes — La porte des Dragons ; Batterie de scorpions (3) (ébranlé) ; 10 ennemis en vue"
+          "releve": "5 troupes, 758 hommes — La porte des Dragons ; Batterie de scorpions (3) (ébranlé) ; 10 ennemis en vue",
+          "livre": true,
+          "remis": 6
         },
         {
           "id": "rap-v-5-48",
@@ -12891,126 +12944,9 @@
             "jour": 3,
             "heure": 2
           },
-          "charge": {
-            "tour": 5,
-            "bataille": "otto-la-garde-de-la-vieille-porte",
-            "nom": "La garde de la Vieille Porte",
-            "chef": "le capitaine des Garde de maison",
-            "forces": {
-              "vieille-garde": {
-                "id": "vieille-garde",
-                "nom": "Garde de maison (2)",
-                "type": "garde-de-maison",
-                "joueur": "otto",
-                "effectif": 200,
-                "effectif_depart": 200,
-                "x": 1757,
-                "y": 2784,
-                "secteur": "porte-vieille",
-                "lieu": "La Vieille Porte — La Vieille Porte",
-                "posture": "sur le rempart",
-                "a_bord_de": null,
-                "sur_rempart": true,
-                "tour": "tours-la-vieille-porte",
-                "moral": 8,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "fleches": 12,
-                "formation": {
-                  "id": "ligne",
-                  "rang": "front"
-                }
-              },
-              "vieille-arbaletes": {
-                "id": "vieille-arbaletes",
-                "nom": "Arbalétriers (3)",
-                "type": "arbaletriers",
-                "joueur": "otto",
-                "effectif": 200,
-                "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
-                "effectif_depart": 200,
-                "x": 1752,
-                "y": 2784,
-                "secteur": "porte-vieille",
-                "lieu": "La Vieille Porte — La Vieille Porte",
-                "posture": "sur le rempart",
-                "a_bord_de": null,
-                "moral": 6,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "fleches": 12,
-                "formation": {
-                  "id": "ligne",
-                  "rang": "tir"
-                },
-                "point_pose": {
-                  "x": 1752,
-                  "y": 2784,
-                  "secteur": "porte-vieille"
-                },
-                "sur_rempart": true,
-                "tour": "tours-la-vieille-porte"
-              },
-              "vieille-septons": {
-                "id": "vieille-septons",
-                "nom": "Septons et prêcheurs (2)",
-                "type": "septons",
-                "joueur": "otto",
-                "effectif": 20,
-                "notes": "Font monter ou descendre la colère de leur quartier de 1d3 par tour, au choix de leur camp.",
-                "effectif_depart": 20,
-                "x": 1812,
-                "y": 2628,
-                "secteur": "porte-vieille",
-                "lieu": "La Vieille Porte — Le carrefour des Tavernes-Basses",
-                "posture": "fait une proclamation",
-                "a_bord_de": null,
-                "moral": 6,
-                "fatigue": 0,
-                "etat": "en ordre",
-                "formation": {
-                  "id": "ligne",
-                  "rang": "front"
-                },
-                "point_pose": {
-                  "x": 1812,
-                  "y": 2628,
-                  "secteur": "porte-vieille"
-                }
-              }
-            },
-            "observations": {
-              "caraxes": {
-                "id": "obs-caraxes",
-                "pion": "caraxes",
-                "pion_type": "dragon",
-                "genre": "dragon",
-                "titre": "Caraxès",
-                "estimation": "Dragon monté — Les baraques du gué — en vol",
-                "source": "vu par : Garde de maison (2)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 955,
-                "y": 362,
-                "secteur": "baraques-gue"
-              }
-            },
-            "portes": [
-              {
-                "porte": "La Vieille Porte",
-                "quartier": "La Vieille Porte",
-                "etat": "fermée",
-                "on_passe": false,
-                "dit": "fermée, intacte",
-                "vu_au_tour": 5,
-                "source": "vu par : Garde de maison (2)",
-                "age": "à l'instant"
-              }
-            ]
-          },
-          "releve": "3 troupes, 420 hommes — La Vieille Porte ; 1 ennemi en vue"
+          "releve": "3 troupes, 420 hommes — La Vieille Porte ; 1 ennemi en vue",
+          "livre": true,
+          "remis": 6
         },
         {
           "id": "rap-v-5-49",
@@ -13036,7 +12972,8 @@
             "heure": 2
           },
           "releve": "2 troupes, 204 hommes — La porte de Fer ; 5 ennemis en vue",
-          "livre": true
+          "livre": true,
+          "remis": 6
         },
         {
           "id": "guet-v-5-50",
@@ -13058,44 +12995,7 @@
             "donjon-rouge"
           ],
           "siege": "otto",
-          "charge": {
-            "tour": 5,
-            "par": "un messager de Milice urbaine (1)",
-            "observations": {
-              "caraxes": {
-                "id": "obs-caraxes",
-                "pion": "caraxes",
-                "pion_type": "dragon",
-                "genre": "dragon",
-                "titre": "Caraxès",
-                "estimation": "Dragon monté — Les baraques du gué — en vol",
-                "source": "vu par : Milice urbaine (1)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 955,
-                "y": 362,
-                "secteur": "baraques-gue"
-              },
-              "n2-cogues-1": {
-                "id": "obs-n2-cogues-1",
-                "pion": "n2-cogues-1",
-                "pion_type": "cogues",
-                "genre": "navires",
-                "titre": "Cogues de transport",
-                "estimation": "Cogues de transport — 4 nefs — Le port et ses hangars",
-                "source": "vu par : Milice urbaine (1)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 3674,
-                "y": 120,
-                "secteur": "port"
-              }
-            }
-          }
+          "livre": true
         },
         {
           "id": "guet-v-5-51",
@@ -13117,28 +13017,7 @@
             "donjon-rouge"
           ],
           "siege": "otto",
-          "charge": {
-            "tour": 5,
-            "par": "un messager de Milice urbaine (2)",
-            "observations": {
-              "caraxes": {
-                "id": "obs-caraxes",
-                "pion": "caraxes",
-                "pion_type": "dragon",
-                "genre": "dragon",
-                "titre": "Caraxès",
-                "estimation": "Dragon monté — Les baraques du gué — en vol",
-                "source": "vu par : Milice urbaine (2)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 955,
-                "y": 362,
-                "secteur": "baraques-gue"
-              }
-            }
-          }
+          "livre": true
         },
         {
           "id": "guet-v-5-52",
@@ -13159,108 +13038,7 @@
             "donjon-rouge"
           ],
           "siege": "otto",
-          "charge": {
-            "tour": 5,
-            "par": "un messager de Milice urbaine (3)",
-            "observations": {
-              "caraxes": {
-                "id": "obs-caraxes",
-                "pion": "caraxes",
-                "pion_type": "dragon",
-                "genre": "dragon",
-                "titre": "Caraxès",
-                "estimation": "Dragon monté — Les baraques du gué — en vol",
-                "source": "vu par : Milice urbaine (3)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 955,
-                "y": 362,
-                "secteur": "baraques-gue"
-              },
-              "n2-escadre-1": {
-                "id": "obs-n2-escadre-1",
-                "pion": "n2-escadre-1",
-                "pion_type": "escadre",
-                "genre": "navires",
-                "titre": "Escadre de nefs de guerre",
-                "estimation": "Escadre de nefs de guerre — 10 nefs — Le port et ses hangars — en batterie",
-                "source": "vu par : Milice urbaine (3)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 3989,
-                "y": 341,
-                "secteur": "port"
-              },
-              "n2-cogues-1": {
-                "id": "obs-n2-cogues-1",
-                "pion": "n2-cogues-1",
-                "pion_type": "cogues",
-                "genre": "navires",
-                "titre": "Cogues de transport",
-                "estimation": "Cogues de transport — 4 nefs — Le port et ses hangars",
-                "source": "vu par : Milice urbaine (3)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 3674,
-                "y": 120,
-                "secteur": "port"
-              },
-              "n2-cogues-2": {
-                "id": "obs-n2-cogues-2",
-                "pion": "n2-cogues-2",
-                "pion_type": "cogues",
-                "genre": "navires",
-                "titre": "Cogues de transport",
-                "estimation": "Cogues de transport — 4 nefs — L'embouchure de la Néra",
-                "source": "vu par : Milice urbaine (3)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 4248,
-                "y": 204,
-                "secteur": "embouchure"
-              },
-              "n2-galeres-1": {
-                "id": "obs-n2-galeres-1",
-                "pion": "n2-galeres-1",
-                "pion_type": "galeres",
-                "genre": "navires",
-                "titre": "Galères de guerre",
-                "estimation": "Galères de guerre — 4 nefs — Le port et ses hangars — au combat",
-                "source": "vu par : Milice urbaine (3)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 4088,
-                "y": 357,
-                "secteur": "port"
-              },
-              "n2-escadre-2": {
-                "id": "obs-n2-escadre-2",
-                "pion": "n2-escadre-2",
-                "pion_type": "escadre",
-                "genre": "navires",
-                "titre": "Escadre de nefs de guerre",
-                "estimation": "Escadre de nefs de guerre — 5 nefs — L'embouchure de la Néra",
-                "source": "vu par : Milice urbaine (3)",
-                "age": "à l'instant",
-                "age_heures": 0,
-                "vu_au_tour": 5,
-                "certitude": "probable",
-                "x": 4213,
-                "y": 239,
-                "secteur": "embouchure"
-              }
-            }
-          }
+          "livre": true
         },
         {
           "id": "cav-v-6-53",
@@ -13421,18 +13199,694 @@
             "arrive": 6,
             "retour": 7
           }
+        },
+        {
+          "id": "rap-v-6-54",
+          "sens": "rapport",
+          "camp": "verts",
+          "bataille": "otto-la-garde-de-la-gadoue",
+          "part": 6,
+          "arrive": 6,
+          "retour": 7,
+          "minutes": 25,
+          "de": "porte-gadoue",
+          "vers": "donjon-rouge",
+          "siege": "otto",
+          "par": [
+            "marche-poissons",
+            "donjon-rouge"
+          ],
+          "prevu": {
+            "arrive": 6
+          },
+          "horloge": {
+            "jour": 3,
+            "heure": 3
+          },
+          "releve": "5 troupes, 918 hommes — La porte de la Gadoue ; 6 ennemis en vue",
+          "livre": true
+        },
+        {
+          "id": "rap-v-6-55",
+          "sens": "rapport",
+          "camp": "verts",
+          "bataille": "otto-la-garde-des-dragons",
+          "part": 6,
+          "arrive": 7,
+          "retour": 7,
+          "minutes": 32,
+          "de": "porte-dragons",
+          "vers": "donjon-rouge",
+          "siege": "otto",
+          "par": [
+            "rhaenys",
+            "rue-fer",
+            "donjon-rouge"
+          ],
+          "prevu": {
+            "arrive": 7
+          },
+          "horloge": {
+            "jour": 3,
+            "heure": 3
+          },
+          "charge": {
+            "tour": 6,
+            "bataille": "otto-la-garde-des-dragons",
+            "nom": "La garde des Dragons",
+            "chef": "le capitaine des Piquiers",
+            "forces": {
+              "dragons-piques": {
+                "id": "dragons-piques",
+                "nom": "Piquiers (2)",
+                "type": "piquiers",
+                "joueur": "otto",
+                "effectif": 391,
+                "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
+                "effectif_depart": 400,
+                "x": 3258,
+                "y": 3000,
+                "secteur": "porte-dragons",
+                "lieu": "La porte des Dragons — 100 m à l'est de : La porte des Dragons",
+                "posture": "en garnison",
+                "a_bord_de": null,
+                "sur_rempart": true,
+                "formation": {
+                  "id": "ligne",
+                  "rang": "front"
+                },
+                "moral": 7,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "combat_au_tour": 5,
+                "morts": 6,
+                "engage": "melee"
+              },
+              "dragons-arbaletes": {
+                "id": "dragons-arbaletes",
+                "nom": "Arbalétriers (2)",
+                "type": "arbaletriers",
+                "joueur": "otto",
+                "effectif": 196,
+                "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+                "effectif_depart": 200,
+                "x": 3144,
+                "y": 3012,
+                "secteur": "porte-dragons",
+                "lieu": "La porte des Dragons — La porte des Dragons",
+                "posture": "sur le rempart de la porte des Dragons",
+                "a_bord_de": null,
+                "formation": {
+                  "id": "ligne",
+                  "rang": "tir"
+                },
+                "moral": 6,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "fleches": 11,
+                "point_pose": {
+                  "x": 3144,
+                  "y": 3012,
+                  "secteur": "porte-dragons"
+                },
+                "sur_rempart": true,
+                "tour": "tours-la-porte-des-dragons",
+                "combat_au_tour": 5,
+                "morts": 3,
+                "engage": "melee"
+              },
+              "dragons-scorpion": {
+                "id": "dragons-scorpion",
+                "nom": "Batterie de scorpions (3)",
+                "type": "batterie-de-scorpions",
+                "joueur": "otto",
+                "engins": 1,
+                "x": 3200,
+                "y": 3000,
+                "secteur": "porte-dragons",
+                "lieu": "La porte des Dragons — 60 m à l'est de : La porte des Dragons",
+                "posture": "en batterie",
+                "a_bord_de": null,
+                "sur_rempart": true,
+                "effectif": 4,
+                "effectif_depart": 4,
+                "moral": 5,
+                "fatigue": 0,
+                "etat": "ébranlé",
+                "fleches": 9,
+                "engage": "tir",
+                "ebranle": {
+                  "tour": 6,
+                  "effectif": 4,
+                  "heure": 74
+                }
+              },
+              "dragons-macons": {
+                "id": "dragons-macons",
+                "nom": "Maçons et charpentiers (3)",
+                "type": "macons",
+                "joueur": "otto",
+                "effectif": 147,
+                "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+                "effectif_depart": 150,
+                "x": 3084,
+                "y": 2916,
+                "secteur": "porte-dragons",
+                "lieu": "La porte des Dragons — Le carrefour du Dragon-Tombé",
+                "posture": "à la barricade achevée du Dragon-Tombé",
+                "a_bord_de": null,
+                "formation": {
+                  "id": "ligne",
+                  "rang": "front"
+                },
+                "moral": 5,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "occupe_au_tour": 3,
+                "point_pose": {
+                  "x": 3084,
+                  "y": 2916,
+                  "secteur": "porte-dragons"
+                },
+                "combat_au_tour": 5,
+                "morts": 3,
+                "engage": "melee"
+              },
+              "dragons-septons": {
+                "id": "dragons-septons",
+                "nom": "Septons et prêcheurs (1)",
+                "type": "septons",
+                "joueur": "otto",
+                "effectif": 20,
+                "notes": "Font monter ou descendre la colère de leur quartier de 1d3 par tour, au choix de leur camp.",
+                "effectif_depart": 20,
+                "x": 2951,
+                "y": 2853,
+                "secteur": "porte-dragons",
+                "lieu": "La porte des Dragons — Le carrefour du Dragon-Tombé",
+                "posture": "à couvert près des Neuf-Tavernes",
+                "a_bord_de": null,
+                "formation": {
+                  "id": "ligne",
+                  "rang": "front"
+                },
+                "moral": 6,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "point_pose": {
+                  "x": 2951,
+                  "y": 2853,
+                  "secteur": "porte-dragons"
+                },
+                "preche_au_tour": 4
+              }
+            },
+            "observations": {
+              "n2-escadre-1": {
+                "id": "obs-n2-escadre-1",
+                "pion": "n2-escadre-1",
+                "pion_type": "escadre",
+                "genre": "navires",
+                "titre": "Escadre de nefs de guerre",
+                "estimation": "Escadre de nefs de guerre — 10 nefs — Le port et ses hangars — en batterie",
+                "source": "vu par : Piquiers (2)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 3989,
+                "y": 341,
+                "secteur": "port"
+              },
+              "n2-cogues-1": {
+                "id": "obs-n2-cogues-1",
+                "pion": "n2-cogues-1",
+                "pion_type": "cogues",
+                "genre": "navires",
+                "titre": "Cogues de transport",
+                "estimation": "Cogues de transport — 4 nefs — Le port et ses hangars",
+                "source": "vu par : Piquiers (2)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 3674,
+                "y": 120,
+                "secteur": "port"
+              },
+              "n2-cogues-2": {
+                "id": "obs-n2-cogues-2",
+                "pion": "n2-cogues-2",
+                "pion_type": "cogues",
+                "genre": "navires",
+                "titre": "Cogues de transport",
+                "estimation": "Cogues de transport — 4 nefs — L'embouchure de la Néra",
+                "source": "vu par : Piquiers (2)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 4248,
+                "y": 204,
+                "secteur": "embouchure"
+              },
+              "n2-galeres-1": {
+                "id": "obs-n2-galeres-1",
+                "pion": "n2-galeres-1",
+                "pion_type": "galeres",
+                "genre": "navires",
+                "titre": "Galères de guerre",
+                "estimation": "Galères de guerre — 4 nefs — Le port et ses hangars — au combat",
+                "source": "vu par : Piquiers (2)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 4088,
+                "y": 357,
+                "secteur": "port"
+              },
+              "n2-hommes-d-armes-5": {
+                "id": "obs-n2-hommes-d-armes-5",
+                "pion": "n2-hommes-d-armes-5",
+                "pion_type": "hommes-d-armes",
+                "genre": "troupe",
+                "titre": "Hommes d'armes",
+                "estimation": "Hommes d'armes — peut-être 450 hommes — Le faubourg royal — au travail de sape",
+                "source": "vu par : Piquiers (2)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 3150,
+                "y": 3055,
+                "secteur": "faubourg-royal",
+                "engage": "melee"
+              },
+              "n2-hommes-d-armes-6": {
+                "id": "obs-n2-hommes-d-armes-6",
+                "pion": "n2-hommes-d-armes-6",
+                "pion_type": "hommes-d-armes",
+                "genre": "troupe",
+                "titre": "Hommes d'armes",
+                "estimation": "Hommes d'armes — peut-être 350 hommes — Le faubourg royal",
+                "source": "vu par : Piquiers (2)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 3181,
+                "y": 3125,
+                "secteur": "faubourg-royal"
+              },
+              "n2-archers-2": {
+                "id": "obs-n2-archers-2",
+                "pion": "n2-archers-2",
+                "pion_type": "archers",
+                "genre": "troupe",
+                "titre": "Archers",
+                "estimation": "Archers — peut-être 350 hommes — Le faubourg royal — en marche",
+                "source": "vu par : Piquiers (2)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 3220,
+                "y": 3100,
+                "secteur": "faubourg-royal",
+                "engage": "tir"
+              },
+              "n2-sapeurs-2": {
+                "id": "obs-n2-sapeurs-2",
+                "pion": "n2-sapeurs-2",
+                "pion_type": "sapeurs",
+                "genre": "troupe",
+                "titre": "Sapeurs",
+                "estimation": "Sapeurs — peut-être 100 hommes — Le faubourg royal",
+                "source": "vu par : Piquiers (2)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 3102,
+                "y": 3063,
+                "secteur": "faubourg-royal",
+                "engage": "melee"
+              },
+              "n2-train-2": {
+                "id": "obs-n2-train-2",
+                "pion": "n2-train-2",
+                "pion_type": "train",
+                "genre": "troupe",
+                "titre": "Train de bagages",
+                "estimation": "Train de bagages — peut-être 50 hommes — La plaine du nord",
+                "source": "vu par : Arbalétriers (2)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 3637,
+                "y": 3797,
+                "secteur": "plaine-nord"
+              },
+              "n2-escadre-2": {
+                "id": "obs-n2-escadre-2",
+                "pion": "n2-escadre-2",
+                "pion_type": "escadre",
+                "genre": "navires",
+                "titre": "Escadre de nefs de guerre",
+                "estimation": "Escadre de nefs de guerre — 5 nefs — L'embouchure de la Néra",
+                "source": "vu par : Piquiers (2)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 4213,
+                "y": 239,
+                "secteur": "embouchure"
+              }
+            },
+            "portes": [
+              {
+                "porte": "La porte des Dragons",
+                "quartier": "La porte des Dragons",
+                "etat": "brèche",
+                "on_passe": true,
+                "dit": "la sape y a ouvert une brèche : on passe",
+                "vu_au_tour": 6,
+                "source": "vu par : Piquiers (2)",
+                "age": "à l'instant"
+              }
+            ]
+          },
+          "releve": "5 troupes, 758 hommes — La porte des Dragons ; Batterie de scorpions (3) (ébranlé) ; 10 ennemis en vue"
+        },
+        {
+          "id": "rap-v-6-56",
+          "sens": "rapport",
+          "camp": "verts",
+          "bataille": "otto-la-garde-de-la-vieille-porte",
+          "part": 6,
+          "arrive": 7,
+          "retour": 7,
+          "minutes": 43,
+          "de": "porte-vieille",
+          "vers": "donjon-rouge",
+          "siege": "otto",
+          "par": [
+            "grande-place",
+            "casernes",
+            "crochet",
+            "donjon-rouge"
+          ],
+          "prevu": {
+            "arrive": 7
+          },
+          "horloge": {
+            "jour": 3,
+            "heure": 3
+          },
+          "charge": {
+            "tour": 6,
+            "bataille": "otto-la-garde-de-la-vieille-porte",
+            "nom": "La garde de la Vieille Porte",
+            "chef": "le capitaine des Garde de maison",
+            "forces": {
+              "vieille-garde": {
+                "id": "vieille-garde",
+                "nom": "Garde de maison (2)",
+                "type": "garde-de-maison",
+                "joueur": "otto",
+                "effectif": 200,
+                "effectif_depart": 200,
+                "x": 1757,
+                "y": 2784,
+                "secteur": "porte-vieille",
+                "lieu": "La Vieille Porte — La Vieille Porte",
+                "posture": "sur le rempart",
+                "a_bord_de": null,
+                "sur_rempart": true,
+                "tour": "tours-la-vieille-porte",
+                "moral": 8,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "fleches": 12,
+                "formation": {
+                  "id": "ligne",
+                  "rang": "front"
+                }
+              },
+              "vieille-arbaletes": {
+                "id": "vieille-arbaletes",
+                "nom": "Arbalétriers (3)",
+                "type": "arbaletriers",
+                "joueur": "otto",
+                "effectif": 200,
+                "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+                "effectif_depart": 200,
+                "x": 1752,
+                "y": 2784,
+                "secteur": "porte-vieille",
+                "lieu": "La Vieille Porte — La Vieille Porte",
+                "posture": "sur le rempart",
+                "a_bord_de": null,
+                "moral": 6,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "fleches": 12,
+                "formation": {
+                  "id": "ligne",
+                  "rang": "tir"
+                },
+                "point_pose": {
+                  "x": 1752,
+                  "y": 2784,
+                  "secteur": "porte-vieille"
+                },
+                "sur_rempart": true,
+                "tour": "tours-la-vieille-porte"
+              },
+              "vieille-septons": {
+                "id": "vieille-septons",
+                "nom": "Septons et prêcheurs (2)",
+                "type": "septons",
+                "joueur": "otto",
+                "effectif": 20,
+                "notes": "Font monter ou descendre la colère de leur quartier de 1d3 par tour, au choix de leur camp.",
+                "effectif_depart": 20,
+                "x": 1812,
+                "y": 2628,
+                "secteur": "porte-vieille",
+                "lieu": "La Vieille Porte — Le carrefour des Tavernes-Basses",
+                "posture": "fait une proclamation",
+                "a_bord_de": null,
+                "moral": 6,
+                "fatigue": 0,
+                "etat": "en ordre",
+                "formation": {
+                  "id": "ligne",
+                  "rang": "front"
+                },
+                "point_pose": {
+                  "x": 1812,
+                  "y": 2628,
+                  "secteur": "porte-vieille"
+                }
+              }
+            },
+            "observations": {
+              "caraxes": {
+                "id": "obs-caraxes",
+                "pion": "caraxes",
+                "pion_type": "dragon",
+                "genre": "dragon",
+                "titre": "Caraxès",
+                "estimation": "Dragon monté — Les baraques du gué — en vol",
+                "source": "vu par : Garde de maison (2)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 955,
+                "y": 362,
+                "secteur": "baraques-gue"
+              }
+            },
+            "portes": [
+              {
+                "porte": "La Vieille Porte",
+                "quartier": "La Vieille Porte",
+                "etat": "fermée",
+                "on_passe": false,
+                "dit": "fermée, intacte",
+                "vu_au_tour": 6,
+                "source": "vu par : Garde de maison (2)",
+                "age": "à l'instant"
+              }
+            ]
+          },
+          "releve": "3 troupes, 420 hommes — La Vieille Porte ; 1 ennemi en vue"
+        },
+        {
+          "id": "rap-v-6-57",
+          "sens": "rapport",
+          "camp": "verts",
+          "bataille": "otto-la-garde-de-fer",
+          "part": 6,
+          "arrive": 6,
+          "retour": 7,
+          "minutes": 26,
+          "de": "porte-fer",
+          "vers": "donjon-rouge",
+          "siege": "otto",
+          "par": [
+            "rue-fer",
+            "donjon-rouge"
+          ],
+          "prevu": {
+            "arrive": 6
+          },
+          "horloge": {
+            "jour": 3,
+            "heure": 3
+          },
+          "releve": "2 troupes, 204 hommes — La porte de Fer ; 5 ennemis en vue",
+          "livre": true
+        },
+        {
+          "id": "guet-v-6-58",
+          "sens": "guet",
+          "remis": 6,
+          "camp": "verts",
+          "source": "roi-milice",
+          "part": 6,
+          "arrive": 7,
+          "retour": 7,
+          "minutes": 40,
+          "de": "porte-roi",
+          "vers": "donjon-rouge",
+          "par": [
+            "rue-acier",
+            "casernes",
+            "crochet",
+            "donjon-rouge"
+          ],
+          "siege": "otto",
+          "charge": {
+            "tour": 6,
+            "par": "un messager de Milice urbaine (3)",
+            "observations": {
+              "caraxes": {
+                "id": "obs-caraxes",
+                "pion": "caraxes",
+                "pion_type": "dragon",
+                "genre": "dragon",
+                "titre": "Caraxès",
+                "estimation": "Dragon monté — Les baraques du gué — en vol",
+                "source": "vu par : Milice urbaine (3)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 955,
+                "y": 362,
+                "secteur": "baraques-gue"
+              },
+              "n2-escadre-1": {
+                "id": "obs-n2-escadre-1",
+                "pion": "n2-escadre-1",
+                "pion_type": "escadre",
+                "genre": "navires",
+                "titre": "Escadre de nefs de guerre",
+                "estimation": "Escadre de nefs de guerre — 10 nefs — Le port et ses hangars — en batterie",
+                "source": "vu par : Milice urbaine (3)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 3989,
+                "y": 341,
+                "secteur": "port"
+              },
+              "n2-cogues-1": {
+                "id": "obs-n2-cogues-1",
+                "pion": "n2-cogues-1",
+                "pion_type": "cogues",
+                "genre": "navires",
+                "titre": "Cogues de transport",
+                "estimation": "Cogues de transport — 4 nefs — Le port et ses hangars",
+                "source": "vu par : Milice urbaine (3)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 3674,
+                "y": 120,
+                "secteur": "port"
+              },
+              "n2-cogues-2": {
+                "id": "obs-n2-cogues-2",
+                "pion": "n2-cogues-2",
+                "pion_type": "cogues",
+                "genre": "navires",
+                "titre": "Cogues de transport",
+                "estimation": "Cogues de transport — 4 nefs — L'embouchure de la Néra",
+                "source": "vu par : Milice urbaine (3)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 4248,
+                "y": 204,
+                "secteur": "embouchure"
+              },
+              "n2-galeres-1": {
+                "id": "obs-n2-galeres-1",
+                "pion": "n2-galeres-1",
+                "pion_type": "galeres",
+                "genre": "navires",
+                "titre": "Galères de guerre",
+                "estimation": "Galères de guerre — 4 nefs — Le port et ses hangars — au combat",
+                "source": "vu par : Milice urbaine (3)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 4088,
+                "y": 357,
+                "secteur": "port"
+              },
+              "n2-escadre-2": {
+                "id": "obs-n2-escadre-2",
+                "pion": "n2-escadre-2",
+                "pion_type": "escadre",
+                "genre": "navires",
+                "titre": "Escadre de nefs de guerre",
+                "estimation": "Escadre de nefs de guerre — 5 nefs — L'embouchure de la Néra",
+                "source": "vu par : Milice urbaine (3)",
+                "age": "à l'instant",
+                "age_heures": 0,
+                "vu_au_tour": 6,
+                "certitude": "probable",
+                "x": 4213,
+                "y": 239,
+                "secteur": "embouchure"
+              }
+            }
+          }
         }
       ],
-      "n": 53,
-      "rapports_au_tour": 5,
+      "n": 58,
+      "rapports_au_tour": 6,
       "fin_des_tours": {
         "1": 37,
         "2": 49,
         "3": 61,
         "4": 73,
-        "5": 74
+        "5": 74,
+        "6": 75
       },
-      "guets_au_tour": 5,
+      "guets_au_tour": 6,
       "bulles": [
         {
           "id": "bulle-rap-v-1-1",
@@ -14625,6 +15079,218 @@
             "recu_au_tour": 1,
             "moyen": "cavalier",
             "texte": "J'ai en main votre lettre partie au tour 1, reçue au tour 1 ; aucune autre ne m'est parvenue depuis (3 tours)."
+          }
+        },
+        {
+          "id": "bulle-cav-v-5-45",
+          "course": "cav-v-5-45",
+          "remis_au_tour": 6,
+          "parti_au_tour": 5,
+          "heure_depart": "Troisième jour, l'aube — première heure du jour",
+          "bataille": "otto-le-donjon-et-sa-reserve",
+          "bataille_nom": "Le Donjon et sa réserve",
+          "commandant_nom": "le capitaine des Garde de maison",
+          "arrive_a": {
+            "secteur": "donjon-rouge",
+            "nom": "Le Donjon Rouge",
+            "x": 3450,
+            "y": 1230
+          },
+          "cavalier": null,
+          "genre": "retour",
+          "qui": "Votre cavalier",
+          "vient_de": {
+            "secteur": "donjon-rouge",
+            "nom": "Le Donjon Rouge",
+            "x": 3640,
+            "y": 1220
+          },
+          "ordre": "MESSAGE AU COMMANDANT — MISSION : Brèche confirmée aux Dragons : la Fosse sans garde attestée devient notre urgence intérieure. Engager dès maintenant la réserve mobile disponible des Cours par la rue de Fer et la colline de Rhaenys vers la porte de la Fosse (3274,2185), pour garder ce passage du dedans et interdire la capture des dragons enchaînés. Ne pas marcher jusqu'à la brèche des Dragons. Garder Maegor, Mur du nord maintenant occupé, Tour du sud-est, Herse et Poterne de l'ouest. Vous conservez le commandement du détachement ; il reste en réserve défensive à la Fosse, non lancé à la poursuite. Les autres corrections intérieures se poursuivent sans dégarnir ces postes. — LIMITE : La garde royale reste à Maegor à aucun prix. Aucun dragon déchaîné par le détachement. Aucun passage forcé à travers une colonne noire ou une porte amie fermée ; tenir le côté accessible et demander l'ouverture du dedans si nécessaire. Aucun départ de toute la garnison. Préserver le train aux Cours et une capacité locale de contre-intrusion. — DEVANT L'IMPRÉVU : Si l'axe est déjà coupé, arrêter la colonne au dernier carrefour sûr de la rue de Fer et barrer l'approche du château, sans chercher la bataille en terrain inconnu. Si la Fosse est atteinte sans opposition, garder sa porte fermée et faire vérifier la poterne de la Guilde depuis le côté accessible. Si attaque réelle du Donjon avant le départ, retenir la réserve au château. À l'heure suivante, poursuivre seulement une route reconnue libre ; rendre compte de la position réelle, pas d'une arrivée prévue. — COMPTE RENDU ATTENDU : Départ, effectif envoyé et effectif restant, position atteinte en fin d'heure, obstacle rencontré ; présence effective à la Fosse et état de ses accès. Confirmer parallèlement la garde du Mur du nord et toute intrusion au château.",
+          "trouve": true,
+          "commandant": {
+            "texte": "Reçu, seigneur. J'envoie les 200 de la Garde de maison par l'Escalier de la courtine sud vers la Courtine sud ; leur ancienne étiquette de Poterne ne concorde pas avec leur position. Les 400 Hommes d'armes restent à la porte fermée de la Fosse ; la poterne de la Guilde est aussi connue fermée. Je ne les fais entrer de force nulle part.",
+            "intention": null,
+            "demande": null,
+            "ordres": [
+              "donjon-garde Se porter à — Reçu : établir une présence armée réelle à la Courtine sud, comme demandé. La fiche de la Garde de maison porte l'ancien nom de Poterne, mais sa position actuelle (3679,1469) n'est pas celle d…"
+            ]
+          }
+        },
+        {
+          "id": "bulle-rap-v-5-46",
+          "course": "rap-v-5-46",
+          "remis_au_tour": 6,
+          "parti_au_tour": 5,
+          "heure_depart": "Troisième jour, deuxième heure du jour",
+          "bataille": "otto-la-garde-de-la-gadoue",
+          "bataille_nom": "La garde de la Gadoue",
+          "commandant_nom": "le capitaine des Piquiers",
+          "arrive_a": {
+            "secteur": "donjon-rouge",
+            "nom": "Le Donjon Rouge",
+            "x": 3450,
+            "y": 1230
+          },
+          "cavalier": null,
+          "genre": "rapport",
+          "qui": "Le cavalier du capitaine des Piquiers",
+          "vient_de": {
+            "secteur": "porte-gadoue",
+            "nom": "La porte de la Gadoue",
+            "x": 3330,
+            "y": 730
+          },
+          "commandant": {
+            "texte": "Seigneur Otto, la porte de la Gadoue est toujours fermée, mais demeure entamée au dernier constat (tour 5). La barricade derrière est achevée ; les piquiers la tiennent. Je maintiens les archers et les scorpions sur le rempart ; ceux-ci ont 12 traits et en gardent au moins six contre les dragons. Aucune troupe terrestre, sape, échelle ou débarquement n'est constaté dans ma vue. Les navires vus au port et à l'embouchure restent hors de portée mesurée ; Caraxès a été vu en vol aux Baraques du Gué au tour 5, sans menace locale constatée. Les maçons reprennent la réparation si le pied du mur reste libre ; la vue ne confirme pas encore son résultat. Le train demeure abrité avec 6 000 rations et peut ravitailler les archers au calme.",
+            "intention": null,
+            "demande": null,
+            "ordres": [
+              "gadoue-piques Tenir — Je poursuis l'ordre reçu : tenez la barricade achevée derrière la porte de la Gadoue ; maintenez le battant fermé et gardez la seconde ligne prête.",
+              "gadoue-archers Tenir un rempart — Je poursuis l'ordre reçu : gardez le rempart et observez les quais. Feu seulement sur une menace identifiée, visible et à portée ; épargnez habitants et munitions.",
+              "gadoue-scorpions Tenir — Je poursuis l'ordre reçu : restez en batterie sur le rempart et surveillez les approches. Les navires restent hors de portée mesurée ; gardez au moins 6 de vos 12 traits contre les dragons.",
+              "gadoue-macons Renforcer un poste — Je poursuis l'ordre reçu : la porte est encore fermée mais entamée, et la barricade est achevée. Réparez le battant tant que le pied du mur est libre ; ne prétendez pas le travail fini…",
+              "gadoue-train Tenir — Je poursuis l'ordre reçu : restez abrité dans le quartier, gardez la liaison intérieure vers le marché aux poissons et ravitaillez les archers au calme si la distance le permet. Ne partez pas seul."
+            ]
+          },
+          "releve": "5 troupes, 918 hommes — La porte de la Gadoue ; 6 ennemis en vue",
+          "lettre_en_main": {
+            "parti_au_tour": 4,
+            "recu_au_tour": 4,
+            "moyen": "cavalier",
+            "texte": "J'ai en main votre lettre partie au tour 4, reçue au tour 4 ; aucune autre ne m'est parvenue depuis (1 tour)."
+          }
+        },
+        {
+          "id": "bulle-rap-v-5-47",
+          "course": "rap-v-5-47",
+          "remis_au_tour": 6,
+          "parti_au_tour": 5,
+          "heure_depart": "Troisième jour, deuxième heure du jour",
+          "bataille": "otto-la-garde-des-dragons",
+          "bataille_nom": "La garde des Dragons",
+          "commandant_nom": "le capitaine des Piquiers",
+          "arrive_a": {
+            "secteur": "donjon-rouge",
+            "nom": "Le Donjon Rouge",
+            "x": 3450,
+            "y": 1230
+          },
+          "cavalier": null,
+          "genre": "rapport",
+          "qui": "Le cavalier du capitaine des Piquiers",
+          "vient_de": {
+            "secteur": "porte-dragons",
+            "nom": "La porte des Dragons",
+            "x": 3140,
+            "y": 2850
+          },
+          "commandant": {
+            "texte": "Seigneur, reçu. La porte des Dragons est toujours en brèche; la sape a permis le passage. Les piquiers (391) tiennent le secteur intérieur du battant; les arbalétriers (196) sont au rempart à (3144,3012), leurs carreaux passent au rechargement après le tir précédent. La batterie est ébranlée (moral 5), avec 10 traits; elle visera les hommes d'armes assaillants identifiés et en gardera six pour le ciel. La barricade du Dragon-Tombé est tenue par les maçons (147) comme seconde ligne; les septons (20) restent à couvert près des Neuf-Tavernes. Le dernier contact nous a coûté 9 piquiers, 4 arbalétriers et 3 maçons; le résultat précis du tir n'est pas établi. Les observations présentes placent encore environ 450 hommes d'armes au travail de sape, 350 autres hommes d'armes, 350 archers en marche et une centaine de sapeurs au faubourg royal; nos portées observées donnent les premiers hommes d'armes à 74 m des scorpions. J'annule tout départ vers la Fosse tant que dure le combat; repli groupé par Rhaenys vers la Fosse seulement si les flancs sont tournés ou la barricade forcée.",
+            "intention": null,
+            "demande": null,
+            "ordres": [
+              "dragons-piques Tenir — J'exécute l'ordre reçu : tenir depuis l'intérieur la brèche et le passage vers le quartier, sans contre-charge ni sortie. Garder la barricade comme ligne de repli.",
+              "dragons-arbaletes Tenir — J'exécute l'ordre reçu : rester sur le rempart, recharger après le tir du tour précédent et reprendre le feu contre les assaillants identifiés dès que les carreaux sont prêts.",
+              "dragons-scorpion Tirer sur une colonne — J'exécute l'ordre reçu : battre les hommes d'armes identifiés qui assaillent le passage, plutôt que les sapeurs ayant achevé leur tâche. Garder six traits pour le ciel.",
+              "dragons-macons Tenir — J'exécute l'ordre reçu : tenir la barricade achevée du Dragon-Tombé comme seconde ligne, protéger le repli et ne pas tenter de réparer la brèche sous l'ennemi."
+            ]
+          },
+          "releve": "5 troupes, 758 hommes — La porte des Dragons ; Batterie de scorpions (3) (ébranlé) ; 10 ennemis en vue",
+          "lettre_en_main": {
+            "parti_au_tour": 4,
+            "recu_au_tour": 4,
+            "moyen": "cavalier",
+            "texte": "J'ai en main votre lettre partie au tour 4, reçue au tour 4 ; aucune autre ne m'est parvenue depuis (1 tour)."
+          },
+          "ecrit_avant_ordre": [
+            {
+              "course": "cav-v-5-44",
+              "parti_au_tour": 5,
+              "ordre": "MESSAGE AU COMMANDANT — MISSION : La sape a ouvert la porte des Dragons : on passe, selon votre constat T04. Remplacez la garde du battant par la défense du passage de la brèche depuis le dedans et de la barricade achevée du Dragon-Tombé. Empêcher les hommes d'armes noirs de déboucher dans le quartier ; les arbalétriers désormais au mur doivent tirer puis recharger contre les assaillants identifiés, et non rester en marche. Les sapeurs ayant fini, la priorité de tir va aux troupes qui franchissent. Conserver les pans utiles sans laisser leurs défenseurs coupés du repli. Annuler la reconnaissance secondaire de la Fosse tant que dure ce combat ; protéger les septons en arrière. — LIMITE : Pas de sortie au faubourg ni de réparation au milieu du passage ennemi. Ne pas sacrifier la bataille pour conserver un mur tourné ; ne pas abandonner la brèche sur une simple rumeur. Aucun dragon vert libéré, aucun feu dans les maisons. Garder six traits de scorpion pour le ciel sauf nécessité immédiate de sauver la ligne. — DEVANT L'IMPRÉVU : Si l'ennemi est déjà entré à réception, contenir depuis la barricade plutôt que contre-charger sa masse dans la rue. Si les flancs sont tournés ou la barricade forcée, retrait groupé vers la porte de la Fosse par la colline de Rhaenys, avec tireurs et servants, sans attendre un renfort annoncé. Si passage encore libre d'ennemis, le tenir et faire obstacle du dedans sous couverture. À la fin de cette heure puis aux suivantes, réévaluer les flancs et les munitions ; pas de poursuite après un recul noir. — COMPTE RENDU ATTENDU : Immédiatement : qui tient la brèche et le quartier derrière, état de la barricade, pertes, munitions, flancs et route de Rhaenys. Distinguer les travaux terminés des assaillants en mouvement ; prévenir dès qu'un repli commence."
+            }
+          ]
+        },
+        {
+          "id": "bulle-rap-v-5-48",
+          "course": "rap-v-5-48",
+          "remis_au_tour": 6,
+          "parti_au_tour": 5,
+          "heure_depart": "Troisième jour, deuxième heure du jour",
+          "bataille": "otto-la-garde-de-la-vieille-porte",
+          "bataille_nom": "La garde de la Vieille Porte",
+          "commandant_nom": "le capitaine des Garde de maison",
+          "arrive_a": {
+            "secteur": "donjon-rouge",
+            "nom": "Le Donjon Rouge",
+            "x": 3450,
+            "y": 1230
+          },
+          "cavalier": null,
+          "genre": "rapport",
+          "qui": "Le cavalier du capitaine des Garde de maison",
+          "vient_de": {
+            "secteur": "porte-vieille",
+            "nom": "La Vieille Porte",
+            "x": 1830,
+            "y": 2620
+          },
+          "commandant": {
+            "texte": "Seigneur, au dernier état transmis, la Vieille Porte était fermée et intacte ; la Garde et les arbalétriers tenaient la courtine, les septons étaient à couvert près des Tavernes-Basses. Caraxès avait été vu en vol aux baraques du Gué, mais aucun ennemi n'était à portée selon le relevé ; je n'engage donc pas de tir. Je maintiens les postes et n'ordonne pas une seconde proclamation aujourd'hui. Les fichiers de situation remis pour ce tour sont encore datés du tour 5 : je ne puis vous confirmer un changement plus récent, ni mesurer la colère du quartier.",
+            "intention": null,
+            "demande": null,
+            "ordres": [
+              "vieille-garde Tenir un rempart — J'exécute la mission reçue : tenir la Vieille Porte fermée et ses pans voisins, en gardant une petite réserve locale. La garde couvre le battant et les accès sans poursuivre au-delà du q…",
+              "vieille-arbaletes Tenir un rempart — J'exécute l'ordre reçu et maintiens les arbalétriers sur la courtine de la Vieille Porte. Tirer seulement sur un ennemi identifié dans la portée constatée ; sinon garder les traits e…",
+              "vieille-septons Tenir — J'improvise prudemment dans le cadre de la mission : rester à couvert près des Tavernes-Basses et hors combat. Ne pas répéter aujourd'hui la proclamation déjà tentée ; reprendre le ministère au p…"
+            ]
+          },
+          "releve": "3 troupes, 420 hommes — La Vieille Porte ; 1 ennemi en vue",
+          "lettre_en_main": {
+            "parti_au_tour": 4,
+            "recu_au_tour": 4,
+            "moyen": "cavalier",
+            "texte": "J'ai en main votre lettre partie au tour 4, reçue au tour 4 ; aucune autre ne m'est parvenue depuis (1 tour)."
+          }
+        },
+        {
+          "id": "bulle-rap-v-5-49",
+          "course": "rap-v-5-49",
+          "remis_au_tour": 6,
+          "parti_au_tour": 5,
+          "heure_depart": "Troisième jour, deuxième heure du jour",
+          "bataille": "otto-la-garde-de-fer",
+          "bataille_nom": "La garde de Fer",
+          "commandant_nom": "le capitaine des Garde de maison",
+          "arrive_a": {
+            "secteur": "donjon-rouge",
+            "nom": "Le Donjon Rouge",
+            "x": 3450,
+            "y": 1230
+          },
+          "cavalier": null,
+          "genre": "rapport",
+          "qui": "Le cavalier du capitaine des Garde de maison",
+          "vient_de": {
+            "secteur": "porte-fer",
+            "nom": "La porte de Fer",
+            "x": 4230,
+            "y": 2000
+          },
+          "commandant": {
+            "texte": "Seigneur, je poursuis votre mission. La garde tient le battant sur le rempart, à 4473, 1992, et la batterie reste sur la tour tours-la-porte-de-fer, à 4439, 1947 ; tous sont en ordre, sans fatigue signalée, et disposent encore de douze traits. La porte demeure fermée et intacte. Aucune force terrestre n'est vue à portée ; quatre galères sont signalées au combat dans le port, mais à l'écart de nos armes. Je n'engage donc pas les scorpions et ménage les traits pour une passe basse vérifiée. Je maintiens la barricade derrière sans dégarnir le mur ; ma vue ne permet toujours pas d'en certifier l'état exact ni celui de la rue de Fer.",
+            "intention": null,
+            "demande": null,
+            "ordres": [
+              "toute la bataille Tenir un rempart — Je poursuis l'ordre reçu : tenir Fer et ses courtines, porte fermée. Aucun ennemi terrestre proche ne justifie de quitter le passage ou de disperser la garde.",
+              "fer-scorpion Tenir — Je poursuis l'ordre reçu : garder la batterie sur la tour du rempart tours-la-porte-de-fer (4439, 1947), couverte par la garde et prête à défendre le ciel et les approches."
+            ]
+          },
+          "releve": "2 troupes, 204 hommes — La porte de Fer ; 5 ennemis en vue",
+          "lettre_en_main": {
+            "parti_au_tour": 1,
+            "recu_au_tour": 1,
+            "moyen": "cavalier",
+            "texte": "J'ai en main votre lettre partie au tour 1, reçue au tour 1 ; aucune autre ne m'est parvenue depuis (4 tours)."
           }
         }
       ],
@@ -17825,7 +18491,7 @@
     "_": "ARBITRE SEUL. Le dernier rapport de chaque bataille parvenu à son souverain (outils/vues.mjs) : l'état de ses troupes et ce qu'elles voyaient, au tour dit.",
     "noirs": {
       "rhaenyra-infiltration": {
-        "tour": 4,
+        "tour": 5,
         "bataille": "rhaenyra-infiltration",
         "nom": "Infiltration",
         "chef": "le capitaine des Coupe-jarrets",
@@ -17872,7 +18538,7 @@
         "portes": []
       },
       "rhaenyra-barbacane": {
-        "tour": 4,
+        "tour": 5,
         "bataille": "rhaenyra-barbacane",
         "nom": "Barbacane",
         "chef": "le capitaine des Hommes d'armes",
@@ -18018,7 +18684,7 @@
         "portes": []
       },
       "rhaenyra-reserve": {
-        "tour": 4,
+        "tour": 5,
         "bataille": "rhaenyra-reserve",
         "nom": "Réserve",
         "chef": "le capitaine des Hommes d'armes",
@@ -18045,7 +18711,7 @@
         "portes": []
       },
       "rhaenyra-nord": {
-        "tour": 4,
+        "tour": 5,
         "bataille": "rhaenyra-nord",
         "nom": "Nord",
         "chef": "le capitaine des Hommes d'armes",
@@ -18055,7 +18721,7 @@
             "nom": "Hommes d'armes (5)",
             "type": "hommes-d-armes",
             "joueur": "rhaenyra",
-            "effectif": 400,
+            "effectif": 377,
             "equipements": [
               "bélier",
               "mantelets"
@@ -18074,7 +18740,10 @@
               "x": 3150,
               "y": 3055,
               "secteur": "faubourg-royal"
-            }
+            },
+            "combat_au_tour": 5,
+            "morts": 13,
+            "engage": "melee"
           },
           "n2-hommes-d-armes-6": {
             "id": "n2-hommes-d-armes-6",
@@ -18101,7 +18770,8 @@
               "x": 3180,
               "y": 3080,
               "secteur": "faubourg-royal"
-            }
+            },
+            "combat_au_tour": 5
           },
           "n2-archers-2": {
             "id": "n2-archers-2",
@@ -18119,19 +18789,20 @@
             "moral": 6,
             "fatigue": 0,
             "etat": "en ordre",
-            "fleches": 12,
+            "fleches": 11,
             "point_pose": {
               "x": 3220,
               "y": 3100,
               "secteur": "faubourg-royal"
-            }
+            },
+            "engage": "tir"
           },
           "n2-sapeurs-2": {
             "id": "n2-sapeurs-2",
             "nom": "Sapeurs (2)",
             "type": "sapeurs",
             "joueur": "rhaenyra",
-            "effectif": 100,
+            "effectif": 95,
             "equipements": [
               "mantelets"
             ],
@@ -18150,7 +18821,10 @@
               "x": 3140,
               "y": 3040,
               "secteur": "faubourg-royal"
-            }
+            },
+            "combat_au_tour": 5,
+            "morts": 3,
+            "engage": "melee"
           },
           "n2-train-2": {
             "id": "n2-train-2",
@@ -18179,15 +18853,16 @@
             "pion_type": "arbaletriers",
             "genre": "troupe",
             "titre": "Arbalétriers",
-            "estimation": "Arbalétriers — peut-être 150 hommes — La porte des Dragons — en garde",
+            "estimation": "Arbalétriers — peut-être 150 hommes — La porte des Dragons — sur le rempart",
             "source": "vu par : Hommes d'armes (5)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 3144,
             "y": 3012,
-            "secteur": "porte-dragons"
+            "secteur": "porte-dragons",
+            "engage": "melee"
           },
           "dragons-scorpion": {
             "id": "obs-dragons-scorpion",
@@ -18199,11 +18874,12 @@
             "source": "vu par : Hommes d'armes (5)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 3200,
             "y": 3000,
-            "secteur": "porte-dragons"
+            "secteur": "porte-dragons",
+            "engage": "tir"
           },
           "dragons-macons": {
             "id": "obs-dragons-macons",
@@ -18215,11 +18891,12 @@
             "source": "vu par : Hommes d'armes (5)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 3084,
             "y": 2916,
-            "secteur": "porte-dragons"
+            "secteur": "porte-dragons",
+            "engage": "melee"
           }
         },
         "portes": [
@@ -18229,14 +18906,14 @@
             "etat": "brèche",
             "on_passe": true,
             "dit": "la sape y a ouvert une brèche : on passe",
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "source": "vu par : Hommes d'armes (5)",
             "age": "à l'instant"
           }
         ]
       },
       "rhaenyra-flotte": {
-        "tour": 4,
+        "tour": 5,
         "bataille": "rhaenyra-flotte",
         "nom": "Flotte",
         "chef": "le capitaine des Galères de guerre",
@@ -18319,13 +18996,13 @@
             "y": 357,
             "secteur": "port",
             "lieu": "L'embouchure de la Néra — 50 m à l'est de : Le mole des marchands",
-            "posture": "en reconnaissance du quai aval, en eau libre sans accoster",
+            "posture": "en reconnaissance du quai des marchands depuis l'eau libre, sans accoster ni combattre",
             "a_bord_de": null,
             "moral": 7,
             "nefs_depart": 4,
             "point_pose": {
-              "x": 4110,
-              "y": 475,
+              "x": 4088,
+              "y": 357,
               "secteur": "port"
             }
           }
@@ -18338,7 +19015,7 @@
             "etat": "fermée",
             "on_passe": false,
             "dit": "fermée, entamée",
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "source": "vu par : Escadre de nefs de guerre (1)",
             "age": "à l'instant"
           }
@@ -18347,7 +19024,7 @@
     },
     "verts": {
       "otto-le-donjon-et-sa-reserve": {
-        "tour": 5,
+        "tour": 6,
         "bataille": "otto-le-donjon-et-sa-reserve",
         "nom": "Le Donjon et sa réserve",
         "chef": "le capitaine des Garde de maison",
@@ -18359,23 +19036,19 @@
             "joueur": "otto",
             "effectif": 200,
             "effectif_depart": 200,
-            "x": 3679,
-            "y": 1469,
+            "x": 3523,
+            "y": 1067,
             "secteur": "donjon-rouge",
-            "lieu": "Poterne de l'ouest",
+            "lieu": "Courtine sud",
             "posture": "en garnison",
             "a_bord_de": null,
             "postes": [
               {
-                "lieu": "poterne",
+                "lieu": "courtine-sud",
                 "effectif": 200
               }
             ],
             "sur_rempart": true,
-            "formation": {
-              "id": "ligne",
-              "rang": "front"
-            },
             "moral": 8,
             "fatigue": 0,
             "etat": "en ordre",
@@ -18601,7 +19274,7 @@
             "source": "vu par : Garde de maison (1)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 955,
             "y": 362,
@@ -18614,10 +19287,10 @@
             "genre": "navires",
             "titre": "Escadre de nefs de guerre",
             "estimation": "Escadre de nefs de guerre — 10 nefs — Le port et ses hangars — en batterie",
-            "source": "vu par : Garde jurée",
+            "source": "vu par : Garde de maison (1)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 3989,
             "y": 341,
@@ -18630,10 +19303,10 @@
             "genre": "navires",
             "titre": "Cogues de transport",
             "estimation": "Cogues de transport — 4 nefs — Le port et ses hangars",
-            "source": "vu par : Garde jurée",
+            "source": "vu par : Garde de maison (1)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 3674,
             "y": 120,
@@ -18646,10 +19319,10 @@
             "genre": "navires",
             "titre": "Cogues de transport",
             "estimation": "Cogues de transport — 4 nefs — L'embouchure de la Néra",
-            "source": "vu par : Garde jurée",
+            "source": "vu par : Garde de maison (1)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 4248,
             "y": 204,
@@ -18662,10 +19335,10 @@
             "genre": "navires",
             "titre": "Galères de guerre",
             "estimation": "Galères de guerre — 4 nefs — Le port et ses hangars — au combat",
-            "source": "vu par : Garde jurée",
+            "source": "vu par : Garde de maison (1)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 4088,
             "y": 357,
@@ -18678,10 +19351,10 @@
             "genre": "navires",
             "titre": "Escadre de nefs de guerre",
             "estimation": "Escadre de nefs de guerre — 5 nefs — L'embouchure de la Néra",
-            "source": "vu par : Garde jurée",
+            "source": "vu par : Garde de maison (1)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 4213,
             "y": 239,
@@ -18695,7 +19368,7 @@
             "etat": "fermée",
             "on_passe": false,
             "dit": "fermée, intacte",
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "source": "vu par : Hommes d'armes",
             "age": "à l'instant"
           },
@@ -18705,14 +19378,14 @@
             "etat": "fermée",
             "on_passe": false,
             "dit": "fermée, intacte",
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "source": "vu par : Hommes d'armes",
             "age": "à l'instant"
           }
         ]
       },
       "otto-la-garde-de-la-gadoue": {
-        "tour": 5,
+        "tour": 6,
         "bataille": "otto-la-garde-de-la-gadoue",
         "nom": "La garde de la Gadoue",
         "chef": "le capitaine des Piquiers",
@@ -18829,7 +19502,7 @@
             "source": "vu par : Piquiers (1)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 955,
             "y": 362,
@@ -18845,7 +19518,7 @@
             "source": "vu par : Piquiers (1)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 3989,
             "y": 341,
@@ -18861,7 +19534,7 @@
             "source": "vu par : Piquiers (1)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 3674,
             "y": 120,
@@ -18877,7 +19550,7 @@
             "source": "vu par : Piquiers (1)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 4248,
             "y": 204,
@@ -18893,7 +19566,7 @@
             "source": "vu par : Piquiers (1)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 4088,
             "y": 357,
@@ -18909,7 +19582,7 @@
             "source": "vu par : Piquiers (1)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 4213,
             "y": 239,
@@ -18923,14 +19596,14 @@
             "etat": "fermée",
             "on_passe": false,
             "dit": "fermée, entamée",
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "source": "vu par : Piquiers (1)",
             "age": "à l'instant"
           }
         ]
       },
       "otto-la-garde-des-dragons": {
-        "tour": 4,
+        "tour": 5,
         "bataille": "otto-la-garde-des-dragons",
         "nom": "La garde des Dragons",
         "chef": "le capitaine des Piquiers",
@@ -18940,13 +19613,13 @@
             "nom": "Piquiers (2)",
             "type": "piquiers",
             "joueur": "otto",
-            "effectif": 400,
+            "effectif": 391,
             "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
             "effectif_depart": 400,
             "x": 3258,
             "y": 3000,
             "secteur": "porte-dragons",
-            "lieu": "La porte des Dragons — 60 m à l'est de : La porte des Dragons",
+            "lieu": "La porte des Dragons — La porte des Dragons",
             "posture": "en garnison",
             "a_bord_de": null,
             "sur_rempart": true,
@@ -18956,14 +19629,17 @@
             },
             "moral": 7,
             "fatigue": 0,
-            "etat": "en ordre"
+            "etat": "en ordre",
+            "combat_au_tour": 5,
+            "morts": 6,
+            "engage": "melee"
           },
           "dragons-arbaletes": {
             "id": "dragons-arbaletes",
             "nom": "Arbalétriers (2)",
             "type": "arbaletriers",
             "joueur": "otto",
-            "effectif": 200,
+            "effectif": 196,
             "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
             "effectif_depart": 200,
             "x": 3144,
@@ -18979,12 +19655,17 @@
             "moral": 6,
             "fatigue": 0,
             "etat": "en ordre",
-            "fleches": 12,
+            "fleches": 11,
             "point_pose": {
               "x": 3144,
               "y": 3012,
               "secteur": "porte-dragons"
-            }
+            },
+            "sur_rempart": true,
+            "tour": "tours-la-porte-des-dragons",
+            "combat_au_tour": 5,
+            "morts": 3,
+            "engage": "melee"
           },
           "dragons-scorpion": {
             "id": "dragons-scorpion",
@@ -19001,17 +19682,18 @@
             "sur_rempart": true,
             "effectif": 4,
             "effectif_depart": 4,
-            "moral": 6,
+            "moral": 5,
             "fatigue": 0,
-            "etat": "en ordre",
-            "fleches": 11
+            "etat": "ébranlé",
+            "fleches": 10,
+            "engage": "tir"
           },
           "dragons-macons": {
             "id": "dragons-macons",
             "nom": "Maçons et charpentiers (3)",
             "type": "macons",
             "joueur": "otto",
-            "effectif": 150,
+            "effectif": 147,
             "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
             "effectif_depart": 150,
             "x": 3084,
@@ -19032,7 +19714,10 @@
               "x": 3084,
               "y": 2916,
               "secteur": "porte-dragons"
-            }
+            },
+            "combat_au_tour": 5,
+            "morts": 3,
+            "engage": "melee"
           },
           "dragons-septons": {
             "id": "dragons-septons",
@@ -19048,7 +19733,6 @@
             "lieu": "La porte des Dragons — Le carrefour du Dragon-Tombé",
             "posture": "à couvert près des Neuf-Tavernes",
             "a_bord_de": null,
-            "sur_rempart": true,
             "formation": {
               "id": "ligne",
               "rang": "front"
@@ -19075,7 +19759,7 @@
             "source": "vu par : Piquiers (2)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 3989,
             "y": 341,
@@ -19091,7 +19775,7 @@
             "source": "vu par : Piquiers (2)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 3674,
             "y": 120,
@@ -19107,7 +19791,7 @@
             "source": "vu par : Piquiers (2)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 4248,
             "y": 204,
@@ -19119,11 +19803,11 @@
             "pion_type": "galeres",
             "genre": "navires",
             "titre": "Galères de guerre",
-            "estimation": "Galères de guerre — 4 nefs — Le port et ses hangars — à quai",
+            "estimation": "Galères de guerre — 4 nefs — Le port et ses hangars — au combat",
             "source": "vu par : Piquiers (2)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 4088,
             "y": 357,
@@ -19135,15 +19819,16 @@
             "pion_type": "hommes-d-armes",
             "genre": "troupe",
             "titre": "Hommes d'armes",
-            "estimation": "Hommes d'armes — peut-être 500 hommes — Le faubourg royal — au travail de sape",
+            "estimation": "Hommes d'armes — peut-être 450 hommes — Le faubourg royal — au travail de sape",
             "source": "vu par : Piquiers (2)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 3150,
             "y": 3055,
-            "secteur": "faubourg-royal"
+            "secteur": "faubourg-royal",
+            "engage": "melee"
           },
           "n2-hommes-d-armes-6": {
             "id": "obs-n2-hommes-d-armes-6",
@@ -19155,7 +19840,7 @@
             "source": "vu par : Piquiers (2)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 3181,
             "y": 3125,
@@ -19171,11 +19856,12 @@
             "source": "vu par : Piquiers (2)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 3220,
             "y": 3100,
-            "secteur": "faubourg-royal"
+            "secteur": "faubourg-royal",
+            "engage": "tir"
           },
           "n2-sapeurs-2": {
             "id": "obs-n2-sapeurs-2",
@@ -19187,11 +19873,12 @@
             "source": "vu par : Piquiers (2)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 3102,
             "y": 3063,
-            "secteur": "faubourg-royal"
+            "secteur": "faubourg-royal",
+            "engage": "melee"
           },
           "n2-train-2": {
             "id": "obs-n2-train-2",
@@ -19203,7 +19890,7 @@
             "source": "vu par : Arbalétriers (2)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 3637,
             "y": 3797,
@@ -19219,7 +19906,7 @@
             "source": "vu par : Piquiers (2)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 4213,
             "y": 239,
@@ -19233,14 +19920,14 @@
             "etat": "brèche",
             "on_passe": true,
             "dit": "la sape y a ouvert une brèche : on passe",
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "source": "vu par : Piquiers (2)",
             "age": "à l'instant"
           }
         ]
       },
       "otto-la-garde-de-la-vieille-porte": {
-        "tour": 4,
+        "tour": 5,
         "bataille": "otto-la-garde-de-la-vieille-porte",
         "nom": "La garde de la Vieille Porte",
         "chef": "le capitaine des Garde de maison",
@@ -19281,7 +19968,7 @@
             "y": 2784,
             "secteur": "porte-vieille",
             "lieu": "La Vieille Porte — La Vieille Porte",
-            "posture": "sur le rempart de la Vieille Porte",
+            "posture": "sur le rempart",
             "a_bord_de": null,
             "moral": 6,
             "fatigue": 0,
@@ -19295,7 +19982,9 @@
               "x": 1752,
               "y": 2784,
               "secteur": "porte-vieille"
-            }
+            },
+            "sur_rempart": true,
+            "tour": "tours-la-vieille-porte"
           },
           "vieille-septons": {
             "id": "vieille-septons",
@@ -19308,13 +19997,12 @@
             "x": 1812,
             "y": 2628,
             "secteur": "porte-vieille",
-            "lieu": "La Vieille Porte — La Vieille Porte",
-            "posture": "à couvert près des Tavernes-Basses",
+            "lieu": "La Vieille Porte — Le carrefour des Tavernes-Basses",
+            "posture": "fait une proclamation",
             "a_bord_de": null,
             "moral": 6,
             "fatigue": 0,
             "etat": "en ordre",
-            "sur_rempart": true,
             "formation": {
               "id": "ligne",
               "rang": "front"
@@ -19337,7 +20025,7 @@
             "source": "vu par : Garde de maison (2)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 955,
             "y": 362,
@@ -19351,14 +20039,14 @@
             "etat": "fermée",
             "on_passe": false,
             "dit": "fermée, intacte",
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "source": "vu par : Garde de maison (2)",
             "age": "à l'instant"
           }
         ]
       },
       "otto-la-garde-de-fer": {
-        "tour": 5,
+        "tour": 6,
         "bataille": "otto-la-garde-de-fer",
         "nom": "La garde de Fer",
         "chef": "le capitaine des Garde de maison",
@@ -19422,7 +20110,7 @@
             "source": "vu par : Garde de maison (3)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 3989,
             "y": 341,
@@ -19438,7 +20126,7 @@
             "source": "vu par : Garde de maison (3)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 3674,
             "y": 120,
@@ -19454,7 +20142,7 @@
             "source": "vu par : Garde de maison (3)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 4248,
             "y": 204,
@@ -19470,7 +20158,7 @@
             "source": "vu par : Garde de maison (3)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 4088,
             "y": 357,
@@ -19486,7 +20174,7 @@
             "source": "vu par : Garde de maison (3)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "certitude": "probable",
             "x": 4213,
             "y": 239,
@@ -19500,7 +20188,7 @@
             "etat": "fermée",
             "on_passe": false,
             "dit": "fermée, intacte",
-            "vu_au_tour": 5,
+            "vu_au_tour": 6,
             "source": "vu par : Garde de maison (3)",
             "age": "à l'instant"
           }
@@ -19536,7 +20224,7 @@
     },
     "verts": {
       "lion-milice": {
-        "tour": 4,
+        "tour": 5,
         "par": "un messager de Milice urbaine (1)",
         "observations": {
           "caraxes": {
@@ -19549,7 +20237,7 @@
             "source": "vu par : Milice urbaine (1)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 955,
             "y": 362,
@@ -19565,7 +20253,7 @@
             "source": "vu par : Milice urbaine (1)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 3674,
             "y": 120,
@@ -19574,7 +20262,7 @@
         }
       },
       "dieux-milice": {
-        "tour": 4,
+        "tour": 5,
         "par": "un messager de Milice urbaine (2)",
         "observations": {
           "caraxes": {
@@ -19587,7 +20275,7 @@
             "source": "vu par : Milice urbaine (2)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 955,
             "y": 362,
@@ -19596,7 +20284,7 @@
         }
       },
       "roi-milice": {
-        "tour": 4,
+        "tour": 5,
         "par": "un messager de Milice urbaine (3)",
         "observations": {
           "caraxes": {
@@ -19609,7 +20297,7 @@
             "source": "vu par : Milice urbaine (3)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 955,
             "y": 362,
@@ -19625,7 +20313,7 @@
             "source": "vu par : Milice urbaine (3)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 3989,
             "y": 341,
@@ -19641,7 +20329,7 @@
             "source": "vu par : Milice urbaine (3)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 3674,
             "y": 120,
@@ -19657,7 +20345,7 @@
             "source": "vu par : Milice urbaine (3)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 4248,
             "y": 204,
@@ -19669,11 +20357,11 @@
             "pion_type": "galeres",
             "genre": "navires",
             "titre": "Galères de guerre",
-            "estimation": "Galères de guerre — 4 nefs — Le port et ses hangars — à quai",
+            "estimation": "Galères de guerre — 4 nefs — Le port et ses hangars — au combat",
             "source": "vu par : Milice urbaine (3)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 4088,
             "y": 357,
@@ -19689,7 +20377,7 @@
             "source": "vu par : Milice urbaine (3)",
             "age": "à l'instant",
             "age_heures": 0,
-            "vu_au_tour": 4,
+            "vu_au_tour": 5,
             "certitude": "probable",
             "x": 4213,
             "y": 239,
@@ -20773,7 +21461,7 @@
       "dernier_effet": "B"
     }
   },
-  "feu_heures": 1,
+  "feu_heures": 0,
   "vivres": {
     "donjon": {
       "secteur": "donjon-rouge",

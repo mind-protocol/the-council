@@ -1,7 +1,7 @@
 {
   "_lisez_moi": "Ce que sait le capitaine des Hommes d'armes, qui commande « Barbacane » pour les noirs : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.",
   "camp": "noirs",
-  "tour": 5,
+  "tour": 6,
   "bataille": {
     "id": "rhaenyra-barbacane",
     "nom": "Barbacane",
@@ -440,7 +440,6 @@
       "recu_au_tour": 6,
       "parti_au_tour": 5,
       "par": "cavalier",
-      "en_cours_de_tour": true,
       "texte": "MESSAGE AU COMMANDANT — MISSION : Ser Steffon, voici le compte de Corlys écrit hier à la treizième heure : aucun passager ne lui est signalé dans ses cogues et aucun débarquement sûr n’est confirmé. Votre rapport de la même heure vous donne encore embarqué et demande l’acheminement des navires. Rapprochez directement vos comptes avec lui et établissez l’accès réel pour poursuivre votre mission de débarquement puis de prise de la Gadoue. Corlys reçoit la même demande de liaison ; vous restez maîtres de l’exécution dans vos commandements respectifs. — LIMITE : L’absence de tir sur votre position ne prouve pas qu’un quai soit sûr. Ne comptez pas sur une passe aérienne non coordonnée ; la reconnaissance proposée ne vaut ni suppression de la batterie ni signal d’assaut. — DEVANT L'IMPRÉVU : Si vous avez déjà débarqué à réception, transmettez votre position réelle à Corlys et poursuivez votre mission sans revenir en arrière. Si vous êtes encore embarqué, faites établir avec lui le transport et l’accès effectivement disponibles. Si cet accès reste interdit, précisez ce qui vous arrête ; si seul l’appui aérien manque, annoncez l’obstacle identifié et votre disponibilité réelle pour l’exploiter. — COMPTE RENDU ATTENDU : Rapportez dès accord avec Corlys ce qui est à terre, ce qui demeure embarqué et ce qui bloque encore. Confirmez à Daemon et à la reine votre disponibilité avant toute demande de passe coordonnée.",
       "ordre": {
         "rang": 3,
@@ -563,7 +562,8 @@
           "mission": "Lord Corlys, rapprochez directement votre compte de transport de celui de Darklyn pour permettre le débarquement déjà ordonné. Vos deux rapports, écrits hier à la treizième heure, ne concordent pas : vous ne signalez au…",
           "mission_au_tour": 5
         }
-      ]
+      ],
+      "deja_lu": true
     }
   ],
   "souverain": {
@@ -574,7 +574,12 @@
     "ton_cavalier": "il part avec ce que tu écris",
     "part": true,
     "de_vive_voix": false,
-    "cavalier_du_souverain": null,
-    "dernier_rapport_parti_au_tour": 5
+    "cavalier_du_souverain": [
+      {
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Ser Steffon, voici le compte de Corlys écrit hier à la treizième heure : aucun passager ne lui est signalé dans ses cogues et aucun débarquement sûr n’est confirmé. Votre rapport de la même heure vous donne encore embarqué et demande l’acheminement des navires. Rapprochez directement vos comptes avec lui et établissez l’accès réel pour poursuivre votre mission de débarquement puis de prise de la Gadoue. Corlys reçoit la même demande de liaison ; vous restez maîtres de l’exécution dans vos commandements respectifs. — LIMITE : L’absence de tir sur votre position ne prouve pas qu’un quai soit sûr. Ne comptez pas sur une passe aérienne non coordonnée ; la reconnaissance proposée ne vaut ni suppression de la batterie ni signal d’assaut. — DEVANT L'IMPRÉVU : Si vous avez déjà débarqué à réception, transmettez votre position réelle à Corlys et poursuivez votre mission sans revenir en arrière. Si vous êtes encore embarqué, faites établir avec lui le transport et l’accès effectivement disponibles. Si cet accès reste interdit, précisez ce qui vous arrête ; si seul l’appui aérien manque, annoncez l’obstacle identifié et votre disponibilité réelle pour l’exploiter. — COMPTE RENDU ATTENDU : Rapportez dès accord avec Corlys ce qui est à terre, ce qui demeure embarqué et ce qui bloque encore. Confirmez à Daemon et à la reine votre disponibilité avant toute demande de passe coordonnée.",
+        "parti_au_tour": 5
+      }
+    ],
+    "dernier_rapport_parti_au_tour": 6
   }
 }
