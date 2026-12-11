@@ -33,3 +33,6 @@ Horloge par événements : deux reprises de mêlée aux Dragons déjà jouées, 
 ### Tour 06, minute 0 — rencontre navale au port
 Les galères et les cogues (2) sont tous deux noirs ; aucun bâtiment ennemi n'est présent à leur contact. Le chapitre 7 bis ne prévoit donc ni combat ni jet. Les galères poursuivent leur reconnaissance depuis l'eau libre ; les cogues restent en eau libre tant que l'accès n'est pas confirmé sûr, conformément à leur condition. Aucune position ni perte n'est modifiée à cette minute : la navigation et la visibilité appartiennent à la reprise de l'horloge.
 
+### Tour 06 — questions différées
+Le rappel de Vhagar, demandé par Otto, ne peut jouer : le seuil secret est le tour 10 ; aucun usage n'est dépensé et aucune arrivée n'est annoncée. Larys examine les accès connus depuis les caves sans ouvrir d'issue suspecte. Seul et sans troupe affectée à une fouille de toute l'heure, il ne bénéficie pas du jet de découverte de `fouille` : aucun passage secret n'est découvert par simple inspection. Les hommes d'armes (4) restent embarqués selon l'ordre propre de leur capitaine, qui interdit expressément de débarquer sans ordre arrivé ; la lettre royale ne se substitue pas à cet ordre avant sa remise. Les sept autres pions de la bataille Barbacane restent à bord : leurs navires ont des ordres propres et le quai n'est pas confirmé sûr.
+
