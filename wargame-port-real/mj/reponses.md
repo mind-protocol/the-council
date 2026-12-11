@@ -36,3 +36,11 @@ Vérité, vues, journal, récit et deux comptes rendus écrits ; `partie.json` a
 À la minute 0 du tour 06, la rencontre ne met en présence que des navires noirs : aucun combat ni jet. Les galères poursuivent leur reconnaissance ; les cogues attendent la confirmation d’un accès sûr.
 
 Décision inscrite dans `mj/journal.md`. L’horloge est encore arrêtée dans le dossier : je n’ai ni avancé le temps ni clos le tour.
+
+## Tour 06 (ville) — 2026-12-11T12:56:55.374Z
+
+Tour 06 clos. Suite : assaut, troisième jour, troisième heure du jour.
+
+Vues, récit arbitral, comptes rendus, journal et `partie.json` mis à jour. Aucun dé rejoué.
+
+HORLOGE FAUSSE : le dossier indique encore un arrêt à la minute 0, tandis que son état de suivi marque l’heure terminée ; j’ai suivi l’état terminé.
