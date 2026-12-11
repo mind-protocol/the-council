@@ -1,0 +1,549 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Garde de maison, qui commande « La garde de la Vieille Porte » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ouvrages amis de sa bataille constatés dans les secteurs encore occupés (les ouvrages quittés restent datés), et les ordres reçus de leur souverain. Sur chacun de ses navires, passagers liste seulement les unités amies physiquement embarquées (identifiant, nom, type, effectif, bataille de rattachement et dernier quai de débarquement déjà inscrit dans leur marche, avec son tour de réception et son ancienneté). Les ordres frais ou futurs ne sont pas repris ici. Rien d'autre du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 33,
+  "bataille": {
+    "id": "otto-la-garde-de-la-vieille-porte",
+    "nom": "La garde de la Vieille Porte",
+    "chef": "le capitaine des Garde de maison",
+    "avec": "vieille-garde",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "vieille-garde",
+      "nom": "Garde de maison (2)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 1757,
+      "y": 2784,
+      "secteur": "porte-vieille",
+      "lieu": "La Vieille Porte — La Vieille Porte",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "sur_rempart": true,
+      "tour": "tours-la-vieille-porte",
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "vieille-arbaletes",
+      "nom": "Arbalétriers (3)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "x": 1752,
+      "y": 2784,
+      "secteur": "porte-vieille",
+      "lieu": "La Vieille Porte — La Vieille Porte",
+      "posture": "sur le rempart",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "formation": {
+        "id": "ligne",
+        "rang": "tir"
+      },
+      "point_pose": {
+        "x": 1752,
+        "y": 2784,
+        "secteur": "porte-vieille"
+      },
+      "sur_rempart": true,
+      "tour": "tours-la-vieille-porte"
+    },
+    {
+      "id": "vieille-septons",
+      "nom": "Septons et prêcheurs (2)",
+      "type": "septons",
+      "joueur": "otto",
+      "effectif": 20,
+      "notes": "Font monter ou descendre la colère de leur quartier de 1d3 par tour, au choix de leur camp.",
+      "effectif_depart": 20,
+      "x": 1812,
+      "y": 2628,
+      "secteur": "porte-vieille",
+      "lieu": "La Vieille Porte — Le carrefour des Tavernes-Basses",
+      "posture": "fait une proclamation",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "point_pose": {
+        "x": 1812,
+        "y": 2628,
+        "secteur": "porte-vieille"
+      },
+      "preche_au_tour": 29
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté — La porte de la Gadoue — en vol",
+      "source": "vu par : Garde de maison (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3392,
+      "y": 702,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté : perdu de vue",
+      "source": "vu par : Garde de maison (2)",
+      "age": "2 jours",
+      "age_heures": 48,
+      "vu_au_tour": 9,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-escadre-1",
+      "pion": "n2-escadre-1",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 10 nefs — La Néra en amont — à quai",
+      "source": "vu par : Septons et prêcheurs (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3405,
+      "y": 275,
+      "secteur": "nera-amont"
+    },
+    {
+      "id": "obs-n2-cogues-1",
+      "pion": "n2-cogues-1",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport : perdu de vue",
+      "source": "vu par : Septons et prêcheurs (2)",
+      "age": "4 jours",
+      "age_heures": 94,
+      "vu_au_tour": 1,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-galeres-1",
+      "pion": "n2-galeres-1",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre : perdu de vue",
+      "source": "vu par : Septons et prêcheurs (2)",
+      "age": "4 jours",
+      "age_heures": 94,
+      "vu_au_tour": 1,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    }
+  ],
+  "ouvrages_amis": {},
+  "portes": [
+    {
+      "porte": "La Vieille Porte",
+      "quartier": "La Vieille Porte",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 33,
+      "source": "vu par : Garde de maison (2)",
+      "age": "à l'instant"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 4,
+      "parti_au_tour": 4,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Le premier effet politique est acquis, mais les arbalétriers restent signalés à (1820,2578), loin derrière le mur. Faire effectuer une vraie marche vers la courtine de la Vieille Porte, près de (1752,2784), côté ville ; une posture de rempart aux anciennes coordonnées ne suffit pas. Garder le battant et les pans voisins. Mettre les septons à l'abri dans le quartier habité près des Tavernes-Basses avant de poursuivre leur ministère ; ne pas les laisser sur le mur sous prétexte de proclamation. Cette correction physique prime sur toute barricade secondaire. — LIMITE : Aucune sortie ni marche vers les Dragons. Battant fermé, petite réserve locale ; ne pas déplacer la garde entière avec les tireurs. Les habitants ne sont pas une cible. Pas de nouvelle proclamation répétée le même jour ; les septons peuvent exercer leur ministère hors combat. — DEVANT L'IMPRÉVU : Si contact pendant la marche, gagner le poste défendu le plus proche sans poursuivre ; les prêcheurs restent derrière la ligne. Si chemin intérieur bloqué, rapporter le passage exact et garder les accès sûrs. Dès la deuxième heure puis durant la nuit, tenir les positions atteintes, surveiller les échelles sur les flancs et alterner repos et garde. Repli groupé seulement si la ligne est réellement tournée. — COMPTE RENDU ATTENDU : Avant nuit, coordonnées réellement atteintes par les tireurs et les septons, ou obstacle exact. État de la porte, flancs gardés, route arrière et colère du quartier. Distinguer une marche accomplie d'un ordre reçu.",
+      "ordre": {
+        "rang": 4,
+        "unite": {
+          "id": "vieille-garde",
+          "nom": "Garde de maison (2)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 1757,
+            "y": 2784,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "porte-vieille",
+              "nom": "La Vieille Porte"
+            },
+            "repere": {
+              "nom": "La Vieille Porte",
+              "distance_m": 5,
+              "distance_texte": "10 m",
+              "direction": null
+            },
+            "texte": "La Vieille Porte — La Vieille Porte"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Le premier effet politique est acquis, mais les arbalétriers restent signalés à (1820,2578), loin derrière le mur. Faire effectuer une vraie marche vers la courtine de la Vieille Porte, près de (1752,2784), côté ville ; une posture de rempart aux anciennes coordonnées ne suffit pas. Garder le battant et les pans voisins. Mettre les septons à l'abri dans le quartier habité près des Tavernes-Basses avant de poursuivre leur ministère ; ne pas les laisser sur le mur sous prétexte de proclamation. Cette correction physique prime sur toute barricade secondaire.",
+        "condition": "Si contact pendant la marche, gagner le poste défendu le plus proche sans poursuivre ; les prêcheurs restent derrière la ligne. Si chemin intérieur bloqué, rapporter le passage exact et garder les accès sûrs. Dès la deuxième heure puis durant la nuit, tenir les positions atteintes, surveiller les échelles sur les flancs et alterner repos et garde. Repli groupé seulement si la ligne est réellement tournée.",
+        "suite": null,
+        "arret": "Aucune sortie ni marche vers les Dragons. Battant fermé, petite réserve locale ; ne pas déplacer la garde entière avec les tireurs. Les habitants ne sont pas une cible. Pas de nouvelle proclamation répétée le même jour ; les septons peuvent exercer leur ministère hors combat.",
+        "roles": "",
+        "message": {
+          "mission": "Le premier effet politique est acquis, mais les arbalétriers restent signalés à (1820,2578), loin derrière le mur. Faire effectuer une vraie marche vers la courtine de la Vieille Porte, près de (1752,2784), côté ville ; une posture de rempart aux anciennes coordonnées ne suffit pas. Garder le battant et les pans voisins. Mettre les septons à l'abri dans le quartier habité près des Tavernes-Basses avant de poursuivre leur ministère ; ne pas les laisser sur le mur sous prétexte de proclamation. Cette correction physique prime sur toute barricade secondaire.",
+          "limite": "Aucune sortie ni marche vers les Dragons. Battant fermé, petite réserve locale ; ne pas déplacer la garde entière avec les tireurs. Les habitants ne sont pas une cible. Pas de nouvelle proclamation répétée le même jour ; les septons peuvent exercer leur ministère hors combat.",
+          "imprevu": "Si contact pendant la marche, gagner le poste défendu le plus proche sans poursuivre ; les prêcheurs restent derrière la ligne. Si chemin intérieur bloqué, rapporter le passage exact et garder les accès sûrs. Dès la deuxième heure puis durant la nuit, tenir les positions atteintes, surveiller les échelles sur les flancs et alterner repos et garde. Repli groupé seulement si la ligne est réellement tournée.",
+          "compte_rendu": "Avant nuit, coordonnées réellement atteintes par les tireurs et les septons, ou obstacle exact. État de la porte, flancs gardés, route arrière et colère du quartier. Distinguer une marche accomplie d'un ordre reçu."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-vieille-porte",
+          "nom": "La garde de la Vieille Porte",
+          "chef": "le capitaine des Garde de maison",
+          "membres": [
+            {
+              "id": "vieille-garde",
+              "nom": "Garde de maison (2)"
+            },
+            {
+              "id": "vieille-arbaletes",
+              "nom": "Arbalétriers (3)"
+            },
+            {
+              "id": "vieille-septons",
+              "nom": "Septons et prêcheurs (2)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Le Donjon et sa réserve",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 3,
+          "ou": "Le Donjon Rouge",
+          "hommes": 1350,
+          "mission": "La réserve a rejoint Les cours et Larys est dans Ses caves, mais les murs restent sans présence attestée. Priorité nouvelle : établir avant la nuit une garde réelle au Mur du nord (3530,1391), puis à Courtine sud (3523,…",
+          "mission_au_tour": 4
+        },
+        {
+          "bataille": "La garde de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 3,
+          "ou": "La porte de la Gadoue",
+          "hommes": 920,
+          "mission": "Le battant reste entamé après deux journées de travaux annoncés. Ne subordonnez plus la barricade à sa remise à neuf : établir maintenant un obstacle défendu dans la rue immédiatement derrière la porte, tout en conserva…",
+          "mission_au_tour": 4
+        },
+        {
+          "bataille": "La garde des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 3,
+          "ou": "La porte des Dragons",
+          "hommes": 770,
+          "mission": "Les nouvelles T03 placent deux corps d'hommes d'armes, des archers et des sapeurs dans le faubourg royal. La barricade au Dragon-Tombé étant achevée, privilégiez maintenant le rempart et ses flancs. Vos arbalétriers son…",
+          "mission_au_tour": 4
+        },
+        {
+          "bataille": "La garde de Fer",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 3,
+          "ou": "La porte de Fer",
+          "hommes": 200,
+          "mission": "Tenir Fer et ses courtines voisines, porte fermée. Placer la batterie sur une tour du rempart identifiée sur place, couverte par la garde, pour défendre ciel et approches. Conserver un poste au battant et une réserve lo…",
+          "mission_au_tour": 1
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 8,
+      "parti_au_tour": 7,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Votre dernier rapport suspend les septons pour ne pas répéter une proclamation. Maintenez porte et pans gardés, mais reprenez leur ministère propre depuis l'abri des Tavernes-Basses : attiser contre les Noirs hors combat, ou apaiser si la colère se retourne contre nous. La capacité des septons agit chaque heure dans leur quartier habité ; ce n'est pas une nouvelle proclamation civile quotidienne. Notre dernier relevé donne ici deux points contre les Noirs. Gardez cette action locale et continue, sans déplacement vers un autre quartier. — LIMITE : Aucun changement des postes combattants, aucune sortie ni marche aux Dragons. Pas de prêcheurs au rempart ou en première ligne, aucune répression des habitants. Ne pas répéter le verbe de proclamation civile pour cette mission : nommer le ministère d'attiser ou d'apaiser propre aux septons. — DEVANT L'IMPRÉVU : Si combat atteint leur abri, suspendre le ministère et les mettre à couvert derrière la garde. Si foule déjà en émeute, ne pas tenter de la haranguer ni de la charger ; protéger les accès. Si le quartier reste calme et sans combat, exercer le ministère puis le poursuivre aux heures suivantes, sans dégarnir le rempart. — COMPTE RENDU ATTENDU : À votre prochain retour : ministère effectivement exercé ou obstacle, emplacement des septons et réaction des habitants. Maintien du battant, des pans et de la route intérieure.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "vieille-garde",
+          "nom": "Garde de maison (2)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 1757,
+            "y": 2784,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "porte-vieille",
+              "nom": "La Vieille Porte"
+            },
+            "repere": {
+              "nom": "La Vieille Porte",
+              "distance_m": 5,
+              "distance_texte": "10 m",
+              "direction": null
+            },
+            "texte": "La Vieille Porte — La Vieille Porte"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Votre dernier rapport suspend les septons pour ne pas répéter une proclamation. Maintenez porte et pans gardés, mais reprenez leur ministère propre depuis l'abri des Tavernes-Basses : attiser contre les Noirs hors combat, ou apaiser si la colère se retourne contre nous. La capacité des septons agit chaque heure dans leur quartier habité ; ce n'est pas une nouvelle proclamation civile quotidienne. Notre dernier relevé donne ici deux points contre les Noirs. Gardez cette action locale et continue, sans déplacement vers un autre quartier.",
+        "condition": "Si combat atteint leur abri, suspendre le ministère et les mettre à couvert derrière la garde. Si foule déjà en émeute, ne pas tenter de la haranguer ni de la charger ; protéger les accès. Si le quartier reste calme et sans combat, exercer le ministère puis le poursuivre aux heures suivantes, sans dégarnir le rempart.",
+        "suite": null,
+        "arret": "Aucun changement des postes combattants, aucune sortie ni marche aux Dragons. Pas de prêcheurs au rempart ou en première ligne, aucune répression des habitants. Ne pas répéter le verbe de proclamation civile pour cette mission : nommer le ministère d'attiser ou d'apaiser propre aux septons.",
+        "roles": "",
+        "message": {
+          "mission": "Votre dernier rapport suspend les septons pour ne pas répéter une proclamation. Maintenez porte et pans gardés, mais reprenez leur ministère propre depuis l'abri des Tavernes-Basses : attiser contre les Noirs hors combat, ou apaiser si la colère se retourne contre nous. La capacité des septons agit chaque heure dans leur quartier habité ; ce n'est pas une nouvelle proclamation civile quotidienne. Notre dernier relevé donne ici deux points contre les Noirs. Gardez cette action locale et continue, sans déplacement vers un autre quartier.",
+          "limite": "Aucun changement des postes combattants, aucune sortie ni marche aux Dragons. Pas de prêcheurs au rempart ou en première ligne, aucune répression des habitants. Ne pas répéter le verbe de proclamation civile pour cette mission : nommer le ministère d'attiser ou d'apaiser propre aux septons.",
+          "imprevu": "Si combat atteint leur abri, suspendre le ministère et les mettre à couvert derrière la garde. Si foule déjà en émeute, ne pas tenter de la haranguer ni de la charger ; protéger les accès. Si le quartier reste calme et sans combat, exercer le ministère puis le poursuivre aux heures suivantes, sans dégarnir le rempart.",
+          "compte_rendu": "À votre prochain retour : ministère effectivement exercé ou obstacle, emplacement des septons et réaction des habitants. Maintien du battant, des pans et de la route intérieure."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-vieille-porte",
+          "nom": "La garde de la Vieille Porte",
+          "chef": "le capitaine des Garde de maison",
+          "membres": [
+            {
+              "id": "vieille-garde",
+              "nom": "Garde de maison (2)"
+            },
+            {
+              "id": "vieille-arbaletes",
+              "nom": "Arbalétriers (3)"
+            },
+            {
+              "id": "vieille-septons",
+              "nom": "Septons et prêcheurs (2)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Le Donjon et sa réserve",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 6,
+          "ou": "Le Donjon Rouge",
+          "hommes": 1350,
+          "mission": "Courtine sud est désormais réellement occupée : conserver ce poste et le Mur du nord. La priorité intérieure devient la fermeture contrôlée des dessous. Faire rejoindre physiquement Ses caves (3456,1293) par Escalier de…",
+          "mission_au_tour": 7
+        },
+        {
+          "bataille": "La garde de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 6,
+          "ou": "La porte de la Gadoue",
+          "hommes": 920,
+          "mission": "Le battant reste entamé après deux journées de travaux annoncés. Ne subordonnez plus la barricade à sa remise à neuf : établir maintenant un obstacle défendu dans la rue immédiatement derrière la porte, tout en conserva…",
+          "mission_au_tour": 4
+        },
+        {
+          "bataille": "La garde des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 5,
+          "ou": "La porte des Dragons",
+          "hommes": 760,
+          "mission": "La sape a ouvert la porte des Dragons : on passe, selon votre constat T04. Remplacez la garde du battant par la défense du passage de la brèche depuis le dedans et de la barricade achevée du Dragon-Tombé. Empêcher les h…",
+          "mission_au_tour": 5
+        },
+        {
+          "bataille": "La garde de Fer",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 6,
+          "ou": "La porte de Fer",
+          "hommes": 200,
+          "mission": "Tenir Fer et ses courtines voisines, porte fermée. Placer la batterie sur une tour du rempart identifiée sur place, couverte par la garde, pour défendre ciel et approches. Conserver un poste au battant et une réserve lo…",
+          "mission_au_tour": 1
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 31,
+      "parti_au_tour": 30,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La colère de la Vieille Porte est désormais à six contre les Noirs et la foule est soulevée ; votre ancienne indication de deux est périmée. Les septons n'ont pas réussi à se faire entendre cette dernière heure. Cessez de leur faire prêcher à cette foule : employez-les à l'accueil et aux soins des habitants dans leur abri, sans attroupement au battant. Conservez la porte fermée et ses courtines gardées ; vérifiez les mouvements de la foule et les accès intérieurs, sans lancer vos hommes contre elle. — LIMITE : Aucune répression ni charge contre une foule hostile aux Noirs mais qui ne vous attaque pas. Pas de sortie de garnison, pas de porte ouverte à la foule, pas de prédicateurs isolés envoyés dans un quartier non reconnu. — DEVANT L'IMPRÉVU : Si l'abri des septons devient dangereux, recueillez-les derrière votre poste gardé. Si la foule menace effectivement vos hommes, protégez-les derrière les obstacles et cherchez d'abord à éviter le contact. Si un ennemi profite du tumulte pour approcher, gardez le battant et signalez son axe sans poursuite. — COMPTE RENDU ATTENDU : Rapport au retour : porte et courtines, emplacement et attitude de la foule, sécurité des septons et route intérieure observée. Ne reprenez pas comme actuelle l'indication de colère du tour sept.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "vieille-garde",
+          "nom": "Garde de maison (2)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 1757,
+            "y": 2784,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "porte-vieille",
+              "nom": "La Vieille Porte"
+            },
+            "repere": {
+              "nom": "La Vieille Porte",
+              "distance_m": 5,
+              "distance_texte": "10 m",
+              "direction": null
+            },
+            "texte": "La Vieille Porte — La Vieille Porte"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La colère de la Vieille Porte est désormais à six contre les Noirs et la foule est soulevée ; votre ancienne indication de deux est périmée. Les septons n'ont pas réussi à se faire entendre cette dernière heure. Cessez de leur faire prêcher à cette foule : employez-les à l'accueil et aux soins des habitants dans leur abri, sans attroupement au battant. Conservez la porte fermée et ses courtines gardées ; vérifiez les mouvements de la foule et les accès intérieurs, sans lancer vos hommes contre elle.",
+        "condition": "Si l'abri des septons devient dangereux, recueillez-les derrière votre poste gardé. Si la foule menace effectivement vos hommes, protégez-les derrière les obstacles et cherchez d'abord à éviter le contact. Si un ennemi profite du tumulte pour approcher, gardez le battant et signalez son axe sans poursuite.",
+        "suite": null,
+        "arret": "Aucune répression ni charge contre une foule hostile aux Noirs mais qui ne vous attaque pas. Pas de sortie de garnison, pas de porte ouverte à la foule, pas de prédicateurs isolés envoyés dans un quartier non reconnu.",
+        "roles": "",
+        "message": {
+          "mission": "La colère de la Vieille Porte est désormais à six contre les Noirs et la foule est soulevée ; votre ancienne indication de deux est périmée. Les septons n'ont pas réussi à se faire entendre cette dernière heure. Cessez de leur faire prêcher à cette foule : employez-les à l'accueil et aux soins des habitants dans leur abri, sans attroupement au battant. Conservez la porte fermée et ses courtines gardées ; vérifiez les mouvements de la foule et les accès intérieurs, sans lancer vos hommes contre elle.",
+          "limite": "Aucune répression ni charge contre une foule hostile aux Noirs mais qui ne vous attaque pas. Pas de sortie de garnison, pas de porte ouverte à la foule, pas de prédicateurs isolés envoyés dans un quartier non reconnu.",
+          "imprevu": "Si l'abri des septons devient dangereux, recueillez-les derrière votre poste gardé. Si la foule menace effectivement vos hommes, protégez-les derrière les obstacles et cherchez d'abord à éviter le contact. Si un ennemi profite du tumulte pour approcher, gardez le battant et signalez son axe sans poursuite.",
+          "compte_rendu": "Rapport au retour : porte et courtines, emplacement et attitude de la foule, sécurité des septons et route intérieure observée. Ne reprenez pas comme actuelle l'indication de colère du tour sept."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-vieille-porte",
+          "nom": "La garde de la Vieille Porte",
+          "chef": "le capitaine des Garde de maison",
+          "membres": [
+            {
+              "id": "vieille-garde",
+              "nom": "Garde de maison (2)"
+            },
+            {
+              "id": "vieille-arbaletes",
+              "nom": "Arbalétriers (3)"
+            },
+            {
+              "id": "vieille-septons",
+              "nom": "Septons et prêcheurs (2)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Le Donjon et sa réserve",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 29,
+          "ou": "Le Donjon Rouge",
+          "hommes": 1120,
+          "mission": "La relève de la Herse est acquise. Nouvelle priorité locale : vérifier depuis la Courtine sud et la Poterne de l'ouest le débouché du marché et les accès de retour. Les piquiers y perdent encore des hommes malgré leur d…",
+          "mission_au_tour": 26
+        },
+        {
+          "bataille": "La garde de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 29,
+          "ou": "Le marché aux poissons",
+          "hommes": 790,
+          "mission": "Les deux derniers relevés montrent les piquiers en récupération près du train : 294 hommes et fatigue un maintenant, contre 282 et fatigue trois auparavant. Ne prolongez pas leur marche de repli sur la seule mention anc…",
+          "mission_au_tour": 28
+        },
+        {
+          "bataille": "La garde des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 28,
+          "ou": "La porte des Dragons",
+          "hommes": 680,
+          "mission": "Un dragon noir a frappé du côté de votre porte pendant la dernière heure ; le détail ne m'est pas encore parvenu. La priorité devient la survie du verrou après cette passe : constatez les dégâts et faites vérifier maint…",
+          "mission_au_tour": 30
+        },
+        {
+          "bataille": "La garde de Fer",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 28,
+          "ou": "La porte de Fer",
+          "hommes": 200,
+          "mission": "Tenir Fer et ses courtines voisines, porte fermée. Placer la batterie sur une tour du rempart identifiée sur place, couverte par la garde, pour défendre ciel et approches. Conserver un poste au battant et une réserve lo…",
+          "mission_au_tour": 1
+        }
+      ]
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 33
+  }
+}

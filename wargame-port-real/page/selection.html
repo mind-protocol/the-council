@@ -20,11 +20,13 @@
   <div id="reglages-accueil" class="reglages-accueil" hidden>
     <label>Taille de la partie <select id="accueil-taille"><option value="petite">Petite (les deux camps −30 %)</option><option value="normale">Normale</option><option value="grande">Grande (les deux camps +30 %)</option></select></label>
     <label>Difficulté <select id="accueil-difficulte"><option value="facile">Facile (adversaire −30 %)</option><option value="normale">Normale</option><option value="difficile">Difficile (adversaire +30 %)</option></select></label>
+    <label>Mode du MJ <select id="accueil-mode-mj"><option value="classique">Classique — arbitre du wargame</option><option value="rp">RP — maître du jeu narratif</option></select></label>
     <p id="reglages-accueil-note" class="note"></p>
   </div>
   <nav id="liste-sieges"></nav>
   <!-- Regarder sans jouer : les deux camps à l'IA, puis la tribune (page/selection.js, tribune) -->
   <button type="button" id="spectateur" hidden><strong>Spectateur</strong><span>Vous ne jouez pas : les deux IA composent, placent, envoient leurs éclaireurs, puis se battent. Vous regardez tout de la tribune, avec le commentateur.</span></button>
+  <label id="option-souffleur" class="option-souffleur" hidden><input type="checkbox" id="mode-souffleur"><span><strong>Mode souffleur</strong><small>Pause avant la pose, les éclaireurs et le jeu, puis à chaque tour. Vous pouvez donner une consigne privée à chaque souverain IA.</small></span></label>
   <section id="tribune-attente" aria-live="polite" hidden></section>
   <p id="manque" class="manque" hidden></p>
 </div>
@@ -39,10 +41,12 @@
     <!-- Les réglages de la partie (outils/selection-serveur.mjs) : la taille vaut pour les deux camps, la difficulté pour le camp d'en face -->
     <div id="reglages-partie" class="reglages-partie" hidden>
       <label>Taille <select id="reglage-taille"><option value="petite">Petite (−30 %)</option><option value="normale">Normale</option><option value="grande">Grande (+30 %)</option></select></label>
-      <label>Difficulté <select id="reglage-difficulte"><option value="facile">Facile (adversaire −30 %)</option><option value="normale">Normale</option><option value="difficile">Difficile (adversaire +30 %)</option></select></label>
+      <label>Difficulté <select id="reglage-difficulte"><option value="facile">Facile (adversaire −30 %)</option><option value="normale">Normale</option><option value="difficile">Difficile (+30 %)</option></select></label>
+      <label>Mode du MJ <select id="reglage-mode-mj"><option value="classique">Classique</option><option value="rp">RP narratif</option></select></label>
     </div>
     <div id="budget" aria-live="polite">
       <div class="chiffres"><strong id="depense">0</strong><span> / <span id="budget-total">0</span> points</span><span id="reste" class="reste"></span></div>
+      <small id="points-mobilises" hidden></small>
       <div class="jauge" role="progressbar" aria-label="Budget dépensé" aria-valuemin="0"><span id="jauge"></span></div>
     </div>
     <div id="etat-sauvegarde" class="etat-sauvegarde" aria-live="polite"></div>

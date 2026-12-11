@@ -1,7 +1,7 @@
 // Le commandement par cavaliers (livret, chapitre 13 bis). Pour un camp inscrit dans echelles/ville.json →
 // « commandants.camps » ET rangé en batailles (etat/batailles.json) :
 //   - le souverain (le siège qui n'est le lieutenant de personne) n'a plus de plafond d'ordres : un ordre part à la
-//     VOIX si sa cible est dans son secteur, sinon il lui faut un CAVALIER libre, qui met le temps du trajet ;
+//     VOIX si sa cible est à portée mesurée (250 m par défaut), sinon il lui faut un CAVALIER libre ;
 //   - chaque bataille a son commandant (joué par l'IA du lieutenant, qui ne sait que ce que sa bataille voit) et son
 //     propre cavalier, qui porte ses RAPPORTS au souverain : ce que le souverain sait d'une bataille date du dernier
 //     rapport arrivé (outils/vues.mjs).
@@ -21,9 +21,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { aDireCeTour, deuxLignes, ligneArbitre, normaliserDit } from './rapports.mjs';
+import { aDireCeTour, deuxLignes, ligneArbitre, normaliserDit, tourAttendu } from './rapports.mjs';
 import { lieutenantsEffectifs, souverainsDe } from './sieges.mjs';
 import { ordreRetarde } from './atouts-info.mjs';
+import { itineraireIntramuros } from './cavaliers-rues.mjs';
 import crypto from 'node:crypto';
 export { souverainsDe };
 
@@ -88,15 +89,13 @@ export function dragonsEnVol(tour, racine = process.env.WARGAME_RACINE || ICI) {
   return ids;
 }
 
-// À PORTÉE DE VOIX : le même pion, ou à « parole.portee_m » (150 m à défaut) à vol d'oiseau. Avant, c'était « dans le
-// même quartier » : un capitaine à cent mètres mais de l'autre côté d'une limite attendait un cavalier, et un autre à
-// quatre cents mètres dans le même quartier entendait tout. Sans coordonnées des deux côtés, on retombe sur le quartier.
-export const porteeDeVoix = (cfg) => Number(cfg?.parole?.portee_m) || 150;
-export function aPorteeDeVoix(moi, cible, portee = 150) {
+// À PORTÉE DE VOIX : le même pion ou une distance mesurée jusqu'à « parole.portee_m » (250 m par défaut).
+export const porteeDeVoix = (cfg) => Number(cfg?.parole?.portee_m) || 250;
+export function aPorteeDeVoix(moi, cible, portee = 250) {
   if (!moi || !cible) return false;
   if (cible.id != null && cible.id === moi.id) return true;
   if ([moi.x, moi.y, cible.x, cible.y].every(Number.isFinite)) return Math.hypot(moi.x - cible.x, moi.y - cible.y) <= portee;
-  return !!moi.secteur && moi.secteur === cible.secteur;
+  return false;      // sans deux coordonnées, la distance n'est pas établie : pas de voix automatique
 }
 
 export function pied(carte, p) {
@@ -132,6 +131,16 @@ export function quartiersEnnemis(verite, camp, racine = null) {
 export function chevauchee(carte, verite, camp, de, vers, R, { parlementaire = false, depuis = null, jusqua = null, ennemis = null, prudent = true } = {}) {
   if (!de || !vers) return null;
   const nature = new Map(carte.secteurs.map((s) => [s.id, s.nature]));
+  // Un messager ne choisit pas seulement la route la plus rapide : traverser le cœur
+  // de Port-Réal l'expose davantage qu'un détour par les quartiers périphériques.
+  // Ce surcoût ne change pas la durée réelle du trajet, seulement le choix du chemin.
+  const intra = carte.secteurs.filter((s) => s.dedans && s.centre);
+  const centreVille = intra.length ? [0, 1].map((axe) => intra.reduce((n, s) => n + s.centre[axe], 0) / intra.length) : null;
+  const rayonVille = centreVille ? Math.max(1, ...intra.map((s) => Math.hypot(s.centre[0] - centreVille[0], s.centre[1] - centreVille[1]))) : 1;
+  const coutIntra = new Map(intra.map((s) => {
+    const profondeur = Math.max(0, 1 - Math.hypot(s.centre[0] - centreVille[0], s.centre[1] - centreVille[1]) / rayonVille);
+    return [s.id, 6 + 18 * profondeur];
+  }));
   let barque = 0;
   const versEau = nature.get(vers) === 'eau';
   const aTerre = (id, p) => {
@@ -149,6 +158,12 @@ export function chevauchee(carte, verite, camp, de, vers, R, { parlementaire = f
   de = aTerre(de, depuis); vers = aTerre(vers, jusqua);
   if (!de || !vers) return null;
   const fin = (minutes, par) => (barque ? { minutes: Math.max(versEau ? 60 : 0, Math.round(minutes + barque)), par, barque_min: Math.round(barque) } : { minutes: Math.round(minutes), par });
+  const E = ennemis || quartiersEnnemis(verite, camp), croise = (l) => ({ seul: l.slice(0, -1).filter((k) => E.seul.has(k)).length, dispute: l.slice(0, -1).filter((k) => E.dispute.has(k)).length });
+  const detailRues = itineraireIntramuros(carte, de, vers, depuis, jusqua, R, E);
+  if (detailRues) {
+    const risques = croise(detailRues.par);
+    return { ...fin(detailRues.minutes + (Number(R.trouver_min) || 0), detailRues.par), points: detailRues.points, risques };
+  }
   if (de === vers) return barque ? fin(R.trouver_min, []) : { minutes: 0, par: [] };
   const assaillant = (verite.assaillant || 'noirs') === camp;
   const fermee = (a, b) => {
@@ -174,7 +189,7 @@ export function chevauchee(carte, verite, camp, de, vers, R, { parlementaire = f
         if (l.par === 'porte' && fermee(l.de, l.vers)) continue;
         const kmh = eau ? (Number(R.kmh?.rame) || 6) : ['route', 'chemin', 'greve'].includes(l.par) ? R.kmh.route : l.par === 'ruelle' ? R.kmh.ruelle : R.kmh.ville;
         const pas = ((l.distance_m || 500) / 1000 / kmh) * 60 * (!eau && (verite.secteurs?.[autre]?.feu || 0) >= 2 ? 2 : 1);
-        const t = dist[u] + pas + (peine && autre !== vers ? peine(autre) : 0);      // l'arrivée ne compte pas : il y est attendu
+        const t = dist[u] + pas + (autre !== vers ? (coutIntra.get(autre) || 0) + (peine ? peine(autre) : 0) : 0);      // l'arrivée ne compte pas : il y est attendu
         if (dist[autre] === undefined || t < dist[autre]) { dist[autre] = t; vrai[autre] = vrai[u] + pas; prec[autre] = u; surEau[autre] = (surEau[u] || 0) + (eau ? pas : 0); }
       }
     }
@@ -185,7 +200,6 @@ export function chevauchee(carte, verite, camp, de, vers, R, { parlementaire = f
   if (!r) return null;
   const chemin = (x) => { const l = []; for (let k = vers; x.prec[k]; k = x.prec[k]) l.unshift(k); return l; };
   // ce que la route croise (ni le départ ni l'arrivée), d'après la vérité ou d'après ce que l'appelant sait
-  const E = ennemis || quartiersEnnemis(verite, camp), croise = (l) => ({ seul: l.slice(0, -1).filter((k) => E.seul.has(k)).length, dispute: l.slice(0, -1).filter((k) => E.dispute.has(k)).length });
   const poids = (c) => 10 * c.seul + 3 * c.dispute;
   let detour = null;
   const c0 = croise(chemin(r));
@@ -195,8 +209,50 @@ export function chevauchee(carte, verite, camp, de, vers, R, { parlementaire = f
     if (s) { const c1 = croise(chemin(s)); if (poids(c1) < poids(c0) && s.minutes <= DETOUR_MAX * r.minutes) { detour = { direct_min: Math.round(r.minutes - r.eau + R.trouver_min), direct: c0 }; r = s; } }
   }
   barque += r.eau;
-  const par = chemin(r);
-  return { ...fin(r.minutes - r.eau + R.trouver_min, par), risques: croise(par), ...(detour ? { detour } : {}) };
+  const cheminQuartiers = [de, ...chemin(r)], par = [], points = [];
+  let minutes = r.minutes - r.eau + R.trouver_min;
+  const centre = (id) => carte.secteurs.find((s) => s.id === id)?.centre;
+  const ajouterPoint = (P) => {
+    if (!P) return;
+    const xy = Array.isArray(P) ? P : [P.x, P.y];
+    if (!xy.every(Number.isFinite)) return;
+    const dernier = points.at(-1);
+    if (!dernier || Math.hypot(dernier[0] - xy[0], dernier[1] - xy[1]) > 1) points.push(xy);
+  };
+  ajouterPoint(depuis?.x != null ? depuis : centre(de));
+  for (let i = 0; i < cheminQuartiers.length;) {
+    const secteur = carte.secteurs.find((s) => s.id === cheminQuartiers[i]);
+    if (!secteur?.dedans) {
+      const id = cheminQuartiers[i++];
+      if (id !== de && par.at(-1) !== id) par.push(id);
+      ajouterPoint(centre(id));
+      continue;
+    }
+    let j = i;
+    while (j + 1 < cheminQuartiers.length && carte.secteurs.find((s) => s.id === cheminQuartiers[j + 1])?.dedans) j++;
+    const departExact = i === 0 && depuis?.x != null ? depuis : { x: centre(cheminQuartiers[i])?.[0], y: centre(cheminQuartiers[i])?.[1] };
+    const arriveeExact = j === cheminQuartiers.length - 1 && jusqua?.x != null ? jusqua : { x: centre(cheminQuartiers[j])?.[0], y: centre(cheminQuartiers[j])?.[1] };
+    const rue = itineraireIntramuros(carte, cheminQuartiers[i], cheminQuartiers[j], departExact, arriveeExact, R, E);
+    if (!rue) {
+      for (let k = i; k <= j; k++) { const id = cheminQuartiers[k]; if (id !== de && par.at(-1) !== id) par.push(id); ajouterPoint(centre(id)); }
+      i = j + 1; continue;
+    }
+    if (i > 0 && par.at(-1) !== cheminQuartiers[i]) par.push(cheminQuartiers[i]);
+    for (const id of rue.par) if (id !== de && par.at(-1) !== id) par.push(id);
+    for (const P of rue.points) ajouterPoint(P);
+    let ancien = 0;
+    for (let k = i; k < j; k++) {
+      const l = carte.liens.find((x) => (x.de === cheminQuartiers[k] && x.vers === cheminQuartiers[k + 1]) || (x.vers === cheminQuartiers[k] && x.de === cheminQuartiers[k + 1]));
+      if (!l) continue;
+      const kmh = ['route', 'chemin', 'greve'].includes(l.par) ? R.kmh.route : l.par === 'ruelle' ? R.kmh.ruelle : R.kmh.ville;
+      ancien += ((l.distance_m || 500) / 1000 / kmh) * 60;
+    }
+    minutes += rue.minutes - ancien;
+    i = j + 1;
+  }
+  if (par.at(-1) !== vers) par.push(vers);
+  ajouterPoint(jusqua?.x != null ? jusqua : centre(vers));
+  return { ...fin(minutes, par), points, risques: croise(par), ...(detour ? { detour } : {}) };
 }
 
 // ------------------------------------------------------------------ le passage du cavalier (livret, ch. 13 bis)
@@ -219,7 +275,7 @@ function fichesTroupes(racine) {
   return _fiches;
 }
 const auSegment = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy; const t = l2 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2)) : 0; return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy)); };
-export function passageDuCavalier(verite, ctx, camp, course, depart, cible, barque) {
+export function passageDuCavalier(verite, ctx, camp, course, depart, cible, barque, routePoints = null) {
   const autre = camp === 'noirs' ? 'verts' : 'noirs', F = fichesTroupes(ctx.racine);
   const centre = (id) => { const c = ctx.carte.secteurs.find((x) => x.id === id)?.centre; return c ? { x: c[0], y: c[1] } : null; };
   const nomDe = (id) => ctx.carte.secteurs.find((x) => x.id === id)?.nom || id;
@@ -235,7 +291,9 @@ export function passageDuCavalier(verite, ctx, camp, course, depart, cible, barq
     dangers.push({ seuil: amis ? 5 : 7, quoi: `traverse ${nomDe(id)}, ${amis ? "disputé à l'ennemi" : "que l'ennemi tient seul"} (${la.map((p) => p.nom).slice(0, 3).join(', ')})` });
   }
   // sa route, point par point : le départ, le milieu des quartiers traversés, l'arrivée
-  const points = [depart, ...(course.par || []).map(centre), cible].filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y));
+  const points = Array.isArray(routePoints) && routePoints.length > 1
+    ? routePoints.map(([x, y]) => ({ x, y })).filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y))
+    : [depart, ...(course.par || []).map(centre), cible].filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y));
   const segments = points.slice(1).map((b, i) => [points[i], b]);
   // IL REJOINT LES SIENS : si des troupes de son camp sont à 150 m de l'arrivée, les 200 derniers mètres ne comptent pas pour
   // les tireurs. Un cavalier qui se fond dans huit cents hommes au pied d'un mur n'est pas la cible du rempart ; sinon un
@@ -302,7 +360,7 @@ const duSiege = (c, siege, souverains) => !siege || !souverains || souverains.le
 /** Les cavaliers du souverain qui sont à sa main au début de ce tour. */
 export function libres(verite, camp, tour, R, siege = null, souverains = null) {
   const s = stock(verite, camp, R);
-  const pris = s.courses.filter((c) => c.sens === 'ordre' && !c.avec && duSiege(c, siege, souverains) && (c.perdu ? c.part + 3 > tour : c.retour > tour)).length      // `avec` : porté par le cavalier d'un autre ordre, il n'en occupe pas un de plus ; un cavalier PERDU est remplacé trois tours après son départ, comme celui d'une bataille
+  const pris = s.courses.filter((c) => c.sens === 'ordre' && !c.avec && duSiege(c, siege, souverains) && (c.perdu ? c.part + 3 > tour : c.remis == null && !c.introuvable)).length      // un cavalier n'est libre qu'après son retour attesté ; une échéance prévue ne suffit pas. `avec` est porté par un autre ordre ; un cavalier perdu est remplacé trois tours après son départ.
     + (verite.plis?.liste || []).filter((p) => p.camp === camp && !p.echec && duSiege(p, siege, souverains) && (p.perdu || p.retenu || p.retour > tour)).length;      // un parlementaire parti est un cavalier de moins
   return Math.max(0, totalDe(verite, camp, R, siege, souverains) - pris);
 }
@@ -384,7 +442,7 @@ export function courrierDuTour(verite, ctx, tour) {
       if (/signal/i.test(`${o.quand || ''}`)) return r.ordres.push({ ...base, moyen: 'signal', note: 'part sans délai si le signal est donné et peut être perçu : à toi de juger' });
       if (!moi) return r.ordres.push({ ...base, moyen: 'arbitre', note: 'on ne sait pas où est le souverain' });
       if (/dragon/.test(moi.type || '') && /vol/.test(moi.posture || '') && o.porte_par_dragon) return r.ordres.push({ ...base, moyen: 'dragon', note: 'le souverain le porte lui-même à dos de dragon (livret : le dragon messager)' });
-      const ch = chevauchee(ctx.carte, verite, camp, r.ou, cible.secteur, R, { jusqua: cible });
+      const ch = chevauchee(ctx.carte, verite, camp, r.ou, cible.secteur, R, { depuis: moi, jusqua: cible });
       if (!ch) return r.ordres.push({ ...base, moyen: 'aucun', note: `aucun chemin de ${r.ou} à ${cible.secteur} : porte fermée, ou de l'eau à passer sans barques en état. L'ordre ne part pas` });
       const meme = partisCeTour.find((q) => q.cible.id === cible.id || aPorteeDeVoix(q.cible, cible, porteeDeVoix(ctx.echelle)));
       if (!meme && reste <= 0) return r.ordres.push({ ...base, moyen: 'aucun', note: "pas de cavalier libre : l'ordre ne part pas" });
@@ -400,13 +458,13 @@ export function courrierDuTour(verite, ctx, tour) {
         r.ordres.push({ ...base, moyen: 'cavalier', course: id, avec: meme.course.id, minutes: course.minutes, arrive: course.arrive, par: ch.par, note: `porté par le même cavalier que l'ordre n° ${meme.rang} (même destinataire) : il n'en coûte pas un de plus`, ...(course.passage ? { passage: course.passage } : {}) });
         return;
       }
-      course.passage = passageDuCavalier(verite, ctx, camp, course, { x: moi.x, y: moi.y }, { x: cible.x, y: cible.y }, !!ch.barque_min);
+      course.passage = passageDuCavalier(verite, ctx, camp, course, { x: moi.x, y: moi.y }, { x: cible.x, y: cible.y }, !!ch.barque_min, ch.points);
       if (!course.passage) delete course.passage; else if (!course.passage.passe) course.perdu = true;
       partisCeTour.push({ cible, course, rang: rang + 1 });
       s.courses.push(course);
       // dessiné sur la carte de son camp par la voie des messagers (outils/vues.mjs)
       const centre = (id_) => ctx.carte.secteurs.find((x) => x.id === id_)?.centre;
-      (verite.messagers ||= []).push({ id, camp, siege, porteur: 'cavalier', nom: 'Cavalier du souverain', vers: cible.id, ordre: course.texte, parti_au_tour: tour, arrive_au_tour: course.arrive, minutes: ch.minutes, depart_horloge: verite.horloge ? { ...verite.horloge } : null, sort: 'en route', x: moi.x ?? centre(moi.secteur)?.[0], y: moi.y ?? centre(moi.secteur)?.[1], trajet: [r.ou, ...ch.par].map(centre).filter(Boolean) });
+      (verite.messagers ||= []).push({ id, camp, siege, porteur: 'cavalier', nom: 'Cavalier du souverain', vers: cible.id, ordre: course.texte, parti_au_tour: tour, arrive_au_tour: course.arrive, minutes: ch.minutes, depart_horloge: verite.horloge ? { ...verite.horloge } : null, sort: 'en route', x: moi.x ?? centre(moi.secteur)?.[0], y: moi.y ?? centre(moi.secteur)?.[1], trajet: ch.points || [r.ou, ...ch.par].map(centre).filter(Boolean) });
       if (course.perdu) { const m = verite.messagers[verite.messagers.length - 1]; if (m) m.sort = 'perdu'; }
       r.ordres.push({ ...base, moyen: 'cavalier', course: id, minutes: ch.minutes, arrive: course.arrive, par: ch.par, ...(course.passage ? { passage: course.passage } : {}) });
     });
@@ -465,7 +523,7 @@ export function plisDuTour(verite, ctx, tour) {
       const c0 = verite.cavaliers?.[camp]?.courrier, courrier = c0?.tour === tour ? (c0.siege === siege || !c0.siege ? c0 : c0.par_siege?.[siege]) : null;
       const reste = courrier ? courrier.libres_apres : libres(verite, camp, tour, R, siege, souv);
       if (reste <= 0) { echec('pas de cavalier libre : le pli ne part pas'); continue; }
-      const ch = chevauchee(ctx.carte, verite, camp, ou, pied(ctx.carte, cible.pion), R, { parlementaire: true });
+      const ch = chevauchee(ctx.carte, verite, camp, ou, pied(ctx.carte, cible.pion), R, { parlementaire: true, depuis: moi, jusqua: cible.pion });
       if (!ch) { echec('aucun chemin à cheval jusqu\'au chef adverse (eau) : le pli ne part pas'); continue; }
       const delai = Math.round(ch.minutes / ctx.dureeMin), arrive = tour + delai, retour = tour + Math.max(1, Math.round((2 * ch.minutes) / ctx.dureeMin));
       P.liste.push({ ...base, arrive, retour, prevu: { arrive, retour }, minutes: ch.minutes, de: ou, vers: pied(ctx.carte, cible.pion), par: ch.par, ...(verite.horloge ? { horloge: { ...verite.horloge } } : {}) });
@@ -509,14 +567,15 @@ export function sortDeLOrdre(courrier, partie, siege, rang) {
 //   non rentré    l'heure de son retour est passée et il n'est pas là : le souverain ne sait rien de plus, et peut douter.
 // Une course perdue ne se dit pas : son camp ne l'apprend que par ce silence, après le délai du retour.
 const courseDite = (c, tour) => {
-  const vu = tour + 1, enRetard = c.retour <= vu, k = vu - c.retour;
-  return { id: c.id, siege: c.siege || null, vers: c.cible, ordre: c.texte, parti_au_tour: c.part, arrive_au_tour: c.arrive, arrivee_prevue_au_tour: c.arrive, retour_prevu: enRetard ? null : c.retour, attendu_au_tour: c.retour,
+  const vu = tour + 1, attendu = tourAttendu(c), enRetard = attendu < vu, k = vu - attendu;
+  const ordre = c.texte || c.charge?.message?.mission || c.charge?.but || c.charge?.mission || null;
+  return { id: c.id, siege: c.siege || null, vers: c.cible, ordre, parti_au_tour: c.part, arrive_au_tour: c.arrive, arrivee_prevue_au_tour: c.arrive, retour_prevu: enRetard ? null : attendu, attendu_au_tour: attendu,
     ...(enRetard ? { non_rentre: true, non_rentre_depuis_tours: k } : {}),
-    etat: enRetard ? `cavalier NON RENTRÉ${k > 0 ? ` depuis ${k} tour${k > 1 ? 's' : ''}` : ''} (attendu au tour ${c.retour}) : rien ne te dit que la lettre est arrivée` : `partie au tour ${c.part}, cavalier attendu de retour au tour ${c.retour} — tant qu'il n'est pas rentré, tu ne sais pas si elle est arrivée`,
+    etat: enRetard ? `cavalier NON RENTRÉ${k > 0 ? ` depuis ${k} tour${k > 1 ? 's' : ''}` : ''} (attendu au tour ${attendu}) : rien ne te dit que la lettre est arrivée` : `partie au tour ${c.part}, cavalier attendu de retour au tour ${attendu} — tant qu'il n'est pas rentré, tu ne sais pas si elle est arrivée`,
     trajet: [c.de, ...(c.par || [])] };
 };
-const rentresDits = (s, tour) => s.courses.filter((c) => c.sens === 'ordre' && !c.perdu && !c.introuvable && c.retour <= tour + 1 && c.retour >= tour - 1)
-  .map((c) => ({ id: c.id, siege: c.siege || null, vers: c.cible, ordre: c.texte, parti_au_tour: c.part, rentre_au_tour: c.retour, etat: `cavalier rentré au tour ${c.retour} : la lettre est arrivée` }));
+const rentresDits = (s, tour) => s.courses.filter((c) => c.sens === 'ordre' && c.remis != null && !c.perdu && !c.introuvable && c.remis >= tour - 1 && c.remis <= tour + 1)
+  .map((c) => ({ id: c.id, siege: c.siege || null, vers: c.cible, ordre: c.texte || c.charge?.message?.mission || c.charge?.but || c.charge?.mission || null, parti_au_tour: c.part, rentre_au_tour: c.remis, etat: `cavalier rentré au tour ${c.remis} : la lettre est arrivée` }));
 export function pourLaVue(verite, camp, tour, R, souverains = null) {
   const s = verite.cavaliers?.[camp];
   if (!s) return null;
@@ -527,7 +586,7 @@ export function pourLaVue(verite, camp, tour, R, souverains = null) {
     for (const sg of souverains) par_siege[sg].en_course = tous.en_course.filter((c) => (c.siege && souverains.includes(c.siege) ? c.siege : souverains[0]) === sg);
     return { ...tous, total: Object.values(par_siege).reduce((n, x) => n + x.total, 0), libres: Object.values(par_siege).reduce((n, x) => n + x.libres, 0), par_siege };
   }
-  return { total: s.total, libres: libres(verite, camp, tour + 1, R), en_course: s.courses.filter((c) => c.sens === 'ordre' && (c.perdu || c.retour > tour + 1)).map((c) => courseDite(c, tour)), rentres: rentresDits(s, tour) };      // trajet : les secteurs traversés, pour le dessiner en route (page/table.js)
+  return { total: s.total, libres: libres(verite, camp, tour + 1, R), en_course: s.courses.filter((c) => c.sens === 'ordre' && (c.perdu || (c.remis == null && !c.introuvable))).map((c) => courseDite(c, tour)), rentres: rentresDits(s, tour) };      // une course attend une remise attestée ; passé le retour prévu, elle reste visible comme non rentrée
 }
 
 // ------------------------------------------------------------------ en ligne de commande
@@ -586,7 +645,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const dit = normaliserDit(brut);
     if (!dit) { console.error('Rien à confier : il faut « texte », « intention » ou « demande ».'); process.exit(1); }
     fs.mkdirSync(abs('etat/batailles'), { recursive: true });
-    fs.writeFileSync(abs(`etat/batailles/dit-${camp}-${bat}.json`), JSON.stringify({ _: 'Ce que le commandant de cette bataille confie à un cavalier, écrit au début du tour dit (outils/rapports.mjs).', tour: t, ...dit }, null, 1) + '\n');
+    const cible = abs(`etat/batailles/dit-${camp}-${bat}.json`), temporaire = `${cible}.${process.pid}.${crypto.randomUUID()}.tmp`;
+    fs.writeFileSync(temporaire, JSON.stringify({ _: 'Ce que le commandant de cette bataille confie à un cavalier, écrit au début du tour dit (outils/rapports.mjs).', tour: t, ...dit }, null, 1) + '\n');
+    fs.renameSync(temporaire, cible);      // remplacement atomique : une lecture concurrente ne voit jamais un fichier tronqué
     console.log(`Confié pour le tour ${t} : etat/batailles/dit-${camp}-${bat}.json`);
   } else { console.error('Commandes : (rien) | perdu <id> | retard <id> <n> | vu <id> "…" | introuvable <id> "…" | confier <camp> <bataille> <fichier | "texte">'); process.exit(1); }
 }

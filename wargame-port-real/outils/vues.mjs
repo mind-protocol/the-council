@@ -297,6 +297,14 @@ const surLeMur = (p) => { const c = secteurs.get(p.secteur)?.contour; return (!!
 const normeLieu = (t) => String(t ?? '').normalize('NFD').replace(/[^a-zA-Z0-9]+/g, ' ').trim().toLowerCase();
 const lieuxDe = (p) => [p.lieu, ...(Array.isArray(p.postes) ? p.postes.map((q) => q.lieu) : [])].map(normeLieu).filter(Boolean);
 const memeLieu = (o, cible) => { const a = lieuxDe(o), b = lieuxDe(cible); return a.some((x) => b.some((y) => x === y || (x.length > 5 && y.includes(x)) || (y.length > 5 && x.includes(y)))); };
+// `engage` peut survivre à la mêlée qui l'a posé. Il n'est observable que tant que
+// sa trace date de ce tour (ou, sans trace, que la posture décrit encore un combat).
+const combatActuel = (p) => {
+  if (!p?.engage || /\bau repos\b|\ben repos\b|\bretir[ée]e?\b/i.test(p.posture || '')) return false;
+  const traces = [p.combat_au_tour, p.combat_arbitre_au_tour].filter(Number.isFinite);
+  if (traces.length) return Math.max(...traces) === tour;
+  return /au contact|aux prises|en mêlée|au combat|à l'assaut|donne l'assaut|sous le tir|sous les traits|tire|tirent|charge|chargent/i.test(p.posture || '');
+};
 /** Le mur d'une enceinte close cache-t-il cette cible à cet observateur au sol ? (Un dragon en vol voit par-dessus ; ce qui vole se voit de partout.) */
 const murEntre = (o, cible) => o.secteur !== cible.secteur && !enVol(o) && !enVol(cible)
   && ((enceinteClose(cible.secteur) && !surLeMur(cible) && !horsLesMurs(cible)) || (enceinteClose(o.secteur) && !surLeMur(o) && !horsLesMurs(o)));
@@ -305,17 +313,17 @@ const murEntre = (o, cible) => o.secteur !== cible.secteur && !enVol(o) && !enVo
 // boyau, de nuit, étaient comptées à l'homme près par la garnison du quartier, alors que le jet d'écoute de l'arbitre avait raté).
 // Qui se bat se voit : l'engagement lève tout cela.
 const sousTerre = (p) => /sous terre|souterrain|boyau|[ée]gout|tunnel|galerie|cave\b|crypte|citerne/i.test((p.posture || '') + ' ' + (p.lieu || ''));
-const aFrappe = (p) => !!p.engage || !!p.a_frappe || p.entendu_au_tour === tour;
+const aFrappe = (p) => combatActuel(p) || !!p.a_frappe || p.entendu_au_tour === tour;
 function observe(camp, cible, filtre = null) {
   if (horsJeu(cible) || invisible(cible)) return null;
   // PASSÉE SANS ÊTRE VUE : son jet de furtivité de ce tour a réussi (outils/resoudre.mjs furtif) — ce camp ne la voit pas, tant qu'elle ne se bat pas
-  if (cible.furtif_au_tour === tour && cible.furtif_contre === camp && !cible.engage) return null;
+  if (cible.furtif_au_tour === tour && cible.furtif_contre === camp && !combatActuel(cible)) return null;
   // DÉBUSQUÉE : une fouille, une écoute ou un jet de furtivité raté ce tour (outils/resoudre.mjs debusquer) la montre à ce camp, où qu'elle se terre
   if (cible.repere_au_tour === tour && cible.repere_par === camp) { const qui = verite.pions.find((o) => o.id === cible.repere_de && o.camp === camp && !horsJeu(o)); if (qui && !(filtre && !filtre(qui))) return { niveau: 'contact', par: qui }; }
   const nuitPour = porteesPour(cible) === NUIT_;
   // le livret (les coupe-jarrets) : de nuit, ils ne sont vus de personne tant qu'ils n'ont pas frappé
   if (nuitPour && ficheType(cible).invisible_de_nuit && !aFrappe(cible)) return null;
-  const tapie = !cible.engage, cachee = tapie && !!cible.cache, terree = tapie && sousTerre(cible);
+  const tapie = !combatActuel(cible), cachee = tapie && !!cible.cache, terree = tapie && sousTerre(cible);
   const porteeDiscret = Math.round((nuitPour ? Math.min(R.discret_m, R.nuit_discret_m ?? R.discret_m) : R.discret_m) * F_VUE);
   let meilleur = null;
   for (const o of verite.pions) {
@@ -341,7 +349,7 @@ function observe(camp, cible, filtre = null) {
     if (o.secteur === cible.secteur && !enVol(o) && !(F_VUE < 1 && d > Math.max(P.a_vue, 60))) {
       // dans une enceinte close, être dans les murs ne suffit pas : on ne reconnaît que ce qui se bat ou tient le même lieu
       // … sauf une troupe hors les murs, que voient ceux qui sont dehors comme elle et les guetteurs du mur
-      const horsDeVue = enceinteClose(cible.secteur) && !cible.engage && !memeLieu(o, cible) && !(horsLesMurs(cible) && (horsLesMurs(o) || surLeMur(o)));
+      const horsDeVue = enceinteClose(cible.secteur) && !combatActuel(cible) && !memeLieu(o, cible) && !(horsLesMurs(cible) && (horsLesMurs(o) || surLeMur(o)));
       if (!horsDeVue && (!(cachee || terree || discret) || d <= porteeTapie || (cachee && !terree && memeLieu(o, cible)))) return { niveau: 'contact', par: o };
       if (horsDeVue && fam !== 'reseaux') continue;      // le reste de l'enceinte : à l'arbitre de le montrer (retouches, postes « vu »)
     }
@@ -442,8 +450,8 @@ function observation(camp, p, vu, ancienne) {
     certitude: contact ? 'confirmé' : 'probable',
     x: p.x, y: p.y, secteur: p.secteur,
     // le détail au château : seuls les postes que l'arbitre a marqués « vu » passent à l'autre camp, sans leur note
-    ...(Array.isArray(p.postes) && p.postes.some((q) => q.vu) ? { postes: p.postes.filter((q) => q.vu).map((q) => ({ lieu: q.lieu, effectif: q.effectif ?? null, ...(q.engage ? { engage: q.engage } : {}) })) } : {}),
-    ...(p.engage ? { engage: p.engage } : {}),      // au combat (« melee ») ou au tir (« tir ») : cela se voit
+    ...(Array.isArray(p.postes) && p.postes.some((q) => q.vu) ? { postes: p.postes.filter((q) => q.vu).map((q) => ({ lieu: q.lieu, effectif: q.effectif ?? null, ...(combatActuel(q) ? { engage: q.engage } : {}) })) } : {}),
+    ...(combatActuel(p) ? { engage: p.engage } : {}),      // au combat (« melee ») ou au tir (« tir ») : cela se voit
   };
 }
 
@@ -807,7 +815,7 @@ function commandement(camp) {
       if (chef.secteur === mB.secteur) { livrer(cliche(b)); continue; }                        // le commandant est auprès du souverain
       if (!rap[b.id]) livrer(cliche(b));                                                       // ouverture : le souverain connaît l'état de départ, et le cavalier part quand même, avec ce que le commandant écrit ce tour
       if (!cavalierDeBataille(verite, camp, b.id, tour, RC)) continue;                         // son cavalier n'est pas rentré
-      const ch = chevauchee(carte, verite, camp, chef.secteur, pied(carte, mB), RC, { depuis: chef });      // d'un navire : en barque jusqu'à la rive amie, puis à cheval
+      const ch = chevauchee(carte, verite, camp, chef.secteur, pied(carte, mB), RC, { depuis: chef, jusqua: mB });      // d'un navire : en barque jusqu'à la rive amie, puis à cheval
       if (!ch) continue;                                                                       // aucun chemin : la bataille est coupée du souverain
       const delai = Math.round(ch.minutes / MIN_TOUR);
       s.courses.push({ id: `rap-${camp[0]}-${tour}-${++s.n}`, sens: 'rapport', camp, bataille: b.id, part: tour, arrive: tour + delai, retour: tour + Math.max(1, Math.round((2 * ch.minutes) / MIN_TOUR)), minutes: ch.minutes, de: chef.secteur, vers: mB.secteur, siege: siegeDe(b), par: ch.par, prevu: { arrive: tour + delai }, ...(verite.horloge ? { horloge: { ...verite.horloge } } : {}), ...(() => { const c = cliche(b); return { charge: c, releve: releveDe(c) }; })() });
@@ -901,6 +909,27 @@ function commandement(camp) {
     const rel = `etat/batailles/vue-${camp}-${b.id}.json`, vueB = lireOuNul(rel), avant = new Map((vueB?.observations || []).map((o) => [o.pion ?? o.id, o]));
     pasPour(vueB);
     const membre = (o) => b.membres.includes(o.id), obs = [];
+    const navires = new Set(b.membres.filter((id) => familleDe[parId.get(id)?.type] === 'navires'));
+    const passagers = new Map([...navires].map((id) => [id, []]));
+    const quaiDemandeRecu = (p) => {
+      const m = p.en_marche;
+      if (m?.verbe !== 'debarquer' || !m.vers) return null;
+      const recu = Number.isFinite(m.depuis) ? m.depuis : tour;
+      const age = Math.max(0, tour - recu) * dureeTour;
+      return {
+        secteur: m.vers, lieu: m.lieu || secteurs.get(m.vers)?.nom || m.vers,
+        recu_au_tour: recu, age: texteAge(age), age_heures: age,
+      };
+    };
+    for (const p of verite.pions) {
+      if (p.camp !== camp || horsJeu(p) || !navires.has(p.a_bord_de)) continue;
+      const rattachement = batDe.get(p.id);
+      passagers.get(p.a_bord_de).push({
+        id: p.id, nom: p.nom, type: p.type, effectif: p.effectif ?? null,
+        bataille: rattachement ? { id: rattachement.id, nom: rattachement.nom } : null,
+        dernier_quai_demande: quaiDemandeRecu(p),
+      });
+    }
     for (const p of verite.pions) {
       if (!p.camp || p.camp === camp || jamaisCalcule(p)) continue;
       const vu = observe(camp, p, membre), a = avant.get(p.id);
@@ -908,9 +937,25 @@ function commandement(camp) {
       if (vu) obs.push(observation(camp, p, vu, a)); else if (ouie) obs.push(observationEntendue(p, ouie, a)); else if (a) obs.push(nonRevuDeNuit(camp, p, a, membre, dementir(camp, p, a, membre) || vieillir(a)));
       if (!vu && !ouie) { const marche = vuEnMarche(camp, p, membre, a); if (marche) { if (a) obs.pop(); obs.push(marche); } }      // vue passer par cette bataille
     }
+    // OUVRAGES AMIS : un commandant ne connaît que ceux construits par ses membres dans un secteur
+    // qu'une de ses troupes occupe encore. Une fois le secteur quitté, le dernier constat reste daté.
+    const ouvragesAmis = { ...(vueB?.ouvrages_amis || {}) };
+    for (const [id, bar] of Object.entries(verite.barricades || {})) {
+      const constructrice = bar?.par && b.membres.includes(bar.par);
+      const occupants = b.membres.map((m) => parId.get(m)).filter((p) => p && !horsJeu(p) && p.secteur === bar?.secteur);
+      if (!constructrice || bar.camp !== camp || !occupants.length) continue;
+      ouvragesAmis[id] = {
+        id, secteur: bar.secteur, par: bar.par, etat: bar.etat,
+        tour_construction: bar.tour, heures: bar.heures, heures_dues: bar.heures_dues,
+        vu_au_tour: tour, occupants: occupants.map((p) => p.id),
+      };
+    }
     ecrire(rel, {
-      _lisez_moi: `Ce que sait ${b.chef.nom}, qui commande « ${b.nom} » pour les ${camp} : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ordres reçus de son souverain. Rien du reste de la carte. Recalculé par outils/vues.mjs.`,
-      camp, tour, bataille: { id: b.id, nom: b.nom, chef: b.chef.nom, avec: b.chef.pion, ordre_de_bataille: !b.personnel }, ...(alertesTraits(camp, b.membres) ? { a_court_de_traits: alertesTraits(camp, b.membres) } : {}), forces: b.membres.map((id) => force1(parId.get(id))), observations: obs,
+      _lisez_moi: `Ce que sait ${b.chef.nom}, qui commande « ${b.nom} » pour les ${camp} : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ouvrages amis de sa bataille constatés dans les secteurs encore occupés (les ouvrages quittés restent datés), et les ordres reçus de leur souverain. Sur chacun de ses navires, passagers liste seulement les unités amies physiquement embarquées (identifiant, nom, type, effectif, bataille de rattachement et dernier quai de débarquement déjà inscrit dans leur marche, avec son tour de réception et son ancienneté). Les ordres frais ou futurs ne sont pas repris ici. Rien d'autre du reste de la carte. Recalculé par outils/vues.mjs.`,
+      camp, tour, bataille: { id: b.id, nom: b.nom, chef: b.chef.nom, avec: b.chef.pion, ordre_de_bataille: !b.personnel }, ...(alertesTraits(camp, b.membres) ? { a_court_de_traits: alertesTraits(camp, b.membres) } : {}), forces: b.membres.map((id) => {
+        const f = force1(parId.get(id));
+        return navires.has(id) ? { ...f, passagers: passagers.get(id) } : f;
+      }), observations: obs, ouvrages_amis: ouvragesAmis,
       portes: portesVues(camp, membre, vueB?.portes),      // l'état des portes que ses troupes voient ; les autres, comme il les a vues la dernière fois
       // les lettres reçues, puis celles dont le cavalier atteindra le commandant AU COURS du tour qui s'ouvre : il écrit ses
       // ordres avec elles sous les yeux (sinon une chevauchée d'une demi-heure coûtait deux tours). Un cavalier perdu n'y est pas.

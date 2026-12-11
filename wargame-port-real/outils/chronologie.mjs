@@ -24,7 +24,7 @@ const ICI = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const lireJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
 const deux = (n) => String(n).padStart(2, '0');
 const idsDe = (o) => [o.unite?.id, ...((o.bataille?.membres) || []).map((m) => m.id)].filter(Boolean);
-const NOM_TYPE = { declenchement: 'est-ce le moment ?', interpretation: 'ordre en phrases', personne: 'personne', navire: 'navire', porte: 'porte', bizarre: 'cas imprévu', combat: 'combat', tir: 'tir', dragon: 'dragon', 'reconnaissance-dragon': 'route de reconnaissance du dragon', atout: 'atout' };
+const NOM_TYPE = { declenchement: 'est-ce le moment ?', interpretation: 'ordre en phrases', personne: 'personne', navire: 'navire', porte: 'porte', bizarre: 'cas imprévu', combat: 'combat', tir: 'tir', dragon: 'dragon', 'cible-dragon': 'cible du feu du dragon', 'reconnaissance-dragon': 'route de reconnaissance du dragon', atout: 'atout' };
 
 function feuilles(racine, partie, tour) {
   const res = [];

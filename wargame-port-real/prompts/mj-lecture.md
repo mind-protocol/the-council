@@ -21,7 +21,10 @@ Règles :
 
 - Lis l'INTENTION, pas les mots. « Tenir bon derrière la porte et ne pas sortir » est `tenir`. « Aller prêter main-forte
   aux archers du rempart » est `renforcer`.
-- Dans le doute entre deux verbes, prends le plus prudent (celui qui n'engage pas de combat).
+- En cas de doute entre deux verbes, choisis celui qui réalise le mieux l'objectif déclaré sans enfreindre une limite
+  explicite. L'absence du mot « attaquer » ne veut pas dire « ne pas combattre » si l'ennemi bloque l'accès nécessaire
+  à la mission ; une interdiction ou une attente explicitement ordonnée prime. Si une véritable bifurcation stratégique
+  reste indéterminée, laisse le ticket sans réponse pour jugement à la résolution.
 - Si aucun verbe ne convient, n'écris PAS de réponse pour ce ticket : la règle par défaut s'appliquera et tu jugeras
   l'ordre à la résolution, comme avant. Ne force jamais une lecture.
 - N'écris rien d'autre que ces fichiers de réponse. Ne touche ni à la vérité, ni aux feuilles, ni aux vues.

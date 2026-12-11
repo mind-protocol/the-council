@@ -1,0 +1,778 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Piquiers, qui commande « La garde des Dragons » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ouvrages amis de sa bataille constatés dans les secteurs encore occupés (les ouvrages quittés restent datés), et les ordres reçus de leur souverain. Sur chacun de ses navires, passagers liste seulement les unités amies physiquement embarquées (identifiant, nom, type, effectif, bataille de rattachement et dernier quai de débarquement déjà inscrit dans leur marche, avec son tour de réception et son ancienneté). Les ordres frais ou futurs ne sont pas repris ici. Rien d'autre du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 33,
+  "bataille": {
+    "id": "otto-la-garde-des-dragons",
+    "nom": "La garde des Dragons",
+    "chef": "le capitaine des Piquiers",
+    "avec": "dragons-piques",
+    "ordre_de_bataille": true
+  },
+  "a_court_de_traits": {
+    "_": "Troupes à 3 tours de traits ou moins. Chaque heure de tir en coûte un ; tirer empêche de se ravitailler.",
+    "lignes": [
+      "Arbalétriers (2) [dragons-arbaletes] : 3 tours de traits ; train le plus proche : Train de bagages (1), à 1809 m — il faut 250 m au plus, et un tour au calme.",
+      "Batterie de scorpions (3) [dragons-scorpion] : 2 tours de traits ; train le plus proche : Train de bagages (1), à 1784 m — il faut 250 m au plus, et un tour au calme."
+    ]
+  },
+  "forces": [
+    {
+      "id": "dragons-piques",
+      "nom": "Piquiers (2)",
+      "type": "piquiers",
+      "joueur": "otto",
+      "effectif": 339,
+      "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
+      "effectif_depart": 400,
+      "x": 3258,
+      "y": 3000,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — 100 m à l'est de : La porte des Dragons",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "sur_rempart": true,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "combat_au_tour": 10,
+      "morts": 35,
+      "tete_baissee_au_tour": 10,
+      "combat_arbitre_au_tour": 26
+    },
+    {
+      "id": "dragons-arbaletes",
+      "nom": "Arbalétriers (2)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 182,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "x": 3144,
+      "y": 3012,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — La porte des Dragons",
+      "posture": "sur le rempart de la porte des Dragons",
+      "a_bord_de": null,
+      "formation": {
+        "id": "ligne",
+        "rang": "tir"
+      },
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 3,
+      "point_pose": {
+        "x": 3144,
+        "y": 3012,
+        "secteur": "porte-dragons"
+      },
+      "sur_rempart": true,
+      "tour": "tours-la-porte-des-dragons",
+      "combat_au_tour": 10,
+      "morts": 15,
+      "a_tire_au_tour": 26,
+      "a_tire_heures": 1,
+      "a_tire_minute_absolue": 4140,
+      "supprime_au_tour": 29
+    },
+    {
+      "id": "dragons-scorpion",
+      "nom": "Batterie de scorpions (3)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 1,
+      "x": 3200,
+      "y": 3000,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — 60 m à l'est de : La porte des Dragons",
+      "posture": "guette le ciel",
+      "a_bord_de": null,
+      "sur_rempart": true,
+      "effectif": 4,
+      "effectif_depart": 4,
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 2,
+      "tir_reserve": "dragons",
+      "point_pose": {
+        "x": 3200,
+        "y": 3000,
+        "secteur": "porte-dragons"
+      },
+      "remise_au_tour": 21
+    },
+    {
+      "id": "dragons-macons",
+      "nom": "Maçons et charpentiers (3)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 135,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "x": 3084,
+      "y": 2916,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — Le carrefour du Dragon-Tombé",
+      "posture": "en reconnaissance",
+      "a_bord_de": null,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 3,
+      "point_pose": {
+        "x": 3084,
+        "y": 2916,
+        "secteur": "porte-dragons"
+      },
+      "combat_au_tour": 10,
+      "morts": 14
+    },
+    {
+      "id": "dragons-septons",
+      "nom": "Septons et prêcheurs (1)",
+      "type": "septons",
+      "joueur": "otto",
+      "effectif": 20,
+      "notes": "Font monter ou descendre la colère de leur quartier de 1d3 par tour, au choix de leur camp.",
+      "effectif_depart": 20,
+      "x": 2951,
+      "y": 2853,
+      "secteur": "porte-dragons",
+      "lieu": "La porte des Dragons — Le carrefour des Neuf-Tavernes",
+      "posture": "en sûreté",
+      "a_bord_de": null,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 2951,
+        "y": 2853,
+        "secteur": "porte-dragons"
+      },
+      "preche_au_tour": 4
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté — La porte de la Gadoue — en vol",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3392,
+      "y": 702,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté — Le port et ses hangars — en vol",
+      "source": "vu par : Piquiers (2)",
+      "age": "4 heures",
+      "age_heures": 4,
+      "vu_au_tour": 31,
+      "certitude": "douteux",
+      "x": 4050,
+      "y": 430,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-n2-escadre-1",
+      "pion": "n2-escadre-1",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 10 nefs — La Néra en amont — à quai",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3405,
+      "y": 275,
+      "secteur": "nera-amont"
+    },
+    {
+      "id": "obs-n2-cogues-1",
+      "pion": "n2-cogues-1",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport — 4 nefs — Le port et ses hangars",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3674,
+      "y": 120,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-n2-cogues-2",
+      "pion": "n2-cogues-2",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport : n'est plus là où on l'avait vu (L'embouchure de la Néra) — parti on ne sait où",
+      "source": "lieu revu vide par Piquiers (2) au tour 29",
+      "age": "10 heures",
+      "age_heures": 10,
+      "vu_au_tour": 28,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 29
+    },
+    {
+      "id": "obs-n2-galeres-1",
+      "pion": "n2-galeres-1",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre — 4 nefs — L'embouchure de la Néra",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 4300,
+      "y": 190,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-5",
+      "pion": "n2-hommes-d-armes-5",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes — peut-être 450 hommes — Le faubourg royal — au repos",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3193,
+      "y": 3121,
+      "secteur": "faubourg-royal"
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-6",
+      "pion": "n2-hommes-d-armes-6",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes — peut-être 350 hommes — Le faubourg royal — au repos",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3302,
+      "y": 3121,
+      "secteur": "faubourg-royal"
+    },
+    {
+      "id": "obs-n2-archers-2",
+      "pion": "n2-archers-2",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers — peut-être 300 hommes — Le faubourg royal — au repos",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3193,
+      "y": 3191,
+      "secteur": "faubourg-royal"
+    },
+    {
+      "id": "obs-n2-sapeurs-2",
+      "pion": "n2-sapeurs-2",
+      "pion_type": "sapeurs",
+      "genre": "troupe",
+      "titre": "Sapeurs",
+      "estimation": "Sapeurs — peut-être 100 hommes — Le faubourg royal — au repos",
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3193,
+      "y": 3261,
+      "secteur": "faubourg-royal"
+    },
+    {
+      "id": "obs-n2-train-2",
+      "pion": "n2-train-2",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages",
+      "estimation": "Train de bagages : perdu de vue",
+      "source": "vu par : Arbalétriers (2)",
+      "age": "1 jour",
+      "age_heures": 40,
+      "vu_au_tour": 13,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-escadre-2",
+      "pion": "n2-escadre-2",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre : n'est plus là où on l'avait vu (Le port et ses hangars) — parti on ne sait où",
+      "source": "lieu revu vide par Piquiers (2) au tour 28",
+      "age": "1 jour",
+      "age_heures": 32,
+      "vu_au_tour": 17,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 28
+    }
+  ],
+  "ouvrages_amis": {
+    "Le carrefour du Dragon-Tombé": {
+      "id": "Le carrefour du Dragon-Tombé",
+      "secteur": "porte-dragons",
+      "par": "dragons-macons",
+      "etat": "finie",
+      "tour_construction": 3,
+      "heures": 1,
+      "heures_dues": 1,
+      "vu_au_tour": 33,
+      "occupants": [
+        "dragons-piques",
+        "dragons-arbaletes",
+        "dragons-scorpion",
+        "dragons-macons",
+        "dragons-septons"
+      ]
+    }
+  },
+  "portes": [
+    {
+      "porte": "La porte des Dragons",
+      "quartier": "La porte des Dragons",
+      "etat": "brèche",
+      "on_passe": true,
+      "dit": "la sape y a ouvert une brèche : on passe",
+      "vu_au_tour": 33,
+      "source": "vu par : Piquiers (2)",
+      "age": "à l'instant"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 15,
+      "parti_au_tour": 14,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La mêlée a cessé dans votre dernier relevé, mais votre batterie n'a plus que trois traits. Cessez entièrement ses tirs contre les troupes au sol : la dernière exception de sauvegarde du passage est levée pour ces munitions restantes. Préservez-les pour un dragon effectivement menaçant. Profitez du désengagement constaté localement pour le repos des servants et la remise en ordre, tout en maintenant piquiers et tireurs au verrou et les maçons au barrage. Cherchez une possibilité concrète de ravitaillement, sans la tenir pour acquise. — LIMITE : Aucun trait de scorpion contre l'infanterie, les sapeurs ou un train, même s'ils restent visibles. Ni sortie ni poursuite : une pause n'est pas une retraite adverse. Ne déplacez pas la batterie vers un train supposé présent et ne dégarnissez pas tous les postes pour du repos. — DEVANT L'IMPRÉVU : Si l'assaut terrestre reprend, opposez les piques et les arbalètes, puis le barrage si le passage devient intenable. Si un dragon revient, engagez uniquement la cible identifiée avec les traits conservés. Si une vraie route de ravitaillement sûre existe, rapportez le lieu et la couverture nécessaire avant d'abandonner votre position ; sinon reposez les servants sous protection disponible. — COMPTE RENDU ATTENDU : Prochain porteur : confirmation de cessation des tirs au sol, traits restants, moral des servants, repos effectif et ligne tenue. Donnez un lieu de ravitaillement réellement accessible ou dites qu'il n'en existe pas dans votre vue.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "dragons-piques",
+          "nom": "Piquiers (2)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3258,
+            "y": 3000,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "porte-dragons",
+              "nom": "La porte des Dragons"
+            },
+            "repere": {
+              "nom": "La porte des Dragons",
+              "distance_m": 115,
+              "distance_texte": "100 m",
+              "direction": "à l'est"
+            },
+            "texte": "La porte des Dragons — 100 m à l'est de : La porte des Dragons"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La mêlée a cessé dans votre dernier relevé, mais votre batterie n'a plus que trois traits. Cessez entièrement ses tirs contre les troupes au sol : la dernière exception de sauvegarde du passage est levée pour ces munitions restantes. Préservez-les pour un dragon effectivement menaçant. Profitez du désengagement constaté localement pour le repos des servants et la remise en ordre, tout en maintenant piquiers et tireurs au verrou et les maçons au barrage. Cherchez une possibilité concrète de ravitaillement, sans la tenir pour acquise.",
+        "condition": "Si l'assaut terrestre reprend, opposez les piques et les arbalètes, puis le barrage si le passage devient intenable. Si un dragon revient, engagez uniquement la cible identifiée avec les traits conservés. Si une vraie route de ravitaillement sûre existe, rapportez le lieu et la couverture nécessaire avant d'abandonner votre position ; sinon reposez les servants sous protection disponible.",
+        "suite": null,
+        "arret": "Aucun trait de scorpion contre l'infanterie, les sapeurs ou un train, même s'ils restent visibles. Ni sortie ni poursuite : une pause n'est pas une retraite adverse. Ne déplacez pas la batterie vers un train supposé présent et ne dégarnissez pas tous les postes pour du repos.",
+        "roles": "",
+        "message": {
+          "mission": "La mêlée a cessé dans votre dernier relevé, mais votre batterie n'a plus que trois traits. Cessez entièrement ses tirs contre les troupes au sol : la dernière exception de sauvegarde du passage est levée pour ces munitions restantes. Préservez-les pour un dragon effectivement menaçant. Profitez du désengagement constaté localement pour le repos des servants et la remise en ordre, tout en maintenant piquiers et tireurs au verrou et les maçons au barrage. Cherchez une possibilité concrète de ravitaillement, sans la tenir pour acquise.",
+          "limite": "Aucun trait de scorpion contre l'infanterie, les sapeurs ou un train, même s'ils restent visibles. Ni sortie ni poursuite : une pause n'est pas une retraite adverse. Ne déplacez pas la batterie vers un train supposé présent et ne dégarnissez pas tous les postes pour du repos.",
+          "imprevu": "Si l'assaut terrestre reprend, opposez les piques et les arbalètes, puis le barrage si le passage devient intenable. Si un dragon revient, engagez uniquement la cible identifiée avec les traits conservés. Si une vraie route de ravitaillement sûre existe, rapportez le lieu et la couverture nécessaire avant d'abandonner votre position ; sinon reposez les servants sous protection disponible.",
+          "compte_rendu": "Prochain porteur : confirmation de cessation des tirs au sol, traits restants, moral des servants, repos effectif et ligne tenue. Donnez un lieu de ravitaillement réellement accessible ou dites qu'il n'en existe pas dans votre vue."
+        },
+        "bataille": {
+          "id": "otto-la-garde-des-dragons",
+          "nom": "La garde des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "dragons-piques",
+              "nom": "Piquiers (2)"
+            },
+            {
+              "id": "dragons-arbaletes",
+              "nom": "Arbalétriers (2)"
+            },
+            {
+              "id": "dragons-scorpion",
+              "nom": "Batterie de scorpions (3)"
+            },
+            {
+              "id": "dragons-macons",
+              "nom": "Maçons et charpentiers (3)"
+            },
+            {
+              "id": "dragons-septons",
+              "nom": "Septons et prêcheurs (1)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Le Donjon et sa réserve",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 13,
+          "ou": "Le Donjon Rouge",
+          "hommes": 1350,
+          "mission": "Poterne désormais garnie et passage dérobé gardé, complétez maintenant la défense extérieure de la barbacane : établissez une présence réelle à la Voûte de la barbacane (3734,1241), et vérifiez son accès depuis la Herse…",
+          "mission_au_tour": 12
+        },
+        {
+          "bataille": "La garde de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 13,
+          "ou": "La porte de la Gadoue",
+          "hommes": 920,
+          "mission": "Un train ennemi d'environ cinquante hommes est maintenant vu au port, vers3635,325 au tour12, à347m de vos scorpions selon mon relevé. Profitez de cette cible logistique : si elle est encore identifiée et accessible au …",
+          "mission_au_tour": 13
+        },
+        {
+          "bataille": "La garde de la Vieille Porte",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 12,
+          "ou": "La Vieille Porte",
+          "hommes": 420,
+          "mission": "Votre dernier rapport suspend les septons pour ne pas répéter une proclamation. Maintenez porte et pans gardés, mais reprenez leur ministère propre depuis l'abri des Tavernes-Basses : attiser contre les Noirs hors comba…",
+          "mission_au_tour": 7
+        },
+        {
+          "bataille": "La garde de Fer",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 13,
+          "ou": "La porte de Fer",
+          "hommes": 200,
+          "mission": "Tenir Fer et ses courtines voisines, porte fermée. Placer la batterie sur une tour du rempart identifiée sur place, couverte par la garde, pour défendre ciel et approches. Conserver un poste au battant et une réserve lo…",
+          "mission_au_tour": 1
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 28,
+      "parti_au_tour": 27,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Votre rapport de groupes noirs revenus en marche change la situation. Préparez maintenant une défense en profondeur entre le côté intérieur de la brèche et le barrage du Dragon-Tombé : conservez le passage tant que vous pouvez le tenir, mais ménagez le retrait des tireurs et de la batterie vers le barrage avant qu'ils soient débordés. Préservez une troupe capable de tenir ce second verrou plutôt que tout engager au bord de la brèche. Les dragons noirs ont été revus au port par le Donjon ; leur absence de votre vue n'est pas leur départ. — LIMITE : Aucune sortie au faubourg ni poursuite. Les deux traits du scorpion restent réservés aux dragons. Les carreaux servent des assaillants identifiés menaçant réellement la ligne, pas des positions anciennes. Ne retirez pas toute la garde sur une simple rumeur. — DEVANT L'IMPRÉVU : Si l'assaut demeure absent, gardez les postes et reconnaissez seulement le chemin intérieur de repli, sans abandonner la brèche. Si le flanc est tourné ou les tireurs menacés de mêlée, repliez-les sous couverture jusqu'au barrage, puis ralliez la ligne sans contre-attaque extérieure. Si le barrage devient lui-même intenable, gagnez le dernier couvert intérieur vérifié en préservant les hommes ; signalez immédiatement l'axe de l'intrusion. — COMPTE RENDU ATTENDU : Au prochain porteur : effectifs ennemis réellement distingués, franchissement ou non, chemin vers le barrage praticable, munitions restantes et état des défenseurs. Distinguez préparation du retrait et retrait exécuté.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "dragons-piques",
+          "nom": "Piquiers (2)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3258,
+            "y": 3000,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "porte-dragons",
+              "nom": "La porte des Dragons"
+            },
+            "repere": {
+              "nom": "La porte des Dragons",
+              "distance_m": 115,
+              "distance_texte": "100 m",
+              "direction": "à l'est"
+            },
+            "texte": "La porte des Dragons — 100 m à l'est de : La porte des Dragons"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Votre rapport de groupes noirs revenus en marche change la situation. Préparez maintenant une défense en profondeur entre le côté intérieur de la brèche et le barrage du Dragon-Tombé : conservez le passage tant que vous pouvez le tenir, mais ménagez le retrait des tireurs et de la batterie vers le barrage avant qu'ils soient débordés. Préservez une troupe capable de tenir ce second verrou plutôt que tout engager au bord de la brèche. Les dragons noirs ont été revus au port par le Donjon ; leur absence de votre vue n'est pas leur départ.",
+        "condition": "Si l'assaut demeure absent, gardez les postes et reconnaissez seulement le chemin intérieur de repli, sans abandonner la brèche. Si le flanc est tourné ou les tireurs menacés de mêlée, repliez-les sous couverture jusqu'au barrage, puis ralliez la ligne sans contre-attaque extérieure. Si le barrage devient lui-même intenable, gagnez le dernier couvert intérieur vérifié en préservant les hommes ; signalez immédiatement l'axe de l'intrusion.",
+        "suite": null,
+        "arret": "Aucune sortie au faubourg ni poursuite. Les deux traits du scorpion restent réservés aux dragons. Les carreaux servent des assaillants identifiés menaçant réellement la ligne, pas des positions anciennes. Ne retirez pas toute la garde sur une simple rumeur.",
+        "roles": "",
+        "message": {
+          "mission": "Votre rapport de groupes noirs revenus en marche change la situation. Préparez maintenant une défense en profondeur entre le côté intérieur de la brèche et le barrage du Dragon-Tombé : conservez le passage tant que vous pouvez le tenir, mais ménagez le retrait des tireurs et de la batterie vers le barrage avant qu'ils soient débordés. Préservez une troupe capable de tenir ce second verrou plutôt que tout engager au bord de la brèche. Les dragons noirs ont été revus au port par le Donjon ; leur absence de votre vue n'est pas leur départ.",
+          "limite": "Aucune sortie au faubourg ni poursuite. Les deux traits du scorpion restent réservés aux dragons. Les carreaux servent des assaillants identifiés menaçant réellement la ligne, pas des positions anciennes. Ne retirez pas toute la garde sur une simple rumeur.",
+          "imprevu": "Si l'assaut demeure absent, gardez les postes et reconnaissez seulement le chemin intérieur de repli, sans abandonner la brèche. Si le flanc est tourné ou les tireurs menacés de mêlée, repliez-les sous couverture jusqu'au barrage, puis ralliez la ligne sans contre-attaque extérieure. Si le barrage devient lui-même intenable, gagnez le dernier couvert intérieur vérifié en préservant les hommes ; signalez immédiatement l'axe de l'intrusion.",
+          "compte_rendu": "Au prochain porteur : effectifs ennemis réellement distingués, franchissement ou non, chemin vers le barrage praticable, munitions restantes et état des défenseurs. Distinguez préparation du retrait et retrait exécuté."
+        },
+        "bataille": {
+          "id": "otto-la-garde-des-dragons",
+          "nom": "La garde des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "dragons-piques",
+              "nom": "Piquiers (2)"
+            },
+            {
+              "id": "dragons-arbaletes",
+              "nom": "Arbalétriers (2)"
+            },
+            {
+              "id": "dragons-scorpion",
+              "nom": "Batterie de scorpions (3)"
+            },
+            {
+              "id": "dragons-macons",
+              "nom": "Maçons et charpentiers (3)"
+            },
+            {
+              "id": "dragons-septons",
+              "nom": "Septons et prêcheurs (1)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Le Donjon et sa réserve",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 26,
+          "ou": "Le Donjon Rouge",
+          "hommes": 1120,
+          "mission": "La relève de la Herse est acquise. Nouvelle priorité locale : vérifier depuis la Courtine sud et la Poterne de l'ouest le débouché du marché et les accès de retour. Les piquiers y perdent encore des hommes malgré leur d…",
+          "mission_au_tour": 26
+        },
+        {
+          "bataille": "La garde de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 26,
+          "ou": "Le marché aux poissons",
+          "hommes": 780,
+          "mission": "Les piquiers ont encore perdu dix-neuf hommes et atteignent fatigue trois au marché, tandis que vos archers sont reposés et réapprovisionnés. Changez la priorité locale : obtenez un décrochage réel des piquiers du conta…",
+          "mission_au_tour": 25
+        },
+        {
+          "bataille": "La garde de la Vieille Porte",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 25,
+          "ou": "La Vieille Porte",
+          "hommes": 420,
+          "mission": "Votre dernier rapport suspend les septons pour ne pas répéter une proclamation. Maintenez porte et pans gardés, mais reprenez leur ministère propre depuis l'abri des Tavernes-Basses : attiser contre les Noirs hors comba…",
+          "mission_au_tour": 7
+        },
+        {
+          "bataille": "La garde de Fer",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 25,
+          "ou": "La porte de Fer",
+          "hommes": 200,
+          "mission": "Tenir Fer et ses courtines voisines, porte fermée. Placer la batterie sur une tour du rempart identifiée sur place, couverte par la garde, pour défendre ciel et approches. Conserver un poste au battant et une réserve lo…",
+          "mission_au_tour": 1
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 31,
+      "parti_au_tour": 30,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Un dragon noir a frappé du côté de votre porte pendant la dernière heure ; le détail ne m'est pas encore parvenu. La priorité devient la survie du verrou après cette passe : constatez les dégâts et faites vérifier maintenant, depuis vos positions intérieures, le chemin jusqu'au barrage du Dragon-Tombé. Gardez la brèche si elle reste défendable ; ne laissez plus le repli préparé dépendre d'un chemin jamais vérifié. Votre intention demeure de barrer l'accès intérieur, non de poursuivre dehors. — LIMITE : Pas de sortie dans le faubourg ni de sacrifice de la batterie pour un poste devenu intenable. Les traits restants servent aux dragons menaçants, pas à l'infanterie. Ne traversez ni feu ni masse ennemie pour rejoindre une destination prescrite. — DEVANT L'IMPRÉVU : Si le dragon a rompu votre première ligne ou si l'ennemi débouche, regroupez derrière le barrage par l'itinéraire réellement constaté libre et recueillez les hommes encore récupérables. Si le chemin est coupé, tenez le dernier couvert accessible et nommez l'obstacle. Si la ligne tient, conservez vos postes et préparez une relève sans attendre une seconde passe ; faites mettre les non-combattants à couvert. — COMPTE RENDU ATTENDU : Dès réception : effets de la passe, hommes en ordre, pertes, état et traits de la batterie, position de l'ennemi, chemin vers le barrage vérifié ou obstacle précis. Puis avertissez immédiatement d'un franchissement.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "dragons-piques",
+          "nom": "Piquiers (2)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3258,
+            "y": 3000,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "porte-dragons",
+              "nom": "La porte des Dragons"
+            },
+            "repere": {
+              "nom": "La porte des Dragons",
+              "distance_m": 115,
+              "distance_texte": "100 m",
+              "direction": "à l'est"
+            },
+            "texte": "La porte des Dragons — 100 m à l'est de : La porte des Dragons"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Un dragon noir a frappé du côté de votre porte pendant la dernière heure ; le détail ne m'est pas encore parvenu. La priorité devient la survie du verrou après cette passe : constatez les dégâts et faites vérifier maintenant, depuis vos positions intérieures, le chemin jusqu'au barrage du Dragon-Tombé. Gardez la brèche si elle reste défendable ; ne laissez plus le repli préparé dépendre d'un chemin jamais vérifié. Votre intention demeure de barrer l'accès intérieur, non de poursuivre dehors.",
+        "condition": "Si le dragon a rompu votre première ligne ou si l'ennemi débouche, regroupez derrière le barrage par l'itinéraire réellement constaté libre et recueillez les hommes encore récupérables. Si le chemin est coupé, tenez le dernier couvert accessible et nommez l'obstacle. Si la ligne tient, conservez vos postes et préparez une relève sans attendre une seconde passe ; faites mettre les non-combattants à couvert.",
+        "suite": null,
+        "arret": "Pas de sortie dans le faubourg ni de sacrifice de la batterie pour un poste devenu intenable. Les traits restants servent aux dragons menaçants, pas à l'infanterie. Ne traversez ni feu ni masse ennemie pour rejoindre une destination prescrite.",
+        "roles": "",
+        "message": {
+          "mission": "Un dragon noir a frappé du côté de votre porte pendant la dernière heure ; le détail ne m'est pas encore parvenu. La priorité devient la survie du verrou après cette passe : constatez les dégâts et faites vérifier maintenant, depuis vos positions intérieures, le chemin jusqu'au barrage du Dragon-Tombé. Gardez la brèche si elle reste défendable ; ne laissez plus le repli préparé dépendre d'un chemin jamais vérifié. Votre intention demeure de barrer l'accès intérieur, non de poursuivre dehors.",
+          "limite": "Pas de sortie dans le faubourg ni de sacrifice de la batterie pour un poste devenu intenable. Les traits restants servent aux dragons menaçants, pas à l'infanterie. Ne traversez ni feu ni masse ennemie pour rejoindre une destination prescrite.",
+          "imprevu": "Si le dragon a rompu votre première ligne ou si l'ennemi débouche, regroupez derrière le barrage par l'itinéraire réellement constaté libre et recueillez les hommes encore récupérables. Si le chemin est coupé, tenez le dernier couvert accessible et nommez l'obstacle. Si la ligne tient, conservez vos postes et préparez une relève sans attendre une seconde passe ; faites mettre les non-combattants à couvert.",
+          "compte_rendu": "Dès réception : effets de la passe, hommes en ordre, pertes, état et traits de la batterie, position de l'ennemi, chemin vers le barrage vérifié ou obstacle précis. Puis avertissez immédiatement d'un franchissement."
+        },
+        "bataille": {
+          "id": "otto-la-garde-des-dragons",
+          "nom": "La garde des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "dragons-piques",
+              "nom": "Piquiers (2)"
+            },
+            {
+              "id": "dragons-arbaletes",
+              "nom": "Arbalétriers (2)"
+            },
+            {
+              "id": "dragons-scorpion",
+              "nom": "Batterie de scorpions (3)"
+            },
+            {
+              "id": "dragons-macons",
+              "nom": "Maçons et charpentiers (3)"
+            },
+            {
+              "id": "dragons-septons",
+              "nom": "Septons et prêcheurs (1)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Le Donjon et sa réserve",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 29,
+          "ou": "Le Donjon Rouge",
+          "hommes": 1120,
+          "mission": "La relève de la Herse est acquise. Nouvelle priorité locale : vérifier depuis la Courtine sud et la Poterne de l'ouest le débouché du marché et les accès de retour. Les piquiers y perdent encore des hommes malgré leur d…",
+          "mission_au_tour": 26
+        },
+        {
+          "bataille": "La garde de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 29,
+          "ou": "Le marché aux poissons",
+          "hommes": 790,
+          "mission": "Les deux derniers relevés montrent les piquiers en récupération près du train : 294 hommes et fatigue un maintenant, contre 282 et fatigue trois auparavant. Ne prolongez pas leur marche de repli sur la seule mention anc…",
+          "mission_au_tour": 28
+        },
+        {
+          "bataille": "La garde de la Vieille Porte",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 27,
+          "ou": "La Vieille Porte",
+          "hommes": 420,
+          "mission": "La colère de la Vieille Porte est désormais à six contre les Noirs et la foule est soulevée ; votre ancienne indication de deux est périmée. Les septons n'ont pas réussi à se faire entendre cette dernière heure. Cessez …",
+          "mission_au_tour": 30
+        },
+        {
+          "bataille": "La garde de Fer",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 28,
+          "ou": "La porte de Fer",
+          "hommes": 200,
+          "mission": "Tenir Fer et ses courtines voisines, porte fermée. Placer la batterie sur une tour du rempart identifiée sur place, couverte par la garde, pour défendre ciel et approches. Conserver un poste au battant et une réserve lo…",
+          "mission_au_tour": 1
+        }
+      ]
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": 33
+  }
+}

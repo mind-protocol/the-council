@@ -107,6 +107,9 @@ On compte les points de l'attaquant (les Noirs). **Seuils : 25 victoire amère, 
 **Les portes**
 - Porte de la ville forcée et tenue (une troupe de l'attaquant debout dans le quartier derrière) : +2 pour chacune des deux premières, +1 pour chaque suivante. Une brèche sans troupe derrière ne vaut rien. Portes et quartiers partagent un plafond de 10 points ; les portes sont comptées d'abord, puis les quartiers jusqu'au plafond.
 
+**La mer**
+- À la fin, la baie, l'embouchure et la Néra en amont valent chacune +1 au score des Noirs si leur force navale y atteint au moins le double de celle des Verts, ou −1 si les Verts atteignent le double des Noirs (maximum ±3). La force est le nombre de coques opérationnelles de combat dans la voie, multiplié par leur qualité ; cogues, chalands, boutres et brûlots ne comptent pas. Une voie vide chez l'ennemi est dominée par toute force de combat présente. Pour les Verts, prendre la mer peut retirer jusqu'à trois points aux Noirs ; pour les Noirs, la tenir en rapporte jusqu'à trois. Les navires ne comptent que dans les voies où ils se trouvent encore à la fin.
+
 **La ville**
 - Quartier dans les murs passé à l'attaquant et tenu dedans (une garnison en ordre d'au moins 150 hommes dans le quartier même) : +1 chacun, dans le plafond partagé de 10 avec les portes. Faubourgs et port : 0.
 - Le vieux septuaire (colline de Visenya, un enclos muré à une seule porte) tenu par l'attaquant à la fin, avec 150 hommes en ordre dedans et aucun défenseur : +3. Celui qui le tient y gagne une chaire : une proclamation réussie faite de là porte aussi dans les trois quartiers voisins, une fois par jour. Tenu par les Verts, il apaise la colère contre eux dans son quartier et ses voisins. Mais s'y battre est un sacrilège : la colère monte de 2 contre l'assaillant dans TOUS les quartiers dans les murs. On le prend par surprise ou sur un poste dégarni, pas d'assaut.
@@ -119,7 +122,7 @@ On compte les points de l'attaquant (les Noirs). **Seuils : 25 victoire amère, 
 - Si le Donjon tombe, une personne ou un trésor sortis de la ville rapportent quand même la moitié.
 
 **Les dragons**
-- Dragon vert pris vivant : sa taille. **Un dragon vert enchaîné dans la Fosse aux Dragons est pris dès qu'une troupe noire est debout dans la Fosse** ; on n'y entre qu'en forçant « La porte de la Fosse » (10 points, comme une porte de la ville : bélier, haches, sape), sur la colline de Rhaenys. Le défenseur ne l'évite qu'en tenant la porte, ou en libérant la bête (un dragon en vol n'est plus enchaîné). Dragon noir perdu : −2 × sa taille.
+- Dragon vert pris vivant ou abattu : sa taille. **Un dragon vert enchaîné dans la Fosse aux Dragons est pris dès qu'une troupe noire est debout dans la Fosse** ; on n'y entre qu'en forçant « La porte de la Fosse » (10 points, comme une porte de la ville : bélier, haches, sape), sur la colline de Rhaenys. Le défenseur ne l'évite qu'en tenant la porte, ou en libérant la bête (un dragon en vol n'est plus enchaîné). Dragon noir perdu : −2 × sa taille.
 - Rhaenyra tuée ou prise : −10, et la partie s'arrête. Daemon tué ou pris : −6. Vhagar revenu et maître du ciel : −6.
 
 **Ce que coûte l'assaut**

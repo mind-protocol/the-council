@@ -1,0 +1,697 @@
+{
+  "tour": 21,
+  "heures": 1,
+  "moment": {
+    "jour": 3,
+    "heure": 17,
+    "heures": 1
+  },
+  "cav": {
+    "voix": 1,
+    "ce_tour": 2,
+    "plus_tard": 0,
+    "pas": 0,
+    "arrives": 0,
+    "recentres": 0,
+    "remises": 1,
+    "ralliements": [
+      {
+        "pion": "dragons-scorpion",
+        "nom": "Batterie de scorpions (3)",
+        "de": "ébranlé",
+        "des": [
+          5,
+          6
+        ],
+        "seuil": 6,
+        "appui": null,
+        "reussi": false,
+        "vers": null,
+        "occasion": 1,
+        "sur": 6
+      },
+      {
+        "pion": "dragons-scorpion",
+        "nom": "Batterie de scorpions (3)",
+        "de": "ébranlé",
+        "des": [
+          4,
+          3
+        ],
+        "seuil": 6,
+        "appui": null,
+        "reussi": false,
+        "vers": null,
+        "occasion": 2,
+        "sur": 6
+      },
+      {
+        "pion": "dragons-scorpion",
+        "nom": "Batterie de scorpions (3)",
+        "de": "ébranlé",
+        "des": [
+          1,
+          6
+        ],
+        "seuil": 6,
+        "appui": null,
+        "reussi": false,
+        "vers": null,
+        "occasion": 3,
+        "sur": 6
+      },
+      {
+        "pion": "dragons-scorpion",
+        "nom": "Batterie de scorpions (3)",
+        "de": "ébranlé",
+        "des": [
+          6,
+          4
+        ],
+        "seuil": 6,
+        "appui": null,
+        "reussi": false,
+        "vers": null,
+        "occasion": 4,
+        "sur": 6
+      },
+      {
+        "pion": "dragons-scorpion",
+        "nom": "Batterie de scorpions (3)",
+        "de": "ébranlé",
+        "des": [
+          3,
+          2
+        ],
+        "seuil": 6,
+        "appui": null,
+        "reussi": true,
+        "vers": "en ordre",
+        "occasion": 5,
+        "sur": 6
+      }
+    ],
+    "septuaire_apaise": [],
+    "consignes": 3,
+    "dragons_libres": [
+      {
+        "dragon": "dreamfyre",
+        "nom": "Dreamfyre",
+        "heure": 0,
+        "des": [
+          3,
+          5
+        ],
+        "appel": false,
+        "total": 8,
+        "ordres_ignores": 2,
+        "issue": "reste posé"
+      },
+      {
+        "dragon": "shrykos",
+        "nom": "Shrykos",
+        "heure": 0,
+        "des": [
+          1,
+          6
+        ],
+        "appel": false,
+        "total": 7,
+        "ordres_ignores": 2,
+        "issue": "reste posé"
+      }
+    ]
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "navire",
+      "par": "moteur",
+      "secteurs": [
+        "port"
+      ],
+      "pions": [
+        "n2-escadre-2"
+      ],
+      "motifs": [
+        "Escadre de nefs de guerre (2) : Débarquer"
+      ]
+    },
+    {
+      "minute": 0,
+      "type": "navire",
+      "par": "moteur",
+      "secteurs": [
+        "nera-amont"
+      ],
+      "pions": [
+        "n2-escadre-1"
+      ],
+      "motifs": [
+        "Escadre de nefs de guerre (1) : Tenir"
+      ]
+    },
+    {
+      "minute": 0,
+      "type": "interpretation",
+      "par": "arbitre",
+      "secteurs": [
+        "port"
+      ],
+      "pions": [
+        "n2-coupe-jarrets-1",
+        "gadoue-macons"
+      ],
+      "motifs": [
+        "Coupe-jarrets est une troupe DISCRÈTE et son ordre (« Tenir ») le fait sortir de sa cache à 79 m de Maçons et charpentiers (2). Ne décide pas à la main s'il est vu : node outils/resoudre.mjs furtif --pion n2-coupe-jarrets-1 --contre gadoue-macons --pour sortir  (ajoute --torches ou --fouille si l'adversaire en a ou en fait ; 8+ il reste caché, raté il perd sa cache et l'adversaire a l'initiative)."
+      ],
+      "asynchrone": true,
+      "conditionnel": false
+    },
+    {
+      "minute": 2,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "porte-gadoue"
+      ],
+      "pions": [
+        "n2-hommes-d-armes-2",
+        "gadoue-piques",
+        "gadoue-archers",
+        "gadoue-macons",
+        "gadoue-train",
+        "n2-hommes-d-armes-1"
+      ],
+      "motifs": [
+        "Hommes d'armes (2) : Assaillir une porte — ordre d'assaut (assaillir-porte), ennemi en état",
+        "Hommes d'armes (1) : Assaillir une porte — ordre d'assaut (assaillir-porte), ennemi en état"
+      ],
+      "attaquants": [
+        "n2-hommes-d-armes-2",
+        "n2-hommes-d-armes-1"
+      ],
+      "defenseurs": [
+        "gadoue-piques",
+        "gadoue-archers",
+        "gadoue-macons",
+        "gadoue-train"
+      ],
+      "verbe": "assaillir-porte"
+    },
+    {
+      "minute": 2,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "porte-gadoue"
+      ],
+      "pions": [
+        "gadoue-archers",
+        "n2-hommes-d-armes-2"
+      ],
+      "motifs": [
+        "Archers riposte sur Hommes d'armes (2)"
+      ],
+      "tireur": "gadoue-archers",
+      "cible": "n2-hommes-d-armes-2",
+      "riposte": true
+    },
+    {
+      "minute": 4,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "porte-gadoue"
+      ],
+      "pions": [
+        "n2-marins-armes-1",
+        "gadoue-piques",
+        "gadoue-archers",
+        "gadoue-macons",
+        "gadoue-train",
+        "n2-sapeurs-1"
+      ],
+      "motifs": [
+        "Marins armés : Assaillir une porte — ordre d'assaut (assaillir-porte), ennemi en état",
+        "Sapeurs (1) : Assaillir une porte — ordre d'assaut (assaillir-porte), ennemi en état"
+      ],
+      "attaquants": [
+        "n2-marins-armes-1",
+        "n2-sapeurs-1"
+      ],
+      "defenseurs": [
+        "gadoue-piques",
+        "gadoue-archers",
+        "gadoue-macons",
+        "gadoue-train"
+      ],
+      "verbe": "assaillir-porte"
+    },
+    {
+      "minute": 25,
+      "type": "decrochage",
+      "par": "moteur",
+      "secteurs": [
+        "porte-gadoue"
+      ],
+      "pions": [
+        "gadoue-macons",
+        "n2-hommes-d-armes-1"
+      ],
+      "motifs": [
+        "Maçons et charpentiers (2) décroche au contact de Hommes d'armes (1) (Se replier)"
+      ],
+      "pion": "gadoue-macons",
+      "devant": "n2-hommes-d-armes-1"
+    },
+    {
+      "minute": 25,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "porte-gadoue"
+      ],
+      "pions": [
+        "gadoue-scorpions",
+        "n2-marins-armes-1"
+      ],
+      "motifs": [
+        "Batterie de scorpions (2) : Tirer sur une colonne"
+      ],
+      "tireur": "gadoue-scorpions",
+      "cible": "n2-marins-armes-1"
+    }
+  ],
+  "faces": [
+    {
+      "minute": 2,
+      "pion": "n2-coupe-jarrets-1",
+      "secteur": "porte-gadoue",
+      "avec": [
+        "gadoue-piques",
+        "gadoue-archers",
+        "gadoue-scorpions",
+        "gadoue-macons",
+        "gadoue-train"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 10,
+      "pion": "n2-archers-1",
+      "secteur": "porte-gadoue",
+      "avec": [
+        "gadoue-piques",
+        "gadoue-archers",
+        "gadoue-scorpions",
+        "gadoue-macons",
+        "gadoue-train"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 10,
+      "pion": "n2-hommes-d-armes-3",
+      "secteur": "porte-gadoue",
+      "avec": [
+        "gadoue-piques",
+        "gadoue-archers",
+        "gadoue-scorpions",
+        "gadoue-macons",
+        "gadoue-train"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 14,
+      "pion": "n2-hommes-d-armes-4",
+      "secteur": "porte-gadoue",
+      "avec": [
+        "gadoue-piques",
+        "gadoue-archers",
+        "gadoue-scorpions",
+        "gadoue-macons",
+        "gadoue-train"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 25,
+      "pion": "gadoue-piques",
+      "secteur": "porte-gadoue",
+      "avec": [
+        "n2-marins-armes-1",
+        "n2-hommes-d-armes-1",
+        "n2-archers-1",
+        "n2-coupe-jarrets-1",
+        "n2-hommes-d-armes-2",
+        "n2-hommes-d-armes-3",
+        "n2-sapeurs-1",
+        "n2-hommes-d-armes-4"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 25,
+      "pion": "gadoue-archers",
+      "secteur": "porte-gadoue",
+      "avec": [
+        "n2-marins-armes-1",
+        "n2-hommes-d-armes-1",
+        "n2-archers-1",
+        "n2-coupe-jarrets-1",
+        "n2-hommes-d-armes-2",
+        "n2-hommes-d-armes-3",
+        "n2-sapeurs-1",
+        "n2-hommes-d-armes-4"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 25,
+      "pion": "gadoue-train",
+      "secteur": "porte-gadoue",
+      "avec": [
+        "n2-marins-armes-1",
+        "n2-hommes-d-armes-1",
+        "n2-archers-1",
+        "n2-coupe-jarrets-1",
+        "n2-hommes-d-armes-2",
+        "n2-hommes-d-armes-3",
+        "n2-sapeurs-1",
+        "n2-hommes-d-armes-4"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    }
+  ],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "n2-archers-1",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "n2-hommes-d-armes-3",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "vieille-septons",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "assaut de sa bataille : en réserve, elle reste où elle est",
+      "pion": "n2-train-1",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "n2-galeres-1",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "n2-cogues-1",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "n2-cogues-2",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte de la Gadoue enfoncée » : un ordre d'assaut de ce tour le relance",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-train-1",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-garde-de-maison-1",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-hommes-d-armes-5",
+      "secteur": "faubourg-royal"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-hommes-d-armes-6",
+      "secteur": "faubourg-royal"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-archers-2",
+      "secteur": "faubourg-royal"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-sapeurs-2",
+      "secteur": "faubourg-royal"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-garde",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "vieille-garde",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "vieille-arbaletes",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-piques",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : personne à portée ni en vue (la troupe ennemie la plus proche est à 234 m ; portée 150 m, vue 150 m)",
+      "pion": "dragons-arbaletes",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-arbaletes",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-scorpion",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "reserve-cuirassee",
+      "secteur": "rhaenys"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "lion-milice",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "lion-milice",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "roi-milice",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "roi-milice",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 2,
+      "quoi": "arrive",
+      "pion": "n2-hommes-d-armes-2",
+      "secteur": "porte-gadoue",
+      "de": "port",
+      "contact": true
+    },
+    {
+      "minute": 2,
+      "quoi": "arrive",
+      "pion": "n2-coupe-jarrets-1",
+      "secteur": "porte-gadoue",
+      "de": "port",
+      "contact": true
+    },
+    {
+      "minute": 2,
+      "quoi": "face à face",
+      "pion": "n2-coupe-jarrets-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 3,
+      "quoi": "arrive",
+      "pion": "n2-hommes-d-armes-1",
+      "secteur": "porte-gadoue",
+      "de": "port",
+      "contact": true
+    },
+    {
+      "minute": 4,
+      "quoi": "arrive",
+      "pion": "n2-marins-armes-1",
+      "secteur": "porte-gadoue",
+      "de": "port",
+      "contact": true
+    },
+    {
+      "minute": 5,
+      "quoi": "ouvre La porte de la Fosse aux siens",
+      "pion": "reserve-cuirassee",
+      "secteur": "rhaenys"
+    },
+    {
+      "minute": 5,
+      "quoi": "arrive",
+      "pion": "n2-sapeurs-1",
+      "secteur": "porte-gadoue",
+      "de": "port",
+      "contact": true
+    },
+    {
+      "minute": 10,
+      "quoi": "arrive",
+      "pion": "n2-archers-1",
+      "secteur": "porte-gadoue",
+      "de": "port",
+      "contact": true
+    },
+    {
+      "minute": 10,
+      "quoi": "face à face",
+      "pion": "n2-archers-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 10,
+      "quoi": "arrive",
+      "pion": "n2-hommes-d-armes-3",
+      "secteur": "porte-gadoue",
+      "de": "port",
+      "contact": true
+    },
+    {
+      "minute": 10,
+      "quoi": "face à face",
+      "pion": "n2-hommes-d-armes-3",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 14,
+      "quoi": "arrive",
+      "pion": "n2-hommes-d-armes-4",
+      "secteur": "porte-gadoue",
+      "de": "port",
+      "contact": true
+    },
+    {
+      "minute": 14,
+      "quoi": "face à face",
+      "pion": "n2-hommes-d-armes-4",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 25,
+      "quoi": "face à face",
+      "pion": "gadoue-piques",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 25,
+      "quoi": "face à face",
+      "pion": "gadoue-archers",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 25,
+      "quoi": "face à face",
+      "pion": "gadoue-train",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 25,
+      "quoi": "pas de riposte sur Batterie de scorpions (2) — hors de portée : 184 m pour une portée de 80 m",
+      "pion": "n2-marins-armes-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 32,
+      "quoi": "arrive",
+      "pion": "gadoue-macons",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue"
+    },
+    {
+      "minute": 41,
+      "quoi": "arrive",
+      "pion": "donjon-seaux",
+      "secteur": "fosse-dragons",
+      "de": "rhaenys"
+    },
+    {
+      "minute": 60,
+      "quoi": "fin d'heure : le quartier brûle (niveau 3) — elle en sort, ou perd 10 %",
+      "pion": "donjon-seaux",
+      "secteur": "fosse-dragons"
+    }
+  ],
+  "part_validee": 0.9682539682539683
+}

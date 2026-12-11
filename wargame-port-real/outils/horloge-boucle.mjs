@@ -45,7 +45,7 @@ export function tourParEvenements({ verite, carte, types, ordres = [], horizon =
     const reste = horizon - m0;
     const duMorceau = ordres.map((x) => ({ ...x, depart: Math.max(0, (x.depart || 0) - m0) }));
     const r = avancer({ verite, carte, types, ordres: duMorceau, horizon: reste, moment: momentA(moment, m0), tour, defautLibres, volsTraces, dejaVu: (t) => !!etat.vus?.has(cleTicket(t)) });
-    const x = regler(verite, r, { carte, types, horizon: reste, tour, etat, base: m0 });
+    const x = regler(verite, r, { carte, types, horizon: reste, tour, etat, base: m0, moment });
     if (suivi) {      // points, postures, formations, marches gardées, suites (outils/horloge-suit.mjs)
       const b = tenir(verite, r, { ordres: duMorceau, carte, types, jusqu: x.jusqu, base: m0, tour, catalogue, etat });
       S.poses += b.poses; S.postures += b.postures; S.en_marche = b.en_marche; S.rangees += b.rangees; S.postees += b.postees || 0; S.attentes.push(...b.attentes);
@@ -55,7 +55,7 @@ export function tourParEvenements({ verite, carte, types, ordres = [], horizon =
         ordres.push(s.ordre); S.suites++;
       }
     }
-    for (const j of x.journal) journal.push({ ...j, minute: m0 + j.minute });
+    for (const j of x.journal) journal.push({ ...j, minute: m0 + j.minute, ...(Number.isFinite(j.fin_minute) ? { fin_minute: m0 + j.fin_minute } : {}) });
     // les face-à-face : deux ennemis au contact, sans ordre d'attaquer. Rien à résoudre, mais ce n'est pas le calme
     // (outils/accalmie.mjs s'en sert pour borner un tour long). Dits une fois par troupe et par quartier.
     for (const f of r.faces || []) if (f.minute <= x.jusqu && !(etat.faces ||= new Set()).has(f.pion + '|' + f.secteur)) { etat.faces.add(f.pion + '|' + f.secteur); faces.push({ ...f, minute: m0 + Math.max(0, f.minute) }); }

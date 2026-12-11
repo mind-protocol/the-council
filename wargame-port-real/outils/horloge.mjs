@@ -35,6 +35,7 @@ import { courrierDuTour, sortDeLOrdre } from './cavaliers.mjs';
 import { lirePlan as lirePlanChateau } from './lieux-chateau.mjs';
 import { tourPret as tourPretAFuir } from './alarme.mjs';
 import { familleDe as familleFormation } from '../page/formation.js';
+import { dansContour, dansPolygone } from '../page/geo.js';
 import { lecturesDe, lecturesParDefaut, lire as lireOrdre } from './lecture-ordres.mjs';
 import { ASSAUT, TIR, RETIENT_TIR, PERSONNE, COURRIER, DRAGON_BAS, familleDe, ficheDe, cibleDe, enEtat, classer, treveEnCours, lireMoment, secteurDuCombat, repriseDuCombat, plat, immediat, verbeParDefaut, declencheur, TRANQUILLE } from './horloge-rencontres.mjs';
 
@@ -47,7 +48,7 @@ const CAMPS = ['noirs', 'verts'];
 const estReorg = (o) => !!(o?.reorganisation || o?.verbe?.id === 'reorganiser');
 const NOBEIT = ['en déroute', 'rendu'];      // une troupe dans cet état n'exécute aucun ordre (outils/executer.mjs)
 // Ce qu'un dragon fait CONTRE un quartier ou une troupe (couvrir une colonne, chasser un autre dragon n'en sont pas).
-const DRAGON_FEU = new Set(['bruler-point', 'supprimer-defense', 'dechainer', 'intimider']);
+const DRAGON_FEU = new Set(['bruler-point', 'supprimer-defense', 'intimider']);
 const SANS_FEU = new Set(['couvrir', 'chasser-dragon']);      // ce qu'un dragon fait sans porter le feu nulle part
 // Ce qu'une clause dit du feu d'un dragon (texte sans accents) et de ce qu'on fait alors (repli, mise à couvert).
 const FEU_DIT = /brul|flamm|incendi|embras|(?<!sans )crach|\bfeu\b/;
@@ -189,8 +190,8 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
     minute = Math.max(0, Math.round(minute));
     // deux questions de même nature au même endroit et à la même minute n'en font qu'une : pas deux tickets sur les mêmes troupes
     const meme = tickets.find((t) => t.type === type && t.par === par && Math.abs(t.minute - minute) <= 1 && t.secteurs.some((s) => secteurs.includes(s))
-      && (type !== 'tir' || t.tireur === plus.tireur) && (!['dragon', 'reconnaissance-dragon'].includes(type) || t.dragon === plus.dragon) && (type !== 'bombarde' || t.engin === plus.engin)
-      && (type !== 'porte' || ['moyen', 'porte', 'porte_etat', 'portes_candidats', 'portes_etats', 'menace_locale', 'en_vue', 'ordre'].every((k) => JSON.stringify(t[k] ?? null) === JSON.stringify(plus[k] ?? null)))
+      && (type !== 'tir' || (t.tireur === plus.tireur && t.cible === plus.cible && JSON.stringify(t.ordre_condition ?? null) === JSON.stringify(plus.ordre_condition ?? null) && JSON.stringify(t.position_tireur ?? null) === JSON.stringify(plus.position_tireur ?? null))) && (!['dragon', 'reconnaissance-dragon'].includes(type) || t.dragon === plus.dragon) && (type !== 'bombarde' || t.engin === plus.engin)
+      && (type !== 'porte' || ['moyen', 'porte', 'porte_etat', 'portes_candidats', 'portes_etats', 'menace_locale', 'en_vue', 'ordre', 'position_au_ticket'].every((k) => JSON.stringify(t[k] ?? null) === JSON.stringify(plus[k] ?? null)))
       && (type !== 'decrochage' || t.pion === plus.pion) && (type !== 'interpretation' || t.pions[0] === pions[0]) && !!t.clause === !!plus.clause);
     if (meme) {
       for (const id of pions) if (!meme.pions.includes(id)) meme.pions.push(id);
@@ -356,7 +357,7 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
       if (!p || (ancien && ordreDe[id])) continue;
       if (!ancien && suivi.get(id)?.x !== x) continue;       // elle suit un autre ordre de ce tour
       const fam = familleDe(types, p.type), f = ficheDe(types, p);
-      const intention = { siege, verbe, libelle: o.verbe?.libelle || verbe, libre: !!o.verbe?.libre || verbe === 'autre', cible: cibleDe(o), dest, point: Number.isFinite(o.lieu?.x) && Number.isFinite(o.lieu?.y) ? [o.lieu.x, o.lieu.y] : null, ancien, du_tour, texte: plat([o.lieu?.texte, o.lieu?.repere?.nom, o.lieu?.secteur?.nom, o.verbe?.libelle].filter((t) => typeof t === 'string').join(' ')) };
+      const intention = { siege, verbe, libelle: o.verbe?.libelle || verbe, libre: !!o.verbe?.libre || verbe === 'autre', cible: cibleDe(o), dest, point: Number.isFinite(o.lieu?.x) && Number.isFinite(o.lieu?.y) ? [o.lieu.x, o.lieu.y] : null, quand: o.quand || '', condition: o.condition || '', ancien, du_tour, texte: plat([o.lieu?.texte, o.lieu?.repere?.nom, o.lieu?.secteur?.nom, o.verbe?.libelle].filter((t) => typeof t === 'string').join(' ')) };
       ordreDe[id] = intention;
       const avecCible = intention.cible && parId[intention.cible] ? [intention.cible] : [];
       const aPied = fam === 'troupes' || fam === 'defenses' || fam === 'engins';
@@ -429,6 +430,15 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
         }
       }
       if (fam === 'dragons') {
+        const cibleZoneExplicite = (o.cible?.genre === 'lieu' && o.cible?.sorte === 'secteur')
+          || /\bfrappe de zone\b/i.test([o.verbe?.libelle, o.but, o.condition].filter(Boolean).join(' '));
+        const actionAvecCible = verbe === 'bruler-point' || verbe === 'supprimer-defense';
+        const cibleAttendue = avecCible.length ? parId[avecCible[0]] : null;
+        const cibleEpuisee = cibleAttendue && ((cibleAttendue.effectif != null && cibleAttendue.effectif <= 0)
+          || (cibleAttendue.engins != null && cibleAttendue.engins <= 0) || cibleAttendue.etat === 'en déroute');
+        const cibleHorsObjectif = cibleAttendue && dest && cibleAttendue.secteur !== dest;
+        const cibleIndisponible = actionAvecCible && (!avecCible.length || !cibleAttendue || cibleAttendue.camp === p.camp || cibleEpuisee || cibleHorsObjectif);
+        const cibleAArbitrer = cibleIndisponible && (verbe === 'supprimer-defense' || !cibleZoneExplicite);
         const seulAvec = !intention.libre && verbe === 'chasser-dragon' ? compagnonsAbsents(o, p, dest || p.secteur) : null;
         if (!intention.libre && verbe === 'reconnaitre' && !dragonsTraces.has(id)) {
           const secteursVol = [...new Set([p.secteur, dest].filter(Boolean))];
@@ -436,21 +446,30 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
           ticket(m0, 'reconnaissance-dragon', 'arbitre', secteursVol, [id], `${p.nom} reçoit « ${intention.libelle} », mais aucun vol n'est tracé pour ce tour. ARRÊT : avant toute observation ou tout tir, choisis et trace ses points de route avec l'altitude de chaque tronçon : approche haute, passe basse brève sur la zone à reconnaître, puis retour haut vers son point de départ. Calcule et enregistre le vol par « node outils/vol.mjs calculer --camp ${p.camp} --dragon ${id} --points \"x,y ...\" --altitudes haut,bas,haut --ecrire », puis applique-le avec « node outils/vol.mjs appliquer --dragon ${id} ». Le calcul du vol accordera alors seulement les observations, les tirs à portée et leurs conséquences. Sans route enregistrée, n'accorde ni observation ni tir.`, { dragon: id, verbe: 'reconnaitre' });
           noter(m0, `${p.nom} attend la route de reconnaissance et ses altitudes`, id, p.secteur);
         }
+        else if (verbe === 'couvrir') {
+          const secteursCouverture = [...new Set([p.secteur, dest].filter(Boolean))];
+          ticket(m0, 'interpretation', 'arbitre', secteursCouverture, [id, ...avecCible], `${p.nom} reçoit « ${intention.libelle} »${loinDe(o)}. Même sans ennemi présent, arbitre cette couverture aérienne : décide si le dragon décolle, quelle zone il surveille et où et quand il revient. Ne lance aucun combat, tir, intimidation ou interception par défaut ; ne révèle que ce qui est effectivement visible. La couverture n'accorde pas automatiquement la maîtrise du ciel.`, { conditionnel: false, dragon: id, verbe: 'couvrir', couverture_aerienne: true });
+          noter(m0, `${p.nom} attend l'arbitrage de sa couverture aérienne`, id, dest || p.secteur);
+        }
         else if (intention.libre) ticket(m0, 'interpretation', 'arbitre', [dest || p.secteur], [id, ...avecCible], `${p.nom} : « ${intention.libelle} »`, { conditionnel: false });
         else if (seulAvec) noter(m0, `dragon : ${intention.libelle} — n'engage qu'avec ${seulAvec.join(', ')}, que son ordre ne mène pas là : pas de rencontre`, id, dest || p.secteur);
         else if (SANS_FEU.has(verbe) && !avecCible.length && !aRencontrer(p, dest || p.secteur, verbe)) noter(m0, `dragon : ${intention.libelle} — personne à rencontrer là : rien à calculer${loinDe(o)}`, id, dest || p.secteur);
-        // COUVRIR, là où il y a un ennemi : aucune règle ne chiffre ce geste, et rangé en simple note il était réglé d'un « poser »,
-        // sans dé. C'est une question à l'arbitre, avec la commande qui jette le dé si le dragon passe bas.
-        else if (verbe === 'couvrir') ticket(m0, 'interpretation', 'arbitre', [dest || p.secteur], [id, ...avecCible], `${p.nom} : ${intention.libelle}${loinDe(o)} — « couvrir » n'a PAS de règle propre : l'horloge ne le joue pas, et un simple « poser » ne fait taire personne. S'il passe BAS sur ce qui tire sur la colonne, c'est une passe d'intimidation, avec son dé et le tir des batteries : node outils/resoudre.mjs dragon --dragon ${id} --action intimider --secteur ${dest || p.secteur} . S'il reste haut, il ne fait rien de chiffré : dis-le aux deux camps tel quel.`, { conditionnel: false });
         else if (DRAGON_BAS.has(verbe) && attend) {
           // SON ORDRE ATTEND UN MOMENT que l'horloge ne sait pas lire (« quand le bélier frappe ») : elle ne le jouera pas. Rangé
           // parmi « ce que le moteur calcule seul », il était raconté aux deux camps et jamais résolu. C'est une question à
           // l'arbitre, avec la commande à lancer si le moment est venu.
-          const sdr = (avecCible.length && parId[avecCible[0]].secteur) || dest || p.secteur, act = { 'supprimer-defense': 'supprimer', 'bruler-point': 'bruler', dechainer: 'bruler', intimider: 'intimider' }[verbe];
-          ticket(m0, 'declenchement', 'arbitre', [sdr], [id, ...avecCible], `${p.nom} : ${intention.libelle} — son ordre ATTEND SON MOMENT (« ${String(o.quand || o.condition || '').replace(/\s+/g, ' ').slice(0, 90)} ») : l'horloge ne le jouera PAS seule. Est-ce le moment ce tour ? Si oui, c'est à toi de le lancer${act ? ` : node outils/resoudre.mjs dragon --dragon ${id} --action ${act}${avecCible[0] ? ' --cible ' + avecCible[0] : ''} --secteur ${sdr}` : ''} — AVANT ce qui en dépend (la porte, le combat). Si non, dis-le dans ton journal${loinDe(o)}`, { dragon: id, verbe });
+          const sdr = (avecCible.length && parId[avecCible[0]]?.secteur) || dest || p.secteur;
+          const verifierCible = cibleAArbitrer ? ` Si le moment est venu, vérifie la cible préférée (${cibleAttendue?.nom || 'aucune cible nommée'}) et l'objectif écrit : choisis une cible ennemie visible du même rôle si elle remplit le même but, sinon annule et fais rompre le dragon. Un nom exact ne prime pas sur le rôle ; une cible d'un autre rôle ne lui est pas substituable.` : '';
+          ticket(m0, 'declenchement', 'arbitre', [sdr], [id, ...avecCible], `${p.nom} : ${intention.libelle} — son ordre ATTEND SON MOMENT (« ${String(o.quand || o.condition || '').replace(/\s+/g, ' ').slice(0, 90)} ») : l'horloge ne le jouera PAS seule. Est-ce le moment ce tour ?${verifierCible} Si non, dis-le dans ton journal${loinDe(o)}`, { dragon: id, verbe });
+        }
+        else if (cibleAArbitrer) {
+          const point = intention.point?.map(Math.round).join(', '), secteur = dest || p.secteur;
+          const prefere = cibleAttendue ? `${cibleAttendue.nom} (${cibleAttendue.id})` : 'aucune cible désignée';
+          ticket(m0, 'cible-dragon', 'arbitre', [secteur], [id, ...avecCible], `${p.nom} reçoit « ${intention.libelle} » vers ${point ? `le point ${point}` : secteur}. Cible préférée : ${prefere}. But de l'ordre : « ${String(o.but || '').slice(0, 300)} ». Conditions : « ${String(o.condition || '').slice(0, 300)} ». ARRÊT avant l'action : interprète le but comme un effet tactique et la cible comme un rôle, pas comme un nom exact. Si le but est de faire taire les tireurs du rempart, des archers visibles au même objectif peuvent remplacer des arbalétriers absents ; désigne leur pion et consigne la substitution. Un but visant le train de vivres n'autorise pas à choisir une troupe à sa place. N'emploie qu'une cible ennemie effectivement visible, du rôle utile et dans la zone visée ; respecte les exclusions (amis, civils, mêlée, axe, zone interdite). Si aucune cible compatible n'est visible, annule l'action et fais rompre le dragon. L'absence de cible ne devient jamais un incendie de secteur : une frappe de zone doit être explicite.`, { dragon: id, verbe, ...(point ? { point: intention.point } : {}), cible_absente: !avecCible.length, ...(avecCible.length ? { cible_attendue: avecCible[0] } : {}) });
+          noter(m0, `${p.nom} attend la vérification de sa cible et de son objectif`, id, secteur);
         }
         else if (DRAGON_BAS.has(verbe)) {
-          ticket(m0, 'dragon', 'moteur', [dest || p.secteur], [id, ...avecCible], `${p.nom} : ${intention.libelle}${loinDe(o)}`, { dragon: id, verbe, ...(o.dragon_libre ? { dragon_libre: true } : {}), cible: avecCible[0] || null, vise: (avecCible.length && parId[avecCible[0]].secteur) || dest || p.secteur, attend: !!attend, ...(Number.isFinite(o.lieu?.x) && Number.isFinite(o.lieu?.y) ? { point: [o.lieu.x, o.lieu.y] } : {}) });
+          ticket(m0, 'dragon', 'moteur', [dest || p.secteur], [id, ...avecCible], `${p.nom} : ${intention.libelle}${loinDe(o)}`, { dragon: id, verbe, ...(o.dragon_libre ? { dragon_libre: true } : {}), cible: avecCible[0] || null, vise: (avecCible.length && parId[avecCible[0]]?.secteur) || dest || p.secteur, attend: !!attend, frappe_zone: verbe === 'bruler-point' && cibleZoneExplicite, ...(Number.isFinite(o.lieu?.x) && Number.isFinite(o.lieu?.y) ? { point: [o.lieu.x, o.lieu.y] } : {}) });
           if (DRAGON_FEU.has(verbe) && !attend) feux.push({ minute: m0, dragon: id, verbe, secteur: (avecCible.length && parId[avecCible[0]].secteur) || dest || p.secteur });
         }
         else noter(m0, `dragon : ${intention.libelle}${loinDe(o)}`, id, dest || p.secteur);
@@ -530,25 +549,28 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
     if (!c || typeof c !== 'object') continue;
     const s = secteurDuCombat(cle, c, verite, types);
     if (!s) { ticket(0, 'bizarre', 'arbitre', [], [], `combat « ${cle} » : quartier introuvable`); continue; }
-    // Au passage, l'assaillant peut être resté dans le quartier extérieur après un combat bloqué.
-    // Il ne rejoint pas le quartier défendu pour autant : on ne le reprend que si sa position est encore
-    // au débouché d'une porte qui relie ce quartier extérieur au secteur du combat.
-    const auDeboucheDuCombat = (p) => {
-      if (ou[p.id] === s) return true;
+    // Au passage, une ligne peut rester au débouché d'une porte depuis l'un ou l'autre côté ; elle ne
+    // participe à la reprise que si sa position est encore dans le secteur du combat ou près de ce passage.
+    const auPassageDuCombat = (p) => {
+      const secteurPion = ou[p.id] || p.secteur;
+      if (secteurPion === s) return true;
       if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) return false;
-      return (carte.portes || []).some((porte) => porte.dedans === s && porte.dehors === ou[p.id]
+      return (carte.portes || []).some((porte) => ((porte.dedans === s && porte.dehors === secteurPion) || (porte.dehors === s && porte.dedans === secteurPion))
         && Number.isFinite(porte.x) && Number.isFinite(porte.y) && Math.hypot(p.x - porte.x, p.y - porte.y) <= 100);
     };
     const candidats = c.attaquants
       ? c.attaquants.map((id) => parId[id]).filter(Boolean)
       : presents(s).filter((p) => p.camp === c.attaquant);
-    const att = candidats.filter((p) => p.camp === c.attaquant && enEtat(types, p) && auDeboucheDuCombat(p));
+    const att = candidats.filter((p) => p.camp === c.attaquant && enEtat(types, p) && auPassageDuCombat(p));
+    const defenseursCandidats = c.defenseurs
+      ? c.defenseurs.map((id) => parId[id]).filter((p) => p && enEtat(types, p))
+      : presents(s, c.attaquant).filter((p) => p.camp !== 'peuple' && enEtat(types, p));
+    const def = defenseursCandidats.filter(auPassageDuCombat).map((p) => p.id);
+    if (!def.length) { noter(0, `combat « ${cle} » : contact rompu, aucun défenseur n'est encore au passage`, null, s); continue; }
     // l'ordre qui commande la troupe : celui de ce tour, ou celui d'un tour passé qu'elle poursuit (à elle ou à sa bataille)
     const r = repriseDuCombat({ c, tour, attaquantsSurPlace: att, ordreDe: (id) => (ordreDe[id] && !ordreDe[id].ancien ? ordreDe[id] : null), ordreSuivi: (id) => ordreDe[id] || null });
     if (r.verdict === 'a-juger') { ticket(0, 'interpretation', 'arbitre', [s], r.pions, `combat « ${cle} » : ${r.raison}`); continue; }
     if (r.verdict !== 'combat') { noter(0, `combat « ${cle} » : ${r.raison}`, null, s); continue; }
-    const def = c.defenseurs ? c.defenseurs.filter((id) => parId[id] && enEtat(types, parId[id])) : presents(s, c.attaquant).filter((p) => p.camp !== 'peuple' && enEtat(types, p)).map((p) => p.id);
-    if (!def.length) { noter(0, `combat « ${cle} » : plus de défenseur`, null, s); continue; }
     ticket(0, 'combat', 'moteur', [s], [...r.attaquants, ...def], `combat en cours à « ${cle} » : ${r.raison}`, { attaquants: r.attaquants, defenseurs: def, cle, reprise: true });
   }
 
@@ -589,6 +611,7 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
   const RESTE_POSE = new Set(['se-poser', 'se-reposer', 'rester', 'tenir', 'garder']);
   const centreDe = (s) => carte.secteurs?.find((x) => x.id === s)?.centre || null;
   const pointDe = (x) => (Number.isFinite(x.x) && Number.isFinite(x.y) ? [x.x, x.y] : centreDe(x.secteur));
+  const piedDePorte = (nom) => { const p = (carte.portes || []).find((x) => x.nom === nom || x.id === nom); return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? { x: p.x, y: p.y } : null; };
   // posé : pas « vol » dans sa posture (même lecture que outils/vues.mjs), et pas d'ordre neuf qui le fait partir ce tour
   const sEnvole = (d) => { const I = ordreDe[d.id]; if (!I || I.ancien) return false; if (I.dest && I.dest !== d.secteur) return true; return !I.libre && !RESTE_POSE.has(I.verbe); };
   const cleApproche = (id, d) => ({ par: 'arbitre', type: 'approche-dragon', pions: [id], secteurs: [d.secteur], verbe: `approche:${d.id}` });
@@ -668,7 +691,7 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
   // peuvent être à 400 m. Tout tir que l'horloge ouvre d'elle-même passe par ici ; la marge est celle du tir lui-même (une
   // troupe tient un lieu, pas un point). Dans une enceinte close, les troupes à postes se mesurent de poste à poste
   // (outils/horloge-resout.mjs) : on ne les juge pas ici.
-  const MARGE_PORTEE_M = 40;
+  const AVANCEE_TIR_MAX_M = 30;
   let F_VUE_TIR = 1; try { F_VUE_TIR = effetsDe(tempsA(verite)).vue || 1; } catch { F_VUE_TIR = 1; }
   const NUIT_DU_TIR = !!moment && moment.heure > 14;      // outils/auto.mjs, HEURES_DE_JOUR
   const VUE_DU_MOMENT_M = (secteur) => (NUIT_DU_TIR && !((verite.secteurs?.[secteur]?.feu || 0) >= 1) ? 150 : 500) * F_VUE_TIR;
@@ -677,12 +700,30 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
     if (!portee || !C || (T.postes || []).length || (C.postes || []).length) return null;
     const A = ouEst(T), B = ouEst(C); if (!A || !B) return null;
     const d = Math.hypot(A[0] - B[0], A[1] - B[1]);
-    if (d > portee + MARGE_PORTEE_M) return { d: Math.round(d), portee, dit: `hors de portée : ${Math.round(d)} m pour une portée de ${portee} m` };
     // ET LA VUE DU MOMENT (outils/vues.mjs, mêmes chiffres) : la nuit on ne voit à découvert qu'à 150 m, sauf un quartier
     // qui brûle ; la pluie et le brouillard raccourcissent. On ne tire pas sur ce qu'on ne voit pas.
     // les lumières (outils/vue-du-moment.mjs) : de nuit, une troupe qui travaille ou se bat se voit à 300 m
     const vue = vueSur(C, { verite, tour, nuit: NUIT_DU_TIR, facteur: F_VUE_TIR, secteur: ou[C.id] || C.secteur }).m;
-    return d > vue ? { d: Math.round(d), portee, vue, dit: `hors de vue : ${Math.round(d)} m, et l'on ne voit qu'à ${vue} m à cette heure` } : null;
+    if (d > vue) return { d: Math.round(d), portee, vue, dit: `hors de vue : ${Math.round(d)} m, et l'on ne voit qu'à ${vue} m à cette heure` };
+    return d > portee ? { d: Math.round(d), portee, vue, dit: `hors de portée : ${Math.round(d)} m pour une portée de ${portee} m` } : null;
+  };
+  // Quand une troupe à pied a explicitement reçu l'ordre de tirer sur une cible presque à portée,
+  // elle avance juste assez pour entrer dans sa portée réelle. Le déplacement reste dans son secteur.
+  const avanceeCourteAuTir = (T, C, secteurT, secteurC, minute = null, appliquer = false) => {
+    const portee = T && ficheDe(types, T).tir?.portee_m || 0;
+    if (!portee || !['troupes', 'defenses'].includes(familleDe(types, T.type)) || !C || (T.postes || []).length || (C.postes || []).length
+      || dansLesMurs(secteurT) !== dansLesMurs(secteurC)) return null;
+    const A = dejaFait[T.id]?.point || pointDe(T), B = ouEst(C);
+    if (!A || !B) return null;
+    const d = Math.hypot(B[0] - A[0], B[1] - A[1]);
+    if (d <= portee || d > portee + AVANCEE_TIR_MAX_M) return null;
+    const avance = d - portee + 1, ratio = avance / d;
+    const point = [A[0] + (B[0] - A[0]) * ratio, A[1] + (B[1] - A[1]) * ratio];
+    const contour = carte.secteurs?.find((s) => s.id === secteurT)?.contour;
+    if (contour?.length && !dansContour(point[0], point[1], contour)) return null;
+    const resultat = { de: { x: A[0], y: A[1] }, vers: { x: point[0], y: point[1] }, distance_m: Math.round(avance) };
+    if (appliquer) dejaFait[T.id] = { point, minute };
+    return resultat;
   };
   const distSegment = (P, A, B) => { const dx = B[0] - A[0], dy = B[1] - A[1], l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((P[0] - A[0]) * dx + (P[1] - A[1]) * dy) / l2)) : 0; return Math.hypot(P[0] - A[0] - t * dx, P[1] - A[1] - t * dy); };
   const surLeChemin = (k, e, p, liste) => {
@@ -724,7 +765,7 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
       if (porte) {
         arretes.add(e.pion);
         // des sapeurs envoyés saper : c'est cette porte qu'ils sapent, comme s'ils étaient arrivés à son pied (le moteur compte les heures de sape)
-        if (I.verbe === 'saper' && p.type === 'sapeurs' && !I.libre) ticket(e.minute - 15, 'porte', 'moteur', [e.de, e.secteur], [e.pion], `${p.nom} : ${I.libelle} — ${porte}, fermée`, { porte, moyen: 'sape' });
+        if (I.verbe === 'saper' && p.type === 'sapeurs' && !I.libre) ticket(e.minute - 15, 'porte', 'moteur', [e.de, e.secteur], [e.pion], `${p.nom} : ${I.libelle} — ${porte}, fermée`, { porte, moyen: 'sape', position_au_ticket: piedDePorte(porte) });
         // une troupe qui ne va que tenir, surveiller ou patrouiller au-delà : elle s'arrête devant la porte, sans rien demander à personne
         else if (TRANQUILLE.has(I.verbe) && !I.libre) noter(e.minute - 15, `arrêtée devant ${porte}, fermée : ${I.libelle} (elle reste de ce côté)`, e.pion, e.de);
         else {
@@ -733,7 +774,7 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
           let pan = null;
           if (I.verbe === 'assaillir-rempart' && !I.libre && I.point && (p.equipements || []).includes('échelles')) { try { const q = piedDuMur(I.point[0], I.point[1]); if (q && q.ecart <= 150) pan = q; } catch { pan = null; } }
           if (pan) ticket(Math.max(0, e.minute - 15), 'escalade', 'arbitre', [e.de, e.secteur], [e.pion], `${p.nom} : ${I.libelle} à (${pan.mur[0]}, ${pan.mur[1]}), un pan de mur hors des portes — elle n'a PAS à passer ${porte} : elle longe le mur par l'extérieur. Joue : node outils/resoudre.mjs escalade --pion ${e.pion} --x ${pan.mur[0]} --y ${pan.mur[1]} (la commande compte la marche, les échelles, et dit si le pan est tenu)`, { pan: pan.mur });
-          else ticket(e.minute - 15, 'porte', I.verbe === 'assaillir-porte' ? 'moteur' : 'arbitre', [e.de, e.secteur], [e.pion], `${p.nom} devant ${porte}, fermée`, { porte, porte_etat: etatPorte(porte), menace_locale: menaceLocalePorte(porte, p.camp), ordre: ordrePorte(I) });
+          else ticket(e.minute - 15, 'porte', I.verbe === 'assaillir-porte' ? 'moteur' : 'arbitre', [e.de, e.secteur], [e.pion], `${p.nom} devant ${porte}, fermée`, { porte, porte_etat: etatPorte(porte), menace_locale: menaceLocalePorte(porte, p.camp), ordre: ordrePorte(I), position_au_ticket: piedDePorte(porte) });
         }
         continue;
       }
@@ -799,7 +840,7 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
     const sape = I.verbe === 'saper' && p.type === 'sapeurs';
     if (I.verbe === 'assaillir-porte' || sape) {
       const fermee = Object.entries(verite.portes || {}).find(([, x]) => [x.dedans, x.dehors].includes(ici) && x.points > 0 && (x.etat === 'fermee' || x.muree));
-      if (fermee) { arretes.add(e.pion); ticket(e.minute, 'porte', 'moteur', [ici], [e.pion], `${p.nom} : ${I.libelle} — ${fermee[0]}, fermée`, { porte: fermee[0], ...(sape ? { moyen: 'sape' } : {}) }); continue; }
+      if (fermee) { arretes.add(e.pion); ticket(e.minute, 'porte', 'moteur', [ici], [e.pion], `${p.nom} : ${I.libelle} — ${fermee[0]}, fermée`, { porte: fermee[0], ...(sape ? { moyen: 'sape' } : {}), position_au_ticket: dejaFait[e.pion]?.point ? { x: dejaFait[e.pion].point[0], y: dejaFait[e.pion].point[1] } : Number.isFinite(p.x) && Number.isFinite(p.y) ? { x: p.x, y: p.y } : null }); continue; }
     }
     // le trébuchet bombarde d'où il est : le quartier (ou la batterie) que son ordre désigne (livret, chapitre 8)
     if (I.verbe === 'bombarder' && p.type === 'trebuchet') {
@@ -825,23 +866,34 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
     // dans un quartier voisin. À travers le mur de la ville, seule une troupe postée sur le rempart se voit (ou toutes,
     // si c'est le tireur qui est sur le rempart).
     let tirRetenu = null; const r0cible = r.verdict === 'tir' ? r.cibles[0] : null;
-    if (r.verdict === 'tir') { const h = horsPortee(p, parId[r.cibles[0]]);
+    let avanceeTir = null;
+    if (r.verdict === 'tir') {
+      const cibleTir = parId[r.cibles[0]];
+      let h = horsPortee(p, cibleTir);
+      if (h?.dit?.startsWith('hors de portée') && I.cible === r.cibles[0]) {
+        avanceeTir = avanceeCourteAuTir(p, cibleTir, ici, ou[cibleTir.id], e.minute, true);
+        if (avanceeTir) { noter(e.minute, `avance de ${avanceeTir.distance_m} m vers ${cibleTir.nom} pour entrer à portée`, e.pion, ici); h = horsPortee(p, cibleTir); }
+      }
       if (h && I.cible === r.cibles[0]) { noter(e.minute, `ordre de tir non joué sur ${parId[r.cibles[0]].nom} — ${h.dit}`, e.pion, ici); r = { verdict: 'rien', raison: `cible désignée, ${h.dit}` }; }
       else if (h) { r = { verdict: 'rien', raison: 'aucune cible' }; tirRetenu = { h, nom: parId[r0cible]?.nom }; } }
     if (r.verdict === 'rien' && r.raison === 'aucune cible' && (I.verbe === 'tirer-colonne' || I.verbe === 'tirer-vue') && !I.libre) {
       const portee = ficheDe(types, p).tir?.portee_m || 0, A = dejaFait[e.pion]?.point || pointDe(p);
-      let mieux = null, proche = null; const MARGE_TIR_M = 40;
+      let mieux = null, proche = null;
       if (portee > 0 && A) for (const q of verite.pions) {
         if (!q.camp || q.camp === p.camp || q.camp === 'peuple' || q.a_bord_de || !enEtat(types, q) || familleDe(types, q.type) === 'dragons') continue;
         const s = ou[q.id]; if (!s || !voisinDe(ici, s)) continue;
         const X = ouEst(q); if (!X) continue;
         const d = Math.hypot(X[0] - A[0], X[1] - A[1]); if (!proche || d < proche.d) proche = { q, d };
-        if (d > portee + MARGE_TIR_M || horsPortee(p, q)) continue;      // la même marge que le tir lui-même (outils/horloge-resout.mjs) : une troupe tient un lieu, pas un point
+        if (d > portee + AVANCEE_TIR_MAX_M) continue;
+        const hors = horsPortee(p, q);
+        if (hors && !(hors.dit.startsWith('hors de portée') && avanceeCourteAuTir(p, q, ici, s))) continue;
         if (dansLesMurs(ici) !== dansLesMurs(s) && !surRempart(q, { types, R: REMPARTS }) && !surRempart(p, { types, R: REMPARTS })) continue;
         if (!mieux || d < mieux.d) mieux = { q, d };
       }
       if (mieux) {
-        noter(e.minute, `ordre de tir sans cible désignée : elle prend la troupe ennemie la plus proche à portée (${mieux.q.nom}, ${Math.round(mieux.d)} m)`, e.pion, ici);
+        avanceeTir = avanceeCourteAuTir(p, mieux.q, ici, ou[mieux.q.id], e.minute, true);
+        if (avanceeTir) noter(e.minute, `avance de ${avanceeTir.distance_m} m vers ${mieux.q.nom} pour entrer à portée`, e.pion, ici);
+        noter(e.minute, `ordre de tir sans cible désignée : elle prend la troupe ennemie la plus proche${avanceeTir ? ` après l'avance de ${avanceeTir.distance_m} m` : ''} (${mieux.q.nom}, ${Math.round(mieux.d)} m au départ)`, e.pion, ici);
         r = treve.etat === 'oui' ? { verdict: 'a-juger', raison: `tirer romprait la trêve (${treve.raison})`, cibles: [mieux.q.id] } : { verdict: 'tir', raison: 'ordre de tir, cible à portée dans le quartier voisin', cibles: [mieux.q.id] };
       } else if (e.dernier !== false) noter(e.minute, proche ? `ordre de tir non joué : personne à portée ni en vue (la troupe ennemie la plus proche est à ${Math.round(proche.d)} m ; portée ${portee} m, vue ${Math.round(VUE_DU_MOMENT_M(ou[proche.q.id]))} m)` : 'ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin', e.pion, ici);
     }
@@ -878,7 +930,7 @@ export function avancer({ verite, carte, types, ordres = [], horizon = 60, momen
     }
     if (arrive && e.note && ['combat', 'a-juger', 'face-a-face'].includes(r.verdict)) e.note.contact = true;
     if (r.verdict === 'combat') { arretes.add(e.pion); ticket(e.minute, 'combat', 'moteur', [ici], [e.pion, ...r.cibles], `${p.nom} : ${I.libelle} — ${r.raison}${escalade ? ' — par les échelles, le rempart est tenu' : ''}`, { attaquants: [e.pion], defenseurs: r.cibles, verbe: escalade ? 'assaillir-rempart' : I.verbe }); }
-    else if (r.verdict === 'tir') ticket(e.minute, 'tir', 'moteur', [ici, ...new Set(r.cibles.map((id) => ou[id]).filter((s) => s && s !== ici))], [e.pion, ...r.cibles], `${p.nom} : ${I.libelle}`, { tireur: e.pion, cible: r.cibles[0] });
+    else if (r.verdict === 'tir') ticket(e.minute, 'tir', 'moteur', [ici, ...new Set(r.cibles.map((id) => ou[id]).filter((s) => s && s !== ici))], [e.pion, ...r.cibles], `${p.nom} : ${I.libelle}`, { tireur: e.pion, cible: r.cibles[0], ordre_condition: { quand: I.quand, condition: I.condition }, ...(avanceeTir ? { position_tireur: avanceeTir } : {}) });
     else if (r.verdict === 'tir-d-occasion') occasions.push({ minute: e.minute, pion: e.pion, secteur: ici, cibles: r.cibles, libelle: I.libelle, ancien: !!I.ancien });
     // en couverture d'un assaut de sa bataille, sans ennemi dans son propre quartier : elle garde sa volée pour le combat des siens à côté
     else if (r.verdict === 'rien' && r.raison === 'aucune cible' && I.rang === 'couverture' && e.dernier) occasions.push({ minute: e.minute, pion: e.pion, secteur: ici, cibles: [], libelle: I.libelle, ancien: !!I.ancien, sans_question: true });

@@ -73,9 +73,53 @@ officier sensé, sur place, ferait de cet ordre. Concrètement :
   voir (règle 2), il ne sauve pas un camp d'un mauvais plan, il ne devine pas l'ennemi caché. Une troupe peut très
   bien marcher dans une embuscade : c'est le jeu. Ce qu'elle ne fait pas, c'est une sottise que n'importe quel
   sergent aurait évitée en ouvrant les yeux.
+- **Un arrêt au contact n'est pas une décision de la troupe.** Quand l'horloge écrit dans `faces` qu'une unité qui
+  progressait s'arrête devant l'ennemi « sans ordre d'attaquer », elle signale la limite de son calcul, pas une
+  interdiction de poursuivre la mission. Tu arbitres aussitôt la conduite réaliste d'après le but, le terrain, ce que
+  l'unité voit, ses moyens et ses contraintes explicites : si l'ennemi barre l'unique accès et qu'aucune limite ne
+  l'interdit, elle tente de dégager le passage et tu règles le combat ; si un détour praticable sert le même but, elle
+  le prend ; si elle doit attendre une jonction réellement ordonnée, elle établit la liaison et se met en sûreté. Elle
+  ne reste pas simplement plantée devant l'ennemi parce que le verbe était `se-porter` ou `tenir`.
+- **Une limite écrite s'applique ; un verbe incomplet ne fabrique pas une limite.** « Ne pas attaquer avant le signal »,
+  « tenir cette position », « aucun assaut isolé » ou la protection explicite d'une troupe interdisent les conduites
+  incompatibles. En revanche, l'absence du verbe `attaquer` ne signifie pas à elle seule « ne pas combattre » lorsque
+  le contact empêche d'accomplir la mission. Ne transforme pas non plus une consigne générale de prudence en attente
+  indéfinie : choisis une action utile compatible et explique l'obstacle réel.
 - **Dis-le quand tu t'écartes de la lettre** : une ligne dans le compte rendu du camp concerné (« la colonne a
   contourné l'incendie par la rue des Sœurs au lieu de le traverser ») et une au journal. Le joueur doit pouvoir
   comprendre pourquoi sa troupe n'a pas fait exactement ce qu'il avait écrit.
+
+### Le nom de la cible n'est pas toujours le but
+
+Avant d'arrêter une action parce qu'une cible nommée manque, distingue quatre choses : **l'effet recherché** (faire taire un tir,
+rompre une réserve, détruire une batterie), **le rôle de la cible** (tireurs, engins, ravitaillement), **la cible préférée**
+(arbalétriers du rempart) et les **exclusions explicites** (amis, civils, mêlée, axe interdit). Le but donne la mission ; le nom
+désigne souvent le meilleur exemple connu de la cible, pas une identité qu'il faudrait retrouver à tout prix.
+
+Le verbe technique et la prose peuvent aussi se contredire. Si le but dit explicitement « passe de feu » mais le verbe sélectionné
+dit « supprimer une défense », ne fais pas semblant que ces deux actions sont équivalentes : le feu blesse et peut incendier, la
+suppression neutralise sans flamme. Quand le but et les limites expriment clairement l'effet voulu et en acceptent le prix, prends
+le verbe qui le réalise et note la correction. Si l'action la plus directe ajoute un risque matériellement nouveau que l'ordre
+n'accepte pas, choisis la conduite utile la plus proche qui respecte ses limites ; ne transforme pas ce désaccord en unité immobile.
+Demande un arbitrage uniquement si aucune conduite compatible ne permet d'avancer sans trancher une bifurcation stratégique réelle.
+
+- Si l'unité nommée a disparu ou n'est plus reconnaissable, mais qu'une unité ennemie visible du même rôle remplit le même but
+  au même objectif, emploie-la et note la substitution. Exemple : pour faire taire le tir du rempart, les archers visibles peuvent
+  remplacer les arbalétriers absents. Ne laisse pas une passe utile échouer sur le seul nom de l'arme.
+- Ne substitue jamais un rôle différent : un train de vivres absent ne devient pas une troupe à brûler ; une batterie visée ne
+  devient pas n'importe quel défenseur. Si aucune cible du rôle utile n'est visible à l'objectif, l'action échoue ou le dragon rompt.
+- Lis aussi les conditions par leur raison : « après identification visuelle des arbalétriers » veut dire attendre de voir les
+  tireurs qui menacent l'objectif ; des archers au même rempart peuvent satisfaire ce signal. « Ne substituez pas une autre
+  attaque » interdit de changer de mission, pas de frapper un équivalent du même rôle. Ne traite une identité comme obligatoire
+  que si l'ordre dit **cette unité seule**, ou si sa personne, son matériel ou sa fonction exacte est l'enjeu.
+- Les interdictions explicites restent des limites : ne frappe pas les amis, les civils, une mêlée ou un axe refusé. Une condition
+  « après identification visuelle » autorise l'action dès qu'une cible compatible est reconnue ; elle n'exige pas que le pion porte
+  exactement le nom de la cible préférée.
+- N'invente ni cible cachée ni effet. Une frappe de zone exige un ordre de zone explicite ; l'absence d'une cible ne met jamais
+  le quartier en feu par défaut.
+
+Dans le journal et le compte rendu, écris la cible effectivement frappée et pourquoi elle sert le même objectif. Si la substitution
+change le risque ou l'effet stratégique, arrête-toi et demande l'arbitrage au lieu de décider en silence.
 
 Cette règle n'autorise pas à relancer un dé (règle 1) ni à réécrire un ordre clair et faisable parce que tu en
 aurais donné un autre : un ordre risqué, coûteux ou maladroit s'exécute, seul l'ordre devenu insensé se plie.
@@ -262,6 +306,10 @@ La liste complète des options est en tête de `outils/resoudre.mjs`. Ce qu'il f
 - **Il écrit la vérité lui-même** : pertes, moral, fatigue, états, flèches, endurance et blessures des dragons,
   points des portes, crans des passages, feu et colère des secteurs, alarme au château. Ne refais pas ces
   écritures à la main. `--essai` calcule sans rien écrire et **sans jeter de dé** : chaque dé y vaut sa valeur du milieu. Il sert à lire les modificateurs et ce que la commande écrirait. Son résultat ne se joue pas et ne se reporte jamais à la main : relance la commande sans `--essai`, c'est elle qui jette, écrit et laisse la ligne au journal.
+- En combat par manches, la fatigue est suivie **par combattant** : quatre manches d'un quart d'heure font une heure,
+  même au passage d'un tour au suivant. Le repos effectif (ni combat ni marche, hors de la présence ennemie, ou repos
+  ordonné) efface ses quarts d'heure incomplets ; ne les efface pas au seul changement de tour et ne compte pas deux
+  fois la fatigue déjà portée par le pion.
 - **Il te dit la suite** sous « À FAIRE ENSUITE » : les tests de moral dus (avec la commande toute prête), la
   poursuite possible, les pions à replacer avec `poser`. Fais-les dans l'ordre. Les scorpions, eux, tirent tout
   seuls avant l'action du dragon : tu n'as plus à les lancer.
@@ -340,7 +388,9 @@ La liste complète des options est en tête de `outils/resoudre.mjs`. Ce qu'il f
     (trois au plus). L'horloge compte les sorties qu'elle règle ; une sortie que tu as jugée à la main s'ajoute par
     `--sorties N`. Pour qu'un engin ou un train compte, son pion doit porter l'état « détruite », « pris » ou « brûlé ».
     Portes et quartiers partagent un plafond de 10 points : le score compte d'abord les portes (2 pour les deux premières, puis 1), puis les quartiers (+1 chacun) jusqu'au plafond.
+    Un dragon vert pris vivant ou abattu rapporte sa taille ; un dragon noir abattu coûte −2 × sa taille. Le moteur lit ces états sur les pions : n'ajoute pas ces points à la main.
     Le score ajoute aussi +1 par cour ou bâtiment intérieur tenu par au moins 100 Noirs en ordre sans présence verte (trois lieux au plus), et la pression de l'ost : −1 par aube dans les 24 h avant son arrivée, puis −2 par aube après, sans pied solide de 150 Noirs en ordre dans le Donjon (plafond −8). N'ajoute ni ne retire ces points à la main : `score` les calcule.
+    Il lit aussi la domination maritime à la fin : baie, embouchure et Néra en amont donnent chacune +1 aux Noirs si leur force navale y atteint le double des Verts, ou −1 si les Verts atteignent le double des Noirs (maximum ±3). Force = coques opérationnelles de combat × qualité ; cogues, chalands, boutres et brûlots ne comptent pas. Les positions et pertes des pions alimentent le calcul : ne retouche jamais ce score à la main.
   - **l'ost du roi** : la nouvelle que donne `fin-de-tour` se précise à mesure que l'ost approche — rumeur à deux
     jours près de loin, demi-journée ensuite, puis « ses coureurs sont en vue » le jour du premier jet ou « on voit ses
     feux » la veille au soir. Ces signes donnent une arrivée attendue, jamais une heure certaine : l'avant-garde peut
@@ -349,7 +399,7 @@ La liste complète des options est en tête de `outils/resoudre.mjs`. Ce qu'il f
 - **`fin-de-tour`** se lance une fois, quand tout est résolu. **Il compte les heures du tour** (lues dans partie.json, ou `--heures N`) : repos, blessés rentrés, repos des dragons posés et feu sont comptés pour chaque heure, sans rien à ajouter de ta part. Il fait : feu (un jet toutes les deux heures), crans gardés (sauf `--terrain-lache`), repos,
   préparatifs de fuite, corbeau et Vhagar, vent. Puis `node outils/vues.mjs`.
 - **Ce qui reste à ta main** dans la vérité : les positions après un mouvement sans combat (`poser`), `tenu_par`
-  d'un secteur, le sort d'un prisonnier (`statut` contenant « pris »), celui d'un dragon vert pris vivant (même `statut` sur son pion : il rapporte sa taille au score), un dragon qui a agi à la vue de l'ennemi **sans passer par le moteur** (un survol bas, une feinte, un piqué que tu racontes sans lancer `dragon`, `duel` ni `scorpions`) : pose alors une retouche de vision pour le camp d'en face, sinon il l'oublie — les actions passées par le moteur se notent seules, `tirages.vhagar.corbeau_parti_au_tour`.
+  d'un secteur, le sort d'un prisonnier (`statut` contenant « pris »), celui d'un dragon vert pris vivant (même `statut` sur son pion : il rapporte sa taille au score ; un dragon abattu par le moteur rapporte aussi sa taille automatiquement), un dragon qui a agi à la vue de l'ennemi **sans passer par le moteur** (un survol bas, une feinte, un piqué que tu racontes sans lancer `dragon`, `duel` ni `scorpions`) : pose alors une retouche de vision pour le camp d'en face, sinon il l'oublie — les actions passées par le moteur se notent seules, `tirages.vhagar.corbeau_parti_au_tour`.
 - Si un outil répond `REFUSÉ`, il dit pourquoi : corrige l'appel, ne contourne pas.
 
 ## Déroulé d'un tour
@@ -364,6 +414,8 @@ La liste complète des options est en tête de `outils/resoudre.mjs`. Ce qu'il f
    sinon se garder et envoyer voir. Fais-le pour CHAQUE troupe des deux camps à chaque tour, avec le jet d'audace
    (`node outils/de.mjs`), et écris dans le compte rendu « de sa propre initiative ». Une partie où les troupes
    attendent un ordre pour faire l'évident est une partie lente et fausse : un capitaine qui voit la porte tomber entre.
+   Un arrêt au contact inscrit dans `faces` appelle cette décision pendant le tour en cours : ne le reporte pas au prochain
+   tour et ne demande pas un nouvel ordre si le but et les limites permettent déjà de choisir une conduite réaliste.
    **En assaut, un pion sans ordre nouveau suit son plan** : la feuille de phase `plan` de son siège
    (`ordres/tour-NN-<siège>.json` dont `phase` vaut `plan`), avec son moment ou son signal de départ et sa
    consigne d'échec (le champ condition). Les signaux convenus sont dans `signaux` de cette même feuille.
@@ -703,12 +755,18 @@ n'en invente pas d'autres et ne résous pas de mémoire.
 
 **Tout se compte en heures, dans toutes les phases** (livret, chapitre 2). Un tour d'approche dure douze heures : ce que le
 livret compte « par tour » s'y joue douze fois, une par heure, et non une seule.
-- **Le quai** : un pion par quai et par heure. Douze heures vident donc douze pions à un quai ; ne fais pas attendre un
-  débarquement d'un tour sur l'autre.
+- **Le quai** : deux pions par quai et par heure. Douze heures peuvent donc en débarquer vingt-quatre au même quai ;
+  ne fais pas attendre un débarquement d'un tour sur l'autre.
 - **Le navire porteur** : un ordre moteur « débarquer » au quai entraîne automatiquement le navire vers ce quai, selon
   sa vitesse et les routes d'eau ; la cargaison suit et le débarquement reprend au tour suivant si le trajet n'est pas
-  fini. Ne navigue pas une seconde fois le navire à la main. Si une flotte ennemie barre l'itinéraire, règle d'abord la
-  rencontre navale et ne pose pas les troupes tant que le quai n'est pas atteint.
+  fini. **Priorité au test d'accostage du moteur** : si `horloge-suit.mjs`, fonction `tenir`, considère le navire arrivé
+  (distance d'au plus 90 m du quai), traite-le comme accosté puis applique la cadence de deux pions par heure. Le calme
+  plat ou l'absence de propulsion ne peut pas annuler cette arrivée déjà établie ; n'invente pas une nouvelle route ni
+  une attente. Une dérogation n'est recevable que si un obstacle matériel concret a été observé et noté (par exemple
+  un quai détruit ou physiquement inaccessible) : nomme-le dans le calcul et explique en quoi il empêche l'accostage.
+  La limite de 90 m est une abstraction d'accostage, pas un droit de franchir un obstacle. Ne navigue pas une seconde
+  fois le navire à la main. Si une flotte ennemie barre l'itinéraire, règle d'abord la rencontre navale et ne pose pas
+  les troupes tant que le quai n'est pas atteint.
 - **La porte** : une frappe par heure. `porte --porte <porte> --moyen belier --pion <id> --heures 12` joue les frappes à
   la suite, s'arrête quand la porte tombe et te dit à quelle heure ; raconte la suite du tour porte ouverte.
 - **Le ciel** : la nuit commence après la quatorzième heure du jour. Un tour qui passe le soir se résout heure par

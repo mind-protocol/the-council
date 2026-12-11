@@ -310,6 +310,8 @@ h3.titre-joueur { font-family: Georgia, serif; margin: 12px 0 0; font-size: 15px
 #messages li { padding: 7px 9px; border-radius: 6px; background: color-mix(in srgb, #fffdf6 var(--part-jour, 100%), var(--nuit-fond, #1c1917)); border: 1px solid var(--filet); font-size: 13px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 96%; align-self: flex-start; }
 #messages li.de-moi { background: var(--plein); color: #f4efe2; border-color: var(--encre); align-self: flex-end; }
 #messages li.de-table { background: var(--fond-alerte); border-color: #e2cf96; }
+#messages li.signalement-technique { color: #8f1018; background: color-mix(in srgb, #fff0ef var(--part-jour, 100%), #32191a); border-color: #c62828; border-left: 5px solid #c62828; max-width: 100%; font-weight: 600; }
+#messages li.signalement-technique .qui { color: #a3131b; opacity: 1; font-weight: 800; }
 #messages li .qui { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; opacity: .7; margin-bottom: 2px; }
 #messages li .qui-identite { display: flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; }
 #messages li .qui-identite img { width: 25px; height: 29px; object-fit: contain; flex: 0 0 auto; }
@@ -714,7 +716,7 @@ path.geste.g-mesure { stroke-dasharray: 2 6; stroke-width: 3; }
 .montre-ici circle { fill: none; stroke: #6b2fa0; stroke-width: 4; animation: geste-arrive .5s ease-out both; pointer-events: none; }
 
 /* ---- les paroles sur la carte ---- */
-#paroles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 4; }
+#paroles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 8; }
 #paroles .liens { position: absolute; inset: 0; width: 100%; height: 100%; }
 #paroles .liens line { stroke: #6b2fa0; stroke-width: 1.5; stroke-dasharray: 3 3; }
 #paroles .liens circle { fill: #6b2fa0; stroke: #fff; stroke-width: 1.5; }
@@ -790,6 +792,12 @@ path.geste.g-mesure { stroke-dasharray: 2 6; stroke-width: 3; }
 /* le commentateur, à la tribune */
 #messages li.du-commentateur { background: color-mix(in srgb, #fff4e0 var(--part-jour, 100%), var(--nuit-fond, #1c1917)); border-color: #e0b060; border-left: 4px solid #b5651d; max-width: 100%; }
 #messages li.du-commentateur .qui { color: color-mix(in srgb, #8a4a12 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); opacity: 1; font-weight: 700; }
+#messages li.du-commentateur.de-analyste { background: color-mix(in srgb, #edf5f8 var(--part-jour, 100%), var(--nuit-fond, #1c1917)); border-color: #8eafbd; border-left-color: #35607a; }
+#messages li.du-commentateur.de-analyste .qui { color: color-mix(in srgb, #35607a var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); }
+#messages li.du-commentateur.de-coach { background: color-mix(in srgb, #eff5eb var(--part-jour, 100%), var(--nuit-fond, #1c1917)); border-color: #a4bc92; border-left-color: #4a7a3a; }
+#messages li.du-commentateur.de-coach .qui { color: color-mix(in srgb, #4a7a3a var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); }
+#messages li.du-commentateur.de-coach-mj { background: color-mix(in srgb, #f7eeea var(--part-jour, 100%), var(--nuit-fond, #1c1917)); border-color: #c9a49a; border-left-color: #8a4438; }
+#messages li.du-commentateur.de-coach-mj .qui { color: color-mix(in srgb, #8a4438 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); }
 .parole.de-commentateur { border-color: #b5651d; background: color-mix(in srgb, #fffaf0 var(--part-jour, 100%), var(--nuit-fond, #1c1917)); }
 .parole.de-commentateur .rang { background: #b5651d; }
 .parole.de-commentateur .commandes .compte { color: color-mix(in srgb, #8a4a12 var(--part-texte, 100%), var(--nuit-texte, #efe7d6)); }
@@ -1165,6 +1173,14 @@ html[data-ciel="nuit"] .geste-zone { fill: #b78be0 !important; stroke: #c9a5ec !
   background: color-mix(in srgb, rgba(255, 253, 246, .96) var(--part-jour, 100%), var(--nuit-fond, #1c1917)); border: 1px solid var(--filet); box-shadow: 0 1px 4px rgba(0, 0, 0, .18); }
 #meteo svg { width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; fill: currentColor; transition: transform 1.5s ease; }
 #meteo .vent:empty { display: none; }
+.indicateur-vent { pointer-events: none; color: #f7fbfa; filter: drop-shadow(0 2px 3px rgba(13, 36, 46, .38)); }
+.vent-halo { fill: rgba(25, 65, 78, .52); stroke: rgba(255, 255, 255, .76); stroke-width: 1.5px; }
+.vent-trait { fill: #d7f4ed; stroke: #164b5a; stroke-width: 2.4px; stroke-linecap: round; stroke-linejoin: round; }
+.vent-calme { fill: none; stroke: #e6f4f3; stroke-width: 2px; }
+.vent-cartouche { fill: rgba(20, 51, 63, .92); stroke: rgba(236, 247, 241, .82); stroke-width: 1px; }
+.calque .vent-valeur { fill: #f7fbfa; font: 700 7.5px "Segoe UI", system-ui, sans-serif; letter-spacing: .15px; stroke: none; stroke-width: 0; }
+.vent-jauge rect { fill: rgba(223, 239, 234, .35); }
+.vent-jauge rect.active { fill: #e4c47d; }
 #carte::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 1.5s ease; }
 #carte[data-temps="brouillard"]::after { opacity: .5; background: #e6e8ea; }
 #carte[data-temps="pluie"]::after { opacity: .4; background: repeating-linear-gradient(105deg, rgba(60, 80, 110, 0) 0 9px, rgba(60, 80, 110, .5) 9px 10px), #93a0b0; }
@@ -1378,23 +1394,27 @@ button.pouce.bas[aria-pressed="true"] { background: #f6dcd8; border-color: #a318
 .pause-partie { margin: 6px 0; font-size: 12.5px; }
 .pause-partie.en-pause { padding: 6px 8px; border-left: 3px solid #8a1c1c; background: rgba(138, 28, 28, .1); border-radius: 4px; }
 
-/* la tribune a deux voix, chacune son interrupteur : commentateur, analyste, les deux ou aucune (page/table.js, majModeTribune) */
+/* Les voix de la tribune ont chacune leur interrupteur (page/table.js, majModeTribune). */
 #mode-tribune button[aria-pressed=false] { opacity: .6; }
 #mode-tribune button::after { content: ' · inactif'; font-size: 11px; }
 #mode-tribune button[aria-pressed=true]::after { content: ' · actif'; }
 #vers-tribune { display: flex; align-items: center; gap: 6px; font-size: 13px; }
 #vers-tribune select { font: inherit; padding: 3px 6px; border: 1px solid var(--encre); border-radius: 4px; background: transparent; color: inherit; }
 #vers-tribune select option { color: #1c1917; background: #fff; }
-#mode-tribune { display: flex; gap: 0; margin: 8px 0 6px; border: 1px solid var(--encre); border-radius: 8px; overflow: hidden; }
-#mode-tribune button { flex: 1 1 0; padding: 6px 8px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
-#mode-tribune button + button { border-left: 1px solid var(--encre); }
+#mode-tribune { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 8px 0 6px; border: 1px solid var(--encre); border-radius: 8px; overflow: hidden; }
+#mode-tribune button { min-width: 0; padding: 6px 8px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+#mode-tribune button:nth-child(even) { border-left: 1px solid var(--encre); }
+#mode-tribune button:nth-child(n+3) { border-top: 1px solid var(--encre); }
 #mode-tribune button[aria-pressed=true] { background: #b5651d; color: #fff; font-weight: 600; }
 #mode-tribune button[data-mode=analyste][aria-pressed=true] { background: #35607a; }
 #mode-tribune button[data-mode=coach][aria-pressed=true] { background: #4a7a3a; }
+#mode-tribune button[data-mode=coach_mj][aria-pressed=true] { background: #8a4438; }
 .parole.de-commentateur.de-coach { border-color: #4a7a3a; }
 .parole.de-commentateur.de-coach .rang, .parole.de-commentateur.de-coach .commandes button.suite { background: #4a7a3a; border-color: #4a7a3a; }
 .parole.de-commentateur.de-analyste { border-color: #35607a; }
 .parole.de-commentateur.de-analyste .rang, .parole.de-commentateur.de-analyste .commandes button.suite { background: #35607a; border-color: #35607a; }
+.parole.de-commentateur.de-coach-mj { border-color: #8a4438; }
+.parole.de-commentateur.de-coach-mj .rang, .parole.de-commentateur.de-coach-mj .commandes button.suite { background: #8a4438; border-color: #8a4438; }
 
 /* la fin décidée par la table (tribune) : discret, rouge quand il est armé */
 .fin-table { margin: 6px 0; font-size: 12.5px; }
@@ -1404,3 +1424,6 @@ button.pouce.bas[aria-pressed="true"] { background: #f6dcd8; border-color: #a318
 .plan-chateau .lieu:is([data-lieu="nef-septuaire"], [data-lieu="logis-septuaire"]) > .sol { fill: #c9c5bb; stroke: #4a453c; }
 .plan-chateau .lieu[data-lieu="cloches-septuaire"] :is(.sol, .mur-tour) { fill: #a9a499; stroke: #4a453c; }
 .plan-chateau .lieu[data-lieu="mur-septuaire"] .pierre { stroke: #45423d; }
+#controle-souffleur-tour { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.55rem .7rem; margin:.4rem 0; border:1px solid #a87b2e; border-radius:.45rem; background:#221b10; color:#f0dfb8; font-size:.86rem; }
+#controle-souffleur-tour span { flex:1 1 12rem; }
+.vers-souffleur { border-left:3px solid #bd8f37; }

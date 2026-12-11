@@ -333,6 +333,16 @@
       "duree": { "tours": [1, 3] }, "connu": "jamais",
       "marque": { "icone": "vent-contraire", "cible": "camp", "vue_par": ["acheteur"] }
     },
+    {
+      "id": "avant-garde-en-avance", "nom": "Avant-garde en avance", "famille": "ciel",
+      "camps": ["defenseur"], "prix": 16, "max": 1,
+      "resume": "L'avant-garde royale commence ses tentatives d'arrivée douze heures plus tôt.",
+      "choix": [],
+      "depart": [{ "op": "tirages", "chemin": "ost.retards_demi_journees", "valeur": -1 }],
+      "regle": "Le premier créneau où l'avant-garde royale peut arriver est avancé de douze heures. À partir de ce créneau, le jet horaire d'arrivée reste nécessaire : l'atout avance l'ouverture de la fenêtre, sans garantir l'arrivée à une heure précise.",
+      "duree": { "permanent": true }, "connu": "jamais",
+      "marque": { "icone": "avant-garde-en-avance", "cible": "camp", "vue_par": ["acheteur"] }
+    },
 
     {
       "id": "chef-retenu-ailleurs", "nom": "Chef retenu ailleurs", "famille": "handicaps",
@@ -383,6 +393,16 @@
       "regle": "Chaque batterie de scorpions du défenseur n'a que trois tirs pour toute la partie (`tirs_restants`, que l'arbitre décompte à chaque passe de tir). À zéro, la batterie ne tire plus ; ses servants restent une troupe de 4 hommes par engin.",
       "duree": { "permanent": true }, "connu": "jamais",
       "marque": { "icone": "arsenal-vide", "cible": "camp", "vue_par": ["acheteur"] }
+    },
+    {
+      "id": "avant-garde-en-retard", "nom": "Avant-garde retardée", "famille": "handicaps",
+      "camps": ["defenseur"], "prix": -8, "max": 1,
+      "resume": "Handicap : l'avant-garde royale ne commence ses tentatives d'arrivée que douze heures plus tard. Rend 8 points.",
+      "choix": [],
+      "depart": [{ "op": "tirages", "chemin": "ost.retards_demi_journees", "valeur": 1 }],
+      "regle": "Handicap : le premier créneau où l'avant-garde royale peut arriver est retardé de douze heures. À partir de ce créneau, le jet horaire d'arrivée reste nécessaire. Rend 8 points au budget de l'armée.",
+      "duree": { "permanent": true }, "connu": "jamais",
+      "marque": { "icone": "avant-garde-en-retard", "cible": "camp", "vue_par": ["acheteur"] }
     }
   ]
 }

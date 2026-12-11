@@ -1,0 +1,168 @@
+{
+  "tour": 10,
+  "heures": 1,
+  "moment": {
+    "jour": 3,
+    "heure": 6,
+    "heures": 1
+  },
+  "cav": {
+    "voix": 1,
+    "ce_tour": 2,
+    "plus_tard": 3,
+    "pas": 0,
+    "arrives": 0,
+    "recentres": 4,
+    "remises": 0,
+    "ralliements": [],
+    "septuaire_apaise": [],
+    "consignes": 0,
+    "dragons_libres": []
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "personne",
+      "par": "arbitre",
+      "secteurs": [
+        "donjon-rouge"
+      ],
+      "pions": [
+        "p-otto"
+      ],
+      "motifs": [
+        "ser Otto Hightower : Activer l'atout Vhagar rappelé"
+      ],
+      "asynchrone": true,
+      "verbe": "rappel-vhagar",
+      "libre": false,
+      "famille": "personnes",
+      "bouge": false,
+      "ennemi_ici": false,
+      "vise": false,
+      "camp": "verts"
+    },
+    {
+      "minute": 0,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "porte-dragons"
+      ],
+      "pions": [
+        "n2-hommes-d-armes-5",
+        "n2-sapeurs-2",
+        "dragons-piques",
+        "dragons-arbaletes",
+        "dragons-macons"
+      ],
+      "motifs": [
+        "combat en cours à « porte-dragons:porte » : se poursuit (dernier effet B)"
+      ],
+      "attaquants": [
+        "n2-hommes-d-armes-5",
+        "n2-sapeurs-2"
+      ],
+      "defenseurs": [
+        "dragons-piques",
+        "dragons-arbaletes",
+        "dragons-macons"
+      ],
+      "cle": "porte-dragons:porte",
+      "reprise": true
+    },
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "porte-dragons",
+        "faubourg-royal"
+      ],
+      "pions": [
+        "dragons-arbaletes",
+        "n2-hommes-d-armes-5"
+      ],
+      "motifs": [
+        "Arbalétriers (2) : Tirer sur une troupe"
+      ],
+      "tireur": "dragons-arbaletes",
+      "cible": "n2-hommes-d-armes-5"
+    },
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "porte-dragons",
+        "faubourg-royal"
+      ],
+      "pions": [
+        "dragons-scorpion",
+        "n2-hommes-d-armes-5"
+      ],
+      "motifs": [
+        "Batterie de scorpions (3) : Tirer sur une colonne"
+      ],
+      "tireur": "dragons-scorpion",
+      "cible": "n2-hommes-d-armes-5"
+    },
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "faubourg-royal",
+        "porte-dragons"
+      ],
+      "pions": [
+        "n2-archers-2",
+        "dragons-piques"
+      ],
+      "motifs": [
+        "Archers (2) : Assaillir une porte — l'ennemi attaque, elle tire"
+      ],
+      "tireur": "n2-archers-2",
+      "cible": "dragons-piques"
+    },
+    {
+      "minute": 21,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "porte-dragons"
+      ],
+      "pions": [
+        "caraxes"
+      ],
+      "motifs": [
+        "Caraxès : Supprimer une défense — son ordre ATTEND SON MOMENT (« Après réception et identification certaine des positions amies et ennemies. ») : l'horloge ne le jouera PAS seule. Est-ce le moment ce tour ? Si oui, c'est à toi de le lancer : node outils/resoudre.mjs dragon --dragon caraxes --action supprimer --secteur porte-dragons — AVANT ce qui en dépend (la porte, le combat). Si non, dis-le dans ton journal"
+      ],
+      "asynchrone": true,
+      "dragon": "caraxes",
+      "verbe": "supprimer-defense"
+    }
+  ],
+  "faces": [],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "attend : Après réception et identification certai",
+      "pion": "caraxes",
+      "secteur": "baraques-gue"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir sans cible désignée : elle prend la troupe ennemie la plus proche à portée (Hommes d'armes (5), 43 m)",
+      "pion": "dragons-arbaletes",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir sans cible désignée : elle prend la troupe ennemie la plus proche à portée (Hommes d'armes (5), 74 m)",
+      "pion": "dragons-scorpion",
+      "secteur": "porte-dragons"
+    }
+  ],
+  "part_validee": 0.9738095238095238
+}

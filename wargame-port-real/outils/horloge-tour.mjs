@@ -87,12 +87,14 @@ export function avancerLeTour(racine, tour = null, { sansArret = false } = {}) {
     if (M.sans_signaux && !verite.signaux) { const sg = lireJson(path.join(racine, 'etat', 'signaux.json')); if (sg) verite.signaux = sg; }
   }
   const catalogue = lireJson(path.join(racine, 'echelles', 'ville.json')) || lireJson(path.join(ICI, 'echelles', 'ville.json'));
-  // LA COUPE AU CONTACT — un tour d'accalmie (plus d'une heure, outils/accalmie.mjs) se joue heure par heure : dès qu'une heure
-  // a vu un arrêt du temps, un tir, un combat ou une troupe devant une porte, le tour finit à la fin de cette heure-là, et les
-  // joueurs reprennent la main. Un tour d'une heure, et l'approche, ne passent jamais par ici ; un tour de durée ordinaire
-  // (phases.assaut.duree_tour_heures) non plus : seules les heures ajoutées par l'accalmie peuvent être retirées.
-  const partie = lireJson(path.join(racine, 'partie.json')), parHeure = partie?.echelles?.ville?.phase === 'assaut' && M.horizon > 60;
-  const A = catalogue?.phases?.assaut || {}, base = M.tour >= (A.duree_des_le_tour || 1) ? Number(A.duree_tour_heures) || 1 : 1;      // la durée ordinaire du tour : on ne coupe jamais plus court
+  // LA COUPE AU CONTACT — l'approche (12 heures) et les tours d'accalmie longs se jouent heure par heure.
+  // Au premier contact d'une heure, on termine cette heure puis rend la main : le MJ peut passer à l'assaut.
+  // En assaut, la durée ordinaire du tour reste incompressible ; seules les heures d'accalmie ajoutées peuvent être coupées.
+  const partie = lireJson(path.join(racine, 'partie.json'));
+  const phase = partie?.echelles?.ville?.phase;
+  const approche = phase === 'approche';
+  const parHeure = M.horizon > 60 && (approche || phase === 'assaut');
+  const A = catalogue?.phases?.assaut || {}, base = approche ? 1 : M.tour >= (A.duree_des_le_tour || 1) ? Number(A.duree_tour_heures) || 1 : 1;      // l'approche et le tour ordinaire ne sont jamais coupés avant une heure
   let r; const regle = [];      // ce que l'horloge règle pendant cet appel : écrit au journal de l'arbitre à la fin
   for (;;) {
     const borne = parHeure ? Math.min(M.horizon, Math.max(60 * base, (Math.floor(M.minute / 60) + 1) * 60)) : M.horizon;
@@ -116,7 +118,10 @@ export function avancerLeTour(racine, tour = null, { sansArret = false } = {}) {
     // la durée réelle du tour, pour tout ce qui la lit après (vues, messages, fin de tour)
     const ech = partie.echelles.ville;
     ech.duree_tour_heures = M.heures;
-    ech.moment = String(ech.moment || '').replace(/\s+—\s+(une heure|accalmie)[^—]*$/i, '') + (M.heures > 1 ? ` — accalmie rompue après ${M.heures} heures` : ' — une heure (accalmie rompue)');
+    const suffixe = approche
+      ? ` — approche interrompue après ${M.heures} heure${M.heures > 1 ? 's' : ''} au contact`
+      : M.heures > 1 ? ` — accalmie rompue après ${M.heures} heures` : ' — une heure (accalmie rompue)';
+    ech.moment = String(ech.moment || '').replace(/\s+—\s+(une heure|accalmie|approche interrompue)[^—]*$/i, '') + suffixe;
     poser(path.join(racine, 'partie.json'), JSON.stringify(partie, null, 2) + String.fromCharCode(10));
   }
   M.comptes = { arrets: M.arrets, questions_sans_arret: M.questions.filter((q) => q.asynchrone).length, regles: M.journal.length, marches: M.deplaces.length, poses: M.suivi.poses, rangees: M.suivi.rangees };

@@ -6,8 +6,9 @@
 //                   une troupe tire une fois par heure et y laisse une réserve de flèches par appel ;
 //   - un COMBAT ordinaire : par manches d'un quart d'heure (outils/horloge-combat.mjs), avec les entrées par défaut ;
 //   - une PORTE   : bélier 1d6 (+2 si le rempart n'est pas défendu), haches 1d3, une fois par heure ;
-//   - un DRAGON qui supprime, brûle ou intimide : les batteries à 350 m tirent d'abord (7–8 il rompt, 9–10 une blessure,
-//                   11+ deux), puis l'action. Une troupe est « à découvert » si son quartier est hors les murs.
+//   - un DRAGON qui libère, supprime, brûle ou intimide : la libération ne déclenche ni tir ni flamme ; pour les autres,
+//                   les batteries à 350 m tirent d'abord (7–8 il rompt, 9–10 une blessure, 11+ deux), puis l'action.
+//                   Une troupe est « à découvert » si son quartier est hors les murs.
 //                   Chasser un autre dragon (duel) et couvrir restent à l'arbitre.
 // Ce sont les règles de outils/resoudre.mjs (tir, combat, porte), sans les drapeaux qui sont des jugements (cible abritée,
 // tireur en hauteur, chef à l'avant, flanc) : l'arbitre les donnait à la main, l'horloge ne les devine pas.
@@ -27,8 +28,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rejouerArchive, voisins } from './horloge.mjs';
 import { positions, appliquer } from './horloge-ecrit.mjs';
-import { alea, ouvrirCombat, manche, entreesParDefaut, horsOrdinaire, testerMoral, MINUTES_PAR_MANCHE } from './horloge-combat.mjs';
+import { alea, ouvrirCombat, manche, entreesParDefaut, horsOrdinaire, testerMoral, MINUTES_PAR_MANCHE, clePassage } from './horloge-combat.mjs';
 import { ficheDe } from './horloge-rencontres.mjs';
+import { sapeEnCours } from './posture-vue.mjs';
 import { tempsA, effetsDe } from './meteo.mjs';
 import { donnerAlarme, feuDonneAlarme } from './alarme.mjs';
 import { HEURES_DE_JOUR, SCORPIONS_PAR_PASSE, campEngin, enginMuet } from './auto.mjs';
@@ -55,9 +57,11 @@ export function heuresDeSape(P) {
   return 0;
 }
 const SAPE_HEURES = 3;      // trois heures de sape au même endroit : la brèche (livret, chapitre 8)
+const CONTACT_PORTE_M = 75; // marge pour la précision cartographique du pied de porte
 const RANG = { dragon: 0, decrochage: 0, tir: 1, bombarde: 2, porte: 3, combat: 4 };
-const ACTION_DRAGON = { 'supprimer-defense': 'supprimer', 'bruler-point': 'bruler', dechainer: 'bruler', intimider: 'intimider' };
+const ACTION_DRAGON = { 'supprimer-defense': 'supprimer', 'bruler-point': 'bruler', dechainer: 'liberer', intimider: 'intimider' };
 const saitDragon = (t) => !!t.attend || (!!ACTION_DRAGON[t.verbe] && (ACTION_DRAGON[t.verbe] !== 'supprimer' || !!t.cible));       // un dragon qui attend son moment n'arrête rien
+const profilOffensifManquant = (d) => ['endurance', 'taille', 'feu'].filter((k) => !Number.isFinite(d?.[k]));
 const debout = (p) => p && p.effectif > 0 && !['en déroute', 'rendu'].includes(p.etat);
 // LE CHEF NOMMÉ. Pour l'arbitre, « un chef nommé peut être à l'avant » suffit à sortir un combat de l'ordinaire. L'horloge
 // prend la règle simple : le chef n'est à l'avant QUE si le pion le dit (chef_a_l_avant) ; un capitaine de renom qui n'a
@@ -67,19 +71,30 @@ const horsOrd = (verite, types, attaquants, defenseurs) => horsOrdinaire({ verit
 const chefDevant = (verite, ids) => ids.some((id) => verite.pions.find((p) => p.id === id)?.chef_a_l_avant === true);
 
 export const cleTicket = (t) => {
+  // La même attaque autonome change de responsable quand on découvre une fiche incomplète.
+  // Garde une clé stable pour que la réponse de l'arbitre ne soit pas redemandée en boucle.
+  if (t.type === 'dragon' && t.dragon_libre && t.verbe === 'bruler-point') return `arbitre|dragon-libre|${t.dragon || t.pions?.[0] || ''}|${t.secteurs?.[0] || ''}`;
   const base = `${t.par}|${t.type}|${t.pions?.[0] || ''}|${t.secteurs?.[0] || ''}|${t.verbe || ''}`; // sans la minute
   if (t.type !== 'porte') return base;
   // Une porte déjà arbitrée reste mémorisée tant que l'ordre, l'ouvrage et la menace locale sont identiques.
   // Les ensembles sont triés : leur ordre de découverte dans la carte ne change pas la décision mémorisée.
   const menace = [...new Set([...(t.menace_locale || []), ...(t.en_vue || [])])].sort();
   const portes = [...new Set([...(t.portes_candidats || []), ...(t.porte ? [t.porte] : [])])].sort();
-  return `${base}|${t.moyen || ''}|${JSON.stringify(portes)}|${JSON.stringify(t.porte_etat || null)}|${JSON.stringify(t.portes_etats || null)}|${JSON.stringify(t.ordre || null)}|${JSON.stringify(menace)}`;
+  return `${base}|${t.moyen || ''}|${JSON.stringify(portes)}|${JSON.stringify(t.porte_etat || null)}|${JSON.stringify(t.portes_etats || null)}|${JSON.stringify(t.ordre || null)}|${JSON.stringify(menace)}|${JSON.stringify(t.position_au_ticket || null)}`;
 };
 export function arret(r, horizon, { verite = null, types = null, vus = null } = {}) {
   const dans = (r.tickets || []).filter((t) => t.minute <= horizon).sort((a, b) => a.minute - b.minute || (a.par === 'arbitre' ? -1 : 1));
   for (const t of dans) {
     if (vus?.has(cleTicket(t))) continue;
     if (t.par === 'arbitre') { if (!t.asynchrone) return { minute: Math.max(0, t.minute), raison: 'question', ticket: t }; continue; }
+    if (t.type === 'dragon' && t.dragon_libre && t.verbe === 'bruler-point') {
+      const d = verite?.pions?.find((p) => p.id === t.dragon), manquants = profilOffensifManquant(d);
+      if (manquants.length) {
+        t.par = 'arbitre'; t.profil_incomplet = manquants;
+        t.motifs = [`ARRÊT — ${d?.nom || t.dragon} est libre, mais son profil offensif est incomplet (${manquants.join(', ')} absent(s) de sa fiche). Complète les seules caractéristiques manquantes avant de résoudre cette passe ; aucun dégât ni dépense d’endurance n’est appliqué.`];
+        return { minute: Math.max(0, t.minute), raison: 'question', ticket: t };
+      }
+    }
     if (!SAIT.has(t.type) || (t.type === 'dragon' && !saitDragon(t))) return { minute: Math.max(0, t.minute), raison: 'rencontre', ticket: t };
     if (t.type === 'combat' && verite && types && horsOrd(verite, types, t.attaquants || [], t.defenseurs || []).length) return { minute: Math.max(0, t.minute), raison: 'combat hors ordinaire', ticket: t };
   }
@@ -88,14 +103,17 @@ export function arret(r, horizon, { verite = null, types = null, vus = null } = 
 
 // etat, base : pour la boucle par événements (outils/horloge-boucle.mjs). `base` est la minute du tour où cet appel commence ;
 // `etat` garde d'un appel à l'autre ce qui ne doit pas se refaire : { tirs: {id: minute}, fleches: [ids], faits: [clés], vus: Set }.
-export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansArret = false, etat = null, base = 0 } = {}) {
-  etat ||= {}; etat.tirs ||= {}; etat.fleches ||= []; etat.faits ||= []; etat.portes ||= {};
+export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansArret = false, etat = null, base = 0, moment = null } = {}) {
+  etat ||= {}; etat.tirs ||= {}; etat.fleches ||= []; etat.faits ||= []; etat.portes ||= {}; etat.moralTirs ||= {};
   const a = sansArret ? { minute: horizon, raison: 'fin' } : arret(r, horizon, { verite, types, vus: etat.vus || null });
   const jusqu = a.minute, journal = [], combats = [], prises = [], replis = [];
   const recents = { appui: [], gene: [], brule: [], intimide: [] }, dernierTir = etat.tirs, aTire = { has: (id) => etat.fleches.includes(id), add: (id) => etat.fleches.push(id) }, combatsFaits = new Set();
   const pion = (id) => verite.pions.find((p) => p.id === id);
   const ou = positions(r, jusqu);
   const la = (id) => ou[id]?.secteur || pion(id)?.secteur;
+  const minuteAbsolue = (decalage) => Number.isFinite(moment?.jour) && Number.isFinite(moment?.heure)
+    ? (moment.jour - 1) * 24 * 60 + (moment.heure - 1) * 60 + decalage
+    : null;
 
   // les troupes qui montent à l échelle pendant ce morceau de temps (tickets de combat partis en escalade)
   const surEchelles = new Set((r.tickets || []).filter((t) => t.type === 'combat' && t.verbe === 'assaillir-rempart').flatMap((t) => t.attaquants || []));
@@ -114,6 +132,24 @@ export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansAr
   function tirer(t) {
     const T = pion(t.tireur), C = pion(t.cible);
     if (!debout(T) || !C || !(C.effectif > 0)) return;
+    const conditionOrdre = `${t.ordre_condition?.quand || ''} ${t.ordre_condition?.condition || ''}`;
+    const tirConditionnelSape = /\bsi\b/i.test(conditionOrdre) && /sape|mine|creus/i.test(conditionOrdre) && /visible|travail|ouvrage/i.test(conditionOrdre);
+    if (tirConditionnelSape && !sapeEnCours(C)) {
+      journal.push({ minute: t.minute, type: 'tir', tireur: T.id, cible: C.id, effet: `tir conditionnel annulé : ${C.nom} n'est plus au travail de sape` });
+      return;
+    }
+    // Une consigne explicite peut réserver les traits de cette batterie aux dragons.
+    // Refuser avant cadence, dé et dépense : un tir terrestre interdit ne consomme rien.
+    if (T.tir_reserve === 'dragons' && C.taille === undefined) {
+      journal.push({ minute: t.minute, type: 'tir', tireur: T.id, cible: C.id, effet: 'tir interdit par la réserve explicite des traits contre les dragons' });
+      return;
+    }
+    if (t.position_tireur?.vers && Number.isFinite(t.position_tireur.vers.x) && Number.isFinite(t.position_tireur.vers.y)) {
+      const { de, vers, distance_m } = t.position_tireur;
+      T.x = vers.x; T.y = vers.y;
+      journal.push({ minute: t.minute, type: 'avance-au-tir', pion: T.id, cible: C.id, distance_m, de, vers,
+        effet: `${T.nom} avance de ${distance_m} m vers ${C.nom} pour entrer à portée` });
+    }
     // DANS UNE ENCEINTE CLOSE, la portée se mesure de poste à poste sur le plan du château : « même quartier » ne suffit
     // pas (de la Poterne à la barbacane il y a plus qu'une portée d'arbalète). Hors de portée : pas de tir, pas de trait dépensé.
     if ((ENCEINTES_CLOSES.includes(T.secteur) || ENCEINTES_CLOSES.includes(C.secteur)) && ((T.postes || []).length || (C.postes || []).length)) {
@@ -126,8 +162,12 @@ export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansAr
         if (d > portee + MARGE_LIEU_M) { journal.push({ minute: t.minute, type: 'tir', tireur: T.id, cible: C.id, effet: 'hors de portée : ' + Math.round(d) + ' m de poste à poste, pour une portée de ' + portee + ' m (plus ' + MARGE_LIEU_M + ' m : une troupe tient un lieu, pas son centre)' }); return; }
       }
     }
-    // une fois par heure ; les arbalétriers une heure sur deux (livret, chapitre 6 : ils rechargent l'heure qui suit un tir)
-    if (dernierTir[T.id] !== undefined && base + t.minute - dernierTir[T.id] < (/arbal/i.test(T.type || '') ? 120 : 60)) return;
+    // Une fois par heure ; les arbalétriers une heure sur deux. La minute absolue sur le pion survit aux tours et aux reprises.
+    const ecoule = base + t.minute, maintenantAbsolu = minuteAbsolue(ecoule), intervalle = /arbal/i.test(T.type || '') ? 120 : 60;
+    const precedentAbsolu = Number.isFinite(T.a_tire_minute_absolue) ? T.a_tire_minute_absolue : null;
+    if (maintenantAbsolu !== null && precedentAbsolu !== null && maintenantAbsolu - precedentAbsolu < intervalle) return;
+    // Repli pour les appels sans horloge de campagne et pour deux tirs dans le même tour.
+    if (dernierTir[T.id] !== undefined && ecoule - dernierTir[T.id] < intervalle) return;
     const force = ficheDe(types, T).tir?.force || 0;
     if (!force || (T.fleches !== undefined && T.fleches <= 0)) { journal.push({ minute: t.minute, type: 'tir', effet: 'pas de traits' }); return; }
     let mod = force - (ficheDe(types, C).protection || 0);
@@ -141,8 +181,9 @@ export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansAr
     if (auxEchelles) mod += 2;
     const rng = alea(`${tour}|tir|${T.id}|${C.id}|${base + t.minute}`), des = [d6(rng), d6(rng)], total = des[0] + des[1] + mod;
     const distance_m = [T.x, T.y, C.x, C.y].every(Number.isFinite) ? Math.round(Math.hypot(T.x - C.x, T.y - C.y)) : null;
-    const p = total >= 11 ? 10.8 : total >= 9 ? 7.2 : total >= 7 ? 3.6 : 0;      // comme outils/resoudre.mjs (10 décembre)
-    dernierTir[T.id] = base + t.minute;
+    const p = Math.round((total >= 11 ? 9 : total >= 9 ? 6 : total >= 7 ? 3 : 0) * 1.44 * 10) / 10; // +20 % supplémentaire le 11 décembre
+    dernierTir[T.id] = ecoule;
+    if (maintenantAbsolu !== null) T.a_tire_minute_absolue = maintenantAbsolu;
     if (T.fleches !== undefined && !aTire.has(T.id)) { T.fleches -= 1; aTire.add(T.id); }
     let perte = 0, moral = null;
     if (p) {
@@ -152,18 +193,40 @@ export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansAr
       C.effectif -= perte; const m = Math.round(perte / 2); if (m) C.morts = (C.morts || 0) + m;
       recents.appui.push(C.id);
       if (total >= 9 && total <= 10) recents.gene.push(C.id);
-      if (total >= 11) moral = testerMoral(types, C, {}, rng);
+      const dejaEbranlee = /[ée]branl/i.test(C.etat || '');
+      const heureAbsolue = Math.floor((maintenantAbsolu ?? ecoule) / 60), derniereHeureMoral = etat.moralTirs[C.id];
+      // Une salve qui reprend des hommes à une troupe déjà ébranlée force un test, même sous 11 ; une cible ne subit
+      // toutefois qu'un test de moral causé par les tirs dans la même heure, quelle que soit la batterie qui tire.
+      if ((total >= 11 || (dejaEbranlee && perte > 0)) && derniereHeureMoral !== heureAbsolue) {
+        moral = testerMoral(types, C, {}, rng);
+        etat.moralTirs[C.id] = heureAbsolue;
+      }
     }
-    journal.push({ minute: t.minute, type: 'tir', tireur: T.id, cible: C.id, ...(la(T.id) && la(T.id) === la(C.id) ? { melee: [T.id, C.id] } : {}), des, mod, ...(distance_m !== null ? { distance_m } : {}), total, pertes_pct: p, perte, moral, ...(cibleHaut && !tireurHaut ? { rempart: 'cible sur le rempart, −2' } : tireurHaut && !cibleHaut ? { rempart: 'tireur sur le rempart, +1' } : {}), ...(auxEchelles ? { echelles: 'cible qui dresse ses échelles, +2' } : {}) });
+    journal.push({ minute: t.minute, ...(maintenantAbsolu !== null ? { minute_absolue: maintenantAbsolu } : {}), type: 'tir', tireur: T.id, cible: C.id, ...(la(T.id) && la(T.id) === la(C.id) ? { melee: [T.id, C.id] } : {}), des, mod, ...(distance_m !== null ? { distance_m } : {}), total, pertes_pct: p, perte, moral, ...(cibleHaut && !tireurHaut ? { rempart: 'cible sur le rempart, −2' } : tireurHaut && !cibleHaut ? { rempart: 'tireur sur le rempart, +1' } : {}), ...(auxEchelles ? { echelles: 'cible qui dresse ses échelles, +2' } : {}) });
   }
 
   function combattre(t) {
-    const att = (t.attaquants || []).filter((id) => debout(pion(id))), def = (t.defenseurs || []).filter((id) => debout(pion(id)));
-    if (!att.length || !def.length) return;
+    const att = (t.attaquants || []).filter((id) => debout(pion(id)));
+    let def = (t.defenseurs || []).filter((id) => debout(pion(id)));
+    const s = t.secteurs[0];
+    if (t.reprise && def.length) {
+      const lieuACombat = positions(r, t.minute);
+      def = def.filter((id) => {
+        const p = pion(id), secteurPion = lieuACombat[id]?.secteur || p.secteur;
+        if (secteurPion === s) return true;
+        if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) return false;
+        return (carte.portes || []).some((porte) => ((porte.dedans === s && porte.dehors === secteurPion) || (porte.dehors === s && porte.dedans === secteurPion))
+          && Number.isFinite(porte.x) && Number.isFinite(porte.y) && Math.hypot(p.x - porte.x, p.y - porte.y) <= 100);
+      });
+    }
+    if (!att.length || !def.length) {
+      if (t.reprise && att.length) journal.push({ minute: t.minute, type: 'combat', secteur: s, laisse: 'contact rompu', attaquants: att, defenseurs: def });
+      return;
+    }
     const hors = horsOrd(verite, types, att, def);
     if (hors.length) { journal.push({ minute: t.minute, type: 'combat', secteur: t.secteurs[0], laisse: 'hors de l\'ordinaire', raisons: hors }); return; }   // seulement avec sansArret
     for (const id of [...att, ...def]) pion(id).combat_au_tour = tour;      // la trace d'une mêlée de l'horloge : une foule qui s'est battue ne s'épuise pas à l'aube (outils/peuple.mjs, emeutes)
-    const s = t.secteurs[0], de = la(att[0]);
+    const de = la(att[0]);
     const lien = de && de !== s ? voisins(carte, de).find((l) => l.autre === s) || null : null;
     const entrees = entreesParDefaut({ verite, carte, types, attaquants: att, defenseurs: def, secteur: s, lien, verbe: t.verbe || null, recents });
     entrees.chefAtt = chefDevant(verite, att); entrees.chefDef = chefDevant(verite, def);
@@ -186,11 +249,29 @@ export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansAr
       journal.push({ minute: t.minute, type: 'combat', secteur: s, laisse: 'déjà réglé à la main par l\'arbitre cette heure : l\'horloge ne le rejoue pas', attaquants: att, defenseurs: def });
       return;
     }
-    const c = ouvrirCombat({ id: `${tour}|${t.cle || s}|${att.join('+')}`, secteur: s, cle: t.cle, attaquants: att, defenseurs: def, entrees, camp: pion(att[0]).camp, debut: t.minute });
+    const clePhysique = clePassage(s, entrees.passage);
+    const c = ouvrirCombat({ id: `${tour}|${clePhysique}|${att.join('+')}`, secteur: s, cle: clePhysique, attaquants: att, defenseurs: def, entrees, camp: pion(att[0]).camp, debut: t.minute });
     if (combatsFaits.has(c.cle)) return;                          // le même combat annoncé deux fois (l'ordre et la reprise)
     combatsFaits.add(c.cle);
-    const deja = verite.combats?.[c.cle];                         // inscrit plus tôt dans ce tour par l'horloge : il continue
-    if (deja && deja.tour === tour && deja.prochaine !== undefined) { c.quarts = deja.quarts || 0; c.manches = deja.manches || 0; c.debut = deja.debut ?? c.debut; c.id = deja.id || c.id; }
+    const deja = verite.combats?.[c.cle];                         // état canonique du passage, quel que soit le tour
+    // Migration des anciens combats manuels indexés par leur libellé libre. On ne les fusionne que si le libellé nomme
+    // ce passage physique et si les camps et les participants se recoupent des deux côtés.
+    const normaliser = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+    const nomSecteur = normaliser(carte.secteurs?.find((x) => x.id === s)?.nom || s);
+    const legacy = Object.entries(verite.combats || {}).find(([k, x]) => {
+      if (k === c.cle || x.secteur || x.passage || Number.isFinite(x.quarts) || !Array.isArray(x.attaquants) || !Array.isArray(x.defenseurs)) return false;
+      if (!nomSecteur || !normaliser(x.nom || k).includes(nomSecteur) || x.attaquant !== pion(att[0]).camp) return false;
+      const recoupe = (a, b) => a.filter((id) => b.includes(id)).length;
+      return recoupe(x.attaquants, att) > 0 && recoupe(x.defenseurs, def) > 0;
+    });
+    if (legacy) delete verite.combats[legacy[0]];
+    if (deja) {
+      c.effort = deja.effort || Object.fromEntries([...att, ...def].map((id) => [id, { quarts: (deja.manches || 0) % 4, heures: Math.floor((deja.manches || 0) / 4) }]));
+      c.quarts = Number.isFinite(deja.quarts) ? deja.quarts : (Number(deja.crans) || 0) * 4;
+      c.manches = deja.manches || 0;
+      if (deja.tour === tour && deja.prochaine !== undefined) { c.debut = deja.debut ?? c.debut; c.id = deja.id || c.id; }
+    }
+    if (legacy) c.quarts += (Number(legacy[1].crans) || 0) * 4;
     const avant = [...att, ...def].map((id) => pion(id).effectif);
     // l escalade commence par dresser les échelles : dresser_min minutes au pied du mur avant la première manche
     const dresser = c.passage === 'escalade' && !deja ? Number(reglagesRemparts().dresser_min) || 0 : 0;
@@ -199,7 +280,7 @@ export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansAr
     c.prochaine = base + m;
     const perte = [...att, ...def].map((id, i) => avant[i] - pion(id).effectif);
     combats.push(c);
-    journal.push({ minute: t.minute, type: 'combat', secteur: s, melee: [...def, ...att.filter((id) => la(id) === s)], acteurs: [...att, ...def], passage: c.passage, manches: c.manches, quarts: c.quarts, fini: c.fini, issue: c.issue, pertes_att: perte.slice(0, att.length).reduce((x, y) => x + y, 0), pertes_def: perte.slice(att.length).reduce((x, y) => x + y, 0) });
+    journal.push({ minute: t.minute, fin_minute: Math.max(t.minute, m - MINUTES_PAR_MANCHE), type: 'combat', secteur: s, melee: [...def, ...att.filter((id) => la(id) === s)], acteurs: [...att, ...def], passage: c.passage, manches: c.manches, quarts: c.quarts, fini: c.fini, issue: c.issue, pertes_att: perte.slice(0, att.length).reduce((x, y) => x + y, 0), pertes_def: perte.slice(att.length).reduce((x, y) => x + y, 0) });
     const J = journal[journal.length - 1], camp = pion(att[0]).camp, cle = c.cle;
     if (dresser) J.dresse_min = dresser;
     if (tourn) J.tournee = { tenues: tourn.tenues, flanc: "défenseur tourné : pris de face et de flanc, l'assaillant a +2", moral: encercles };
@@ -220,7 +301,7 @@ export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansAr
       }
     } catch { /* pas de plan du septuaire */ }
     verite.combats ||= {};
-    if (!c.fini) { verite.combats[cle] = { crans: Math.floor(c.quarts / 4), quarts: c.quarts, manches: c.manches, prochaine: c.prochaine, debut: c.debut, id: c.id, attaquant: camp, attaquants: att, defenseurs: def, tour, dernier_effet: c.dernier_effet || null }; return; }
+    if (!c.fini) { verite.combats[cle] = { crans: Math.floor(c.quarts / 4), quarts: c.quarts, manches: c.manches, effort: c.effort, prochaine: c.prochaine, debut: c.debut, id: c.id, attaquant: camp, attaquants: att, defenseurs: def, tour, dernier_effet: c.dernier_effet || null }; return; }
     delete verite.combats[cle];
     if (!['passage pris', 'défenseur en déroute', 'plus de défenseur'].includes(c.issue)) return;
     // une sortie victorieuse compte au score (livret, chapitre 15 : « ce que le défenseur a fait »)
@@ -329,7 +410,7 @@ export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansAr
     let cible = t.cible ? pion(t.cible) : null, ciblePoint = null;
     // BRÛLER UN POINT DU CHÂTEAU : sans cible nommée, le feu prend la troupe ennemie postée au point visé (à 60 m au plus,
     // la plus proche), et non le secteur entier. Personne au point : la règle du secteur reste (le quartier brûle).
-    if (d && action === 'bruler' && !cible && Array.isArray(t.point) && ENCEINTES_CLOSES.includes(sid0)) {
+    if (d && action === 'bruler' && !cible && !t.frappe_zone && Array.isArray(t.point) && ENCEINTES_CLOSES.includes(sid0)) {
       let plan = null; try { plan = lirePlan(); } catch { plan = null; }
       const pts = (q) => { const l = (Array.isArray(q.postes) ? q.postes : []).map((z) => (plan?.lieux || []).find((y) => y.id === z.lieu)).filter(Boolean).map((l2) => pointLieu(plan, l2)).filter(Boolean); return l.length ? l : Number.isFinite(q.x) && Number.isFinite(q.y) ? [[q.x, q.y]] : []; };
       let mieux = null;
@@ -345,11 +426,23 @@ export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansAr
     const fait = `dragon|${d.id}|${t.verbe}|${t.cible || t.vise || ''}`;
     if (etat.faits.includes(fait)) return;                        // déjà fait dans ce tour
     etat.faits.push(fait);
+    if (action === 'bruler' && !cible && !t.frappe_zone) { journal.push({ minute: t.minute, type: 'dragon', dragon: d.id, action, secteur: sid, effet: 'aucune cible compatible confirmée : frappe annulée, pas de feu de secteur' }); return; }
     // l'horloge ne se tait plus quand elle ne fait rien : l'arbitre lisait « réglé » sans trouver quoi
     // un dragon LIBRE (outils/dragon-libre.mjs) agit sans cavalier : seul « abattu » l'arrête
     if (d.etat === 'abattu' || (d.etat_cavalier === 'mort' && !t.dragon_libre)) { journal.push({ minute: t.minute, type: 'dragon', dragon: d.id, action, secteur: sid, effet: "dragon ou cavalier hors de combat : rien n'est fait" }); return; }
     const j = { minute: t.minute, type: 'dragon', dragon: d.id, action, secteur: sid, ...(ciblePoint != null ? { cible: cible.id, cible_lue: 'la troupe postée au point visé (' + ciblePoint + ' m) : passe sur elle, pas sur tout le secteur' } : {}) };
+    if (action === 'liberer') {
+      const dejaLibre = d.libre === true;
+      d.libre = true;
+      j.effet = dejaLibre ? 'déjà libéré : aucune attaque ni flamme' : 'chaînes retirées : dragon libre, aucune attaque ni flamme';
+      journal.push(j);
+      return;
+    }
     if (action === 'supprimer' && !cible) { journal.push({ ...j, effet: "cible introuvable : rien n'est fait" }); return; }
+    if (t.dragon_libre && action === 'bruler') {
+      const manquants = profilOffensifManquant(d);
+      if (manquants.length) { journal.push({ ...j, effet: `profil offensif incomplet (${manquants.join(', ')} absent(s)) : passe suspendue, aucun dégât ni dépense d'endurance` }); return; }
+    }
     if (action !== 'intimider') { if ((d.endurance ?? 0) <= 0) { journal.push({ ...j, effet: 'plus d\'endurance' }); return; } d.endurance -= 1; }
     const rng = alea(`${tour}|dragon|${d.id}|${t.verbe}|${base + t.minute}`);
     const point = cible && Number.isFinite(cible.x) && Number.isFinite(cible.y) ? [cible.x, cible.y] : carte.secteurs.find((x) => x.id === sid)?.centre || null;
@@ -408,6 +501,18 @@ export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansAr
     const P = verite.portes?.[t.porte], p = pion(t.pions?.[0]);
     if (!P || !debout(p)) return;
     const belier = (p.equipements || []).includes('bélier'), sape = t.moyen === 'sape' && p.type === 'sapeurs';
+    const moyen = sape ? 'sape' : belier ? 'belier' : 'haches';
+    const pied = (carte.portes || []).find((x) => x.nom === t.porte || x.id === t.porte);
+    const pos = t.position_au_ticket;
+    const distancePied = pied && Number.isFinite(pied.x) && Number.isFinite(pied.y) && Number.isFinite(pos?.x) && Number.isFinite(pos?.y)
+      ? Math.hypot(pos.x - pied.x, pos.y - pied.y) : Infinity;
+    const empechement = p.a_bord_de
+      ? `${p.nom} est encore embarqué sur ${p.a_bord_de}`
+      : distancePied > CONTACT_PORTE_M ? `${p.nom} n'a pas atteint le pied de ${t.porte} à la minute ${t.minute} (position horodatée absente ou à ${Math.round(distancePied)} m)` : null;
+    if (empechement) {
+      journal.push({ minute: t.minute, type: 'porte', porte: t.porte, moyen, coups: 0, retire: 0, reste: P.points, tombee: P.points === 0, issue: `frappe refusée : ${empechement}` });
+      return;
+    }
     // le rempart se compte et se fait taire, comme dans outils/resoudre.mjs (porte --rempart-defendu) : les tireurs supprimés,
     // intimidés ou cloués par un tir d'appui ce tour ne comptent pas ; moins de 50 tireurs valides ne gênent qu'à moitié
     const auRempart = verite.pions.filter((x) => x.camp !== p.camp && x.camp !== 'peuple' && x.secteur === P.dedans && debout(x) && (ficheDe(types, x).tir?.force || 0) > 0 && x.supprime_au_tour !== tour && x.tete_baissee_au_tour !== tour && x.gene_par_tir_au_tour !== tour);
@@ -435,7 +540,7 @@ export function regler(verite, r, { carte, types, horizon = 60, tour = 0, sansAr
       if (sape) { P.sape = heuresDeSape(P) + 1; if (P.sape >= SAPE_HEURES) { retire += P.points; P.points = 0; } }
     }
     if (P.points === 0) { P.etat = 'enfoncee'; if (sape) { P.breche = true; delete P.muree; } }      // une brèche de sape ne se referme pas (maçons)
-    journal.push({ minute: t.minute, type: 'porte', porte: t.porte, moyen: sape ? 'sape' : belier ? 'belier' : 'haches', coups, retire, reste: P.points, tombee: P.points === 0, ...(sape ? { heures_de_sape: heuresDeSape(P), ...(perdues ? { heures_perdues_sous_le_tir: perdues } : {}), issue: P.points === 0 ? 'brèche ouverte' : perdues && !coups ? `sape arrêtée par le tir du rempart (pas de mantelets) : ${heuresDeSape(P)} h sur ${SAPE_HEURES}` : `sape, ${P.sape} h sur ${SAPE_HEURES}` } : {}) });
+    journal.push({ minute: t.minute, type: 'porte', porte: t.porte, moyen, coups, retire, reste: P.points, tombee: P.points === 0, ...(sape ? { heures_de_sape: heuresDeSape(P), ...(perdues ? { heures_perdues_sous_le_tir: perdues } : {}), issue: P.points === 0 ? 'brèche ouverte' : perdues && !coups ? `sape arrêtée par le tir du rempart (pas de mantelets) : ${heuresDeSape(P)} h sur ${SAPE_HEURES}` : `sape, ${P.sape} h sur ${SAPE_HEURES}` } : {}) });
   }
 
   // LE TRÉBUCHET (livret, chapitre 8). Il se monte en trois heures là où il est, puis tire une fois par heure sur ce que son

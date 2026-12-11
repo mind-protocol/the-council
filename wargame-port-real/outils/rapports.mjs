@@ -143,7 +143,8 @@ export function remettre(s, tour, ctx) {
       const trouve = !c.introuvable;
       // il revient de là où il a porté l'ordre ; l'heure dite est celle où il a quitté le souverain
       neuves.push({ ...base, genre: 'retour', qui: 'Votre cavalier', vient_de: ctx.lieu(c.vers), ordre: c.texte, trouve,
-        commandant: trouve && c.reponse ? { texte: c.reponse.texte || null, intention: c.reponse.intention || null, demande: c.reponse.demande || null, ...(c.reponse.ordres?.length ? { ordres: c.reponse.ordres } : {}) } : null,
+        commandant: trouve && c.reponse ? { texte: c.reponse.texte || null, intention: c.reponse.intention || null, demande: c.reponse.demande || null,
+          ...(c.reponse.ecrit_au_tour != null ? { ecrit_au_tour: c.reponse.ecrit_au_tour } : {}), ...(c.reponse.ordres?.length ? { ordres: c.reponse.ordres } : {}) } : null,
         ...(trouve && c.reponse_dans ? { reponse_dans: c.reponse_dans } : {}) });
     }
     c.remis = tour;

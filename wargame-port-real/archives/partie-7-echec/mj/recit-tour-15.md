@@ -1,0 +1,4 @@
+# Tour 15 — récit arbitral
+À la porte des Dragons, l’horloge a déclenché un tir du scorpion vert sur les hommes d’armes noirs (5). Son ordre persistant le réservait au ciel : tir annulé, jet non repris, aucune perte, trait restitué.
+Les six pions noirs en marche n’atteignent pas encore leur destination. Trois débarquements restent bloqués par les ordres propres des navires porteurs ; aucun débarquement n’est inventé.
+La lettre de Rhaenyra à Ser Lorent est partie mais n’arrivera qu’au tour 16. Celle d’Otto au commandant du Donjon arrive, sans se substituer à ses ordres ; la barricade souhaitée n’est donc pas bâtie cette heure. Vhagar demeure posée au repos près de la Fosse. Le feu de la plaine du nord ne fait pas l’objet d’un jet cette heure ; le train qui s’y trouve est déjà détruit. Le vent ne tourne pas.

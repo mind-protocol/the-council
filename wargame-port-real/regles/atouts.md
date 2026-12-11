@@ -354,6 +354,16 @@ Un atout **déjoué** par le contre-espionnage porte `secret.dejoue` : il ne jou
 - **Marque** : `pions/atouts/vent-contraire.svg`, dans le bandeau du camp (pas de place sur la carte) ; vue par son camp.
 - **Règle** : Aux tours 1, 2 et 3, le vent est contraire aux nefs de l'attaquant : toute escadre se déplace à sa vitesse à la rame (5 km/h pour une escadre), et un débarquement prend un tour de plus. Le tirage du vent (chapitre 3) ne joue qu'à partir du tour 4.
 
+#### Avant-garde en avance — 16 points
+
+*L'avant-garde royale commence ses tentatives d'arrivée douze heures plus tôt.*
+
+- **Pour** : le défenseur.
+- **Dure** : toute la partie.
+- **Secret** : l'adversaire ne l'apprend jamais par la règle : seulement s'il le déduit ou si un prisonnier parle.
+- **Marque** : `pions/atouts/avant-garde-en-avance.svg`, dans le bandeau du camp (pas de place sur la carte) ; vue par son camp.
+- **Règle** : Le premier créneau où l'avant-garde royale peut arriver est avancé de douze heures. À partir de ce créneau, le jet horaire d'arrivée reste nécessaire : l'atout avance l'ouverture de la fenêtre, sans garantir l'arrivée à une heure précise.
+
 ### Handicaps
 
 #### Chef retenu ailleurs — rend 12 points
@@ -405,3 +415,13 @@ Un atout **déjoué** par le contre-espionnage porte `secret.dejoue` : il ne jou
 - **Secret** : l'adversaire ne l'apprend jamais par la règle : seulement s'il le déduit ou si un prisonnier parle.
 - **Marque** : `pions/atouts/arsenal-vide.svg`, dans le bandeau du camp (pas de place sur la carte) ; vue par son camp.
 - **Règle** : Chaque batterie de scorpions du défenseur n'a que trois tirs pour toute la partie (`tirs_restants`, que l'arbitre décompte à chaque passe de tir). À zéro, la batterie ne tire plus ; ses servants restent une troupe de 4 hommes par engin.
+
+#### Avant-garde retardée — rend 8 points
+
+*Handicap : l'avant-garde royale ne commence ses tentatives d'arrivée que douze heures plus tard. Rend 8 points.*
+
+- **Pour** : le défenseur.
+- **Dure** : toute la partie.
+- **Secret** : l'adversaire ne l'apprend jamais par la règle : seulement s'il le déduit ou si un prisonnier parle.
+- **Marque** : `pions/atouts/avant-garde-en-retard.svg`, dans le bandeau du camp (pas de place sur la carte) ; vue par son camp.
+- **Règle** : Handicap : le premier créneau où l'avant-garde royale peut arriver est retardé de douze heures. À partir de ce créneau, le jet horaire d'arrivée reste nécessaire. Rend 8 points au budget de l'armée.

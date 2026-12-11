@@ -83,7 +83,7 @@ export function consigne(S) {
   if (!S || S.erreur) return '';
   const h = (S.historique || []).slice(-6).map((t) => `tour ${t.tour} : ${signe(t.total)}`).join(' ; ');
   return `\n\nLE SCORE À CET INSTANT (points de l'attaquant, les Noirs ; le public le voit à l'écran) : ${signe(S.total)} → ${S.issue}. Seuils : 25 victoire amère, 35 victoire, 45 triomphe ; en dessous de 25, la défense a gagné.\n`
-    + `Le Donjon Rouge tenu est obligatoire pour les issues « Victoire » et « Triomphe » ; sans lui, l'issue est plafonnée à « Victoire amère ». Portes et quartiers partagent un plafond de 10 points, les portes étant comptées d'abord. La pression de l'ost et les lieux intérieurs tenus sont déjà compris dans le total.\n`
+    + `Le Donjon Rouge tenu est obligatoire pour les issues « Victoire » et « Triomphe » ; sans lui, l'issue est plafonnée à « Victoire amère ». Portes et quartiers partagent un plafond de 10 points, les portes étant comptées d'abord. La pression de l'ost, les lieux intérieurs tenus et la domination maritime (jusqu'à ±3 points) sont déjà compris dans le total.\n`
     + (S.lignes.length ? S.lignes.map((l) => `  ${signe(l.points).padStart(4)}  ${l.quoi}`).join('\n') + '\n' : '  (rien n\'est encore marqué)\n')
     + (h ? `Aux tours précédents : ${h}.\n` : '')
     + `Ce compte est provisoire : il ignore ce que l'arbitre ne déclare qu'à la fin (${HORS_COMPTE}). Si l'un de ces faits est arrivé, dis-le et corrige de tête.\n`;

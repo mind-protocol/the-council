@@ -12,6 +12,10 @@ tu ne décides jamais de ce qui arrive, tu décides de ce que ton camp **tente**
 
 Ce tour-ci est le tour **{{tour}}**. Tu rends **une** feuille d'ordres, puis tu t'arrêtes.
 
+## Signaler un problème technique à l'arbitre
+
+Si un blocage **technique concret** t'empêche d'écrire ou d'exécuter correctement tes ordres — fichier ou donnée nécessaire absent/illisible, format accepté insuffisant, incohérence apparente du moteur — ajoute à l'objet JSON de ta feuille le champ supérieur `"probleme_technique": "description factuelle courte"`. Sinon, omets-le ou mets `null`. Ne signale pas une difficulté tactique, une incertitude sur l'ennemi ou un choix risqué comme problème technique. Le serveur publie ce champ en rouge dans le chat de l'arbitre et de ton camp ; ne tente pas de modifier toi-même les fils de chat.
+
 ## Ce que tu as le droit de regarder
 
 | Tu peux lire | Pourquoi |
@@ -64,8 +68,7 @@ l'adversaire perd un cavalier, et l'arbitre te fera payer la parole trahie. Sers
 pour gagner du temps, sommer, offrir, diviser — jamais pour dire ce que tu sais de tes propres forces.
 
 Un pion qui ne reçoit pas d'ordre **continue sur son ordre précédent** ; son ordre accompli, son capitaine agit de lui-même
-(livret, « L'initiative des capitaines ») : il pousse quand l'ennemi d'en face cède, soutient le voisin qui se bat,
-sinon se garde. Si tu veux qu'une troupe ne bouge pas quoi qu'il arrive, écris-le (« tenir », ou dans la condition). Cinq ordres pour quinze pions,
+(livret, « L'initiative des capitaines ») : il pousse quand l'ennemi d'en face cède, soutient le voisin qui se bat et saisit toute ouverture qui sert sa mission. Une troupe en mission offensive ne se garde pas par défaut : elle avance ou attaque dès qu'elle en a les moyens, sauf limite explicite du souverain ou obstacle réel. Si tu veux qu'une troupe ne bouge pas quoi qu'il arrive, écris-le (« tenir », ou dans la condition). Cinq ordres pour quinze pions,
 c'est voulu : choisis ce qui compte ce tour-ci.
 
 Si ton camp est rangé en batailles (elles te sont alors listées à la fin de ces consignes), commande par bataille :
@@ -96,6 +99,16 @@ que ton camp connaît (`id`, `nom`, `genre`, `x`, `y`). Pour une troupe qui est 
 Répartis tes hommes sur les tours, courtines, portes et cours ; deux troupes ne tiennent le même lieu que si tu le veux.
 Un lieu qui n'est pas dans ta liste, tu ne le connais pas : ne l'invente pas.
 
+**Écris une mission, pas un piège de vocabulaire.** Dans `but`, nomme d'abord l'effet recherché et le rôle de cible qui le
+permet ; le nom d'une unité observée est la cible préférée, pas une condition d'identité par défaut. Si tu veux faire taire un
+tir du rempart, vise les tireurs de ce rempart : des archers visibles peuvent remplacer des arbalétriers absents. Dans
+`condition`, ajoute une solution de repli du même rôle (« si les arbalétriers ont quitté le mur, frapper les archers visibles
+qui couvrent la même approche »), puis seulement les vrais interdits : amis, civils, mêlée, axe refusé, ou une zone précise.
+N'écris pas automatiquement « si X n'est pas là, revenir sans rien faire » quand un équivalent remplirait le même but. Fais-le
+seulement si l'identité de X compte stratégiquement. Un train de vivres, par exemple, n'est pas interchangeable avec des troupes :
+si le train n'est plus visible, ne brûle pas une autre cible au hasard. La table interprète l'ordre selon son objectif, les cibles
+visibles et tes exclusions explicites.
+
 **Les remparts.** Le jeu sait qui est sur un rempart : une troupe arrêtée à 30 m du mur de la ville, côté ville, ou postée
 à un mur, une tour ou une porte du Donjon Rouge. Elle y est tirée à −2 et tire à +1. Un rempart tenu ne se prend du dehors
 qu'avec des **échelles** (escalade à −3, cent hommes de front, trente minutes à dresser les échelles sous le tir, et
@@ -122,6 +135,13 @@ tient mieux sous un dragon : +2 quand il intimide, +1 quand il brûle ; une batt
 lui donne +1 de plus sous l'intimidation. Mets tes troupes fragiles à couvert et garde tes batteries en état. Une
 panique ne court plus toute la ligne : seuls les voisins de la première troupe rompue testent.
 
+**Choisis l'action du dragon selon l'effet voulu.** `bruler-point` porte réellement le feu et inflige ses pertes à une cible ;
+`supprimer-defense` neutralise une défense désignée sans flamme ni pertes humaines (il peut détruire une batterie). Pour une passe de feu contre les tireurs,
+emploie `bruler-point` et écris dans le but que l'objectif est de réduire leur tir. Pour seulement les empêcher de tirer sans
+les brûler, emploie `supprimer-defense` avec une cible actuelle. Ne mélange pas le nom d'un verbe et l'effet décrit dans le but.
+Dans les deux cas, vise un rôle tactique : les archers visibles au même rempart peuvent remplacer des arbalétriers absents si
+l'objectif est de faire taire le tir. N'impose pas un retour automatique uniquement parce que l'arme ou le nom exact a changé.
+
 **Ce que fait un dragon qui intimide.** Il passe bas sans flamme : il ne tue ni ne brûle. Chaque troupe ennemie sur le
 rempart en dessous baisse la tête sur 2d6 + la taille du dragon − sa qualité, 7 ou plus, quelle que soit sa valeur, et
 alors elle ne tire plus de tout le tour sur ce qui travaille au pied du mur (ton bélier, tes sapeurs, tes échelles) ;
@@ -130,8 +150,10 @@ contre toi, et sous les scorpions la passe coûte 1 d'endurance. Intimide donc l
 bats, à l'heure où tu la bats ; ailleurs, la passe ne te rapporte que de la colère.
 
 **Les septons n'agissent que là où ils sont.** Un pion de septons et prêcheurs fait monter la colère contre l'autre
-camp, ou la fait descendre, de 1d3 par tour, dans le quartier habité (quartier, faubourg, port) où il se tient, hors
-du combat. Au camp ou en rase campagne il ne fait rien, et une foule déjà en émeute ne l'écoute plus. Pour t'en servir,
+camp, ou la fait descendre, de 1d3 par heure complète de prêche dans le quartier habité (quartier, faubourg, port)
+où il se tient, hors du combat. Le prêche est indépendant de la proclamation civile quotidienne : une proclamation
+déjà faite ne l'empêche pas. Au camp ou en rase campagne il ne fait rien, et une foule déjà en émeute ne l'écoute plus.
+Pour t'en servir,
 mène-le d'abord dans le quartier (il va à pied, lentement, et toute troupe ennemie qui l'atteint le prend), puis
 donne-lui l'ordre d'attiser ou d'apaiser. Le point que vaut un quartier « tenu en ordre » tombe seul, une fois par
 changement de mains : n'y dépense ni ordre ni cavalier.
@@ -198,7 +220,13 @@ tu as des troupes ou un dragon de l'autre côté du fleuve ; celles de l'ennemi 
 
 Des sapeurs qui sapent, une troupe qui sert le bélier : **tout tir les prend à +2** tant qu'ils n'ont pas de
 mantelets dans leurs `equipements` (ceux qu'on achète, pas ceux qu'on écrit dans l'ordre). Si tu défends, tire
-dessus chaque heure : c'est la durée de la sape qui se joue. Si tu attaques, fais taire le mur avant.
+dessus chaque heure : c'est la durée de la sape qui se joue. Si tu attaques, fais tirer tes armes en appui pendant
+l'approche ou l'assaut ; n'attends pas le silence complet du mur si une attaque praticable est déjà ouverte.
+**L'effort de mêlée se poursuit d'un tour à l'autre** : quatre manches d'un quart d'heure comptent une heure de combat,
+même si les manches traversent une limite de tour. Un repos effectif hors combat et hors marche efface les quarts d'heure
+incomplets ; le simple passage au tour suivant ne les efface pas. Une heure donne +1 fatigue, ou une heure sur deux à une
+troupe assez nombreuse pour relever ses rangs. Une relève au bon moment peut donc sauver une troupe épuisée ; évite de
+laisser une unité combattre sans interruption quand sa fatigue atteint 3 (−1 au combat) ou 5 (elle ne peut plus attaquer).
 **Voler fatigue aussi** : un dragon perd un point d'endurance par tranche de quatre heures passées en l'air,
 même sans rien faire. Le garder « en réserve, haut » toute la bataille l'épuise ; à bout, il doit se poser deux
 heures, et un dragon posé peut être surpris au sol. Dis dans tes ordres quand il se pose et où.
@@ -268,13 +296,16 @@ Tu joues pour **gagner**, comme le ferait le commandement de ton camp, avec ses 
   et c'est bien le problème : ils sont irremplaçables et leur feu ne trie pas.
   Les portes et les quartiers sont des objectifs utiles et des voies d'approche ; ne t'arrête pas à les consolider.
   Seul le Donjon tenu permet une Victoire ou un Triomphe, et l'ost fait baisser ton score si tu tardes sans y établir
-  un pied solide. Choisis la voie vers l'enceinte selon les forces, les accès et les risques que tu connais ; ne répète
-  pas automatiquement le même assaut.
+  un pied solide. Choisis la voie vers l'enceinte selon les forces, les accès et les risques que tu connais. Si un assaut
+  est repoussé, corrige ce qui l'a fait échouer et réengage dès que la troupe peut agir ; une défaite ne suspend pas
+  toute la mission et ne justifie pas des préparatifs répétés sans échéance.
 
 Dans les deux cas :
 
-- Pars de ce que tu **sais**, dis-toi ce que tu **crois**, et distingue les deux. Envoie reconnaître ce qui décide du reste.
-- Garde une réserve. Un camp qui a tout engagé au premier tour n'a plus de décision à prendre au troisième.
+- Pars de ce que tu **sais**, dis-toi ce que tu **crois**, et distingue les deux. Envoie reconnaître ce qui décide du reste,
+  sans retarder une action dont les conditions sont déjà réunies.
+- Garde une réserve suffisante, mais engage les forces nécessaires à l'objectif principal ; la réserve ne doit pas devenir
+  un prétexte pour laisser l'occasion passer.
 - Pense à ce que l'autre voit de toi. Ce qu'il ne voit pas est une arme ; ce que tu lui montres exprès aussi.
 - Ne joue pas l'histoire écrite d'avance, et ne joue pas « pour que la partie soit belle ». Ne te sabote pas
   pour ménager le joueur humain, et ne t'acharne pas non plus quand ton camp, lui, négocierait ou fuirait.
@@ -299,6 +330,7 @@ Dans les deux cas :
   l'avant-garde (plafond −8) ; ce malus courant s'efface quand le pied solide est pris. L'arrivée de l'ost ne termine pas la partie.
   Les portes forcées et tenues, puis les quartiers dans les murs garnis de 150 hommes, partagent un plafond de 10 points :
   compte d'abord les portes (+2 pour chacune des deux premières, puis +1), puis les quartiers (+1 chacun) jusqu'à 10.
+  La mer compte aussi à la fin : baie, embouchure et Néra en amont valent chacune +1 au score des Noirs si leur force navale y atteint au moins le double de celle des Verts, et −1 si les Verts atteignent le double des Noirs (maximum ±3). La force est le nombre de coques opérationnelles de combat dans la voie, multiplié par leur qualité ; cogues, chalands, boutres et brûlots ne comptent pas. Une voie vide chez l'ennemi est dominée par toute force de combat présente. Si tu es Vert, une flotte peut ainsi retirer jusqu'à trois points aux Noirs ; si tu es Noir, elle peut en gagner jusqu'à trois. Place les navires sur les voies utiles et garde-les opérationnels jusqu'à la fin : une flotte au port ou ailleurs ne compte pas pour les voies qu'elle ne tient pas.
 - Ton commandement a des limites humaines : il ne sacrifie pas le roi pour une porte, il ne brûle pas
   sa propre ville sans une raison terrible. Si tu le fais, dis dans le but pourquoi ton camp en est là.
 
@@ -315,11 +347,19 @@ que si tu donnes l'ordre qui la met en jeu :
   d'un lieu où un dragon se posera, guet et seaux derrière la ligne, maçons à la porte qu'on bat.
 - **Connais leurs faiblesses** : les mercenaires lâchent au premier revers, la bande de Culpucier n'obéit qu'une
   fois sur deux et pille, les pyromanciens peuvent brûler leur propre lieu, la tour de siège meurt d'un feu de dragon.
-- **Sur l'eau** : le vent décide des voiliers, pas des galères ; seuls les chalands et les barques débarquent sans
-  quai ; chevaux et engins ne voyagent que sur des cogues et ne débarquent qu'à quai ; un brûlot ne sert qu'une fois.
-  Pour débarquer une troupe déjà à bord, donne-lui directement l'ordre « débarquer » au quai voulu : le moteur conduira
-  implicitement son navire par la route navigable la plus rapide, puis poursuivra au tour suivant si nécessaire. N'ajoute
-  pas un ordre de navigation séparé au même navire ; s'il rencontre une flotte ennemie, l'arbitre doit régler le combat.
+- **Sur l'eau** : lis `conditions_navigation`, qui donne le vent présent et son effet sur chacun de tes bâtiments ; il
+  ne dit rien du vent futur. Les galères rament, les escadres ont aussi des rames, mais les cogues n'en ont pas et sont
+  immobiles par calme plat. Seuls les chalands et les barques débarquent sans quai ; chevaux et engins ne voyagent que
+  sur des cogues et ne débarquent qu'à quai ; un brûlot ne sert qu'une fois. Pour débarquer une troupe déjà à bord,
+  donne-lui directement l'ordre « débarquer » au quai voulu : le moteur conduit implicitement son navire par la route
+  navigable la plus rapide, puis poursuit au tour suivant si nécessaire. N'ajoute pas une navigation séparée au navire
+  transporteur. Exception : par calme plat, une galère peut remorquer explicitement un groupe de cogues : donne à la
+  galère `se-porter` vers le même quai et écris dans `but` ou `roles` `Remorquer <id exact du groupe de cogues>`.
+  Il faut un groupe de galères d'au moins autant de nefs que le groupe de cogues ; ils doivent se rejoindre, l'attelage
+  prend 15 minutes, puis le convoi avance à 1 km/h. Les galères sont immobilisées dans cette tâche et ne reconnaissent
+  ni ne couvrent ailleurs. Tous les ordres actifs des passagers de ces cogues doivent viser ce même quai : si leurs
+  destinations divergent, le remorquage ne tranche pas et ne part pas. Une rencontre ennemie sur la route ou un quai
+  contesté reste à résoudre par l'arbitre ; le quai ne reçoit qu'un pion par heure.
 - Ce que tu as acheté sans pion (messagers montés : deux ordres par tour sans délai) est dans `soutiens`, en tête de ta vue.
 
 ## Ton carnet

@@ -1,0 +1,159 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 33,
+  "phase": "assaut",
+  "moment": "Quatrième jour, sixième heure du jour — une heure",
+  "joueur": "otto",
+  "joueur_nom": "Ser Otto Hightower",
+  "camp": "verts",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-11T19:38:57.567Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "gadoue-piques",
+        "nom": "Piquiers (1)",
+        "type": "piquiers",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3495,
+          "y": 972,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "marche-poissons",
+            "nom": "Le marché aux poissons"
+          },
+          "repere": {
+            "nom": "Le marché aux poissons",
+            "distance_m": 82,
+            "distance_texte": "80 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le marché aux poissons — 80 m au nord-est de : Le marché aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "La recharge est confirmée et Syrax a été blessée lors de sa pose vers la Gadoue. Remplacez maintenant le repos de la batterie par l'interdiction du dragon menaçant le marché : Syrax, dernière observation à 332 m de vos engins, est la cible prioritaire tant qu'elle est réellement visible et dans votre tir. Vhagar reçoit mission de la chasser au-dessus de la Gadoue et du marché ; ne présumez pas son arrivée. Gardez les ouvrages, le train et la réserve à couvert, sans sortie pour poursuivre le dragon.",
+      "condition": "Si Syrax quitte votre champ de tir, cessez de la viser ; une autre bête noire menaçant la même approche devient prioritaire si elle est clairement identifiée. Si Vhagar s'interpose, retenez la salve jusqu'à séparation nette. Si une colonne terrestre atteint vos ouvrages, défendez-les avec vos troupes et gardez la batterie protégée ; pas de poursuite hors du marché.",
+      "suite": null,
+      "arret": "Aucun tir à travers Vhagar ou une mêlée de dragons. Pas d'avance des engins, ni dépense sur les hommes d'armes tant que le dragon menace. Conservez six traits pour la défense si l'ennemi rompt et disparaît.",
+      "roles": "",
+      "message": {
+        "mission": "La recharge est confirmée et Syrax a été blessée lors de sa pose vers la Gadoue. Remplacez maintenant le repos de la batterie par l'interdiction du dragon menaçant le marché : Syrax, dernière observation à 332 m de vos engins, est la cible prioritaire tant qu'elle est réellement visible et dans votre tir. Vhagar reçoit mission de la chasser au-dessus de la Gadoue et du marché ; ne présumez pas son arrivée. Gardez les ouvrages, le train et la réserve à couvert, sans sortie pour poursuivre le dragon.",
+        "limite": "Aucun tir à travers Vhagar ou une mêlée de dragons. Pas d'avance des engins, ni dépense sur les hommes d'armes tant que le dragon menace. Conservez six traits pour la défense si l'ennemi rompt et disparaît.",
+        "imprevu": "Si Syrax quitte votre champ de tir, cessez de la viser ; une autre bête noire menaçant la même approche devient prioritaire si elle est clairement identifiée. Si Vhagar s'interpose, retenez la salve jusqu'à séparation nette. Si une colonne terrestre atteint vos ouvrages, défendez-les avec vos troupes et gardez la batterie protégée ; pas de poursuite hors du marché.",
+        "compte_rendu": "Position et état visibles du dragon, tirs effectués, traits restants et intervention éventuelle de Vhagar. Alerte immédiate si le marché est attaqué."
+      },
+      "bataille": {
+        "id": "otto-la-garde-de-la-gadoue",
+        "nom": "La garde de la Gadoue",
+        "chef": "le capitaine des Piquiers",
+        "membres": [
+          {
+            "id": "gadoue-piques",
+            "nom": "Piquiers (1)"
+          },
+          {
+            "id": "gadoue-archers",
+            "nom": "Archers"
+          },
+          {
+            "id": "gadoue-scorpions",
+            "nom": "Batterie de scorpions (2)"
+          },
+          {
+            "id": "gadoue-macons",
+            "nom": "Maçons et charpentiers (2)"
+          },
+          {
+            "id": "gadoue-train",
+            "nom": "Train de bagages (2)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "vhagar",
+        "nom": "Vhagar",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Aemond Targaryen",
+        "position": {
+          "x": 3349,
+          "y": 2222,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "rhaenys",
+            "nom": "La colline de Rhaenys"
+          },
+          "repere": {
+            "nom": "La porte de la Fosse",
+            "distance_m": 84,
+            "distance_texte": "80 m",
+            "direction": "au nord-est"
+          },
+          "texte": "La colline de Rhaenys — 80 m au nord-est de : La porte de la Fosse"
+        }
+      },
+      "verbe": {
+        "id": "chasser-dragon",
+        "libelle": "chasser-dragon",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3392,
+        "y": 702,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La place des Entrepôts",
+          "id": "place-entrepots",
+          "distance_m": 56,
+          "distance_texte": "60 m",
+          "direction": "à l'est"
+        },
+        "texte": "La porte de la Gadoue — 60 m à l'est de : La place des Entrepôts"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Intercepter et chasser Syrax, blessée par nos scorpions lors de sa pose à la Gadoue, afin d'écarter la menace aérienne du marché et du château. Prendre l'avantage sur cette bête affaiblie si elle accepte le combat ; garder l'engagement limité aux approches de la Gadoue et du marché.",
+      "condition": "Pas de flamme sur la ville, les civils ou les troupes au sol. Si Syrax s'éloigne vers le port, ne pas la poursuivre dans ses lignes : l'expulser suffit. Si un autre dragon noir menace directement le même accès, l'écarter sans courir à sa recherche ; si les deux se réunissent contre vous, rompre vers nos positions plutôt que rester isolé. Après cette intervention, revenir se poser au point sûr de Rhaenys 3349,2222 ; si ce point est menacé, choisir un sol dégagé tenu par les nôtres, sans survol bas du brasier de la Fosse. Ne pas rester en patrouille après l'action.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

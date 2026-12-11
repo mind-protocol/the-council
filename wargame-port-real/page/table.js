@@ -105,6 +105,7 @@ async function demarrer() {
     if (dTerrain?.elements) { try { reseau.avecTerrain(new TerrainChemin(dTerrain, fond), profilDe); } catch (e) { console.warn('terrain des marches non chargé', e); } }
   }
   const carte = new Carte($('carte'), { fond, bati, bornes, genre: cfg.genre_fond, zoomMax: cfg.zoom_max || 8, graphe, taillePionMin: cfg.taille_pion_min });
+  if (cfg.genre_fond === 'ville' && cfg.cadre_ville) carte.cadrer(...cfg.cadre_ville, 24);
   const Z = cfg.facteur_zoom || 1;   // les seuils d'affichage sont écrits pour la ville (pixels par mètre)
   const couleurDe = (j) => etat.sieges[j]?.couleur || '#555';
   // Le plan du château est posé sur la carte (page/chateau.js) : une troupe qui y a des « postes » se tient au point
@@ -248,9 +249,37 @@ async function demarrer() {
   const poserCiel = (c) => { $('carte').dataset.ciel = document.documentElement.dataset.ciel = c || 'jour'; };
   poserCiel(partie.ciel);
   // le temps qu'il fait et le vent (outils/meteo.mjs) : une pastille sur la carte, un voile de pluie ou de brouillard
+  let marqueVentCarte = null;
+  const directionsVent = ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ouest', 'ouest', 'nord-ouest'];
+  const poserVentSurCarte = (vent) => {
+    if (cfg.genre_fond !== 'ville') { if (marqueVentCarte) carte.retirerMarque(marqueVentCarte); marqueVentCarte = null; return; }
+    if (!vent) { if (marqueVentCarte) carte.retirerMarque(marqueVentCarte); marqueVentCarte = null; return; }
+    const baie = secteurs.find((s) => s.id === 'baie');
+    if (!baie?.centre) return;
+    if (!marqueVentCarte) marqueVentCarte = carte.marque(carte.gDessus, baie.centre[0], baie.centre[1]);
+    const g = marqueVentCarte.el; g.replaceChildren();
+    const fort = Math.max(0, Math.min(3, Number(vent.force) || 0));
+    const vers = (Math.round((((Number(vent.de) || 0) + 180) % 360) / 45) % 8);
+    const nomForce = ['Calme plat', 'Brise', 'Vent établi', 'Grand vent'][fort];
+    g.setAttribute('class', 'indicateur-vent'); g.setAttribute('role', 'img');
+    g.setAttribute('aria-label', fort ? `${nomForce}, vers le ${directionsVent[vers]}` : 'Calme plat');
+    const bulle = svg('g', { class: 'vent-bulle' }, g);
+    svg('circle', { class: 'vent-halo', cx: 0, cy: 0, r: 27 }, bulle);
+    if (fort) {
+      const fleche = svg('g', { class: 'vent-fleche', transform: `rotate(${vers * 45})` }, bulle);
+      svg('path', { class: 'vent-trait', d: 'M0 17 L0 -11 M0 -22 L10 -7 L0 -12 L-10 -7 Z' }, fleche);
+    } else {
+      svg('circle', { class: 'vent-calme', cx: 0, cy: 0, r: 8 }, bulle);
+    }
+    svg('rect', { class: 'vent-cartouche', x: -71, y: 33, width: 142, height: 31, rx: 9 }, g);
+    svg('text', { class: 'vent-valeur', x: 0, y: 46, 'text-anchor': 'middle' }, g).textContent = fort ? `${nomForce} · vers ${directionsVent[vers]}` : nomForce;
+    const jauge = svg('g', { class: 'vent-jauge' }, g);
+    for (let i = 0; i < 3; i++) svg('rect', { x: -15 + i * 15, y: 53, width: 10, height: 3, rx: 1.5, class: i < fort ? 'active' : '' }, jauge);
+  };
   const poserMeteo = (m) => {
     const carteEl = $('carte'); let b = document.getElementById('meteo');
-    if (!m) { b?.remove(); delete carteEl.dataset.temps; return; }
+    if (!m) { b?.remove(); delete carteEl.dataset.temps; poserVentSurCarte(null); return; }
+    poserVentSurCarte(m.vent);
     if (!b) { b = Object.assign(document.createElement('div'), { id: 'meteo' }); carteEl.appendChild(b); }
     carteEl.dataset.temps = m.brouillard ? 'brouillard' : m.pluie ? 'pluie' : m.chaleur ? 'chaleur' : 'clair';
     const icone = m.brouillard ? '🌫️' : m.pluie >= 2 ? '⛈️' : m.pluie ? '🌧️' : m.chaleur ? '🥵' : carteEl.dataset.ciel === 'nuit' ? '🌙' : '☀️';
@@ -467,6 +496,11 @@ async function demarrer() {
   const POSTURE_COMBAT = /(^|[^a-zà-ÿ])(au contact|aux prises|en mêlée|au combat|à l'assaut|donne l'assaut|sous le tir|sous les traits|tire|tirent|charge|chargent)(?![a-zà-ÿ])/i;
   const engageDe = (o, posture) => {
     const e = String(o?.engage || '').toLowerCase();
+    const texte = String(posture ?? o?.posture ?? '').toLowerCase();
+    // Une posture explicitement calme prime sur un ancien marqueur de combat.
+    if (/\bau repos\b|\ben repos\b|\bretir[ée]e?\b/.test(texte)) return null;
+    const traces = [o?.combat_au_tour, o?.combat_arbitre_au_tour].filter(Number.isFinite);
+    if (e && traces.length && Math.max(...traces) < Number(partie.tour)) return null;
     if (e) return /tir/.test(e) ? 'tir' : 'melee';
     if ((posture || '').length > 90) return null;      // un long récit cite des combats passés ou voisins : on ne devine pas
     const m = POSTURE_COMBAT.exec(posture || '');
@@ -489,7 +523,7 @@ async function demarrer() {
     for (const f of etat.forces) poserPion(f);
   }
   function poserPion(f) {
-    if (!f.lieu || f.a_bord_de) return; // une troupe embarquée se choisit dans la liste
+    if (!f.lieu || f.a_bord_de || ['détruite', 'détruit', 'hors jeu'].includes(String(f.etat || '').toLowerCase())) return; // une épave reste dans la vérité, pas comme unité active sur la carte
     const m = carte.marque(carte.gPions, f.x, f.y);
     m.ecart = true; m.ancre = f.id; m.echelle = echellePion(f.categorie);
     m.el.setAttribute('class', `pion ${f.a_moi ? 'mien' : 'autre'}${(f.camp || etat.camp) === 'verts' ? ' camp-verts' : ''}`);      // camp-verts : chiffre d'effectif vert (rouge pour les Noirs)
@@ -943,8 +977,7 @@ async function demarrer() {
     if (!el || x == null || y == null) return;
     const [sx, sy] = carte.versEcran(x, y), w = el.offsetWidth, h = el.offsetHeight;
     if (!w || !h) return;
-    const L = carte.L || hLettresMessagers.clientWidth, H = carte.H || hLettresMessagers.clientHeight;
-    el.style.transform = `translate(${Math.max(4, Math.min(sx - w / 2, L - w - 4))}px,${Math.max(42, Math.min(sy - h - 24, H - h - 4))}px)`;
+    el.style.transform = `translate(${sx - w / 2}px,${sy - h - 24}px)`;
   };
   // Pendant que l'arbitre résout, les cavaliers en route avancent le long de leur trajet, en temps réel : le tour
   // en cours va de 0 à 1 entre le lancement de l'arbitre et l'heure estimée de son retour (tour_etat.en_cours :
@@ -2302,7 +2335,7 @@ async function demarrer() {
       verrou = j.feuille;
       etat.tour_etat.rendues[siege] = true;
       cours = vide(); ordres = [];
-      $('message').textContent = `Feuille enregistrée : ${j.fichier}`;
+      $('message').textContent = '';
       majFeuille();
       fermerFiche(); majAnnuler();      // la fiche ouverte et le bouton « annuler » offraient encore de retoucher la feuille
       setTimeout(surveiller, 600);
@@ -2688,6 +2721,11 @@ async function demarrer() {
       if (notificationsEnAttente.length < 4) notificationsEnAttente.push(notes);
     }
   }
+  function notifierProblemeTechnique() {
+    const notes = [988, 784, 988];
+    if (gesteAudioNotif && jouerSequenceNotif(notes)) return;
+    if (notificationsEnAttente.length < 4) notificationsEnAttente.push(notes);
+  }
   // Le fil a deux interlocuteurs : l'arbitre (le MJ) et le conseiller de guerre du camp. On choisit à qui l'on parle.
   let destinataire = 'conseiller', conseillerOffert = false, dernierFil = [], sorts = {}, modeConseil = null;
   const choix = document.createElement('div');
@@ -2709,48 +2747,82 @@ async function demarrer() {
     if (!l.length && destinataire === 'parole') destinataire = 'conseiller';
   }
   // Le destinataire courant se lit avant d'envoyer : couleur du champ, texte d'invite, libellé du bouton.
-  // LA TRIBUNE A DEUX VOIX : le commentateur (le match, pour le public) et l'analyste (les mécaniques du jeu, pour
-  // son auteur). DEUX INTERRUPTEURS : les deux voix, une seule, ou aucune. Le choix vaut pour la prochaine prise de
+  // LA TRIBUNE A QUATRE VOIX : commentateur, analyste du jeu, coach des joueurs, coach du MJ. Chaque voix a son interrupteur.
+  // Le choix vaut pour la prochaine prise de
   // parole ; le serveur le garde (/api/tribune-mode). Un serveur d'avant (sans « voix_tribune ») ne sait que basculer.
-  var modeTribune = 'commentateur', barreTribune = null, voixTribune = { commentateur: false, analyste: false, coach: false }, tribuneAncienne = false, versTribuneChoisi = false;
-  function majModeTribune(mode, voix) {
+  var modeTribune = 'commentateur', barreTribune = null, voixTribune = { commentateur: false, analyste: false, coach: false, coach_mj: false }, tribuneAncienne = false, versTribuneChoisi = false;
+  let controleTourSouffleur = null;
+  function majModeTribune(mode, voix, souffleur = null, lanceurActif = false) {
     if (!arbitre) return;
     tribuneAncienne = !voix;
-    voixTribune = voix ? { commentateur: !!voix.commentateur, analyste: !!voix.analyste, coach: !!voix.coach } : { commentateur: mode === 'commentateur', analyste: mode === 'analyste', coach: false };
+    voixTribune = voix ? { commentateur: !!voix.commentateur, analyste: !!voix.analyste, coach: !!voix.coach, coach_mj: !!voix.coach_mj } : { commentateur: mode === 'commentateur', analyste: mode === 'analyste', coach: false, coach_mj: false };
     modeTribune = voixTribune.analyste && !voixTribune.commentateur ? 'analyste' : 'commentateur';
     if (!barreTribune) {
       barreTribune = document.createElement('div');
       barreTribune.id = 'mode-tribune'; barreTribune.setAttribute('role', 'group'); barreTribune.setAttribute('aria-label', 'La voix de la tribune');
-      barreTribune.innerHTML = '<button type="button" data-mode="commentateur" title="Il raconte le match : ce qui se joue, les pronostics, les paris">🎙 Commentateur</button><button type="button" data-mode="coach" title="Il décortique chaque ordre et chaque lettre des IA : ce que le chef savait, ce qu’on lui demande, ses outils, et quoi changer pour qu’il joue mieux">🎓 Coach</button><button type="button" data-mode="analyste" title="Il démonte les mécaniques du jeu : résolutions, barème, qui savait quoi, et ce qu’il faudrait changer">🔧 Analyste</button>';
+      barreTribune.innerHTML = '<button type="button" data-mode="commentateur" title="Il raconte le match : ce qui se joue, les pronostics, les paris">🎙 Commentateur</button><button type="button" data-mode="coach" title="Il décortique les ordres et les lettres des joueurs IA">🎓 Coach des joueurs</button><button type="button" data-mode="analyste" title="Il démonte les mécaniques du jeu : résolutions, barème et information">🔧 Analyste</button><button type="button" data-mode="coach_mj" title="Il examine les arbitrages du MJ sous l’angle du réalisme, de la stratégie et de l’intérêt ludique ; il suggère des changements sans les appliquer">⚖️ Coach du MJ</button>';
       barreTribune.addEventListener('click', async (e) => {
         const b = e.target.closest('button[data-mode]'); if (!b) return;
         const k = b.dataset.mode, actif = !voixTribune[k];
         if (tribuneAncienne && !actif) { avis('Ce serveur ne sait encore que basculer d’une voix à l’autre : relancez-le pour pouvoir les rendre actives ou inactives toutes les deux.'); return; }
         try {
           const r = await envoyer(api('tribune-mode'), 'POST', { voix: k, actif, mode: k }); majModeTribune(r.mode || k, r.voix); await majFil();
-          const c = voixTribune.commentateur, a = voixTribune.analyste;
-          if (voixTribune.coach || k === 'coach') { const noms = [c && 'le commentateur', voixTribune.coach && 'le coach', a && 'l’analyste'].filter(Boolean); avis(noms.length ? 'Voix actives dès la prochaine prise de parole : ' + noms.join(', ') + '.' + (k === 'coach' && voixTribune.coach ? ' Le coach décortique les ordres et les lettres des IA et propose quoi changer.' : '') : 'Aucune voix active : la tribune se tait d’un tour à l’autre. Vos messages partent toujours à qui vous choisissez dans la liste.'); }
-          else avis(c && a ? 'Les deux voix : dès la prochaine prise de parole, le commentateur raconte le match, puis l’analyste démonte les mécaniques.' : a ? 'Analyste seul : dès la prochaine prise de parole, la tribune démonte les mécaniques du jeu.' : c ? 'Commentateur seul : dès la prochaine prise de parole, la tribune raconte le match.' : 'Les deux voix sont inactives : la tribune se tait d’un tour à l’autre. Vos messages partent toujours à qui vous choisissez dans la liste.');
+          const noms = [voixTribune.commentateur && 'le commentateur', voixTribune.coach && 'le coach des joueurs', voixTribune.analyste && 'l’analyste', voixTribune.coach_mj && 'le coach du MJ'].filter(Boolean);
+          const detail = k === 'coach_mj' && voixTribune.coach_mj ? ' Il examine les arbitrages après résolution et suggère un changement quand les traces le justifient.' : k === 'coach' && voixTribune.coach ? ' Le coach des joueurs décortique leurs ordres et leurs lettres.' : '';
+          avis(noms.length ? 'Voix actives dès la prochaine prise de parole : ' + noms.join(', ') + '.' + detail : 'Aucune voix active : la tribune se tait d’un tour à l’autre. Vos messages partent toujours à qui vous choisissez dans la liste.');
         }
         catch (err) { $('etat-fil').textContent = err.message || String(err); }
       });
       $('question').before(barreTribune);
       const choixT = document.createElement('label');
       choixT.id = 'vers-tribune';
-      choixT.innerHTML = 'Envoyer à <select id="choix-tribune" aria-label="À qui part votre message"><option value="commentateur">🎙 Commentateur</option><option value="coach">🎓 Coach</option><option value="analyste">🔧 Analyste</option><option value="deux">Commentateur et analyste</option><option value="tous">Les trois</option></select>';
+      choixT.innerHTML = 'Envoyer à <select id="choix-tribune" aria-label="À qui part votre message"><option value="commentateur">🎙 Commentateur</option><option value="coach">🎓 Coach des joueurs</option><option value="analyste">🔧 Analyste</option><option value="coach_mj">⚖️ Coach du MJ</option><option value="deux">Commentateur et analyste</option><option value="tous">Toutes les voix</option></select>';
       $('question').prepend(choixT);
       $('choix-tribune').addEventListener('change', () => { versTribuneChoisi = true; majDestinataire(); });
+    }
+    const selectTribune = $('choix-tribune');
+    if (selectTribune) {
+      const ancienChoix = selectTribune.value;
+      for (const o of [...selectTribune.querySelectorAll('option[data-souffleur]')]) o.remove();
+      if (souffleur?.actif) for (const cible of souffleur.cibles || []) {
+        const o = document.createElement('option'); o.value = 'souffleur:' + cible.id; o.textContent = `🗣 ${cible.nom} · souffleur`; o.dataset.souffleur = '1'; selectTribune.append(o);
+      }
+      if ([...selectTribune.options].some((o) => o.value === ancienChoix)) selectTribune.value = ancienChoix;
     }
     // tant que vous n'avez rien choisi dans la liste, elle suit les voix actives
     if (!versTribuneChoisi && $('choix-tribune')) $('choix-tribune').value = 'commentateur';      // par défaut on parle au commentateur, quelles que soient les voix allumées
     for (const b of barreTribune.querySelectorAll('button')) b.setAttribute('aria-pressed', String(!!voixTribune[b.dataset.mode]));
+    if (souffleur?.actif) {
+      if (!controleTourSouffleur) {
+        controleTourSouffleur = document.createElement('div'); controleTourSouffleur.id = 'controle-souffleur-tour';
+        controleTourSouffleur.innerHTML = '<span></span><button type="button" class="principal">Continuer</button>';
+        $('question').before(controleTourSouffleur);
+        controleTourSouffleur.querySelector('button').onclick = async () => {
+          const b = controleTourSouffleur.querySelector('button'); b.disabled = true;
+          try { await envoyer(api('souffleur'), 'POST', { action: 'continuer' }); await majFil(); }
+          catch (err) { $('etat-fil').textContent = err.message; }
+          b.disabled = false;
+        };
+      }
+      controleTourSouffleur.hidden = false;
+      controleTourSouffleur.querySelector('span').textContent = lanceurActif ? `Souffleur · tour ${souffleur.tour} en cours, pause au terme du tour.` : `Souffleur · en pause avant le tour ${souffleur.tour}.`;
+      controleTourSouffleur.querySelector('button').textContent = lanceurActif ? 'Tour en cours' : `Lancer le tour ${souffleur.tour}`;
+      controleTourSouffleur.querySelector('button').disabled = !!lanceurActif;
+    } else if (controleTourSouffleur) controleTourSouffleur.hidden = true;
     majDestinataire();
   }
   function majDestinataire() {
     if (arbitre) {
-      const vers = $('choix-tribune')?.value || (voixTribune.commentateur && voixTribune.analyste ? 'deux' : modeTribune), an = vers === 'analyste', co = vers === 'coach', deux = vers === 'deux' || vers === 'tous';
-      $('texte-question').placeholder = vers === 'tous' ? 'Aux trois voix : « pourquoi Otto dégarnit-il la porte du Roi ? »' : deux ? 'Aux deux voix : « pourquoi Otto dégarnit-il la porte du Roi ? »' : co ? 'Au coach : « que manquait-il à cette lettre pour être exécutée ? »' : an ? 'À l’analyste : « pourquoi le commandant de la porte n’a-t-il rien su ? »' : 'Au commentateur : « pourquoi Otto dégarnit-il la porte du Roi ? »';
-      $('question').querySelector('button[type=submit]').textContent = vers === 'tous' ? 'Demander aux trois' : deux ? 'Demander aux deux' : co ? 'Demander au coach' : an ? 'Demander à l’analyste' : 'Demander au commentateur';
+      const vers = $('choix-tribune')?.value || (voixTribune.commentateur && voixTribune.analyste ? 'deux' : modeTribune);
+      if (vers.startsWith('souffleur:')) {
+        const nom = $('choix-tribune')?.selectedOptions?.[0]?.textContent?.replace(/^🗣\s*/, '') || 'ce souverain';
+        $('texte-question').placeholder = `Consigne privée à ${nom} : « concentre tes éclaireurs sur les accès au Donjon »`;
+        $('question').querySelector('button[type=submit]').textContent = `Souffler à ${nom.split(' · ')[0]}`;
+        return;
+      }
+      const an = vers === 'analyste', co = vers === 'coach', cmj = vers === 'coach_mj', deux = vers === 'deux' || vers === 'tous';
+      $('texte-question').placeholder = vers === 'tous' ? 'Aux quatre voix : « qu’est-ce qui a rendu cette partie si lente ? »' : deux ? 'Aux deux voix : « pourquoi Otto dégarnit-il la porte du Roi ? »' : cmj ? 'Au coach du MJ : « ses arbitrages favorisent-ils la prudence ? »' : co ? 'Au coach des joueurs : « que manquait-il à cette lettre ? »' : an ? 'À l’analyste : « pourquoi le commandant de la porte n’a-t-il rien su ? »' : 'Au commentateur : « pourquoi Otto dégarnit-il la porte du Roi ? »';
+      $('question').querySelector('button[type=submit]').textContent = vers === 'tous' ? 'Demander aux quatre' : deux ? 'Demander aux deux' : cmj ? 'Demander au coach du MJ' : co ? 'Demander au coach des joueurs' : an ? 'Demander à l’analyste' : 'Demander au commentateur';
       return;
     }
     const versParole = destinataire === 'parole', nomP = versParole ? (voix.interlocuteurs || []).find((q) => q.id === $('choix-interlocuteur').value)?.nom || 'ce personnage' : '';
@@ -3088,10 +3160,11 @@ async function demarrer() {
     dessinerFrise();
     const liste = dernierFil.filter((m) => m.de !== 'cavalier'), vivantes = propositionsVivantes();
     $('messages').innerHTML = liste.length ? liste.map((m) => {
+      if (m.technique) return `<li class="signalement-technique" data-quand="${esc(m.quand)}"><span class="qui">⚠ Problème technique — ${esc(m.role || 'agent')}${m.pour_camp ? ` · camp ${esc(m.pour_camp)}` : ''}${m.tour != null ? ` · tour ${esc(m.tour)}` : ''}</span>${texteRiche(m.texte)}</li>`;
       const conseil = m.fil === 'conseiller';
-      const qui = m.vers_commandant ? `${m.de === 'conseiller' ? 'Le chef des armées' : etat.sieges[m.de]?.nom || m.de} → ${m.vers_commandant.nom}` : m.de === 'cavalier' ? (rapCav?.quiFil(m) || 'Un cavalier') : m.de === 'parole' ? `${m.nom}${m.a ? ' → ' + m.a : ''}, de vive voix` : m.parole ? `${etat.sieges[m.de]?.nom || m.de}${m.au_nom_de ? ' (' + m.au_nom_de + ')' : ''} → ${m.vers?.nom || '?'}, de vive voix` : m.de === 'mj' ? (m.compte_rendu ? `L'arbitre — compte rendu du tour ${m.tour}` : m.depeche ? `L'arbitre — tour ${m.tour}${m.zone ? ' — ' + m.zone : ''}` : "L'arbitre") + (m.pour_camp ? `, aux ${m.pour_camp}` : '') : m.de === 'public' ? 'Vous → ' + ({ coach: 'le coach', analyste: 'l’analyste', deux: 'le commentateur et l’analyste', tous: 'les trois voix', commentateur: 'le commentateur' }[m.vers] || 'la tribune') : m.de === 'commentateur' ? (m.moment === 'question' ? (m.mode === 'analyste' ? 'L’analyste' : m.mode === 'coach' ? 'Le coach' : 'Le commentateur') : `${m.mode === 'analyste' ? 'L’analyste' : m.mode === 'coach' ? 'Le coach' : 'Le commentateur'} — ${m.moment === 'avant' ? 'avant' : 'après'} le tour ${m.tour}`) : m.de === 'conseiller' ? 'Le chef des armées' : m.de === 'table' ? 'La table'
+      const qui = m.de === 'souffleur' ? `Vous → ${m.vers} · souffleur` : m.vers_commandant ? `${m.de === 'conseiller' ? 'Le chef des armées' : etat.sieges[m.de]?.nom || m.de} → ${m.vers_commandant.nom}` : m.de === 'cavalier' ? (rapCav?.quiFil(m) || 'Un cavalier') : m.de === 'parole' ? `${m.nom}${m.a ? ' → ' + m.a : ''}, de vive voix` : m.parole ? `${etat.sieges[m.de]?.nom || m.de}${m.au_nom_de ? ' (' + m.au_nom_de + ')' : ''} → ${m.vers?.nom || '?'}, de vive voix` : m.de === 'mj' ? (m.compte_rendu ? `L'arbitre — compte rendu du tour ${m.tour}` : m.depeche ? `L'arbitre — tour ${m.tour}${m.zone ? ' — ' + m.zone : ''}` : "L'arbitre") + (m.pour_camp ? `, aux ${m.pour_camp}` : '') : m.de === 'public' ? 'Vous → ' + ({ coach: 'le coach des joueurs', coach_mj: 'le coach du MJ', analyste: 'l’analyste', deux: 'le commentateur et l’analyste', tous: 'toutes les voix', commentateur: 'le commentateur' }[m.vers] || 'la tribune') : m.de === 'commentateur' ? (m.moment === 'question' ? (m.mode === 'analyste' ? 'L’analyste' : m.mode === 'coach' ? 'Le coach des joueurs' : m.mode === 'coach_mj' ? 'Le coach du MJ' : 'Le commentateur') : `${m.mode === 'analyste' ? 'L’analyste' : m.mode === 'coach' ? 'Le coach des joueurs' : m.mode === 'coach_mj' ? 'Le coach du MJ' : 'Le commentateur'} — ${m.moment === 'avant' ? 'avant' : 'après'} le tour ${m.tour}`) : m.de === 'conseiller' ? 'Le chef des armées' : m.de === 'table' ? 'La table'
         : (etat.sieges[m.de]?.nom || m.de) + (conseil ? ' → le chef des armées' : " → l'arbitre");
-      const classe = m.de === 'cavalier' ? 'du-cavalier' : m.de === 'parole' ? 'de-personnage' + (m.silence ? ' silence' : '') : m.parole ? 'de-moi vers-parole' : m.de === 'mj' ? (m.compte_rendu ? 'compte-rendu de-arbitre' : 'de-arbitre') : m.de === 'commentateur' ? 'du-commentateur' : m.de === 'conseiller' ? 'du-conseiller' : m.de === 'table' ? 'de-table' : 'de-moi ' + (conseil ? 'vers-conseiller' : 'vers-arbitre');
+      const classe = m.de === 'souffleur' ? 'de-moi vers-souffleur' : m.de === 'cavalier' ? 'du-cavalier' : m.de === 'parole' ? 'de-personnage' + (m.silence ? ' silence' : '') : m.parole ? 'de-moi vers-parole' : m.de === 'mj' ? (m.compte_rendu ? 'compte-rendu de-arbitre' : 'de-arbitre') : m.de === 'commentateur' ? 'du-commentateur' + (m.mode === 'analyste' ? ' de-analyste' : m.mode === 'coach' ? ' de-coach' : m.mode === 'coach_mj' ? ' de-coach-mj' : '') : m.de === 'conseiller' ? 'du-conseiller' : m.de === 'table' ? 'de-table' : 'de-moi ' + (conseil ? 'vers-conseiller' : 'vers-arbitre');
       const commandantFil = m.vers_commandant ? { id: m.vers_commandant.id, nom: m.vers_commandant.nom, titre: 'Commandant de ' + (m.vers_commandant.bataille_nom || '') } : m.de === 'cavalier' ? cmdNommes.get(m.bulle?.bataille) : null;
       const quiHTML = commandantFil ? `<span class="qui-identite"><img src="/page/icones-commandants/${encodeURIComponent(commandantFil.id)}.svg" alt=""><span>${esc(commandantFil.nom)}<small>${esc(commandantFil.titre || '')} · ${esc(qui)}</small></span></span>` : esc(qui);
       const ajoutees = m.carte?.ajouter || [];
@@ -3414,22 +3487,31 @@ async function demarrer() {
   // Les phrases s'accumulent jusqu'à celle qui porte un renvoi [n] : la bulle se pose sur ce geste. Le reste va à l'objectif.
   function decouperParoles(m) {
     const connus = new Map((m.gestes || []).map((g) => [g.n, g])), segs = [];
+    const coachMj = m.de === 'commentateur' && m.mode === 'coach_mj';
+    const paragraphes = coachMj ? String(m.texte || '').split(/\n\s*\n+/) : [String(m.texte || '')];
+    const ancreLibre = () => {
+      const lieu = (m.carte?.ajouter || []).find((p) => p.lieu)?.lieu, montre = (m.surbrillance || []).find((e) => e.x != null);
+      return m.de !== 'conseiller' && montre ? montre : lieu ? { genre: null, nom: lieu.texte, x: lieu.x, y: lieu.y } : objectif();
+    };
     let cour = [];
     let gras = false;      // un passage en gras peut enjamber deux phrases (« **A. Daemon porte le coup.** ») : on le referme et on le rouvre
-    for (let ph of String(m.texte || '').split(/(?<=[.!?…»])\s+|\n+/)) {
-      if (!ph.trim()) continue;
-      const impair = (ph.match(/\*\*/g) || []).length % 2 === 1;
-      if (gras) ph = /^\s*[-*]\s/.test(ph) ? ph.replace(/^(\s*[-*]\s+)/, '$1**') : '**' + ph;
-      gras = gras !== impair;
-      if (gras) ph += '**';
-      cour.push(ph);
-      const ns = [...ph.matchAll(/\[(\d+)\]/g)].map((x) => Number(x[1])).filter((n) => connus.has(n));
-      if (ns.length) { segs.push({ phrases: cour, ns, ancre: ancreGeste(connus.get(ns[0])) }); cour = []; }
+    for (const paragraphe of paragraphes) {
+      for (let ph of paragraphe.split(/(?<=[.!?…»])\s+|\n+/)) {
+        if (!ph.trim()) continue;
+        const impair = (ph.match(/\*\*/g) || []).length % 2 === 1;
+        if (gras) ph = /^\s*[-*]\s/.test(ph) ? ph.replace(/^(\s*[-*]\s+)/, '$1**') : '**' + ph;
+        gras = gras !== impair;
+        if (gras) ph += '**';
+        cour.push(ph);
+        const ns = [...ph.matchAll(/\[(\d+)\]/g)].map((x) => Number(x[1])).filter((n) => connus.has(n));
+        if (ns.length) { segs.push({ phrases: cour, ns, ancre: ancreGeste(connus.get(ns[0])) }); cour = []; }
+      }
+      // Le coach MJ écrit une analyse par paragraphe. En l'absence de gestes, les renvois [n]
+      // ne peuvent pas servir de séparateurs : chaque paragraphe devient donc sa propre bulle.
+      if (coachMj && cour.length) { segs.push({ phrases: cour, ns: [], ancre: ancreLibre() }); cour = []; }
     }
     if (cour.length) {
-      const lieu = (m.carte?.ajouter || []).find((p) => p.lieu)?.lieu, montre = (m.surbrillance || []).find((e) => e.x != null);
-      const ancre = m.de !== 'conseiller' && montre ? montre : lieu ? { genre: null, nom: lieu.texte, x: lieu.x, y: lieu.y } : objectif();
-      segs.push({ phrases: cour, ns: [], ancre });
+      segs.push({ phrases: cour, ns: [], ancre: ancreLibre() });
     }
     // En fin de présentation du chef des armées : une bulle par demande de commandant, posée sur lui, avec la réponse
     // que le chef propose. Dans le déroulé : ✓ l'envoie telle quelle, ✗ ne répond rien, 🎙 la réécrit (page/reponses.js).
@@ -3453,7 +3535,7 @@ async function demarrer() {
     for (const [m, segs] of lots) for (const seg of segs) {
       const moi = !presentable(m), i = rang++;
       const el = document.createElement('div');
-      el.className = `parole${moi ? ' de-moi' : ''}${m.de === 'mj' ? ' de-arbitre' : m.de === 'commentateur' ? ' de-commentateur' + (m.mode === 'analyste' ? ' de-analyste' : m.mode === 'coach' ? ' de-coach' : '') : ''}${anime ? ' arrive' : ''}`;
+      el.className = `parole${moi ? ' de-moi' : ''}${m.de === 'mj' ? ' de-arbitre' : m.de === 'commentateur' ? ' de-commentateur' + (m.mode === 'analyste' ? ' de-analyste' : m.mode === 'coach' ? ' de-coach' : m.mode === 'coach_mj' ? ' de-coach-mj' : '') : ''}${anime ? ' arrive' : ''}`;
       if (anime) el.style.animationDelay = (i * 0.55).toFixed(2) + 's';
       el.dataset.gestes = seg.ns.join(',');
       const dit = seg.phrases.map((ph) => {
@@ -3533,13 +3615,13 @@ async function demarrer() {
     const pied = Object.assign(document.createElement('div'), { className: 'pied commandes' });
     pied.innerHTML = `${dit}<span class="compte">${i + 1} / ${paroles.length}</span>
       <button type="button" data-d="avant" ${i ? '' : 'disabled'} title="Passage précédent (←)" aria-label="Passage précédent">←</button>
-      ${deroule.message.de === 'mj' ? '<button type="button" data-d="dire" title="Poser une question à l\'arbitre sur ce passage, à la voix ou au clavier" aria-label="Poser une question à l\'arbitre sur ce passage">🎙</button>' : arbitre && deroule.message.de === 'commentateur' ? boutonsPouces(deroule.message, i) + '<button type="button" data-d="repondre" title="Répondre au commentateur sur ce passage, à la voix ou au clavier" aria-label="Répondre au commentateur sur ce passage">🎙</button>' + (deroule.message.mode === 'analyste' || deroule.message.mode === 'coach' ? '<button type="button" data-d="copier" title="Copier cette bulle dans le presse-papiers" aria-label="Copier cette bulle">📋</button>' : '') : lectureSeule() && !verrou ? '' : `<button type="button" class="oui" data-d="oui" title="D'accord (↑)" aria-label="D'accord">✓</button>
+      ${deroule.message.de === 'mj' ? '<button type="button" data-d="dire" title="Poser une question à l\'arbitre sur ce passage, à la voix ou au clavier" aria-label="Poser une question à l\'arbitre sur ce passage">🎙</button>' : arbitre && deroule.message.de === 'commentateur' ? boutonsPouces(deroule.message, i) + '<button type="button" data-d="repondre" title="Répondre à cette voix de la tribune sur ce passage, à la voix ou au clavier" aria-label="Répondre à cette voix de la tribune sur ce passage">🎙</button>' + (deroule.message.mode === 'analyste' || deroule.message.mode === 'coach' || deroule.message.mode === 'coach_mj' ? '<button type="button" data-d="copier" title="Copier cette bulle dans le presse-papiers" aria-label="Copier cette bulle">📋</button>' : '') : lectureSeule() && !verrou ? '' : `<button type="button" class="oui" data-d="oui" title="D'accord (↑)" aria-label="D'accord">✓</button>
       <button type="button" class="non" data-d="non" title="Non (↓)" aria-label="Non">✗</button>
       <button type="button" data-d="dire" title="Répondre à ce passage, à la voix ou au clavier" aria-label="Répondre à ce passage">🎙</button>`}
       <button type="button" class="suite" data-d="apres" title="${fin ? (n ? 'Terminer et envoyer mes réponses' : 'Terminer') : 'Passer à la suite (→)'}">${fin ? (n ? `Envoyer (${n})` : 'Fin') : '→'}</button>`;
     p.el.append(pied);
     p.el.querySelector('.aide-touches')?.remove();
-    p.el.insertAdjacentHTML('beforeend', `<div class="aide-touches">${deroule.message.de === 'commentateur' ? (arbitre ? (deroule.message.mode === 'analyste' || deroule.message.mode === 'coach' ? (deroule.message.mode === 'coach' ? 'Le coach' : 'L’analyste') + ' · ← → passer · ↑ 👍 · ↓ 👎 · 🎙 répondre · 📋 copier · Échap quitter' : 'En direct de la tribune · ← → passer · ↑ 👍 · ↓ 👎 · 🎙 répondre · Échap quitter') : 'En direct de la tribune · ← → passer · Échap quitter') : deroule.message.de === 'mj' ? "L'arbitre présente le tour · ← → passer · Échap quitter" : '← → ou Entrée passer · ↑ d’accord · ↓ non · Espace micro · Échap quitter'}</div>`);
+    p.el.insertAdjacentHTML('beforeend', `<div class="aide-touches">${deroule.message.de === 'commentateur' ? (arbitre ? (deroule.message.mode === 'analyste' || deroule.message.mode === 'coach' || deroule.message.mode === 'coach_mj' ? (deroule.message.mode === 'coach' ? 'Le coach des joueurs' : deroule.message.mode === 'coach_mj' ? 'Le coach du MJ' : 'L’analyste') + ' · ← → passer · ↑ 👍 · ↓ 👎 · 🎙 répondre · 📋 copier · Échap quitter' : 'En direct de la tribune · ← → passer · ↑ 👍 · ↓ 👎 · 🎙 répondre · Échap quitter') : 'En direct de la tribune · ← → passer · Échap quitter') : deroule.message.de === 'mj' ? "L'arbitre présente le tour · ← → passer · Échap quitter" : '← → ou Entrée passer · ↑ d’accord · ↓ non · Espace micro · Échap quitter'}</div>`);
     if (seg.reponse) p.el.querySelector('.aide-touches').textContent = '↑ ✓ envoyer cette réponse au commandant · ↓ ✗ ne rien répondre · Espace 🎙 la réécrire · ← → passer';
     pied.addEventListener('click', (e) => {
       const pouce = e.target.closest('button[data-pouce]');
@@ -3559,7 +3641,7 @@ async function demarrer() {
     if (!deroule) return;
     const m = deroule.message, seg = paroles[deroule.i]?.seg, rang = seg && paroles.length > 1 ? ` (${deroule.i + 1}/${paroles.length})` : '';
     const t = String(seg ? seg.phrases.join(' ') : m.texte || '').replace(/\s*\[\d+\]/g, '').replace(/[ \t]+\n/g, '\n').trim();
-    const entete = `${m.mode === 'coach' ? 'Coach' : 'Analyste'} — ${m.moment === 'question' ? 'réponse' : m.moment === 'avant' ? 'avant' : 'après'}${m.moment === 'question' ? '' : ' le'} tour ${m.tour}${rang}\n`;
+    const entete = `${m.mode === 'coach' ? 'Coach des joueurs' : m.mode === 'coach_mj' ? 'Coach du MJ' : 'Analyste'} — ${m.moment === 'question' ? 'réponse' : m.moment === 'avant' ? 'avant' : 'après'}${m.moment === 'question' ? '' : ' le'} tour ${m.tour}${rang}\n`;
     let ok = false;
     try { await navigator.clipboard.writeText(entete + t); ok = true; }
     catch {      // presse-papiers refusé (page sans focus, navigateur ancien) : le vieux moyen
@@ -3576,8 +3658,8 @@ async function demarrer() {
   function repondreAuCommentateur(i) {
     const p = paroles[i]; if (!p || !deroule || deroule.message.de !== 'commentateur') return;
     const pied = p.el.querySelector('.pied');
-    // la réponse va à la voix qui a parlé dans cette bulle : le coach, l'analyste ou le commentateur
-    const voixBulle = deroule.message.mode === 'coach' ? 'coach' : deroule.message.mode === 'analyste' ? 'analyste' : 'commentateur', aQui = voixBulle === 'coach' ? 'au coach' : voixBulle === 'analyste' ? 'à l’analyste' : 'au commentateur';
+    // la réponse va à la voix qui a parlé dans cette bulle
+    const voixBulle = deroule.message.mode === 'coach_mj' ? 'coach_mj' : deroule.message.mode === 'coach' ? 'coach' : deroule.message.mode === 'analyste' ? 'analyste' : 'commentateur', aQui = voixBulle === 'coach_mj' ? 'au coach du MJ' : voixBulle === 'coach' ? 'au coach des joueurs' : voixBulle === 'analyste' ? 'à l’analyste' : 'au commentateur';
     pied.innerHTML = '<textarea rows="2" placeholder="Votre réponse ' + aQui + '… (Entrée pour l’envoyer)" aria-label="Votre réponse ' + aQui + '"></textarea><button type="button" class="envoyer">Envoyer</button><button type="button" data-d="retour">Annuler</button>';
     const zone = pied.querySelector('textarea'), bouton = pied.querySelector('.envoyer');
     const partir = async () => {
@@ -3717,7 +3799,9 @@ async function demarrer() {
       p.lien.style.display = p.point.style.display = w ? '' : 'none';
       if (!w) continue;
       const cands = [];
-      for (let k = 0; k < 7; k++) cands.push([sx + 22, sy - h - 16 - k * 46], [sx - w - 22, sy - h - 16 - k * 46], [sx + 22, sy + 16 + k * 46], [sx - w - 22, sy + 16 + k * 46]);
+      // Les cartouches se posent d'abord sous le point désigné par la bulle ; ils ne remontent au-dessus
+      // que si la carte ou un autre message ne laisse pas de place en dessous.
+      for (let k = 0; k < 7; k++) cands.push([sx + 22, sy + 16 + k * 46], [sx - w - 22, sy + 16 + k * 46], [sx + 22, sy - h - 16 - k * 46], [sx - w - 22, sy - h - 16 - k * 46]);
       const libre = ([x, y]) => !pris.some((q) => x < q.x + q.w + 8 && x + w + 8 > q.x && y < q.y + q.h + 8 && y + h + 8 > q.y);
       const dedans = ([x, y]) => x >= 4 && y >= 44 && x + w <= L - 4 && y + h <= H - 4;
       // rien ne tient à côté de l'ancre : on ramène la bulle dans la carte, au-dessus ou au-dessous
@@ -4054,7 +4138,7 @@ async function demarrer() {
   async function majFil() {
     majScore(); majParis();
     const f = await lire(api('chat'));
-    if (arbitre) majModeTribune(f.mode_tribune, f.voix_tribune);
+    if (arbitre) majModeTribune(f.mode_tribune, f.voix_tribune, f.souffleur, f.lanceur_actif);
     $('fil-camp').textContent = arbitre ? '· la tribune' : `· camp des ${f.camp}`;
     $('question').hidden = false;
     conseillerOffert = !!f.conseiller;
@@ -4064,7 +4148,7 @@ async function demarrer() {
     if (!conseillerOffert) destinataire = 'mj';
     majDestinataire();
     if (conseillerOffert && (modeConseil !== f.mode || !Object.keys(modesOfferts).length)) { modesOfferts = f.modes || {}; modeConseil = f.mode; dessinerModes(); }
-    const quoi = f.occupe_a === 'commentaire' ? (f.voix_occupees?.length > 1 ? 'La tribune prépare sa parole (' + f.voix_occupees.map((v) => ({ analyste: "l'analyste", coach: 'le coach', commentateur: 'le commentateur' }[v] || v)).join(', ') + ')' : { analyste: 'L’analyste est en train de réfléchir', coach: 'Le coach relit les ordres et les lettres', commentateur: 'Le commentateur réfléchit' }[f.voix_occupee] || 'La tribune prépare sa parole') : { mj: "L'arbitre résout le tour", ia: "L'IA adverse joue", question: "L'arbitre répond à une question", conseil: 'Le chef des armées réfléchit', parole: 'On vous a entendu, la réponse vient' }[f.occupe_a] || "L'arbitre est occupé";
+      const quoi = f.occupe_a === 'commentaire' ? (f.voix_occupees?.length > 1 ? 'La tribune prépare sa parole (' + f.voix_occupees.map((v) => ({ analyste: "l'analyste", coach: 'le coach des joueurs', coach_mj: 'le coach du MJ', commentateur: 'le commentateur' }[v] || v)).join(', ') + ')' : { analyste: 'L’analyste est en train de réfléchir', coach: 'Le coach relit les ordres et les lettres', coach_mj: 'Le coach du MJ examine ses arbitrages', commentateur: 'Le commentateur réfléchit' }[f.voix_occupee] || 'La tribune prépare sa parole') : { mj: "L'arbitre résout le tour", ia: "L'IA adverse joue", question: "L'arbitre répond à une question", conseil: 'Le chef des armées réfléchit', parole: 'On vous a entendu, la réponse vient' }[f.occupe_a] || "L'arbitre est occupé";
     $('etat-fil').textContent = f.mj_occupe ? `${quoi}…` + (arbitre || f.occupe_a === 'conseil' || f.occupe_a === 'parole' ? '' : destinataire === 'mj' ? ' votre question à l\'arbitre attendra son tour.' : ' votre chef des armées vous répond quand même.')
       : f.lanceur_actif ? '' : arbitre ? 'Partie en pause : la tribune vous répond quand même.' : 'Lancement automatique coupé (lanceur.json) : la demande est notée dans le fil, la réponse viendra quand on le lancera.';
     const bullesMJ = false, modeBullesChange = bullesMJ !== dernierModeBullesMJ;
@@ -4072,6 +4156,8 @@ async function demarrer() {
     // Ce qui vient d'arriver et se joue sur la carte, dans l'ordre : les dépêches de l'arbitre (zone par zone), son
     // compte rendu s'il n'a pas envoyé de dépêches ce tour-là, et le dernier message du chef des armées.
     const dejaLa = new Set(dernierFil.map((m) => m.quand)), premiere = nbMessages < 0;
+    const nouveauxProblemes = premiere || PHOTO ? [] : f.messages.filter((m) => m.technique && !dejaLa.has(m.quand));
+    if (nouveauxProblemes.length) notifierProblemeTechnique();
     const aDepeches = (t) => f.messages.some((m) => m.depeche && m.tour === t);
     const seJoue = (m) => presentable(m) && !(m.compte_rendu && aDepeches(m.tour)) && !(arbitre && m.de === 'mj');      // la vue arbitre ne joue jamais les bulles du MJ sur la carte (le fil les garde)
     let nouveaux = premiere || PHOTO ? [] : f.messages.filter((m) => !dejaLa.has(m.quand) && seJoue(m));
@@ -4153,7 +4239,12 @@ async function demarrer() {
     const texte = $('texte-question').value.trim();
     if (!texte) return;
     $('question').querySelector('button').disabled = true;
-    try { await envoyer(api('chat'), 'POST', { texte, zone: zoneCourante(), a: arbitre && $('choix-tribune') ? $('choix-tribune').value : destinataire === 'parole' ? 'parole' : conseillerOffert ? destinataire : 'mj', vers: $('choix-interlocuteur').value, montre: montres.filter((r) => texte.includes(`« ${r.nom} »`)).map((r) => ({ genre: r.genre, id: r.id })) }); montres = []; $('texte-question').value = ''; if (destinataire !== 'parole') destinataire = 'conseiller'; await majFil(); }
+    try {
+      const versTribune = arbitre && $('choix-tribune') ? $('choix-tribune').value : '';
+      if (versTribune.startsWith('souffleur:')) await envoyer(api('souffleur'), 'POST', { action: 'message', vers: versTribune.slice('souffleur:'.length), texte });
+      else await envoyer(api('chat'), 'POST', { texte, zone: zoneCourante(), a: arbitre && $('choix-tribune') ? versTribune : destinataire === 'parole' ? 'parole' : conseillerOffert ? destinataire : 'mj', vers: $('choix-interlocuteur').value, montre: montres.filter((r) => texte.includes(`« ${r.nom} »`)).map((r) => ({ genre: r.genre, id: r.id })) });
+      montres = []; $('texte-question').value = ''; if (destinataire !== 'parole') destinataire = 'conseiller'; await majFil();
+    }
     catch (err) { $('etat-fil').textContent = err.message; }
     $('question').querySelector('button').disabled = false;
   });

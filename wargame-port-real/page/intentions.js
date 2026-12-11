@@ -11,7 +11,7 @@
 //   creerIntentionsPage({ carte, brancherBulle, esc }) → { rafraichir(liste), caseCalque }
 
 const STYLE = `
-#paroles-commandants { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+#paroles-commandants { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 7; }
 #paroles-commandants.masque { display: none; }
 #paroles-commandants .liens { position: absolute; inset: 0; width: 100%; height: 100%; }
 #paroles-commandants .liens line { stroke: #6b5a36; stroke-width: 1.5; stroke-dasharray: 3 3; }

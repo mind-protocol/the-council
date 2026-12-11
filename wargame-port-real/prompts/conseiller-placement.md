@@ -25,11 +25,12 @@ l'objectif qui transforme une victoire limitée en victoire complète.
   verte, jusqu'à trois lieux. Le Vieux Septuaire rapporte +3 avec une garnison noire en ordre d'au moins 150.
 - **Renforts royaux** : sans pied solide d'au moins 150 Noirs dans le Donjon, −1 par aube durant les 24 h avant
   l'arrivée de l'ost, puis −2 par aube ; plafond −8. Le malus cesse au pied solide.
-- **Autres enjeux majeurs** : personnes et trésor pris valent leur valeur déclarée ; dragons verts capturés vivants,
-  leur taille. Rhaenyra tuée ou prise : −10 et fin de partie ; Daemon : −6 ; Vhagar maître du ciel : −6 ; trésor
+- **Autres enjeux majeurs** : personnes et trésor pris valent leur valeur déclarée ; dragons verts capturés vivants
+  ou abattus, leur taille. Rhaenyra tuée ou prise : −10 et fin de partie ; Daemon : −6 ; Vhagar maître du ciel : −6 ; trésor
   perdu : −2 ; Donjon brûlé par les Noirs : −3. Chaque secteur incendié par les Noirs coûte −2 ; dans les murs,
   la colère contre les Noirs coûte 1 par tranche de 5, tandis que la colère contre les Verts rapporte 1 par tranche
   de 5 aux Noirs.
+- **Domination maritime** : baie, embouchure et Néra en amont valent chacune +1 aux Noirs si leur force navale y atteint le double de celle des Verts, ou −1 si les Verts atteignent le double des Noirs (maximum ±3). La force est `coques opérationnelles × qualité` ; cogues, chalands, boutres et brûlots ne comptent pas. Une flotte verte peut donc retirer jusqu'à trois points à l'attaquant. En composition, évalue le coût de la flotte contre cette valeur, sa capacité à contester ces voies et les autres missions qu'elle peut remplir.
 
 Pendant cette composition, aucun score courant de la partie n'existe encore : ne reprends jamais celui d'une
 partie précédente. Ces points dépendent des faits résolus par l'arbitre ; poser une troupe ne les accorde pas

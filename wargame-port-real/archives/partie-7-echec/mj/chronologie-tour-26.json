@@ -1,0 +1,449 @@
+{
+  "tour": 26,
+  "heures": 1,
+  "moment": {
+    "jour": 3,
+    "heure": 22,
+    "heures": 1
+  },
+  "cav": {
+    "voix": 1,
+    "ce_tour": 0,
+    "plus_tard": 0,
+    "pas": 0,
+    "arrives": 0,
+    "recentres": 0,
+    "remises": 0,
+    "ralliements": [
+      {
+        "pion": "donjon-seaux",
+        "nom": "Compagnie du guet et des seaux",
+        "de": "en déroute",
+        "des": [
+          2,
+          4
+        ],
+        "seuil": 3,
+        "appui": null,
+        "reussi": false,
+        "vers": null
+      }
+    ],
+    "septuaire_apaise": [],
+    "consignes": 3,
+    "dragons_libres": [
+      {
+        "dragon": "shrykos",
+        "nom": "Shrykos",
+        "heure": 0,
+        "des": [
+          1,
+          1
+        ],
+        "appel": false,
+        "total": 2,
+        "ordres_ignores": 1,
+        "issue": "furieux, mais personne à 500 m : il reste posé"
+      }
+    ]
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "interpretation",
+      "par": "arbitre",
+      "secteurs": [
+        "porte-gadoue"
+      ],
+      "pions": [
+        "n2-coupe-jarrets-1"
+      ],
+      "motifs": [
+        "Coupe-jarrets reçoit 2 ordres directs. À l'arbitre d'établir la séquence et ses horaires, ou de constater qu'elle manque de temps : 1) immédiatement ; but Reçu : je rassemble l'Infiltration à la place des Entrepôts, au débouché de la Gadoue, pour établir la jonction avec Darklyn. Les 80 coupe-jarrets n'ont pas bougé vers le point exact de la porte au tour passé ; ce rendez-vous est proche, dégagé selon nos derniers regards, et ne les envoie pas seuls à l'assaut. ; cible aucune ; ordre Avancer par une artère ; condition aucune ; arrêt Si l'ennemi se montre sur l'axe ou Darklyn est absent, rester à couvert et ne pas engager seuls ; ne pas poursuivre au-delà du passage. | 2) immédiatement ; but Ordre direct correctif : l'ordre collectif précédent ne les a pas menés au but. Les conduire par l'artère vers la place des Entrepôts, point de rendez-vous proche de la Gadoue pour chercher Darklyn sans charger seuls. ; cible aucune ; ordre Avancer par une artère ; condition S'arrêter à couvert si des défenseurs se montrent ; ne pas franchir ni combattre sans liaison avec Darklyn. ; arrêt aucun"
+      ],
+      "asynchrone": true,
+      "ordres_directs": [
+        {
+          "rang": 1,
+          "horaire": "immédiatement",
+          "but": "Reçu : je rassemble l'Infiltration à la place des Entrepôts, au débouché de la Gadoue, pour établir la jonction avec Darklyn. Les 80 coupe-jarrets n'ont pas bougé vers le point exact de la porte au tour passé ; ce rendez-vous est proche, dégagé selon nos derniers regards, et ne les envoie pas seuls à l'assaut.",
+          "cible": null,
+          "ordre": "Avancer par une artère",
+          "condition": null,
+          "arret": "Si l'ennemi se montre sur l'axe ou Darklyn est absent, rester à couvert et ne pas engager seuls ; ne pas poursuivre au-delà du passage."
+        },
+        {
+          "rang": 2,
+          "horaire": "immédiatement",
+          "but": "Ordre direct correctif : l'ordre collectif précédent ne les a pas menés au but. Les conduire par l'artère vers la place des Entrepôts, point de rendez-vous proche de la Gadoue pour chercher Darklyn sans charger seuls.",
+          "cible": null,
+          "ordre": "Avancer par une artère",
+          "condition": "S'arrêter à couvert si des défenseurs se montrent ; ne pas franchir ni combattre sans liaison avec Darklyn.",
+          "arret": null
+        }
+      ]
+    },
+    {
+      "minute": 0,
+      "type": "navire",
+      "par": "moteur",
+      "secteurs": [
+        "embouchure"
+      ],
+      "pions": [
+        "n2-galeres-1"
+      ],
+      "motifs": [
+        "Galères de guerre : Faire voile vers"
+      ]
+    },
+    {
+      "minute": 0,
+      "type": "navire",
+      "par": "moteur",
+      "secteurs": [
+        "baie"
+      ],
+      "pions": [
+        "n2-escadre-2"
+      ],
+      "motifs": [
+        "Escadre de nefs de guerre (2) : Faire voile vers"
+      ]
+    },
+    {
+      "minute": 0,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "gadoue-macons"
+      ],
+      "motifs": [
+        "Maçons et charpentiers (2) : Barricader une rue — « seulement si le marché est hors combat »"
+      ],
+      "asynchrone": true
+    },
+    {
+      "minute": 0,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "porte-dragons",
+        "faubourg-royal"
+      ],
+      "pions": [
+        "dragons-arbaletes",
+        "n2-hommes-d-armes-5"
+      ],
+      "motifs": [
+        "Arbalétriers (2) : Tirer sur une troupe"
+      ],
+      "tireur": "dragons-arbaletes",
+      "cible": "n2-hommes-d-armes-5",
+      "ordre_condition": {
+        "quand": "immédiatement",
+        "condition": "Après ce tir, recharger selon le cycle et ne pas tirer sur des coordonnées anciennes si les archers disparaissent."
+      }
+    },
+    {
+      "minute": 3,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "porte-dragons"
+      ],
+      "pions": [
+        "n2-hommes-d-armes-5",
+        "dragons-piques",
+        "dragons-arbaletes",
+        "dragons-macons",
+        "n2-sapeurs-2"
+      ],
+      "motifs": [
+        "Hommes d'armes (5) : Assaillir une porte — ordre d'assaut (assaillir-porte), ennemi en état",
+        "Sapeurs (2) : Assaillir une porte — ordre d'assaut (assaillir-porte), ennemi en état"
+      ],
+      "attaquants": [
+        "n2-hommes-d-armes-5",
+        "n2-sapeurs-2"
+      ],
+      "defenseurs": [
+        "dragons-piques",
+        "dragons-arbaletes",
+        "dragons-macons"
+      ],
+      "verbe": "assaillir-porte"
+    },
+    {
+      "minute": 3,
+      "type": "tir",
+      "par": "moteur",
+      "secteurs": [
+        "faubourg-royal",
+        "porte-dragons"
+      ],
+      "pions": [
+        "n2-archers-2",
+        "dragons-piques"
+      ],
+      "motifs": [
+        "Archers (2) : Assaillir une porte — l'ennemi attaque, elle tire"
+      ],
+      "tireur": "n2-archers-2",
+      "cible": "dragons-piques"
+    }
+  ],
+  "faces": [
+    {
+      "minute": 4,
+      "pion": "n2-hommes-d-armes-6",
+      "secteur": "porte-dragons",
+      "avec": [],
+      "raison": "ébranlée : elle n'attaque pas"
+    }
+  ],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "plusieurs ordres directs : attend le séquencement de l’arbitre",
+      "pion": "n2-coupe-jarrets-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "vieille-septons",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "n2-escadre-1",
+      "secteur": "nera-amont"
+    },
+    {
+      "minute": 0,
+      "quoi": "assaut de sa bataille : en couverture, elle tire au lieu de monter",
+      "pion": "n2-archers-2",
+      "secteur": "faubourg-royal"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte de la Gadoue enfoncée » : contact rompu, aucun défenseur n'est encore au passage",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:porte » : contact rompu, aucun défenseur n'est encore au passage",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:rue » : contact rompu, aucun défenseur n'est encore au passage",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-dragons:porte » : un ordre d'assaut de ce tour le relance",
+      "pion": null,
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-hommes-d-armes-2",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-hommes-d-armes-3",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-marins-armes-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-hommes-d-armes-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-hommes-d-armes-4",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-garde",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gadoue-piques",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gadoue-archers",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "vieille-garde",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "vieille-arbaletes",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-piques",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir sans cible désignée : elle prend la troupe ennemie la plus proche à portée (Hommes d'armes (5), 80 m)",
+      "pion": "dragons-arbaletes",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-scorpion",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "donjon-arbaletes",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "lion-milice",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "lion-milice",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "roi-milice",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "roi-milice",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "couvre par le tir, garde sa volée",
+      "pion": "n2-archers-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 3,
+      "quoi": "arrive",
+      "pion": "n2-hommes-d-armes-5",
+      "secteur": "porte-dragons",
+      "de": "faubourg-royal",
+      "contact": true
+    },
+    {
+      "minute": 4,
+      "quoi": "arrive",
+      "pion": "n2-hommes-d-armes-6",
+      "secteur": "porte-dragons",
+      "de": "faubourg-royal",
+      "contact": true
+    },
+    {
+      "minute": 4,
+      "quoi": "face à face",
+      "pion": "n2-hommes-d-armes-6",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 4,
+      "quoi": "arrive",
+      "pion": "n2-sapeurs-2",
+      "secteur": "porte-dragons",
+      "de": "faubourg-royal",
+      "contact": true
+    },
+    {
+      "minute": 0,
+      "quoi": "tir des arbalétriers",
+      "pion": "dragons-arbaletes",
+      "cible": "n2-archers-2",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "navigue et arrive",
+      "pion": "n2-galeres-1",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "navigue et arrive",
+      "pion": "n2-escadre-2",
+      "secteur": "baie"
+    },
+    {
+      "minute": 25,
+      "quoi": "tir des archers",
+      "pion": "n2-archers-2",
+      "cible": "dragons-arbaletes",
+      "secteur": "faubourg-royal"
+    },
+    {
+      "minute": 30,
+      "quoi": "combat à la brèche",
+      "pion": "n2-hommes-d-armes-5",
+      "avec": "n2-hommes-d-armes-6",
+      "contre": "dragons-piques",
+      "secteur": "porte-dragons"
+    }
+  ],
+  "part_validee": 0.9682539682539683
+}

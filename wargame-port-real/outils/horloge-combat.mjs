@@ -21,8 +21,8 @@
 //     dans une manche qu'avec la chance a(p) = (1 − (1 − p)^¼) ÷ p, où p est la chance de cet effet sur une heure dans cette
 //     colonne avec ce modificateur : ainsi la chance qu'il arrive au moins une fois en quatre manches est exactement p.
 //     Une seule fois par heure de combat et par effet. Un E non retenu vaut un P+ (2 quarts, sans test) ;
-//   - une manche qui FINIT le combat (enfoncé, passage pris, assaillant ébranlé ou en déroute, défenseur en déroute) coûte
-//     aussi les manches que l'heure n'aura pas : les pertes moyennes d'une heure restent celles du moteur ;
+//   - une manche qui finit le combat (enfoncé, passage pris, assaillant ébranlé ou en déroute, défenseur en déroute) arrête
+//     les pertes et les effets : les manches suivantes ne sont pas jouées ;
 //   - la fatigue se compte à la fin de chaque heure de combat (ou à la fin du combat), comme le moteur.
 // Le hasard est attaché à l'événement : la graine d'une manche est « identité du combat | numéro de manche », quel que
 // soit l'ordre dans lequel on calcule les combats.
@@ -52,7 +52,7 @@ export const TABLE = [
   [[8, 8, 'P'], [6, 10, 'P'], [5, 12, 'P+'], [4, 15, 'P+'], [3, 18, 'E'], [2, 20, 'E']],
   [[6, 10, 'P'], [5, 12, 'P+'], [4, 15, 'P+'], [3, 18, 'E'], [2, 20, 'E'], [2, 25, 'E']],
 ];
-export const FACTEUR_PERTES = 2.88, PLANCHER_MALUS = -4;      // 2,88 depuis le 10 décembre (2,4 le 8, 2 avant), comme outils/resoudre.mjs      // 2,4 depuis le 8 décembre (létalité +20 %), comme outils/resoudre.mjs
+export const FACTEUR_PERTES = 3.456, PLANCHER_MALUS = -4;     // +20 % supplémentaire le 11 décembre, comme outils/resoudre.mjs
 const dixieme = (x) => Math.round(x * 10) / 10;
 export const ligneTable = (t) => (t <= 2 ? 0 : t <= 4 ? 1 : t <= 6 ? 2 : t === 7 ? 3 : t <= 9 ? 4 : t <= 11 ? 5 : 6);
 export const MANCHES_PAR_HEURE = 4, MINUTES_PAR_MANCHE = 15, QUARTS_POUR_PRENDRE = 12;
@@ -175,18 +175,47 @@ export function testerMoral(types, p, { mod = 0, abri = false, plus = 0 }, rng) 
 }
 
 // ------------------------------------------------------------------ l'état d'un combat
-// { id, secteur, cle, passage, attaquants: [ids], defenseurs: [ids], entrees, camp_attaquant, quarts, manches, debut, fini, issue }
+// { id, secteur, cle, passage, attaquants: [ids], defenseurs: [ids], entrees, camp_attaquant, quarts, manches,
+//   effort: { [pion]: { quarts, heures } }, debut, fini, issue }
 export function ouvrirCombat({ id, secteur, cle, attaquants, defenseurs, entrees, camp, debut = 0, heure = 1 }) {
-  return { id, secteur, cle: cle || `${secteur}:${entrees.passage}`, passage: entrees.passage, attaquants: [...attaquants], defenseurs: [...defenseurs], entrees: { ...entrees }, camp_attaquant: camp, debut, heure,
-    quarts: 0, manches: 0, fini: false, issue: null, dernier_effet: null, faits_cette_heure: {} };
+  return { id, secteur, cle: cle || clePassage(secteur, entrees.passage), passage: entrees.passage, attaquants: [...attaquants], defenseurs: [...defenseurs], entrees: { ...entrees }, camp_attaquant: camp, debut, heure,
+    quarts: 0, manches: 0, effort: {}, fini: false, issue: null, dernier_effet: null, faits_cette_heure: {} };
 }
 const pionsDe = (verite, ids) => ids.map((id) => verite.pions.find((p) => p.id === id)).filter((p) => p && p.effectif > 0 && !['en déroute', 'rendu'].includes(p.etat));
 function perdre(p, perte) { perte = Math.min(p.effectif, perte); p.effectif -= perte; const m = Math.round(perte / 2); if (m) p.morts = (p.morts || 0) + m; return perte; }
-function fatiguer(c, att, def, engA, engD, heureAbs) {
-  const un = (x, eng, cote) => { const releve = x.effectif >= 2 * eng; const f = c.passage === 'escalade' && cote === 'att' ? 1 : releve ? (heureAbs % 2 ? 1 : 0) : 1; x.fatigue = Math.min(5, (x.fatigue || 0) + f); };
-  att.forEach((x, i) => un(x, engA[i] || 0, 'att')); def.forEach((x, i) => un(x, engD[i] || 0, 'def'));
+function ajouterQuartsEffort(c, p, eng, cote, quarts, finCombat = false) {
+  c.effort ||= {};
+  const local = c.effort[p.id] ||= { quarts: 0, heures: 0 };
+  // Le pion porte le compteur entre plusieurs passages ; l'état du combat en garde une copie
+  // pour qu'une reprise de l'horloge poursuive exactement le même décompte.
+  const global = p.effort_combat ||= { quarts: local.quarts || 0, heures: local.heures || 0 };
+  global.quarts = Math.max(0, Number(global.quarts) || 0) + quarts;
+  const consommerHeure = () => {
+    global.quarts -= MANCHES_PAR_HEURE;
+    const releve = p.effectif >= 2 * eng;
+    const fatigue = c.passage === 'escalade' && cote === 'att' ? 1 : releve ? ((1 + (Number(global.heures) || 0)) % 2) : 1;
+    p.fatigue = Math.min(5, (p.fatigue || 0) + fatigue);
+    global.heures = (Number(global.heures) || 0) + 1;
+  };
+  while (global.quarts >= MANCHES_PAR_HEURE) consommerHeure();
+  // Si le combat s'achève avant la quatrième manche, le temps réellement combattu compte tout de même.
+  if (finCombat && global.quarts > 0) { global.quarts = 0; consommerHeure(); }
+  local.quarts = global.quarts;
+  local.heures = global.heures;
+}
+function compterEffort(c, att, def, engA, engD) {
+  att.forEach((p, i) => ajouterQuartsEffort(c, p, engA[i] || 0, 'att', 1, c.fini));
+  def.forEach((p, i) => ajouterQuartsEffort(c, p, engD[i] || 0, 'def', 1, c.fini));
+}
+/** Une résolution complète représente quatre manches et alimente le même compteur d'effort que l'horloge. */
+export function compterHeureEffort(c, att, def, engA, engD) {
+  att.forEach((p, i) => ajouterQuartsEffort(c, p, engA[i] || 0, 'att', MANCHES_PAR_HEURE));
+  def.forEach((p, i) => ajouterQuartsEffort(c, p, engD[i] || 0, 'def', MANCHES_PAR_HEURE));
 }
 const abriDe = (c) => c.passage === 'escalade' || c.passage === 'porte' || !!c.entrees.barricade;
+
+// Une progression est attachée au passage physique, jamais au nom libre du compte rendu.
+export const clePassage = (secteur, passage) => `${secteur}:${passage}`;
 
 // ------------------------------------------------------------------ une HEURE d'un seul bloc (la référence : ce que fait le moteur)
 // Modifie les pions de `verite` et le combat. Les tests de moral dus sont joués aussitôt, avec les entrées par défaut.
@@ -197,7 +226,7 @@ export function heureEnBloc(verite, types, c, rng) {
   const total = k.colonne < 0 ? null : deuxD6(rng) + k.mod;
   const [pa, pd, effet] = lireTable(k.colonne, total);
   const pertesA = att.map((x, i) => perdre(x, Math.round((k.engA[i] * pa) / 100))), pertesD = def.map((x, i) => perdre(x, Math.round((k.engD[i] * pd) / 100)));
-  fatiguer(c, att, def, k.engA, k.engD, c.heure + c.manches / MANCHES_PAR_HEURE);
+  compterHeureEffort(c, att, def, k.engA, k.engD);
   c.manches += MANCHES_PAR_HEURE; c.dernier_effet = effet;
   const moral = [];
   const mA = c.entrees.moral?.[att[0].camp] || 0, mD = c.entrees.moral?.[def[0].camp] || 0;
@@ -249,10 +278,8 @@ export function manche(verite, types, c, rng = alea(`${c.id}|${c.manches + 1}`))
   if (effet === 'P+*') c.quarts += 2;
   if (effet === 'E') for (const p of def) { p.etat = 'en déroute'; p.moral = Math.max(0, p.moral - 3); }
   conclure(c, att, def, moral);
-  // la manche qui finit le combat coûte aussi les manches que l'heure n'aura pas
-  const reste = MANCHES_PAR_HEURE - 1 - rang;
-  if (c.fini && reste > 0) { att.forEach((x, i) => { pertesA[i] += perdre(x, part(k.engA[i], pa, reste)); }); def.forEach((x, i) => { pertesD[i] += perdre(x, part(k.engD[i], pd, reste)); }); }
-  if (c.fini || rang === MANCHES_PAR_HEURE - 1) fatiguer(c, att, def, k.engA, k.engD, c.heure + Math.floor((c.manches - 1) / MANCHES_PAR_HEURE));
+  // Le combat a réellement cessé : aucune perte ni aucun effet n'est imputé aux manches non jouées.
+  compterEffort(c, att, def, k.engA, k.engD);
   return { effet, lu, total, pertesA, pertesD, moral, calcul: k, minute: c.debut + c.manches * MINUTES_PAR_MANCHE };
 }
 
@@ -269,7 +296,18 @@ export function entreesParDefaut({ verite, carte, types, attaquants, defenseurs,
   const pourquoi = {};
   let passage;
   if (verbe === 'assaillir-rempart') { passage = 'escalade'; pourquoi.passage = 'ordre d\'assaillir un rempart'; }
-  else if (verbe === 'assaillir-porte') { passage = 'porte'; pourquoi.passage = 'ordre d\'assaillir une porte'; }
+  else if (verbe === 'assaillir-porte') {
+    // L'ordre nomme l'objectif (la porte), mais une brèche explicitement ouverte
+    // dans ce passage est le front physique de l'assaut. Un battant détruit sans
+    // marqueur `breche` reste une porte.
+    const brècheDuPassage = Object.values(verite.portes || {}).some((P) => P?.breche === true
+      && (P.dedans === secteur || P.dehors === secteur)
+      && (!lien || [P.dedans, P.dehors].includes(lien.autre)));
+    passage = brècheDuPassage ? 'breche' : 'porte';
+    pourquoi.passage = brècheDuPassage
+      ? 'ordre d\'assaillir une porte dont la brèche est explicitement ouverte'
+      : 'ordre d\'assaillir une porte';
+  }
   else if (lien && PASSAGE_DU_LIEN[lien.par]) { passage = PASSAGE_DU_LIEN[lien.par]; pourquoi.passage = `l'assaillant arrive par ${lien.par}`; }
   else { passage = PASSAGE_DU_QUARTIER[S.nature] || 'rue'; pourquoi.passage = `combat dans le quartier (${S.nature || 'nature inconnue'}) : son passage ordinaire`; }
   // DÉJÀ SUR LE MUR : une troupe qui tient le parapet n'a plus d'échelle à dresser, même si son ordre dit encore « assaillir

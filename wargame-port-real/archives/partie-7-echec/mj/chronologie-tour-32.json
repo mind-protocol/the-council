@@ -1,0 +1,396 @@
+{
+  "tour": 32,
+  "heures": 6,
+  "moment": {
+    "jour": 4,
+    "heure": 4,
+    "heures": 6
+  },
+  "cav": {
+    "voix": 1,
+    "ce_tour": 4,
+    "plus_tard": 0,
+    "pas": 1,
+    "arrives": 0,
+    "recentres": 0,
+    "remises": 1,
+    "ralliements": [
+      {
+        "pion": "n2-marins-armes-1",
+        "nom": "Marins armés",
+        "de": "ébranlé",
+        "des": [
+          1,
+          2
+        ],
+        "seuil": 8,
+        "appui": "Train de bagages (1)",
+        "reussi": true,
+        "vers": "en ordre"
+      }
+    ],
+    "septuaire_apaise": [],
+    "consignes": 3,
+    "dragons_libres": [
+      {
+        "dragon": "shrykos",
+        "nom": "Shrykos",
+        "heure": 0,
+        "des": [
+          3,
+          1
+        ],
+        "appel": false,
+        "total": 4,
+        "ordres_ignores": 0,
+        "issue": "furieux, mais personne à 500 m : il reste posé"
+      },
+      {
+        "dragon": "shrykos",
+        "nom": "Shrykos",
+        "heure": 1,
+        "des": [
+          2,
+          1
+        ],
+        "appel": false,
+        "total": 3,
+        "ordres_ignores": 0,
+        "issue": "furieux, mais personne à 500 m : il reste posé"
+      },
+      {
+        "dragon": "shrykos",
+        "nom": "Shrykos",
+        "heure": 2,
+        "des": [
+          3,
+          2
+        ],
+        "appel": false,
+        "total": 5,
+        "ordres_ignores": 0,
+        "issue": "chasse hors des murs : fond sur Hommes d'armes (6) (noirs, 1127 m)"
+      }
+    ]
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "interpretation",
+      "par": "arbitre",
+      "secteurs": [
+        "port"
+      ],
+      "pions": [
+        "caraxes"
+      ],
+      "motifs": [
+        "Caraxès reçoit « Couvrir une colonne ». Même sans ennemi présent, arbitre cette couverture aérienne : décide si le dragon décolle, quelle zone il surveille et où et quand il revient. Ne lance aucun combat, tir, intimidation ou interception par défaut ; ne révèle que ce qui est effectivement visible. La couverture n'accorde pas automatiquement la maîtrise du ciel."
+      ],
+      "asynchrone": true,
+      "conditionnel": false,
+      "dragon": "caraxes",
+      "verbe": "couvrir",
+      "couverture_aerienne": true
+    },
+    {
+      "minute": 120,
+      "type": "dragon",
+      "par": "moteur",
+      "secteurs": [
+        "faubourg-royal"
+      ],
+      "pions": [
+        "shrykos",
+        "n2-hommes-d-armes-6"
+      ],
+      "motifs": [
+        "Shrykos : Dragon libre : chasse hors des murs : fond sur Hommes d'armes (6) (noirs, 1127 m)"
+      ],
+      "dragon": "shrykos",
+      "verbe": "bruler-point",
+      "dragon_libre": true,
+      "cible": "n2-hommes-d-armes-6",
+      "vise": "faubourg-royal",
+      "attend": false,
+      "frappe_zone": false
+    }
+  ],
+  "faces": [
+    {
+      "minute": 6,
+      "pion": "n2-hommes-d-armes-4",
+      "secteur": "marche-poissons",
+      "avec": [
+        "gadoue-piques",
+        "gadoue-archers",
+        "gadoue-scorpions",
+        "gadoue-macons",
+        "gadoue-train"
+      ],
+      "raison": "s'arrête au contact, sans ordre d'attaquer"
+    },
+    {
+      "minute": 18,
+      "pion": "gadoue-scorpions",
+      "secteur": "marche-poissons",
+      "avec": [
+        "n2-hommes-d-armes-4"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 18,
+      "pion": "gadoue-archers",
+      "secteur": "marche-poissons",
+      "avec": [
+        "n2-hommes-d-armes-4"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    },
+    {
+      "minute": 18,
+      "pion": "gadoue-piques",
+      "secteur": "marche-poissons",
+      "avec": [
+        "n2-hommes-d-armes-4"
+      ],
+      "raison": "tient en face de l'ennemi, sans ordre d'attaquer"
+    }
+  ],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "n2-train-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "vieille-septons",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "attend : Durant les deux premières heures de l’ac",
+      "pion": "caraxes",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "Caraxès attend l'arbitrage de sa couverture aérienne",
+      "pion": "caraxes",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "navire : Tenir, reste où il est",
+      "pion": "n2-cogues-2",
+      "secteur": "embouchure"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte de la Gadoue enfoncée » : contact rompu, aucun défenseur n'est encore au passage",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:porte » : contact rompu, aucun défenseur n'est encore au passage",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-gadoue:rue » : contact rompu, aucun défenseur n'est encore au passage",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte-dragons:porte » : l'assaillant n'est plus là",
+      "pion": null,
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-train-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-hommes-d-armes-2",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-marins-armes-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-hommes-d-armes-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-archers-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-sapeurs-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-coupe-jarrets-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-garde-de-maison-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-archers-2",
+      "secteur": "faubourg-royal"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-garde",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "vieille-garde",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "vieille-arbaletes",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-piques",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-macons",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-arbaletes",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "reserve-cuirassee",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "lion-milice",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "lion-milice",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "roi-milice",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "roi-milice",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 6,
+      "quoi": "arrive",
+      "pion": "n2-hommes-d-armes-4",
+      "secteur": "marche-poissons",
+      "de": "porte-gadoue",
+      "contact": true
+    },
+    {
+      "minute": 6,
+      "quoi": "face à face",
+      "pion": "n2-hommes-d-armes-4",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 9,
+      "quoi": "arrive",
+      "pion": "n2-hommes-d-armes-3",
+      "secteur": "porte-gadoue",
+      "de": "port"
+    },
+    {
+      "minute": 18,
+      "quoi": "face à face",
+      "pion": "gadoue-scorpions",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 18,
+      "quoi": "face à face",
+      "pion": "gadoue-archers",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 18,
+      "quoi": "face à face",
+      "pion": "gadoue-piques",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "scorpions du marché aux poissons tirent sur Syrax pendant son vol tracé",
+      "pion": "syrax",
+      "secteur": "porte-gadoue",
+      "type": "scorpions"
+    }
+  ],
+  "part_validee": 0.9841269841269841
+}

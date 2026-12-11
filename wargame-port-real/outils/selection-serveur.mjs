@@ -27,8 +27,27 @@ export const relComposition = (camp) => `mise-en-place/v2/composition-${camp}.js
 // LES RÉGLAGES DE LA PARTIE, choisis à l'écran de sélection tant que rien n'est scellé (mise-en-place/v2/reglages-partie.json) :
 //   taille      petite / normale / grande : les DEUX camps ont 30 % de points en moins, autant, ou 30 % en plus ;
 //   difficulte  facile / normale / difficile : le camp D'EN FACE de celui qui la règle (« pour ») a 30 % en moins, autant, 30 % en plus.
-// Les deux se multiplient. Rangés avec la partie à l'archivage (outils/composition.mjs, RESTES_DE_PARTIE) : la suivante repart en « normale ».
+// Les deux se multiplient, puis chaque camp reçoit +10 %. Aux Verts, Vhagar (50 % de sa valeur) et l'avant-garde royale
+// (25 % de sa valeur) sont comptés comme déjà payés et retirés de leur budget de composition.
+// Rangés avec la partie à l'archivage (outils/composition.mjs, RESTES_DE_PARTIE) : la suivante repart en « normale ».
 export const TAILLES = { petite: 0.7, normale: 1, grande: 1.3 }, DIFFICULTES = { facile: 0.7, normale: 1, difficile: 1.3 };
+// Tous les budgets montent de 10 % à chaque réglage de taille/difficulté.
+const BONUS_BUDGET = 1.1;
+const coutUnite = (type, effectif) => {
+  if (!type || !effectif) return 0;
+  const tir = typeof type.tir === 'number' ? type.tir : Number(type.tir?.force) || 0;
+  return Math.max(1, Math.round((effectif / 100) * ((Number(type.melee) || 0) + tir / 2 + (Number(type.qualite) || 0)) / 2));
+};
+function pointsDejaMobilises(camp, types, lotAvantGarde, prixDragonParTaille) {
+  if (camp !== 'verts') return { vhagar: 0, renforts: 0, total: 0 };
+  // Le Vhagar de cette partie est taille 5 (4 points par taille au carré) ; seule la moitié de sa valeur
+  // compte contre le budget vert. Les renforts sont les colonnes réellement prévues dans leur lot d'arrivée.
+  const vhagar = 0.5 * (Number(prixDragonParTaille) || 4) * 5 ** 2;
+  const valeurRenforts = (Array.isArray(lotAvantGarde) ? lotAvantGarde : []).reduce((s, u) => s + coutUnite(types.troupes?.[u.type], u.effectif), 0);
+  const renforts = 0.25 * valeurRenforts;
+  const arrondi = (n) => Math.round(n);
+  return { vhagar: arrondi(vhagar), renforts: arrondi(renforts), total: arrondi(vhagar + renforts) };
+}
 export const REL_REGLAGES = 'mise-en-place/v2/reglages-partie.json';
 
 // lieutenants : () => { <siège lieutenant>: <siège chef> } — un lieutenant voit la composition de son camp, il ne la change pas.
@@ -48,9 +67,15 @@ export function creerSelection({ racine, sieges, lieutenants = () => ({}), coutA
 
   function reglages() {
     const r = lireOuNul(REL_REGLAGES) || {};
-    return { taille: Object.hasOwn(TAILLES, r.taille) ? r.taille : 'normale', difficulte: Object.hasOwn(DIFFICULTES, r.difficulte) ? r.difficulte : 'normale', pour: r.pour || null, par: r.par || null, maj: r.maj || null };
+    return { taille: Object.hasOwn(TAILLES, r.taille) ? r.taille : 'normale', difficulte: Object.hasOwn(DIFFICULTES, r.difficulte) ? r.difficulte : 'normale', mode_mj: r.mode_mj === 'rp' ? 'rp' : 'classique', pour: r.pour || null, par: r.par || null, maj: r.maj || null };
   }
-  const facteur = (camp, r = reglages()) => TAILLES[r.taille] * (r.pour && r.pour !== camp ? DIFFICULTES[r.difficulte] : 1);
+  function enregistrerReglages(partiels) {
+    const r = { ...reglages(), ...(lireOuNul(REL_REGLAGES) || {}), ...partiels, maj: new Date().toISOString() };
+    fs.mkdirSync(path.dirname(abs(REL_REGLAGES)), { recursive: true });
+    fs.writeFileSync(abs(REL_REGLAGES), JSON.stringify({ _: "Réglages de préparation, dont le mode du MJ.", ...r }, null, 1) + '\n');
+    return r;
+  }
+  const facteur = (camp, r = reglages()) => BONUS_BUDGET * TAILLES[r.taille] * (r.pour && r.pour !== camp ? DIFFICULTES[r.difficulte] : 1);
   // Tout ce qui dépend du camp, relu à chaque requête : on règle les fichiers sans relancer le serveur.
   function contexte(camp) {
     const types = lire(FICHIERS.types), catalogue = lire(FICHIERS.catalogue), index = lire(FICHIERS.index), z = lire(FICHIERS.zones);
@@ -61,7 +86,12 @@ export function creerSelection({ racine, sieges, lieutenants = () => ({}), coutA
     const sujets = { a_espionner: autre ? sujetsDuCatalogue(catalogueDuCamp(types, catalogue, index, autre)) : [], a_garder: sujetsDuCatalogue(liste) };
     const zones = { role, bande_m: z.bande_m, attaquant_m: z.attaquant_m ?? z.bande_m, emprise: z.emprise, zone: z.zones[role], eau: z.eau, enceinte: z.enceinte };
     const base = catalogue.budget[camp] - (Number(catalogue.budget.fortifications?.[camp]) || 0);
-    return { liste, entrees: new Map(liste.map((e) => [e.ref, e])), zones, budget: Math.round(base * facteur(camp)), budget_de_base: base, atouts: catalogue.atouts?.[camp] || [], sujets };
+    const mobilises = pointsDejaMobilises(camp, types, lireOuNul('donnees/lot-avant-garde-royale.json'), catalogue.prix?.dragon_par_taille_carree);
+    const budgetSansReglage = Math.round(base * BONUS_BUDGET - mobilises.total);
+    const budget = Math.round(base * facteur(camp) - mobilises.total);
+    return { liste, entrees: new Map(liste.map((e) => [e.ref, e])), zones,
+      budget, budget_de_base: budgetSansReglage, points_mobilises: mobilises,
+      atouts: catalogue.atouts?.[camp] || [], sujets };
   }
 
   // Ce qu'un camp peut désigner en achetant un atout, AVANT que la partie soit installée (il n'y a pas encore de vérité).
@@ -215,20 +245,27 @@ export function creerSelection({ racine, sieges, lieutenants = () => ({}), coutA
       : !compositeurs(camp).includes(siege) ? 'Seul celui qui compose l\'armée règle la partie.'
       : scelleeDe(camp) ? 'Votre armée est scellée : les réglages ne changent plus.'
       : adv && enFaceHumain && scelleeDe(adv) ? 'L\'autre camp a scellé son armée : les réglages ne changent plus.' : null;
-    return { ...r, tailles: TAILLES, difficultes: DIFFICULTES, modifiable: !raison, raison, en_face: adv, en_face_humain: enFaceHumain,
+    return { ...r, tailles: TAILLES, difficultes: DIFFICULTES, modifiable: !raison, mode_modifiable: ouverte(), raison, en_face: adv, en_face_humain: enFaceHumain,
       difficulte_reglable: !enFaceHumain, difficulte_des_autres: !!(r.pour && r.pour !== camp && r.difficulte !== 'normale') };
   }
   function reglerPartie(camp, siege, corps) {
     const vu = reglagesPour(camp, siege);
-    if (!vu.modifiable) return [409, { erreur: vu.raison }];
+    const changeBudget = corps?.taille != null || corps?.difficulte != null;
+    if (changeBudget && !vu.modifiable) return [409, { erreur: vu.raison }];
+    if (corps?.mode_mj != null && !['classique', 'rp'].includes(corps.mode_mj)) return [400, { erreur: 'Mode du MJ inconnu.' }];
+    if (corps?.mode_mj != null && !ouverte()) return [409, { erreur: 'La partie est installée : le mode du MJ ne change plus.' }];
+    if (!changeBudget) {
+      if (corps?.mode_mj == null) return [400, { erreur: 'Aucun réglage fourni.' }];
+      enregistrerReglages({ mode_mj: corps.mode_mj });
+      return [200, { ok: true, reglages: reglagesPour(camp, siege) }];
+    }
     const taille = corps?.taille ?? vu.taille, difficulte = corps?.difficulte ?? (vu.pour === camp ? vu.difficulte : 'normale');
     if (!Object.hasOwn(TAILLES, taille) || !Object.hasOwn(DIFFICULTES, difficulte)) return [400, { erreur: 'Réglage inconnu.' }];
     if (difficulte !== 'normale' && vu.en_face_humain) return [409, { erreur: 'La difficulté ne se règle que contre un camp tenu par l\'IA.' }];
     if (vu.difficulte_des_autres && corps?.difficulte != null) return [409, { erreur: 'La difficulté a déjà été réglée par l\'autre camp.' }];
     const camps = [camp, vu.en_face].filter(Boolean), avant = Object.fromEntries(camps.map((c) => [c, contexte(c).budget]));
     const garde = vu.difficulte_des_autres ? { difficulte: vu.difficulte, pour: vu.pour } : { difficulte, pour: difficulte === 'normale' ? null : camp };
-    fs.mkdirSync(path.dirname(abs(REL_REGLAGES)), { recursive: true });
-    fs.writeFileSync(abs(REL_REGLAGES), JSON.stringify({ _: 'Réglages de la partie choisis à l\'écran de sélection (outils/selection-serveur.mjs) : taille pour les deux camps, difficulté pour le camp d\'en face de « pour ».', taille, ...garde, par: siege, maj: new Date().toISOString() }, null, 1) + '\n');
+    enregistrerReglages({ ...(changeBudget ? { taille, ...garde, par: siege } : {}), ...(corps?.mode_mj != null ? { mode_mj: corps.mode_mj } : {}) });
     // un camp tenu par l'IA dont le budget vient de changer refait son armée (outils/composition.mjs lit ce témoin)
     const refaits = [];
     for (const c of camps) if (contexte(c).budget !== avant[c] && !humainDe(c)) { fs.writeFileSync(abs(`mise-en-place/v2/recomposer-${c}`), ''); refaits.push(c); }
@@ -241,18 +278,25 @@ export function creerSelection({ racine, sieges, lieutenants = () => ({}), coutA
     const camps = [...new Set(Object.values(sieges()).map((x) => x.camp))].filter(Boolean);
     const raison = !ouverte() ? 'La partie est installée : ses réglages ne changent plus.'
       : camps.some((c) => humainDe(c) && scelleeDe(c)) ? 'Une armée est scellée : les réglages ne changent plus.' : null;
-    return { ...reglages(), tailles: TAILLES, difficultes: DIFFICULTES, modifiable: !raison, raison, sans_siege: true };
+    return { ...reglages(), tailles: TAILLES, difficultes: DIFFICULTES, modifiable: !raison, mode_modifiable: ouverte(), raison, sans_siege: true };
   }
   function reglerSansSiege(corps) {
     const vu = reglagesSansSiege();
-    if (!vu.modifiable) return [409, { erreur: vu.raison }];
+    const changeBudget = corps?.taille != null || corps?.difficulte != null;
+    if (changeBudget && !vu.modifiable) return [409, { erreur: vu.raison }];
+    if (corps?.mode_mj != null && !['classique', 'rp'].includes(corps.mode_mj)) return [400, { erreur: 'Mode du MJ inconnu.' }];
+    if (corps?.mode_mj != null && !ouverte()) return [409, { erreur: 'La partie est installée : le mode du MJ ne change plus.' }];
+    if (!changeBudget) {
+      if (corps?.mode_mj == null) return [400, { erreur: 'Aucun réglage fourni.' }];
+      enregistrerReglages({ mode_mj: corps.mode_mj });
+      return [200, { ok: true, reglages: reglagesSansSiege() }];
+    }
     const taille = corps?.taille ?? vu.taille;
     if (!Object.hasOwn(TAILLES, taille)) return [400, { erreur: 'Réglage inconnu.' }];
     if (corps?.difficulte != null && corps.difficulte !== 'normale') return [409, { erreur: 'La difficulté se règle en prenant un siège : elle vaut pour le camp d\'en face.' }];
     const garde = corps?.difficulte === 'normale' ? { difficulte: 'normale', pour: null } : { difficulte: vu.difficulte, pour: vu.pour };
     const camps = [...new Set(Object.values(sieges()).map((x) => x.camp))].filter(Boolean), avant = Object.fromEntries(camps.map((c) => [c, contexte(c).budget]));
-    fs.mkdirSync(path.dirname(abs(REL_REGLAGES)), { recursive: true });
-    fs.writeFileSync(abs(REL_REGLAGES), JSON.stringify({ _: 'Réglages de la partie choisis à l\'écran de sélection (outils/selection-serveur.mjs) : taille pour les deux camps, difficulté pour le camp d\'en face de « pour ».', taille, ...garde, par: null, maj: new Date().toISOString() }, null, 1) + '\n');
+    enregistrerReglages({ ...(changeBudget ? { taille, ...garde, par: null } : {}), ...(corps?.mode_mj != null ? { mode_mj: corps.mode_mj } : {}) });
     const refaits = [];
     for (const c of camps) if (contexte(c).budget !== avant[c] && !humainDe(c)) { fs.writeFileSync(abs(`mise-en-place/v2/recomposer-${c}`), ''); refaits.push(c); }
     return [200, { ok: true, reglages: reglagesSansSiege(), budgets: Object.fromEntries(camps.map((c) => [c, contexte(c).budget])), refaits }];

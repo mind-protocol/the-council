@@ -58,6 +58,13 @@ export function appliquer(verite, r, { jusqu = Infinity, carte = null } = {}) {
     if (!n.arrive) p.posture = 'en marche';
     delete p.formation;
   }
+  // Avance de quelques mètres pour atteindre la portée d'un tir ordonné : le ticket conserve le point exact,
+  // y compris si la troupe a d'abord changé de secteur pendant cette même heure.
+  for (const t of r.tickets || []) {
+    const p = (verite.pions || []).find((q) => q.id === t.tireur), v = t.position_tireur?.vers;
+    if (t.type !== 'tir' || t.minute > jusqu || !p || !Number.isFinite(v?.x) || !Number.isFinite(v?.y)) continue;
+    p.x = v.x; p.y = v.y; delete p.formation;
+  }
   // AU CONTACT. La troupe qui entrait dans un quartier tenu par l'ennemi « n'y est pas encore » : elle garde son quartier,
   // et le combat ou l'arbitre décide de la suite. Mais personne ne la portait jusqu'au contact : huit cents hommes comptés
   // dans l'assaut d'une porte restaient à 400 et 600 m de là, deux tours de suite, « au pied du pan ». On la pose devant le

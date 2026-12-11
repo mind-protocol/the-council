@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Port-Réal, le trône hors d’atteinte — fin de partie</title>
+<style>
+  /* pour le PDF : les fonds sombres et les images s'impriment, sans marge blanche ; un moment ne se coupe pas entre deux pages */
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 0; }
+  @media print { .moment, .paire, blockquote, .tribune figure { break-inside: avoid; } }
+  :root { --fond: #14110f; --encre: #efe6d6; --pale: #a89c88; --or: #c9a24a; --rouge: #a3182b; --vert: #2f6b45; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--fond); color: var(--encre); font: 18px/1.55 Georgia, 'Times New Roman', serif; }
+  header { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 6vh 6vw;
+    background: radial-gradient(ellipse at 50% 30%, #2a211a 0%, var(--fond) 70%); }
+  .fin { letter-spacing: .5em; text-transform: uppercase; color: var(--pale); font-size: .8rem; }
+  h1 { font-size: clamp(2.6rem, 8vw, 7rem); line-height: 1.02; font-weight: 400; margin: 2vh 0; text-wrap: balance; }
+  .issue { font-size: clamp(1.4rem, 3.4vw, 2.6rem); color: var(--or); letter-spacing: .12em; text-transform: uppercase; }
+  .sous { color: var(--pale); max-width: 46rem; margin-top: 2vh; font-style: italic; text-wrap: balance; }
+  .points { font-size: clamp(3rem, 9vw, 7rem); color: var(--or); line-height: 1; margin-top: 4vh; }
+  .points small { display: block; font-size: .9rem; letter-spacing: .3em; text-transform: uppercase; color: var(--pale); margin-top: .6rem; }
+  main { max-width: 1180px; margin: 0 auto; padding: 0 5vw 12vh; }
+  h2 { font-weight: 400; font-size: .85rem; letter-spacing: .45em; text-transform: uppercase; color: var(--pale); text-align: center; margin: 10vh 0 5vh; }
+  .moment { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; margin-bottom: 9vh; }
+  .moment:nth-child(even) { grid-template-columns: 1fr 1.35fr; } .moment:nth-child(even) .vue { order: 2; }
+  .vue img, .sans-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #3a2f25; background: #1d1814; }
+  .rang { font-size: clamp(4rem, 9vw, 7.5rem); line-height: .85; color: var(--or); }
+  .rang sup { font-size: .22em; letter-spacing: .3em; color: var(--pale); vertical-align: top; margin-left: .5em; text-transform: uppercase; }
+  .moment h3 { font-weight: 400; font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.15; margin: 1rem 0 .9rem; text-wrap: balance; }
+  .camp { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--pale); }
+  .camp.noirs { color: #d9727f; } .camp.verts { color: #7fc29a; }
+  .premier { display: block; } .premier .vue { margin-bottom: 2.5rem; } .premier .dit { text-align: center; max-width: 48rem; margin: 0 auto; }
+  table { margin: 0 auto; border-collapse: collapse; min-width: min(36rem, 100%); }
+  td { padding: .55rem 1rem; border-bottom: 1px solid #2c241d; } td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--or); white-space: nowrap; }
+  tr.total td { border-top: 2px solid var(--or); border-bottom: 0; font-size: 1.4rem; padding-top: 1rem; }
+  .paire { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 8vh; }
+  .paire h4 { font-weight: 400; font-size: .75rem; letter-spacing: .35em; text-transform: uppercase; color: var(--pale); margin-bottom: .6rem; }
+  .paire strong { display: block; font-weight: 400; font-size: 1.5rem; color: var(--or); margin-bottom: .4rem; }
+  blockquote { margin: 14vh auto 0; max-width: 52rem; text-align: center; font-size: clamp(1.5rem, 3.6vw, 2.7rem); line-height: 1.3; font-style: italic; text-wrap: balance; }
+  .tribune { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 2rem; }
+  .tribune figure { margin: 0; } .tribune img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #3a2f25; background: #1d1814; }
+  .tribune figcaption { margin-top: .7rem; font-size: .95rem; line-height: 1.45; color: var(--encre); }
+  .tribune figcaption b { display: block; font-weight: 400; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--or); margin-bottom: .25rem; }
+  @media (max-width: 800px) { .tribune, .moment, .moment:nth-child(even), .paire { grid-template-columns: 1fr; gap: 1.5rem; } .moment:nth-child(even) .vue { order: 0; } }
+</style></head><body>
+<header>
+  <p class="fin">Fin de la partie</p>
+  <h1>Port-Réal, le trône hors d’atteinte</h1>
+  <p class="issue">Échec des Noirs — victoire de la défense</p>
+  <p class="sous">Les Verts remportèrent la victoire au quatrième jour : Vhagar abattit Syrax, Rhaenyra périt et le Donjon Rouge tint.</p>
+  <p class="points">-16<small>points de l'attaquant (les Noirs)</small></p>
+</header>
+<main>
+  <h2>Les cinq moments de la partie</h2>
+  <section class="moment">
+    <div class="vue"><img src="moment-5.png" alt=""></div>
+    <div class="dit"><p class="rang">5<sup>tour 8</sup></p><h3>Le secret de Maegor</h3><p class="camp verts">verts</p><p>Dans les caves du Donjon Rouge, Larys et les maçons découvrirent le passage dérobé de Maegor après une heure de fouille. Le secret changea de mains ; il restait encore à garder ou à condamner cette voie.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-4.png" alt=""></div>
+    <div class="dit"><p class="rang">4<sup>tour 23</sup></p><h3>Le seuil enfin conquis</h3><p class="camp noirs">noirs</p><p>À la Gadoue, les piquiers verts livrèrent un dernier combat avant de se replier vers le marché aux poissons avec les archers. Les Noirs tinrent enfin le seuil, sans se jeter seuls à leur poursuite ; derrière les défenseurs, les maçons achevèrent une nouvelle barricade.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-3.png" alt=""></div>
+    <div class="dit"><p class="rang">3<sup>tour 14</sup></p><h3>Les chariots sous la flamme</h3><p class="camp verts">verts</p><p>Vhagar fondit sur les chariots de la plaine du nord et détruisit le train noir. Elle revint se poser du côté de la Fosse, tandis que l’incendie grandissait derrière elle : le ravitaillement du Nord était devenu un brasier.</p></div>
+  </section>
+  <section class="moment">
+    <div class="vue"><img src="moment-2.png" alt=""></div>
+    <div class="dit"><p class="rang">2<sup>tour 17</sup></p><h3>La Fosse prit feu</h3><p class="camp noirs">noirs</p><p>Caraxès frappa la porte de la Fosse d’une seule passe et revint au port. L’entrée résista, mais le feu prit à ses abords ; le dragon n’avait pas vu sous le dôme, et nul sort des bêtes abritées ne fut alors confirmé.</p></div>
+  </section>
+  <section class="moment premier">
+    <div class="vue"><img src="moment-1.png" alt=""></div>
+    <div class="dit"><p class="rang">1<sup>tour 33</sup></p><h3>La chute de la reine</h3><p class="camp verts">verts</p><p>À la Gadoue, Rhaenyra harangua ses hommes tandis que Syrax demeurait posée. Vhagar fondit sur elle ; Syrax s’arracha du sol, puis retomba mortellement blessée, emportant la reine dans sa chute. Le Donjon Rouge n’avait pas été pris, et la guerre de cette partie s’acheva au pied d’une porte conquise.</p></div>
+  </section>
+  <h2>Le compte de l'arbitre</h2>
+  <table><tr><td>Échec des Noirs : −16 points de l'attaquant (les Noirs).</td><td>-16</td></tr>
+    <tr class="total"><td>Échec (points de l'attaquant (les Noirs))</td><td>-16</td></tr></table>
+  <div class="paire">
+    <div><h4>Le héros de la partie</h4><strong>Vhagar</strong><p>Elle détruisit le train noir du Nord au tour 14, puis abattit Syrax au tour 33 ; la mort de Rhaenyra scella la victoire de la défense.</p></div>
+    <div><h4>La décision la plus chère</h4><strong>Rhaenyra Targaryen</strong><p>Porter sa personne sur Syrax à la Gadoue pour haranguer les hommes au sol : blessée pendant la pose au tour 32, Syrax y fut attaquée par Vhagar au tour 33. Rhaenyra y perdit son dragon, sa vie et toute possibilité de victoire.</p></div>
+  </div>
+  <h2>La partie vue de la tribune</h2>
+  <div class="tribune"><figure><img src="tribune-tour-01-ac6594.png" alt="" loading="lazy"><figcaption><b>Tour 1</b>Syrax se pose, épuisée sans avoir combattu. C'est l'instant du tour : douze heures d'attente ont coûté toute son endurance.</figcaption></figure><figure><img src="tribune-tour-02-4116e2.png" alt="" loading="lazy"><figcaption><b>Tour 2</b>Caraxès est revenu de reconnaissance sans blessure. Le ciel a livré des renseignements, mais pas encore un passage à l'armée.</figcaption></figure><figure><img src="tribune-tour-03-2ecbd2.png" alt="" loading="lazy"><figcaption><b>Tour 3</b>La barricade du Dragon-Tombé est achevée. Pendant que l'assaut attend, la défense lui prépare une seconde porte — sans gonds à ouvrir.</figcaption></figure><figure><img src="tribune-tour-26-7a6eae.png" alt="" loading="lazy"><figcaption><b>Tour 26</b>Lorent reste devant la brèche après le revers. La porte est ouverte ; les piques, elles, n'ont pas cédé.</figcaption></figure><figure><img src="tribune-tour-27-c9414d.png" alt="" loading="lazy"><figcaption><b>Tour 27</b>Les galères ont rejoint la cogue à protéger. Cette heure sans conquête terrestre confirme pourtant la maîtrise maritime — et règle notre pari.</figcaption></figure><figure><img src="tribune-tour-28-abe4fa.png" alt="" loading="lazy"><figcaption><b>Tour 28</b>L'aube retrouve les 400 hommes de réserve dans le port. Ils sont frais et disponibles, mais leur force ne pèse pas encore sur l'objectif.</figcaption></figure><figure><img src="tribune-tour-29-cb8174.png" alt="" loading="lazy"><figcaption><b>Tour 29</b>Syrax rompt avant de souffler sur les vivres. L'instant résume la réussite défensive : le train est sauvé sans que la reine soit blessée.</figcaption></figure><figure><img src="tribune-tour-30-26ff74.png" alt="" loading="lazy"><figcaption><b>Tour 30</b>Caraxès veille au-dessus des transports sans attaquer. C’est l’action royale effectivement accomplie cette heure, tandis que la progression terrestre reste bloquée.</figcaption></figure><figure><img src="tribune-tour-31-d261cb.png" alt="" loading="lazy"><figcaption><b>Tour 31</b>La lettre royale arrive à Darklyn. Elle ne fait avancer personne cette heure, mais elle corrige enfin le rendez-vous qui retenait le détachement en arrière.</figcaption></figure></div>
+  <blockquote>La Gadoue s’était ouverte aux Noirs ; le ciel se referma sur leur reine.</blockquote>
+</main></body></html>

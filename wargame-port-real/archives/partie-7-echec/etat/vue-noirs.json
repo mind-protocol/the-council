@@ -1,0 +1,2991 @@
+{
+  "_lisez_moi": "Ce que le camp des Noirs voit et sait. forces : les pions du camp, recopiés de la vérité. observations : ce que le camp croit savoir de l'autre (certitude : confirmé | probable | douteux | rumeur ; x, y null = sans lieu). RECALCULÉ à chaque tour par outils/vues.mjs ; une observation portant \"mj\": true appartient au MJ et n'est jamais recalculée.",
+  "camp": "noirs",
+  "tour": 33,
+  "situation": "Aube. L'armée de la reine a pris ses positions pendant la nuit, hors de portée des murs. La ville est fermée ; personne ne sait encore ce que l'autre a rassemblé.",
+  "soutiens": [
+    {
+      "type": "messagers",
+      "nom": "Messagers montés",
+      "quantite": 1,
+      "capacite": "Deux cavaliers de plus à la main du souverain (camp qui commande par cavaliers) ; sinon deux ordres par tour sans délai.",
+      "joueur": "rhaenyra"
+    },
+    {
+      "type": "commandant",
+      "nom": "Commandant de bataille",
+      "quantite": 1,
+      "capacite": "Un commandant de bataille de plus. Un camp qui commande par cavaliers range ses troupes en deux batailles sans rien payer ; chaque commandant acheté lui en permet une de plus (les troupes en trop rejoignent la bataille la plus proche).",
+      "joueur": "rhaenyra"
+    }
+  ],
+  "forces": [
+    {
+      "id": "reseau-mysaria",
+      "nom": "Les gens de Mysaria",
+      "type": "reseau",
+      "joueur": "rhaenyra",
+      "chef": "Mysaria, le Ver blanc",
+      "notes": "Position donnée pour l'arbitre seulement. Jamais posé sur la carte des Verts.",
+      "x": 2900,
+      "y": 1000,
+      "secteur": "culpucier",
+      "lieu": "dans la ville, autour de Culpucier",
+      "posture": "caché",
+      "a_bord_de": null
+    },
+    {
+      "id": "syrax",
+      "nom": "Syrax",
+      "type": "dragon",
+      "joueur": "rhaenyra",
+      "cavalier": "Rhaenyra Targaryen",
+      "taille": 3,
+      "feu": 0,
+      "endurance": 0,
+      "experience": 1,
+      "blessures": 3,
+      "notes": "Grande et bien nourrie, jamais menée au combat. La reine est dessus : sa perte finit la partie.",
+      "endurance_max": 0,
+      "x": 3392,
+      "y": 702,
+      "secteur": "porte-gadoue",
+      "lieu": "La plaine du couchant — 500 m au sud de : Le moulin du Gué",
+      "posture": "posé, retour de vol",
+      "a_bord_de": null,
+      "vol_heures": 0,
+      "repos_tours": 0,
+      "point_pose": {
+        "x": 723,
+        "y": 373,
+        "secteur": "plaine-couchant"
+      },
+      "vol_au_tour": 32,
+      "vu_agir": {
+        "tour": 33,
+        "secteur": "porte-gadoue",
+        "x": 3392,
+        "y": 702,
+        "quoi": "se battre contre un autre dragon"
+      },
+      "surpris_pose": true,
+      "etat": "abattu",
+      "etat_cavalier": "mort"
+    },
+    {
+      "id": "caraxes",
+      "nom": "Caraxès",
+      "type": "dragon",
+      "joueur": "rhaenyra",
+      "cavalier": "Daemon Targaryen",
+      "taille": 3,
+      "feu": 4,
+      "endurance": 2,
+      "experience": 5,
+      "blessures": 0,
+      "notes": "Le Ver de sang : maigre, vif, rompu à la guerre. Le meilleur couple cavalier-dragon du plateau.",
+      "endurance_max": 4,
+      "secteur": "port",
+      "lieu": "La plaine du couchant — 500 m au sud de : Le moulin du Gué",
+      "posture": "posé, en alerte après deux heures de couverture au-dessus du port et de l'embouchure",
+      "a_bord_de": null,
+      "repos_tours": 1,
+      "vol_heures": 0,
+      "vol_au_tour": 24,
+      "vu_agir": {
+        "tour": 29,
+        "secteur": "porte-dragons",
+        "x": 3144,
+        "y": 3012,
+        "quoi": "fondre sur une batterie"
+      },
+      "x": 4050,
+      "y": 430,
+      "point_pose": {
+        "x": 4050,
+        "y": 430,
+        "secteur": "port"
+      },
+      "entendu_au_tour": 30
+    },
+    {
+      "id": "n2-eclaireurs-1",
+      "nom": "Éclaireurs à cheval",
+      "type": "eclaireurs",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "effectif_depart": 60,
+      "x": 794,
+      "y": 601,
+      "secteur": "plaine-couchant",
+      "lieu": "La plaine du couchant — 350 m au sud-est de : Le moulin du Gué",
+      "posture": "au camp",
+      "a_bord_de": null,
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 33
+      },
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "n2-escadre-1",
+      "nom": "Escadre de nefs de guerre (1)",
+      "type": "escadre",
+      "joueur": "rhaenyra",
+      "nefs": 10,
+      "secteur": "nera-amont",
+      "lieu": "La Néra en amont — 100 m au sud-ouest de : Le quai d'amont",
+      "posture": "en garde sur l'eau au quai d'amont et à la sortie",
+      "a_bord_de": null,
+      "moral": 7,
+      "nefs_depart": 10,
+      "point_pose": {
+        "x": 3405,
+        "y": 275,
+        "secteur": "nera-amont"
+      },
+      "x": 3405,
+      "y": 275
+    },
+    {
+      "id": "n2-cogues-1",
+      "nom": "Cogues de transport (1)",
+      "type": "cogues",
+      "joueur": "rhaenyra",
+      "nefs": 4,
+      "notes": "Portent ce que les autres nefs ne portent pas : chevaux, chariots, engins, trésor. 250 hommes par nef.",
+      "x": 3674,
+      "y": 120,
+      "secteur": "port",
+      "lieu": "Le port et ses hangars — 50 m à l'est de : Le mole au grain",
+      "posture": "accosté au môle au grain",
+      "a_bord_de": null,
+      "moral": 5,
+      "nefs_depart": 4,
+      "point_pose": {
+        "x": 3674,
+        "y": 120,
+        "secteur": "port"
+      }
+    },
+    {
+      "id": "n2-cogues-2",
+      "nom": "Cogues de transport (2)",
+      "type": "cogues",
+      "joueur": "rhaenyra",
+      "nefs": 4,
+      "notes": "Portent ce que les autres nefs ne portent pas : chevaux, chariots, engins, trésor. 250 hommes par nef.",
+      "x": 5106,
+      "y": -93,
+      "secteur": "embouchure",
+      "lieu": "L'embouchure de la Néra — 850 m au sud-est de : Le quai aux poissons",
+      "posture": "en panne",
+      "a_bord_de": null,
+      "moral": 5,
+      "nefs_depart": 4,
+      "nouvelles_du_tour": 33
+    },
+    {
+      "id": "n2-galeres-1",
+      "nom": "Galères de guerre",
+      "type": "galeres",
+      "joueur": "rhaenyra",
+      "nefs": 4,
+      "notes": "Éperon : +2 en combat naval. Indépendantes du vent : elles vont à la rame aussi vite par calme plat ou vent contraire.",
+      "x": 4300,
+      "y": 190,
+      "secteur": "embouchure",
+      "lieu": "L'embouchure de la Néra — 50 m à l'est de : Le mole des marchands",
+      "posture": "en couverture de la cogue en panne, garde de l embouchure",
+      "a_bord_de": null,
+      "moral": 7,
+      "nefs_depart": 4,
+      "point_pose": {
+        "x": 4300,
+        "y": 190,
+        "secteur": "embouchure"
+      }
+    },
+    {
+      "id": "n2-marins-armes-1",
+      "nom": "Marins armés",
+      "type": "marins-armes",
+      "joueur": "rhaenyra",
+      "effectif": 248,
+      "effectif_depart": 300,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "au repos",
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "point_pose": {
+        "x": 3401,
+        "y": 580,
+        "secteur": "porte-gadoue"
+      },
+      "morts": 30,
+      "combat_arbitre_au_tour": 23,
+      "engage": "melee",
+      "combat_au_tour": 24,
+      "x": 3258,
+      "y": 654,
+      "remise_au_tour": 32,
+      "revenus": 2
+    },
+    {
+      "id": "n2-hommes-d-armes-1",
+      "nom": "Hommes d'armes (1)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 241,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 400,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "au repos",
+      "moral": 7,
+      "fatigue": 1,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 3395,
+        "y": 610,
+        "secteur": "porte-gadoue"
+      },
+      "morts": 87,
+      "combat_arbitre_au_tour": 23,
+      "engage": "melee",
+      "combat_au_tour": 33,
+      "x": 3434,
+      "y": 632,
+      "sur_rempart": true,
+      "revenus": 3,
+      "effort_combat": {
+        "quarts": 3,
+        "heures": 0
+      }
+    },
+    {
+      "id": "n2-archers-1",
+      "nom": "Archers (1)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 270,
+      "effectif_depart": 300,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "en couverture à l'approche du passage",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "point_pose": {
+        "x": 3320,
+        "y": 550,
+        "secteur": "porte-gadoue"
+      },
+      "x": 3384,
+      "y": 612,
+      "a_tire_minute_absolue": 3960,
+      "a_tire_au_tour": 23,
+      "a_tire_heures": 1,
+      "morts": 16,
+      "sur_rempart": true,
+      "tour": "tours-la-porte-de-la-gadoue",
+      "revenus": 2
+    },
+    {
+      "id": "n2-coupe-jarrets-1",
+      "nom": "Coupe-jarrets",
+      "type": "coupe-jarrets",
+      "joueur": "rhaenyra",
+      "effectif": 80,
+      "notes": "Discrets ; de nuit, invisibles tant qu'ils n'ont pas frappé. Mêlée 5 quand ils frappent par surprise.",
+      "effectif_depart": 80,
+      "x": 3368,
+      "y": 668,
+      "secteur": "porte-gadoue",
+      "lieu": "en marche vers Le Donjon Rouge — Poterne de l'ouest",
+      "posture": "en marche",
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "furtif_au_tour": 22,
+      "furtif_contre": "verts",
+      "point_pose": {
+        "x": 3368,
+        "y": 668,
+        "secteur": "porte-gadoue"
+      },
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      }
+    },
+    {
+      "id": "n2-hommes-d-armes-2",
+      "nom": "Hommes d'armes (2)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "chef": "un capitaine de renom",
+      "capitaine_de_renom": true,
+      "effectif": 359,
+      "equipements": [
+        "bélier",
+        "mantelets"
+      ],
+      "effectif_depart": 400,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "tiennent le seuil enfoncé, face au marché",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 3380,
+        "y": 625,
+        "secteur": "porte-gadoue"
+      },
+      "morts": 24,
+      "combat_arbitre_au_tour": 23,
+      "engage": "melee",
+      "combat_au_tour": 22,
+      "x": 3472,
+      "y": 710,
+      "revenus": 2
+    },
+    {
+      "id": "n2-hommes-d-armes-3",
+      "nom": "Hommes d'armes (3)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 393,
+      "effectif_depart": 400,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 3425,
+        "y": 540,
+        "secteur": "porte-gadoue"
+      },
+      "x": 3315,
+      "y": 669,
+      "combat_au_tour": 22,
+      "morts": 5,
+      "revenus": 1
+    },
+    {
+      "id": "n2-sapeurs-1",
+      "nom": "Sapeurs (1)",
+      "type": "sapeurs",
+      "joueur": "rhaenyra",
+      "effectif": 97,
+      "equipements": [
+        "mantelets"
+      ],
+      "notes": "Retirent 1d3+1 points par heure à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois heures de sape au même endroit.",
+      "effectif_depart": 100,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "en retrait derrière les mantelets, sape suspendue",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 3440,
+        "y": 570,
+        "secteur": "porte-gadoue"
+      },
+      "combat_au_tour": 22,
+      "x": 3355,
+      "y": 725,
+      "morts": 3
+    },
+    {
+      "id": "n2-train-1",
+      "nom": "Train de bagages (1)",
+      "type": "train",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "x": 3309,
+      "y": 724,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — La porte de la Gadoue",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "rations": 769,
+      "point_pose": {
+        "x": 3635,
+        "y": 325,
+        "secteur": "port"
+      },
+      "sur_rempart": true,
+      "tour": "tours-la-porte-de-la-gadoue"
+    },
+    {
+      "id": "n2-hommes-d-armes-4",
+      "nom": "Hommes d'armes (4)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 400,
+      "effectif_depart": 400,
+      "secteur": "porte-gadoue",
+      "lieu": "La porte de la Gadoue — Le carrefour des Marées",
+      "posture": "contourne",
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "x": 3397,
+      "y": 781,
+      "point_pose": {
+        "x": 3460,
+        "y": 540,
+        "secteur": "porte-gadoue"
+      }
+    },
+    {
+      "id": "n2-garde-de-maison-1",
+      "nom": "Garde de maison",
+      "type": "garde-de-maison",
+      "joueur": "rhaenyra",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 3424,
+      "y": 679,
+      "secteur": "porte-gadoue",
+      "lieu": "en marche vers Le Donjon Rouge — Poterne de l'ouest",
+      "posture": "en marche",
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "point_pose": {
+        "x": 4095,
+        "y": 358,
+        "secteur": "port"
+      }
+    },
+    {
+      "id": "n2-hommes-d-armes-5",
+      "nom": "Hommes d'armes (5)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 374,
+      "equipements": [
+        "bélier",
+        "mantelets"
+      ],
+      "effectif_depart": 400,
+      "secteur": "faubourg-royal",
+      "lieu": "Le faubourg royal — 100 m au nord-est de : La porte des Dragons",
+      "posture": "au repos",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 3192,
+        "y": 3076,
+        "secteur": "faubourg-royal"
+      },
+      "combat_au_tour": 10,
+      "morts": 127,
+      "combat_arbitre_au_tour": 26,
+      "x": 3193,
+      "y": 3121,
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "nouvelles_du_tour": 32,
+      "nouvelles": "d'après le rapport de le capitaine des Hommes d'armes, au tour 32"
+    },
+    {
+      "id": "n2-hommes-d-armes-6",
+      "nom": "Hommes d'armes (6)",
+      "type": "hommes-d-armes",
+      "joueur": "rhaenyra",
+      "effectif": 359,
+      "equipements": [
+        "échelles"
+      ],
+      "effectif_depart": 400,
+      "secteur": "faubourg-royal",
+      "lieu": "Le faubourg royal — 100 m au nord-est de : La porte des Dragons",
+      "posture": "au repos",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "ébranlé",
+      "morts": 28,
+      "revenus": 4,
+      "point_pose": {
+        "x": 3202,
+        "y": 3090,
+        "secteur": "faubourg-royal"
+      },
+      "combat_au_tour": 9,
+      "combat_arbitre_au_tour": 26,
+      "x": 3302,
+      "y": 3121,
+      "ebranle": {
+        "tour": 27,
+        "effectif": 374,
+        "heure": 95
+      },
+      "formation": {
+        "id": "ligne",
+        "rang": "front"
+      },
+      "nouvelles_du_tour": 32,
+      "nouvelles": "d'après le rapport de le capitaine des Hommes d'armes, au tour 32"
+    },
+    {
+      "id": "n2-archers-2",
+      "nom": "Archers (2)",
+      "type": "archers",
+      "joueur": "rhaenyra",
+      "effectif": 268,
+      "effectif_depart": 300,
+      "x": 3193,
+      "y": 3191,
+      "secteur": "faubourg-royal",
+      "lieu": "Le faubourg royal — 150 m au nord de : La porte des Dragons",
+      "posture": "au repos",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 6,
+      "point_pose": {
+        "x": 3192,
+        "y": 3076,
+        "secteur": "faubourg-royal"
+      },
+      "a_tire_minute_absolue": 4140,
+      "morts": 20,
+      "a_tire_au_tour": 26,
+      "a_tire_heures": 1,
+      "formation": {
+        "id": "ligne",
+        "rang": "tir"
+      },
+      "nouvelles_du_tour": 32,
+      "nouvelles": "d'après le rapport de le capitaine des Hommes d'armes, au tour 32"
+    },
+    {
+      "id": "n2-sapeurs-2",
+      "nom": "Sapeurs (2)",
+      "type": "sapeurs",
+      "joueur": "rhaenyra",
+      "effectif": 96,
+      "equipements": [],
+      "notes": "Retirent 1d3+1 points par heure à une porte ou à un mur, en travaillant à couvert. Brèche praticable après trois heures de sape au même endroit.",
+      "effectif_depart": 100,
+      "secteur": "faubourg-royal",
+      "lieu": "Le faubourg royal — 100 m au nord-est de : La porte des Dragons",
+      "posture": "au repos",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "point_pose": {
+        "x": 3210,
+        "y": 3080,
+        "secteur": "faubourg-royal"
+      },
+      "combat_au_tour": 10,
+      "morts": 28,
+      "x": 3193,
+      "y": 3261,
+      "formation": {
+        "id": "ligne",
+        "rang": "soutien"
+      },
+      "nouvelles_du_tour": 32,
+      "nouvelles": "d'après le rapport de le capitaine des Hommes d'armes, au tour 32"
+    },
+    {
+      "id": "n2-train-2",
+      "nom": "Train de bagages (2)",
+      "type": "train",
+      "joueur": "rhaenyra",
+      "effectif": 60,
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "x": 3637,
+      "y": 3797,
+      "secteur": "plaine-nord",
+      "lieu": "La plaine du nord — 80 m au sud-ouest de : La Grange-aux-Dîmes",
+      "posture": "chariots incendiés dans la plaine du nord",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "détruite",
+      "rations": 3115,
+      "point_pose": {
+        "x": 3637,
+        "y": 3797,
+        "secteur": "plaine-nord"
+      }
+    },
+    {
+      "id": "n2-escadre-2",
+      "nom": "Escadre de nefs de guerre (2)",
+      "type": "escadre",
+      "joueur": "rhaenyra",
+      "nefs": 5,
+      "x": 6600,
+      "y": 800,
+      "secteur": "baie",
+      "lieu": "La baie de la Néra — 1,9 km à l'est de : Le mole royal",
+      "posture": "accosté à Le quai d'aval",
+      "a_bord_de": null,
+      "moral": 7,
+      "nefs_depart": 5,
+      "point_pose": {
+        "x": 4095,
+        "y": 358,
+        "secteur": "port"
+      },
+      "nouvelles_du_tour": 33
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-vhagar",
+      "pion": "vhagar",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Vhagar",
+      "estimation": "Dragon monté — La colline de Rhaenys — en vol",
+      "source": "vu par : Syrax",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3349,
+      "y": 2222,
+      "secteur": "rhaenys"
+    },
+    {
+      "id": "obs-dreamfyre",
+      "pion": "dreamfyre",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Dreamfyre",
+      "estimation": "Dragon monté — La Fosse aux Dragons — posé, à la chaîne",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 118,
+      "certitude": "confirmé",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys"
+    },
+    {
+      "id": "obs-shrykos",
+      "pion": "shrykos",
+      "pion_type": "dragon-enchaine",
+      "genre": "dragon",
+      "titre": "Shrykos",
+      "estimation": "Dragon sans cavalier, à la chaîne — La Fosse aux Dragons — à la chaîne",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 118,
+      "certitude": "confirmé",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys"
+    },
+    {
+      "id": "obs-morghul",
+      "pion": "morghul",
+      "pion_type": "dragon-enchaine",
+      "genre": "dragon",
+      "titre": "Morghul",
+      "estimation": "Dragon sans cavalier, à la chaîne — La Fosse aux Dragons — à la chaîne",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 118,
+      "certitude": "confirmé",
+      "x": 3264,
+      "y": 2040,
+      "secteur": "rhaenys"
+    },
+    {
+      "id": "obs-p-aegon",
+      "pion": "p-aegon",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Aegon II Targaryen",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 118,
+      "certitude": "douteux",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-alicent",
+      "pion": "p-alicent",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Alicent Hightower",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 118,
+      "certitude": "douteux",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-otto",
+      "pion": "p-otto",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "ser Otto Hightower",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 118,
+      "certitude": "douteux",
+      "x": 3450,
+      "y": 1230,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-helaena",
+      "pion": "p-helaena",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "Helaena Targaryen",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 118,
+      "certitude": "douteux",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-jaehaera",
+      "pion": "p-jaehaera",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "la princesse Jaehaera",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 118,
+      "certitude": "douteux",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-maelor",
+      "pion": "p-maelor",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "le prince Maelor",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 118,
+      "certitude": "douteux",
+      "x": 3440,
+      "y": 1250,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-larys",
+      "pion": "p-larys",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "lord Larys Fort",
+      "estimation": "Personne clé : on sait qu'il existe, ni où ni combien",
+      "source": "bruits de la ville",
+      "age": "8 jours",
+      "age_heures": 190,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-p-tyland",
+      "pion": "p-tyland",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "ser Tyland Lannister",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 118,
+      "certitude": "douteux",
+      "x": 3430,
+      "y": 1220,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-orwyle",
+      "pion": "p-orwyle",
+      "pion_type": "personne",
+      "genre": "personne",
+      "titre": "le Grand Mestre Orwyle",
+      "estimation": "Personne clé — sans nouvelles depuis le début de la bataille",
+      "source": "connaissance commune et réseau de Mysaria",
+      "age": "5 jours",
+      "age_heures": 118,
+      "certitude": "douteux",
+      "x": 3420,
+      "y": 1235,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-p-tresor",
+      "pion": "p-tresor",
+      "pion_type": "tresor",
+      "genre": "lieu",
+      "titre": "Le trésor royal",
+      "estimation": "Trésor : on sait qu'il existe, ni où ni combien",
+      "source": "bruits de la ville",
+      "age": "8 jours",
+      "age_heures": 190,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-donjon-garde",
+      "pion": "donjon-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison (1)",
+      "estimation": "Garde de maison — peut-être 250 hommes — Le Donjon Rouge — sur le rempart",
+      "source": "vu par : Syrax",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3523,
+      "y": 1067,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-donjon-jures",
+      "pion": "donjon-jures",
+      "pion_type": "garde-juree",
+      "genre": "troupe",
+      "titre": "Garde jurée",
+      "estimation": "Garde jurée — environ 100 hommes — Le Donjon Rouge — sur le rempart",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "confirmé",
+      "x": 3530,
+      "y": 1391,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-escorte-royale",
+      "pion": "escorte-royale",
+      "pion_type": "garde-royale",
+      "genre": "troupe",
+      "titre": "Garde Royale et escorte",
+      "estimation": "Garde Royale et escorte : perdu de vue",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "1 jour",
+      "age_heures": 26,
+      "vu_au_tour": 20,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-donjon-arbaletes",
+      "pion": "donjon-arbaletes",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers (1)",
+      "estimation": "Arbalétriers — environ 200 hommes — Le Donjon Rouge — sur le rempart",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "6 heures",
+      "age_heures": 6,
+      "vu_au_tour": 30,
+      "certitude": "douteux",
+      "x": 3379,
+      "y": 1230,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-donjon-scorpions",
+      "pion": "donjon-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions — Le Donjon Rouge — sur le rempart",
+      "source": "vu par : Syrax",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3673,
+      "y": 1130,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-donjon-macons",
+      "pion": "donjon-macons",
+      "pion_type": "macons",
+      "genre": "troupe",
+      "titre": "Maçons et charpentiers (1)",
+      "estimation": "Maçons et charpentiers — environ 150 hommes — Le Donjon Rouge — sur le rempart",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 32,
+      "certitude": "probable",
+      "x": 3459,
+      "y": 1201,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-donjon-seaux",
+      "pion": "donjon-seaux",
+      "pion_type": "guet-et-seaux",
+      "genre": "troupe",
+      "titre": "Compagnie du guet et des seaux",
+      "estimation": "Compagnie du guet et des seaux — peut-être 150 hommes — La colline de Rhaenys — en fuite",
+      "source": "vu par : Syrax",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3274,
+      "y": 2185,
+      "secteur": "rhaenys"
+    },
+    {
+      "id": "obs-donjon-train",
+      "pion": "donjon-train",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages (1)",
+      "estimation": "Train de bagages — environ 60 hommes — Le Donjon Rouge",
+      "source": "au contact : noirs-espions-dans-la-place",
+      "age": "4 heures",
+      "age_heures": 4,
+      "vu_au_tour": 31,
+      "certitude": "douteux",
+      "x": 3589,
+      "y": 1259,
+      "secteur": "donjon-rouge"
+    },
+    {
+      "id": "obs-reserve-cuirassee",
+      "pion": "reserve-cuirassee",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "vu du ciel par Caraxès, en volant bas, à la 2ᵉ minute du vol",
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "vu_en_vol": true,
+      "qualite": "estime",
+      "vu_a_la_minute": 1.3,
+      "vu_au_tour": 5,
+      "age_heures": 57.980000000000004,
+      "age": "2 jours"
+    },
+    {
+      "range_au_tour": 22,
+      "id": "obs-gadoue-piques",
+      "pion": "gadoue-piques",
+      "pion_type": "piquiers",
+      "genre": "troupe",
+      "titre": "Piquiers (1)",
+      "estimation": "Piquiers : n'est plus là où on l'avait vu (La porte de la Gadoue) — parti on ne sait où",
+      "source": "Hommes d'armes (2) tient la place au tour 23 : l'ennemi n'y est plus",
+      "age": "22 heures",
+      "age_heures": 22,
+      "vu_au_tour": 22,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 23
+    },
+    {
+      "id": "obs-gadoue-archers",
+      "pion": "gadoue-archers",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers : perdu de vue",
+      "source": "vu du ciel par Caraxès, de haut, à la 1ᵉ minute du vol",
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 0.3,
+      "vu_au_tour": 24,
+      "age_heures": 20,
+      "age": "20 heures"
+    },
+    {
+      "range_au_tour": 21,
+      "id": "obs-gadoue-scorpions",
+      "pion": "gadoue-scorpions",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions (2)",
+      "estimation": "Batterie de scorpions : n'est plus là où on l'avait vu (La porte de la Gadoue) — parti on ne sait où",
+      "source": "Sapeurs (1) tient la place au tour 23 : l'ennemi n'y est plus",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 21,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 23
+    },
+    {
+      "range_au_tour": 21,
+      "id": "obs-gadoue-train",
+      "pion": "gadoue-train",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages (2)",
+      "estimation": "Train de bagages : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 21)",
+      "age": "1 jour",
+      "age_heures": 24,
+      "vu_au_tour": 21,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "range_au_tour": 33,
+      "id": "obs-dragons-arbaletes",
+      "pion": "dragons-arbaletes",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers",
+      "estimation": "Arbalétriers — peut-être 150 hommes — La porte des Dragons — sur le rempart",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 32)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 32,
+      "certitude": "probable",
+      "x": 3144,
+      "y": 3012,
+      "secteur": "porte-dragons"
+    },
+    {
+      "range_au_tour": 21,
+      "id": "obs-dragons-scorpion",
+      "pion": "dragons-scorpion",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 20)",
+      "age": "1 jour",
+      "age_heures": 26,
+      "vu_au_tour": 20,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "range_au_tour": 30,
+      "id": "obs-dragons-macons",
+      "pion": "dragons-macons",
+      "pion_type": "macons",
+      "genre": "troupe",
+      "titre": "Maçons et charpentiers",
+      "estimation": "Maçons et charpentiers : perdu de vue",
+      "source": "rapport de le capitaine des Hommes d'armes (tour 29)",
+      "age": "8 heures",
+      "age_heures": 8,
+      "vu_au_tour": 29,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-vieille-garde",
+      "pion": "vieille-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "vu du ciel par Caraxès, de haut, à la 2ᵉ minute du vol",
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 1.3,
+      "vu_au_tour": 14,
+      "age_heures": 39.980000000000004,
+      "age": "1 jour"
+    },
+    {
+      "id": "obs-vieille-arbaletes",
+      "pion": "vieille-arbaletes",
+      "pion_type": "arbaletriers",
+      "genre": "troupe",
+      "titre": "Arbalétriers",
+      "estimation": "Arbalétriers : perdu de vue",
+      "source": "vu du ciel par Caraxès, de haut, à la 2ᵉ minute du vol",
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 1.3,
+      "vu_au_tour": 14,
+      "age_heures": 39.980000000000004,
+      "age": "1 jour"
+    },
+    {
+      "id": "obs-fer-garde",
+      "pion": "fer-garde",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison : perdu de vue",
+      "source": "vu du ciel par Caraxès, de haut, à la 3ᵉ minute du vol",
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.9,
+      "vu_au_tour": 24,
+      "age_heures": 19.95,
+      "age": "20 heures"
+    },
+    {
+      "id": "obs-fer-scorpion",
+      "pion": "fer-scorpion",
+      "pion_type": "batterie-de-scorpions",
+      "genre": "engin",
+      "titre": "Batterie de scorpions",
+      "estimation": "Batterie de scorpions : perdu de vue",
+      "source": "vu du ciel par Caraxès, de haut, à la 3ᵉ minute du vol",
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "vu_en_vol": true,
+      "qualite": "grossier",
+      "vu_a_la_minute": 2.8,
+      "vu_au_tour": 24,
+      "age_heures": 19.95,
+      "age": "20 heures"
+    },
+    {
+      "range_au_tour": 33,
+      "id": "obs-lion-milice",
+      "pion": "lion-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine — environ 400 hommes — La porte du Lion — sur le rempart",
+      "source": "un messager de Éclaireurs à cheval (tour 32)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 32,
+      "certitude": "probable",
+      "x": 1100,
+      "y": 1404,
+      "secteur": "porte-lion"
+    },
+    {
+      "id": "obs-roi-milice",
+      "pion": "roi-milice",
+      "pion_type": "milice-urbaine",
+      "genre": "troupe",
+      "titre": "Milice urbaine",
+      "estimation": "Milice urbaine — peut-être 500 hommes — La porte du Roi — sur le rempart",
+      "source": "vu par : Syrax",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 1908,
+      "y": 670,
+      "secteur": "porte-roi"
+    }
+  ],
+  "atouts": {
+    "camp": "noirs",
+    "role": "attaquant",
+    "compte": {
+      "role": "attaquant",
+      "budget": 297,
+      "plafond": 30,
+      "atouts": 29,
+      "handicaps": 0,
+      "points_rendus": 0,
+      "reste_pour_l_armee": 268
+    },
+    "atouts": [
+      {
+        "id": "noirs-porte-felee",
+        "atout": "porte-felee",
+        "nom": "Porte fêlée",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "role": "attaquant",
+        "prix": 10,
+        "quantite": 1,
+        "etat": "actif",
+        "usages_restants": null,
+        "duree": {
+          "permanent": true
+        },
+        "choix": {
+          "porte": "La porte de la Gadoue"
+        },
+        "cibles": [
+          {
+            "genre": "porte",
+            "id": "La porte de la Gadoue",
+            "nom": "La porte de la Gadoue",
+            "x": 3384,
+            "y": 612,
+            "servi": false,
+            "revele": false
+          }
+        ],
+        "connu": "jeu",
+        "revele": false,
+        "revele_au_tour": null,
+        "regle": "Cette porte commence à la moitié des points qu'elle a à la mise en place, arrondie au-dessus : 5 pour une porte ordinaire de 10, davantage si le défenseur l'a renforcée : le sabotage n'entame que le bois, et une porte murée (16 points) garde ses 6 points de mur, soit 11, et reste murée. Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+        "marque": {
+          "icone": "porte-felee",
+          "cible": "porte",
+          "vue_par": [
+            "acheteur"
+          ]
+        }
+      },
+      {
+        "id": "noirs-espions-dans-la-place",
+        "atout": "espions-dans-la-place",
+        "nom": "Espions dans la place",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "role": "attaquant",
+        "prix": 7,
+        "quantite": 1,
+        "etat": "actif",
+        "usages_restants": null,
+        "duree": {
+          "permanent": true
+        },
+        "choix": {
+          "secteur": "donjon-rouge"
+        },
+        "cibles": [
+          {
+            "genre": "lieu",
+            "sorte": "secteur",
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge",
+            "x": 3640,
+            "y": 1220,
+            "servi": false,
+            "revele": false
+          }
+        ],
+        "connu": "jamais",
+        "revele": false,
+        "revele_au_tour": null,
+        "regle": "À chaque tour, le camp qui a l'atout apprend le poste et l'effectif exacts d'un pion adverse présent dans ce secteur, tiré au sort (outils/atouts-info.mjs le fait et l'inscrit dans la vue). Rien si le secteur est vide. L'atout s'éteint si le secteur brûle au niveau 2 ou si le contre-espionnage adverse prend les espions.",
+        "marque": {
+          "icone": "espions-dans-la-place",
+          "cible": "lieu",
+          "vue_par": [
+            "acheteur"
+          ]
+        }
+      },
+      {
+        "id": "noirs-poterne-oubliee",
+        "atout": "poterne-oubliee",
+        "nom": "Poterne oubliée",
+        "famille": "intelligences",
+        "camp": "noirs",
+        "role": "attaquant",
+        "prix": 12,
+        "quantite": 1,
+        "etat": "actif",
+        "usages_restants": null,
+        "duree": {
+          "permanent": true
+        },
+        "choix": {
+          "passage": "passage-maegor"
+        },
+        "cibles": [
+          {
+            "genre": "lieu",
+            "sorte": "chateau",
+            "id": "passage-maegor",
+            "nom": "Le passage dérobé de Maegor",
+            "x": 3459,
+            "y": 1201,
+            "servi": false,
+            "revele": true
+          }
+        ],
+        "connu": "jeu",
+        "revele": true,
+        "revele_au_tour": 8,
+        "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il le trouve en fouillant : une troupe passe le tour entier à fouiller un lieu sans rien faire d'autre, et le moteur jette (`node outils/resoudre.mjs fouille --pion <troupe> --lieu <lieu> [--avec <personne>]`) — trouvé sur 9+ (2d6) si le passage est à 150 m au plus du lieu fouillé, +1 à 50 hommes, +2 à 150, +1 si un maître-espion mène la fouille, +1 par tour déjà passé à fouiller ce lieu ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+        "marque": {
+          "icone": "poterne-oubliee",
+          "cible": "lieu",
+          "vue_par": [
+            "acheteur"
+          ]
+        }
+      }
+    ],
+    "adverses": [
+      {
+        "id": "verts-vhagar-rappele",
+        "atout": "vhagar-rappele",
+        "nom": "Vhagar rappelé",
+        "famille": "ciel",
+        "camp": "verts",
+        "etat": "servi",
+        "regle": "Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.",
+        "revele_au_tour": 10,
+        "marque": {
+          "icone": "vhagar-rappele",
+          "cible": "camp",
+          "vue_par": [
+            "acheteur"
+          ]
+        },
+        "cibles": []
+      }
+    ],
+    "marques": [
+      {
+        "atout": "porte-felee",
+        "entree": "noirs-porte-felee",
+        "nom": "Porte fêlée",
+        "icone": "porte-felee",
+        "camp": "noirs",
+        "a_soi": true,
+        "revele": false,
+        "etat": "actif",
+        "regle": "Cette porte commence à la moitié des points qu'elle a à la mise en place, arrondie au-dessus : 5 pour une porte ordinaire de 10, davantage si le défenseur l'a renforcée : le sabotage n'entame que le bois, et une porte murée (16 points) garde ses 6 points de mur, soit 11, et reste murée. Le défenseur l'ignore : il ne l'apprend que si une de ses troupes inspecte la porte pendant un tour entier sans rien faire d'autre, ou quand elle cède.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "porte",
+          "id": "La porte de la Gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3384,
+          "y": 612,
+          "servi": false,
+          "revele": false
+        }
+      },
+      {
+        "atout": "espions-dans-la-place",
+        "entree": "noirs-espions-dans-la-place",
+        "nom": "Espions dans la place",
+        "icone": "espions-dans-la-place",
+        "camp": "noirs",
+        "a_soi": true,
+        "revele": false,
+        "etat": "actif",
+        "regle": "À chaque tour, le camp qui a l'atout apprend le poste et l'effectif exacts d'un pion adverse présent dans ce secteur, tiré au sort (outils/atouts-info.mjs le fait et l'inscrit dans la vue). Rien si le secteur est vide. L'atout s'éteint si le secteur brûle au niveau 2 ou si le contre-espionnage adverse prend les espions.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "lieu",
+          "sorte": "secteur",
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge",
+          "x": 3640,
+          "y": 1220,
+          "servi": false,
+          "revele": false
+        }
+      },
+      {
+        "atout": "poterne-oubliee",
+        "entree": "noirs-poterne-oubliee",
+        "nom": "Poterne oubliée",
+        "icone": "poterne-oubliee",
+        "camp": "noirs",
+        "a_soi": true,
+        "revele": true,
+        "etat": "actif",
+        "regle": "Ce passage du château est connu de l'attaquant et inconnu du défenseur : il n'est ni gardé ni sur le plan du défenseur. Cinquante hommes au plus le franchissent par tour, à pied, sans engin. Le défenseur le découvre dès qu'une de ses troupes voit des ennemis en sortir, ou s'il le trouve en fouillant : une troupe passe le tour entier à fouiller un lieu sans rien faire d'autre, et le moteur jette (`node outils/resoudre.mjs fouille --pion <troupe> --lieu <lieu> [--avec <personne>]`) — trouvé sur 9+ (2d6) si le passage est à 150 m au plus du lieu fouillé, +1 à 50 hommes, +2 à 150, +1 si un maître-espion mène la fouille, +1 par tour déjà passé à fouiller ce lieu ; le passage entre alors dans son plan (`node outils/chateau.mjs connaitre`, ou `connu_de` complété) et se garde comme une porte.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "lieu",
+          "sorte": "chateau",
+          "id": "passage-maegor",
+          "nom": "Le passage dérobé de Maegor",
+          "x": 3459,
+          "y": 1201,
+          "servi": false,
+          "revele": true
+        }
+      },
+      {
+        "atout": "vhagar-rappele",
+        "entree": "verts-vhagar-rappele",
+        "nom": "Vhagar rappelé",
+        "icone": "vhagar-rappele",
+        "camp": "verts",
+        "a_soi": false,
+        "revele": false,
+        "etat": "servi",
+        "regle": "Le corbeau est parti avant la bataille, quel que soit le tirage « Où est Vhagar ». À partir du tour d'assaut tiré en secret (2d6 + 3, rangé dans `tirages.vhagar.rappel` et dans le registre), Vhagar arrive à la fin de tout tour où le défenseur l'ordonne, sans corbeau ni roukerie. Ni le défenseur ni l'attaquant ne connaissent ce tour : le défenseur sait seulement que le rappel est fait. Un dragon de l'attaquant en patrouille au nord le voit venir un tour avant.",
+        "usages_restants": null,
+        "quantite": 1,
+        "cible": {
+          "genre": "camp"
+        }
+      }
+    ]
+  },
+  "chefs": {},
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas. Un lieu qui porte `etat` (enfoncé, muré, en brèche, battu) a été vu ainsi au tour `etat_vu_au_tour` par une de tes troupes postée là ou à 150 m.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "boyau",
+        "nom": "Le boyau",
+        "genre": "passage",
+        "x": 3358,
+        "y": 1137
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  },
+  "peuple": {
+    "_": "La colère des quartiers où vous avez des troupes ou que vous tenez : 0 à 6, et le camp qu'elle vise. 4–5 : troubles ; 6 : émeute. « tenu » : vous y êtes seuls, ou à quatre contre un : vous pouvez y distribuer du grain, proclamer, pendre vos pillards SANS attendre d'avoir chassé le dernier ennemi. Un combat de rue monte la colère de 1 contre l'assaillant, sauf s'il domine déjà le quartier ainsi.",
+    "quartiers": [
+      {
+        "id": "porte-gadoue",
+        "nom": "La porte de la Gadoue",
+        "colere": 1,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "faubourg-royal",
+        "nom": "Le faubourg royal",
+        "colere": 3,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      },
+      {
+        "id": "port",
+        "nom": "Le port et ses hangars",
+        "colere": 1,
+        "contre": "verts",
+        "etat": "calme",
+        "tenu": true,
+        "pillards_a_pendre": false
+      }
+    ]
+  },
+  "vivres": {
+    "_": "Vos vivres. Une ration nourrit un homme un jour ; le compte se fait à chaque aube. Une troupe qui ne mange pas perd du moral. Hors enceinte isolée, les rations des magasins et trains nourrissent collectivement votre camp à l’aube, sans condition de distance ; un train local vide ne signifie pas que ses voisins auront faim.",
+    "besoin_par_jour": 3445,
+    "dans_l_enceinte": 0,
+    "hors_de_l_enceinte": 3445,
+    "reserve_du_donjon": null,
+    "enceinte_coupee": null,
+    "quartiers_tenus": 3,
+    "part_gratuite_par_jour": 600,
+    "magasins": 12547,
+    "rations_des_trains": 769,
+    "jours_dans_l_enceinte": null,
+    "jours_hors_de_l_enceinte": 4,
+    "affamees": []
+  },
+  "portes": [
+    {
+      "porte": "La porte des Dragons",
+      "quartier": "La porte des Dragons",
+      "etat": "brèche",
+      "on_passe": true,
+      "dit": "la sape y a ouvert une brèche : on passe",
+      "vu_au_tour": 32,
+      "source": "rapport de le capitaine des Hommes d'armes (tour 32)",
+      "age": "2 heures"
+    },
+    {
+      "porte": "La porte de la Gadoue",
+      "quartier": "La porte de la Gadoue",
+      "etat": "enfoncée",
+      "on_passe": true,
+      "dit": "elle est enfoncée : on passe",
+      "vu_au_tour": 33,
+      "source": "vu par : Syrax",
+      "age": "à l'instant"
+    }
+  ],
+  "cavaliers": {
+    "total": 4,
+    "libres": 4,
+    "en_course": [
+      {
+        "id": "cav-n-8-53",
+        "siege": "rhaenyra",
+        "vers": "caraxes",
+        "ordre": "Supprimer une défense — La porte des Dragons — La porte des Dragons ; but : Effectuer une seule passe pour faire taire les arbalétriers ennemis et faciliter la prise du passage ; intimider ensuite sans feu les défenseurs encore présents po…",
+        "parti_au_tour": 8,
+        "arrive_au_tour": 8,
+        "arrivee_prevue_au_tour": 8,
+        "retour_prevu": null,
+        "attendu_au_tour": 9,
+        "non_rentre": true,
+        "non_rentre_depuis_tours": 25,
+        "etat": "cavalier NON RENTRÉ depuis 25 tours (attendu au tour 9) : rien ne te dit que la lettre est arrivée",
+        "trajet": [
+          "port",
+          "baraques-gue"
+        ]
+      }
+    ],
+    "rentres": [
+      {
+        "id": "cav-n-31-162",
+        "siege": "rhaenyra",
+        "vers": "caraxes",
+        "ordre": "Couvrir une colonne — Le port et ses hangars — 150 m au sud-ouest de : Le bureau du maître de port ; but : Protéger nos transports et nos communications maritimes contre une approche du dragon ennemi.",
+        "parti_au_tour": 31,
+        "rentre_au_tour": 32,
+        "etat": "cavalier rentré au tour 32 : la lettre est arrivée"
+      },
+      {
+        "id": "cav-n-31-163",
+        "siege": "rhaenyra",
+        "vers": "n2-hommes-d-armes-2",
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Ser Darklyn, à votre prochaine décision, rappelez votre détachement de liaison au rendez-vous de la Gadoue par la liaison récemment parcourue par le ravitaillement. Faites établir à l’entrée le contact avec Luthor et la répartition des moyens disponibles pour l’effort commun. Cette précision remplace la recherche du rendez-vous en arrière ; elle ne suspend pas la mission de progression du reste de votre bataille. — LIMITE : Le détachement rappelé ne poursuivra pas vers le château avant cette coordination. Son retour doit s’interrompre si la liaison est désormais battue ; le passage récent du ravitaillement ne garantit pas sa sûreté actuelle. Ni feu ni pillage. — DEVANT L'IMPRÉVU : Si le détachement a déjà rejoint l’entrée, ne lui faites pas refaire le trajet. Si la liaison est coupée, conservez-le au dernier appui sûr et faites préciser l’obstacle. Si Luthor est absent au rendez-vous, établissez la liaison avec son commandement sans transformer cette absence en arrêt général de votre bataille. — COMPTE RENDU ATTENDU : Confirmez séparément la transmission du rappel, le retour effectif du détachement et le contact obtenu avec Luthor. Faites partir un état daté après deux heures d’exécution, même si le rassemblement reste incomplet, en indiquant l’obstacle et le délai estimé.",
+        "parti_au_tour": 31,
+        "rentre_au_tour": 32,
+        "etat": "cavalier rentré au tour 32 : la lettre est arrivée"
+      },
+      {
+        "id": "cav-n-32-171",
+        "siege": "rhaenyra",
+        "vers": "caraxes",
+        "ordre": "Couvrir une colonne — Le port et ses hangars — 150 m au sud-ouest de : Le bureau du maître de port ; but : Protéger nos communications maritimes pendant la reconnaissance royale, sans imposer six heures supplémentaires de vol continu.",
+        "parti_au_tour": 32,
+        "rentre_au_tour": 33,
+        "etat": "cavalier rentré au tour 33 : la lettre est arrivée"
+      },
+      {
+        "id": "cav-n-32-172",
+        "siege": "rhaenyra",
+        "vers": "n2-hommes-d-armes-2",
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Ser Darklyn, la reine choisit l’assaut : échelles à la courtine sud, effort restant contre la barbacane, tandis que Luthor vise la poterne de l’ouest. À votre prochaine décision, conduisez ces deux axes avec les moyens de votre bataille et coordonnez leur engagement avec lui. Cherchez à tenir un premier accès avant la nuit ; répartir les moyens et conduire l’attaque vous appartient. — LIMITE : Préservez l’entrée de la Gadoue et le ravitaillement. Vérifiez la praticabilité des approches et l’emploi possible des échelles avant engagement. Ni feu ni pillage ; après un rejet sérieux, ne recommencez pas à l’identique. Pas de poursuite intérieure sans liaison. — DEVANT L'IMPRÉVU : Si un accès cède, consolidez-le et privilégiez son alimentation plutôt que de poursuivre partout. Si un axe est impraticable, concentrez l’effort utile sur l’autre et avertissez Luthor. Si les deux sont interdits ou si l’attaque est repoussée, tenez le dernier appui accessible et rapportez l’obstacle ; n’attendez pas immobile un détachement retardé si vos moyens présents permettent une action cohérente. — COMPTE RENDU ATTENDU : Rapport daté dès l’approche reconnue, le premier passage obtenu ou l’arrêt de l’effort. Sans résultat décisif, faites partir un état après deux heures d’action : coordination obtenue, moyens disponibles, obstacle, pertes et possibilité de poursuivre.",
+        "parti_au_tour": 32,
+        "rentre_au_tour": 33,
+        "etat": "cavalier rentré au tour 33 : la lettre est arrivée"
+      },
+      {
+        "id": "cav-n-32-173",
+        "siege": "rhaenyra",
+        "vers": "n2-coupe-jarrets-1",
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Luthor, la reine vous confie la poterne de l’ouest. À votre prochaine décision, portez votre bataille vers cet accès, reconnaissez sa fermeture et cherchez à l’obtenir en liaison avec Darklyn, qui attaque au sud et à la barbacane. Votre but est une entrée utilisable par notre effort commun avant la nuit, non une incursion solitaire. — LIMITE : Ne supposez ni la poterne ouverte ni ses défenseurs absents. N’engagez pas une poussée intérieure sans soutien ; ni feu ni pillage. Le choix et l’emploi de vos moyens vous appartiennent. — DEVANT L'IMPRÉVU : Si la poterne s’ouvre, assurez le passage et avertissez Darklyn avant de pousser plus loin. Si elle reste fermée et ne peut être forcée avec vos moyens, prenez l’appui accessible et précisez ce qui manque. Si l’effort voisin recule, gardez une retraite praticable et interrompez toute pénétration isolée. — COMPTE RENDU ATTENDU : Rapportez dès la reconnaissance de l’accès, son ouverture ou l’obstacle rencontré. À défaut, envoyez un état après deux heures d’action, avec votre position, la défense reconnue et la liaison réellement obtenue.",
+        "parti_au_tour": 32,
+        "rentre_au_tour": 33,
+        "etat": "cavalier rentré au tour 33 : la lettre est arrivée"
+      }
+    ],
+    "bulles": false,
+    "en_reconnaissance": false,
+    "rapports": [
+      {
+        "id": "bulle-rap-n-29-148",
+        "course": "rap-n-29-148",
+        "remis_au_tour": 30,
+        "parti_au_tour": 29,
+        "heure_depart": "Quatrième jour, deuxième heure du jour",
+        "bataille": "rhaenyra-infiltration",
+        "bataille_nom": "Infiltration",
+        "commandant_nom": "le capitaine des Coupe-jarrets",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 4314,
+          "y": 482
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Coupe-jarrets",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "Reçu. **Les 200 gardes tiennent la Gadoue ; les 80 coupe-jarrets sont encore aux Entrepôts, à quelques dizaines de mètres.** Je les rassemble au seuil et maintiens l’appui, mais je n’ai toujours pas de contact effectif ni d’objectif commun de Darklyn : pas d’avant isolé. La porte reste enfoncée et praticable. Vhagar a été aperçu en vol à la colline de Rhaenys ; ses dernières coordonnées le tiennent loin de nous, et aucun tireur reconnu ne nous couvre actuellement. Les archers et piquiers ne sont toujours pas localisés.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — Reçu : je garde l’appui de la Gadoue et poursuis la jonction, sans partir à l’avant tant que Darklyn ne m’a pas rejoint et qu’aucun objectif commun n’est reconnu. Les 200 gardes sont au seuil ;…",
+            "n2-coupe-jarrets-1 Se porter à — Correction directe : rejoindre la garde au seuil pour achever le rassemblement et attendre Darklyn ; ne pas franchir ni combattre seul."
+          ]
+        },
+        "releve": "2 troupes, 280 hommes — La porte de la Gadoue ; 1 ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 27,
+          "recu_au_tour": 27,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 27, reçue au tour 27 ; aucune autre ne m'est parvenue depuis (2 tours)."
+        }
+      },
+      {
+        "id": "bulle-rap-n-29-149",
+        "course": "rap-n-29-149",
+        "remis_au_tour": 30,
+        "parti_au_tour": 29,
+        "heure_depart": "Quatrième jour, deuxième heure du jour",
+        "bataille": "rhaenyra-barbacane",
+        "bataille_nom": "Barbacane",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 4314,
+          "y": 482
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "Reine, reçu. Le train a atteint la porte de la Gadoue ; je le garde au seuil, sans le pousser au-delà. La porte demeure enfoncée et tenue ; aucun ennemi ne dispute actuellement l’entrée. Hommes d’armes (3) est au port pour établir le contact et le rendez-vous avec la Réserve ; sa jonction n’est pas encore confirmée. Vhagar a été vu en vol sur la colline de Rhaenys ; il demeure hors de nos accès immédiats.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-train-1 Tenir — J’exécute l’ordre de la reine : le train a atteint la porte de la Gadoue. Je le garde protégé au seuil, sans le pousser au-delà ni le déplacer de nouveau.",
+            "n2-hommes-d-armes-3 Reconnaître — J’exécute l’ordre de la reine : prendre contact au port avec le capitaine de la Réserve, convenir de son rendez-vous et de son rôle pour soutenir la montée vers la barbacane. Le train e…",
+            "toute la bataille Tenir — J’exécute l’ordre de maîtriser et protéger l’entrée : la porte est enfoncée, le train y est arrivé et aucun ennemi ne dispute actuellement le seuil. Je garde l’accès et le ravitaillement, sans…"
+          ]
+        },
+        "releve": "7 troupes, 1692 hommes — La porte de la Gadoue, Le port et ses hangars ; Marins armés (ébranlé) ; 1 ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 28,
+          "recu_au_tour": 28,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 28, reçue au tour 28 ; aucune autre ne m'est parvenue depuis (1 tour)."
+        }
+      },
+      {
+        "id": "bulle-rap-n-29-150",
+        "course": "rap-n-29-150",
+        "remis_au_tour": 30,
+        "parti_au_tour": 29,
+        "heure_depart": "Quatrième jour, deuxième heure du jour",
+        "bataille": "rhaenyra-reserve",
+        "bataille_nom": "Réserve",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 4314,
+          "y": 482
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "J4, deuxième heure du jour, tour 30. Reçu, je poursuis l’ordre royal vers la barbacane depuis notre position réelle : au tour précédent, mes 400 hommes ont avancé de 414 m, changé de quartier et se trouvent encore à 723 m du point visé. L’horloge a signalé un face-à-face ; aucun ennemi ne nous tient actuellement sous un tir reconnu. Vhagar a été vu à l’aube en vol sur la colline de Rhaenys, sans menace de tir constatée ici. Nous continuons par l’accès praticable, en liaison arrière avec Darklyn ; si la résistance nous interdit le passage, nous prendrons le dernier appui accessible et lui signalerons l’obstacle, sans assaut isolé.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-hommes-d-armes-4 Se porter à — Reçu au tour 28. Les hommes ont déjà parcouru 414 m vers la barbacane et se trouvent dans le quartier de la Gadoue ; poursuivez ce mouvement vers le point royalement désigné, en mainten…"
+          ]
+        },
+        "releve": "1 troupe, 400 hommes — La porte de la Gadoue ; 1 ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 28,
+          "recu_au_tour": 28,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 28, reçue au tour 28 ; aucune autre ne m'est parvenue depuis (1 tour)."
+        }
+      },
+      {
+        "id": "bulle-rap-n-29-151",
+        "course": "rap-n-29-151",
+        "remis_au_tour": 30,
+        "parti_au_tour": 29,
+        "heure_depart": "Quatrième jour, deuxième heure du jour",
+        "bataille": "rhaenyra-nord",
+        "bataille_nom": "Nord",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 4314,
+          "y": 482
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "faubourg-royal",
+          "nom": "Le faubourg royal",
+          "x": 3283,
+          "y": 3200
+        },
+        "commandant": {
+          "texte": "Ma reine, l'effet demandé n'a pas été obtenu : nos archers sont toujours à 186 mètres des arbalétriers, six mètres hors de portée, tandis que leurs tirs tiennent encore les hommes d'armes (5) sous leur feu à 120 mètres. Nous sommes au faubourg royal, à environ 100 mètres au nord-est de la porte ; la brèche est ouverte mais non tenue. Je garde l'appui extérieur et n'engage pas une entrée sous les tirs. Les effectifs restent 374 hommes d'armes (5), 374 (6), 268 archers et 96 sapeurs ; le (6) est ébranlé. Vhagar a été vu en vol sur la colline de Rhaenys, loin de notre position ; les scorpions sont perdus de vue depuis dix-huit heures. Il faudra une arme de tir à plus longue portée ou une approche qui ne nous expose pas tous pour préparer un second effort.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "toute la bataille Tenir — Je poursuis l'ordre de préparation sur l'appui extérieur, mais les archers restent à 186 m des arbalétriers, hors de portée de six mètres ; le tir de préparation n'a donc pas pu réduire leur fe…"
+          ]
+        },
+        "releve": "4 troupes, 1112 hommes — Le faubourg royal ; Hommes d'armes (6) (ébranlé) ; 3 ennemis en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 27,
+          "recu_au_tour": 28,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 27, reçue au tour 28 ; aucune autre ne m'est parvenue depuis (1 tour)."
+        }
+      },
+      {
+        "id": "bulle-rap-n-29-152",
+        "course": "rap-n-29-152",
+        "remis_au_tour": 30,
+        "parti_au_tour": 29,
+        "heure_depart": "Quatrième jour, deuxième heure du jour",
+        "bataille": "rhaenyra-flotte",
+        "bataille_nom": "Flotte",
+        "commandant_nom": "le capitaine des Galères de guerre",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 4314,
+          "y": 482
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Galères de guerre",
+        "vient_de": {
+          "secteur": "embouchure",
+          "nom": "L'embouchure de la Néra",
+          "x": 5300,
+          "y": -200
+        },
+        "commandant": {
+          "texte": "Ma reine, au jour 4, deuxième heure : la Néra amont, la baie et l’embouchure restent chacune occupées par nos navires ; aucun ennemi naval n’est observé et aucun tireur reconnu ne nous tient sous son feu. Vhagar a été vue en vol sur la colline de Rhaenys il y a une heure, à environ 1,8 km de notre station amont : menace possible, pas encore directe. Je maintiens donc la cogue en panne à l’embouchure sous la garde des galères. Aucun passager ne figure à bord, mais cela ne confirme pas à lui seul l’effectif ni le lieu exact des débarquements. Le contrôle initial des trois secteurs est déjà en place ; sans opposition, comptez une heure pour l’établir, puis je vous rendrai l’état demandé après trois heures d’opérations. Le vent d’ouest tient ; il ne rend pas manœuvrable une cogue en panne.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-cogues-2 Tenir — J'exécute la limite royale de préserver les transports et leur possibilité d'évacuation : maintenir la cogue en panne à sa position actuelle, sans tenter un déplacement qui l'exposerait ni abandonner…"
+          ]
+        },
+        "releve": "5 troupes — La Néra en amont, La baie de la Néra, Le port et ses hangars, L'embouchure de la Néra ; 1 ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 25,
+          "recu_au_tour": 25,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 25, reçue au tour 25 ; aucune autre ne m'est parvenue depuis (4 tours)."
+        }
+      },
+      {
+        "id": "bulle-rap-n-30-155",
+        "course": "rap-n-30-155",
+        "remis_au_tour": 31,
+        "parti_au_tour": 30,
+        "heure_depart": "Quatrième jour, troisième heure du jour",
+        "bataille": "rhaenyra-infiltration",
+        "bataille_nom": "Infiltration",
+        "commandant_nom": "le capitaine des Coupe-jarrets",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 4314,
+          "y": 482
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Coupe-jarrets",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "Reçu. **J’ai 280 hommes ici : les 200 gardes tiennent la Gadoue, les 80 coupe-jarrets sont à couvert à une courte distance.** Je les rassemble au même point et cherche Darklyn ; aucun contact ni objectif commun n’est confirmé, donc je ne pars pas à l’avant. La porte reste enfoncée et praticable. Vhagar a été aperçu en vol à la colline de Rhaenys au tour précédent. Aucun tireur ennemi reconnu ne nous tient sous son feu ; archers et piquiers restent non localisés.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "toute la bataille Se porter à — Reçu : je rassemble les 280 hommes au point tenu par la garde et fais connaître à Darklyn mes moyens, pour obtenir la jonction et un objectif commun. Je ne prends pas l’avant tant que le…"
+          ]
+        },
+        "releve": "2 troupes, 280 hommes — La porte de la Gadoue ; 1 ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 27,
+          "recu_au_tour": 27,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 27, reçue au tour 27 ; aucune autre ne m'est parvenue depuis (3 tours)."
+        }
+      },
+      {
+        "id": "bulle-rap-n-30-156",
+        "course": "rap-n-30-156",
+        "remis_au_tour": 31,
+        "parti_au_tour": 30,
+        "heure_depart": "Quatrième jour, troisième heure du jour",
+        "bataille": "rhaenyra-barbacane",
+        "bataille_nom": "Barbacane",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 4314,
+          "y": 482
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "Reine, reçu. Le train est arrivé à la Gadoue et demeure au seuil, sans franchir la porte. L’entrée reste enfoncée et tenue ; aucun ennemi ne la dispute dans nos dernières observations. Hommes d’armes (3) est au port pour joindre le capitaine de la Réserve et convenir du rendez-vous ; ses hommes ne sont pas encore confirmés à la porte. Je ne vois pas d’accès vers le château que je puisse tenir pour praticable sans reconnaissance. Vhagar a été vu en vol sur Rhaenys ; il est loin de nos abords immédiats.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-train-1 Tenir — J’exécute l’ordre reçu : le train est déjà au seuil de la Gadoue. Je le maintiens protégé à son appui, sans le faire franchir la porte ni l’exposer à une approche inconnue.",
+            "n2-hommes-d-armes-3 Reconnaître — J’exécute l’ordre de liaison de la reine : établir au port le rendez-vous et le rôle de la Réserve, puis confirmer par quel accès elle peut joindre l’effort sans passer sous un tir reco…",
+            "toute la bataille Tenir — J’exécute l’ordre : garder la Gadoue et son ravitaillement pendant que la liaison avec la Réserve s’établit. Aucun ennemi ne dispute actuellement la porte d’après nos observations ; je consolid…"
+          ]
+        },
+        "releve": "7 troupes, 1692 hommes — La porte de la Gadoue, Le port et ses hangars ; Marins armés (ébranlé) ; 1 ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 28,
+          "recu_au_tour": 28,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 28, reçue au tour 28 ; aucune autre ne m'est parvenue depuis (2 tours)."
+        },
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-31-163",
+            "parti_au_tour": 31,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Ser Darklyn, à votre prochaine décision, rappelez votre détachement de liaison au rendez-vous de la Gadoue par la liaison récemment parcourue par le ravitaillement. Faites établir à l’entrée le contact avec Luthor et la répartition des moyens disponibles pour l’effort commun. Cette précision remplace la recherche du rendez-vous en arrière ; elle ne suspend pas la mission de progression du reste de votre bataille. — LIMITE : Le détachement rappelé ne poursuivra pas vers le château avant cette coordination. Son retour doit s’interrompre si la liaison est désormais battue ; le passage récent du ravitaillement ne garantit pas sa sûreté actuelle. Ni feu ni pillage. — DEVANT L'IMPRÉVU : Si le détachement a déjà rejoint l’entrée, ne lui faites pas refaire le trajet. Si la liaison est coupée, conservez-le au dernier appui sûr et faites préciser l’obstacle. Si Luthor est absent au rendez-vous, établissez la liaison avec son commandement sans transformer cette absence en arrêt général de votre bataille. — COMPTE RENDU ATTENDU : Confirmez séparément la transmission du rappel, le retour effectif du détachement et le contact obtenu avec Luthor. Faites partir un état daté après deux heures d’exécution, même si le rassemblement reste incomplet, en indiquant l’obstacle et le délai estimé."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-30-157",
+        "course": "rap-n-30-157",
+        "remis_au_tour": 31,
+        "parti_au_tour": 30,
+        "heure_depart": "Quatrième jour, troisième heure du jour",
+        "bataille": "rhaenyra-reserve",
+        "bataille_nom": "Réserve",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 4314,
+          "y": 482
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "J4, troisième heure du jour, tour 31. L’ordre de marche du tour 29 n’a pas progressé au tour 30 : mes 400 hommes sont toujours à 723 m de la barbacane, et l’horloge a signalé un face-à-face. Je tiens donc ce dernier appui accessible et demande à Darklyn de traiter l’obstacle ensemble ; je ne répète pas la marche à l’aveugle. Aucun tireur ennemi reconnu ne nous tient sous son tir et aucun ennemi n’est identifié dans ma vue ; Vhagar, aperçu sur Rhaenys au tour 29, n’est plus confirmé ici. Les hommes restent en ordre, moral 7, fatigue nulle.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-hommes-d-armes-4 Tenir — La progression vers la barbacane s’est arrêtée au tour précédent à 723 m du point visé ; l’horloge a signalé un face-à-face. Tenez ce dernier appui accessible en ordre et faites traiter l’obs…"
+          ]
+        },
+        "releve": "1 troupe, 400 hommes — La porte de la Gadoue ; 1 ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 28,
+          "recu_au_tour": 28,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 28, reçue au tour 28 ; aucune autre ne m'est parvenue depuis (2 tours)."
+        }
+      },
+      {
+        "id": "bulle-rap-n-30-158",
+        "course": "rap-n-30-158",
+        "remis_au_tour": 31,
+        "parti_au_tour": 30,
+        "heure_depart": "Quatrième jour, troisième heure du jour",
+        "bataille": "rhaenyra-nord",
+        "bataille_nom": "Nord",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 4314,
+          "y": 482
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "faubourg-royal",
+          "nom": "Le faubourg royal",
+          "x": 3283,
+          "y": 3200
+        },
+        "commandant": {
+          "texte": "Par les Sept, je fais gagner aux archers les quelques pas qui manquent, sans entraîner toute la bataille dans la gueule du rempart. Ils étaient à 186 mètres des arbalétriers, six mètres trop loin ; un décalage de dix mètres les mettrait à portée estimée, tout en les gardant au-delà des 150 mètres de tir ennemi. Les autres restent au faubourg royal, à l'appui extérieur ; la brèche est ouverte, non tenue. Les arbalétriers sont encore vus sur le rempart, environ 150, et les hommes d'armes (5) restent sous leur tir. Vhagar vole sur la colline de Rhaenys ; les scorpions sont perdus de vue depuis vingt heures. Pas de nouvelle poussée : je veux d'abord savoir si ce tir préparatoire réduit leur feu.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-archers-2 Se porter à — J'exécute la préparation demandée par un léger décalage des seuls archers : ils sont à 186 m des arbalétriers, six mètres hors de portée. Avancer de 10 m vers le rempart les mettrait à environ…"
+          ]
+        },
+        "releve": "4 troupes, 1112 hommes — Le faubourg royal ; Hommes d'armes (6) (ébranlé) ; 2 ennemis en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 27,
+          "recu_au_tour": 28,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 27, reçue au tour 28 ; aucune autre ne m'est parvenue depuis (2 tours)."
+        }
+      },
+      {
+        "id": "bulle-rap-n-30-159",
+        "course": "rap-n-30-159",
+        "remis_au_tour": 31,
+        "parti_au_tour": 30,
+        "heure_depart": "Quatrième jour, troisième heure du jour",
+        "bataille": "rhaenyra-flotte",
+        "bataille_nom": "Flotte",
+        "commandant_nom": "le capitaine des Galères de guerre",
+        "arrive_a": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 4314,
+          "y": 482
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Galères de guerre",
+        "vient_de": {
+          "secteur": "embouchure",
+          "nom": "L'embouchure de la Néra",
+          "x": 5300,
+          "y": -200
+        },
+        "commandant": {
+          "texte": "Ma reine, au jour 4, troisième heure : je maintiens les trois voies d’eau occupées — l’escadre 1 en Néra amont, l’escadre 2 en baie, les galères à l’embouchure auprès de la cogue en panne. La cogue 2 n’a toujours pas atteint le point demandé malgré 908 m parcourus ; je la tiens où elle est, sous escorte, au lieu de la pousser davantage. Vhagar fut vue en vol sur Rhaenys il y a deux heures, à près de 2 km de notre station amont ; c’est une menace possible, non un contact direct. Aucun tireur ennemi reconnu ne nous tient sous son feu. Aucun passager ne figure à bord, mais je ne peux confirmer par ce seul manifeste ni leur nombre ni leur point de débarquement. Contrôle initial des trois secteurs : environ une heure sans opposition ; après trois heures d’opérations, je vous transmettrai ce qui est effectivement tenu et toute voie interdite.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-cogues-2 Tenir — J'exécute la limite royale de préserver les transports et la voie d'évacuation. La cogue est toujours en panne et n'a pas atteint sa destination ; je la garde à sa position actuelle, couverte par les…"
+          ]
+        },
+        "releve": "5 troupes — La Néra en amont, La baie de la Néra, Le port et ses hangars, L'embouchure de la Néra ; 1 ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 25,
+          "recu_au_tour": 25,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 25, reçue au tour 25 ; aucune autre ne m'est parvenue depuis (5 tours)."
+        }
+      },
+      {
+        "id": "bulle-cav-n-31-162",
+        "course": "cav-n-31-162",
+        "remis_au_tour": 32,
+        "parti_au_tour": 31,
+        "heure_depart": "Quatrième jour, troisième heure du jour",
+        "bataille": null,
+        "bataille_nom": null,
+        "commandant_nom": null,
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3860,
+          "y": 480
+        },
+        "ordre": "Couvrir une colonne — Le port et ses hangars — 150 m au sud-ouest de : Le bureau du maître de port ; but : Protéger nos transports et nos communications maritimes contre une approche du dragon ennemi.",
+        "trouve": true,
+        "commandant": null
+      },
+      {
+        "id": "bulle-cav-n-31-163",
+        "course": "cav-n-31-163",
+        "remis_au_tour": 32,
+        "parti_au_tour": 31,
+        "heure_depart": "Quatrième jour, troisième heure du jour",
+        "bataille": "rhaenyra-barbacane",
+        "bataille_nom": "Barbacane",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Ser Darklyn, à votre prochaine décision, rappelez votre détachement de liaison au rendez-vous de la Gadoue par la liaison récemment parcourue par le ravitaillement. Faites établir à l’entrée le contact avec Luthor et la répartition des moyens disponibles pour l’effort commun. Cette précision remplace la recherche du rendez-vous en arrière ; elle ne suspend pas la mission de progression du reste de votre bataille. — LIMITE : Le détachement rappelé ne poursuivra pas vers le château avant cette coordination. Son retour doit s’interrompre si la liaison est désormais battue ; le passage récent du ravitaillement ne garantit pas sa sûreté actuelle. Ni feu ni pillage. — DEVANT L'IMPRÉVU : Si le détachement a déjà rejoint l’entrée, ne lui faites pas refaire le trajet. Si la liaison est coupée, conservez-le au dernier appui sûr et faites préciser l’obstacle. Si Luthor est absent au rendez-vous, établissez la liaison avec son commandement sans transformer cette absence en arrêt général de votre bataille. — COMPTE RENDU ATTENDU : Confirmez séparément la transmission du rappel, le retour effectif du détachement et le contact obtenu avec Luthor. Faites partir un état daté après deux heures d’exécution, même si le rassemblement reste incomplet, en indiquant l’obstacle et le délai estimé.",
+        "trouve": true,
+        "commandant": null,
+        "reponse_dans": "bulle-rap-n-31-165"
+      },
+      {
+        "id": "bulle-rap-n-31-164",
+        "course": "rap-n-31-164",
+        "remis_au_tour": 32,
+        "parti_au_tour": 31,
+        "heure_depart": "Quatrième jour, quatrième heure du jour",
+        "bataille": "rhaenyra-infiltration",
+        "bataille_nom": "Infiltration",
+        "commandant_nom": "le capitaine des Coupe-jarrets",
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Coupe-jarrets",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "Reçu. **J’ai 280 hommes ici : 200 gardes au seuil, 80 coupe-jarrets à couvert à environ 56 m.** Je les rassemble et fais connaître ma disponibilité à Darklyn ; aucun contact ni objectif commun n’est encore confirmé. La porte de la Gadoue est enfoncée et praticable. Vhagar a été vu en vol à la colline de Rhaenys ; les archers et piquiers ne sont pas localisés. Aucun tireur ennemi reconnu ne nous tient sous son feu.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "toute la bataille Se porter à — Reçu : achever le rassemblement des 280 hommes au point tenu par la garde et rendre notre disponibilité visible à Darklyn. La porte est enfoncée ; je cherche la jonction, sans prendre l’a…"
+          ]
+        },
+        "releve": "2 troupes, 280 hommes — La porte de la Gadoue ; 1 ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 27,
+          "recu_au_tour": 27,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 27, reçue au tour 27 ; aucune autre ne m'est parvenue depuis (4 tours)."
+        },
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-32-173",
+            "parti_au_tour": 32,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Luthor, la reine vous confie la poterne de l’ouest. À votre prochaine décision, portez votre bataille vers cet accès, reconnaissez sa fermeture et cherchez à l’obtenir en liaison avec Darklyn, qui attaque au sud et à la barbacane. Votre but est une entrée utilisable par notre effort commun avant la nuit, non une incursion solitaire. — LIMITE : Ne supposez ni la poterne ouverte ni ses défenseurs absents. N’engagez pas une poussée intérieure sans soutien ; ni feu ni pillage. Le choix et l’emploi de vos moyens vous appartiennent. — DEVANT L'IMPRÉVU : Si la poterne s’ouvre, assurez le passage et avertissez Darklyn avant de pousser plus loin. Si elle reste fermée et ne peut être forcée avec vos moyens, prenez l’appui accessible et précisez ce qui manque. Si l’effort voisin recule, gardez une retraite praticable et interrompez toute pénétration isolée. — COMPTE RENDU ATTENDU : Rapportez dès la reconnaissance de l’accès, son ouverture ou l’obstacle rencontré. À défaut, envoyez un état après deux heures d’action, avec votre position, la défense reconnue et la liaison réellement obtenue."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-31-165",
+        "course": "rap-n-31-165",
+        "remis_au_tour": 32,
+        "parti_au_tour": 31,
+        "heure_depart": "Quatrième jour, quatrième heure du jour",
+        "bataille": "rhaenyra-barbacane",
+        "bataille_nom": "Barbacane",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "Reine, le train est à la Gadoue et je le garde derrière le seuil. La porte est enfoncée et praticable. Aucun ennemi n’est vu à portée ; les anciennes observations ne prouvent pas qu’il ait quitté les environs. J’ai rappelé Hommes d’armes (3) du port par la liaison récemment parcourue par le ravitaillement ; elle reste à vérifier aujourd’hui. À son retour, j’établis avec Luthor la répartition de l’effort. Aucun assaut du château ne part sans cette coordination. Vhagar a été aperçu en vol sur la colline de Rhaenys, au dernier rapport.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-hommes-d-armes-3 Se porter à — J’exécute le rappel de la reine : ramener le détachement de liaison à la Gadoue par la voie empruntée par le train, puis établir à l’entrée le contact et la répartition des rôles avec L…",
+            "n2-train-1 Tenir — J’exécute l’ordre précédent : le ravitaillement est déjà à la porte de la Gadoue. Le garder au seuil, derrière nos lignes, sans le pousser au-delà ni l’exposer sur une approche battue.",
+            "toute la bataille Tenir — J’exécute la mission de la reine : conserver la porte enfoncée et poursuivre la maîtrise de ses accès sans renouveler un combat inutile ; les défenseurs ne sont plus vus ici, mais leur départ n…"
+          ]
+        },
+        "releve": "7 troupes, 1692 hommes — La porte de la Gadoue, Le port et ses hangars ; Marins armés (ébranlé) ; 1 ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 31,
+          "recu_au_tour": 31,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 31, reçue au tour 31 ; aucune autre ne m'est parvenue depuis."
+        },
+        "ecrit_avant_ordre": [
+          {
+            "course": "cav-n-32-172",
+            "parti_au_tour": 32,
+            "ordre": "MESSAGE AU COMMANDANT — MISSION : Ser Darklyn, la reine choisit l’assaut : échelles à la courtine sud, effort restant contre la barbacane, tandis que Luthor vise la poterne de l’ouest. À votre prochaine décision, conduisez ces deux axes avec les moyens de votre bataille et coordonnez leur engagement avec lui. Cherchez à tenir un premier accès avant la nuit ; répartir les moyens et conduire l’attaque vous appartient. — LIMITE : Préservez l’entrée de la Gadoue et le ravitaillement. Vérifiez la praticabilité des approches et l’emploi possible des échelles avant engagement. Ni feu ni pillage ; après un rejet sérieux, ne recommencez pas à l’identique. Pas de poursuite intérieure sans liaison. — DEVANT L'IMPRÉVU : Si un accès cède, consolidez-le et privilégiez son alimentation plutôt que de poursuivre partout. Si un axe est impraticable, concentrez l’effort utile sur l’autre et avertissez Luthor. Si les deux sont interdits ou si l’attaque est repoussée, tenez le dernier appui accessible et rapportez l’obstacle ; n’attendez pas immobile un détachement retardé si vos moyens présents permettent une action cohérente. — COMPTE RENDU ATTENDU : Rapport daté dès l’approche reconnue, le premier passage obtenu ou l’arrêt de l’effort. Sans résultat décisif, faites partir un état après deux heures d’action : coordination obtenue, moyens disponibles, obstacle, pertes et possibilité de poursuivre."
+          }
+        ]
+      },
+      {
+        "id": "bulle-rap-n-31-166",
+        "course": "rap-n-31-166",
+        "remis_au_tour": 32,
+        "parti_au_tour": 31,
+        "heure_depart": "Quatrième jour, quatrième heure du jour",
+        "bataille": "rhaenyra-reserve",
+        "bataille_nom": "Réserve",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "commandant": {
+          "texte": "J4, quatrième heure du jour, tour 32. Reçu. Les 400 hommes tiennent toujours à 50 m au nord de la place des Entrepôts ; l’ordre direct précédent n’a pas avancé, l’horloge ayant signalé un face-à-face. Je ne répète pas la marche entière jusqu’à la barbacane : je tente une étape vers la place des Officiers par l’accès praticable, tout en cherchant la liaison avec Darklyn. Aucun tireur ennemi reconnu ne nous tient sous son tir ; les défenseurs de la Gadoue sont perdus de vue depuis vingt heures, donc leur absence n’est pas acquise. Vhagar a été vu en vol sur Rhaenys à l’heure de la dernière vue ; je n’ai pas d’observation plus récente. Les 400 sont en ordre, moral 7, fatigue nulle. Si le passage demeure bloqué, je tiendrai le dernier appui et ferai porter l’obstacle à Darklyn.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-hommes-d-armes-4 Se porter à — Reçu : je poursuis la mission royale vers la barbacane et maintiens la liaison arrière avec Darklyn. L’ordre direct vers la barbacane s’est arrêté au tour précédent au signalement d’un…"
+          ]
+        },
+        "releve": "1 troupe, 400 hommes — La porte de la Gadoue ; 1 ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 28,
+          "recu_au_tour": 28,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 28, reçue au tour 28 ; aucune autre ne m'est parvenue depuis (3 tours)."
+        }
+      },
+      {
+        "id": "bulle-rap-n-31-167",
+        "course": "rap-n-31-167",
+        "remis_au_tour": 32,
+        "parti_au_tour": 31,
+        "heure_depart": "Quatrième jour, quatrième heure du jour",
+        "bataille": "rhaenyra-nord",
+        "bataille_nom": "Nord",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "faubourg-royal",
+          "nom": "Le faubourg royal",
+          "x": 3283,
+          "y": 3200
+        },
+        "commandant": {
+          "texte": "Par les Sept, mes archers n'ont pas gagné les quelques pas espérés : ils sont encore à 186 mètres des arbalétriers, soit six mètres trop loin. Je corrige leur axe d'une dizaine de mètres vers le rempart ; cela devrait les mettre à environ 175 mètres, à portée de leurs arcs mais hors des 150 mètres de tir des arbalétriers. Le reste de Nord reste au faubourg royal, à l'appui extérieur ; la brèche demeure ouverte et non tenue. Les arbalétriers sont toujours vus sur le rempart, environ 150 ; Vhagar vole au-dessus de Rhaenys, tandis que les scorpions sont perdus de vue depuis vingt-deux heures. Je rapporterai l'effet du tir avant toute nouvelle poussée.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-archers-2 Se porter à — J'exécute la préparation demandée : au dernier relevé les archers sont toujours à 186 m des arbalétriers, donc le décalage précédent n'a pas assez réduit la distance. Je les avance d'environ 1…"
+          ]
+        },
+        "releve": "4 troupes, 1112 hommes — Le faubourg royal ; Hommes d'armes (6) (ébranlé) ; 2 ennemis en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 27,
+          "recu_au_tour": 28,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 27, reçue au tour 28 ; aucune autre ne m'est parvenue depuis (3 tours)."
+        }
+      },
+      {
+        "id": "bulle-rap-n-31-168",
+        "course": "rap-n-31-168",
+        "remis_au_tour": 32,
+        "parti_au_tour": 31,
+        "heure_depart": "Quatrième jour, quatrième heure du jour",
+        "bataille": "rhaenyra-flotte",
+        "bataille_nom": "Flotte",
+        "commandant_nom": "le capitaine des Galères de guerre",
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Galères de guerre",
+        "vient_de": {
+          "secteur": "embouchure",
+          "nom": "L'embouchure de la Néra",
+          "x": 5300,
+          "y": -200
+        },
+        "commandant": {
+          "texte": "Ma reine, reçu. Au jour 4, quatrième heure : l’escadre 1 tient la Néra en amont, l’escadre 2 la baie, les galères l’embouchure et couvrent la cogue 2, toujours en panne. Cette dernière n’a pas atteint le rendez-vous demandé malgré 908 m parcourus ; je la maintiens là où elle est plutôt que de risquer un autre trajet. Vhagar a été vue en vol sur Rhaenys à la dernière observation, probable ; aucun tireur reconnu ne tient nos navires sous son feu, et aucun ennemi naval n’est signalé. Aucun passager ne figure à bord, mais le manifeste ne confirme pas à lui seul combien d’hommes ont débarqué ni où. Les trois secteurs sont occupés : il faut environ une heure sans opposition pour en établir le contrôle, que je maintiendrai durant les six heures du tour ; je vous rendrai l’état après trois heures d’opérations. Le vent d’ouest tient, sans remettre en marche la cogue en panne.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-cogues-2 Tenir — J'exécute la limite royale de préserver les transports et la voie d'évacuation. La cogue reste en panne et loin de son ancien point de rendez-vous ; je la garde à sa position actuelle, sous la couver…"
+          ]
+        },
+        "releve": "5 troupes — La Néra en amont, La baie de la Néra, Le port et ses hangars, L'embouchure de la Néra ; 1 ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 25,
+          "recu_au_tour": 25,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 25, reçue au tour 25 ; aucune autre ne m'est parvenue depuis (6 tours)."
+        }
+      },
+      {
+        "id": "bulle-voix-rhaenyra-infiltration-33",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 33,
+        "parti_au_tour": 33,
+        "heure_depart": null,
+        "bataille": "rhaenyra-infiltration",
+        "bataille_nom": "Infiltration",
+        "commandant_nom": "le capitaine des Coupe-jarrets",
+        "qui": "le capitaine des Coupe-jarrets",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Reçu, ma reine : j’ai compris votre première lettre et sa confirmation de vive voix, séparément de ce qui reste à faire. **La poterne de l’ouest n’a pas encore été reconnue ; mes 280 hommes sont toujours à la Gadoue.** Je pars maintenant vers l’accès pour en vérifier l’état et chercher la liaison avec Darklyn. Aucun tireur ennemi reconnu ne nous tient sous son feu ; Vhagar a été vu en vol à Rhaenys au dernier relevé.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "toute la bataille Reconnaître — Reçu, ma reine : j’ai compris votre première lettre et sa confirmation de vive voix. Les 280 hommes sont encore à la Gadoue ; je les porte maintenant vers la poterne de l’ouest pour recon…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-voix-rhaenyra-barbacane-33",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 33,
+        "parti_au_tour": 33,
+        "heure_depart": null,
+        "bataille": "rhaenyra-barbacane",
+        "bataille_nom": "Barbacane",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "qui": "le capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "Reine, reçu de vive voix. La lettre précédente est arrivée au tour 32 ; elle m’a fait reconnaître les deux approches, sans engager l’assaut. J’engage maintenant les échelles au sud et l’axe de la barbacane avec les hommes disponibles, en liaison avec Luthor, sans attendre un rassemblement parfait. La Gadoue reste tenue et le train demeure derrière le seuil. Aucun ennemi n’est vu à portée de nos tireurs ; je ne tiens pas les anciennes absences pour preuve d’un départ. Je vous rendrai compte du premier accès, ou de l’obstacle après deux heures d’action.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-hommes-d-armes-1 Assaillir un rempart — J’exécute l’ordre confirmé de la reine : engager les échelles sur la courtine sud avec cette troupe équipée, après vérification sur place du pied et de l’approche. Chercher à p…",
+            "n2-hommes-d-armes-3 Assaillir un rempart — J’exécute l’ordre de conduire l’axe restant contre la barbacane et de le coordonner avec Luthor. Engager les moyens présents sans attendre le rassemblement parfait ; reconnaîtr…",
+            "toute la bataille Tenir — J’exécute la confirmation reçue de vive voix : l’assaut combiné sud et barbacane commence maintenant, sans attendre un rassemblement parfait. L’ordre précédent n’avait donné qu’une reconnaissan…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-voix-rhaenyra-reserve-33",
+        "course": null,
+        "genre": "voix",
+        "remis_au_tour": 33,
+        "parti_au_tour": 33,
+        "heure_depart": null,
+        "bataille": "rhaenyra-reserve",
+        "bataille_nom": "Réserve",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "qui": "le capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "commandant": {
+          "texte": "J4, sixième heure du jour, tour 33. L’ordre direct du tour précédent n’a pas bougé : les 400 hommes restent à 50 m au nord de la place des Entrepôts ; l’horloge a de nouveau signalé un face-à-face, sans ennemi identifié dans ma vue. Je tente donc un contournement par le carrefour des Marées au lieu de répéter l’axe bloqué. La Gadoue reste enfoncée ; ses défenseurs sont perdus de vue depuis vingt-deux heures, leur départ n’est pas établi. Aucun tireur ennemi reconnu ne nous tient sous son tir. Vhagar a été aperçu en vol sur Rhaenys à la dernière observation, au tour 32. Les 400 restent en ordre, moral 7, fatigue nulle. Je n’ai pas encore établi la liaison avec Darklyn ; le blocage doit lui être transmis pour traitement commun.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-hommes-d-armes-4 Contourner — La progression vers la place des Officiers a elle aussi été arrêtée au signalement d’un face-à-face, sans ennemi identifié dans notre vue. Exécutez la mission royale en contournant cet o…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-cav-n-32-171",
+        "course": "cav-n-32-171",
+        "remis_au_tour": 33,
+        "parti_au_tour": 32,
+        "heure_depart": "Quatrième jour, quatrième heure du jour",
+        "bataille": null,
+        "bataille_nom": null,
+        "commandant_nom": null,
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "port",
+          "nom": "Le port et ses hangars",
+          "x": 3860,
+          "y": 480
+        },
+        "ordre": "Couvrir une colonne — Le port et ses hangars — 150 m au sud-ouest de : Le bureau du maître de port ; but : Protéger nos communications maritimes pendant la reconnaissance royale, sans imposer six heures supplémentaires de vol continu.",
+        "trouve": true,
+        "commandant": null
+      },
+      {
+        "id": "bulle-cav-n-32-172",
+        "course": "cav-n-32-172",
+        "remis_au_tour": 33,
+        "parti_au_tour": 32,
+        "heure_depart": "Quatrième jour, quatrième heure du jour",
+        "bataille": "rhaenyra-barbacane",
+        "bataille_nom": "Barbacane",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Ser Darklyn, la reine choisit l’assaut : échelles à la courtine sud, effort restant contre la barbacane, tandis que Luthor vise la poterne de l’ouest. À votre prochaine décision, conduisez ces deux axes avec les moyens de votre bataille et coordonnez leur engagement avec lui. Cherchez à tenir un premier accès avant la nuit ; répartir les moyens et conduire l’attaque vous appartient. — LIMITE : Préservez l’entrée de la Gadoue et le ravitaillement. Vérifiez la praticabilité des approches et l’emploi possible des échelles avant engagement. Ni feu ni pillage ; après un rejet sérieux, ne recommencez pas à l’identique. Pas de poursuite intérieure sans liaison. — DEVANT L'IMPRÉVU : Si un accès cède, consolidez-le et privilégiez son alimentation plutôt que de poursuivre partout. Si un axe est impraticable, concentrez l’effort utile sur l’autre et avertissez Luthor. Si les deux sont interdits ou si l’attaque est repoussée, tenez le dernier appui accessible et rapportez l’obstacle ; n’attendez pas immobile un détachement retardé si vos moyens présents permettent une action cohérente. — COMPTE RENDU ATTENDU : Rapport daté dès l’approche reconnue, le premier passage obtenu ou l’arrêt de l’effort. Sans résultat décisif, faites partir un état après deux heures d’action : coordination obtenue, moyens disponibles, obstacle, pertes et possibilité de poursuivre.",
+        "trouve": true,
+        "commandant": {
+          "texte": "Reine, reçu de vive voix. La lettre précédente est arrivée au tour 32 ; elle m’a fait reconnaître les deux approches, sans engager l’assaut. J’engage maintenant les échelles au sud et l’axe de la barbacane avec les hommes disponibles, en liaison avec Luthor, sans attendre un rassemblement parfait. La Gadoue reste tenue et le train demeure derrière le seuil. Aucun ennemi n’est vu à portée de nos tireurs ; je ne tiens pas les anciennes absences pour preuve d’un départ. Je vous rendrai compte du premier accès, ou de l’obstacle après deux heures d’action.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-hommes-d-armes-1 Assaillir un rempart — J’exécute l’ordre confirmé de la reine : engager les échelles sur la courtine sud avec cette troupe équipée, après vérification sur place du pied et de l’approche. Chercher à p…",
+            "n2-hommes-d-armes-3 Assaillir un rempart — J’exécute l’ordre de conduire l’axe restant contre la barbacane et de le coordonner avec Luthor. Engager les moyens présents sans attendre le rassemblement parfait ; reconnaîtr…",
+            "toute la bataille Tenir — J’exécute la confirmation reçue de vive voix : l’assaut combiné sud et barbacane commence maintenant, sans attendre un rassemblement parfait. L’ordre précédent n’avait donné qu’une reconnaissan…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-cav-n-32-173",
+        "course": "cav-n-32-173",
+        "remis_au_tour": 33,
+        "parti_au_tour": 32,
+        "heure_depart": "Quatrième jour, quatrième heure du jour",
+        "bataille": "rhaenyra-infiltration",
+        "bataille_nom": "Infiltration",
+        "commandant_nom": "le capitaine des Coupe-jarrets",
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "genre": "retour",
+        "qui": "Votre cavalier",
+        "vient_de": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3330,
+          "y": 730
+        },
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : Luthor, la reine vous confie la poterne de l’ouest. À votre prochaine décision, portez votre bataille vers cet accès, reconnaissez sa fermeture et cherchez à l’obtenir en liaison avec Darklyn, qui attaque au sud et à la barbacane. Votre but est une entrée utilisable par notre effort commun avant la nuit, non une incursion solitaire. — LIMITE : Ne supposez ni la poterne ouverte ni ses défenseurs absents. N’engagez pas une poussée intérieure sans soutien ; ni feu ni pillage. Le choix et l’emploi de vos moyens vous appartiennent. — DEVANT L'IMPRÉVU : Si la poterne s’ouvre, assurez le passage et avertissez Darklyn avant de pousser plus loin. Si elle reste fermée et ne peut être forcée avec vos moyens, prenez l’appui accessible et précisez ce qui manque. Si l’effort voisin recule, gardez une retraite praticable et interrompez toute pénétration isolée. — COMPTE RENDU ATTENDU : Rapportez dès la reconnaissance de l’accès, son ouverture ou l’obstacle rencontré. À défaut, envoyez un état après deux heures d’action, avec votre position, la défense reconnue et la liaison réellement obtenue.",
+        "trouve": true,
+        "commandant": {
+          "texte": "Reçu, ma reine : j’ai compris votre première lettre et sa confirmation de vive voix, séparément de ce qui reste à faire. **La poterne de l’ouest n’a pas encore été reconnue ; mes 280 hommes sont toujours à la Gadoue.** Je pars maintenant vers l’accès pour en vérifier l’état et chercher la liaison avec Darklyn. Aucun tireur ennemi reconnu ne nous tient sous son feu ; Vhagar a été vu en vol à Rhaenys au dernier relevé.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "toute la bataille Reconnaître — Reçu, ma reine : j’ai compris votre première lettre et sa confirmation de vive voix. Les 280 hommes sont encore à la Gadoue ; je les porte maintenant vers la poterne de l’ouest pour recon…"
+          ]
+        }
+      },
+      {
+        "id": "bulle-rap-n-32-174",
+        "course": "rap-n-32-174",
+        "remis_au_tour": 33,
+        "parti_au_tour": 32,
+        "heure_depart": "Quatrième jour, sixième heure du jour",
+        "bataille": "rhaenyra-nord",
+        "bataille_nom": "Nord",
+        "commandant_nom": "le capitaine des Hommes d'armes",
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Hommes d'armes",
+        "vient_de": {
+          "secteur": "faubourg-royal",
+          "nom": "Le faubourg royal",
+          "x": 3283,
+          "y": 3200
+        },
+        "commandant": {
+          "texte": "Reine, voici l'état daté de ce tour : **la brèche des Dragons demeure ouverte et non tenue**. Les arbalétriers sont encore vus sur le rempart ; les portées confirment qu'ils tirent sur les Hommes d'armes (5), tandis que mes archers restent à 186 m, six mètres au-delà de leur portée. Mon précédent ordre de déplacement n'a donc pas été exécuté. Je tente maintenant de rapprocher les archers par l'appui extérieur, sans renouveler l'entrée, puis de faire taire les arbalétriers seulement si l'axe est net. Les scorpions sont perdus de vue depuis un jour : rien ne confirme leur neutralisation.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-archers-2 Se porter à — J'exécute la préparation demandée par la reine : le dernier déplacement n'a pas rapproché mes archers, restés à 186 m. Je les avance d'environ 30 m vers la porte pour atteindre la portée de ti…"
+          ]
+        },
+        "releve": "4 troupes, 1097 hommes — Le faubourg royal ; Hommes d'armes (6) (ébranlé) ; 2 ennemis en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 27,
+          "recu_au_tour": 28,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 27, reçue au tour 28 ; aucune autre ne m'est parvenue depuis (4 tours)."
+        }
+      },
+      {
+        "id": "bulle-rap-n-32-175",
+        "course": "rap-n-32-175",
+        "remis_au_tour": 33,
+        "parti_au_tour": 32,
+        "heure_depart": "Quatrième jour, sixième heure du jour",
+        "bataille": "rhaenyra-flotte",
+        "bataille_nom": "Flotte",
+        "commandant_nom": "le capitaine des Galères de guerre",
+        "arrive_a": {
+          "secteur": "porte-gadoue",
+          "nom": "La porte de la Gadoue",
+          "x": 3392,
+          "y": 702
+        },
+        "cavalier": null,
+        "genre": "rapport",
+        "qui": "Le cavalier du capitaine des Galères de guerre",
+        "vient_de": {
+          "secteur": "embouchure",
+          "nom": "L'embouchure de la Néra",
+          "x": 5300,
+          "y": -200
+        },
+        "commandant": {
+          "texte": "Ma reine, au jour 4, sixième heure : l'escadre 1 tient la Néra en amont, l'escadre 2 la baie, les galères l'embouchure auprès de la cogue 2, toujours en panne. Celle-ci n'a pas rejoint le rendez-vous malgré 908 m parcourus ; je la maintiens sous escorte. Vhagar fut vue en vol sur Rhaenys à la dernière observation, probable ; aucun tireur reconnu ne tient nos navires sous son feu. Aucun passager ne figure à bord, mais le manifeste ne confirme pas à lui seul combien d'hommes ont débarqué ni où. Les trois secteurs sont occupés ; comptez une heure pour établir leur contrôle en l'absence d'opposition. Je vous rendrai l'état après trois heures d'opérations. Le vent d'ouest tient, sans remettre en marche la cogue en panne.",
+          "intention": null,
+          "demande": null,
+          "ordres": [
+            "n2-cogues-2 Tenir — J'exécute la limite royale de préserver les transports : la cogue reste en panne et n'a pas atteint le point demandé. Je la garde à sa position sous la couverture des galères, sans tentative de traje…"
+          ]
+        },
+        "releve": "5 troupes — La Néra en amont, La baie de la Néra, Le port et ses hangars, L'embouchure de la Néra ; 1 ennemi en vue",
+        "lettre_en_main": {
+          "parti_au_tour": 25,
+          "recu_au_tour": 25,
+          "moyen": "cavalier",
+          "texte": "J'ai en main votre lettre partie au tour 25, reçue au tour 25 ; aucune autre ne m'est parvenue depuis (7 tours)."
+        }
+      }
+    ],
+    "attendus": {
+      "les_miens": [
+        {
+          "id": "cav-n-8-53",
+          "genre": "retour",
+          "vers": "caraxes",
+          "bataille": null,
+          "ordre": "Supprimer une défense — La porte des Dragons — La porte des Dragons ; but : Effectuer une seule passe pour faire taire les arbalétriers ennemis et faciliter la prise du passage ; intimider ensuite sans feu les défenseurs encore présents po…",
+          "parti_au_tour": 8,
+          "arrivee_prevue_au_tour": 8,
+          "attendu_au_tour": 9,
+          "silence_tours": 25,
+          "etat": "sans nouvelles"
+        }
+      ],
+      "des_batailles": [
+        {
+          "bataille": "rhaenyra-infiltration",
+          "nom": "Infiltration",
+          "commandant": "le capitaine des Coupe-jarrets",
+          "dernier_rapport_au_tour": 33,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        },
+        {
+          "bataille": "rhaenyra-barbacane",
+          "nom": "Barbacane",
+          "commandant": "le capitaine des Hommes d'armes",
+          "dernier_rapport_au_tour": 33,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        },
+        {
+          "bataille": "rhaenyra-reserve",
+          "nom": "Réserve",
+          "commandant": "le capitaine des Hommes d'armes",
+          "dernier_rapport_au_tour": 33,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": null,
+          "attendu_au_tour": null,
+          "silence_tours": 0,
+          "etat": "aucun cavalier en route"
+        },
+        {
+          "bataille": "rhaenyra-nord",
+          "nom": "Nord",
+          "commandant": "le capitaine des Hommes d'armes",
+          "dernier_rapport_au_tour": 32,
+          "sans_rapport_depuis_tours": 1,
+          "cavalier": "rap-n-33-178",
+          "parti_au_tour": 33,
+          "attendu_au_tour": 34,
+          "silence_tours": 0,
+          "etat": "en route"
+        },
+        {
+          "bataille": "rhaenyra-flotte",
+          "nom": "Flotte",
+          "commandant": "le capitaine des Galères de guerre",
+          "dernier_rapport_au_tour": 33,
+          "sans_rapport_depuis_tours": 0,
+          "cavalier": "rap-n-33-179",
+          "parti_au_tour": 33,
+          "attendu_au_tour": 34,
+          "silence_tours": 0,
+          "etat": "en route"
+        }
+      ]
+    },
+    "batailles": [
+      {
+        "id": "rhaenyra-infiltration",
+        "nom": "Infiltration",
+        "chef": "le capitaine des Coupe-jarrets",
+        "rapport_du_tour": 33,
+        "cavalier_en_route": false
+      },
+      {
+        "id": "rhaenyra-barbacane",
+        "nom": "Barbacane",
+        "chef": "le capitaine des Hommes d'armes",
+        "rapport_du_tour": 33,
+        "cavalier_en_route": false
+      },
+      {
+        "id": "rhaenyra-reserve",
+        "nom": "Réserve",
+        "chef": "le capitaine des Hommes d'armes",
+        "rapport_du_tour": 33,
+        "cavalier_en_route": false
+      },
+      {
+        "id": "rhaenyra-nord",
+        "nom": "Nord",
+        "chef": "le capitaine des Hommes d'armes",
+        "rapport_du_tour": 32,
+        "cavalier_en_route": true
+      },
+      {
+        "id": "rhaenyra-flotte",
+        "nom": "Flotte",
+        "chef": "le capitaine des Galères de guerre",
+        "rapport_du_tour": 33,
+        "cavalier_en_route": true
+      }
+    ]
+  },
+  "messagers": []
+}

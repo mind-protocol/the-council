@@ -1,0 +1,202 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 17,
+  "phase": "assaut",
+  "moment": "Troisième jour, treizième heure du jour — une heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-11T15:07:08.692Z",
+  "avertissements": [
+    "Sans effet — Caraxès : « Brûler un point » ATTEND un moment (« Après réception, une seule action lourde durant cette heure. »). L'horloge ne joue pas seule la passe d'un dragon qui attend : elle n'aura lieu que si l'arbitre juge le moment venu, et son effet (têtes baissées au rempart, colère du quartier) peut ne jamais exister. Si tu la veux à coup sûr ce tour, écris « quand » : « immédiatement » et vide « condition »."
+  ],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 4447,
+          "y": 541,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 194,
+            "distance_texte": "200 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le port et ses hangars — 200 m à l'ouest de : Le quai aux poissons"
+        }
+      },
+      "verbe": {
+        "id": "bruler-point",
+        "libelle": "Brûler un point",
+        "libre": false,
+        "lourd": true
+      },
+      "lieu": {
+        "x": 3270,
+        "y": 2110,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "fosse-dragons",
+          "nom": "La Fosse aux Dragons"
+        },
+        "repere": {
+          "nom": "La Fosse aux Dragons",
+          "id": "fosse-dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La Fosse aux Dragons — La Fosse aux Dragons"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 1961,
+        "duree_h": 0.02,
+        "distance_texte": "2,0 km",
+        "duree_texte": "1 min",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 4447,
+          "y": 541,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 194,
+            "distance_texte": "200 m",
+            "direction": "à l'ouest"
+          },
+          "texte": "Le port et ses hangars — 200 m à l'ouest de : Le quai aux poissons"
+        },
+        "arrivee": {
+          "x": 3270,
+          "y": 2110,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "fosse-dragons",
+            "nom": "La Fosse aux Dragons"
+          },
+          "repere": {
+            "nom": "La Fosse aux Dragons",
+            "id": "fosse-dragons",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La Fosse aux Dragons — La Fosse aux Dragons"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [4447, 541], [3270, 2110]
+        ]
+      },
+      "formation": null,
+      "quand": "Après réception, une seule action lourde durant cette heure.",
+      "but": "Identifier puis tenter de brûler la porte d’entrée de la Fosse pour préparer l’attaque ultérieure des dragons qui s’y trouveraient encore. Leur présence actuelle n’est pas confirmée ; leur destruction n’est pas acquise.",
+      "condition": "Si l’entrée ne peut être identifiée, ne brûlez pas indistinctement l’édifice : revenez rapporter. Si un dragon vous intercepte avant la passe, abandonnez l’attaque de la porte et dégagez-vous. Après la passe, rompez et rapportez l’état de l’accès et les dragons effectivement vus ; aucun combat supplémentaire planifié cette heure.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "sous la main du chef : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n2-hommes-d-armes-4",
+        "nom": "Hommes d'armes (4)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4128,
+          "y": 504,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'aval",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le port et ses hangars — Le quai d'aval"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": null,
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Capitaine, rapprochez votre bataille de l’appui arrière réellement tenu par Barbacane, par une liaison reconnue praticable. Coordonnez-vous avec Ser Darklyn pour soutenir la tenue du passage s’il est pris ou couvrir son dégagement : votre rôle est de rendre son effort soutenable sans attendre de nouveaux débarquements.",
+      "condition": "Si la liaison est coupée ou battue, conservez votre position sûre et rapportez l’obstacle. Si Barbacane a changé de position, faites confirmer son nouvel appui avant de poursuivre. Si elle se dégage, couvrez son repli sans chercher à reprendre seul l’objectif abandonné.",
+      "suite": null,
+      "arret": "Restez hors de l’assaut jusqu’à coordination avec Darklyn. N’engagez aucune attaque autonome et ne poursuivez pas au-delà du passage à tenir. Ni feu ni pillage.",
+      "roles": "",
+      "message": {
+        "mission": "Capitaine, rapprochez votre bataille de l’appui arrière réellement tenu par Barbacane, par une liaison reconnue praticable. Coordonnez-vous avec Ser Darklyn pour soutenir la tenue du passage s’il est pris ou couvrir son dégagement : votre rôle est de rendre son effort soutenable sans attendre de nouveaux débarquements.",
+        "limite": "Restez hors de l’assaut jusqu’à coordination avec Darklyn. N’engagez aucune attaque autonome et ne poursuivez pas au-delà du passage à tenir. Ni feu ni pillage.",
+        "imprevu": "Si la liaison est coupée ou battue, conservez votre position sûre et rapportez l’obstacle. Si Barbacane a changé de position, faites confirmer son nouvel appui avant de poursuivre. Si elle se dégage, couvrez son repli sans chercher à reprendre seul l’objectif abandonné.",
+        "compte_rendu": "Confirmez votre arrivée à l’appui, la liaison avec Darklyn et la mission convenue avec lui. Signalez immédiatement tout obstacle au rapprochement ; à la nuit, rapportez votre position et votre disponibilité."
+      },
+      "bataille": {
+        "id": "rhaenyra-reserve",
+        "nom": "Réserve",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "n2-hommes-d-armes-4",
+            "nom": "Hommes d'armes (4)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

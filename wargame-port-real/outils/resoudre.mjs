@@ -8,7 +8,7 @@
 // Tout est consigné dans mj/calculs.jsonl ; les dés aussi dans mj/tirages.jsonl.
 //
 //   combat        --attaquants a,b --defenseurs c,d --passage ruelle|rue|porte|pont|artere|quai|breche|escalade|ouvert [--minute M]
-//                 [--lieu <nom du passage disputé>] [--secteur <id>] [--barricade] [--montee] [--depuis-bateau]
+//                 [--lieu <libellé du passage>] [--secteur <id>] [--barricade] [--montee] [--depuis-bateau]
 //                 [--chef-att] [--chef-def] [--appui-tir] [--gene-par-tir] [--dragon-brule] [--dragon-intimide] [--flanc] [--mod N]
 //                 (--barricade demande une barricade enregistrée par « barricader » ; --barricade origine pour celles de la mise en place)
 //   tir           --tireur a --cible b [--minute M] [--exposes N] [--cible-abritee] [--cible-en-colonne] [--tireur-en-hauteur] [--fumee] [--mod N] [--vue "comment elle est vue"]
@@ -35,7 +35,7 @@
 //                 (des mercenaires testent à CHAQUE revers ; raté, ils cessent le combat et attendent l'offre)
 //   racheter      --pion <mercenaires qui attendent l'offre> [--par <le trésor>] [--prix N] [--sans-distance]   (chapitre 10)
 //   scorpions     --batterie a --dragon b [--vise-batterie] [--surprise] [--fumee]
-//   dragon        --dragon a --action supprimer|bruler|intimider [--cible <id>] [--secteur <id>] [--a-decouvert] [--en-enfilade] [--a-couvert]
+//   dragon        --dragon a --action supprimer|bruler|intimider|liberer [--cible <id>] [--secteur <id>] [--a-decouvert] [--en-enfilade] [--a-couvert]
 //                 [--surprise] [--fumee] [--nuit] [--sans-scorpions "raison"]   (les batteries à portée tirent d'abord)
 //   duel          --a a1,a2 --b b1 [--agrippe] [--au-dessus <secteur>]
 //                 [--pose]  le camp B est un dragon POSÉ : ses batteries amies à moins de 350 m tirent d'abord sur le camp A,
@@ -47,10 +47,10 @@
 //                 le pion QUITTE LA CARTE pour de bon (outils/sortie.mjs) : il faut être dans un quartier de bord (campagne, eau), sans
 //                 ennemi au contact ; un dragon en vol sort de partout ; les passagers suivent leur navire. Rangé dans verite.sortis.
 //   poser         --pion a [--secteur <id>] [--x N --y N] [--posture "…"] [--etat "…"] [--lieu "…"] [--a-bord-de <id>|aucun] [--statut "…"]
-//                 [--pour-les-siens "ce que son camp croit" | --pour-les-siens rien]
+//                 [--pour-les-siens "ce que son camp croit" | --pour-les-siens rien] [--tir-reserve dragons|aucun]
 //                 [--servie-par noirs|verts|aucun]  une batterie PRISE que le preneur sert : elle tire pour lui (scorpions, duel, vols)
 //                 PLUSIEURS PIONS EN UN APPEL : --lot <fichier.json>, ou --lot '[{"pion":"a","secteur":"s","x":1,"y":2,"posture":"…"}, …]'
-//                 (les mêmes clés que les options, sans les tirets : pion, secteur, x, y, posture, etat, lieu, statut, a-bord-de, pour-les-siens ;
+//                 (les mêmes clés que les options, sans les tirets : pion, secteur, x, y, posture, etat, lieu, statut, a-bord-de, pour-les-siens, tir-reserve ;
 //                 une option donnée sur la ligne de commande, --posture par exemple, vaut pour tous ceux du lot qui ne la disent pas)
 //   ranger        --bataille <id> | --pions a,b,c   --x N --y N   [--formation ligne|colonne|assaut|defense]
 //                 [--face-x N --face-y N]  le point VERS LEQUEL la bataille fait face (une porte, l'ennemi)
@@ -61,7 +61,7 @@
 //   faveur        --secteur s1,s2 --camp noirs|verts [--raison "…"]        (un geste pour les habitants : feu éteint, grain, quartier
 //                 protégé — livret, chapitre 12 : la colère contre ce camp baisse de 1 ; à zéro, elle monte de 1 contre l'autre camp)
 //   debusquer     --pion <chercheurs> [--ecoute] [--cible <id>] [--nuit]      (chercher une troupe tapie à 150 m : fouille du tour entier 9+, ou écoute 10+ ; trouvée, elle est vue ce tour)
-//   combat-issue  --passage <passage> --effet B|P|P+|R|E [--tour N] [--crans 0..2] [--attaquant noirs|verts]      l'issue d'un combat réglé à la main
+//   combat-issue  --passage <secteur>:<type> --effet B|P|P+|R|E [--tour N] [--crans 0..2] [--attaquant noirs|verts]  l'issue d'un combat réglé à la main
 //   furtif        --pion <caché> --contre <troupe ennemie> --pour passer|sortir [--torches] [--fouille] [--pres] [--nuit|--jour]
 //                 (la troupe CACHÉE qui bouge à portée de l'ennemi : 2d6, 8+ ; +2 nuit, +1 discret, −1 par centaine, −2 fouille ou torches à 50 m ;
 //                 raté : perd sa cache, l'adversaire a l'initiative ; raté de 4 : surprise. Rester tapi ne jette rien : voir debusquer)
@@ -101,6 +101,7 @@ import { ecrire as ecrireFichier } from './moteur.mjs';
 import { etatDeTournee, modsDePercee, payerLaPercee, ouPercer, PERCEE, direMods } from './encerclement.mjs';
 import { vueSur } from './vue-du-moment.mjs';
 import { tenant as tenantSeptuaire, regles as reglesSeptuaire, dansLeSeptuaire, sacrilege as sacrilegeSeptuaire } from './septuaire.mjs';
+import { compterHeureEffort, clePassage } from './horloge-combat.mjs';
 
 const a = arguments_();
 const commande = a._[0];
@@ -114,6 +115,23 @@ const morts = (p, perte) => { const m = Math.round(perte / 2); if (m) p.morts = 
 const libreCeTour = (j, p, quoi) => { if (p.occupe_au_tour === j.tour) throw new Error(`${p.nom} a passé ce tour à monter une barricade : il ne peut pas ${quoi}.`); };
 const cleProche = (x) => String(x || '').trim().toLowerCase().replace(/\s+/g, ' ');
 const moyenne = (xs, poids) => { const s = poids.reduce((x, y) => x + y, 0) || 1; return xs.reduce((t, x, i) => t + x * poids[i], 0) / s; };
+function migrerCombatLibelle(j, cle, attaquants = null, defenseurs = null, campAttaquant = null) {
+  if (j.verite.combats?.[cle] || !cle.includes(':')) return j.verite.combats?.[cle] || null;
+  const secteur = cle.slice(0, cle.lastIndexOf(':'));
+  const normaliser = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  const nomSecteur = normaliser(secteurCarte(j, secteur)?.nom || secteur);
+  const recoupe = (a, b) => Array.isArray(a) && Array.isArray(b) && a.some((id) => b.includes(id));
+  const anciens = Object.entries(j.verite.combats || {}).filter(([k, x]) => !x.secteur && !x.passage && !Number.isFinite(x.quarts)
+    && Array.isArray(x.attaquants) && Array.isArray(x.defenseurs) && normaliser(x.nom || k).includes(nomSecteur)
+    && (!campAttaquant || x.attaquant === campAttaquant)
+    && (!attaquants || recoupe(x.attaquants, attaquants)) && (!defenseurs || recoupe(x.defenseurs, defenseurs)));
+  if (anciens.length !== 1) return null;
+  const c = anciens[0][1];
+  c.quarts = Number.isFinite(c.quarts) ? c.quarts : (Number(c.crans) || 0) * 4;
+  c.crans = Math.floor(c.quarts / 4); c.secteur = secteur; c.passage = cle.slice(cle.lastIndexOf(':') + 1);
+  j.verite.combats[cle] = c; delete j.verite.combats[anciens[0][0]];
+  return c;
+}
 
 // La colère monte de n contre un camp — moins ce que sa réserve de vivres (atout : colere_epargnee) lui épargne.
 // Le compte est signé (outils/colere.mjs) : ce qui fâche contre un camp retire d'abord à la colère contre l'autre.
@@ -173,9 +191,9 @@ const TABLE = [ // [pertes att %, pertes déf %, effet] par colonne
 ];
 // Réglages du 6 décembre (après la première partie) : la table donne les pertes d'origine, on les double à la lecture ;
 // les malus cumulés de l'attaquant ne descendent pas sous −4.
-// Réglage du 8 décembre : létalité des combats +20 %, le facteur passe de 2 à 2,4 (pertes lues au dixième de point).
-// Réglage du 10 décembre : encore +20 % (combats et tir), le facteur passe à 2,88.
-const FACTEUR_PERTES = 2.88, PLANCHER_MALUS = -4;
+// Réglages successifs : +20 % le 8 décembre, +20 % le 10, puis +20 % supplémentaires le 11.
+// Le facteur cumulé des combats passe de 2,88 à 3,456 ; arrondi au dixième à la lecture.
+const FACTEUR_PERTES = 3.456, FACTEUR_TIRS = 1.44, PLANCHER_MALUS = -4;
 const dixieme = (x) => Math.round(x * 10) / 10;
 const ligneTable = (t) => (t <= 2 ? 0 : t <= 4 ? 1 : t <= 6 ? 2 : t === 7 ? 3 : t <= 9 ? 4 : t <= 11 ? 5 : 6);
 const EFFET = { R: 'Repoussé', B: 'Bloqué', P: 'Progression', 'P+': 'Percée', E: 'Enfoncé' };
@@ -189,6 +207,9 @@ function combat(j) {
   const def = liste(a.defenseurs).map((id) => pion(j, id));
   const passage = a.passage;
   if (!att.length || !def.length || !(passage in CAPACITE || passage === 'escalade')) throw new Error('Il faut --attaquants, --defenseurs et --passage (ruelle, rue, porte, pont, artere, quai, breche, escalade, ouvert).');
+  const campsAtt = new Set(att.map(camp)), campsDef = new Set(def.map(camp));
+  if (campsAtt.size !== 1 || campsDef.size !== 1 || campsAtt.has(undefined) || campsDef.has(undefined) || [...campsAtt].some((c) => campsDef.has(c)))
+    throw new Error(`Combat refusé avant tout jet : attaquants (${[...campsAtt].join(', ')}) et défenseurs (${[...campsDef].join(', ')}) doivent former deux camps distincts et homogènes.`);
   att.forEach((p) => libreCeTour(j, p, 'attaquer'));
   // la barricade doit exister : montée par « barricader », ou présente à la mise en place (--barricade origine)
   if (a.barricade && a.barricade !== 'origine') {
@@ -201,6 +222,7 @@ function combat(j) {
   }
   const fa = att.map((p) => fiche(j, p)), fd = def.map((p) => fiche(j, p));
   const presA = att.reduce((s, p) => s + p.effectif, 0), presD = def.reduce((s, p) => s + p.effectif, 0);
+  const fatigueAvant = new Map([...att, ...def].map((p) => [p.id, p.fatigue || 0]));
   let capA, capD;
   if (passage === 'escalade') {
     const echelles = att.filter((p) => (p.equipements || []).includes('échelles')).length;
@@ -263,17 +285,28 @@ function combat(j) {
   const appliquer = (pions, eng, p, cote) => pions.forEach((x, i) => {
     const perte = Math.min(x.effectif, pct(eng[i], p));
     x.effectif -= perte;
-    const releve = x.effectif + perte >= 2 * eng[i];
-    const fatigue = passage === 'escalade' && cote === 'att' ? 1 : releve ? (j.tour % 2 ? 1 : 0) : 1;
-    x.fatigue = Math.min(5, (x.fatigue || 0) + fatigue);
     const tues = morts(x, perte);
-    changer(j, `${x.nom} : −${perte} hommes, dont ${tues} morts → ${x.effectif} (${Math.round(pertesCumulees(x))} % de pertes depuis le départ) ; fatigue ${x.fatigue}`);
+    changer(j, `${x.nom} : −${perte} hommes, dont ${tues} morts → ${x.effectif} (${Math.round(pertesCumulees(x))} % de pertes depuis le départ)`);
   });
   appliquer(att, engA, pa, 'att'); appliquer(def, engD, pd, 'def');
 
   // crans, moral
-  const cle = a.lieu || `${a.secteur || def[0].secteur}:${passage}`;
-  const c = j.verite.combats[cle] || { crans: 0, attaquant: camp(att[0]) };
+  const secteurCombat = a.secteur || def[0].secteur;
+  const cle = clePassage(secteurCombat, passage);
+  let c = migrerCombatLibelle(j, cle, att.map((p) => p.id), def.map((p) => p.id), camp(att[0]));
+  c ||= { crans: 0, quarts: 0, attaquant: camp(att[0]) };
+  c.quarts = Number.isFinite(c.quarts) ? c.quarts : (Number(c.crans) || 0) * 4;
+  c.manches = Number.isFinite(c.manches) ? c.manches : 0;
+  c.heure = Number.isFinite(c.heure) ? c.heure : 1;
+  c.passage = passage;
+  if (!c.effort || !Object.keys(c.effort).length) c.effort = Object.fromEntries([...att, ...def].map((p) => [p.id, { quarts: c.manches % 4, heures: Math.floor(c.manches / 4) }]));
+  // La résolution manuelle compte une heure dans le même compteur par unité que les manches de l'horloge.
+  // Le marqueur combat_arbitre_au_tour empêche ensuite l'horloge de rejouer cette période.
+  compterHeureEffort(c, att, def, engA, engD);
+  c.manches += 4;
+  for (const p of [...att, ...def]) changer(j, `${p.nom} : fatigue ${fatigueAvant.get(p.id)} → ${p.fatigue || 0} ; effort de combat cumulé ${p.effort_combat?.heures || 0} h${p.effort_combat?.quarts ? ` + ${p.effort_combat.quarts} quarts` : ''}`);
+  c.secteur = secteurCombat;
+  if (a.lieu) c.nom = a.lieu;
   c.tour = j.tour;
   c.dernier_effet = effet;      // l'issue de cette heure : l'horloge la lit à la reprise (outils/horloge-rencontres.mjs, repriseDuCombat)
   // la trace que lit l'horloge à la reprise : ces troupes se sont battues cette heure par la main de l'arbitre, elle ne
@@ -281,15 +314,16 @@ function combat(j) {
   for (const p of [...att, ...def]) p.combat_arbitre_au_tour = j.tour;
   c.attaquants = att.map((p) => p.id); c.defenseurs = def.map((p) => p.id);
   const dus = [];
-  if (effet === 'R') { c.crans = Math.max(0, c.crans - 1); att.forEach((p) => dus.push([p, 0, 'repoussé'])); }
-  if (effet === 'P') { c.crans += 1; def.forEach((p) => { if (pertesCumulees(p) > (fiche(j, p).rupture_pct || 30) / 2) dus.push([p, 0, 'cède du terrain, pertes au-delà de la moitié du seuil']); }); }
-  if (effet === 'P+') { c.crans += 2; def.forEach((p) => dus.push([p, -2, 'percée subie'])); }
+  if (effet === 'R') { c.quarts = Math.max(0, c.quarts - 4); att.forEach((p) => dus.push([p, 0, 'repoussé'])); }
+  if (effet === 'P') { c.quarts += 4; def.forEach((p) => { if (pertesCumulees(p) > (fiche(j, p).rupture_pct || 30) / 2) dus.push([p, 0, 'cède du terrain, pertes au-delà de la moitié du seuil']); }); }
+  if (effet === 'P+') { c.quarts += 8; def.forEach((p) => dus.push([p, -2, 'percée subie'])); }
+  c.crans = Math.floor(c.quarts / 4);
   if (effet === 'E') {
     def.forEach((p) => { p.etat = 'en déroute'; p.moral = Math.max(0, p.moral - 3); changer(j, `${p.nom} : EN DÉROUTE, moral ${p.moral}`); });
     delete j.verite.combats[cle];
     ensuite(j, `le défenseur fuit vers son issue : replace-le (poser --pion … --secteur …) ; sans issue, il se rend. L'attaquant tient le passage.`);
     def.forEach((p) => ensuite(j, `si des chevaliers ou un dragon poursuivent ${p.nom} : node outils/resoudre.mjs poursuite --pion ${p.id} --par <le poursuivant>  (20 % de pertes de plus)`));
-  } else if (c.crans >= 3) {
+  } else if (c.quarts >= 12) {
     delete j.verite.combats[cle];
     changer(j, `passage « ${cle} » : troisième cran, le défenseur est CHASSÉ`);
     ensuite(j, `le défenseur se replie en ordre dans un secteur voisin de son choix, l'attaquant entre : replace-les (poser …).`);
@@ -363,10 +397,14 @@ const teteBaissee = (p, tour) => p.supprime_au_tour === tour ? 'supprimée par u
 const heuresDuTour = () => { const e = lireOuNul('partie.json')?.echelles?.ville; return e?.phase === 'assaut' ? Math.max(1, Math.floor(Number(e.duree_tour_heures) || 1)) : 1; };
 const dureeDuTourEnHeures = () => heuresDuTour();      // pour finDeTour, où « heuresDuTour » est le nom d'une variable locale
 const rechargeEncore = (p, tour) => /arbal/i.test(p.type || '') && p.a_tire_au_tour === tour - 1 && (p.a_tire_heures || 1) <= 1;
+const minuteAbsolueDuMoment = (v) => Number.isFinite(v?.horloge?.jour) && Number.isFinite(v?.horloge?.heure)
+  ? (v.horloge.jour - 1) * 24 * 60 + (v.horloge.heure - 1) * 60
+  : null;
 const enRecharge = (p, tour) => !!p.recharge || /recharg/i.test(p.posture || '') || rechargeEncore(p, tour);
 function tir(j) {
   const t = pion(j, a.tireur), c = pion(j, a.cible), ft = fiche(j, t), fc = fiche(j, c);
   libreCeTour(j, t, 'tirer');
+  if (t.camp && c.camp === t.camp) throw new Error(`Tir refusé avant tout jet : ${t.nom} et ${c.nom} appartiennent tous deux aux ${t.camp}.`);
   const force = ft.tir?.force || 0;
   if (!force) throw new Error(`${t.nom} n'a pas d'arme de tir.`);
   // LA DISTANCE, mesurée sur les pions : « à toi de vérifier » ne suffisait pas. Les troupes à postes (enceinte close) se
@@ -413,10 +451,12 @@ function tir(j) {
   dire(j, `TIR — ${t.nom} sur ${c.nom} (portée utile ${ft.tir.portee_m} m${distance !== null ? `, distance mesurée ${distance} m` : ' : distance non mesurable, à toi de la vérifier'} ; la vue reste à ton jugement)`);
   for (const [n, p] of mods) dire(j, `  ${signe(n)}  ${p}`);
   const d = jet(j, '2d6', mods.reduce((s, x) => s + x[0], 0), `tir de ${t.nom} sur ${c.nom}`);
-  const p = d.total >= 11 ? 10.8 : d.total >= 9 ? 7.2 : d.total >= 7 ? 3.6 : 0;      // +20 % le 10 décembre (avant : 9, 6, 3)
+  const p = dixieme((d.total >= 11 ? 9 : d.total >= 9 ? 6 : d.total >= 7 ? 3 : 0) * FACTEUR_TIRS); // +20 % supplémentaire le 11 décembre
   if (t.fleches !== undefined) { t.fleches -= 1; changer(j, `${t.nom} : flèches pour ${t.fleches} tour(s)`); }
   if (rechargeEncore(t, j.tour)) dire(j, `  RAPPEL : ${t.nom} a tiré à l'heure précédente — des arbalétriers rechargent une heure sur deux (chapitre 6) ; ce tir n'aurait pas dû partir.`);
   t.a_tire_au_tour = j.tour; t.a_tire_heures = heuresDuTour();
+  const minuteTir = minuteAbsolueDuMoment(j.verite);
+  if (minuteTir !== null) t.a_tire_minute_absolue = minuteTir;
   if (/arbal/i.test(t.type || '')) changer(j, t.a_tire_heures > 1 ? `${t.nom} : a tiré ce tour (${t.a_tire_heures} heures : la recharge se fait dans le tour, elle comptera au rempart au tour ${j.tour + 1})` : `${t.nom} : a tiré cette heure, recharge au tour ${j.tour + 1} (ne comptera pas au rempart)`);
   if (!p) { dire(j, '  sans effet'); return; }
   // les pertes se comptent sur les hommes réellement exposés au tir (--exposes N), pas sur le pion entier
@@ -513,13 +553,15 @@ function combatIssue(j) {
   const cle = a.passage || a.lieu, effet = String(a.effet || '').toUpperCase(), connus = Object.keys(j.verite.combats || {});
   if (!cle) throw new Error('Il faut --passage <le passage du combat>. En cours : ' + (connus.join(' ; ') || 'aucun'));
   if (!['B', 'P', 'P+', 'R', 'E'].includes(effet)) throw new Error('--effet B (bloqué), P (pied gagné), P+ (percée), R (repoussé) ou E (défenseur en fuite).');
-  let c = j.verite.combats[cle];
+  let c = j.verite.combats[cle] || migrerCombatLibelle(j, cle);
   if (!c) {
     if (!a.attaquant) throw new Error('Aucun combat inscrit sous « ' + cle + ' » (en cours : ' + (connus.join(' ; ') || 'aucun') + '). Pour l\'ouvrir, ajoute --attaquant noirs|verts.');
     if (!['noirs', 'verts'].includes(a.attaquant)) throw new Error('--attaquant noirs ou verts.');
     c = { crans: 0, attaquant: a.attaquant };
   }
-  if (a.crans !== undefined) { const n = Number(a.crans); if (!(n >= 0 && n <= 2)) throw new Error('--crans de 0 à 2 (au troisième, le défenseur est chassé : replace les troupes).'); c.crans = n; }
+  if (a.crans !== undefined) { const n = Number(a.crans); if (!(n >= 0 && n <= 2)) throw new Error('--crans de 0 à 2 (au troisième, le défenseur est chassé : replace les troupes).'); c.crans = n; c.quarts = n * 4; }
+  else { c.quarts = Number.isFinite(c.quarts) ? c.quarts : (Number(c.crans) || 0) * 4; c.crans = Math.floor(c.quarts / 4); }
+  if (cle.includes(':')) { c.secteur = cle.slice(0, cle.lastIndexOf(':')); c.passage = cle.slice(cle.lastIndexOf(':') + 1); }
   if (effet === 'E') { delete j.verite.combats[cle]; changer(j, 'passage « ' + cle + ' » : le défenseur a fui, le combat est clos'); return; }
   const duTour = a.tour !== undefined ? Number(a.tour) : j.tour;
   if (!(duTour >= 1 && duTour <= j.tour)) throw new Error('--tour : le tour où ce combat a eu lieu, de 1 à ' + j.tour + '.');
@@ -745,6 +787,10 @@ function porte(j) {
 // ------------------------------------------------------------------ chapitre 10 : le moral
 function moral(j) {
   const p = pion(j, a.pion), f = fiche(j, p);
+  if (p.etat === 'en déroute') {
+    dire(j, `MORAL — ${p.nom} est déjà en déroute : aucun nouveau test ni perte de moral. Le ralliement relève de la procédure dédiée.`);
+    return;
+  }
   // les mercenaires testent à chaque revers, même devant la fuite d'une troupe qui vaut moins qu'eux (chapitre 10)
   const merc = p.type === 'mercenaires';
   if (typeof a.voisin === 'string') {
@@ -885,7 +931,12 @@ function dragon(j) {
   const cible = a.cible ? pion(j, a.cible) : null;
   const sid = a.secteur || cible?.secteur;
   dire(j, `DRAGON — ${d.nom} : ${a.action}${cible ? ' ' + cible.nom : ''}${sid ? ' (secteur ' + sid + ')' : ''}`);
-  if (!['supprimer', 'bruler', 'intimider'].includes(a.action)) throw new Error('--action : supprimer, bruler ou intimider.');
+  if (!['supprimer', 'bruler', 'intimider', 'liberer'].includes(a.action)) throw new Error('--action : supprimer, bruler, intimider ou liberer.');
+  if (a.action === 'liberer') {
+    d.libre = true;
+    changer(j, `${d.nom} : libéré, sans attaque ni flamme ; son comportement ultérieur relève de l'horloge des dragons libres`);
+    return;
+  }
   if (a.action === 'supprimer' && !cible) throw new Error('--cible : la batterie ou le pion sur le rempart.');
   if (a.action === 'intimider' && !sid) throw new Error('--secteur.');
   if (a.action === 'bruler' && !cible && !sid) throw new Error('--cible ou --secteur.');
@@ -1525,6 +1576,14 @@ function poser(j) {
 function poserUn(j, a) {
   const p = pion(j, a.pion);
   const avantPose = { x: p.x, y: p.y, secteur: p.secteur };      // pour savoir si un dragon a volé (plus bas)
+  // CONSIGNE EXÉCUTABLE : une batterie peut garder ses traits pour les dragons ; l'arbitre
+  // pose ou lève cette restriction au moment où il applique la consigne reçue.
+  if (a['tir-reserve'] !== undefined) {
+    if (!/scorpion/i.test(String(p.type || '')) || !p.engins) throw new Error(`${p.nom} n'est pas une batterie de scorpions : --tir-reserve ne s'applique qu'à elle.`);
+    if (a['tir-reserve'] === 'dragons') { p.tir_reserve = 'dragons'; changer(j, `${p.nom} : traits réservés aux dragons ; aucun tir contre une cible terrestre`); }
+    else if (a['tir-reserve'] === 'aucun') { delete p.tir_reserve; changer(j, `${p.nom} : réserve de tirs levée explicitement`); }
+    else throw new Error('--tir-reserve dragons | aucun.');
+  }
   // ce que son camp croit de lui : on fige ce qu'il était AVANT ce changement, avec le texte donné pour lieu
   if (a['pour-les-siens'] === 'rien') { delete p.pour_les_siens; changer(j, `${p.nom} : son camp sait désormais ce qu'il en est`); }
   else if (typeof a['pour-les-siens'] === 'string') {
@@ -1577,6 +1636,67 @@ const SOUS_LE_VENT = Object.fromEntries(['nord', 'nord-est', 'est', 'sud-est', '
 // (deux tours) ou un repas le remet à zéro. Un dragon qui tient l'air en permanence s'use donc sans rien faire.
 const VOL_HEURES_PAR_POINT = 4;
 const dragonEnVol = (p) => /vol/i.test(p.posture || '') && !/^\s*(pos[ée]|au sol)|repos|reprend (son )?souffle/i.test(p.posture || '');
+// Les tickets datent le départ d'une couverture ; si aucun atterrissage daté ne suit, elle dure jusqu'à la clôture.
+// Les passes offensives ne sont pas des intervalles de vol : leur coût d'endurance est déjà appliqué par leurs jets.
+function intervallesDeVolDragon(j, p, chronologie, calculs, minutesFin, postureProuveLeVol = true) {
+  const intervalles = [];
+  const ajouter = (debut, fin) => {
+    debut = Math.max(0, Math.min(minutesFin, Number(debut)));
+    fin = Math.max(debut, Math.min(minutesFin, Number(fin)));
+    if (Number.isFinite(debut) && Number.isFinite(fin) && fin > debut) intervalles.push([debut, fin]);
+  };
+  const preuveCouverture = /couvert|couverture|patrouill|en vol/i.test(String(p.posture || ''))
+    || calculs.some((l) => l.tour === j.tour && (l.changements || []).some((s) => String(s).includes(p.nom) && /couvert|couverture|patrouill|en vol/i.test(s)));
+  if (chronologie?.tour === j.tour && Array.isArray(chronologie.tickets) && preuveCouverture) {
+    for (const t of chronologie.tickets) {
+      if (t.couverture_aerienne !== true || (t.dragon !== p.id && !(t.pions || []).includes(p.id))) continue;
+      const debut = Number(t.minute);
+      if (!Number.isFinite(debut)) continue;
+      let fin = minutesFin;
+      for (const e of chronologie.evenements || []) {
+        const m = Number(e.minute), quoi = String(e.quoi || '');
+        if (e.pion === p.id && Number.isFinite(m) && m > debut && m < fin && /(?:se pose|atterr|rompt|revient au sol|fin du vol)/i.test(quoi)) fin = m;
+      }
+      // Une pose manuelle est à la clôture, sauf si l'arbitre a daté explicitement sa minute.
+      for (const l of calculs) {
+        const c = String(l.commande || ''), id = p.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (l.tour !== j.tour || !/^poser\b/i.test(c) || !new RegExp(`(?:--pion\\s+|--pion=)${id}(?:\\s|$)`, 'i').test(c)) continue;
+        const minute = c.match(/--minute(?:=|\s+)(\d+(?:\.\d+)?)/i);
+        if (minute && Number(minute[1]) > debut && Number(minute[1]) < fin && /posé|posée|au sol|repos/i.test(c)) fin = Number(minute[1]);
+      }
+      ajouter(debut, fin);
+    }
+  }
+  // Le vol de reconnaissance a sa durée propre, déjà calculée par le moteur ; on ne le confond pas avec une passe offensive.
+  try {
+    const f = path.join(RACINE, 'etat', 'vols', `tour-${String(j.tour).padStart(2, '0')}-${p.id}.json`);
+    const vol = JSON.parse(fs.readFileSync(f, 'utf8'));
+    if (vol.format === 'wargame-port-real/vol@1' && vol.tour === j.tour && vol.resultat?.applique_le) {
+      ajouter(0, Math.min(Number(vol.duree_min), Number(vol.interrompu_a_la_minute ?? Infinity)));
+    }
+  } catch { /* pas de vol de reconnaissance persistant pour ce dragon */ }
+  if (!intervalles.length && postureProuveLeVol && dragonEnVol(p)) ajouter(0, minutesFin);
+  intervalles.sort((a, b) => a[0] - b[0]);
+  const fusionnes = [];
+  for (const i of intervalles) {
+    const dernier = fusionnes.at(-1);
+    if (dernier && i[0] <= dernier[1]) dernier[1] = Math.max(dernier[1], i[1]);
+    else fusionnes.push([...i]);
+  }
+  return fusionnes;
+}
+function dragonAAgitCeTour(j, p, calculs) {
+  return calculs.some((l) => {
+    const commande = String(l.commande || '').replace(/^horloge\s*:\s*/i, '').trim();
+    const acteur = (l.acteurs || []).includes(p.id) || commande.split(/[\s,]+/).some((x) => x.toLowerCase() === String(p.id).toLowerCase());
+    if (!acteur || !/^(duel|scorpions|combat|dragon)\b/i.test(commande)) return false;
+    if (/^(duel|scorpions|combat)\b/i.test(commande)) return true;
+    if (!/\b(?:br[uû]ler|supprimer|intimider)\b/i.test(commande)) return false;
+    if (l.source === 'horloge' && /^dragon\s+libre\b/i.test(commande)) return false;
+    if (/\beffet\s*:\s*plus d['’]endurance\b/i.test((l.lignes || []).join(' '))) return false;
+    return true;
+  }) || (j.verite.passes_de_dragon?.liste || []).some((x) => x.tour === j.tour && x.dragon === p.id);
+}
 // LES ORDRES RESTÉS SANS RÉSOLUTION. Une passe de dragon racontée aux deux camps mais jamais lancée, un prêche « écouté »
 // sans jet : rien au journal des dés, donc ni l'effet ni le coût. Avant de clore le tour, on relit les feuilles : tout ordre
 // de dragon à action basse (intimider, supprimer, brûler) et tout prêche de septons doit avoir laissé une trace — une ligne
@@ -1624,7 +1744,7 @@ function ordresSansResolution(j) {
     if (!fs.existsSync(dossier)) return manque;
     const calculs = (() => { try { return fs.readFileSync(path.join(RACINE, 'mj', 'calculs.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((l) => l && l.tour === j.tour).map((l) => String(l.commande || '')); } catch { return []; } })();
     const horloge = (() => { const vus = new Set(); try { (function voir(x) { if (Array.isArray(x)) x.forEach(voir); else if (x && typeof x === 'object') { if (x.type === 'dragon' && x.dragon && (x.action || x.effet) && !x.motifs) vus.add(x.dragon); Object.values(x).forEach(voir); } })(JSON.parse(fs.readFileSync(path.join(RACINE, 'mj', `chronologie-tour-${nn}.json`), 'utf8'))); } catch { /* pas de chronologie */ } return vus; })();
-    const ACT = { 'supprimer-defense': 'supprimer', 'bruler-point': 'bruler', dechainer: 'bruler', intimider: 'intimider' };
+    const ACT = { 'supprimer-defense': 'supprimer', 'bruler-point': 'bruler', dechainer: 'liberer', intimider: 'intimider' };
     const idsDe = (o) => [...new Set([o.unite?.id ?? (typeof o.unite === 'string' ? o.unite : null), ...((o.bataille && !o.reorganisation ? o.bataille.membres : []) || []).map((m) => m?.id)].filter(Boolean))];
     const textesPreche = (o) => `${o.verbe?.id || ''} ${o.verbe?.libelle || ''} ${o.but || ''} ${o.condition || ''} ${o.arret || ''}`;
     const estOrdrePreche = (o) => /pr[eê]ch|attis|apais/i.test(`${o.verbe?.id || ''} ${o.verbe?.libelle || ''}`);
@@ -1848,7 +1968,53 @@ function heureCalmeRecharge(j, pionRecharge, train, chronologie, calculs, debut,
   }
   return { ok: true };
 }
+// Une clôture sans chronologie transforme une absence de preuve en pénalité logistique.
+// Vérifier le document et les actes manuels avant de toucher à la vérité ou au journal.
+function verifierChronologieCloture(j, heures) {
+  const fichier = path.join(RACINE, 'mj', `chronologie-tour-${String(j.tour).padStart(2, '0')}.json`);
+  let c;
+  try { c = JSON.parse(fs.readFileSync(fichier, 'utf8')); }
+  catch { throw new Error(`FIN DE TOUR REFUSÉE : chronologie datée absente ou illisible pour le tour ${j.tour}. Établis une chronologie couvrant ${heures} h, avec les heures de combat, de retraite et de calme, y compris les actions arbitrées à la main, puis relance fin-de-tour.`); }
+  if (!c || typeof c !== 'object' || Array.isArray(c)) throw new Error(`FIN DE TOUR REFUSÉE : chronologie illisible pour le tour ${j.tour}. Établis une chronologie datée couvrant ${heures} h, puis relance fin-de-tour.`);
+  const horizon = heures * 60, manque = [];
+  if (c.tour !== j.tour) manque.push(`le fichier indique le tour ${c.tour ?? 'inconnu'}, attendu ${j.tour}`);
+  if (!Number.isFinite(Number(c.heures)) || Number(c.heures) * 60 < horizon) manque.push(`elle couvre ${c.heures ?? 'une durée inconnue'} h, le tour en exige ${heures}`);
+  if (!Array.isArray(c.evenements) || !Array.isArray(c.tickets) || !Array.isArray(c.faces)) manque.push('les événements, tickets et face-à-face datés ne sont pas tous présents');
+  for (const [type, lignes] of [['événement', c.evenements], ['ticket', c.tickets], ['face-à-face', c.faces]]) {
+    for (const e of Array.isArray(lignes) ? lignes : []) {
+      const m = Number(e?.minute);
+      if (!Number.isFinite(m) || m < 0 || m > horizon) manque.push(`${type} sans minute exploitable${e?.pion ? ` (${e.pion})` : ''}`);
+    }
+  }
+  let calculs = [];
+  try { calculs = lireLignes('mj/calculs.jsonl').filter((l) => l.tour === j.tour && l.source !== 'horloge'); } catch { /* l'absence de journal ne crée pas d'acte manuel */ }
+  const actionsDatees = /^(combat|tir|porte|poursuite|scorpions|dragon|duel|fuite|naviguer)\b/i;
+  const calendrier = [...(c.evenements || []), ...(c.tickets || []), ...(c.faces || [])];
+  for (const l of calculs) {
+    const commande = String(l.commande || '');
+    if (!actionsDatees.test(commande)) continue;
+    const mArg = commande.match(/--(?:minute|depuis-minute)\s+(\d+)/i);
+    const minute = Number.isFinite(l.minute) ? l.minute : mArg ? Number(mArg[1]) : null;
+    if (minute === null || minute < 0 || minute >= horizon) {
+      manque.push(`action manuelle non datée dans le tour : « ${commande.slice(0, 90)} » (ajoute sa minute, de 0 à ${horizon - 1})`);
+      continue;
+    }
+    const ids = (j.verite.pions || []).map((p) => p.id).filter((id) => id && commande.includes(id));
+    const genre = commande.match(actionsDatees)?.[1]?.toLowerCase();
+    const motif = ({ combat: /combat|bataill|assaill/i, tir: /tir|vol[ée]e/i, porte: /porte|b[ée]lier|sape|hache/i,
+      poursuite: /poursuit/i, scorpions: /scorpion|tir/i, dragon: /dragon|br[uû]ler|intimid/i, duel: /duel|dragon/i,
+      fuite: /fuite|retrait|retraite|d[ée]route/i, naviguer: /navig|route|marche|arriv|d[ée]plac/i })[genre];
+    const inscrite = calendrier.some((e) => Number(e.minute) === minute && ids.some((id) => JSON.stringify(e).includes(id))
+      && motif?.test(`${e.type || ''} ${e.quoi || ''}`));
+    if (!inscrite) manque.push(`action manuelle à la minute ${minute} absente de la chronologie : « ${commande.slice(0, 90)} » (inscris-la parmi les événements datés)`);
+  }
+  if (manque.length) throw new Error(`FIN DE TOUR REFUSÉE : chronologie incomplète ; aucune clôture ni modification n'a été appliquée.\n${manque.map((x) => `  - ${x}`).join('\n')}\nComplète mj/chronologie-tour-${String(j.tour).padStart(2, '0')}.json avec les heures réelles et les actions manuelles, puis relance fin-de-tour.`);
+  return c;
+}
 function finDeTour(j) {
+  // Ce contrôle précède toute mutation : pas de clôture ni de pénalité logistique faute de chronologie.
+  const heuresDuTour = Math.max(1, Math.floor(nombre(a.heures, dureeDuTourEnHeures())));
+  verifierChronologieCloture(j, heuresDuTour);
   for (const p of j.verite.pions || []) if (Number.isFinite(p.escalade_au_tour) && p.escalade_au_tour < j.tour) delete p.escalade_au_tour;      // l'escalade d'un tour passé ne se voit plus
   const arriveesEnSuspens = arriveesDeLaChronologie(j);      // pose les marches libres ; rend celles qui demandent un jugement
   const volsEnSuspens = volsSansApplication(j);      // contrôle toujours actif, même avec --ordres-vus
@@ -1860,7 +2026,6 @@ function finDeTour(j) {
   const v = j.verite, t = v.tirages || {};
   // LES HEURES DU TOUR : --heures N, sinon la durée écrite dans partie.json. Tout ce qui suit se compte par heure : repos,
   // blessés rentrés, repos des dragons, feu. Un tour d'accalmie de six heures ne passe plus comme une seule.
-  const heuresDuTour = Math.max(1, Math.floor(nombre(a.heures, dureeDuTourEnHeures())));
   dire(j, `FIN DU TOUR ${j.tour}${heuresDuTour > 1 ? ` — ${heuresDuTour} heures : repos, blessés, dragons et feu sont comptés pour chacune` : ''}`);
   mercenairesFinDeTour(j);
   sortiesOrdonnees(j);
@@ -1897,8 +2062,14 @@ function finDeTour(j) {
   // réglage du 6 décembre : les crans restent acquis tant que l'attaquant tient le terrain gagné ; ils ne sont rendus
   // que pour les passages qu'il a lâchés (--terrain-lache "clé du passage", plusieurs séparés par des virgules)
   const laches = liste(a['terrain-lache']);
+  for (const cle of laches) migrerCombatLibelle(j, cle);
   for (const [cle, c] of Object.entries(v.combats)) if (c.tour < j.tour) {
-    if (laches.includes(cle)) { c.crans -= 1; if (c.crans <= 0) delete v.combats[cle]; changer(j, `passage « ${cle} » : terrain lâché par l'attaquant, un cran rendu au défenseur (${Math.max(0, c.crans)})`); }
+    if (laches.includes(cle)) {
+      c.quarts = Math.max(0, (Number.isFinite(c.quarts) ? c.quarts : (Number(c.crans) || 0) * 4) - 4);
+      c.crans = Math.floor(c.quarts / 4);
+      if (c.crans <= 0) delete v.combats[cle];
+      changer(j, `passage « ${cle} » : terrain lâché par l'attaquant, un cran rendu au défenseur (${Math.max(0, c.crans)})`);
+    }
     else dire(j, `  passage « ${cle} » : pas de combat ce tour, ${c.crans} cran(s) gardé(s) (si l'attaquant a quitté le terrain : --terrain-lache "${cle}")`);
   }
   // le feu : un jet toutes les DEUX HEURES (c'était « un tour sur deux » quand un tour valait une heure) ; l'heure en trop est gardée
@@ -1931,12 +2102,37 @@ function finDeTour(j) {
   if (!a['sans-tenue-auto']) quartiersTenus(j, meleDuTour(j));
   // ce qui brûle, ce qui gronde
   for (const [id, s] of Object.entries(v.secteurs)) {
-    if (s.feu >= 2) for (const p of v.pions) if (p.secteur === id && p.effectif && p.etat !== 'rendu') ensuite(j, `${p.nom} est dans ${id} qui brûle (niveau ${s.feu}) : il sort, ou perd 10 %.`);
+    if (s.feu >= 2) for (const p of v.pions) {
+      if (p.secteur !== id || !(p.effectif > 0) || ['rendu', 'détruite', 'détruit', 'abattu', 'hors jeu'].includes(p.etat)) continue;
+      const base = p.effectif, perte = Math.min(base, pct(base, 10)), tues = morts(p, perte);
+      if (perte) { p.effectif -= perte; changer(j, `${p.nom} : feu de niveau ${s.feu}, −${perte} hommes dont ${tues} morts (10 %) → ${p.effectif}`); }
+      else dire(j, `  ${p.nom} : feu de niveau ${s.feu}, pertes arrondies à zéro (${base} hommes).`);
+      if (p.etat === 'en déroute') { dire(j, `  ${p.nom} : déjà en déroute, pas de nouveau test de moral dans le feu.`); continue; }
+      const f = fiche(j, p), rupture = f.rupture_pct || 30;
+      let seuil = (Number.isFinite(p.moral) ? p.moral : f.moral || 6) - 1;
+      if (pertesCumulees(p) > rupture) seuil -= 2;
+      const d = jet(j, '2d6', 0, `moral de ${p.nom} dans le feu de ${id} : tient à ${seuil} ou moins`), ecart = d.total - seuil;
+      if (ecart <= 0) { dire(j, `  ${p.nom} : tient dans le feu (moral ${p.moral ?? f.moral ?? 6}, seuil ${seuil}).`); continue; }
+      if (p.type === 'mercenaires') {
+        const acheteur = camp(p) === 'noirs' ? 'verts' : 'noirs';
+        p.etat = 'rendu'; p.attend_offre = { depuis: j.tour }; p.statut = "ont cessé le combat : attendent l'offre";
+        changer(j, `${p.nom} : cède dans le feu et cesse le combat, attend une offre des ${acheteur}.`);
+        ensuite(j, `DIS-LE AUX DEUX CAMPS qui les voient : les ${acheteur} peuvent racheter ${p.nom} avec node outils/resoudre.mjs racheter --pion ${p.id}.`);
+      } else if (ecart <= 3 || pertesCumulees(p) <= 0) {
+        p.moral = Math.max(0, (p.moral ?? f.moral ?? 6) - 1); p.etat = 'ébranlé';
+        changer(j, `${p.nom} : ébranlé par le feu (raté de ${ecart}), moral ${p.moral}.`);
+      } else {
+        p.moral = Math.max(0, (p.moral ?? f.moral ?? 6) - 3); p.etat = 'en déroute';
+        changer(j, `${p.nom} : en déroute dans le feu (raté de ${ecart}), moral ${p.moral}.`);
+        ensuite(j, `replace ${p.nom} vers une issue sûre (poser --pion ${p.id} --secteur …) ; sans issue, il se rend.`);
+      }
+    }
     if (s.colere >= 6) ensuite(j, `ÉMEUTE à ${id} contre les ${s.contre || '?'} : une foule (500, qualité 1, moral 6, mêlée 1) attaque la troupe la plus proche de ce camp. S'il n'a aucune troupe dans le quartier ni chez ses voisins : les habitants passent à l'autre camp (chapitre 12, la faveur) — une porte de la ville de ce quartier qu'aucune troupe ne garde lui est ouverte, et toute milice du camp fautif qui y revient teste son moral à −2.`);
     else if (s.colere >= 4) ensuite(j, `troubles à ${id} contre les ${s.contre || '?'} : mouvement ÷ 2, les habitants renseignent l'autre camp ; une milice urbaine ou une levée de la ville du camp fautif qui s'y trouve teste son moral à −1.`);
   }
   // fatigue, dragons au repos
   const reposes = new Set(liste(a.repos));
+  const reposEffectif = new Set(reposes);
   for (const id of reposes) { const p = pion(j, id); p.fatigue = Math.max(0, (p.fatigue || 0) - heuresDuTour); changer(j, `${p.nom} : repos${heuresDuTour > 1 ? ` de ${heuresDuTour} heures` : ''}, fatigue ${p.fatigue}`); }
   // le repos que le moteur compte seul : fatiguée, ni combat ni tir ni marche ce tour, aucun ennemi dans son secteur (--sans-repos-auto pour l'empêcher)
   if (effetsDuTour.fatigue >= 2) dire(j, '  canicule : personne ne se repose au soleil, le repos compté par le moteur est suspendu ce tour');
@@ -1946,12 +2142,48 @@ function finDeTour(j) {
     // ce que l'horloge a réglé seule (ses tirs, ses combats) : ses lignes disent qui a agi (acteurs)
     for (const l of lireLignes('mj/calculs.jsonl')) if (l.tour === j.tour && l.source === 'horloge' && Array.isArray(l.acteurs)) for (const m of l.acteurs) mele.add(m);
     const hors = ['rendu', 'abattu', 'détruite'];
+    const position = (p) => Number.isFinite(p.x) && Number.isFinite(p.y) ? [p.x, p.y] : secteurCarte(j, p.secteur)?.centre || null;
+    const nuit = !!v.horloge && v.horloge.heure > HEURES_DE_JOUR;
+    const facteurVue = effetsDuTour.vue || 1;
+    const tireurVoisinEnMenace = (cible) => {
+      if (!cible.secteur) return null;
+      const liens = voisins(j, cible.secteur);
+      const actifs = v.pions.filter((t) => t.camp && t.camp !== cible.camp && t.camp !== 'peuple' && t.effectif > 0
+        && !hors.includes(t.etat) && t.etat !== 'en déroute' && t.secteur && t.secteur !== cible.secteur);
+      for (const t of actifs) {
+        const arme = fiche(j, t).tir || {};
+        if (!(arme.force > 0) || !(arme.portee_m > 0) || (t.fleches !== undefined && t.fleches <= 0)) continue;
+        const lien = liens.find((l) => l.autre === t.secteur);
+        if (!lien) continue;       // même théâtre de secteur voisin que les tirs automatiques de l'horloge
+        if (lien.par === 'porte') {
+          const porte = v.portes?.[lien.porte];
+          const etatPorte = String(porte?.etat || 'fermee').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+          if (!porte || !(porte.breche || porte.points <= 0 || /^(ouverte|enfoncee|breche)$/.test(etatPorte))) continue;
+        }
+        const A = position(t), B = position(cible);
+        if (!A || !B) continue;
+        const distance = Math.hypot(A[0] - B[0], A[1] - B[1]);
+        if (distance > arme.portee_m + 40) continue;
+        if (distance > vueSur(cible, { verite: v, tour: j.tour, nuit, facteur: facteurVue }).m + 40) continue;
+        return t;
+      }
+      return null;
+    };
     for (const p of v.pions) {
-      if (!p.effectif || !(p.fatigue > 0) || reposes.has(p.id) || fiche(j, p).famille !== 'troupes') continue;
+      if (!p.effectif || reposes.has(p.id) || fiche(j, p).famille !== 'troupes') continue;
       if (hors.includes(p.etat) || p.etat === 'en déroute' || mele.has(p.id) || p.marche_au_tour === j.tour || p.en_marche) continue;
       if (v.pions.some((x) => x.secteur === p.secteur && x.camp && x.camp !== p.camp && (x.effectif || x.taille) && !hors.includes(x.etat))) continue;
+      const menace = tireurVoisinEnMenace(p);
+      if (menace) { if (p.fatigue > 0) dire(j, `  ${p.nom} : pas de repos automatique — ${menace.nom} tient une ligne de tir à portée depuis le secteur voisin ${menace.secteur}`); continue; }
+      reposEffectif.add(p.id);
+      if (!(p.fatigue > 0)) continue;
       p.fatigue = Math.max(0, p.fatigue - heuresDuTour); changer(j, `${p.nom} : ${heuresDuTour > 1 ? heuresDuTour + ' heures' : 'une heure'} sans combat ni marche, loin de l'ennemi — fatigue ${p.fatigue}`);
     }
+  }
+  // Un vrai repos efface les quarts d'heure d'effort incomplets ; changer de tour, à lui seul, ne les efface pas.
+  for (const id of reposEffectif) {
+    const p = pion(j, id); if (p) delete p.effort_combat;
+    for (const c of Object.values(v.combats || {})) if (c.effort?.[id]) delete c.effort[id];
   }
   // la chaleur (chapitre 14 quater) : marcher ou combattre fatigue plus vite — un tour sur deux par forte chaleur, à chaque tour en canicule
   if (effetsDuTour.fatigue && (effetsDuTour.fatigue >= 2 || j.tour % 2 === 0)) {
@@ -1966,12 +2198,12 @@ function finDeTour(j) {
   // le ravitaillement (chapitre 14 ter) : une troupe au calme à 250 m d'un train de son camp retrouve ses flèches, et une
   // part de ses blessés revient. Chaque heure de proximité calme doit être prouvée par la chronologie (positions,
   // mouvements, tirs et combats) ; les traits exigent toujours la dernière heure entière.
+  const calculsTour = lireLignes('mj/calculs.jsonl').filter((l) => l.tour === j.tour);
+  let chronologie = null;
+  try { chronologie = JSON.parse(fs.readFileSync(path.join(RACINE, 'mj', `chronologie-tour-${String(j.tour).padStart(2, '0')}.json`), 'utf8')); } catch { /* les bénéfices qui en dépendent resteront suspendus */ }
+  const minutesFin = heuresDuTour * 60, minutesDebut = Math.max(0, minutesFin - 60);
   if (!a['sans-ravitaillement']) {
     const RAYON = 250, PLEIN = 12, hors = ['rendu', 'abattu', 'détruite', 'en déroute'];
-    const calculsTour = lireLignes('mj/calculs.jsonl').filter((l) => l.tour === j.tour);
-    let chronologie = null;
-    try { chronologie = JSON.parse(fs.readFileSync(path.join(RACINE, 'mj', `chronologie-tour-${String(j.tour).padStart(2, '0')}.json`), 'utf8')); } catch { /* signalé au pion qui devrait recharger */ }
-    const minutesFin = heuresDuTour * 60, minutesDebut = Math.max(0, minutesFin - 60);
     const mele = new Set();
     for (const l of calculsTour) if (/^(combat|tir|porte|duel|fuite|dragon|scorpions)\b/.test(String(l.commande || ''))) for (const m of String(l.commande).split(/[\s,]+/)) mele.add(m);
     // ce que l'horloge a réglé seule (ses tirs, ses combats) : ses lignes disent qui a agi (acteurs)
@@ -2002,7 +2234,7 @@ function finDeTour(j) {
         else dire(j, `  ${p.nom} : pas de recharge des traits — heure continue non établie (${calme.raison})`);
       }
       if (reste > 0 && heuresCalmes > 0) {
-        const n = Math.min(reste, heuresCalmes * Math.max(5, Math.round(horsCombat / 10)));      // par heure passée au calme près du train
+        const n = Math.min(reste, heuresCalmes * Math.max(1, Math.round(horsCombat / 20)));      // environ 5 % des pertes hors combat par heure calme près du train
         p.effectif += n; p.revenus = (p.revenus || 0) + n;
         changer(j, `${p.nom} : ${n} blessés légers reviennent dans les rangs, soignés au ${train.nom} → ${p.effectif} (${reste - n} peuvent encore revenir)`);
       } else if (reste > 0) dire(j, `  ${p.nom} : pas de blessés revenus — aucune heure entière de proximité calme établie${raisonCalme ? ` (${raisonCalme})` : ''}.`);
@@ -2010,21 +2242,26 @@ function finDeTour(j) {
   }
   for (const p of v.pions) {
     if (p.taille === undefined || p.endurance === undefined || p.etat === 'abattu') continue;
-    if (dragonEnVol(p)) {
-      p.vol_heures = (p.vol_heures || 0) + heuresDuTour;
-      const points = Math.floor(p.vol_heures / VOL_HEURES_PAR_POINT);
+    const aAgi = dragonAAgitCeTour(j, p, calculsTour);
+    const intervallesVol = intervallesDeVolDragon(j, p, chronologie, calculsTour, minutesFin, !aAgi);
+    const minutesEnVol = intervallesVol.reduce((n, i) => n + i[1] - i[0], 0);
+    if (minutesEnVol > 0) {
+      p.vol_heures = Math.round(((p.vol_heures || 0) + minutesEnVol / 60) * 10000) / 10000;
+      const points = Math.floor((p.vol_heures + 1e-8) / VOL_HEURES_PAR_POINT);
       if (points > 0) {
-        p.vol_heures -= points * VOL_HEURES_PAR_POINT;
-        if (p.endurance > 0) { p.endurance = Math.max(0, p.endurance - points); changer(j, `${p.nom} : ${VOL_HEURES_PAR_POINT} heures de vol, endurance ${p.endurance}/${p.endurance_max}${p.endurance === 0 ? ' — doit se poser et se reposer deux tours' : ''}`); }
-      } else if (p.endurance > 0) dire(j, `  ${p.nom} en vol : ${p.vol_heures} h sur ${VOL_HEURES_PAR_POINT} avant le prochain point d'endurance (${p.endurance}/${p.endurance_max}).`);
+        p.vol_heures = Math.round((p.vol_heures - points * VOL_HEURES_PAR_POINT) * 10000) / 10000;
+        if (p.endurance > 0) { p.endurance = Math.max(0, p.endurance - points); changer(j, `${p.nom} : ${points * VOL_HEURES_PAR_POINT} heures de vol cumulées, endurance ${p.endurance}/${p.endurance_max}${p.endurance === 0 ? ' — doit se poser et se reposer deux tours' : ''}`); }
+      }
+      if (p.endurance > 0 && p.vol_heures > 0) dire(j, `  ${p.nom} : ${Math.round((minutesEnVol / 60) * 100) / 100} h de vol ce tour, ${p.vol_heures} h sur ${VOL_HEURES_PAR_POINT} avant le prochain point d'endurance (${p.endurance}/${p.endurance_max}).`);
     }
     // AU REPOS : posé, et il n'a ni volé bas ni combattu ce tour — que sa posture dise « au repos » ou seulement « posé ».
     // Caraxès, « posé hors de la porte de Fer » depuis sa passe manquée, restait à 2 d'endurance faute du mot « repos ».
-    const aAgi = lireLignes('mj/calculs.jsonl').some((l) => l.tour === j.tour && /^(dragon|duel|scorpions|combat)\b/.test(String(l.commande || '')) && String(l.commande).split(/[\s,]+/).includes(p.id))
-      || (v.passes_de_dragon?.liste || []).some((x) => x.tour === j.tour && x.dragon === p.id);
-    if (!dragonEnVol(p) && (/repos|reprend (son )?souffle/i.test(p.posture || '') || !aAgi)) {
+    if (!dragonEnVol(p) && !aAgi) {
       // DEUX HEURES de repos rendent 2 points (« repos_tours » compte des heures : le nom date du temps où un tour en valait une)
-      p.repos_tours = (p.repos_tours || 0) + heuresDuTour;
+      const finDuDernierVol = intervallesVol.at(-1)?.[1] ?? 0;
+      const heuresRepos = intervallesVol.length ? Math.max(0, (minutesFin - finDuDernierVol) / 60) : heuresDuTour;
+      if (intervallesVol.length) p.repos_tours = 0;      // le vol interrompt le repos continu ; seul le temps posé après l'atterrissage compte
+      p.repos_tours = Math.round(((p.repos_tours || 0) + heuresRepos) * 10000) / 10000;
       while (p.repos_tours >= 2) {
         p.repos_tours -= 2; p.vol_heures = 0;
         if (p.endurance >= p.endurance_max) { p.repos_tours = 0; break; }
@@ -2125,8 +2362,8 @@ function score(j) {
     if (p.type === 'tresor' && /pris/i.test(p.statut || '')) pt(Math.round((p.valeur || 0) * (v.tirages?.tresor?.part_presente ?? 1)), 'trésor pris, pour la part encore présente');
     if (p.camp === 'noirs' && p.taille !== undefined && p.etat === 'abattu') pt(-2 * p.taille, `${p.nom} perdu`);
   }
-  // CHAQUE DRAGON VERT PRIS VIVANT rapporte sa taille (le pendant de « dragon noir perdu ») : son `statut` contient
-  // « pris ». Abattu, il ne rapporte rien (« vivant et intact »). --dreamfyre-prise reste admis si le statut n'est pas noté.
+  // CHAQUE DRAGON VERT PRIS VIVANT rapporte sa taille : son `statut` contient « pris ». Abattu, il rapporte aussi
+  // sa taille, comme un dragon capturé, et n'est pas compté deux fois. --dreamfyre-prise reste admis si le statut n'est pas noté.
   // UNE PERSONNE SORTIE DE LA VILLE (verite.sortis) n'est pas prise, mais elle a abandonné la capitale : si le Donjon Rouge
   // tombe, elle vaut aux Noirs la moitié de sa `valeur` (arrondie au-dessus). Si le Donjon tient, sa sortie ne coûte rien.
   // (rangée dans verite.sortis par le moteur, ou restée parmi les pions avec le statut « sorti de la ville »)
@@ -2150,12 +2387,15 @@ function score(j) {
   }
   const estDreamfyre = (p) => /dreamfyre/i.test(`${p.nom || ''} ${p.id || ''}`);
   const dragonsVerts = v.pions.filter((p) => p.camp === 'verts' && p.taille !== undefined);
+  // Abattre un dragon vert rapporte aux Noirs sa taille, comme le prendre vivant : sinon la voie la plus meurtrière
+  // valait moins que la capture, alors qu'elle retire définitivement la bête du conflit.
+  for (const p of dragonsVerts.filter((p) => p.etat === 'abattu')) pt(p.taille, `${p.nom} abattu (sa taille)`);
   // un dragon ENCHAÎNÉ est pris dès que les Noirs tiennent son secteur : le moteur le voit seul
   // LA FOSSE AUX DRAGONS (réglage du 10 décembre) : un dragon enchaîné (type, ou posture « à la chaîne ») dans un secteur de
   // nature « fosse » est pris dès qu'une troupe noire y est debout — il faut d'abord forcer la porte de la Fosse.
-  const enchaine = (p) => p.type === 'dragon-enchaine' || /cha[iî]n|encha[iî]n/i.test(p.posture || '');
+  const enchaine = (p) => p.libre !== true && (p.type === 'dragon-enchaine' || /cha[iî]n|encha[iî]n/i.test(p.posture || ''));
   const dansLaFosse = (p) => secteurCarte(j, p.secteur)?.nature === 'fosse' && v.pions.some((q) => q.camp === 'noirs' && q.secteur === p.secteur && troupeDebout(j, q));
-  const dragonsPris = dragonsVerts.filter((p) => p.etat !== 'abattu' && (/\bpris/i.test(p.statut || '') || (p.type === 'dragon-enchaine' && v.secteurs[p.secteur]?.tenu_par === 'noirs') || (enchaine(p) && dansLaFosse(p))));
+  const dragonsPris = dragonsVerts.filter((p) => p.etat !== 'abattu' && (/\bpris/i.test(p.statut || '') || (p.libre !== true && p.type === 'dragon-enchaine' && v.secteurs[p.secteur]?.tenu_par === 'noirs') || (enchaine(p) && dansLaFosse(p))));
   for (const p of dragonsPris) pt(p.taille, `${p.nom} pris vivant (sa taille)`);
   if (a['dreamfyre-prise'] && !dragonsPris.some(estDreamfyre)) pt(dragonsVerts.find(estDreamfyre)?.taille ?? 3, 'Dreamfyre prise vivante (sa taille)');
   if (a['daemon-perdu']) pt(-6, 'Daemon tué ou pris');
@@ -2218,6 +2458,24 @@ function score(j) {
     else if (a['reduit-brule'] && vertSeul) pt(0, 'le réduit a brûlé du feu de son défenseur : rien à retirer aux Noirs');
     else if (a['reduit-brule']) pt(-3, 'le réduit pris par le feu');
   }
+  // DOMINATION MARITIME : trois voies utiles à l'assaut. Les navires de combat comptent par coques
+  // opérationnelles × qualité ; transports, chalands et brûlots ne suffisent pas à tenir une voie.
+  {
+    const voies = [['baie', 'la baie'], ['embouchure', "l'embouchure"], ['nera-amont', 'la Néra en amont']];
+    const combatNaval = new Set(['escadre', 'galeres', 'nefs-a-scorpions', 'nef-amirale']);
+    const puissance = (c, secteur) => v.pions
+      .filter((p) => p.camp === c && p.secteur === secteur && combatNaval.has(p.type)
+        && (p.nefs || 0) > 0 && !/d[ée]truit|coul[ée]|pris|captur|hors jeu|en fuite|en d[ée]route|rendu|sorti/i.test(`${p.etat || ''} ${p.statut || ''}`))
+      .reduce((n, p) => n + p.nefs * (fiche(j, p).qualite || 1), 0);
+    const noirs = [], verts = [];
+    for (const [id, nom] of voies) {
+      const n = puissance('noirs', id), v = puissance('verts', id);
+      if (n > 0 && n >= 2 * v) noirs.push(nom);
+      else if (v > 0 && v >= 2 * n) verts.push(nom);
+    }
+    const maritime = noirs.length - verts.length;
+    if (maritime) pt(maritime, `domination maritime : ${noirs.length ? `Noirs ${noirs.length}/3 (${noirs.join(', ')})` : ''}${noirs.length && verts.length ? ' ; ' : ''}${verts.length ? `Verts ${verts.length}/3 (${verts.join(', ')})` : ''}`);
+  }
   const total = lignes.reduce((s, x) => s + x[0], 0);
   const issue = issueAuSiege(total, donjonTenu);
   dire(j, 'SCORE');
@@ -2225,7 +2483,7 @@ function score(j) {
   dire(j, `  total ${total} → ${issue}${!donjonTenu && total >= 35 ? ' (plafonnée : Donjon Rouge non tenu)' : ''}   (${LIBELLE_POINTS} ; l'issue de la table est celle de l'attaquant)`);
   // le même compte, lu par chaque camp : c'est cette phrase qui va dans la section « Fin de la partie » du compte rendu de ce camp
   dire(j, `  pour les Noirs (attaquant) : ${issuePour({ issue }, 'noirs')} ; pour les Verts (défenseur) : ${issuePour({ issue }, 'verts')}`);
-  dire(j, '  (un dragon vert pris vivant se note sur son pion, statut « pris » : il rapporte sa taille ; à dire par drapeau si c\'est le cas : --rhaenyra-perdue (ou cavalier_etat « tuée » / « prise » sur Syrax), --daemon-perdu, --vhagar-maitre, --tresor-perdu, --reduit-brule, --sorties N pour une sortie victorieuse non comptée par le moteur ; une personne tuée par le fait des Noirs porte mort_par: "noirs")');
+  dire(j, '  (un dragon vert pris vivant se note sur son pion, statut « pris » ; pris vivant ou abattu, il rapporte sa taille ; à dire par drapeau si c\'est le cas : --rhaenyra-perdue (ou cavalier_etat « tuée » / « prise » sur Syrax), --daemon-perdu, --vhagar-maitre, --tresor-perdu, --reduit-brule, --sorties N pour une sortie victorieuse non comptée par le moteur ; une personne tuée par le fait des Noirs porte mort_par: "noirs")');
 }
 
 // ------------------------------------------------------------------ chapitre 7 bis : la route d'un navire, selon le vent

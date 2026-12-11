@@ -47,36 +47,45 @@ async function accueil(e) {
   // LES RÉGLAGES DE LA PARTIE, dès cet écran. La taille s'enregistre tout de suite (elle vaut pour les deux camps) ; la
   // difficulté part avec le siège qu'on prend, puisqu'elle vaut pour le camp d'en face. Le spectateur n'a pas de camp d'en face.
   const g = await lire('/api/selection/reglages').catch(() => null);
-  const T = $('accueil-taille'), D = $('accueil-difficulte'), note = $('reglages-accueil-note');
+  const T = $('accueil-taille'), D = $('accueil-difficulte'), M = $('accueil-mode-mj'), note = $('reglages-accueil-note');
   const spectateur = !!c?.choix?.spectateur;
   if (g && c?.ouverte) {
     $('reglages-accueil').hidden = false;
-    T.value = g.taille; D.value = spectateur ? 'normale' : g.difficulte || 'normale';
+    T.value = g.taille; D.value = spectateur ? 'normale' : g.difficulte || 'normale'; M.value = g.mode_mj || 'classique';
     T.disabled = !g.modifiable; D.disabled = !g.modifiable || spectateur;
+    M.disabled = !g.mode_modifiable;
     note.textContent = g.raison || (spectateur ? 'Spectateur : la difficulté ne joue pas, les deux camps sont à l’IA. Changer la taille fait refaire les armées.'
-      : 'La taille vaut pour les deux camps. La difficulté vaut pour le camp d’en face du siège que vous prenez ; elle ne joue pas pour un spectateur.');
+      : 'La taille vaut pour les deux camps. La difficulté vaut pour le camp d’en face du siège que vous prenez ; elle ne joue pas pour un spectateur. Tous les budgets reçoivent +10 %.');
     T.onchange = async () => {
       T.disabled = true;
       try { await lire('/api/selection/reglages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ taille: T.value }) }); note.textContent = 'Taille enregistrée.'; }
       catch (err) { note.textContent = err.message || 'Réglage refusé.'; }
       T.disabled = false;
     };
+    M.onchange = async () => {
+      M.disabled = true;
+      try { await lire('/api/selection/reglages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode_mj: M.value }) }); note.textContent = `Mode ${M.value === 'rp' ? 'RP' : 'classique'} enregistré.`; }
+      catch (err) { note.textContent = err.message || 'Mode refusé.'; }
+      M.disabled = false;
+    };
   }
   reglerAuSiege = async (id) => {
     if (!g || !g.modifiable || $('reglages-accueil').hidden) return;
-    try { await lire(`/api/selection/reglages?joueur=${encodeURIComponent(id)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ taille: T.value, difficulte: D.value }) }); }
+    try { await lire(`/api/selection/reglages?joueur=${encodeURIComponent(id)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ taille: T.value, difficulte: D.value, mode_mj: M.value }) }); }
     catch (err) { console.error(err); }      // refusé (l'autre camp est tenu par un joueur…) : l'écran de composition le dira
   };
   // LE SPECTATEUR : personne ne joue. Le choix fait, cet écran suit la préparation des deux IA, puis passe à la tribune.
   if (spectateur) return tribune();
   if (siege === 'arbitre' && c && !c.ouverte) { location.replace('/?joueur=arbitre'); return; }
   $('spectateur').hidden = !c?.a_faire;
+  $('option-souffleur').hidden = !c?.a_faire;
+  $('mode-souffleur').checked = !!c?.choix?.souffleur;
   $('spectateur').onclick = async () => {
     $('spectateur').disabled = true;
     try {
-      if (g?.modifiable) await lire('/api/selection/reglages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ taille: T.value, difficulte: 'normale' }) }).catch(() => null);
+      if (g?.modifiable) await lire('/api/selection/reglages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ taille: T.value, difficulte: 'normale', mode_mj: M.value }) }).catch(() => null);
       D.value = 'normale'; D.disabled = true;
-      await lire('/api/siege-choisi?joueur=spectateur', { method: 'POST' }); tribune();
+      await lire(`/api/siege-choisi?joueur=spectateur${$('mode-souffleur').checked ? '&souffleur=1' : ''}`, { method: 'POST' }); tribune();
     }
     catch (err) { $('spectateur').disabled = false; $('manque').hidden = false; $('manque').textContent = err.message; }
   };
@@ -84,14 +93,15 @@ async function accueil(e) {
 }
 // L'attente du spectateur : /api/composition ne dit que des étapes, jamais rien d'une armée.
 function tribune() {
-  $('liste-sieges').hidden = true; $('spectateur').hidden = true; $('manque').hidden = true; $('question-siege').hidden = true;
+  $('liste-sieges').hidden = true; $('spectateur').hidden = true; $('option-souffleur').hidden = true; $('manque').hidden = true; $('question-siege').hidden = true;
   const z = $('tribune-attente'); z.hidden = false;
   const depuis = Date.now(), ETAPES = { pieces: 'les éclaireurs partent', prises: 'chaque camp trie ce qu’il a pris', redeploiement: 'les rapports sont rendus : chaque camp redéploie', close: 'la reconnaissance est finie' };
+  let cleAffichee = '';
   const ligne = (etat, texte) => `<li class="${etat}">${esc(texte)}</li>`;
   const voir = async () => {
     let e = null;
     try { e = await lire('/api/composition'); } catch { /* la table redémarre peut-être : on réessaie */ }
-    if (e && !e.ouverte) { z.innerHTML = '<p class="actif">La partie est installée : en tribune…</p>'; location.replace('/?joueur=arbitre'); return; }
+    if (e && !e.ouverte && !e.choix?.souffleur) { z.innerHTML = '<p class="actif">La partie est installée : en tribune…</p>'; location.replace('/?joueur=arbitre'); return; }
     if (e) {
       const camps = Object.entries(e.camps || {}), r = e.reconnaissance, lignes = [];
       for (const [camp, x] of camps) lignes.push(ligne(x.scellee ? 'fait' : x.en_cours ? 'en-cours' : 'attente',
@@ -99,8 +109,21 @@ function tribune() {
       lignes.push(ligne(!e.toutes_scellees ? 'attente' : r?.etape === 'close' ? 'fait' : 'en-cours',
         `Les éclaireurs : ${!e.toutes_scellees || !r ? 'après les deux armées' : ETAPES[r.etape] || r.etape}${r ? camps.map(([camp]) => r.camps?.[camp]?.en_cours ? ` — les ${camp} : ${r.camps[camp].en_cours}` : r.camps?.[camp]?.pret ? ` — les ${camp} sont prêts` : '').join('') : ''}`));
       lignes.push(ligne(e.installation?.erreur ? 'erreur' : 'attente', e.installation?.erreur ? `L’installation a échoué : ${e.installation.erreur}` : 'La partie s’installe, puis la tribune s’ouvre'));
-      const min = Math.floor((Date.now() - depuis) / 60000);
-      z.innerHTML = `<h2>Vous êtes spectateur</h2><p>Les deux camps sont à l’IA. Comptez une dizaine de minutes de préparation ; cette page passe seule à la tribune.</p><ol>${lignes.join('')}</ol><p class="depuis">${min ? `Depuis ${min} min sur cette page.` : ''}</p>`;
+      const min = Math.floor((Date.now() - depuis) / 60000), control = e.choix?.souffleur ? await lire('/api/souffleur?joueur=arbitre').catch(() => null) : null;
+      if (!e.ouverte && control?.lanceur_actif) { location.replace('/?joueur=arbitre'); return; }
+      const phase = control?.phase, cle = `${phase || 'spectateur'}|${e.ouverte}|${e.toutes_scellees}|${r?.etape || ''}`;
+      const statut = `<h2>Vous êtes spectateur</h2><p>${control ? 'Mode souffleur actif : la partie attend votre feu vert à chaque étape.' : 'Les deux camps sont à l’IA. Cette page passe seule à la tribune.'}</p><ol>${lignes.join('')}</ol><p class="depuis">${min ? `Depuis ${min} min sur cette page.` : ''}</p>`;
+      if (cle !== cleAffichee) {
+        z.innerHTML = statut + (control ? `<section class="souffleur-attente"><h3>${({ pose: 'Phase de pose', eclaireur: 'Phase éclaireur', partie: 'Partie prête' })[phase] || 'Phase'}</h3><p>${phase === 'pose' ? 'Donnez vos consignes de placement avant de lancer les deux camps.' : phase === 'eclaireur' ? 'Donnez vos consignes pour la reconnaissance avant de la lancer.' : control.composition_ouverte ? 'La reconnaissance est terminée. Le lancement de la partie attend vos consignes.' : `La partie attend vos consignes pour le tour ${control.tour}.`}</p><label>Consigne à <select id="souffleur-cible">${(control.cibles || []).map((s) => `<option value="${esc(s.id)}">${esc(s.nom)} — ${esc(s.camp)}</option>`).join('')}</select></label><textarea id="souffleur-texte" rows="3" maxlength="1200" placeholder="Votre consigne privée à ce souverain…"></textarea><div><button type="button" id="souffleur-envoyer">Envoyer la consigne</button><button type="button" id="souffleur-continuer" class="principal">${phase === 'partie' && !control.composition_ouverte ? 'Lancer un tour' : 'Continuer'}</button></div><p id="souffleur-etat" aria-live="polite"></p><ul>${(control.messages || []).slice(-4).map((m) => `<li><b>${esc(m.cible_nom)}</b> · ${esc(m.phase)} : ${esc(m.texte)}</li>`).join('')}</ul></section>` : '');
+        cleAffichee = cle;
+        if (control) {
+          $('souffleur-envoyer').onclick = async () => { const texte = $('souffleur-texte').value.trim(); if (!texte) return; try { await lire('/api/souffleur?joueur=arbitre', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'message', vers: $('souffleur-cible').value, texte }) }); $('souffleur-texte').value = ''; $('souffleur-etat').textContent = 'Consigne privée enregistrée.'; } catch (err) { $('souffleur-etat').textContent = err.message; } };
+          $('souffleur-continuer').onclick = async () => { $('souffleur-continuer').disabled = true; try { await lire('/api/souffleur?joueur=arbitre', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'continuer' }) }); $('souffleur-etat').textContent = 'Étape lancée.'; } catch (err) { $('souffleur-etat').textContent = err.message; $('souffleur-continuer').disabled = false; } };
+        }
+      } else {
+        const p = z.querySelector('h2'); if (p) p.nextElementSibling?.replaceWith(Object.assign(document.createElement('p'), { textContent: control ? 'Mode souffleur actif : la partie attend votre feu vert à chaque étape.' : 'Les deux camps sont à l’IA. Cette page passe seule à la tribune.' }));
+        const ol = z.querySelector('ol'); if (ol) ol.innerHTML = lignes.join('');
+      }
     }
     setTimeout(voir, 3000);
   };
@@ -138,16 +161,24 @@ async function demarrer() {
   // ------------------------------------------------------------------ bandeau
   $('siege').innerHTML = `<span class="pastille" style="--c:${esc(d.siege.couleur)}"></span><span><strong>${esc(d.siege.nom)}</strong> <small>· camp des ${esc(d.camp)}, ${d.role === 'defenseur' ? 'défenseur' : 'attaquant'}</small></span>`;
   $('budget-total').textContent = d.budget;
+  if (d.points_mobilises?.total > 0) {
+    const m = d.points_mobilises;
+    const ligne = $('points-mobilises');
+    ligne.hidden = false;
+    ligne.textContent = `Déjà comptés : ${String(m.total).replace('.', ',')} pts (Vhagar ${String(m.vhagar).replace('.', ',')} ; renforts ${String(m.renforts).replace('.', ',')})`;
+  }
   // Les réglages de la partie : taille (les deux camps) et difficulté (le camp d'en face). Un changement refait le compte du
   // budget côté serveur ; la page se recharge pour le reprendre partout.
   if (d.reglages) {
-    const g = d.reglages, T = $('reglage-taille'), D = $('reglage-difficulte');
+    const g = d.reglages, T = $('reglage-taille'), D = $('reglage-difficulte'), M = $('reglage-mode-mj');
     $('reglages-partie').hidden = false;
     T.value = g.taille; D.value = g.pour === d.camp ? g.difficulte : 'normale';
+    M.value = g.mode_mj || 'classique';
     T.disabled = !g.modifiable; D.disabled = !g.modifiable || !g.difficulte_reglable || g.difficulte_des_autres;
-    const base = d.budget_de_base != null ? ` Sans réglage, votre camp a ${d.budget_de_base} points.` : '';
-    T.title = (g.raison || 'Petite : 30 % de points en moins pour les deux camps. Grande : 30 % en plus.') + base;
-    D.title = g.raison || (g.difficulte_des_autres ? 'L’autre camp a réglé la difficulté.' : !g.difficulte_reglable ? 'La difficulté ne se règle que contre un camp tenu par l’IA.' : 'Facile : le camp d’en face a 30 % de points en moins. Difficile : 30 % en plus. Vos points ne changent pas.');
+    M.disabled = !g.mode_modifiable;
+    const base = d.budget_de_base != null ? ` Avec taille et difficulté normales, votre camp a ${String(d.budget_de_base).replace('.', ',')} points disponibles${d.points_mobilises?.total > 0 ? ` après déduction des ${String(d.points_mobilises.total).replace('.', ',')} points déjà mobilisés` : ''}.` : '';
+    T.title = (g.raison || 'Petite : 30 % de points en moins pour les deux camps. Grande : 30 % en plus. Tous les budgets reçoivent aussi +10 %.') + base;
+    D.title = g.raison || (g.difficulte_des_autres ? 'L’autre camp a réglé la difficulté.' : !g.difficulte_reglable ? 'La difficulté ne se règle que contre un camp tenu par l’IA.' : 'Facile : le camp d’en face a 30 % de points en moins. Difficile : 30 % en plus. Tous les budgets reçoivent aussi +10 %.');
     const regler = async (corps) => {
       T.disabled = D.disabled = true;
       try { await lire(`/api/selection/reglages?joueur=${encodeURIComponent(siege)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) }); location.reload(); }
@@ -155,6 +186,7 @@ async function demarrer() {
     };
     T.addEventListener('change', () => regler({ taille: T.value }));
     D.addEventListener('change', () => regler({ difficulte: D.value }));
+    M.addEventListener('change', () => regler({ mode_mj: M.value }));
   }
   // ------------------------------------------------------------------ la carte
   const carte = new Carte($('carte'), { fond, bati, bornes: B, genre: 'ville', zoomMax: 8 });

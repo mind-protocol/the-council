@@ -1,0 +1,1098 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Piquiers, qui commande « La garde de la Gadoue » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ouvrages amis de sa bataille constatés dans les secteurs encore occupés (les ouvrages quittés restent datés), et les ordres reçus de leur souverain. Sur chacun de ses navires, passagers liste seulement les unités amies physiquement embarquées (identifiant, nom, type, effectif, bataille de rattachement et dernier quai de débarquement déjà inscrit dans leur marche, avec son tour de réception et son ancienneté). Les ordres frais ou futurs ne sont pas repris ici. Rien d'autre du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 33,
+  "bataille": {
+    "id": "otto-la-garde-de-la-gadoue",
+    "nom": "La garde de la Gadoue",
+    "chef": "le capitaine des Piquiers",
+    "avec": "gadoue-piques",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "gadoue-piques",
+      "nom": "Piquiers (1)",
+      "type": "piquiers",
+      "joueur": "otto",
+      "effectif": 302,
+      "notes": "Mêlée 5 contre la cavalerie. +1 pour tenir une rue ou une porte.",
+      "effectif_depart": 400,
+      "secteur": "marche-poissons",
+      "lieu": "Le marché aux poissons — 80 m au nord-est de : Le marché aux poissons",
+      "posture": "au repos",
+      "a_bord_de": null,
+      "moral": 7,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "morts": 66,
+      "combat_arbitre_au_tour": 23,
+      "point_pose": {
+        "x": 3456,
+        "y": 950,
+        "secteur": "marche-poissons"
+      },
+      "engage": "melee",
+      "combat_au_tour": 33,
+      "x": 3495,
+      "y": 972,
+      "revenus": 24,
+      "effort_combat": {
+        "quarts": 3,
+        "heures": 0
+      }
+    },
+    {
+      "id": "gadoue-archers",
+      "nom": "Archers",
+      "type": "archers",
+      "joueur": "otto",
+      "effectif": 286,
+      "effectif_depart": 300,
+      "secteur": "marche-poissons",
+      "lieu": "Le marché aux poissons — 80 m au nord-ouest de : Le marché aux poissons",
+      "posture": "en reconnaissance",
+      "a_bord_de": null,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 11,
+      "a_tire_minute_absolue": 4628,
+      "combat_au_tour": 33,
+      "morts": 11,
+      "a_tire_au_tour": 23,
+      "a_tire_heures": 1,
+      "x": 3418,
+      "y": 973,
+      "point_pose": {
+        "x": 3440,
+        "y": 910,
+        "secteur": "marche-poissons"
+      },
+      "revenus": 3,
+      "effort_combat": {
+        "quarts": 3,
+        "heures": 0
+      }
+    },
+    {
+      "id": "gadoue-scorpions",
+      "nom": "Batterie de scorpions (2)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 2,
+      "x": 3496,
+      "y": 1017,
+      "secteur": "marche-poissons",
+      "lieu": "Le marché aux poissons — 100 m au nord de : Le marché aux poissons",
+      "posture": "retient son tir",
+      "a_bord_de": null,
+      "effectif": 8,
+      "effectif_depart": 8,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12,
+      "a_tire_minute_absolue": 4440
+    },
+    {
+      "id": "gadoue-macons",
+      "nom": "Maçons et charpentiers (2)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 135,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "x": 3494,
+      "y": 927,
+      "secteur": "marche-poissons",
+      "lieu": "Le marché aux poissons — 50 m au nord-est de : Le marché aux poissons",
+      "posture": "au repos",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "occupe_au_tour": 26,
+      "point_pose": {
+        "x": 3495,
+        "y": 972,
+        "secteur": "marche-poissons"
+      },
+      "morts": 12,
+      "combat_arbitre_au_tour": 20,
+      "engage": "melee",
+      "combat_au_tour": 33,
+      "revenus": 4,
+      "remise_au_tour": 30,
+      "effort_combat": {
+        "quarts": 3,
+        "heures": 0
+      }
+    },
+    {
+      "id": "gadoue-train",
+      "nom": "Train de bagages (2)",
+      "type": "train",
+      "joueur": "otto",
+      "effectif": 57,
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "x": 3544,
+      "y": 1048,
+      "secteur": "marche-poissons",
+      "lieu": "Le marché aux poissons",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "rations": 6000,
+      "combat_au_tour": 33,
+      "morts": 3,
+      "effort_combat": {
+        "quarts": 3,
+        "heures": 0
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté — La porte de la Gadoue — en vol",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3392,
+      "y": 702,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté — Le port et ses hangars — en vol",
+      "source": "vu par : Piquiers (1)",
+      "age": "4 heures",
+      "age_heures": 4,
+      "vu_au_tour": 31,
+      "certitude": "douteux",
+      "x": 4050,
+      "y": 430,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-n2-escadre-1",
+      "pion": "n2-escadre-1",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 10 nefs — La Néra en amont — à quai",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3405,
+      "y": 275,
+      "secteur": "nera-amont"
+    },
+    {
+      "id": "obs-n2-cogues-1",
+      "pion": "n2-cogues-1",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport — 4 nefs — Le port et ses hangars",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3674,
+      "y": 120,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-n2-cogues-2",
+      "pion": "n2-cogues-2",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport — 4 nefs — L'embouchure de la Néra",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 5106,
+      "y": -93,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-n2-galeres-1",
+      "pion": "n2-galeres-1",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre — 4 nefs — L'embouchure de la Néra",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 4300,
+      "y": 190,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-n2-marins-armes-1",
+      "pion": "n2-marins-armes-1",
+      "pion_type": "marins-armes",
+      "genre": "troupe",
+      "titre": "Marins armés",
+      "estimation": "Marins armés : perdu de vue",
+      "source": "au contact : Piquiers (1)",
+      "age": "22 heures",
+      "age_heures": 22,
+      "vu_au_tour": 22,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-1",
+      "pion": "n2-hommes-d-armes-1",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (1)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Piquiers (1)",
+      "age": "22 heures",
+      "age_heures": 22,
+      "vu_au_tour": 22,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-archers-1",
+      "pion": "n2-archers-1",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers (1)",
+      "estimation": "Archers : perdu de vue",
+      "source": "au contact : Piquiers (1)",
+      "age": "22 heures",
+      "age_heures": 22,
+      "vu_au_tour": 22,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-2",
+      "pion": "n2-hommes-d-armes-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (2)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Piquiers (1)",
+      "age": "22 heures",
+      "age_heures": 22,
+      "vu_au_tour": 22,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-3",
+      "pion": "n2-hommes-d-armes-3",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (3)",
+      "estimation": "Hommes d'armes : perdu de vue",
+      "source": "au contact : Piquiers (1)",
+      "age": "22 heures",
+      "age_heures": 22,
+      "vu_au_tour": 22,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-sapeurs-1",
+      "pion": "n2-sapeurs-1",
+      "pion_type": "sapeurs",
+      "genre": "troupe",
+      "titre": "Sapeurs (1)",
+      "estimation": "Sapeurs : perdu de vue",
+      "source": "au contact : Piquiers (1)",
+      "age": "22 heures",
+      "age_heures": 22,
+      "vu_au_tour": 22,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-train-1",
+      "pion": "n2-train-1",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages",
+      "estimation": "Train de bagages : perdu de vue",
+      "source": "vu par : Piquiers (1)",
+      "age": "1 jour",
+      "age_heures": 32,
+      "vu_au_tour": 17,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-4",
+      "pion": "n2-hommes-d-armes-4",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes (4)",
+      "estimation": "Hommes d'armes — peut-être 350 hommes — La porte de la Gadoue — en marche",
+      "source": "vu par : Piquiers (1)",
+      "age": "2 heures",
+      "age_heures": 2,
+      "vu_au_tour": 32,
+      "certitude": "probable",
+      "x": 3330,
+      "y": 730,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "id": "obs-n2-garde-de-maison-1",
+      "pion": "n2-garde-de-maison-1",
+      "pion_type": "garde-de-maison",
+      "genre": "troupe",
+      "titre": "Garde de maison",
+      "estimation": "Garde de maison — peut-être 200 hommes — La porte de la Gadoue — en marche",
+      "source": "vu par : Piquiers (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3424,
+      "y": 679,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "id": "obs-n2-escadre-2",
+      "pion": "n2-escadre-2",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre : n'est plus là où on l'avait vu (Le port et ses hangars) — parti on ne sait où",
+      "source": "lieu revu vide par Piquiers (1) au tour 26",
+      "age": "16 heures",
+      "age_heures": 16,
+      "vu_au_tour": 25,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 26
+    }
+  ],
+  "ouvrages_amis": {
+    "marche-poissons:porte-gadoue": {
+      "id": "marche-poissons:porte-gadoue",
+      "secteur": "marche-poissons",
+      "par": "gadoue-macons",
+      "etat": "finie",
+      "tour_construction": 23,
+      "heures": 1,
+      "heures_dues": 1,
+      "vu_au_tour": 33,
+      "occupants": [
+        "gadoue-piques",
+        "gadoue-archers",
+        "gadoue-scorpions",
+        "gadoue-macons",
+        "gadoue-train"
+      ]
+    },
+    "marche-poissons:rue": {
+      "id": "marche-poissons:rue",
+      "secteur": "marche-poissons",
+      "par": "gadoue-macons",
+      "etat": "finie",
+      "tour_construction": 26,
+      "heures": 1,
+      "heures_dues": 1,
+      "vu_au_tour": 33,
+      "occupants": [
+        "gadoue-piques",
+        "gadoue-archers",
+        "gadoue-scorpions",
+        "gadoue-macons",
+        "gadoue-train"
+      ]
+    }
+  },
+  "portes": [
+    {
+      "porte": "La porte de la Gadoue",
+      "quartier": "La porte de la Gadoue",
+      "etat": "enfoncée",
+      "on_passe": true,
+      "dit": "elle est enfoncée : on passe",
+      "vu_au_tour": 22,
+      "source": "vu par : Piquiers (1)",
+      "age": "22 heures"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 28,
+      "parti_au_tour": 28,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Les deux derniers relevés montrent les piquiers en récupération près du train : 294 hommes et fatigue un maintenant, contre 282 et fatigue trois auparavant. Ne prolongez pas leur marche de repli sur la seule mention ancienne de mêlée. Vérifiez le contact présent, laissez-les finir leur repos, et reprenez l'obstruction du marché dès que les travailleurs ne sont réellement pas attaqués. La relève des archers garde le débouché. À la première lumière, observez les accès depuis votre ligne sans retourner à la Gadoue ; je veux une défense construite et des renseignements frais, pas une poursuite. — LIMITE : Pas de travail sous attaque effective, pas de sortie vers la porte perdue. Préservez train et batterie ; six traits restent réservés au ciel. N'employez pas les archers frais à une charge contre des hommes d'armes. — DEVANT L'IMPRÉVU : Si un ennemi touche actuellement les travailleurs ou les piquiers, interrompez les travaux et nommez la menace observée ; protégez leur couvert au lieu d'imposer un déplacement répétitif. Si le contact est absent, faites travailler les maçons et reposer les piques sans attendre qu'un ancien compte rendu change. En cas de débordement, dernier couvert intérieur vérifié puis demande d'accueil au château, sans présumer une porte ouverte. — COMPTE RENDU ATTENDU : Obstruction réellement commencée puis achevée ou obstacle actuel précis ; dernier contact observé et heure, fatigue après repos, accès reconnus à la lumière. Distinguez une ancienne mention de mêlée d'une attaque encore présente.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "gadoue-piques",
+          "nom": "Piquiers (1)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3495,
+            "y": 972,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "marche-poissons",
+              "nom": "Le marché aux poissons"
+            },
+            "repere": {
+              "nom": "Le marché aux poissons",
+              "distance_m": 82,
+              "distance_texte": "80 m",
+              "direction": "au nord-est"
+            },
+            "texte": "Le marché aux poissons — 80 m au nord-est de : Le marché aux poissons"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Les deux derniers relevés montrent les piquiers en récupération près du train : 294 hommes et fatigue un maintenant, contre 282 et fatigue trois auparavant. Ne prolongez pas leur marche de repli sur la seule mention ancienne de mêlée. Vérifiez le contact présent, laissez-les finir leur repos, et reprenez l'obstruction du marché dès que les travailleurs ne sont réellement pas attaqués. La relève des archers garde le débouché. À la première lumière, observez les accès depuis votre ligne sans retourner à la Gadoue ; je veux une défense construite et des renseignements frais, pas une poursuite.",
+        "condition": "Si un ennemi touche actuellement les travailleurs ou les piquiers, interrompez les travaux et nommez la menace observée ; protégez leur couvert au lieu d'imposer un déplacement répétitif. Si le contact est absent, faites travailler les maçons et reposer les piques sans attendre qu'un ancien compte rendu change. En cas de débordement, dernier couvert intérieur vérifié puis demande d'accueil au château, sans présumer une porte ouverte.",
+        "suite": null,
+        "arret": "Pas de travail sous attaque effective, pas de sortie vers la porte perdue. Préservez train et batterie ; six traits restent réservés au ciel. N'employez pas les archers frais à une charge contre des hommes d'armes.",
+        "roles": "",
+        "message": {
+          "mission": "Les deux derniers relevés montrent les piquiers en récupération près du train : 294 hommes et fatigue un maintenant, contre 282 et fatigue trois auparavant. Ne prolongez pas leur marche de repli sur la seule mention ancienne de mêlée. Vérifiez le contact présent, laissez-les finir leur repos, et reprenez l'obstruction du marché dès que les travailleurs ne sont réellement pas attaqués. La relève des archers garde le débouché. À la première lumière, observez les accès depuis votre ligne sans retourner à la Gadoue ; je veux une défense construite et des renseignements frais, pas une poursuite.",
+          "limite": "Pas de travail sous attaque effective, pas de sortie vers la porte perdue. Préservez train et batterie ; six traits restent réservés au ciel. N'employez pas les archers frais à une charge contre des hommes d'armes.",
+          "imprevu": "Si un ennemi touche actuellement les travailleurs ou les piquiers, interrompez les travaux et nommez la menace observée ; protégez leur couvert au lieu d'imposer un déplacement répétitif. Si le contact est absent, faites travailler les maçons et reposer les piques sans attendre qu'un ancien compte rendu change. En cas de débordement, dernier couvert intérieur vérifié puis demande d'accueil au château, sans présumer une porte ouverte.",
+          "compte_rendu": "Obstruction réellement commencée puis achevée ou obstacle actuel précis ; dernier contact observé et heure, fatigue après repos, accès reconnus à la lumière. Distinguez une ancienne mention de mêlée d'une attaque encore présente."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-gadoue",
+          "nom": "La garde de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "gadoue-piques",
+              "nom": "Piquiers (1)"
+            },
+            {
+              "id": "gadoue-archers",
+              "nom": "Archers"
+            },
+            {
+              "id": "gadoue-scorpions",
+              "nom": "Batterie de scorpions (2)"
+            },
+            {
+              "id": "gadoue-macons",
+              "nom": "Maçons et charpentiers (2)"
+            },
+            {
+              "id": "gadoue-train",
+              "nom": "Train de bagages (2)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Le Donjon et sa réserve",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 27,
+          "ou": "Le Donjon Rouge",
+          "hommes": 1120,
+          "mission": "La relève de la Herse est acquise. Nouvelle priorité locale : vérifier depuis la Courtine sud et la Poterne de l'ouest le débouché du marché et les accès de retour. Les piquiers y perdent encore des hommes malgré leur d…",
+          "mission_au_tour": 26
+        },
+        {
+          "bataille": "La garde des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 26,
+          "ou": "La porte des Dragons",
+          "hommes": 680,
+          "mission": "Votre rapport de groupes noirs revenus en marche change la situation. Préparez maintenant une défense en profondeur entre le côté intérieur de la brèche et le barrage du Dragon-Tombé : conservez le passage tant que vous…",
+          "mission_au_tour": 27
+        },
+        {
+          "bataille": "La garde de la Vieille Porte",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 25,
+          "ou": "La Vieille Porte",
+          "hommes": 420,
+          "mission": "Votre dernier rapport suspend les septons pour ne pas répéter une proclamation. Maintenez porte et pans gardés, mais reprenez leur ministère propre depuis l'abri des Tavernes-Basses : attiser contre les Noirs hors comba…",
+          "mission_au_tour": 7
+        },
+        {
+          "bataille": "La garde de Fer",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 26,
+          "ou": "La porte de Fer",
+          "hommes": 200,
+          "mission": "Tenir Fer et ses courtines voisines, porte fermée. Placer la batterie sur une tour du rempart identifiée sur place, couverte par la garde, pour défendre ciel et approches. Conserver un poste au battant et une réserve lo…",
+          "mission_au_tour": 1
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 32,
+      "parti_au_tour": 32,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Les six prochaines heures doivent rendre votre défense durable. Le relevé aérien T31 place désormais la colonne de la Gadoue à 363 m de votre batterie : ne prolongez pas les salves sur son ancien emplacement à 332 m. Dès réception, gardez le marché derrière ses ouvrages et consacrez une heure complète de calme au ravitaillement des scorpions auprès du train si les conditions réelles le permettent. Ensuite veille du ciel et observation des approches, repos alterné et entretien des obstacles jusqu'à la fin des six heures. — LIMITE : Pas d'avance de batterie pour gagner treize mètres ni de reconquête de la porte. Préservez au moins six traits pour le ciel ; pas de salves terrestres répétitives sans approche hostile actuelle. Train et passage restent protégés. — DEVANT L'IMPRÉVU : Si une attaque interrompt le repos, défendez depuis les couverts et reportez le ravitaillement à la première heure réellement calme, même après la deuxième heure. Si une colonne ennemie approche effectivement, tirez seulement sur cible identifiée puis constatez l'effet. Si le marché est débordé, dernier couvert intérieur accessible et demande d'accueil, sans présumer la poterne ouverte ; ne sacrifiez pas les hommes pour le train s'il devient impossible à dégager. — COMPTE RENDU ATTENDU : Après la première heure calme : traits réellement rechargés et garde des ouvrages. Puis à mi-journée de cette mission et au premier contact : menace datée, fatigue, train et chemin intérieur constaté.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "gadoue-piques",
+          "nom": "Piquiers (1)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3495,
+            "y": 972,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "marche-poissons",
+              "nom": "Le marché aux poissons"
+            },
+            "repere": {
+              "nom": "Le marché aux poissons",
+              "distance_m": 82,
+              "distance_texte": "80 m",
+              "direction": "au nord-est"
+            },
+            "texte": "Le marché aux poissons — 80 m au nord-est de : Le marché aux poissons"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Les six prochaines heures doivent rendre votre défense durable. Le relevé aérien T31 place désormais la colonne de la Gadoue à 363 m de votre batterie : ne prolongez pas les salves sur son ancien emplacement à 332 m. Dès réception, gardez le marché derrière ses ouvrages et consacrez une heure complète de calme au ravitaillement des scorpions auprès du train si les conditions réelles le permettent. Ensuite veille du ciel et observation des approches, repos alterné et entretien des obstacles jusqu'à la fin des six heures.",
+        "condition": "Si une attaque interrompt le repos, défendez depuis les couverts et reportez le ravitaillement à la première heure réellement calme, même après la deuxième heure. Si une colonne ennemie approche effectivement, tirez seulement sur cible identifiée puis constatez l'effet. Si le marché est débordé, dernier couvert intérieur accessible et demande d'accueil, sans présumer la poterne ouverte ; ne sacrifiez pas les hommes pour le train s'il devient impossible à dégager.",
+        "suite": null,
+        "arret": "Pas d'avance de batterie pour gagner treize mètres ni de reconquête de la porte. Préservez au moins six traits pour le ciel ; pas de salves terrestres répétitives sans approche hostile actuelle. Train et passage restent protégés.",
+        "roles": "",
+        "message": {
+          "mission": "Les six prochaines heures doivent rendre votre défense durable. Le relevé aérien T31 place désormais la colonne de la Gadoue à 363 m de votre batterie : ne prolongez pas les salves sur son ancien emplacement à 332 m. Dès réception, gardez le marché derrière ses ouvrages et consacrez une heure complète de calme au ravitaillement des scorpions auprès du train si les conditions réelles le permettent. Ensuite veille du ciel et observation des approches, repos alterné et entretien des obstacles jusqu'à la fin des six heures.",
+          "limite": "Pas d'avance de batterie pour gagner treize mètres ni de reconquête de la porte. Préservez au moins six traits pour le ciel ; pas de salves terrestres répétitives sans approche hostile actuelle. Train et passage restent protégés.",
+          "imprevu": "Si une attaque interrompt le repos, défendez depuis les couverts et reportez le ravitaillement à la première heure réellement calme, même après la deuxième heure. Si une colonne ennemie approche effectivement, tirez seulement sur cible identifiée puis constatez l'effet. Si le marché est débordé, dernier couvert intérieur accessible et demande d'accueil, sans présumer la poterne ouverte ; ne sacrifiez pas les hommes pour le train s'il devient impossible à dégager.",
+          "compte_rendu": "Après la première heure calme : traits réellement rechargés et garde des ouvrages. Puis à mi-journée de cette mission et au premier contact : menace datée, fatigue, train et chemin intérieur constaté."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-gadoue",
+          "nom": "La garde de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "gadoue-piques",
+              "nom": "Piquiers (1)"
+            },
+            {
+              "id": "gadoue-archers",
+              "nom": "Archers"
+            },
+            {
+              "id": "gadoue-scorpions",
+              "nom": "Batterie de scorpions (2)"
+            },
+            {
+              "id": "gadoue-macons",
+              "nom": "Maçons et charpentiers (2)"
+            },
+            {
+              "id": "gadoue-train",
+              "nom": "Train de bagages (2)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Le Donjon et sa réserve",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 31,
+          "ou": "Le Donjon Rouge",
+          "hommes": 1120,
+          "mission": "Profitez des six heures sans assaut actuellement constaté pour vérifier notre accès oriental, et non seulement l'observer de loin. Durant la première heure, faites inspecter la Voûte de la barbacane depuis la Herse, par…",
+          "mission_au_tour": 32
+        },
+        {
+          "bataille": "La garde des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 30,
+          "ou": "La porte des Dragons",
+          "hommes": 680,
+          "mission": "Un dragon noir a frappé du côté de votre porte pendant la dernière heure ; le détail ne m'est pas encore parvenu. La priorité devient la survie du verrou après cette passe : constatez les dégâts et faites vérifier maint…",
+          "mission_au_tour": 30
+        },
+        {
+          "bataille": "La garde de la Vieille Porte",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 29,
+          "ou": "La Vieille Porte",
+          "hommes": 420,
+          "mission": "La colère de la Vieille Porte est désormais à six contre les Noirs et la foule est soulevée ; votre ancienne indication de deux est périmée. Les septons n'ont pas réussi à se faire entendre cette dernière heure. Cessez …",
+          "mission_au_tour": 30
+        },
+        {
+          "bataille": "La garde de Fer",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 30,
+          "ou": "La porte de Fer",
+          "hommes": 200
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 33,
+      "parti_au_tour": 33,
+      "par": "cavalier",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La recharge est confirmée et Syrax a été blessée lors de sa pose vers la Gadoue. Remplacez maintenant le repos de la batterie par l'interdiction du dragon menaçant le marché : Syrax, dernière observation à 332 m de vos engins, est la cible prioritaire tant qu'elle est réellement visible et dans votre tir. Vhagar reçoit mission de la chasser au-dessus de la Gadoue et du marché ; ne présumez pas son arrivée. Gardez les ouvrages, le train et la réserve à couvert, sans sortie pour poursuivre le dragon. — LIMITE : Aucun tir à travers Vhagar ou une mêlée de dragons. Pas d'avance des engins, ni dépense sur les hommes d'armes tant que le dragon menace. Conservez six traits pour la défense si l'ennemi rompt et disparaît. — DEVANT L'IMPRÉVU : Si Syrax quitte votre champ de tir, cessez de la viser ; une autre bête noire menaçant la même approche devient prioritaire si elle est clairement identifiée. Si Vhagar s'interpose, retenez la salve jusqu'à séparation nette. Si une colonne terrestre atteint vos ouvrages, défendez-les avec vos troupes et gardez la batterie protégée ; pas de poursuite hors du marché. — COMPTE RENDU ATTENDU : Position et état visibles du dragon, tirs effectués, traits restants et intervention éventuelle de Vhagar. Alerte immédiate si le marché est attaqué.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "gadoue-piques",
+          "nom": "Piquiers (1)",
+          "type": "piquiers",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3495,
+            "y": 972,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "marche-poissons",
+              "nom": "Le marché aux poissons"
+            },
+            "repere": {
+              "nom": "Le marché aux poissons",
+              "distance_m": 82,
+              "distance_texte": "80 m",
+              "direction": "au nord-est"
+            },
+            "texte": "Le marché aux poissons — 80 m au nord-est de : Le marché aux poissons"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La recharge est confirmée et Syrax a été blessée lors de sa pose vers la Gadoue. Remplacez maintenant le repos de la batterie par l'interdiction du dragon menaçant le marché : Syrax, dernière observation à 332 m de vos engins, est la cible prioritaire tant qu'elle est réellement visible et dans votre tir. Vhagar reçoit mission de la chasser au-dessus de la Gadoue et du marché ; ne présumez pas son arrivée. Gardez les ouvrages, le train et la réserve à couvert, sans sortie pour poursuivre le dragon.",
+        "condition": "Si Syrax quitte votre champ de tir, cessez de la viser ; une autre bête noire menaçant la même approche devient prioritaire si elle est clairement identifiée. Si Vhagar s'interpose, retenez la salve jusqu'à séparation nette. Si une colonne terrestre atteint vos ouvrages, défendez-les avec vos troupes et gardez la batterie protégée ; pas de poursuite hors du marché.",
+        "suite": null,
+        "arret": "Aucun tir à travers Vhagar ou une mêlée de dragons. Pas d'avance des engins, ni dépense sur les hommes d'armes tant que le dragon menace. Conservez six traits pour la défense si l'ennemi rompt et disparaît.",
+        "roles": "",
+        "message": {
+          "mission": "La recharge est confirmée et Syrax a été blessée lors de sa pose vers la Gadoue. Remplacez maintenant le repos de la batterie par l'interdiction du dragon menaçant le marché : Syrax, dernière observation à 332 m de vos engins, est la cible prioritaire tant qu'elle est réellement visible et dans votre tir. Vhagar reçoit mission de la chasser au-dessus de la Gadoue et du marché ; ne présumez pas son arrivée. Gardez les ouvrages, le train et la réserve à couvert, sans sortie pour poursuivre le dragon.",
+          "limite": "Aucun tir à travers Vhagar ou une mêlée de dragons. Pas d'avance des engins, ni dépense sur les hommes d'armes tant que le dragon menace. Conservez six traits pour la défense si l'ennemi rompt et disparaît.",
+          "imprevu": "Si Syrax quitte votre champ de tir, cessez de la viser ; une autre bête noire menaçant la même approche devient prioritaire si elle est clairement identifiée. Si Vhagar s'interpose, retenez la salve jusqu'à séparation nette. Si une colonne terrestre atteint vos ouvrages, défendez-les avec vos troupes et gardez la batterie protégée ; pas de poursuite hors du marché.",
+          "compte_rendu": "Position et état visibles du dragon, tirs effectués, traits restants et intervention éventuelle de Vhagar. Alerte immédiate si le marché est attaqué."
+        },
+        "bataille": {
+          "id": "otto-la-garde-de-la-gadoue",
+          "nom": "La garde de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "membres": [
+            {
+              "id": "gadoue-piques",
+              "nom": "Piquiers (1)"
+            },
+            {
+              "id": "gadoue-archers",
+              "nom": "Archers"
+            },
+            {
+              "id": "gadoue-scorpions",
+              "nom": "Batterie de scorpions (2)"
+            },
+            {
+              "id": "gadoue-macons",
+              "nom": "Maçons et charpentiers (2)"
+            },
+            {
+              "id": "gadoue-train",
+              "nom": "Train de bagages (2)"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "Le Donjon et sa réserve",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 32,
+          "ou": "Le Donjon Rouge",
+          "hommes": 1120,
+          "mission": "Profitez des six heures sans assaut actuellement constaté pour vérifier notre accès oriental, et non seulement l'observer de loin. Durant la première heure, faites inspecter la Voûte de la barbacane depuis la Herse, par…",
+          "mission_au_tour": 32
+        },
+        {
+          "bataille": "La garde des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 31,
+          "ou": "La porte des Dragons",
+          "hommes": 680,
+          "mission": "Un dragon noir a frappé du côté de votre porte pendant la dernière heure ; le détail ne m'est pas encore parvenu. La priorité devient la survie du verrou après cette passe : constatez les dégâts et faites vérifier maint…",
+          "mission_au_tour": 30
+        },
+        {
+          "bataille": "La garde de la Vieille Porte",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 31,
+          "ou": "La Vieille Porte",
+          "hommes": 420,
+          "mission": "La colère de la Vieille Porte est désormais à six contre les Noirs et la foule est soulevée ; votre ancienne indication de deux est périmée. Les septons n'ont pas réussi à se faire entendre cette dernière heure. Cessez …",
+          "mission_au_tour": 30
+        },
+        {
+          "bataille": "La garde de Fer",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 31,
+          "ou": "La porte de Fer",
+          "hommes": 200
+        }
+      ]
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "il part avec ce que tu écris",
+    "part": true,
+    "de_vive_voix": false,
+    "cavalier_du_souverain": [
+      {
+        "ordre": "MESSAGE AU COMMANDANT — MISSION : La recharge est confirmée et Syrax a été blessée lors de sa pose vers la Gadoue. Remplacez maintenant le repos de la batterie par l'interdiction du dragon menaçant le marché : Syrax, dernière observation à 332 m de vos engins, est la cible prioritaire tant qu'elle est réellement visible et dans votre tir. Vhagar reçoit mission de la chasser au-dessus de la Gadoue et du marché ; ne présumez pas son arrivée. Gardez les ouvrages, le train et la réserve à couvert, sans sortie pour poursuivre le dragon. — LIMITE : Aucun tir à travers Vhagar ou une mêlée de dragons. Pas d'avance des engins, ni dépense sur les hommes d'armes tant que le dragon menace. Conservez six traits pour la défense si l'ennemi rompt et disparaît. — DEVANT L'IMPRÉVU : Si Syrax quitte votre champ de tir, cessez de la viser ; une autre bête noire menaçant la même approche devient prioritaire si elle est clairement identifiée. Si Vhagar s'interpose, retenez la salve jusqu'à séparation nette. Si une colonne terrestre atteint vos ouvrages, défendez-les avec vos troupes et gardez la batterie protégée ; pas de poursuite hors du marché. — COMPTE RENDU ATTENDU : Position et état visibles du dragon, tirs effectués, traits restants et intervention éventuelle de Vhagar. Alerte immédiate si le marché est attaqué.",
+        "parti_au_tour": 33
+      }
+    ],
+    "dernier_rapport_parti_au_tour": 33
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas. Un lieu qui porte `etat` (enfoncé, muré, en brèche, battu) a été vu ainsi au tour `etat_vu_au_tour` par une de tes troupes postée là ou à 150 m.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  }
+}

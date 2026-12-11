@@ -1,0 +1,419 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 27,
+  "phase": "assaut",
+  "moment": "Troisième jour, la nuit — neuvième heure de la nuit — une heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-11T18:39:56.426Z",
+  "avertissements": [
+    "Sans effet — Caraxès : « Intimider sans brûler » ATTEND un moment (« Pendant cette heure. »). L'horloge ne joue pas seule la passe d'un dragon qui attend : elle n'aura lieu que si l'arbitre juge le moment venu, et son effet (têtes baissées au rempart, colère du quartier) peut ne jamais exister. Si tu la veux à coup sûr ce tour, écris « quand » : « immédiatement » et vide « condition »."
+  ],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 4247,
+          "y": 449,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'aval",
+            "distance_m": 131,
+            "distance_texte": "150 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le port et ses hangars — 150 m au sud-est de : Le quai d'aval"
+        }
+      },
+      "verbe": {
+        "id": "intimider",
+        "libelle": "Intimider sans brûler",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 2790,
+        "duree_h": 0.03,
+        "distance_texte": "2,8 km",
+        "duree_texte": "2 min",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 4247,
+          "y": 449,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'aval",
+            "distance_m": 131,
+            "distance_texte": "150 m",
+            "direction": "au sud-est"
+          },
+          "texte": "Le port et ses hangars — 150 m au sud-est de : Le quai d'aval"
+        },
+        "arrivee": {
+          "x": 3144,
+          "y": 3012,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [4247, 449], [3144, 3012]
+        ]
+      },
+      "formation": null,
+      "quand": "Pendant cette heure.",
+      "but": "Intimider sans brûler les arbalétriers du rempart afin de gêner leurs tirs et de soutenir l’assaut de Nord.",
+      "condition": "Rester haut, sans se poser ni piquer à portée des engins pour renforcer l’effet. Aucun feu. Si les défenseurs ne sont plus visibles ou si nos hommes tiennent déjà le rempart, ne pas chercher une autre cible. Rompre si une batterie ouvre le tir ou si un dragon ennemi approche ; aucune poursuite.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": {
+        "mode": "voix",
+        "porteur": "",
+        "depart": null,
+        "distance_m": null,
+        "duree_h": null,
+        "distance_texte": "",
+        "duree_texte": "",
+        "dans_le_tour": null,
+        "texte": "sous la main du chef : effet immédiat",
+        "points": []
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n2-hommes-d-armes-2",
+        "nom": "Hommes d'armes (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3420,
+          "y": 692,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La place des Entrepôts",
+            "id": "place-entrepots",
+            "distance_m": 82,
+            "distance_texte": "80 m",
+            "direction": "à l'est"
+          },
+          "texte": "La porte de la Gadoue — 80 m à l'est de : La place des Entrepôts"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3384,
+        "y": 612,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Ser Darklyn, la reine veut que vous meniez la reprise de l’assaut avec les hommes encore frais de votre bataille, en laissant récupérer les plus éprouvés. Dès votre prochaine décision, coordonnez cet effort avec Luthor, auquel elle confie l’avant de l’assaut. Achevez la maîtrise de l’entrée et de ses accès ; si cet objectif est déjà acquis, consolidez-le plutôt que renouveler un combat inutile.",
+      "condition": "Si Luthor n’a pas encore reçu sa lettre, établissez directement avec lui le rôle de sa bataille avant de l’engager à l’avant. Si sa jonction reste impossible, poursuivez ce qui est réalisable avec vos moyens présents. Si aucun ennemi ne dispute plus l’entrée, gardez-la et rapportez que l’objectif est atteint.",
+      "suite": null,
+      "arret": "Gardez la conduite de l’effort commun. Ne comptez pas l’Infiltration avant son arrivée effective ; aucune poursuite intérieure isolée, aucun feu ni pillage. Cette lettre n’ordonne pas un assaut du château.",
+      "roles": "",
+      "message": {
+        "mission": "Ser Darklyn, la reine veut que vous meniez la reprise de l’assaut avec les hommes encore frais de votre bataille, en laissant récupérer les plus éprouvés. Dès votre prochaine décision, coordonnez cet effort avec Luthor, auquel elle confie l’avant de l’assaut. Achevez la maîtrise de l’entrée et de ses accès ; si cet objectif est déjà acquis, consolidez-le plutôt que renouveler un combat inutile.",
+        "limite": "Gardez la conduite de l’effort commun. Ne comptez pas l’Infiltration avant son arrivée effective ; aucune poursuite intérieure isolée, aucun feu ni pillage. Cette lettre n’ordonne pas un assaut du château.",
+        "imprevu": "Si Luthor n’a pas encore reçu sa lettre, établissez directement avec lui le rôle de sa bataille avant de l’engager à l’avant. Si sa jonction reste impossible, poursuivez ce qui est réalisable avec vos moyens présents. Si aucun ennemi ne dispute plus l’entrée, gardez-la et rapportez que l’objectif est atteint.",
+        "compte_rendu": "À votre prochaine décision, indiquez l’objectif restant à enlever et le contact établi avec Luthor. Rapportez dès la maîtrise des accès ou dès un blocage ; sinon, faites partir un état daté après deux heures, précisant les forces disponibles et les besoins de relève."
+      },
+      "bataille": {
+        "id": "rhaenyra-barbacane",
+        "nom": "Barbacane",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "n2-marins-armes-1",
+            "nom": "Marins armés"
+          },
+          {
+            "id": "n2-hommes-d-armes-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "n2-archers-1",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "n2-hommes-d-armes-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "n2-hommes-d-armes-3",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "n2-sapeurs-1",
+            "nom": "Sapeurs (1)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "n2-train-1",
+            "nom": "Train de bagages (1)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n2-coupe-jarrets-1",
+        "nom": "Coupe-jarrets",
+        "type": "coupe-jarrets",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3339,
+          "y": 684,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "porte-gadoue",
+            "nom": "La porte de la Gadoue"
+          },
+          "repere": {
+            "nom": "La place des Entrepôts",
+            "id": "place-entrepots",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte de la Gadoue — La place des Entrepôts"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3384,
+        "y": 612,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Luthor, la reine confie à votre bataille fraîche l’avant de l’assaut, en coordination avec Darklyn qui conduit l’effort commun. Dès votre prochaine décision, achevez votre rassemblement et votre jonction, puis prenez ce rôle pour enlever les résistances qui disputent encore l’entrée et ses accès. Votre engagement doit soulager la bataille éprouvée, non ouvrir un combat séparé.",
+      "condition": "Si votre bataille n’est pas encore réunie, faites connaître à Darklyn les moyens réellement présents avant de convenir de l’engagement. Si l’entrée est déjà assurée, renforcez sa tenue et la relève convenue avec lui. Si un obstacle coupe la jonction, gardez un appui sûr et rapportez-le plutôt que charger seul.",
+      "suite": null,
+      "arret": "Ne partez pas à l’avant sans contact effectif avec Darklyn et sans objectif commun reconnu. Ni feu, ni pillage, ni poursuite intérieure isolée ; l’approche secrète demeure suspendue.",
+      "roles": "",
+      "message": {
+        "mission": "Luthor, la reine confie à votre bataille fraîche l’avant de l’assaut, en coordination avec Darklyn qui conduit l’effort commun. Dès votre prochaine décision, achevez votre rassemblement et votre jonction, puis prenez ce rôle pour enlever les résistances qui disputent encore l’entrée et ses accès. Votre engagement doit soulager la bataille éprouvée, non ouvrir un combat séparé.",
+        "limite": "Ne partez pas à l’avant sans contact effectif avec Darklyn et sans objectif commun reconnu. Ni feu, ni pillage, ni poursuite intérieure isolée ; l’approche secrète demeure suspendue.",
+        "imprevu": "Si votre bataille n’est pas encore réunie, faites connaître à Darklyn les moyens réellement présents avant de convenir de l’engagement. Si l’entrée est déjà assurée, renforcez sa tenue et la relève convenue avec lui. Si un obstacle coupe la jonction, gardez un appui sûr et rapportez-le plutôt que charger seul.",
+        "compte_rendu": "Confirmez dès la jonction votre effectif réuni, l’accord avec Darklyn et l’objectif reçu. Rapportez immédiatement tout obstacle ou objectif atteint ; à défaut, faites partir un état daté deux heures après votre prochaine décision."
+      },
+      "bataille": {
+        "id": "rhaenyra-infiltration",
+        "nom": "Infiltration",
+        "chef": "le capitaine des Coupe-jarrets",
+        "membres": [
+          {
+            "id": "n2-coupe-jarrets-1",
+            "nom": "Coupe-jarrets"
+          },
+          {
+            "id": "n2-garde-de-maison-1",
+            "nom": "Garde de maison"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "n2-hommes-d-armes-5",
+        "nom": "Hommes d'armes (5)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3192,
+          "y": 3076,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "faubourg-royal",
+            "nom": "Le faubourg royal"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 80,
+            "distance_texte": "80 m",
+            "direction": "au nord-est"
+          },
+          "texte": "Le faubourg royal — 80 m au nord-est de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Lorent, à votre prochaine décision après réception, séparez la préparation du nouvel assaut. Maintenez votre bataille sur l’appui extérieur accessible et cherchez à réduire le tir des arbalétriers encore identifiés à la porte des Dragons, avec vos moyens présents. Rendez compte de l’effet avant de décider une nouvelle poussée.",
+      "condition": "Si le passage est déjà obtenu, tenez-le sans poursuivre : cette lettre ne vous commande pas de l’abandonner. Si les défenseurs ne peuvent être atteints sans exposer inutilement votre bataille, restez à couvert et signalez l’obstacle. Si un effort est déjà engagé, dégagez-vous en ordre plutôt que de provoquer une retraite précipitée.",
+      "suite": null,
+      "arret": "Ne renouvelez pas l’entrée dans la brèche pendant cette préparation. Aucun tir sur une cible disparue ou dont l’axe est masqué par nos hommes. Ni feu urbain ni poursuite.",
+      "roles": "",
+      "message": {
+        "mission": "Lorent, à votre prochaine décision après réception, séparez la préparation du nouvel assaut. Maintenez votre bataille sur l’appui extérieur accessible et cherchez à réduire le tir des arbalétriers encore identifiés à la porte des Dragons, avec vos moyens présents. Rendez compte de l’effet avant de décider une nouvelle poussée.",
+        "limite": "Ne renouvelez pas l’entrée dans la brèche pendant cette préparation. Aucun tir sur une cible disparue ou dont l’axe est masqué par nos hommes. Ni feu urbain ni poursuite.",
+        "imprevu": "Si le passage est déjà obtenu, tenez-le sans poursuivre : cette lettre ne vous commande pas de l’abandonner. Si les défenseurs ne peuvent être atteints sans exposer inutilement votre bataille, restez à couvert et signalez l’obstacle. Si un effort est déjà engagé, dégagez-vous en ordre plutôt que de provoquer une retraite précipitée.",
+        "compte_rendu": "Envoyez un rapport daté dès l’effet constaté ou l’obstacle reconnu ; au plus tard deux heures après votre prochaine décision, même sans résultat. Précisez les tirs ennemis encore actifs, l’état du passage, vos pertes et les conditions nécessaires à un second effort."
+      },
+      "bataille": {
+        "id": "rhaenyra-nord",
+        "nom": "Nord",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "n2-hommes-d-armes-5",
+            "nom": "Hommes d'armes (5)"
+          },
+          {
+            "id": "n2-hommes-d-armes-6",
+            "nom": "Hommes d'armes (6)"
+          },
+          {
+            "id": "n2-archers-2",
+            "nom": "Archers (2)"
+          },
+          {
+            "id": "n2-sapeurs-2",
+            "nom": "Sapeurs (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "n2-train-2",
+            "nom": "Train de bagages (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

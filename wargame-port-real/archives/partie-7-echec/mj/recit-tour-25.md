@@ -1,0 +1,5 @@
+# Tour 25 — récit de l'arbitre
+À la Gadoue, la mêlée engagée dès le début de l'heure entre les hommes d'armes noirs et les piquiers verts se poursuit au débouché du marché. L'horloge inscrit 57 pertes noires et 17 vertes ; les piquiers demeurent en ordre mais épuisés, les hommes d'armes noirs tiennent encore le seuil.
+Au nord, les hommes d'armes (5) et (6), leurs archers et les sapeurs traversent la plaine vers le faubourg royal. À la minute 28, une barricade tenue au carrefour du Dragon-Tombé leur interdit de pousser plus loin pendant cette heure. Les hommes d'armes (3) rejoignent la Gadoue depuis le port.
+Au port, l'escadre (2) et sa garde sont au quai d'aval ; la garde a été mise à terre par l'horloge. L'ordre de débarquer au môle au grain est sans objet après cette mise à terre ; aucun combat naval n'a lieu. Shrykos, dragon libre, n'a plus l'endurance nécessaire pour sa passe sur le port : aucune flamme nouvelle ni perte n'en résulte.
+Au terme de l'heure, le feu ne fait l'objet d'aucun nouveau jet ; l'heure suivante est la huitième heure de la nuit. La foule à la Vieille Porte reste en émeute, sans troupe noire dans son quartier ni ses voisins à attaquer.

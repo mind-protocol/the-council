@@ -1,0 +1,721 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 20,
+  "phase": "assaut",
+  "moment": "Troisième jour, la nuit — deuxième heure de la nuit — une heure",
+  "joueur": "capitaines",
+  "joueur_nom": "Les capitaines des Noirs",
+  "camp": "noirs",
+  "rendu_par": "ia",
+  "rendu_le": "2026-12-11T16:07:29.758Z",
+  "avertissements": [],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "n2-hommes-d-armes-2",
+        "nom": "Hommes d'armes (2)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "un capitaine de renom",
+        "position": {
+          "x": 3630,
+          "y": 315,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'amont",
+            "distance_m": 187,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le port et ses hangars — 200 m à l'est de : Le quai d'amont"
+        }
+      },
+      "verbe": {
+        "id": "assaillir-porte",
+        "libelle": "Assaillir une porte",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3384,
+        "y": 612,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J’exécute l’ordre de la reine : ouvrir la porte de la Gadoue avec la force réellement à terre. Les hommes d’armes (2), porteurs du bélier et des mantelets, poussent l’engin contre la porte ; les sapeurs travaillent à couvert au même point, les archers couvrent l’approche, les hommes d’armes (1) et les marins soutiennent l’assaut. Le train reste à l’arrière, au môle au grain.",
+      "condition": "",
+      "suite": {
+        "verbe": "assaillir-porte",
+        "lieu": null,
+        "si": "Si la porte cède, entrer juste assez pour la tenir. Si l’assaut ne progresse pas à la première heure, continuer la sape et l’effort sans rompre ; cesser seulement si une force ennemie rend la position intenable."
+      },
+      "arret": "Porte prise et passage tenu ; ou force ennemie rendant l’assaut intenable.",
+      "roles": "Hommes d’armes (2) au bélier sous mantelets ; Sapeurs (1) saper la porte sous mantelets ; Archers (1) couvrir l’approche ; Hommes d’armes (1) et Marins armés soutenir l’assaut. Train de bagages (1) reste au môle au grain.",
+      "bataille": {
+        "id": "rhaenyra-barbacane",
+        "nom": "Barbacane",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "n2-marins-armes-1",
+            "nom": "Marins armés"
+          },
+          {
+            "id": "n2-hommes-d-armes-1",
+            "nom": "Hommes d'armes (1)"
+          },
+          {
+            "id": "n2-archers-1",
+            "nom": "Archers (1)"
+          },
+          {
+            "id": "n2-hommes-d-armes-2",
+            "nom": "Hommes d'armes (2)"
+          },
+          {
+            "id": "n2-hommes-d-armes-3",
+            "nom": "Hommes d'armes (3)"
+          },
+          {
+            "id": "n2-sapeurs-1",
+            "nom": "Sapeurs (1)"
+          },
+          {
+            "id": "n2-train-1",
+            "nom": "Train de bagages (1)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n2-train-1",
+        "nom": "Train de bagages (1)",
+        "type": "train",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3635,
+          "y": 325,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'amont",
+            "distance_m": 188,
+            "distance_texte": "200 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le port et ses hangars — 200 m à l'est de : Le quai d'amont"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3635,
+        "y": 325,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'amont",
+          "distance_m": 188,
+          "distance_texte": "200 m",
+          "direction": "à l'est"
+        },
+        "texte": "Le port et ses hangars — 200 m à l'est de : Le quai d'amont"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Je garde le train à sa position actuelle, à 3635, 325, près des troupes et hors de l'assaut. Je ne lui ordonne aucun déplacement vers La Néra en amont : la route à pied n'existe pas.",
+      "condition": "Tenir le môle ; ne pas avancer avec l’assaut.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n2-galeres-1",
+        "nom": "Galères de guerre",
+        "type": "galeres",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 4088,
+          "y": 357,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'aval",
+            "distance_m": 152,
+            "distance_texte": "150 m",
+            "direction": "au sud"
+          },
+          "texte": "Le port et ses hangars — 150 m au sud de : Le quai d'aval"
+        }
+      },
+      "verbe": {
+        "id": "se-porter",
+        "libelle": "Faire voile vers",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3624,
+        "y": 120,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "nera-amont",
+          "nom": "La Néra en amont"
+        },
+        "repere": {
+          "nom": "Le mole au grain",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La Néra en amont — Le mole au grain"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre royal au môle au grain : remorquer le groupe exact n2-cogues-1, qui porte 400 hommes de Barbacane, jusqu'au même quai pour rendre le débarquement possible malgré le calme plat. Quatre galères contre quatre cogues ; attelage, puis progression lente vers le môle.",
+      "condition": "Ne pas rompre le remorquage pour une poursuite ; si le quai est battu ou dangereux, interrompre avant de sacrifier les cogues et préserver la route d'évacuation.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 4,
+      "unite": {
+        "id": "n2-cogues-1",
+        "nom": "Cogues de transport (1)",
+        "type": "cogues",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 3674,
+          "y": 120,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le mole au grain",
+            "distance_m": 50,
+            "distance_texte": "50 m",
+            "direction": "à l'est"
+          },
+          "texte": "Le port et ses hangars — 50 m à l'est de : Le mole au grain"
+        }
+      },
+      "verbe": {
+        "id": "debarquer",
+        "libelle": "Débarquer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3624,
+        "y": 120,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "nera-amont",
+          "nom": "La Néra en amont"
+        },
+        "repere": {
+          "nom": "Le mole au grain",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La Néra en amont — Le mole au grain"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute la priorité royale : mettre à terre au rendez-vous du môle au grain les 400 hommes de Barbacane physiquement constatés à bord, en cohérence avec le remorquage des galères vers ce même quai.",
+      "condition": "Si le quai est battu, gardé ou inaccessible, ne pas forcer l'abordage ; conserver les hommes et les cogues pour un autre accès praticable.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 5,
+      "unite": {
+        "id": "n2-escadre-2",
+        "nom": "Escadre de nefs de guerre (2)",
+        "type": "escadre",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 4095,
+          "y": 358,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'aval",
+            "distance_m": 150,
+            "distance_texte": "150 m",
+            "direction": "au sud"
+          },
+          "texte": "Le port et ses hangars — 150 m au sud de : Le quai d'aval"
+        }
+      },
+      "verbe": {
+        "id": "debarquer",
+        "libelle": "Débarquer",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4095,
+        "y": 358,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'aval",
+          "distance_m": 150,
+          "distance_texte": "150 m",
+          "direction": "au sud"
+        },
+        "texte": "Le port et ses hangars — 150 m au sud de : Le quai d'aval"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute l'ordre royal : débarquer au quai d'aval les 200 gardes de maison de l'Infiltration réellement présents à bord, afin qu'ils puissent rejoindre l'effort déjà engagé à terre.",
+      "condition": "Ne pas prolonger l'accostage sous menace ; après la mise à terre, rester prêt à couvrir le retrait et l'évacuation.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 6,
+      "unite": {
+        "id": "n2-escadre-1",
+        "nom": "Escadre de nefs de guerre (1)",
+        "type": "escadre",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 3405,
+          "y": 275,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "nera-amont",
+            "nom": "La Néra en amont"
+          },
+          "repere": {
+            "nom": "Le quai d'amont",
+            "distance_m": 120,
+            "distance_texte": "100 m",
+            "direction": "au sud-ouest"
+          },
+          "texte": "La Néra en amont — 100 m au sud-ouest de : Le quai d'amont"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3405,
+        "y": 275,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "nera-amont",
+          "nom": "La Néra en amont"
+        },
+        "repere": {
+          "nom": "Le quai d'amont",
+          "distance_m": 120,
+          "distance_texte": "100 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "La Néra en amont — 100 m au sud-ouest de : Le quai d'amont"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise la garde du quai d'amont et la veille contre Vhagar, vu à Rhaenys il y a six heures, sans présumer qu'il menace directement les transports ni quitter le port.",
+      "condition": "Si le dragon reparaît vers un transport ou le quai, avertir et couvrir le dégagement vers l'eau libre ; ne pas le poursuivre.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 7,
+      "unite": {
+        "id": "n2-cogues-2",
+        "nom": "Cogues de transport (2)",
+        "type": "cogues",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 4248,
+          "y": 204,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le mole des marchands",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "L'embouchure de la Néra — Le mole des marchands"
+        }
+      },
+      "verbe": {
+        "id": "tenir",
+        "libelle": "Tenir",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4248,
+        "y": 204,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "embouchure",
+          "nom": "L'embouchure de la Néra"
+        },
+        "repere": {
+          "nom": "Le mole des marchands",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "L'embouchure de la Néra — Le mole des marchands"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'improvise le maintien du compte vide de quatre cogues au môle des marchands, en réserve pour le ravitaillement ou l'évacuation ; aucun passager n'y est constaté.",
+      "condition": "Ne pas l'exposer ni le déplacer sans chargement, accès praticable et nécessité ; gagner l'eau libre si un dragon le menace directement.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 8,
+      "unite": {
+        "id": "n2-coupe-jarrets-1",
+        "nom": "Coupe-jarrets",
+        "type": "coupe-jarrets",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3456,
+          "y": 384,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'amont",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le port et ses hangars — Le quai d'amont"
+        }
+      },
+      "verbe": {
+        "id": "avancer-artere",
+        "libelle": "Avancer par une artère",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3384,
+        "y": 612,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "",
+      "but": "Reçu : je rejoins l'effort de Darklyn contre la Gadoue avec les 80 coupe-jarrets réellement à terre. La porte est encore fermée ; je gagne le point de ralliement pour annoncer ma disponibilité avant toute action commune, sans assaut séparé.",
+      "condition": "",
+      "suite": null,
+      "arret": "S'arrêter si la route est impraticable, si la porte est déjà prise (alors soutenir sa tenue), ou si l'ennemi interdit l'approche ; aucun assaut isolé.",
+      "roles": "Coupe-jarrets en tête, discrets, sans feu ni pillage. Garde de maison encore embarquée : elle ne compte pas dans cette force et ne doit pas être entraînée à terre par cet ordre.",
+      "bataille": {
+        "id": "rhaenyra-infiltration",
+        "nom": "Infiltration",
+        "chef": "le capitaine des Coupe-jarrets",
+        "membres": [
+          {
+            "id": "n2-coupe-jarrets-1",
+            "nom": "Coupe-jarrets"
+          },
+          {
+            "id": "n2-garde-de-maison-1",
+            "nom": "Garde de maison"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 9,
+      "unite": {
+        "id": "n2-hommes-d-armes-5",
+        "nom": "Hommes d'armes (5)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3150,
+          "y": 3055,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 43,
+            "distance_texte": "40 m",
+            "direction": "au nord"
+          },
+          "texte": "La porte des Dragons — 40 m au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "se-replier",
+        "libelle": "Se replier",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3283,
+        "y": 3200,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "faubourg-royal",
+          "nom": "Le faubourg royal"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 234,
+          "distance_texte": "250 m",
+          "direction": "au nord-est"
+        },
+        "texte": "Le faubourg royal — 250 m au nord-est de : La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "J'exécute enfin l'ordre de la reine : la brèche est ouverte, mais les arbalétriers ennemis nous voient et les scorpions nous tiennent sous leur tir. Je rassemble toute la bataille et décroche vers le faubourg royal, puis poursuis par la route extérieure au nord vers une halte sûre ; ni assaut ni recherche des chariots.",
+      "condition": "",
+      "suite": null,
+      "arret": "Si le faubourg royal est battu ou incendié, choisir immédiatement un autre accès extérieur praticable et rester hors du tir.",
+      "roles": "Tous se replient ensemble, sans engager l'ennemi ; archers couvrent le décrochage seulement si nécessaire, sapeurs abandonnent le pied de la brèche.",
+      "bataille": {
+        "id": "rhaenyra-nord",
+        "nom": "Nord",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "n2-hommes-d-armes-5",
+            "nom": "Hommes d'armes (5)"
+          },
+          {
+            "id": "n2-hommes-d-armes-6",
+            "nom": "Hommes d'armes (6)"
+          },
+          {
+            "id": "n2-archers-2",
+            "nom": "Archers (2)"
+          },
+          {
+            "id": "n2-sapeurs-2",
+            "nom": "Sapeurs (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "n2-train-2",
+            "nom": "Train de bagages (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 10,
+      "unite": {
+        "id": "n2-hommes-d-armes-4",
+        "nom": "Hommes d'armes (4)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 4128,
+          "y": 504,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'aval",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "Le port et ses hangars — Le quai d'aval"
+        }
+      },
+      "verbe": {
+        "id": "placer-reserve",
+        "libelle": "Placer une réserve",
+        "libre": false,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 4128,
+        "y": 504,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le quai d'aval",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "Le port et ses hangars — Le quai d'aval"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "La mission T17 exige une liaison praticable vers l appui de Barbacane. La Gadoue reste fermée et ma vue ne confirme aucun autre passage : je garde les 400 hommes réunis au quai d aval, hors de l assaut.",
+      "condition": "",
+      "suite": null,
+      "arret": "Pas d attaque autonome, de feu, de pillage ni de franchissement d une porte fermée.",
+      "roles": "Toute la bataille demeure en ordre, groupée au quai d aval, prête à soutenir Barbacane après coordination.",
+      "bataille": {
+        "id": "rhaenyra-reserve",
+        "nom": "Réserve",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "n2-hommes-d-armes-4",
+            "nom": "Hommes d'armes (4)"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

@@ -204,6 +204,8 @@ export function resoudre(cat, achats, ctx) {
   // 1. les comptes : prix, exemplaires, plafond, handicaps
   for (const camp of ['noirs', 'verts']) {
     const liste = achats.achats?.[camp] || [], E = erreurs[camp], role = roleDe(camp), budget = Number(achats.budget?.[camp]);
+    const choixArriveeOst = liste.filter((a) => ['avant-garde-en-avance', 'avant-garde-en-retard'].includes(a.atout));
+    if (choixArriveeOst.length > 1) E.push("avant-garde royale : choisir soit l'arrivée avancée, soit le retard, jamais les deux");
     if (!Number.isFinite(budget) || budget <= 0) E.push('budget du camp manquant dans le fichier d\'achats');
     const nb = {}; let depense = 0, rendus = 0, handicaps = 0;
     for (const a of liste) {

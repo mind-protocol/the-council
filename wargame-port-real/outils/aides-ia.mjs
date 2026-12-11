@@ -23,12 +23,15 @@ const age = (o) => (o.age_heures > 0 ? `, vu il y a ${o.age_heures} h : sa place
 const titre = (o) => String(o.titre || o.estimation || o.genre || o.id).replace(/\s+/g, ' ').slice(0, 70);
 
 /** La table des portées. `vue` : la vue du joueur ; `types` : donnees/types-pions.json. Rend du texte, ou '' s'il n'y a rien à dire. */
-export function tableDesPortees(vue, types) {
+export function tableDesPortees(vue, types, { tourOrdres = null, margePorteeM = 0 } = {}) {
   const forces = (vue?.forces || []).filter((f) => fini(f.x) && fini(f.y) && !horsJeu(f) && (f.effectif == null || f.effectif > 0));
   const cibles = (vue?.observations || []).filter((o) => fini(o.x) && fini(o.y) && o.genre !== 'lieu');
   const tireurs = forces.map((f) => ({ f, portee: porteeDe(types, f.type) })).filter((x) => x.portee > 0);
-  const L = [`# Les portées de tir — tour ${vue?.tour ?? '?'}`, '',
-    "Calculé de ta vue : la distance de chacun de tes tireurs à chaque ennemi que tu vois. N'écris JAMAIS qu'une cible est « à portée » sans l'avoir lue ici. Une cible « vue il y a N h » n'est peut-être plus là.", ''];
+  const etiquetteTour = tourOrdres != null && tourOrdres !== vue?.tour
+    ? `tour ${tourOrdres} (état de fin du tour ${vue?.tour ?? '?'})`
+    : `tour ${vue?.tour ?? '?'}`;
+  const L = [`# Les portées de tir — ${etiquetteTour}`, '',
+    `Calculé de ta vue : la distance de chacun de tes tireurs à chaque ennemi que tu vois. La marge de portée indique seulement la tolérance géométrique de l'horloge ; elle ne garantit ni la visibilité ni un axe de tir dégagé. N'écris JAMAIS qu'une cible est à portée effective sans l'avoir lue ici. Une cible « vue il y a N h » n'est peut-être plus là.`, ''];
   let dit = false;
   if (tireurs.length && cibles.length) {
     L.push('## Tes tireurs', '');
@@ -38,7 +41,13 @@ export function tableDesPortees(vue, types) {
       if (!pres.length) { L.push(`- **${f.nom}** (${f.id}), portée ${portee} m${ou} : aucun ennemi vu à moins de ${Math.max(2 * portee, portee + 300)} m.`); continue; }
       dit = true;
       L.push(`- **${f.nom}** (${f.id}), portée ${portee} m${ou} :`);
-      for (const { o, d } of pres) L.push(`  - ${titre(o)} (${o.id}) : ${d} m — ${d <= portee ? '**À PORTÉE**' : `hors de portée, il manque ${d - portee} m`}${age(o)}`);
+      for (const { o, d } of pres) {
+        const effective = portee + Math.max(0, Number(margePorteeM) || 0);
+        const statut = d <= portee ? '**À PORTÉE NOMINALE**'
+          : d <= effective ? `dans la marge du moteur (+${effective - portee} m) ; tir possible sous réserve de visibilité et d'axe libre`
+            : `hors de portée effective du moteur, il manque ${d - effective} m au seuil de ${effective} m`;
+        L.push(`  - ${titre(o)} (${o.id}) : ${d} m — ${statut}${age(o)}`);
+      }
     }
     L.push('');
   }
@@ -46,8 +55,9 @@ export function tableDesPortees(vue, types) {
   const eux = cibles.map((o) => ({ o, portee: porteeDe(types, o.pion_type) })).filter((x) => x.portee > 0);
   const sous = [];
   for (const { o, portee } of eux) {
-    const touches = forces.map((f) => ({ f, d: Math.round(dist(f, o)) })).filter((x) => x.d <= portee).sort((a, b) => a.d - b.d).slice(0, 6);
-    if (touches.length) sous.push(`- ${titre(o)} (${o.id}), portée ${portee} m${age(o)} : tient sous son tir ${touches.map((x) => `${x.f.nom} (${x.d} m)`).join(', ')}`);
+    const effective = portee + Math.max(0, Number(margePorteeM) || 0);
+    const touches = forces.map((f) => ({ f, d: Math.round(dist(f, o)) })).filter((x) => x.d <= effective).sort((a, b) => a.d - b.d).slice(0, 6);
+    if (touches.length) sous.push(`- ${titre(o)} (${o.id}), portée ${portee} m${age(o)} : ${touches.map((x) => `${x.d <= portee ? 'à portée nominale' : `dans la marge du moteur (+${effective - portee} m), tir possible sous réserve de visibilité et d'axe libre`} sur ${x.f.nom} (${x.d} m)`).join(' ; ')}`);
   }
   if (sous.length) { dit = true; L.push('## Qui peut te tirer dessus', '', ...sous, ''); }
   if (!dit) L.push("Aucun de tes tireurs n'a d'ennemi vu près de sa portée, et aucun tireur ennemi reconnu ne tient tes troupes sous son tir.", '');
@@ -99,8 +109,11 @@ export function changementsEnnemi(avant, vue, { anciens = [], plafond = 10, seui
 }
 
 /** Ce qui a changé. `avant` : la vue du joueur à sa dernière feuille (ou null) ; `feuille` : sa dernière feuille (ou null). */
-export function ceQuiAChange(avant, vue, { feuille = null, notes = null, anciens = [] } = {}) {
-  const L = [`# Ce qui a changé depuis ta dernière feuille — tour ${vue?.tour ?? '?'}`, '',
+export function ceQuiAChange(avant, vue, { feuille = null, notes = null, anciens = [], tourOrdres = null } = {}) {
+  const etiquetteTour = tourOrdres != null && tourOrdres !== vue?.tour
+    ? `tour ${tourOrdres} (état de fin du tour ${vue?.tour ?? '?'})`
+    : `tour ${vue?.tour ?? '?'}`;
+  const L = [`# Ce qui a changé depuis ta dernière feuille — ${etiquetteTour}`, '',
     avant ? `Comparé à ta vue du tour ${avant.tour ?? '?'}. Lis ceci AVANT la vue entière : c'est ce que tu ne savais pas en écrivant ta feuille d'avant.` : "Pas de vue d'avant à comparer (premier tour, ou dossier neuf) : voici seulement ce qui presse.", ''];
   const bloc = (nom, lignes) => { if (lignes.length) L.push(`## ${nom}`, '', ...lignes, ''); };
 
@@ -224,7 +237,7 @@ export function ceQuiAChange(avant, vue, { feuille = null, notes = null, anciens
  * Écrit les deux fichiers dans le dossier de travail d'une IA. `memoire` : un dossier HORS du bac où l'on garde la vue de
  * chaque tour, pour comparer au lancement suivant (le bac est refait à chaque fois). Ne lève jamais : une aide, pas un obstacle.
  */
-export function ecrireAides(bac, relVue, { types, memoire, cle, feuille = null, notes = null } = {}) {
+export function ecrireAides(bac, relVue, { types, memoire, cle, feuille = null, notes = null, tourOrdres = null, margePorteeM = 0 } = {}) {
   try {
     const fVue = path.join(bac, relVue);
     if (!fs.existsSync(fVue)) return false;
@@ -239,17 +252,21 @@ export function ecrireAides(bac, relVue, { types, memoire, cle, feuille = null, 
       fs.writeFileSync(path.join(memoire, `${cle.replace(/[^\w-]/g, '_')}-tour-${String(vue.tour).padStart(2, '0')}.json`), JSON.stringify(vue));
       for (const x of fs.readdirSync(memoire)) { const t = Number(mien.exec(x)?.[1]); if (fini(t) && t < vue.tour - 3) fs.rmSync(path.join(memoire, x), { force: true }); }
     }
-    const dir = path.dirname(fVue);
-    fs.writeFileSync(path.join(dir, 'portees.md'), tableDesPortees(vue, types));
-    fs.writeFileSync(path.join(dir, 'changements.md'), ceQuiAChange(avant, vue, { feuille, notes, anciens }));
+    // Les aides restent à la racine `etat/` du dossier agent même quand sa vue
+    // est la vue isolée d'une bataille, rangée dans `etat/batailles/`.
+    const dir = path.join(bac, 'etat');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'portees.md'), tableDesPortees(vue, types, { tourOrdres, margePorteeM }));
+    fs.writeFileSync(path.join(dir, 'changements.md'), ceQuiAChange(avant, vue, { feuille, notes, anciens, tourOrdres }));
     return true;
   } catch (e) { console.error('  aides des IA : ' + String(e.message).slice(0, 160)); return false; }
 }
 
 export const CONSIGNE = [
   '', '---',
-  'DEUX FICHIERS COURTS, À LIRE AVANT TA VUE (ils sont calculés de ta vue, rien de plus) :',
-  "- `etat/changements.md` : ce qui a changé depuis ta dernière feuille — d'abord chez l'ennemi (apparu, plus vu là où on le voyait, déplacé de 200 m ou plus ; dix lignes au plus, avec la source et l'heure), puis colères des quartiers, portes, pertes, lettres en route ou remises, ordres pas encore accomplis. Chaque ligne appelle une décision ou un mot dans ton raisonnement : ne la laisse pas passer.",
-  "- `etat/portees.md` : la distance de chacun de tes tireurs à chaque ennemi vu, et qui te tient sous son tir. Tu n'as rien pour mesurer : n'écris jamais « à portée » ou « hors de portée » sans l'avoir lu là.",
+  'AIDES FACULTATIVES, calculées de la vue qui t’a été remise :',
+  "- Si `etat/changements.md` existe, il résume les changements visibles depuis ta dernière feuille.",
+  "- Si `etat/portees.md` existe, il donne les portées estimées depuis cette même vue.",
+  "- Leur absence n'est pas un blocage technique : poursuis avec ta vue. N'infère jamais une portée qui n'y figure pas.",
   '',
 ].join('\n');

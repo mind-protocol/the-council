@@ -1,0 +1,1 @@
+# Tour 26 — Verts`nDepuis la tour de la Main, Otto conserve les verrous du Donjon. La nuit empêche de distinguer sûrement ce qui se passe au marché ; la poterne reste fermée et gardée. Les rapports des capitaines vous arrivent par cavaliers. La nuit entre dans sa neuvième heure.

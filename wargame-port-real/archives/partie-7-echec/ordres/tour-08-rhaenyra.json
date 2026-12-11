@@ -1,0 +1,239 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 8,
+  "phase": "assaut",
+  "moment": "Troisième jour, quatrième heure du jour — une heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-11T13:15:10.653Z",
+  "avertissements": [
+    "Sans effet — Caraxès : « Supprimer une défense » ATTEND un moment (« Après réception de l’ordre, dès identification de la cible et de nos p »). L'horloge ne joue pas seule la passe d'un dragon qui attend : elle n'aura lieu que si l'arbitre juge le moment venu, et son effet (têtes baissées au rempart, colère du quartier) peut ne jamais exister. Si tu la veux à coup sûr ce tour, écris « quand » : « immédiatement » et vide « condition ».",
+    "Sans effet — Caraxès : « Supprimer une défense » demande une cible nommée (une batterie, une troupe du rempart) ; sans cible, rien n'est calculé."
+  ],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 955,
+          "y": 362,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "Le moulin du Gué",
+            "id": "moulin-gue",
+            "distance_m": 614,
+            "distance_texte": "600 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La plaine du couchant — 600 m au sud-est de : Le moulin du Gué"
+        }
+      },
+      "verbe": {
+        "id": "supprimer-defense",
+        "libelle": "Supprimer une défense",
+        "libre": false,
+        "lourd": true
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 3437,
+        "duree_h": 0.03,
+        "distance_texte": "3,4 km",
+        "duree_texte": "2 min",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 955,
+          "y": 362,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "Le moulin du Gué",
+            "id": "moulin-gue",
+            "distance_m": 614,
+            "distance_texte": "600 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La plaine du couchant — 600 m au sud-est de : Le moulin du Gué"
+        },
+        "arrivee": {
+          "x": 3144,
+          "y": 3012,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [955, 362], [3144, 3012]
+        ]
+      },
+      "formation": null,
+      "quand": "Après réception de l’ordre, dès identification de la cible et de nos positions.",
+      "but": "Effectuer une seule passe pour faire taire les arbalétriers ennemis et faciliter la prise du passage ; intimider ensuite sans feu les défenseurs encore présents pour tenter de les faire fuir.",
+      "condition": "Ne frapper que les ennemis nettement séparés de nos hommes. S’ils sont mêlés, renoncer à la frappe et se limiter à l’intimidation sans feu. Si la position est déjà à nous, ne pas l’attaquer. Aucun incendie volontaire, aucune poursuite ni seconde passe ; se dégager après l’action.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": {
+        "mode": "messager",
+        "porteur": "cavalier",
+        "depart": {
+          "x": 4314,
+          "y": 482
+        },
+        "distance_m": 3443,
+        "duree_h": 0.48,
+        "distance_texte": "3,4 km",
+        "duree_texte": "29 min",
+        "dans_le_tour": true,
+        "texte": "par messager à cheval, depuis le chef (avec Syrax)",
+        "points": [
+          [4314, 482], [4260, 500], [1740, 500], [1700, 540], [1420, 540], [1380, 500], [1060, 500], [980, 420], [955, 362]
+        ]
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n2-galeres-1",
+        "nom": "Galères de guerre",
+        "type": "galeres",
+        "categorie": "navires",
+        "commandant": "",
+        "position": {
+          "x": 4088,
+          "y": 357,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "port",
+            "nom": "Le port et ses hangars"
+          },
+          "repere": {
+            "nom": "Le quai d'aval",
+            "distance_m": 152,
+            "distance_texte": "150 m",
+            "direction": "au sud"
+          },
+          "texte": "Le port et ses hangars — 150 m au sud de : Le quai d'aval"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3860,
+        "y": 480,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le bureau du maître de port",
+          "distance_m": 174,
+          "distance_texte": "150 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "Le port et ses hangars — 150 m au sud-ouest de : Le bureau du maître de port"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Lord Corlys, **obtenez un débarquement réalisable malgré le calme**, en accord direct avec les commandants transportés. Notre état confirme des hommes embarqués, contrairement à votre compte de transports vides : ne fondez plus votre manœuvre sur cette absence supposée de passagers. Établissez ensemble le compte réel, l’accès commun et le moyen de l’atteindre. Vos galères peuvent marcher à la rame ; cela ne préjuge ni de leur capacité à transporter l’armée ni du procédé que vous retiendrez. Vous restez maître de l’exécution. Notre jalon est une première mise à terre avant la septième heure de ce jour, pour rendre possible l’effort terrestre.",
+      "condition": "Si le débarquement est déjà engagé à réception, poursuivez-le et faites connaître l’accès réellement utilisé aux commandants concernés. Si les comptes divergent encore, vérifiez directement les embarquements avec eux avant de considérer un transport comme vide. Si aucun moyen disponible ne permet d’atteindre un accès utilisable, rapportez immédiatement l’obstacle et les moyens manquants ; ne reconduisez pas une heure d’arrivée impossible.",
+      "suite": null,
+      "arret": "Ne forcez pas aveuglément un accès battu et ne sacrifiez pas les transports ni la voie d’évacuation. Aucun appui aérien n’est promis. Ne confondez pas reconnaissance d’un accès et confirmation de sa sûreté ; n’attendez pas indéfiniment le vent pour annoncer ce qui est matériellement possible.",
+      "roles": "",
+      "message": {
+        "mission": "Lord Corlys, **obtenez un débarquement réalisable malgré le calme**, en accord direct avec les commandants transportés. Notre état confirme des hommes embarqués, contrairement à votre compte de transports vides : ne fondez plus votre manœuvre sur cette absence supposée de passagers. Établissez ensemble le compte réel, l’accès commun et le moyen de l’atteindre. Vos galères peuvent marcher à la rame ; cela ne préjuge ni de leur capacité à transporter l’armée ni du procédé que vous retiendrez. Vous restez maître de l’exécution. Notre jalon est une première mise à terre avant la septième heure de ce jour, pour rendre possible l’effort terrestre.",
+        "limite": "Ne forcez pas aveuglément un accès battu et ne sacrifiez pas les transports ni la voie d’évacuation. Aucun appui aérien n’est promis. Ne confondez pas reconnaissance d’un accès et confirmation de sa sûreté ; n’attendez pas indéfiniment le vent pour annoncer ce qui est matériellement possible.",
+        "imprevu": "Si le débarquement est déjà engagé à réception, poursuivez-le et faites connaître l’accès réellement utilisé aux commandants concernés. Si les comptes divergent encore, vérifiez directement les embarquements avec eux avant de considérer un transport comme vide. Si aucun moyen disponible ne permet d’atteindre un accès utilisable, rapportez immédiatement l’obstacle et les moyens manquants ; ne reconduisez pas une heure d’arrivée impossible.",
+        "compte_rendu": "Dès l’accord établi, rapportez le compte commun des batailles embarquées, l’accès retenu et le délai réalisable. Annoncez la première mise à terre dès qu’elle est accomplie. À la septième heure, confirmez ce qui a réellement débarqué ou ce qui empêche encore de tenir ce jalon."
+      },
+      "bataille": {
+        "id": "rhaenyra-flotte",
+        "nom": "Flotte",
+        "chef": "le capitaine des Galères de guerre",
+        "membres": [
+          {
+            "id": "n2-escadre-1",
+            "nom": "Escadre de nefs de guerre (1)"
+          },
+          {
+            "id": "n2-escadre-2",
+            "nom": "Escadre de nefs de guerre (2)"
+          },
+          {
+            "id": "n2-cogues-1",
+            "nom": "Cogues de transport (1)"
+          },
+          {
+            "id": "n2-cogues-2",
+            "nom": "Cogues de transport (2)"
+          },
+          {
+            "id": "n2-galeres-1",
+            "nom": "Galères de guerre"
+          }
+        ],
+        "detachees": []
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

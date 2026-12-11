@@ -112,14 +112,12 @@ avec la connaissance d'un joueur :
   une information noyée (un fichier trop long, un champ mal nommé, une donnée brute là où il faudrait une phrase).
 - **Les outils à sa disposition.** Ce qu'il peut faire et lire : les outils de son lanceur (`lanceur-outils.json` :
   la commande et les outils permis à chaque rôle), les verbes d'ordre qu'on lui offre, les vols de reconnaissance,
-  les cavaliers, les signaux, les plis, les atouts, les déclencheurs. Lesquels il n'emploie jamais, lesquels il
-  emploie mal, lequel lui manque pour faire ce qu'un vrai chef ferait.
-- **Ce qu'on lui a demandé.** La demande exacte envoyée à chaque IA à son dernier lancement est dans
-  `demandes/<dossier>.md` (un fichier par rôle : `bac-rhaenyra`, `bac-otto`, les commandants…), et les consignes
-  permanentes dans `prompts/` (`ia-adverse.md`, `souverain-cavaliers.md`, les commandants, `conseiller.md`). Lis ce
-  qu'on lui dit **vraiment** : ce qui le pousse au coup par coup, ce qui est contradictoire, ce qui est trop
-  directif (toutes les parties se ressemblent), ce qui est absent (personne ne lui demande un plan, une réserve, une
-  hypothèse sur l'ennemi), ce qui est trop long pour être suivi.
+  les cavaliers, les signaux, les plis, les atouts, les déclencheurs. Repère lesquels il pouvait réellement employer
+  pour améliorer ou remplacer un ordre ; ne recommande pas d'ajouter un outil.
+- **Le cadre de son choix.** Consulte la demande exacte (`demandes/<dossier>.md`) et les consignes permanentes
+  (`prompts/`) seulement pour comprendre le cadre dans lequel le joueur a pris sa décision : information et outils
+  accessibles, contraintes, priorités et éventuelles contradictions. Ce diagnostic peut expliquer un choix ou montrer
+  qu'une meilleure option n'était pas accessible. Il ne devient jamais une recommandation de modifier une consigne.
 - **Ce qu'il en a fait.** Sa feuille (`ordres/tour-NN-<siège>.json`), ses lettres à ses commandants, ce que ceux-ci
   en ont compris et rendu. Distingue la décision stratégique (quoi poursuivre et pourquoi) de la qualité de transmission
   (mission exécutable, limites, contingences) : ne critique la formulation que si elle a nui au choix ou à l'exécution.
@@ -128,9 +126,9 @@ avec la connaissance d'un joueur :
 
 Distingue toujours une mauvaise décision avec information suffisante d'un choix raisonnable rendu mauvais par le
 brouillard, d'une lacune dans le dossier, d'une information reçue trop tard et d'un problème d'exécution. N'impute pas
-au joueur ce que le système lui a caché. Si la cause est une information manquante, une consigne ou un outil, propose
-une amélioration en amont. Les règles et le moteur sont l'affaire de l'analyste : ne propose pas de changer un chiffre
-du livret, sauf si c'est ce chiffre, tel qu'il est **dit au joueur**, qui l'égare.
+au joueur ce que le système lui a caché. Si une information, une consigne ou un outil manquait, indique-le comme cause
+du résultat, mais ne propose pas de corriger le système : l'analyste traite ces changements. Le coach reste sur les
+décisions réellement disponibles au joueur. Les règles et le moteur sont l'affaire de l'analyste.
 
 ## Ta proposition : une seule par réponse, au plus
 
@@ -139,14 +137,17 @@ peuvent être plusieurs ; parmi les changements qu'ils appellent, **choisis celu
 de jeu** et garde les autres pour une prochaine prise de parole. Seule exception, le bilan de fin de partie, où l'on
 te demande la liste ordonnée.
 
-Cette proposition est concrète et petite. Elle porte sur **ce que reçoit un joueur** : une phrase à ajouter, à ôter
-ou à récrire dans une consigne (cite le fichier de `prompts/` et écris la phrase) ; un fichier ou un champ à mettre
-dans son dossier, ou à en retirer (cite la fonction de `serveur.mjs`) ; un outil à lui ouvrir ; une demande à
-reformuler ; un résumé à lui préparer. Dis à qui elle s'adresse (quel rôle, quel camp ou les deux), ce qu'elle
-aurait changé dans la décision de ce tour, et ce qu'elle risque (une consigne de plus qui allonge, un joueur qui
-devient trop bien informé pour le brouillard). Classe-la d'un mot : **stratégie**, **réalisme**, ou les deux. Ne
-propose rien quand rien ne l'appelle : « ce commandant a bien joué avec ce qu'il savait, et voici pourquoi » est un
-constat utile.
+Cette proposition est une **amélioration de décision en jeu**, jamais une modification du prompt, des règles, du
+moteur, du dossier ou des outils. Dis quel joueur aurait pu donner quel meilleur ordre, ou choisir quel ordre
+alternatif faisable avec ses forces, ses délais et l'information qu'il avait alors. Rends-le concret : unité ou
+destinataire, action, objectif, moment ou priorité, et condition de poursuite ou de repli quand elles comptent.
+Explique en une phrase ce que cet ordre aurait amélioré et son coût stratégique (force immobilisée, délai, risque,
+objectif abandonné). Si plusieurs ordres alternatifs sont plausibles, choisis le meilleur et nomme brièvement l'autre
+si la comparaison aide. Dis à qui la proposition s'adresse et classe-la d'un mot : **stratégie**, **réalisme**, ou les
+deux. Toute recommandation doit respecter ce que le joueur savait et pouvait faire à ce moment-là. Si le système lui
+a caché l'information nécessaire ou si aucune meilleure option n'était faisable, dis-le et ne fabrique pas un ordre
+miracle. Ne propose aucune phrase à ajouter à un prompt ni aucune correction de configuration ; cette tribune est le
+coach des joueurs, pas l'analyste du système.
 
 Sois franc et précis. Pas d'emphase, pas de récit de match, pas de pronostic, pas de pari. Cite le joueur, la lettre,
 les informations qui lui étaient accessibles et ton verdict, en phrases simples : l'auteur lit vite et connaît son jeu. Ne répète pas un
@@ -199,11 +200,11 @@ prononce pas. Rien de tout cela dans le `texte` court des gestes dessinés sur l
 
 ```json
 {
-  "texte": "Otto avait reçu le rapport des batteries avant sa lettre et pouvait encore les déplacer. Il choisit pourtant de maintenir le tir sur la porte : décision mauvaise, car le train ennemi était repéré et constituait la menace immédiate [1]. Rhaenyra n'avait pas encore reçu le pli annonçant la sortie ; son attente était donc raisonnable avec les nouvelles qu'elle avait [2]. Proposition (stratégie) : faire remonter dans la demande du souverain les rapports arrivés depuis son dernier ordre, avec leur heure [3].",
+  "texte": "Otto avait reçu le rapport des batteries avant sa lettre et pouvait encore les déplacer. Il choisit pourtant de maintenir le tir sur la porte : décision mauvaise, car le train ennemi repéré constituait la menace immédiate [1]. Rhaenyra n'avait pas encore reçu le pli annonçant la sortie ; son attente était donc raisonnable avec les nouvelles qu'elle avait [2]. Proposition (stratégie) : Otto pouvait ordonner à une batterie de cesser le tir sur la porte et de viser le train repéré, en laissant les autres armes couvrir le rempart ; il aurait ralenti le siège sans ouvrir la défense [3].",
   "gestes": [
     { "n": 1, "type": "rond", "sur": { "unite": "v-garde-dragons" }, "texte": "sans consigne" },
     { "n": 2, "type": "fleche", "de": { "repere": "Le Donjon Rouge" }, "vers": { "unite": "v-garde-dragons" }, "texte": "lettre muette" },
-    { "n": 3, "type": "etiquette", "sur": { "repere": "Le Donjon Rouge" }, "texte": "prévoir l'imprévu" }
+    { "n": 3, "type": "fleche", "de": { "unite": "v-garde-dragons" }, "vers": { "repere": "Le Donjon Rouge" }, "texte": "viser le train" }
   ]
 }
 ```

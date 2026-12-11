@@ -1,0 +1,329 @@
+{
+  "camp": "noirs",
+  "par": "rhaenyra",
+  "pose_au_tour": 32,
+  "id": "A",
+  "nom": "Trois accès ensemble",
+  "idee": "Prendre un premier accès au château en combinant escalade au sud, attaque de la poterne et pression sur la barbacane.",
+  "effort": "Barbacane conduit l’effort principal ; Infiltration attaque la poterne, tandis que la Réserve poursuit son appui déjà prescrit.",
+  "batailles": [
+    {
+      "bataille": {
+        "id": "rhaenyra-barbacane",
+        "nom": "Barbacane",
+        "siege": "rhaenyra"
+      },
+      "verbe": "Conduire l’assaut combiné, avec les échelles au sud et le reste de l’effort à la barbacane",
+      "lieu": {
+        "x": 3523,
+        "y": 1067,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "marche-poissons",
+          "nom": "Le marché aux poissons"
+        },
+        "repere": {
+          "nom": "Courtine sud",
+          "distance_m": 0,
+          "distance_texte": "",
+          "direction": null
+        },
+        "texte": "Le marché aux poissons — Courtine sud",
+        "chateau": "courtine-sud"
+      },
+      "but": "Ouvrir un accès sans laisser les attaques se succéder isolément ; Darklyn répartit ses moyens entre les deux axes.",
+      "roles": "",
+      "suite": {
+        "verbe": "Consolider le premier accès obtenu",
+        "lieu": {
+          "x": 3841,
+          "y": 1242,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Devant la barbacane",
+            "distance_m": 0,
+            "distance_texte": "",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Devant la barbacane",
+          "chateau": "devant-barbacane"
+        },
+        "si": "Un passage est réellement ouvert et peut être alimenté."
+      },
+      "arret": "Approche impraticable, échelles inutilisables ou attaque repoussée : tenir le dernier appui sûr, sans répéter le même effort."
+    },
+    {
+      "bataille": {
+        "id": "rhaenyra-infiltration",
+        "nom": "Infiltration",
+        "siege": "rhaenyra"
+      },
+      "verbe": "Attaquer la poterne en liaison avec l’effort principal",
+      "lieu": {
+        "x": 3379,
+        "y": 1230,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Poterne de l'ouest",
+          "distance_m": 0,
+          "distance_texte": "",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Poterne de l'ouest",
+        "chateau": "poterne"
+      },
+      "but": "Obtenir une seconde entrée ; le capitaine choisit l’emploi de sa bataille.",
+      "roles": "",
+      "suite": {
+        "verbe": "Tenir le passage et permettre la jonction",
+        "lieu": {
+          "x": 3379,
+          "y": 1230,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Poterne de l'ouest",
+            "distance_m": 0,
+            "distance_texte": "",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Poterne de l'ouest",
+          "chateau": "poterne"
+        },
+        "si": "La poterne est effectivement ouverte et tenue."
+      },
+      "arret": "Pas de poussée solitaire à l’intérieur ; si la fermeture ne peut être forcée avec les moyens présents, tenir l’appui accessible et rapporter."
+    },
+    {
+      "bataille": {
+        "id": "rhaenyra-reserve",
+        "nom": "Réserve",
+        "siege": "rhaenyra"
+      },
+      "verbe": "Poursuivre la mission d’appui déjà reçue",
+      "lieu": {
+        "x": 3841,
+        "y": 1242,
+        "dans_les_murs": true,
+        "secteur": {
+          "id": "donjon-rouge",
+          "nom": "Le Donjon Rouge"
+        },
+        "repere": {
+          "nom": "Devant la barbacane",
+          "distance_m": 0,
+          "distance_texte": "",
+          "direction": null
+        },
+        "texte": "Le Donjon Rouge — Devant la barbacane",
+        "chateau": "devant-barbacane"
+      },
+      "but": "Apporter les 400 hommes frais à l’effort commun dès que l’obstacle permet la progression.",
+      "roles": "",
+      "suite": {
+        "verbe": "Soutenir l’appui commun",
+        "lieu": {
+          "x": 3841,
+          "y": 1242,
+          "dans_les_murs": true,
+          "secteur": {
+            "id": "donjon-rouge",
+            "nom": "Le Donjon Rouge"
+          },
+          "repere": {
+            "nom": "Devant la barbacane",
+            "distance_m": 0,
+            "distance_texte": "",
+            "direction": null
+          },
+          "texte": "Le Donjon Rouge — Devant la barbacane",
+          "chateau": "devant-barbacane"
+        },
+        "si": "La liaison et l’accès sont effectivement établis."
+      },
+      "arret": "L’interdiction d’assaut isolé reste valable ; aucune nouvelle lettre à cette bataille ce tour."
+    },
+    {
+      "bataille": {
+        "id": "rhaenyra-nord",
+        "nom": "Nord",
+        "siege": "rhaenyra"
+      },
+      "verbe": "Poursuivre la préparation prescrite",
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "but": "Réduire le feu ennemi sans détourner cette bataille vers un nouvel objectif.",
+      "roles": "",
+      "suite": {
+        "verbe": "Tenir et rendre compte",
+        "lieu": {
+          "x": 3144,
+          "y": 3012,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons"
+        },
+        "si": "L’effet de préparation ou son impossibilité est constaté."
+      },
+      "arret": "Aucune nouvelle entrée autorisée par ce plan."
+    },
+    {
+      "bataille": {
+        "id": "rhaenyra-flotte",
+        "nom": "Flotte",
+        "siege": "rhaenyra"
+      },
+      "verbe": "Maintenir les communications selon la mission reçue",
+      "lieu": {
+        "x": 5300,
+        "y": -200,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "embouchure",
+          "nom": "L'embouchure de la Néra"
+        },
+        "repere": {
+          "nom": "Le quai aux poissons",
+          "distance_m": 1042,
+          "distance_texte": "1,0 km",
+          "direction": "au sud-est"
+        },
+        "texte": "L'embouchure de la Néra — 1,0 km au sud-est de : Le quai aux poissons"
+      },
+      "but": "Préserver ravitaillement et évacuation pendant l’assaut.",
+      "roles": "",
+      "suite": {
+        "verbe": "Conserver les stations soutenables",
+        "lieu": {
+          "x": 5300,
+          "y": -200,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "embouchure",
+            "nom": "L'embouchure de la Néra"
+          },
+          "repere": {
+            "nom": "Le quai aux poissons",
+            "distance_m": 1042,
+            "distance_texte": "1,0 km",
+            "direction": "au sud-est"
+          },
+          "texte": "L'embouchure de la Néra — 1,0 km au sud-est de : Le quai aux poissons"
+        },
+        "si": "La menace permet de maintenir les communications."
+      },
+      "arret": "Ne pas sacrifier les transports immobilisés pour tenir une échéance."
+    }
+  ],
+  "directs": [
+    {
+      "unite": {
+        "id": "syrax",
+        "nom": "Syrax"
+      },
+      "verbe": "se-poser",
+      "lieu": {
+        "x": 3384,
+        "y": 612,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-gadoue",
+          "nom": "La porte de la Gadoue"
+        },
+        "repere": {
+          "nom": "La porte de la Gadoue",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte de la Gadoue — La porte de la Gadoue"
+      },
+      "but": "Amener la reine auprès du rassemblement pour sa harangue et la direction par les capitaines, sans reconnaissance ni attaque aérienne."
+    }
+  ],
+  "calendrier": [
+    {
+      "dans_h": 0,
+      "but": "J4 h6 à h12 : établir la transmission puis obtenir un premier résultat de l’effort commun.",
+      "actions": "Éclaircir les lettres T32 : réception prévue T32, première décision possible T33 seulement si elles ont été reçues, retours attendus T33 encore absents. Les rapports reçus précèdent ces lettres. Exécution de l’assaut non confirmée ; états demandés après deux heures d’action, auxquels ajouter le trajet retour, environ une heure si la liaison reste libre. Reco",
+      "si": "Transmission établie, approches praticables et capitaines capables de coordonner leurs efforts.",
+      "repli": "Conserver les appuis et faire préciser l’obstacle ; aucun nouvel assaut automatique ni répétition d’un rejet."
+    },
+    {
+      "dans_h": 6,
+      "but": "J4 h12 à h18 : obtenir et alimenter un accès avant la nuit à h15.",
+      "actions": "Comparer les rapports datés à l’échéance, sans attendre la fin du bloc pour décider. Privilégier le premier accès réellement utilisable plutôt que poursuivre trois attaques indépendantes. La vieille jonction attendue T27 reste non confirmée six tours plus tard ; le changement de plan n’efface pas ce retard.",
+      "si": "Passage contrôlé, soutien disponible et liaison arrière assurée.",
+      "repli": "Si aucun accès n’est tenu à h15, déclarer l’échéance manquée et soumettre une révision sur l’obstacle constaté."
+    },
+    {
+      "dans_h": 12,
+      "but": "J4 h18 à h24 : consolider les gains attestés et conserver les communications.",
+      "actions": "Prévoir relève et ravitaillement selon les forces réellement arrivées. Distinguer une ouverture annoncée d’un passage tenu. Réévaluer la protection aérienne selon le repos effectivement accompli, et la situation de la bataille frappée selon son nouveau rapport.",
+      "si": "Appuis soutenables, communications utilisables et forces capables de tenir.",
+      "repli": "Garder le dernier appui sûr ; ne pas engager une poursuite intérieure isolée."
+    },
+    {
+      "dans_h": 18,
+      "but": "J4 h24 à J5 h6 : confronter le progrès à l’approche de l’avant-garde royale.",
+      "actions": "L’estimation de l’aube laisse actuellement environ dix-neuf à trente et une heures : cette fenêtre recoupe le bloc. Réviser aux nouvelles de l’aube, sans présumer une journée supplémentaire. Le très ancien cavalier attendu T9 manque depuis vingt-quatre tours ; sa remise reste inconnue. Les retours attendus T33 ne sont pas encore déclarés en retard.",
+      "si": "Progrès décisif attesté et possibilité de soutenir l’effort malgré l’approche ennemie.",
+      "repli": "Faire choisir explicitement la suite sur les faits reçus, sans abandon automatique de nos prises."
+    }
+  ],
+  "refus": "Ni feu urbain ni pillage ; aucune poursuite intérieure isolée ; aucune répétition automatique d’un assaut repoussé.",
+  "hypotheses": "Les défenses sont présentes : aucune entrée libre n’est présumée. La réserve ennemie reste inconnue ; reconnaissance locale des débouchés indispensable avant engagement.",
+  "cavaliers": "Deux messages, deux cavaliers disponibles : Darklyn et Luthor sont prioritaires. Réception prévue T32, décisions possibles T33, retours estimés T33. Les trois autres batailles poursuivent leurs lettres antérieures ; aucun troisième message n’est promis ce tour.",
+  "prix": "Trois axes dispersent l’effort ; l’escalade d’un rempart défendu expose fortement les assaillants. Le délai des lettres peut absorber les six heures d’accalmie ; la harangue ne supprime ni ce délai ni l’obstacle non reconnu.",
+  "sans_role": [],
+  "precedent": {
+    "nom": "Concentrer sur Gadoue",
+    "pose_au_tour": 16
+  },
+  "historique": [
+    {
+      "tour": 33,
+      "etat": "glisse",
+      "note": "L’effort choisi reste pertinent, mais sa transmission est contradictoire dans les documents et aucun rapport d’exécution ne confirme encore l’assaut combiné."
+    }
+  ],
+  "calendrier_base": {
+    "jour": 4,
+    "heure": 6
+  },
+  "calendrier_tour": 33
+}

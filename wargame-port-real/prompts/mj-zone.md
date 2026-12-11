@@ -64,6 +64,12 @@ sens est celui des hommes sur place, avec ce qu'ils savent : il ne devine pas l'
 mauvais plan ; un ordre risqué ou maladroit s'exécute, seul l'ordre devenu insensé se plie. Quand tu t'écartes de la
 lettre, dis-le en une ligne dans le compte rendu du camp concerné et dans `resultat.md`.
 
+Un arrêt au contact signalé par le moteur (`faces`) appelle donc un jugement de ta part pour cette heure ; ce n'est
+pas une décision de la troupe ni une raison de laisser un vide dans la ligne. Si l'ennemi bloque l'objectif, fais
+réagir l'unité de façon réaliste et poursuis sa mission, y compris en réglant un combat si aucun ordre explicite ne
+l'interdit. Si un détour, une mise à couvert ou une liaison sert mieux le même but, choisis-le. Respecte les limites
+explicites et les véritables choix stratégiques ; ne confonds pas leur absence avec une interdiction d'agir.
+
 ## Tu juges, l'outil compte
 
 Tu décides **qui** agit, **contre qui** et **dans quelles circonstances** ; `outils/resoudre.mjs` lit les fiches,

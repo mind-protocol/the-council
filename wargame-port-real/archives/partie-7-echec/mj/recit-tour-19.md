@@ -1,0 +1,7 @@
+# Tour 19 — récit de l'arbitre
+
+La nuit, les quatre courriers de Rhaenyra partent, sauf celui destiné à la Réserve faute de cavalier libre ; celui du Nord n'arrive que le tour suivant. Les lettres aux commandants ne valent pas ordre direct. La flotte et les troupes du port conservent leurs décisions antérieures : les hommes d'armes (2), les sapeurs (1), le train (1) et les hommes d'armes (3) demeurent en chemin vers leurs accès ; les cogues en panne ne peuvent rejoindre le quai d'amont, et les hommes d'armes (3) restent embarqués. Aucun assaut nouveau ni tir n'a lieu.
+
+À la Fosse, le courrier d'Otto atteint les gardiens vers la vingt-cinquième minute. Dreamfyre, Shrykos et Morghul sont déchaînés, sans cavalier ; ils restent dans la Fosse cette heure. Ils deviennent libres et incontrôlables pour les heures suivantes. L'ordre ne demandait aucune flamme : la passe de feu attribuée par l'horloge à Dreamfyre est annulée. Le feu de la Fosse reste au niveau 2, allumé auparavant par Caraxès. Les deux autres passes affichées n'ont produit aucun effet. Aucun dragon n'a été déplacé ni blessé cette heure.
+
+Le Donjon garde ses postes. L'ordre d'Otto au commandant du Donjon est une lettre : les seaux n'ont pas reçu d'ordre direct d'en partir avant sa prochaine décision. La Fosse demeure dangereuse et sa porte fermée. Les troupes des Dragons et du Nord demeurent sans combat durant cette heure.

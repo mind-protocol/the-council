@@ -54,12 +54,13 @@ const STYLE = `
 .cartouche-commandant-carte { position:absolute; left:0; top:0; width:max-content; max-width:135px; padding:2px 6px; transform:translate(-50%,-100%); pointer-events:auto; color:#251f19; background:#fffdf8; border:1.5px solid var(--teinte,#1f4a7a); border-radius:10px; box-shadow:0 2px 8px #0005; font:12px/1.3 system-ui,sans-serif; cursor:pointer; }
 .cartouche-commandant-carte .rang { position:static; display:inline-block; min-width:0; max-width:120px; height:18px; padding:0 4px; overflow:hidden; border-radius:9px; color:#fff; font-size:10.5px; font-weight:700; line-height:18px; text-align:center; text-overflow:ellipsis; white-space:nowrap; }
 .cartouche-commandant-carte .statut-point { display:inline-block; width:7px; height:7px; margin-left:3px; border:1px solid #fff; border-radius:50%; vertical-align:1px; box-shadow:0 0 0 1px #0004; }
+.cartouche-commandant-carte .non-lu { display:inline-grid; place-items:center; width:15px; height:15px; margin-left:4px; border-radius:50%; color:#302407; background:#f2c94c; font:700 10px/1 system-ui,sans-serif; vertical-align:1px; box-shadow:0 0 0 1px #fff,0 0 0 2px #a57900; }
 .cartouche-commandant-carte .dit { display:none; margin-top:5px; }
 .cartouche-commandant-carte .complet { display:none; margin-top:5px; }
 .cartouche-commandant-carte .complet p { margin:0 0 5px; }
 .cartouche-commandant-carte .etat { display:none; margin-top:3px; font-size:10.5px; font-style:italic; opacity:.75; }
-.cartouche-commandant-carte.ouverte { width:max-content; max-width:min(420px,70vw); max-height:min(65vh,520px); overflow-y:auto; overscroll-behavior:contain; padding:7px 10px 7px 12px; z-index:6; }
-.cartouche-commandant-carte.ouverte .rang { display:inline-block; max-width:min(380px,65vw); padding:0 4px; border-radius:9px; }
+.cartouche-commandant-carte.ouverte { width:max-content; max-width:min(620px,calc(100vw - 32px)); max-height:min(80vh,900px); overflow-y:auto; overscroll-behavior:contain; padding:7px 10px 7px 12px; z-index:6; }
+.cartouche-commandant-carte.ouverte .rang { display:inline-block; max-width:min(580px,calc(100vw - 72px)); padding:0 4px; border-radius:9px; }
 .cartouche-commandant-carte.ouverte .dit, .cartouche-commandant-carte.ouverte .complet, .cartouche-commandant-carte.ouverte .etat { display:block; }
 .jeton.commandant.messages-disponibles { cursor:pointer; pointer-events:all; }
 .jeton.commandant .touche-messages { fill:transparent; pointer-events:all; cursor:pointer; }
@@ -141,6 +142,8 @@ export function creerRapportsPage(d) {
       const details = coucheCommandants.querySelector('[data-bataille="' + CSS.escape(b.id) + '"]') || document.createElement('div');
       const ouvert = details.classList.contains('ouverte');
       details.className = 'cartouche-commandant-carte ' + (ouvert ? 'ouverte' : 'plie'); details.dataset.bataille = b.id; details.style.setProperty('--teinte', b.teinte || '#76603d');
+      const reponseNonLue = !!recu && !etat.arbitre && !reponseLue(b.id, recu.id);
+      details.dataset.reponseId = recu?.id || ''; details.dataset.nonLu = reponseNonLue ? '1' : '0';
       const identite = p?.nom || b.chef.nom || 'Commandant';
       const texteEnvoye = String(ancien?.ordre || '').replace(/^MESSAGE AU COMMANDANT\s*[—-]\s*/i, '');
       const sent = dernierEnvoye ? '<div class="lettre-carte"><b>Dernier message envoyé · tour ' + esc(ancien?.parti_au_tour ?? '') + '</b>' + miseEnForme(texteEnvoye || 'Message envoyé.') + '</div>' : '';
@@ -151,13 +154,14 @@ export function creerRapportsPage(d) {
       const enPreparation = courant ? '<div class="lettre-carte ' + (aConfirmer ? 'prep' : '') + '"><b>' + (aConfirmer ? 'Lettre prête · à confirmer' : ditDeViveVoix ? 'Transmis de vive voix' : 'Lettre en route') + '</b>' + (texteCourant || 'Message sans texte.') + '</div>' : '';
       const statut = courant ? (ditDeViveVoix ? 'De vive voix' : aConfirmer ? 'À confirmer' : 'En route') : recu ? 'Reçu' : 'Envoyé';
       const couleurStatut = courant ? (ditDeViveVoix ? '#1f4a7a' : aConfirmer ? '#c46a24' : '#6b2fa0') : recu ? '#8a5a17' : '#1f4a7a';
+      const badgeNonLu = reponseNonLue ? '<span class="non-lu" title="Réponse du commandant non lue" aria-label="Réponse du commandant non lue">!</span>' : '';
       const contenu = enPreparation + sent + received;
-      details.innerHTML = '<span class="rang" style="background:' + esc(b.teinte || '#1f4a7a') + '">✉ ' + esc(b.nom) + ' · ' + esc(statut) + '<i class="statut-point" style="background:' + couleurStatut + '" title="' + esc(statut) + '"></i></span><span class="dit">' + esc(identite) + '</span><span class="complet">' + contenu + '</span><span class="etat">' + esc(identite) + ' · ' + esc(statut) + '</span>';
+      details.innerHTML = '<span class="rang" style="background:' + esc(b.teinte || '#1f4a7a') + '">✉ ' + esc(b.nom) + ' · ' + esc(statut) + '<i class="statut-point" style="background:' + couleurStatut + '" title="' + esc(statut) + '"></i>' + badgeNonLu + '</span><span class="dit">' + esc(identite) + '</span><span class="complet">' + contenu + '</span><span class="etat">' + esc(identite) + ' · ' + esc(statut) + '</span>';
       details.classList.toggle('ouverte', ouvert); details.classList.toggle('plie', !ouvert);
       if (!details.isConnected) coucheCommandants.append(details);
       const point = d.carte.versEcran(position.x, position.y);
-      details._placer = () => { const largeur = details.offsetWidth || (details.classList.contains('ouverte') ? 300 : 132), hauteur = details.offsetHeight || (details.classList.contains('ouverte') ? 200 : 24), x = Math.max(4, Math.min(point[0] - largeur / 2, (d.carte.L || 800) - largeur - 4)); details.style.transform = 'translate(' + x + 'px,' + Math.max(46, point[1] - hauteur - 24) + 'px)'; };
-      if (!details._ecouteClick) { details.addEventListener('click', (e) => { if (e.target.closest('button,a,textarea')) return; e.stopPropagation(); details.classList.toggle('ouverte'); details.classList.toggle('plie'); details._placer?.(); }); details._ecouteClick = true; }
+      details._placer = () => { const largeur = details.offsetWidth || (details.classList.contains('ouverte') ? 300 : 132), hauteur = details.offsetHeight || (details.classList.contains('ouverte') ? 200 : 24); details.style.transform = 'translate(' + (point[0] - largeur / 2) + 'px,' + (point[1] - hauteur - 24) + 'px)'; };
+      if (!details._ecouteClick) { details.addEventListener('click', (e) => { if (e.target.closest('button,a,textarea')) return; e.stopPropagation(); toggleMessages(b.id); }); details._ecouteClick = true; }
       requestAnimationFrame(() => details._placer?.());
       d.marqueCommandant?.(b.id)?.el?.classList.add('messages-disponibles');
       vus.add(b.id);
@@ -252,7 +256,9 @@ export function creerRapportsPage(d) {
 
   /** À rappeler quand la vue change (etat.cavaliers) : cartouche et bulles de la carte. */
   function rafraichir(fil) {
-    const s = JSON.stringify([d.tour(), etat.messages_scelles?.scelles_le || null, (etat.cavaliers?.rentres || []).map((m) => [m.id, m.rentre_au_tour]), (etat.messages_scelles?.messages || []).map((m) => [m.id, m.bataille?.id, m.mission, m.limite, m.imprevu, m.compte_rendu]), etat.messagers?.map((m) => [m.id, m.etat, m.depart, m.arrivee_prevue, m.vers]), etat.cavaliers?.attendus || null, (etat.cavaliers?.rapports || []).map((b) => b.id), etat.correspondances_commandants || null, !!etat.cavaliers?.en_reconnaissance]);
+    // Un rapport peut recevoir son texte après la création de sa bulle, avec le même id. Comparer les seuls ids
+    // empêchait alors le cartouche du commandant de se redessiner quand sa réponse arrivait.
+    const s = JSON.stringify([d.tour(), etat.messages_scelles?.scelles_le || null, (etat.cavaliers?.rentres || []).map((m) => [m.id, m.rentre_au_tour, m.ordre]), (etat.messages_scelles?.messages || []).map((m) => [m.id, m.bataille?.id, m.mission, m.limite, m.imprevu, m.compte_rendu]), etat.messagers?.map((m) => [m.id, m.etat, m.depart, m.arrivee_prevue, m.vers]), etat.cavaliers?.attendus || null, (etat.cavaliers?.rapports || []).map((b) => [b.id, b.commandant, b.genre, b.releve]), etat.correspondances_commandants || null, !!etat.cavaliers?.en_reconnaissance]);
     if (s === signature) return;
     signature = s;
     dessiner();
@@ -263,6 +269,33 @@ export function creerRapportsPage(d) {
   const zone = d.coucheCarte || document.getElementById('zone-carte');
   if (typeof ResizeObserver === 'function' && zone) new ResizeObserver(dessinerMessagesCommandants).observe(zone);
   const cartouche = (id) => coucheCommandants.querySelector('[data-bataille="' + CSS.escape(id) + '"]');
-  const toggleMessages = (id) => { const el = cartouche(id); if (!el) return false; el.classList.toggle('ouverte'); el.classList.toggle('plie'); el._placer?.(); return true; };
+  const cleReponseLue = (bataille, rapport) => `le-conseil:reponse-commandant-lue:${etat.partie?.id || 'partie'}:${etat.siege || etat.camp || 'camp'}:${bataille}:${rapport}`;
+  const luesEnMemoire = new Set();
+  const reponseLue = (bataille, rapport) => {
+    const cle = cleReponseLue(bataille, rapport);
+    if (luesEnMemoire.has(cle)) return true;
+    try { return localStorage.getItem(cle) === '1'; } catch { return false; }
+  };
+  const marquerReponseLue = (el) => {
+    const rapport = el?.dataset.reponseId;
+    if (!rapport || el.dataset.nonLu !== '1') return;
+    const cle = cleReponseLue(el.dataset.bataille, rapport);
+    luesEnMemoire.add(cle);
+    try { localStorage.setItem(cle, '1'); } catch { /* la lecture reste mémorisée jusqu'au rechargement */ }
+    el.dataset.nonLu = '0'; el.querySelector('.non-lu')?.remove();
+  };
+  const toggleMessages = (id) => {
+    const el = cartouche(id); if (!el) return false;
+    const ouvre = !el.classList.contains('ouverte');
+    if (ouvre) marquerReponseLue(el);
+    el.classList.toggle('ouverte', ouvre); el.classList.toggle('plie', !ouvre); el._placer?.(); return true;
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const ouverte = coucheCommandants.querySelector('.cartouche-commandant-carte.ouverte');
+    if (!ouverte) return;
+    toggleMessages(ouverte.dataset.bataille);
+    e.preventDefault(); e.stopImmediatePropagation();
+  }, true);
   return { quiFil, htmlFil, htmlBulle, rafraichir, dessiner, dessinerMessagesCommandants, aMessages: (id) => !!cartouche(id), toggleMessages };
 }

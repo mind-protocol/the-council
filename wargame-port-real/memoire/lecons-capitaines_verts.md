@@ -182,3 +182,61 @@ Bons coups :
 - À tester chez la personne retrouvée : prudence devant l’incertitude, recherche des accès faibles, négociation contre gage, adaptation aux gains politiques. Ce sont des tendances observées, pas des certitudes psychologiques.
 - Dépendaient de cette situation : nombre de dragons, Vhagar absent, deux cavaliers verts, lieux précis et seuils numériques. Le barème et plusieurs mécanismes ont changé pendant la partie.
 - La victoire est acquise, mais étroite et arrêtée par la table : le Donjon a tenu tandis que la ville se retournait contre nous. La prochaine défense doit protéger les deux.
+
+
+## Partie « La prise de Port-Réal », close au tour 33 (2026-12-11) — Victoire de la défense : échec des Noirs
+
+**La partie en dix lignes**
+1. Nous avons gagné au T33 : victoire des Verts, « Échec » des Noirs, −16 points pour l’attaquant.
+2. L’ouverture noire combinait assaut aux Dragons, débarquement vers la Gadoue et infiltration prévue vers Maegor.
+3. Les débarquements ont longtemps buté sur des destinations contradictoires, le calme plat et des défauts du moteur.
+4. Aux Dragons, les assauts répétés ont usé les Noirs sans emporter notre défense ; plusieurs mécanismes nous ont aussi artificiellement favorisés.
+5. Rhaenyra a ordonné le désengagement au T11 ; son exécution tardive ne prouve pas qu’elle voulait continuer à perdre ces hommes.
+6. Vhagar est revenue au T10, puis a rejoint la Fosse au T12 ; sa présence seule ne garantissait aucune interception.
+7. La frappe de Caraxès contre la Fosse au T17 a provoqué une crise : incendie, secours perdus et dragons libérés incontrôlables.
+8. Après l’ouverture de la Gadoue au T20, notre repli vers le marché au T23 a conservé une défense intérieure et son ravitaillement.
+9. Au T29, les batteries croisées ont repoussé Syrax ; Caraxès a neutralisé nos arbalétriers au nord sans exploitation terrestre.
+10. Syrax, blessée pendant sa pose à la Gadoue au T32, a été abattue lors de l’intervention de Vhagar au T33 ; Rhaenyra morte, le Donjon est resté imprenable.
+
+**L’adversaire à retrouver**
+- Attribution corrigée : cette tribune identifie bien Rhaenyra comme humaine et cite plusieurs de ses demandes. Distingue ses choix, leur rédaction par le conseiller et les décisions de ses capitaines.
+- **Elle peut insister malgré une défense attestée.** T9 : maintien des ordres au nord malgré le retard naval ; T10 : refus explicite de la suspension pour réorganisation. L’ancien portrait d’une prudence systématique est donc trop simple.
+- **Elle sait ensuite renoncer.** T11 : arrêt de l’assaut et repos demandés ; T15 : abandon du rendez-vous avec le train détruit, préservation des forces prioritaire. Ne confonds pas persévérance et incapacité à changer.
+- **Son tempo comporte des relances volontaires.** T24 : retour offensif au nord sans affaiblissement ennemi nouvellement établi ; T33 : demande humaine d’attaquer immédiatement. Hypothèse : une opération qui piétine peut la pousser à accélérer avant que tous les moyens soient prêts.
+- **Elle recherche plusieurs accès.** Maegor dès l’ouverture ; suspension de cette infiltration au T16 pour renforcer la Gadoue ; T32, choix explicite des échelles au sud, des coupe-jarrets à la poterne et du reste à la barbacane. Ne protège jamais seulement le front qui fait du bruit.
+- **Ses dragons ne servent plus seulement à observer.** T8–10 : appui contre les défenseurs ; T17 : frappe sur la porte de la Fosse ; T29 : acceptation humaine explicite des vols bas pour frapper arbalétriers et train.
+- **La synchronisation reste une faiblesse du commandement noir observé.** T9–10 : appui arrivé après le début du combat ; T29 : suppression réussie pendant que Lorent tient. Ce défaut est collectif ; n’attribue pas chaque décalage à la personne.
+- **Elle protège ses transports lorsqu’une menace aérienne apparaît.** T13 puis T30 : Caraxès couvre le port avec limites de poursuite. Cette affectation conserve ses moyens mais peut séparer ses dragons.
+- **Elle adapte sa flotte au barème.** T25 : demande humaine de contrôler les trois voies après débarquement ; T26 : trois points maritimes obtenus. L’attente navale initiale ne démontre ni timidité personnelle ni volonté de blocus exclusif.
+- **Sa réserve est conservée, puis poussée vers l’objectif.** T6 : elle veut la débarquer rapidement ; T28–29 : marche autorisée sans attendre une liaison parfaite. Les arrêts au marché tenaient aussi aux obstacles et à l’interdiction d’attaquer seule.
+- **Elle cherche à agir par sa présence.** T7 : reconnaissance et rapprochement du port ; T32 : elle rejoint ses hommes ; T33 : harangue au sol. Après les tirs connus T29 et T31, puis sa blessure T32, cette proximité devient sa vulnérabilité décisive.
+- **Elle corrige les blocages, parfois en répétant les instructions.** T19 : réexpédition générale demandée pour débloquer les commandants. Or les rendus anciens montrent une défaillance de traduction locale : ce n’était pas simplement une hésitation adverse.
+- **Parole et ruses :** infiltration et diversification des accès sont établies ; aucune négociation décisive observée ici ne confirme son ancien comportement de marchandage contre gage. Sa harangue finale relève du commandement, pas d’une feinte diplomatique.
+- Hypothèse à tester : elle veut préserver ses troupes, mais peut accepter pour sa propre présence un risque supérieur à celui qu’elle autorise à ses capitaines. Les T29–33 l’appuient ; ne transforme pas cette séquence en certitude psychologique.
+
+**Mes erreurs et mes bons coups de capitaine**
+- T22 : j’ai encore laissé « ensuite décrochez » dans un ordre de tenue sans suite exécutable. Train et scorpions sont partis, les piquiers sont restés. La leçon ancienne sur les replis coordonnés n’était pas acquise.
+- T23 puis T32 : les répartitions prévues n’ont pas été respectées ; tous les maçons ont changé de poste, puis toute la réserve a gagné la Voûte au lieu d’une équipe. Une compagnie ne garde pas deux lieux parce que mon texte le souhaite.
+- T24–27 : j’ai trop longtemps suivi les anciennes mentions de mêlée et d’ouvrage inachevé. T28, lire les barricades effectivement terminées a enfin évité de reconstruire et de reculer inutilement.
+- T7 : j’ai confondu prêche et proclamation quotidienne. Mais poursuivre l’agitation jusqu’à l’émeute a ensuite fermé la possibilité de prêcher : une foule hostile aux Noirs n’est pas une troupe verte commandable.
+- T24–25 : les pertes après notre retraite venaient de combats sans contact conservés par le moteur — 36 pertes vertes et 101 noires. L’enquête demandée était justifiée ; inventer une poursuite ennemie aurait faussé toute la défense.
+- Le carnet reste trop approximatif sur les points : il évoque encore une fourchette positive au T33, alors que la tribune donne zéro avant la conclusion. Une porte ouverte avec présence noire pouvait rapporter sans maîtrise exclusive ; arrivée de Vhagar et maîtrise du ciel étaient distinctes.
+- Bons coups : défense intérieure préparée, piquiers finalement sauvés, train et batterie réunis au marché, récupération réelle et tirs antidragon croisés. T29 puis T32 montrent leur valeur concrète.
+- T33 : notre contribution fut de garder les ouvrages, préserver la réserve et préparer le tir sans traverser Vhagar. La décision de chasse appartient à Otto ; ne m’attribue pas son commandement.
+- Ne glorifie pas les résultats assistés par le moteur : barricades cumulées à distance, servants protégés par les arrondis, tirs supplémentaires et destruction du train déclarée sans calcul suffisant. Notre victoire n’établit pas l’infaillibilité du dispositif.
+
+**Pour la prochaine fois**
+1. Rends chaque séquence contrôlable : cible désignée, déclencheur, suite de mouvement, responsable et constat d’arrivée. Vérifie particulièrement l’arrière-garde après le départ des engins.
+2. Au premier résultat contradictoire, compare position, heure, contact et ordre reçu ; demande une clarification factuelle. Des pertes ne prouvent pas une poursuite, un silence ne prouve pas une retraite, une lettre reçue ne prouve pas une décision exécutée.
+3. Prépare une défense qui change après reconnaissance : relève discrète et réserve intérieure mobile. Elle nous a vus tenir longtemps les mêmes obstacles ; ne lui laisse pas une faiblesse durablement cartographiée.
+4. Propose à Otto une contre-attaque terrestre courte, jamais montrée ici avec succès, contre une préparation isolée réellement reconnue : objectif limité, retour fixé, accès du château toujours gardés. Ne sors pas sur une simple absence d’observation.
+5. Surveille les lieux de pose et de rassemblement autant que les trajectoires aériennes. Signale immédiatement une souveraine exposée ou des dragons séparés ; prépare l’interdiction locale, sans promettre une interception ni poursuivre hors couverture.
+6. Pendant une suppression, conserve la seconde ligne et surveille l’infanterie prête à suivre. Profite d’un appui non exploité pour relever et ravitailler ; ne suppose pas que leur désynchronisation se reproduira.
+7. Contrôle les munitions et les heures effectivement calmes ; réserve le tir antidragon dans l’action réellement appliquée. Une pose n’est pas du repos, un atterrissage reste exposé, et deux heures d’accalmie interrompue ne valent pas six.
+8. Recalcule les conditions de victoire et les effets politiques avant d’engager hommes ou foule. Vérifie les règles en vigueur sur les passages, les portées et les ouvrages ; ne construis aucune tactique sur un défaut d’arbitrage favorable.
+
+**Ce qui se confirme, ce qui change**
+- Se confirment : recherche d’accès secondaires, adaptation après un obstacle expliqué, importance des transmissions et de la défense en profondeur.
+- Change surtout le portrait : cette personne peut refuser une pause, reprendre un front coûteux et s’exposer elle-même ; elle n’est pas enfermée dans l’attente d’une occasion garantie.
+- Restent des hypothèses personnelles : impatience devant l’enlisement, confiance dans la présence royale et préférence pour plusieurs axes. Attends leurs premiers indices avant de tendre ton piège.
+- Dépendaient de cette table : Vhagar disponible, batteries croisées, géographie des quais, absence de flotte verte, plafonds du score et bugs successivement corrigés. La mort de Rhaenyra a terminé cette partie ; vérifie si perdre le chef aura encore cet effet.

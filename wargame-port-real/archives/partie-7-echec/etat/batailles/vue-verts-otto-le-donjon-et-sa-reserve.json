@@ -1,0 +1,1181 @@
+{
+  "_lisez_moi": "Ce que sait le capitaine des Garde de maison, qui commande « Le Donjon et sa réserve » pour les verts : ses troupes telles qu'elles sont, ce qu'elles voient de l'ennemi, les ouvrages amis de sa bataille constatés dans les secteurs encore occupés (les ouvrages quittés restent datés), et les ordres reçus de leur souverain. Sur chacun de ses navires, passagers liste seulement les unités amies physiquement embarquées (identifiant, nom, type, effectif, bataille de rattachement et dernier quai de débarquement déjà inscrit dans leur marche, avec son tour de réception et son ancienneté). Les ordres frais ou futurs ne sont pas repris ici. Rien d'autre du reste de la carte. Recalculé par outils/vues.mjs.",
+  "camp": "verts",
+  "tour": 33,
+  "bataille": {
+    "id": "otto-le-donjon-et-sa-reserve",
+    "nom": "Le Donjon et sa réserve",
+    "chef": "le capitaine des Garde de maison",
+    "avec": "donjon-garde",
+    "ordre_de_bataille": true
+  },
+  "forces": [
+    {
+      "id": "donjon-garde",
+      "nom": "Garde de maison (1)",
+      "type": "garde-de-maison",
+      "joueur": "otto",
+      "effectif": 200,
+      "effectif_depart": 200,
+      "x": 3523,
+      "y": 1067,
+      "secteur": "donjon-rouge",
+      "lieu": "Le marché aux poissons — Courtine sud",
+      "posture": "en reconnaissance",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "courtine-sud",
+          "effectif": 200
+        }
+      ],
+      "sur_rempart": true,
+      "moral": 8,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "donjon-jures",
+      "nom": "Garde jurée",
+      "type": "garde-juree",
+      "joueur": "otto",
+      "effectif": 100,
+      "notes": "Ne teste jamais le moral, ne se rend pas : elle tient ou elle meurt sur place.",
+      "effectif_depart": 100,
+      "x": 3530,
+      "y": 1391,
+      "secteur": "donjon-rouge",
+      "lieu": "Mur du nord",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "mur-nord",
+          "effectif": 100
+        }
+      ],
+      "moral": 10,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "sur_rempart": true,
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 33
+      }
+    },
+    {
+      "id": "escorte-royale",
+      "nom": "Garde Royale et escorte",
+      "type": "garde-royale",
+      "joueur": "otto",
+      "effectif": 30,
+      "effectif_depart": 30,
+      "x": 3456,
+      "y": 1147,
+      "secteur": "donjon-rouge",
+      "lieu": "Maegor",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "maegor",
+          "effectif": 30
+        }
+      ],
+      "moral": 10,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 33
+      }
+    },
+    {
+      "id": "donjon-arbaletes",
+      "nom": "Arbalétriers (1)",
+      "type": "arbaletriers",
+      "joueur": "otto",
+      "effectif": 200,
+      "notes": "Leurs carreaux ignorent 2 points de protection. Ils tirent un tour sur deux (le tour suivant, ils rechargent).",
+      "effectif_depart": 200,
+      "x": 3379,
+      "y": 1230,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Poterne de l'ouest",
+      "posture": "en reconnaissance",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "poterne",
+          "effectif": 200
+        }
+      ],
+      "sur_rempart": true,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "donjon-scorpions",
+      "nom": "Batterie de scorpions (1)",
+      "type": "batterie-de-scorpions",
+      "joueur": "otto",
+      "engins": 2,
+      "x": 3673,
+      "y": 1130,
+      "secteur": "donjon-rouge",
+      "lieu": "Seconde porte",
+      "posture": "en batterie",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "tour-sud-est"
+        }
+      ],
+      "sur_rempart": true,
+      "effectif": 8,
+      "effectif_depart": 8,
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fleches": 12
+    },
+    {
+      "id": "donjon-macons",
+      "nom": "Maçons et charpentiers (1)",
+      "type": "macons",
+      "joueur": "otto",
+      "effectif": 150,
+      "notes": "Rendent 1d3 points par tour à une porte. Dressent une barricade en un tour.",
+      "effectif_depart": 150,
+      "x": 3459,
+      "y": 1201,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Le passage dérobé de Maegor",
+      "posture": "en rangs, arrivée",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "herse",
+          "effectif": 150
+        }
+      ],
+      "moral": 5,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "fouille_au_tour": 8,
+      "occupe_au_tour": 16,
+      "sur_rempart": true,
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 33
+      }
+    },
+    {
+      "id": "donjon-train",
+      "nom": "Train de bagages (1)",
+      "type": "train",
+      "joueur": "otto",
+      "effectif": 60,
+      "notes": "Ravitaille les troupes de son camp à 250 m ou moins : une troupe qui y passe un tour sans combattre, tirer ni marcher, sans ennemi dans son secteur, retrouve ses douze tours de flèches et voit revenir une part de ses blessés. Pris, brûlé ou en déroute, il ne ravitaille plus personne.",
+      "effectif_depart": 60,
+      "x": 3589,
+      "y": 1259,
+      "secteur": "donjon-rouge",
+      "lieu": "Les cours",
+      "posture": "en garnison",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "cours",
+          "effectif": 60
+        }
+      ],
+      "moral": 4,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "rations": 6000,
+      "consigne": {
+        "id": "tenir-quartier",
+        "libelle": "tient son quartier",
+        "tour": 33
+      }
+    },
+    {
+      "id": "reserve-cuirassee",
+      "nom": "Hommes d'armes",
+      "type": "hommes-d-armes",
+      "joueur": "otto",
+      "effectif": 376,
+      "effectif_depart": 400,
+      "x": 3674,
+      "y": 1241,
+      "secteur": "donjon-rouge",
+      "lieu": "Le Donjon Rouge — Herse",
+      "posture": "en reconnaissance",
+      "a_bord_de": null,
+      "postes": [
+        {
+          "lieu": "herse",
+          "effectif": 376
+        }
+      ],
+      "moral": 6,
+      "fatigue": 0,
+      "etat": "en ordre",
+      "morts": 16,
+      "remise_au_tour": 24,
+      "sur_rempart": true,
+      "revenus": 8
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-syrax",
+      "pion": "syrax",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Syrax",
+      "estimation": "Dragon monté — La porte de la Gadoue — en vol",
+      "source": "vu par : Garde de maison (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3392,
+      "y": 702,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "id": "obs-caraxes",
+      "pion": "caraxes",
+      "pion_type": "dragon",
+      "genre": "dragon",
+      "titre": "Caraxès",
+      "estimation": "Dragon monté — Le port et ses hangars — posé",
+      "source": "vu par : Garde de maison (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 4050,
+      "y": 430,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-n2-escadre-1",
+      "pion": "n2-escadre-1",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 10 nefs — La Néra en amont — à quai",
+      "source": "vu par : Garde de maison (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3405,
+      "y": 275,
+      "secteur": "nera-amont"
+    },
+    {
+      "id": "obs-n2-cogues-1",
+      "pion": "n2-cogues-1",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport — 4 nefs — Le port et ses hangars",
+      "source": "vu par : Garde de maison (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 3674,
+      "y": 120,
+      "secteur": "port"
+    },
+    {
+      "id": "obs-n2-cogues-2",
+      "pion": "n2-cogues-2",
+      "pion_type": "cogues",
+      "genre": "navires",
+      "titre": "Cogues de transport",
+      "estimation": "Cogues de transport — 4 nefs — L'embouchure de la Néra",
+      "source": "vu par : Garde de maison (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 5106,
+      "y": -93,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-n2-galeres-1",
+      "pion": "n2-galeres-1",
+      "pion_type": "galeres",
+      "genre": "navires",
+      "titre": "Galères de guerre",
+      "estimation": "Galères de guerre — 4 nefs — L'embouchure de la Néra",
+      "source": "vu par : Garde de maison (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 4300,
+      "y": 190,
+      "secteur": "embouchure"
+    },
+    {
+      "id": "obs-n2-marins-armes-1",
+      "pion": "n2-marins-armes-1",
+      "pion_type": "marins-armes",
+      "genre": "troupe",
+      "titre": "Marins armés",
+      "estimation": "Marins armés : n'est plus là où on l'avait vu (Le port et ses hangars) — parti on ne sait où",
+      "source": "lieu revu vide par Garde de maison (1) au tour 28",
+      "age": "1 jour",
+      "age_heures": 32,
+      "vu_au_tour": 17,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 28
+    },
+    {
+      "id": "obs-n2-archers-1",
+      "pion": "n2-archers-1",
+      "pion_type": "archers",
+      "genre": "troupe",
+      "titre": "Archers",
+      "estimation": "Archers : n'est plus là où on l'avait vu (Le port et ses hangars) — parti on ne sait où",
+      "source": "lieu revu vide par Garde de maison (1) au tour 28",
+      "age": "1 jour",
+      "age_heures": 32,
+      "vu_au_tour": 17,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 28
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-2",
+      "pion": "n2-hommes-d-armes-2",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes : n'est plus là où on l'avait vu (Le port et ses hangars) — parti on ne sait où",
+      "source": "lieu revu vide par Garde de maison (1) au tour 28",
+      "age": "1 jour",
+      "age_heures": 32,
+      "vu_au_tour": 17,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 28
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-3",
+      "pion": "n2-hommes-d-armes-3",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes : n'est plus là où on l'avait vu (Le port et ses hangars) — parti on ne sait où",
+      "source": "lieu revu vide par Garde de maison (1) au tour 32",
+      "age": "4 heures",
+      "age_heures": 4,
+      "vu_au_tour": 31,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 32
+    },
+    {
+      "id": "obs-n2-sapeurs-1",
+      "pion": "n2-sapeurs-1",
+      "pion_type": "sapeurs",
+      "genre": "troupe",
+      "titre": "Sapeurs",
+      "estimation": "Sapeurs : n'est plus là où on l'avait vu (Le port et ses hangars) — parti on ne sait où",
+      "source": "lieu revu vide par Garde de maison (1) au tour 28",
+      "age": "1 jour",
+      "age_heures": 32,
+      "vu_au_tour": 17,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 28
+    },
+    {
+      "id": "obs-n2-train-1",
+      "pion": "n2-train-1",
+      "pion_type": "train",
+      "genre": "troupe",
+      "titre": "Train de bagages",
+      "estimation": "Train de bagages : n'est plus là où on l'avait vu (Le port et ses hangars) — parti on ne sait où",
+      "source": "lieu revu vide par Garde de maison (1) au tour 29",
+      "age": "10 heures",
+      "age_heures": 10,
+      "vu_au_tour": 28,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 29
+    },
+    {
+      "id": "obs-n2-hommes-d-armes-4",
+      "pion": "n2-hommes-d-armes-4",
+      "pion_type": "hommes-d-armes",
+      "genre": "troupe",
+      "titre": "Hommes d'armes",
+      "estimation": "Hommes d'armes : n'est plus là où on l'avait vu (Le port et ses hangars) — parti on ne sait où",
+      "source": "lieu revu vide par Garde de maison (1) au tour 29",
+      "age": "10 heures",
+      "age_heures": 10,
+      "vu_au_tour": 28,
+      "certitude": "rumeur",
+      "x": null,
+      "y": null,
+      "secteur": null,
+      "dementi_au_tour": 29
+    },
+    {
+      "id": "obs-n2-escadre-2",
+      "pion": "n2-escadre-2",
+      "pion_type": "escadre",
+      "genre": "navires",
+      "titre": "Escadre de nefs de guerre",
+      "estimation": "Escadre de nefs de guerre — 5 nefs — La baie de la Néra — à quai",
+      "source": "vu par : Batterie de scorpions (1)",
+      "age": "à l'instant",
+      "age_heures": 0,
+      "vu_au_tour": 33,
+      "certitude": "probable",
+      "x": 6600,
+      "y": 800,
+      "secteur": "baie"
+    }
+  ],
+  "ouvrages_amis": {
+    "passage-maegor": {
+      "id": "passage-maegor",
+      "secteur": "donjon-rouge",
+      "par": "donjon-macons",
+      "etat": "finie",
+      "tour_construction": 16,
+      "heures": 1,
+      "heures_dues": 1,
+      "vu_au_tour": 33,
+      "occupants": [
+        "donjon-garde",
+        "donjon-jures",
+        "escorte-royale",
+        "donjon-arbaletes",
+        "donjon-scorpions",
+        "donjon-macons",
+        "donjon-train",
+        "reserve-cuirassee"
+      ]
+    }
+  },
+  "portes": [
+    {
+      "porte": "La porte de la Fosse",
+      "quartier": "La Fosse aux Dragons",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, entamée",
+      "vu_au_tour": 21,
+      "source": "vu par : Hommes d'armes",
+      "age": "1 jour"
+    },
+    {
+      "porte": "La poterne de la Guilde",
+      "quartier": "La Fosse aux Dragons",
+      "etat": "fermée",
+      "on_passe": false,
+      "dit": "fermée, intacte",
+      "vu_au_tour": 21,
+      "source": "vu par : Hommes d'armes",
+      "age": "1 jour"
+    }
+  ],
+  "ordres_recus": [
+    {
+      "recu_au_tour": 23,
+      "parti_au_tour": 23,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La réserve a réellement atteint le Puits-de-Fer. Ramenez-la maintenant par l'accès intérieur sûr au château pour tenir la Herse et y reprendre ordre et repos. Cette troupe remplace les maçons à ce poste : dès que son arrivée à la Herse est constatée localement, replacez la compagnie des maçons entière au passage dérobé de Maegor pour garder la barricade. Votre rapport annonce cinquante hommes laissés au passage, mais le relevé place les cent cinquante à la Herse ; vérifiez matériellement ce point tout de suite. Je préfère deux compagnies à deux postes constatés à une répartition seulement annoncée. Maintenez les autres verrous et préparez l'accueil contrôlé des survivants de la Gadoue. — LIMITE : Aucun retour à la Fosse ni exposition au brasier. Gardez Maegor et son escorte, Mur du nord, Courtine sud, Poterne de l'ouest et Tour du sud-est. N'ouvrez pas devant des poursuivants. Ne laissez pas le passage dérobé sans garde effective pendant la relève : sa barricade n'est pas un mur. — DEVANT L'IMPRÉVU : Si la réserve ne peut rentrer par un passage ami sûr, qu'elle reste au dernier couvert intérieur accessible et rapporte la porte ou la menace qui l'arrête. Si la garde du passage manque réellement, rétablissez-la avant toute nouvelle tâche de travaux, même au prix d'une garde provisoirement réduite à la Herse. Si un assaut touche le château, défendez les verrous sans envoyer la réserve au marché au-delà des murs. — COMPTE RENDU ATTENDU : Position réellement atteinte par la réserve, moral et repos ; effectifs physiquement présents à Herse et au passage dérobé après relève. Distinguez une répartition proposée de celle exécutée. Signalez tout obstacle d'entrée au château.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "donjon-garde",
+          "nom": "Garde de maison (1)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3523,
+            "y": 1067,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "marche-poissons",
+              "nom": "Le marché aux poissons"
+            },
+            "repere": {
+              "nom": "Le marché aux poissons",
+              "distance_m": 180,
+              "distance_texte": "200 m",
+              "direction": "au nord"
+            },
+            "texte": "Le marché aux poissons — 200 m au nord de : Le marché aux poissons"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La réserve a réellement atteint le Puits-de-Fer. Ramenez-la maintenant par l'accès intérieur sûr au château pour tenir la Herse et y reprendre ordre et repos. Cette troupe remplace les maçons à ce poste : dès que son arrivée à la Herse est constatée localement, replacez la compagnie des maçons entière au passage dérobé de Maegor pour garder la barricade. Votre rapport annonce cinquante hommes laissés au passage, mais le relevé place les cent cinquante à la Herse ; vérifiez matériellement ce point tout de suite. Je préfère deux compagnies à deux postes constatés à une répartition seulement annoncée. Maintenez les autres verrous et préparez l'accueil contrôlé des survivants de la Gadoue.",
+        "condition": "Si la réserve ne peut rentrer par un passage ami sûr, qu'elle reste au dernier couvert intérieur accessible et rapporte la porte ou la menace qui l'arrête. Si la garde du passage manque réellement, rétablissez-la avant toute nouvelle tâche de travaux, même au prix d'une garde provisoirement réduite à la Herse. Si un assaut touche le château, défendez les verrous sans envoyer la réserve au marché au-delà des murs.",
+        "suite": null,
+        "arret": "Aucun retour à la Fosse ni exposition au brasier. Gardez Maegor et son escorte, Mur du nord, Courtine sud, Poterne de l'ouest et Tour du sud-est. N'ouvrez pas devant des poursuivants. Ne laissez pas le passage dérobé sans garde effective pendant la relève : sa barricade n'est pas un mur.",
+        "roles": "",
+        "message": {
+          "mission": "La réserve a réellement atteint le Puits-de-Fer. Ramenez-la maintenant par l'accès intérieur sûr au château pour tenir la Herse et y reprendre ordre et repos. Cette troupe remplace les maçons à ce poste : dès que son arrivée à la Herse est constatée localement, replacez la compagnie des maçons entière au passage dérobé de Maegor pour garder la barricade. Votre rapport annonce cinquante hommes laissés au passage, mais le relevé place les cent cinquante à la Herse ; vérifiez matériellement ce point tout de suite. Je préfère deux compagnies à deux postes constatés à une répartition seulement annoncée. Maintenez les autres verrous et préparez l'accueil contrôlé des survivants de la Gadoue.",
+          "limite": "Aucun retour à la Fosse ni exposition au brasier. Gardez Maegor et son escorte, Mur du nord, Courtine sud, Poterne de l'ouest et Tour du sud-est. N'ouvrez pas devant des poursuivants. Ne laissez pas le passage dérobé sans garde effective pendant la relève : sa barricade n'est pas un mur.",
+          "imprevu": "Si la réserve ne peut rentrer par un passage ami sûr, qu'elle reste au dernier couvert intérieur accessible et rapporte la porte ou la menace qui l'arrête. Si la garde du passage manque réellement, rétablissez-la avant toute nouvelle tâche de travaux, même au prix d'une garde provisoirement réduite à la Herse. Si un assaut touche le château, défendez les verrous sans envoyer la réserve au marché au-delà des murs.",
+          "compte_rendu": "Position réellement atteinte par la réserve, moral et repos ; effectifs physiquement présents à Herse et au passage dérobé après relève. Distinguez une répartition proposée de celle exécutée. Signalez tout obstacle d'entrée au château."
+        },
+        "bataille": {
+          "id": "otto-le-donjon-et-sa-reserve",
+          "nom": "Le Donjon et sa réserve",
+          "chef": "le capitaine des Garde de maison",
+          "membres": [
+            {
+              "id": "donjon-garde",
+              "nom": "Garde de maison (1)"
+            },
+            {
+              "id": "donjon-jures",
+              "nom": "Garde jurée"
+            },
+            {
+              "id": "escorte-royale",
+              "nom": "Garde Royale et escorte"
+            },
+            {
+              "id": "donjon-arbaletes",
+              "nom": "Arbalétriers (1)"
+            },
+            {
+              "id": "donjon-scorpions",
+              "nom": "Batterie de scorpions (1)"
+            },
+            {
+              "id": "donjon-macons",
+              "nom": "Maçons et charpentiers (1)"
+            },
+            {
+              "id": "donjon-train",
+              "nom": "Train de bagages (1)"
+            }
+          ],
+          "detachees": [
+            {
+              "id": "reserve-cuirassee",
+              "nom": "Hommes d'armes"
+            }
+          ]
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garde de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 22,
+          "ou": "La porte de la Gadoue",
+          "hommes": 820,
+          "mission": "Votre dernier relevé montre la porte enfoncée et plusieurs fortes colonnes noires déjà dans le quartier. Changez de mission : préservez votre bataille et fermez leur débouché vers le marché aux poissons, plutôt que vous…",
+          "mission_au_tour": 22
+        },
+        {
+          "bataille": "La garde des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 21,
+          "ou": "La porte des Dragons",
+          "hommes": 690,
+          "mission": "La mêlée a cessé dans votre dernier relevé, mais votre batterie n'a plus que trois traits. Cessez entièrement ses tirs contre les troupes au sol : la dernière exception de sauvegarde du passage est levée pour ces muniti…",
+          "mission_au_tour": 14
+        },
+        {
+          "bataille": "La garde de la Vieille Porte",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 21,
+          "ou": "La Vieille Porte",
+          "hommes": 420,
+          "mission": "Votre dernier rapport suspend les septons pour ne pas répéter une proclamation. Maintenez porte et pans gardés, mais reprenez leur ministère propre depuis l'abri des Tavernes-Basses : attiser contre les Noirs hors comba…",
+          "mission_au_tour": 7
+        },
+        {
+          "bataille": "La garde de Fer",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 21,
+          "ou": "La porte de Fer",
+          "hommes": 200,
+          "mission": "Tenir Fer et ses courtines voisines, porte fermée. Placer la batterie sur une tour du rempart identifiée sur place, couverte par la garde, pour défendre ciel et approches. Conserver un poste au battant et une réserve lo…",
+          "mission_au_tour": 1
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 26,
+      "parti_au_tour": 26,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : La relève de la Herse est acquise. Nouvelle priorité locale : vérifier depuis la Courtine sud et la Poterne de l'ouest le débouché du marché et les accès de retour. Les piquiers y perdent encore des hommes malgré leur décrochage ordonné ; leur capitaine ne peut identifier l'adversaire qui les frappe. Faites établir une observation directe par vos guetteurs, sans sortie, et préparez l'accueil des blessés et des groupes verts effectivement reconnus à un accès que vous pouvez surveiller. Maintenez les autres verrous. Il s'agit de trouver un refuge praticable et la menace réelle, non de reconquérir la Gadoue. — LIMITE : Ne sortez pas la réserve au marché et ne dégarnissez pas Maegor, la Herse ni le passage dérobé. Aucun tir sur une mêlée non identifiée. N'ouvrez aucune porte devant un ennemi ou des poursuivants : seul un passage ami vérifié, contrôlé et refermé est autorisé. — DEVANT L'IMPRÉVU : Si la nuit ou un obstacle masque le marché, dites exactement ce que vos guetteurs ne peuvent voir, sans conclure au calme. Si des survivants atteignent un accès sans poursuivant visible, organisez leur entrée aux siens depuis le dedans et refermez ensuite. Si l'ennemi apparaît sur leurs talons, gardez le verrou et couvrez seulement une cible distincte effectivement reconnue dans la portée des armes. Si aucun groupe ne se présente, conservez vos postes et votre réserve au repos. — COMPTE RENDU ATTENDU : Cette heure : ce qui est réellement visible du marché, ennemi identifié ou vue masquée, accès utilisable et obstacle éventuel, groupes accueillis ou refusés. Indiquez l'heure de chaque constat ; une préparation d'ouverture n'est pas une ouverture exécutée.",
+      "ordre": {
+        "rang": 1,
+        "unite": {
+          "id": "donjon-garde",
+          "nom": "Garde de maison (1)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3523,
+            "y": 1067,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "marche-poissons",
+              "nom": "Le marché aux poissons"
+            },
+            "repere": {
+              "nom": "Le marché aux poissons",
+              "distance_m": 180,
+              "distance_texte": "200 m",
+              "direction": "au nord"
+            },
+            "texte": "Le marché aux poissons — 200 m au nord de : Le marché aux poissons"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "La relève de la Herse est acquise. Nouvelle priorité locale : vérifier depuis la Courtine sud et la Poterne de l'ouest le débouché du marché et les accès de retour. Les piquiers y perdent encore des hommes malgré leur décrochage ordonné ; leur capitaine ne peut identifier l'adversaire qui les frappe. Faites établir une observation directe par vos guetteurs, sans sortie, et préparez l'accueil des blessés et des groupes verts effectivement reconnus à un accès que vous pouvez surveiller. Maintenez les autres verrous. Il s'agit de trouver un refuge praticable et la menace réelle, non de reconquérir la Gadoue.",
+        "condition": "Si la nuit ou un obstacle masque le marché, dites exactement ce que vos guetteurs ne peuvent voir, sans conclure au calme. Si des survivants atteignent un accès sans poursuivant visible, organisez leur entrée aux siens depuis le dedans et refermez ensuite. Si l'ennemi apparaît sur leurs talons, gardez le verrou et couvrez seulement une cible distincte effectivement reconnue dans la portée des armes. Si aucun groupe ne se présente, conservez vos postes et votre réserve au repos.",
+        "suite": null,
+        "arret": "Ne sortez pas la réserve au marché et ne dégarnissez pas Maegor, la Herse ni le passage dérobé. Aucun tir sur une mêlée non identifiée. N'ouvrez aucune porte devant un ennemi ou des poursuivants : seul un passage ami vérifié, contrôlé et refermé est autorisé.",
+        "roles": "",
+        "message": {
+          "mission": "La relève de la Herse est acquise. Nouvelle priorité locale : vérifier depuis la Courtine sud et la Poterne de l'ouest le débouché du marché et les accès de retour. Les piquiers y perdent encore des hommes malgré leur décrochage ordonné ; leur capitaine ne peut identifier l'adversaire qui les frappe. Faites établir une observation directe par vos guetteurs, sans sortie, et préparez l'accueil des blessés et des groupes verts effectivement reconnus à un accès que vous pouvez surveiller. Maintenez les autres verrous. Il s'agit de trouver un refuge praticable et la menace réelle, non de reconquérir la Gadoue.",
+          "limite": "Ne sortez pas la réserve au marché et ne dégarnissez pas Maegor, la Herse ni le passage dérobé. Aucun tir sur une mêlée non identifiée. N'ouvrez aucune porte devant un ennemi ou des poursuivants : seul un passage ami vérifié, contrôlé et refermé est autorisé.",
+          "imprevu": "Si la nuit ou un obstacle masque le marché, dites exactement ce que vos guetteurs ne peuvent voir, sans conclure au calme. Si des survivants atteignent un accès sans poursuivant visible, organisez leur entrée aux siens depuis le dedans et refermez ensuite. Si l'ennemi apparaît sur leurs talons, gardez le verrou et couvrez seulement une cible distincte effectivement reconnue dans la portée des armes. Si aucun groupe ne se présente, conservez vos postes et votre réserve au repos.",
+          "compte_rendu": "Cette heure : ce qui est réellement visible du marché, ennemi identifié ou vue masquée, accès utilisable et obstacle éventuel, groupes accueillis ou refusés. Indiquez l'heure de chaque constat ; une préparation d'ouverture n'est pas une ouverture exécutée."
+        },
+        "bataille": {
+          "id": "otto-le-donjon-et-sa-reserve",
+          "nom": "Le Donjon et sa réserve",
+          "chef": "le capitaine des Garde de maison",
+          "membres": [
+            {
+              "id": "donjon-garde",
+              "nom": "Garde de maison (1)"
+            },
+            {
+              "id": "donjon-jures",
+              "nom": "Garde jurée"
+            },
+            {
+              "id": "escorte-royale",
+              "nom": "Garde Royale et escorte"
+            },
+            {
+              "id": "donjon-arbaletes",
+              "nom": "Arbalétriers (1)"
+            },
+            {
+              "id": "donjon-scorpions",
+              "nom": "Batterie de scorpions (1)"
+            },
+            {
+              "id": "donjon-macons",
+              "nom": "Maçons et charpentiers (1)"
+            },
+            {
+              "id": "donjon-train",
+              "nom": "Train de bagages (1)"
+            },
+            {
+              "id": "reserve-cuirassee",
+              "nom": "Hommes d'armes"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garde de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 25,
+          "ou": "Le marché aux poissons",
+          "hommes": 770,
+          "mission": "Les piquiers ont encore perdu dix-neuf hommes et atteignent fatigue trois au marché, tandis que vos archers sont reposés et réapprovisionnés. Changez la priorité locale : obtenez un décrochage réel des piquiers du conta…",
+          "mission_au_tour": 25
+        },
+        {
+          "bataille": "La garde des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 24,
+          "ou": "La porte des Dragons",
+          "hommes": 690,
+          "mission": "La mêlée a cessé dans votre dernier relevé, mais votre batterie n'a plus que trois traits. Cessez entièrement ses tirs contre les troupes au sol : la dernière exception de sauvegarde du passage est levée pour ces muniti…",
+          "mission_au_tour": 14
+        },
+        {
+          "bataille": "La garde de la Vieille Porte",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 23,
+          "ou": "La Vieille Porte",
+          "hommes": 420,
+          "mission": "Votre dernier rapport suspend les septons pour ne pas répéter une proclamation. Maintenez porte et pans gardés, mais reprenez leur ministère propre depuis l'abri des Tavernes-Basses : attiser contre les Noirs hors comba…",
+          "mission_au_tour": 7
+        },
+        {
+          "bataille": "La garde de Fer",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 24,
+          "ou": "La porte de Fer",
+          "hommes": 200,
+          "mission": "Tenir Fer et ses courtines voisines, porte fermée. Placer la batterie sur une tour du rempart identifiée sur place, couverte par la garde, pour défendre ciel et approches. Conserver un poste au battant et une réserve lo…",
+          "mission_au_tour": 1
+        }
+      ]
+    },
+    {
+      "recu_au_tour": 32,
+      "parti_au_tour": 32,
+      "par": "voix",
+      "texte": "MESSAGE AU COMMANDANT — MISSION : Profitez des six heures sans assaut actuellement constaté pour vérifier notre accès oriental, et non seulement l'observer de loin. Durant la première heure, faites inspecter la Voûte de la barbacane depuis la Herse, par des hommes de votre réserve, tout en gardant la Herse. D'ici la troisième heure, contrôlez les accès et fermetures constatés, puis rétablissez le repos alterné. Maegor, Le passage dérobé de Maegor, Mur du nord, Courtine sud et Poterne de l'ouest restent tenus ; la Tour du sud-est protège Les cours. — LIMITE : Aucune sortie hors enceinte, aucune ouverture extérieure à l'aveugle et aucun abandon d'un verrou royal. Une inspection ne vaut pas autorisation de franchir une porte ennemie ni un foyer. Les réserves de traits servent d'abord aux dragons menaçants. — DEVANT L'IMPRÉVU : Si la Voûte est inaccessible, nommez l'obstacle et gardez-le depuis le côté sûr sans forcer le passage. Si un assaut survient à n'importe quelle heure, interrompez les travaux et inspections secondaires, reprenez vos postes et relevez les hommes fatigués sans dégarnir Maegor. Si aucun ennemi ne paraît, achevez les vérifications puis reposez la réserve sur place, sans sortie de poursuite. — COMPTE RENDU ATTENDU : Constat de la Voûte par des hommes effectivement arrivés ou obstacle exact dès la première heure ; fermetures vérifiées et réserves à la troisième heure ; bilan final de fatigue, munitions et accès après six heures.",
+      "ordre": {
+        "rang": 2,
+        "unite": {
+          "id": "donjon-garde",
+          "nom": "Garde de maison (1)",
+          "type": "garde-de-maison",
+          "categorie": "colonne",
+          "commandant": "",
+          "position": {
+            "x": 3523,
+            "y": 1067,
+            "dans_les_murs": true,
+            "secteur": {
+              "id": "marche-poissons",
+              "nom": "Le marché aux poissons"
+            },
+            "repere": {
+              "nom": "Le marché aux poissons",
+              "distance_m": 180,
+              "distance_texte": "200 m",
+              "direction": "au nord"
+            },
+            "texte": "Le marché aux poissons — 200 m au nord de : Le marché aux poissons"
+          }
+        },
+        "verbe": {
+          "id": "autre",
+          "libelle": "Message au commandant",
+          "libre": true,
+          "lourd": false
+        },
+        "lieu": null,
+        "cible": null,
+        "axe": null,
+        "formation": null,
+        "quand": "immédiatement",
+        "but": "Profitez des six heures sans assaut actuellement constaté pour vérifier notre accès oriental, et non seulement l'observer de loin. Durant la première heure, faites inspecter la Voûte de la barbacane depuis la Herse, par des hommes de votre réserve, tout en gardant la Herse. D'ici la troisième heure, contrôlez les accès et fermetures constatés, puis rétablissez le repos alterné. Maegor, Le passage dérobé de Maegor, Mur du nord, Courtine sud et Poterne de l'ouest restent tenus ; la Tour du sud-est protège Les cours.",
+        "condition": "Si la Voûte est inaccessible, nommez l'obstacle et gardez-le depuis le côté sûr sans forcer le passage. Si un assaut survient à n'importe quelle heure, interrompez les travaux et inspections secondaires, reprenez vos postes et relevez les hommes fatigués sans dégarnir Maegor. Si aucun ennemi ne paraît, achevez les vérifications puis reposez la réserve sur place, sans sortie de poursuite.",
+        "suite": null,
+        "arret": "Aucune sortie hors enceinte, aucune ouverture extérieure à l'aveugle et aucun abandon d'un verrou royal. Une inspection ne vaut pas autorisation de franchir une porte ennemie ni un foyer. Les réserves de traits servent d'abord aux dragons menaçants.",
+        "roles": "",
+        "message": {
+          "mission": "Profitez des six heures sans assaut actuellement constaté pour vérifier notre accès oriental, et non seulement l'observer de loin. Durant la première heure, faites inspecter la Voûte de la barbacane depuis la Herse, par des hommes de votre réserve, tout en gardant la Herse. D'ici la troisième heure, contrôlez les accès et fermetures constatés, puis rétablissez le repos alterné. Maegor, Le passage dérobé de Maegor, Mur du nord, Courtine sud et Poterne de l'ouest restent tenus ; la Tour du sud-est protège Les cours.",
+          "limite": "Aucune sortie hors enceinte, aucune ouverture extérieure à l'aveugle et aucun abandon d'un verrou royal. Une inspection ne vaut pas autorisation de franchir une porte ennemie ni un foyer. Les réserves de traits servent d'abord aux dragons menaçants.",
+          "imprevu": "Si la Voûte est inaccessible, nommez l'obstacle et gardez-le depuis le côté sûr sans forcer le passage. Si un assaut survient à n'importe quelle heure, interrompez les travaux et inspections secondaires, reprenez vos postes et relevez les hommes fatigués sans dégarnir Maegor. Si aucun ennemi ne paraît, achevez les vérifications puis reposez la réserve sur place, sans sortie de poursuite.",
+          "compte_rendu": "Constat de la Voûte par des hommes effectivement arrivés ou obstacle exact dès la première heure ; fermetures vérifiées et réserves à la troisième heure ; bilan final de fatigue, munitions et accès après six heures."
+        },
+        "bataille": {
+          "id": "otto-le-donjon-et-sa-reserve",
+          "nom": "Le Donjon et sa réserve",
+          "chef": "le capitaine des Garde de maison",
+          "membres": [
+            {
+              "id": "donjon-garde",
+              "nom": "Garde de maison (1)"
+            },
+            {
+              "id": "donjon-jures",
+              "nom": "Garde jurée"
+            },
+            {
+              "id": "escorte-royale",
+              "nom": "Garde Royale et escorte"
+            },
+            {
+              "id": "donjon-arbaletes",
+              "nom": "Arbalétriers (1)"
+            },
+            {
+              "id": "donjon-scorpions",
+              "nom": "Batterie de scorpions (1)"
+            },
+            {
+              "id": "donjon-macons",
+              "nom": "Maçons et charpentiers (1)"
+            },
+            {
+              "id": "donjon-train",
+              "nom": "Train de bagages (1)"
+            },
+            {
+              "id": "reserve-cuirassee",
+              "nom": "Hommes d'armes"
+            }
+          ],
+          "detachees": []
+        },
+        "reorganisation": null,
+        "transmission": null,
+        "porte_ordre": null
+      },
+      "nouvelles": [
+        {
+          "bataille": "La garde de la Gadoue",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 31,
+          "ou": "Le marché aux poissons",
+          "hommes": 800,
+          "mission": "Les six prochaines heures doivent rendre votre défense durable. Le relevé aérien T31 place désormais la colonne de la Gadoue à 363 m de votre batterie : ne prolongez pas les salves sur son ancien emplacement à 332 m. Dè…",
+          "mission_au_tour": 32
+        },
+        {
+          "bataille": "La garde des Dragons",
+          "chef": "le capitaine des Piquiers",
+          "su_au_tour": 30,
+          "ou": "La porte des Dragons",
+          "hommes": 680,
+          "mission": "Un dragon noir a frappé du côté de votre porte pendant la dernière heure ; le détail ne m'est pas encore parvenu. La priorité devient la survie du verrou après cette passe : constatez les dégâts et faites vérifier maint…",
+          "mission_au_tour": 30
+        },
+        {
+          "bataille": "La garde de la Vieille Porte",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 29,
+          "ou": "La Vieille Porte",
+          "hommes": 420,
+          "mission": "La colère de la Vieille Porte est désormais à six contre les Noirs et la foule est soulevée ; votre ancienne indication de deux est périmée. Les septons n'ont pas réussi à se faire entendre cette dernière heure. Cessez …",
+          "mission_au_tour": 30
+        },
+        {
+          "bataille": "La garde de Fer",
+          "chef": "le capitaine des Garde de maison",
+          "su_au_tour": 30,
+          "ou": "La porte de Fer",
+          "hommes": 200
+        }
+      ]
+    }
+  ],
+  "souverain": {
+    "nom": "Ser Otto Hightower",
+    "dernier_lieu_connu": "Le Donjon Rouge"
+  },
+  "rapport": {
+    "ton_cavalier": "inutile : ton souverain est dans ton quartier, tu lui parles de vive voix",
+    "part": true,
+    "de_vive_voix": true,
+    "cavalier_du_souverain": null,
+    "dernier_rapport_parti_au_tour": -1
+  },
+  "chateau": {
+    "_": "Les lieux du Donjon Rouge que ton camp connaît. Au château, un ordre nomme l'un d'eux : dans `lieu`, mets son `x` et son `y` (ceux d'ici) et son `id` dans `chateau`. Un lieu qui n'est pas dans cette liste, ton camp ne le connaît pas. Un lieu qui porte `etat` (enfoncé, muré, en brèche, battu) a été vu ainsi au tour `etat_vu_au_tour` par une de tes troupes postée là ou à 150 m.",
+    "lieux": [
+      {
+        "id": "rues-poterne",
+        "nom": "Rues de la poterne",
+        "genre": "dehors",
+        "x": 3305,
+        "y": 1229
+      },
+      {
+        "id": "pied-sud",
+        "nom": "Pied de la courtine sud",
+        "genre": "dehors",
+        "x": 3541,
+        "y": 1009
+      },
+      {
+        "id": "echelles-frey",
+        "nom": "Pied des échelles",
+        "genre": "dehors",
+        "x": 3837,
+        "y": 1352
+      },
+      {
+        "id": "devant-barbacane",
+        "nom": "Devant la barbacane",
+        "genre": "dehors",
+        "x": 3841,
+        "y": 1242
+      },
+      {
+        "id": "cours",
+        "nom": "Les cours",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1259
+      },
+      {
+        "id": "grande-cour",
+        "nom": "La grande cour",
+        "genre": "cour",
+        "x": 3589,
+        "y": 1146
+      },
+      {
+        "id": "tour-main",
+        "nom": "Tour de la Main",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1349
+      },
+      {
+        "id": "caves-main",
+        "nom": "Ses caves",
+        "genre": "cave",
+        "x": 3456,
+        "y": 1293
+      },
+      {
+        "id": "passage-maegor",
+        "nom": "Le passage dérobé de Maegor",
+        "genre": "passage",
+        "x": 3459,
+        "y": 1201
+      },
+      {
+        "id": "maegor",
+        "nom": "Maegor",
+        "genre": "batiment",
+        "x": 3456,
+        "y": 1147
+      },
+      {
+        "id": "escalier-sud",
+        "nom": "Escalier de la courtine sud",
+        "genre": "escalier",
+        "x": 3555,
+        "y": 1080
+      },
+      {
+        "id": "echelles-sud",
+        "nom": "Échelles de la courtine sud",
+        "genre": "echelle",
+        "x": 3473,
+        "y": 1049
+      },
+      {
+        "id": "salle-assommoirs",
+        "nom": "Salle des assommoirs",
+        "genre": "batiment",
+        "x": 3734,
+        "y": 1266
+      },
+      {
+        "id": "seconde-porte",
+        "nom": "Seconde porte",
+        "genre": "porte",
+        "x": 3587,
+        "y": 1194
+      },
+      {
+        "id": "pont-maegor",
+        "nom": "Pont-levis de Maegor",
+        "genre": "porte",
+        "x": 3510,
+        "y": 1148
+      },
+      {
+        "id": "mur-nord",
+        "nom": "Mur du nord",
+        "genre": "mur",
+        "x": 3530,
+        "y": 1391
+      },
+      {
+        "id": "courtine-sud",
+        "nom": "Courtine sud",
+        "genre": "mur",
+        "x": 3523,
+        "y": 1067
+      },
+      {
+        "id": "second-bout",
+        "nom": "Second bout de parapet",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1341
+      },
+      {
+        "id": "premier-bout",
+        "nom": "Premier bout de mur",
+        "genre": "mur",
+        "x": 3674,
+        "y": 1178
+      },
+      {
+        "id": "escalier-est",
+        "nom": "Escalier de la courtine",
+        "genre": "escalier",
+        "x": 3644,
+        "y": 1352
+      },
+      {
+        "id": "barricade-escalier",
+        "nom": "Barricade du bas",
+        "genre": "barricade",
+        "x": 3566,
+        "y": 1352
+      },
+      {
+        "id": "tour-barbacane",
+        "nom": "Tour côté barbacane",
+        "genre": "tour",
+        "x": 3676,
+        "y": 1290
+      },
+      {
+        "id": "tour-sud-est",
+        "nom": "Tour du sud-est",
+        "genre": "tour",
+        "x": 3673,
+        "y": 1130
+      },
+      {
+        "id": "voute",
+        "nom": "Voûte de la barbacane",
+        "genre": "porte",
+        "x": 3734,
+        "y": 1241
+      },
+      {
+        "id": "herse",
+        "nom": "Herse",
+        "genre": "porte",
+        "x": 3674,
+        "y": 1241
+      },
+      {
+        "id": "poterne",
+        "nom": "Poterne de l'ouest",
+        "genre": "porte",
+        "x": 3379,
+        "y": 1230
+      },
+      {
+        "id": "salle-trone",
+        "nom": "Salle du Trône",
+        "genre": "batiment",
+        "x": 3455,
+        "y": 1228
+      },
+      {
+        "id": "escalier-boyau",
+        "nom": "Escalier du boyau",
+        "genre": "escalier",
+        "x": 3393,
+        "y": 1276
+      },
+      {
+        "id": "porte-ferree",
+        "nom": "Porte ferrée",
+        "genre": "porte",
+        "x": 3407,
+        "y": 1276
+      },
+      {
+        "id": "escalier-main",
+        "nom": "Escalier des caves",
+        "genre": "escalier",
+        "x": 3492,
+        "y": 1320
+      },
+      {
+        "id": "echelles-est",
+        "nom": "Échelles des Frey",
+        "genre": "echelle",
+        "x": 3700,
+        "y": 1350
+      },
+      {
+        "id": "echelles-cour",
+        "nom": "Échelles de la cour",
+        "genre": "echelle",
+        "x": 3653,
+        "y": 1327
+      },
+      {
+        "id": "porte-main",
+        "nom": "Porte de la tour de la Main",
+        "genre": "porte",
+        "x": 3505,
+        "y": 1349
+      },
+      {
+        "id": "portes-trone",
+        "nom": "Portes de la salle du Trône",
+        "genre": "porte",
+        "x": 3509,
+        "y": 1228
+      },
+      {
+        "id": "degres-trone",
+        "nom": "Degrés du Trône",
+        "genre": "escalier",
+        "x": 3520,
+        "y": 1228
+      }
+    ]
+  }
+}

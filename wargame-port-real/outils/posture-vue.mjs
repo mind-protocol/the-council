@@ -46,6 +46,11 @@ const TROUPES = [
 ];
 
 const DE_FAIT = new Set(["à l'escalade", 'sur le rempart']), NEUTRES = new Set(['en fuite', 'rendus', 'en marche', 'en garde', 'au repos']);
+export function sapeEnCours(p) {
+  const t = String(p?.posture || '');
+  return /sape|mine\b|creus/i.test(t) && !/interromp|cess|arr[êe]t|suspend|abandonn|termin|achev/i.test(t);
+}
+
 export function postureVue(p, famille) {
   if (!p) return null;
   if (typeof p.posture_vue === 'string') { const v = p.posture_vue.trim(); return !v || /^(aucune|rien|non)$/i.test(v) ? null : v.slice(0, 60); }
@@ -56,6 +61,10 @@ export function postureVue(p, famille) {
     if (/rendu|d[ée]pos[ée] les armes/i.test(t)) return 'rendus';
     if (escalade) return "à l'escalade";
     if (/cach|embusqu|dissimul|tapi/i.test(t)) return 'dissimulés';
+    // Une posture qui nomme la sape mais dit qu'elle est interrompue ne doit pas être publiée comme un chantier actif.
+    // Le combat garde priorité s'il est également décrit : l'ouvrage peut être interrompu pendant que la troupe se bat.
+    if (/(?:sape|mine\b|creus)/i.test(t) && !sapeEnCours(p)
+      && !/m[êe]l[ée]e|combat|assaut|charge|se bat|engag/i.test(t)) return 'ouvrage interrompu';
     let prive = false;      // la prose disait escalade ou rempart, sans le fait
     for (const [re, dit] of TROUPES) {
       if (!re.test(t)) { if (dit === 'sur le rempart' && rempart) return dit; continue; }

@@ -1,0 +1,5 @@
+# Tour 29 — récit complet
+
+À l'aube, Caraxès attaque les arbalétriers de la porte des Dragons. Le scorpion de la porte le manque ; sa passe de feu fait baisser la tête aux arbalétriers, qui ne tirent pas cette heure. Syrax vise le train dans les cours du Donjon Rouge ; les traits partis de la tour du sud-est et du marché aux poissons la font rompre avant la flamme, sans blessure. Vhagar effectue un vol haut de reconnaissance et revient à Rhaenys sans essuyer de tir. Shrykos, à bout d'endurance, reste au repos.
+
+À la Gadoue, le train noir arrive derrière le seuil à la minute 14. Les hommes d'armes (3) gagnent le port ; les hommes d'armes (4) traversent la Gadoue puis rencontrent la ligne verte au marché à la minute 26. Ils s'arrêtent sans attaquer et leur marche vers la barbacane reste inachevée. Les maçons verts constatent les deux barricades achevées et n'en bâtissent pas une nouvelle. Les septons de la Vieille Porte ne peuvent plus infléchir une foule déjà en émeute. Aucun combat terrestre nouveau n'a lieu.

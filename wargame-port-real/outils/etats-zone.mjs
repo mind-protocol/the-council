@@ -104,7 +104,7 @@ export function etatsDesZones({ vue, camp, carte, types, cfg = {}, batailles = [
   const dragonsEnnemis = obs.filter((o) => estDragon(o) && typeObs(o) !== 'dragon-enchaine' && !A_LA_CHAINE.test(o.estimation || '') && !HORS_JEU.test(o.estimation || ''));
   const batteries = obs.filter(estBatterie);
   const posture = (f) => `${f.posture || ''} ${f.etat || ''}`;
-  const nosDragons = forces.filter((f) => famille[f.type] === 'dragons' && f.type !== 'dragon-enchaine' && !A_LA_CHAINE.test(posture(f)));
+  const nosDragons = forces.filter((f) => famille[f.type] === 'dragons' && (f.libre === true || (f.type !== 'dragon-enchaine' && !A_LA_CHAINE.test(posture(f)))));
   const peutVoler = (f) => !((f.endurance ?? 1) <= 0) && !(f.repos_tours > 0) && !HORS_JEU.test(`${f.etat_cavalier || ''}`);
   const pasDeVol = (f) => ((f.endurance ?? 1) <= 0 ? 'endurance à zéro, doit se reposer' : f.repos_tours > 0 ? `au repos encore ${pluriel(f.repos_tours, 'tour')}` : 'sans cavalier en état');
 

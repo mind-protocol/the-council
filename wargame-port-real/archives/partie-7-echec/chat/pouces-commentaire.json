@@ -1,0 +1,303 @@
+{
+  "_": "Les pouces du spectateur de la tribune sur les commentaires (outils/pouces.mjs). Les extraits parlent des deux camps : ce fichier ne se montre qu'à la tribune.",
+  "partie": "prise-de-port-real",
+  "pouces": [
+    {
+      "quand": "2026-12-11T12:32:48.091Z",
+      "passage": 1,
+      "tour": 5,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "⚔️ **500 attaquants contre 750 défenseurs**, mais seulement 120 engagés de chaque côté : voilà pourquoi la masse ne suffit pas aux Dragons. La reconstitution avec `horloge-combat.mjs`, fonctions `entreesParDefaut` et `calculer`, donne un rapport de mêlée de 43",
+      "le": "2026-12-11T12:33:59.863Z"
+    },
+    {
+      "quand": "2026-12-11T12:32:48.091Z",
+      "passage": 4,
+      "tour": 5,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — tactique : préserver la cible explicite.** Dans `serveur.mjs`, fonction `composerFeuille`, normaliser aussi `{ \"observation\": \"obs-…\" }` vers le format canonique `{ \"genre\": \"observation\", \"id\": \"obs-…\" }`, après vérification dans la vue du d",
+      "le": "2026-12-11T12:34:54.934Z"
+    },
+    {
+      "quand": "2026-12-11T12:33:46.370Z",
+      "passage": 2,
+      "tour": 6,
+      "moment": "question",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — réalisme et tactique : empêcher la barricade arrière de protéger automatiquement la porte.** Dans `outils/horloge-combat.mjs`, fonction `entreesParDefaut`, pour un combat de passage `porte`, n'accorder le −2 de barricade que si l'ouvrage est ",
+      "le": "2026-12-11T12:35:58.436Z"
+    },
+    {
+      "quand": "2026-12-11T12:50:49.201Z",
+      "passage": 0,
+      "tour": 6,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "📜 **Le dossier disponible ne confirme pas une clôture du tour 6.** `mj/calculs.jsonl` contient un seul calcul du tour 6, sans `fin-de-tour` ; les comptes rendus annoncés sont absents, et `etat/verite.json` reste au jour 3, deuxième heure. Je peux donc analyse",
+      "le": "2026-12-11T12:51:19.271Z"
+    },
+    {
+      "quand": "2026-12-11T12:50:49.201Z",
+      "passage": 3,
+      "tour": 6,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — réalisme et tactique : reconnaître les assaillants restés au contact extérieur.** Dans `outils/horloge.mjs`, fonction `avancer`, compléter la sélection de reprise par les identifiants de `c.attaquants` encore au débouché extérieur du passage,",
+      "le": "2026-12-11T12:52:08.375Z"
+    },
+    {
+      "quand": "2026-12-11T12:51:34.128Z",
+      "passage": 3,
+      "tour": 6,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "⏳ **Proposition — réalisme** : ajouter dans `prompts/conseiller.md`, pour le chef des armées noir : *« Quand tu annonces des lettres envoyées, distingue leur délai de trajet du premier moment où le destinataire pourra modifier ses ordres ; si ce moment est inc",
+      "le": "2026-12-11T12:54:32.055Z"
+    },
+    {
+      "quand": "2026-12-11T13:05:07.370Z",
+      "passage": 4,
+      "tour": 7,
+      "moment": "avant",
+      "avis": "haut",
+      "extrait": "🔧 **Proposition — stratégie et réalisme : donner à Corlys le manifeste de ses bâtiments.** Dans `serveur.mjs`, fonction `jouerCommandants`, enrichir la vue remise au commandant naval d’un champ `passagers` par navire : identifiant de la troupe amie embarquée,",
+      "le": "2026-12-11T13:09:54.633Z"
+    },
+    {
+      "quand": "2026-12-11T13:06:08.049Z",
+      "passage": 3,
+      "tour": 7,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — réalisme et tactique : conserver les pertes fractionnaires des tirs.** Dans `horloge-resout.mjs`, fonction `tirer`, et son équivalent `resoudre.mjs`, fonction `tir`, cumuler sur la cible la fraction non convertie en pertes au lieu de la suppr",
+      "le": "2026-12-11T13:11:24.754Z"
+    },
+    {
+      "quand": "2026-12-11T13:16:58.839Z",
+      "passage": 0,
+      "tour": 8,
+      "moment": "avant",
+      "avis": "haut",
+      "extrait": "📜 **Corlys manque d'un manifeste, pas seulement d'audace.** La lettre royale du tour 8 contredit son dernier rapport, qui annonçait des transports sans passagers ; sa vue de bataille montre effectivement les cogues sans liste d'occupants, alors que `etat/veri",
+      "le": "2026-12-11T13:19:07.489Z"
+    },
+    {
+      "quand": "2026-12-11T13:19:45.500Z",
+      "passage": 4,
+      "tour": 8,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — tactique : conserver l'heure du dernier tir entre les tours.** Dans `outils/horloge-resout.mjs`, fonction `tirer`, enregistrer sur le pion une date absolue en minutes et appliquer l'intervalle de 120 minutes à cette date, plutôt qu'au seul ét",
+      "le": "2026-12-11T13:23:02.830Z"
+    },
+    {
+      "quand": "2026-12-11T13:47:17.974Z",
+      "passage": 3,
+      "tour": 10,
+      "moment": "avant",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — réalisme et tactique : conserver les quarts d'heure de fatigue d'un tour à l'autre.** Dans `horloge-combat.mjs`, fonction `manche`, mémoriser sur les combattants les manches d'effort non encore comptabilisées, puis appeler la logique de `fati",
+      "le": "2026-12-11T13:50:13.546Z"
+    },
+    {
+      "quand": "2026-12-11T13:49:43.741Z",
+      "passage": 0,
+      "tour": 10,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "⚔️ **L'assaut s'arrête dès la première manche, mais paie une heure entière de pertes.** Les tirs infligent d'abord 30 pertes aux hommes d'armes : 10 par les arbalétriers, puis 20 par le scorpion ; la mêlée ajoute **51 pertes noires contre 14 vertes**, avec l'i",
+      "le": "2026-12-11T13:54:03.458Z"
+    },
+    {
+      "quand": "2026-12-11T14:04:22.684Z",
+      "passage": 3,
+      "tour": 11,
+      "moment": "avant",
+      "avis": "haut",
+      "extrait": "📜 **Proposition — stratégie et réalisme, à Rhaenyra : donner la priorité au rétablissement du Nord avant son déplacement vers Fer.** La lettre pouvait demander : *« Rompez le contact en ordre, regroupez-vous vers votre train à la Grange-aux-Dîmes par votre ar",
+      "le": "2026-12-11T14:08:36.504Z"
+    },
+    {
+      "quand": "2026-12-11T14:07:18.895Z",
+      "passage": 4,
+      "tour": 11,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — réalisme et tactique : empêcher le repos automatique sous une menace de tir effective.** Dans `outils/resoudre.mjs`, fonction `finDeTour`, compléter le test de secteur par un contrôle de portée et de ligne de tir des ennemis, même placés dans",
+      "le": "2026-12-11T14:13:44.247Z"
+    },
+    {
+      "quand": "2026-12-11T14:07:47.133Z",
+      "passage": 4,
+      "tour": 11,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "📜 **Proposition — stratégie et réalisme, à Luthor : choisir le débarquement déjà accessible plutôt qu’attendre un déplacement naval.** À sa prochaine prise d’ordres, il peut remplacer la destination amont de ses 80 coupe-jarrets par : *« Débarquez au môle au ",
+      "le": "2026-12-11T14:18:11.029Z"
+    },
+    {
+      "quand": "2026-12-11T14:36:15.552Z",
+      "passage": 3,
+      "tour": 14,
+      "moment": "avant",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — réalisme et tactique : arrêter une frappe ponctuelle dont la cible reste indéterminée.** Dans `outils/horloge.mjs`, avant le ticket automatique de `bruler-point`, envoyer à l’arbitre les ordres qui donnent des coordonnées hors enceinte close ",
+      "le": "2026-12-11T14:38:52.802Z"
+    },
+    {
+      "quand": "2026-12-11T14:38:53.193Z",
+      "passage": 4,
+      "tour": 14,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "📜 **Proposition — stratégie et réalisme, à Rhaenyra : annuler explicitement la réunion avec le train perdu.** Écrire à Lorent : *« Notre état indique vos chariots détruits ; ne poursuivez plus leur rendez-vous. Achevez votre dégagement et choisissez sur votre",
+      "le": "2026-12-11T14:41:09.455Z"
+    },
+    {
+      "quand": "2026-12-11T14:38:56.338Z",
+      "passage": 4,
+      "tour": 14,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — réalisme et tactique : faire reconnaître les attaques de l’horloge par le repos des dragons.** Dans `outils/resoudre.mjs`, fonction `finDeTour`, compléter `aAgi` avec les actions de dragon journalisées par l’horloge, et interdire la récupérat",
+      "le": "2026-12-11T14:42:49.902Z"
+    },
+    {
+      "quand": "2026-12-11T14:46:08.961Z",
+      "passage": 2,
+      "tour": 16,
+      "moment": "question",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — tactique : ne plus valider automatiquement la feuille de remplacement « sans vue ».** Dans `serveur.mjs`, fonction `jouerIA`, remplacer l’enregistrement de la feuille vide après échec de récupération des vues par une erreur explicite indiquan",
+      "le": "2026-12-11T14:48:57.792Z"
+    },
+    {
+      "quand": "2026-12-11T15:17:31.857Z",
+      "passage": 3,
+      "tour": 18,
+      "moment": "avant",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — réalisme et tactique : faire arbitrer la mise en place d’une couverture aérienne même sans ennemi présent.** Dans `outils/horloge.mjs`, `avancer`, remplacer pour `couvrir` cette sortie en simple note par une question à l’arbitre sur le décoll",
+      "le": "2026-12-11T15:20:17.785Z"
+    },
+    {
+      "quand": "2026-12-11T15:47:56.993Z",
+      "passage": 1,
+      "tour": 19,
+      "moment": "avant",
+      "avis": "haut",
+      "extrait": "🐉 **Otto veut libérer les dragons, mais son verbe informatique signifie lancer du feu.** Les trois ordres `dechainer` demandent explicitement de retirer les chaînes pour permettre la fuite, sans attaque ni flamme. Or, dans `outils/horloge-resout.mjs`, la tabl",
+      "le": "2026-12-11T15:49:17.040Z"
+    },
+    {
+      "quand": "2026-12-11T15:47:56.993Z",
+      "passage": 2,
+      "tour": 19,
+      "moment": "avant",
+      "avis": "haut",
+      "extrait": "🏰 **La position des dragons ne correspond pas non plus à l’enjeu décrit par les ordres.** Dreamfyre, Shrykos et Morghul sont tous enregistrés dans `rhaenys`, alors que l’incendie de niveau 2 est dans `fosse-dragons` ; les coordonnées demandées aux trois ordre",
+      "le": "2026-12-11T15:49:44.424Z"
+    },
+    {
+      "quand": "2026-12-11T16:08:36.367Z",
+      "passage": 1,
+      "tour": 20,
+      "moment": "avant",
+      "avis": "haut",
+      "extrait": "⚓ **Corlys formule enfin un remorquage précis, mais une restriction du moteur menace encore son exécution.** Il désigne les quatre cogues, leur affecte quatre galères et leur donne le même rendez-vous au môle au grain. Pourtant, dans `outils/horloge-suit.mjs`,",
+      "le": "2026-12-11T16:47:55.216Z"
+    },
+    {
+      "quand": "2026-12-11T16:13:38.175Z",
+      "passage": 4,
+      "tour": 20,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — réalisme et tactique : vérifier le contact avant tout dégât de porte.** Dans `outils/horloge-resout.mjs`, `battre`, refuser une frappe si son auteur est encore embarqué ou si sa position à la minute du ticket n’a pas atteint le pied de la por",
+      "le": "2026-12-11T17:07:05.431Z"
+    },
+    {
+      "quand": "2026-12-11T17:39:43.650Z",
+      "passage": 4,
+      "tour": 22,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "📜 **Proposition — stratégie et réalisme, à Rhaenyra : trancher le rendez-vous des gardes dans une lettre à Luthor.** *« Annulez pour la garde embarquée le débarquement au quai d’amont ; adoptez le quai d’aval demandé par Corlys. Ne comptez les 200 hommes disp",
+      "le": "2026-12-11T17:42:05.603Z"
+    },
+    {
+      "quand": "2026-12-11T17:39:43.743Z",
+      "passage": 3,
+      "tour": 22,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — réalisme et tactique : empêcher la remise automatique à la chaîne dans un antre embrasé.** Dans `outils/dragon-libre.mjs`, `dragonsLibres`, si le résultat de retour vise un secteur de feu au moins égal à 2, conserver le dragon libre et le lai",
+      "le": "2026-12-11T17:43:44.789Z"
+    },
+    {
+      "quand": "2026-12-11T17:45:49.913Z",
+      "passage": 2,
+      "tour": 23,
+      "moment": "avant",
+      "avis": "haut",
+      "extrait": "⚓ **Rhaenyra traite deux blocages précis plutôt que répéter l’assaut.** Ses lettres fixent l’aval comme rendez-vous commun et chargent Darklyn de désigner l’appui arrière permettant la jonction des 400 hommes : **bons choix de coordination**, conformes au cale",
+      "le": "2026-12-11T17:49:24.248Z"
+    },
+    {
+      "quand": "2026-12-11T17:48:05.347Z",
+      "passage": 3,
+      "tour": 23,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — réalisme et tactique : empêcher une clôture sans chronologie exploitable.** Dans `outils/resoudre.mjs`, `finDeTour`, vérifier avant toute modification que la chronologie du tour existe et couvre sa durée ; sinon demander une chronologie datée",
+      "le": "2026-12-11T17:51:39.394Z"
+    },
+    {
+      "quand": "2026-12-11T17:59:15.109Z",
+      "passage": 3,
+      "tour": 24,
+      "moment": "avant",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — réalisme et tactique : transmettre les ouvrages amis constatables au commandant local.** Dans `outils/vues.mjs`, `commandement`, ajouter aux vues de bataille les barricades amies construites par leurs membres et situées dans un secteur qu’ils",
+      "le": "2026-12-11T18:02:39.850Z"
+    },
+    {
+      "quand": "2026-12-11T18:04:55.095Z",
+      "passage": 0,
+      "tour": 24,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "⚔️ **La mêlée reprend contre des piquiers qui ont quitté le passage.** `mj/calculs.jsonl` inscrit quatre manches à la Gadoue, avec **44 pertes noires et 19 vertes**, alors que les piquiers restent au marché aux poissons et qu’aucune poursuite noire n’est enreg",
+      "le": "2026-12-11T18:08:31.271Z"
+    },
+    {
+      "quand": "2026-12-11T18:04:55.095Z",
+      "passage": 1,
+      "tour": 24,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "⚓ **Le débarquement échoue désormais sur la carte, plus sur la coordination.** Les deux chefs ont choisi l’aval ; `naviguer` calcule correctement les 150 mètres d’approche à la rame, à 5 km/h, et annonce l’arrivée. Mais `outils/sol.mjs`, `recalerSol`, rejette ",
+      "le": "2026-12-11T18:09:07.379Z"
+    },
+    {
+      "quand": "2026-12-11T18:31:59.909Z",
+      "passage": 4,
+      "tour": 26,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "🔧 **Suggestion — réalisme et tactique : compter la fatigue de relève par effort cumulé, pas par parité du tour.** Dans `outils/resoudre.mjs`, `combat`, remplacer `j.tour % 2` par un compteur persistant d’effort propre à chaque troupe, cohérent avec celui util",
+      "le": "2026-12-11T18:35:43.823Z"
+    },
+    {
+      "quand": "2026-12-11T18:49:57.956Z",
+      "passage": 3,
+      "tour": 27,
+      "moment": "apres",
+      "avis": "haut",
+      "extrait": "🎯 **Suggestion — tactique : fixer le profil des petits dragons avant leur première chasse.** Dans `outils/dragon-libre.mjs`, au début de `dragonsLibres`, initialiser les champs manquants des dragons libérés de taille 1 avec le profil désormais arbitré — feu 1",
+      "le": "2026-12-11T18:55:05.391Z"
+    }
+  ]
+}

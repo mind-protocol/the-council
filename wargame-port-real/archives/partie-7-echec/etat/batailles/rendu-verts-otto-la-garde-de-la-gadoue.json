@@ -1,0 +1,118 @@
+{
+  "tour": 33,
+  "dernier": "9a8199b60ba279af7545e2332675a25b3d449c89",
+  "a_message": true,
+  "rendus": {
+    "317a309b22bca07bbeebfec9733fa7f380fc64f1": {
+      "ordres": [
+        {
+          "unite": "gadoue-scorpions",
+          "verbe": {
+            "id": "tirer-dragon",
+            "libelle": "Tirer sur un dragon",
+            "libre": false
+          },
+          "cible": "obs-syrax",
+          "quand": "immédiatement",
+          "but": "J'exécute la mission d'Otto et protège le marché : Syrax vient d'être observé en vol à la porte de la Gadoue, à 332 m de la batterie, donc à portée. Ouvrir le feu sur ce dragon identifié, puis constater l'effet ; ne pas tirer sur les hommes d'armes à leur ancienne position.",
+          "condition": "Tirer seulement tant qu'un dragon ennemi est actuellement visible à 350 m ou moins. Garder au moins six traits ; arrêter dès qu'il n'est plus visible ou que six traits restent. Ne pas déplacer la batterie."
+        },
+        {
+          "unite": "gadoue-archers",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3418,
+            "y": 973
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre défensif : tenir le débouché du marché derrière les ouvrages et observer les approches depuis cette ligne. Les cibles terrestres connues sont hors de portée ; pas de charge.",
+          "condition": "Ne tirer que sur une cible terrestre identifiée à portée. Si les ouvrages sont débordés, couvrir le retrait vers le dernier couvert intérieur accessible sans poursuivre vers la porte perdue."
+        },
+        {
+          "unite": "gadoue-piques",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3495,
+            "y": 972
+          },
+          "quand": "immédiatement",
+          "but": "J'exécute l'ordre défensif : conserver les piquiers reposés en réserve derrière les ouvrages, protéger le train et arrêter toute intrusion qui menace le marché.",
+          "condition": "Pas de sortie ni de reconquête de la Gadoue. Si le marché est débordé, gagner le dernier couvert intérieur accessible et demander l'accueil au château sans présumer une porte ouverte."
+        }
+      ],
+      "rapport": {
+        "texte": "Seigneur Otto, Syrax est signalé en vol à la porte de la Gadoue ; les scorpions le voient à 332 m, dans leur portée. Je leur ordonne de tirer sur lui, en gardant six traits. Les hommes d'armes restent une observation ancienne : aucun tir sur leur position passée. Les archers tiennent le débouché, hors de portée des cibles terrestres connues ; les piquiers reposés restent en réserve. Les deux ouvrages du marché sont enregistrés finis. Je ne peux pas confirmer que la route du château est libre.",
+        "ordres": [
+          "gadoue-scorpions Tirer sur un dragon — J'exécute la mission d'Otto et protège le marché : Syrax vient d'être observé en vol à la porte de la Gadoue, à 332 m de la batterie, donc à portée. Ouvrir le feu sur ce dragon identifié, puis constater l'effet ; ne pas tirer sur les hommes d'armes à leur ancienne position.",
+          "gadoue-archers Tenir — J'exécute l'ordre défensif : tenir le débouché du marché derrière les ouvrages et observer les approches depuis cette ligne. Les cibles terrestres connues sont hors de portée ; pas de charge.",
+          "gadoue-piques Tenir — J'exécute l'ordre défensif : conserver les piquiers reposés en réserve derrière les ouvrages, protéger le train et arrêter toute intrusion qui menace le marché."
+        ]
+      }
+    },
+    "9a8199b60ba279af7545e2332675a25b3d449c89": {
+      "ordres": [
+        {
+          "unite": "gadoue-scorpions",
+          "verbe": {
+            "id": "tirer-dragon",
+            "libelle": "Tirer sur un dragon",
+            "libre": false
+          },
+          "cible": "obs-syrax",
+          "quand": "immédiatement",
+          "but": "J'exécute le nouvel ordre d'Otto : interdire le dragon qui menace le marché. Syrax, blessée lors de sa pose selon le message reçu, est la cible prioritaire ; le dernier relevé la place à la porte de la Gadoue, à 332 m de nos engins, dans leur portée. Tirer seulement si elle est réellement visible, puis constater l'effet.",
+          "condition": "Cesser si Syrax n'est plus visible ou à portée. Ne tirer ni à travers Vhagar ni dans une mêlée de dragons ; si Vhagar s'interpose, retenir la salve jusqu'à séparation nette. Une autre bête noire menaçant la même approche peut remplacer Syrax si elle est clairement identifiée et séparée. Ne pas avancer ; garder six traits si l'ennemi rompt et disparaît. Pas de tir sur les hommes d'armes tant que le dragon menace.",
+          "parvient_min": 18
+        },
+        {
+          "unite": "gadoue-archers",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3418,
+            "y": 973
+          },
+          "quand": "immédiatement",
+          "but": "Tenir le débouché du marché derrière les ouvrages et observer les approches. Les cibles terrestres connues sont à 258 m, hors de portée des archers : pas de charge ni de tir hors portée.",
+          "condition": "Si une colonne atteint les ouvrages, défendre le passage depuis les couverts ; ne pas poursuivre hors du marché.",
+          "parvient_min": 18
+        },
+        {
+          "unite": "gadoue-piques",
+          "verbe": {
+            "id": "tenir",
+            "libelle": "Tenir",
+            "libre": false
+          },
+          "lieu": {
+            "x": 3495,
+            "y": 972
+          },
+          "quand": "immédiatement",
+          "but": "Garder les piquiers reposés en réserve derrière les ouvrages, le train protégé et le passage défendu ; aucune sortie pour poursuivre le dragon.",
+          "condition": "Si une colonne terrestre atteint les ouvrages, la repousser depuis le marché sans poursuite. Si le marché est débordé, gagner le dernier couvert intérieur accessible et demander l'accueil au château sans présumer une porte ouverte.",
+          "parvient_min": 18
+        }
+      ],
+      "rapport": {
+        "texte": "Seigneur Otto, reçu. Vos nouvelles disent Syrax blessée lors de sa pose vers la Gadoue ; notre dernier relevé la voyait en vol à la porte, à 332 m des scorpions. J'ordonne le tir sur elle seulement si elle reste visible et séparée de Vhagar ou de toute mêlée de dragons. La batterie ne bougera pas et gardera six traits si le dragon rompt et disparaît. Je ne dépense rien contre les hommes d'armes tant que le dragon menace. Les archers tiennent les ouvrages ; les piquiers restent en réserve. Je vous rapporterai les tirs et les traits restants, sans prétendre connaître l'arrivée de Vhagar.",
+        "ordres": [
+          "gadoue-scorpions Tirer sur un dragon — J'exécute le nouvel ordre d'Otto : interdire le dragon qui menace le marché. Syrax, blessée lors de sa pose selon le message reçu, est la cible prioritaire ; le dernier relevé la place à la porte de la Gadoue, à 332 m de nos engins, dans leur portée. Tirer seulement si elle est réellement visible, puis constater l'effet.",
+          "gadoue-archers Tenir — Tenir le débouché du marché derrière les ouvrages et observer les approches. Les cibles terrestres connues sont à 258 m, hors de portée des archers : pas de charge ni de tir hors portée.",
+          "gadoue-piques Tenir — Garder les piquiers reposés en réserve derrière les ouvrages, le train protégé et le passage défendu ; aucune sortie pour poursuivre le dragon."
+        ]
+      }
+    }
+  }
+}

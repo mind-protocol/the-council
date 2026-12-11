@@ -36,6 +36,7 @@ Les coordonnées sont en mètres ; y croît vers le nord.
    une courtine, un guet contre le feu, des chasseurs de dragons là où un dragon viendra — et ne valent rien ailleurs.
 5. **Dépense presque tout.** Les points non dépensés sont perdus.
 6. **Place chaque pion là où il sert dès le premier tour** : la troupe qui doit tenir une porte est à cette porte.
+7. **La flotte a aussi un enjeu de victoire** : à la fin, chacune des voies maritimes (baie, embouchure, Néra en amont) vaut +1 aux Noirs ou −1 si les Verts y dominent par une force navale au moins deux fois supérieure, jusqu'à ±3 au total. Seules comptent les coques opérationnelles des navires de combat (coques × qualité) ; les transports ne tiennent pas une voie. Pour les Verts, une flotte bien placée peut donc retirer trois points à l'attaquant ; ne l'achète pas sans prévoir où elle disputera la mer.
 
 ## Les règles de la composition (elles sont vérifiées, et un seul refus fait rejeter toute l'armée)
 

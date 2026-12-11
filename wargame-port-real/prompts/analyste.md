@@ -31,7 +31,10 @@ Mieux vaut un constat prouvé par le code et les chiffres que cinq impressions.
   écrase les autres, celle qui ne pèse jamais. Les seuils sont 25 / 35 / 45 ; sans Donjon tenu, l'issue est plafonnée
   à « Victoire amère ». Portes et quartiers partagent désormais un plafond de 10 points, les portes étant comptées
   d'abord. Le score inclut aussi les lieux intérieurs tenus (trois au plus) et la pression croissante de l'ost :
-  vérifie que ces lignes rendent l'assaut urgent sans effacer les autres choix tactiques.
+  vérifie que ces lignes rendent l'assaut urgent sans effacer les autres choix tactiques. La domination maritime ajoute
+  ou retire jusqu'à 3 points : +1 aux Noirs ou −1 si les Verts dominent chacune des voies baie / embouchure / Néra amont
+  par au moins 2:1 en coques opérationnelles de combat pondérées par qualité. Regarde si cet enjeu justifie enfin une
+  flotte verte, si les forces sont placées sur les bonnes voies, et si 3 points créent un vrai arbitrage de composition.
 - **Qui savait quoi, et pourquoi.** Quand un général ou un commandant agit à contresens, ne dis pas « il s'est
   trompé » : retrouve **ce qui lui a été donné**. Sa vue (`etat/vue-<camp>.json`), ce que voit sa bataille
   (`etat/batailles/`), son compte rendu, sa lettre, son carnet — puis **le code qui a décidé de ce qu'il reçoit**

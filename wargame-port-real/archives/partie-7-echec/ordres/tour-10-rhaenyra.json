@@ -1,0 +1,323 @@
+{
+  "format": "wargame-port-real/ordres@1",
+  "partie": "prise-de-port-real",
+  "echelle": "ville",
+  "tour": 10,
+  "phase": "assaut",
+  "moment": "Troisième jour, sixième heure du jour — une heure",
+  "joueur": "rhaenyra",
+  "joueur_nom": "Rhaenyra Targaryen",
+  "camp": "noirs",
+  "rendu_par": "humain",
+  "rendu_le": "2026-12-11T13:45:29.759Z",
+  "avertissements": [
+    "Sans effet — Caraxès : « Supprimer une défense » ATTEND un moment (« Après réception et identification certaine des positions amies et enne »). L'horloge ne joue pas seule la passe d'un dragon qui attend : elle n'aura lieu que si l'arbitre juge le moment venu, et son effet (têtes baissées au rempart, colère du quartier) peut ne jamais exister. Si tu la veux à coup sûr ce tour, écris « quand » : « immédiatement » et vide « condition ».",
+    "Sans effet — Caraxès : « Supprimer une défense » demande une cible nommée (une batterie, une troupe du rempart) ; sans cible, rien n'est calculé."
+  ],
+  "signaux": [],
+  "plis": [],
+  "ordres": [
+    {
+      "rang": 1,
+      "unite": {
+        "id": "caraxes",
+        "nom": "Caraxès",
+        "type": "dragon",
+        "categorie": "dragon",
+        "commandant": "Daemon Targaryen",
+        "position": {
+          "x": 955,
+          "y": 362,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "Le moulin du Gué",
+            "id": "moulin-gue",
+            "distance_m": 614,
+            "distance_texte": "600 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La plaine du couchant — 600 m au sud-est de : Le moulin du Gué"
+        }
+      },
+      "verbe": {
+        "id": "supprimer-defense",
+        "libelle": "Supprimer une défense",
+        "libre": false,
+        "lourd": true
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": {
+        "mode": "ligne-droite",
+        "distance_m": 3437,
+        "duree_h": 0.03,
+        "distance_texte": "3,4 km",
+        "duree_texte": "2 min",
+        "vitesse_texte": "110 km/h en ligne droite",
+        "depart": {
+          "x": 955,
+          "y": 362,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "plaine-couchant",
+            "nom": "La plaine du couchant"
+          },
+          "repere": {
+            "nom": "Le moulin du Gué",
+            "id": "moulin-gue",
+            "distance_m": 614,
+            "distance_texte": "600 m",
+            "direction": "au sud-est"
+          },
+          "texte": "La plaine du couchant — 600 m au sud-est de : Le moulin du Gué"
+        },
+        "arrivee": {
+          "x": 3144,
+          "y": 3012,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La porte des Dragons — La porte des Dragons"
+        },
+        "rues": [],
+        "portes": [],
+        "avertissements": [],
+        "points": [
+          [955, 362], [3144, 3012]
+        ]
+      },
+      "formation": null,
+      "quand": "Après réception et identification certaine des positions amies et ennemies.",
+      "but": "Daemon, la reine maintient l’assaut de Lorent, prévenu de cet appui demandé sans heure garantie. Attaquez les arbalétriers ennemis par une passe, puis intimidez sans feu les autres défenseurs. Une fois terminé, revenez auprès de la reine et posez Caraxès près d’elle, sur un emplacement dégagé, pour lui rendre compte.",
+      "condition": "Cette demande remplace les précédentes encore inexécutées ; si l’appui précédent est déjà accompli, une seule nouvelle passe est autorisée. N’attaquez que des ennemis distincts de nos hommes ; s’ils sont mêlés, limitez-vous à l’intimidation sans feu. Si le passage est déjà tenu ou la cible partie, ne poursuivez pas et revenez. Aucun incendie volontaire ni répétition automatique. Si la reine s’est déplacée, vérifiez sa position avant de vous poser ; si ses abords ne permettent pas une pose sûre, posez-vous au plus près en sûreté et faites-la prévenir.",
+      "suite": null,
+      "arret": "",
+      "roles": "",
+      "bataille": null,
+      "reorganisation": null,
+      "transmission": {
+        "mode": "messager",
+        "porteur": "cavalier",
+        "depart": {
+          "x": 4314,
+          "y": 482
+        },
+        "distance_m": 3443,
+        "duree_h": 0.48,
+        "distance_texte": "3,4 km",
+        "duree_texte": "29 min",
+        "dans_le_tour": true,
+        "texte": "par messager à cheval, depuis le chef (avec Syrax)",
+        "points": [
+          [4314, 482], [4260, 500], [1740, 500], [1700, 540], [1420, 540], [1380, 500], [1060, 500], [980, 420], [955, 362]
+        ]
+      },
+      "porte_ordre": null
+    },
+    {
+      "rang": 2,
+      "unite": {
+        "id": "n2-coupe-jarrets-1",
+        "nom": "Coupe-jarrets",
+        "type": "coupe-jarrets",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3624,
+          "y": 120,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "nera-amont",
+            "nom": "La Néra en amont"
+          },
+          "repere": {
+            "nom": "Le mole au grain",
+            "distance_m": 0,
+            "distance_texte": "0 m",
+            "direction": null
+          },
+          "texte": "La Néra en amont — Le mole au grain"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3860,
+        "y": 480,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "port",
+          "nom": "Le port et ses hangars"
+        },
+        "repere": {
+          "nom": "Le bureau du maître de port",
+          "distance_m": 174,
+          "distance_texte": "150 m",
+          "direction": "au sud-ouest"
+        },
+        "texte": "Le port et ses hangars — 150 m au sud-ouest de : Le bureau du maître de port"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Luthor, votre objectif d’infiltration demeure. Corlys nous rapporte qu’il abandonne les déplacements infructueux pour tenter le débarquement aux appontements déjà atteints. **Accordez avec lui un accès réellement utilisable**, plutôt que de maintenir une destination incompatible avec celle du navire qui vous porte. Vous choisissez ensemble l’exécution ; annoncez votre force disponible, puis poursuivez discrètement vers le passage confirmé.",
+      "condition": "Si vous avez déjà débarqué à réception, poursuivez votre mission sans revenir en arrière et communiquez votre position à Corlys. Si vous êtes encore embarqué, faites confirmer avec lui l’accès commun et le moyen de l’atteindre ; si cet accès est impossible, rapportez l’obstacle précis plutôt que de répéter la même tentative. Si le passage est découvert ou gardé, ne forcez pas son étranglement à l’aveugle et signalez ce qui le ferme.",
+      "suite": null,
+      "arret": "Ne considérez aucun appontement comme sûr sur cette seule lettre. Ne comptez pas les hommes séparés parmi votre force prête à agir. Maintenez l’interdiction d’assaut isolé et ne révélez pas volontairement le passage avant de pouvoir soutenir la jonction.",
+      "roles": "",
+      "message": {
+        "mission": "Luthor, votre objectif d’infiltration demeure. Corlys nous rapporte qu’il abandonne les déplacements infructueux pour tenter le débarquement aux appontements déjà atteints. **Accordez avec lui un accès réellement utilisable**, plutôt que de maintenir une destination incompatible avec celle du navire qui vous porte. Vous choisissez ensemble l’exécution ; annoncez votre force disponible, puis poursuivez discrètement vers le passage confirmé.",
+        "limite": "Ne considérez aucun appontement comme sûr sur cette seule lettre. Ne comptez pas les hommes séparés parmi votre force prête à agir. Maintenez l’interdiction d’assaut isolé et ne révélez pas volontairement le passage avant de pouvoir soutenir la jonction.",
+        "imprevu": "Si vous avez déjà débarqué à réception, poursuivez votre mission sans revenir en arrière et communiquez votre position à Corlys. Si vous êtes encore embarqué, faites confirmer avec lui l’accès commun et le moyen de l’atteindre ; si cet accès est impossible, rapportez l’obstacle précis plutôt que de répéter la même tentative. Si le passage est découvert ou gardé, ne forcez pas son étranglement à l’aveugle et signalez ce qui le ferme.",
+        "compte_rendu": "Rapportez dès l’accord obtenu le débarquement possible et son délai ; dès la mise à terre, votre force réellement disponible. Annoncez ensuite l’arrivée au passage, l’état de son accès et le nombre effectivement franchi avant de vous déclarer prêt pour la jonction."
+      },
+      "bataille": {
+        "id": "rhaenyra-infiltration",
+        "nom": "Infiltration",
+        "chef": "le capitaine des Coupe-jarrets",
+        "membres": [
+          {
+            "id": "n2-coupe-jarrets-1",
+            "nom": "Coupe-jarrets"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "n2-garde-de-maison-1",
+            "nom": "Garde de maison"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    },
+    {
+      "rang": 3,
+      "unite": {
+        "id": "n2-hommes-d-armes-5",
+        "nom": "Hommes d'armes (5)",
+        "type": "hommes-d-armes",
+        "categorie": "colonne",
+        "commandant": "",
+        "position": {
+          "x": 3150,
+          "y": 3055,
+          "dans_les_murs": false,
+          "secteur": {
+            "id": "porte-dragons",
+            "nom": "La porte des Dragons"
+          },
+          "repere": {
+            "nom": "La porte des Dragons",
+            "distance_m": 43,
+            "distance_texte": "40 m",
+            "direction": "au nord"
+          },
+          "texte": "La porte des Dragons — 40 m au nord de : La porte des Dragons"
+        }
+      },
+      "verbe": {
+        "id": "autre",
+        "libelle": "Message au commandant",
+        "libre": true,
+        "lourd": false
+      },
+      "lieu": {
+        "x": 3144,
+        "y": 3012,
+        "dans_les_murs": false,
+        "secteur": {
+          "id": "porte-dragons",
+          "nom": "La porte des Dragons"
+        },
+        "repere": {
+          "nom": "La porte des Dragons",
+          "distance_m": 0,
+          "distance_texte": "0 m",
+          "direction": null
+        },
+        "texte": "La porte des Dragons — La porte des Dragons"
+      },
+      "cible": null,
+      "axe": null,
+      "formation": null,
+      "quand": "immédiatement",
+      "but": "Ser Lorent, **la reine maintient la poursuite de l’assaut pour prendre et tenir le débouché** ; elle n’autorise pas la suspension proposée pour réorganisation. Elle renouvelle parallèlement la demande d’attaque des arbalétriers ennemis et d’intimidation par Caraxès. Daemon est informé que vous poursuivez l’assaut. Vos transmissions étant distinctes, cet appui n’est pas garanti à une heure précise : poursuivez selon votre vue, sans tenir le rempart pour neutralisé avant de le constater.",
+      "condition": "Si le passage est déjà pris à réception, assurez-en la possession plutôt que de recommencer l’assaut. Si l’appui paraît, exploitez seulement les effets réellement constatés ; s’il tarde ou échoue, ne supposez pas les défenses réduites. Si la situation devient critique, dégagez-vous en ordre conformément à votre limite et rapportez aussitôt la menace.",
+      "suite": null,
+      "arret": "Le repli reste réservé à une situation critique menaçant votre bataille de rupture ou d’encerclement. Pas de poursuite aveugle, d’offensive autonome sur la Fosse, d’incendie volontaire ni de pillage. Vous conservez la conduite tactique de votre bataille.",
+      "roles": "",
+      "message": {
+        "mission": "Ser Lorent, **la reine maintient la poursuite de l’assaut pour prendre et tenir le débouché** ; elle n’autorise pas la suspension proposée pour réorganisation. Elle renouvelle parallèlement la demande d’attaque des arbalétriers ennemis et d’intimidation par Caraxès. Daemon est informé que vous poursuivez l’assaut. Vos transmissions étant distinctes, cet appui n’est pas garanti à une heure précise : poursuivez selon votre vue, sans tenir le rempart pour neutralisé avant de le constater.",
+        "limite": "Le repli reste réservé à une situation critique menaçant votre bataille de rupture ou d’encerclement. Pas de poursuite aveugle, d’offensive autonome sur la Fosse, d’incendie volontaire ni de pillage. Vous conservez la conduite tactique de votre bataille.",
+        "imprevu": "Si le passage est déjà pris à réception, assurez-en la possession plutôt que de recommencer l’assaut. Si l’appui paraît, exploitez seulement les effets réellement constatés ; s’il tarde ou échoue, ne supposez pas les défenses réduites. Si la situation devient critique, dégagez-vous en ordre conformément à votre limite et rapportez aussitôt la menace.",
+        "compte_rendu": "Rapportez dès le débouché tenu son état et les défenses encore actives. Après tout passage aérien observé, dites ce qu’il a permis, les pertes et votre capacité à poursuivre ; signalez immédiatement une situation critique."
+      },
+      "bataille": {
+        "id": "rhaenyra-nord",
+        "nom": "Nord",
+        "chef": "le capitaine des Hommes d'armes",
+        "membres": [
+          {
+            "id": "n2-hommes-d-armes-5",
+            "nom": "Hommes d'armes (5)"
+          },
+          {
+            "id": "n2-hommes-d-armes-6",
+            "nom": "Hommes d'armes (6)"
+          },
+          {
+            "id": "n2-archers-2",
+            "nom": "Archers (2)"
+          },
+          {
+            "id": "n2-sapeurs-2",
+            "nom": "Sapeurs (2)"
+          }
+        ],
+        "detachees": [
+          {
+            "id": "n2-train-2",
+            "nom": "Train de bagages (2)"
+          }
+        ]
+      },
+      "reorganisation": null,
+      "transmission": null,
+      "porte_ordre": null
+    }
+  ]
+}

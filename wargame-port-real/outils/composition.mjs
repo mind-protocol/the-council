@@ -90,7 +90,7 @@ export function tirerAuHasard(selection, camp, siege) {
   return unites;
 }
 
-export function creerComposition({ racine, lirePartie, selection, estHumain = () => true, lancer = null, atelier = null, consigneLecons = () => '', journal = console.log, rangerBatailles = null }) {
+export function creerComposition({ racine, lirePartie, selection, estHumain = () => true, lancer = null, atelier = null, consigneLecons = () => '', journal = console.log, rangerBatailles = null, souffleur = null }) {
   const abs = (rel) => path.join(racine, ...rel.split('/'));
   const lireOuNul = (rel) => { try { return JSON.parse(fs.readFileSync(abs(rel), 'utf8')); } catch { return null; } };
   const ecrire = (rel, objet) => { fs.mkdirSync(path.dirname(abs(rel)), { recursive: true }); const tmp = abs(rel) + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(objet, null, 1) + '\n'); fs.renameSync(tmp, abs(rel)); };
@@ -114,7 +114,7 @@ export function creerComposition({ racine, lirePartie, selection, estHumain = ()
       parCamp[camp] = { compose_par: chef, nom: partie.sieges[chef]?.nom || chef, tenu_par: humain ? 'humain' : 'ia', scellee: scellee(camp), en_cours: enCours.has(camp), attend_le_lanceur: !humain && !scellee(camp) && !actif };
     }
     const s = siege && partie.sieges[siege];
-    return { ouverte: !!partie.composition?.ouverte, camps: parCamp, toutes_scellees: Object.values(parCamp).every((x) => x.scellee),
+    return { ouverte: !!partie.composition?.ouverte, choix: partie.composition?.choix ? { spectateur: !!partie.composition.choix.spectateur, souffleur: !!souffleur?.actif?.() } : null, camps: parCamp, toutes_scellees: Object.values(parCamp).every((x) => x.scellee),
       installation: installation?.erreur ? { erreur: installation.erreur } : null,
       reconnaissance: reco.etatPublic(),
       moi: s ? { siege, camp: s.camp, compose: selection.compositeurs(s.camp).includes(siege), scellee: scellee(s.camp) || !!fichierDe(s.camp)?.scelles?.[siege],
@@ -294,6 +294,12 @@ export function creerComposition({ racine, lirePartie, selection, estHumain = ()
     if (r.status !== 0) { installation = { erreur: (r.stderr || r.stdout || 'échec').trim().slice(-600) }; journal(`  composition : installation ÉCHOUÉE : ${installation.erreur}`); return false; }
     installation = null;
     journal(r.stdout.trim().split('\n').slice(-1)[0]);
+    // Le souffleur reçoit la main avant le premier tour. La reprise repartira
+    // ensuite avec une pause après chaque tour.
+    if (souffleur?.actif?.()) {
+      const l = lireOuNul('lanceur.json') || {};
+      ecrire('lanceur.json', { ...l, actif: false });
+    }
     return true;
   }
 
@@ -301,6 +307,7 @@ export function creerComposition({ racine, lirePartie, selection, estHumain = ()
   function suivre() {
     if (!ouverte()) return false;
     const partie = lirePartie(), actif = !!(lireOuNul('lanceur.json') || {}).actif;
+    if (souffleur?.actif?.() && souffleur.phaseAutorisee() !== souffleur.phaseCourante()) return true;
     // « mise-en-place/v2/recomposer-<camp> » : l'armée scellée d'un camp tenu par l'IA est mise de côté (sans être lue)
     // et l'IA en compose une autre. Jamais pour un camp composé par un humain.
     for (const camp of camps()) {
@@ -322,7 +329,11 @@ export function creerComposition({ racine, lirePartie, selection, estHumain = ()
     }
     // un sceau levé efface la reconnaissance : elle repartira de zéro quand tout sera scellé de nouveau
     if (!camps().every(scellee)) reco.effacer();
-    else if (reco.suivre(() => suivre()) && !installation?.erreur) installer();
+    else if (souffleur?.actif?.() && souffleur.phaseAutorisee() !== souffleur.phaseCourante()) return true;
+    else if (reco.suivre(() => suivre()) && !installation?.erreur) {
+      if (souffleur?.actif?.() && souffleur.phaseAutorisee() !== souffleur.phaseCourante()) return true;
+      installer();
+    }
     return ouverte();
   }
 

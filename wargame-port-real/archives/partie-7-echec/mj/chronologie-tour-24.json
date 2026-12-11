@@ -1,0 +1,400 @@
+{
+  "tour": 24,
+  "heures": 1,
+  "moment": {
+    "jour": 3,
+    "heure": 20,
+    "heures": 1
+  },
+  "cav": {
+    "voix": 0,
+    "ce_tour": 1,
+    "plus_tard": 1,
+    "pas": 0,
+    "arrives": 0,
+    "recentres": 0,
+    "remises": 1,
+    "ralliements": [
+      {
+        "pion": "donjon-seaux",
+        "nom": "Compagnie du guet et des seaux",
+        "de": "en déroute",
+        "des": [
+          5,
+          3
+        ],
+        "seuil": 3,
+        "appui": null,
+        "reussi": false,
+        "vers": null
+      },
+      {
+        "pion": "reserve-cuirassee",
+        "nom": "Hommes d'armes",
+        "de": "ébranlé",
+        "des": [
+          2,
+          2
+        ],
+        "seuil": 7,
+        "appui": null,
+        "reussi": true,
+        "vers": "en ordre"
+      },
+      {
+        "pion": "gadoue-macons",
+        "nom": "Maçons et charpentiers (2)",
+        "de": "ébranlé",
+        "des": [
+          6,
+          2
+        ],
+        "seuil": 6,
+        "appui": "Aegon II Targaryen",
+        "reussi": false,
+        "vers": null
+      }
+    ],
+    "septuaire_apaise": [],
+    "consignes": 5,
+    "dragons_libres": [
+      {
+        "dragon": "shrykos",
+        "nom": "Shrykos",
+        "heure": 0,
+        "des": [
+          4,
+          1
+        ],
+        "appel": false,
+        "total": 5,
+        "ordres_ignores": 1,
+        "issue": "chasse hors des murs : fond sur Coupe-jarrets (noirs, 1623 m)"
+      }
+    ]
+  },
+  "tickets": [
+    {
+      "minute": 0,
+      "type": "navire",
+      "par": "moteur",
+      "secteurs": [
+        "port"
+      ],
+      "pions": [
+        "n2-escadre-2"
+      ],
+      "motifs": [
+        "Escadre de nefs de guerre (2) : Débarquer"
+      ]
+    },
+    {
+      "minute": 0,
+      "type": "declenchement",
+      "par": "arbitre",
+      "secteurs": [
+        "marche-poissons"
+      ],
+      "pions": [
+        "gadoue-macons"
+      ],
+      "motifs": [
+        "Maçons et charpentiers (2) : Barricader une rue — « dès qu'ils peuvent travailler hors combat »"
+      ],
+      "asynchrone": true
+    },
+    {
+      "minute": 0,
+      "type": "dragon",
+      "par": "moteur",
+      "secteurs": [
+        "port"
+      ],
+      "pions": [
+        "shrykos",
+        "n2-coupe-jarrets-1"
+      ],
+      "motifs": [
+        "Shrykos : Dragon libre : chasse hors des murs : fond sur Coupe-jarrets (noirs, 1623 m)"
+      ],
+      "dragon": "shrykos",
+      "verbe": "bruler-point",
+      "dragon_libre": true,
+      "cible": "n2-coupe-jarrets-1",
+      "vise": "port",
+      "attend": false
+    },
+    {
+      "minute": 0,
+      "type": "combat",
+      "par": "moteur",
+      "secteurs": [
+        "porte-gadoue"
+      ],
+      "pions": [
+        "n2-hommes-d-armes-1",
+        "n2-marins-armes-1",
+        "gadoue-piques"
+      ],
+      "motifs": [
+        "combat en cours à « porte-gadoue:porte » : se poursuit (dernier effet B)"
+      ],
+      "attaquants": [
+        "n2-hommes-d-armes-1",
+        "n2-marins-armes-1"
+      ],
+      "defenseurs": [
+        "gadoue-piques"
+      ],
+      "cle": "porte-gadoue:porte",
+      "reprise": true
+    }
+  ],
+  "faces": [],
+  "evenements": [
+    {
+      "minute": 0,
+      "quoi": "naviguer vers le quai d'aval : trajet estimé, pose refusée par le rivage ; aucune arrivée reconnue",
+      "pion": "n2-escadre-2",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "n2-garde-de-maison-1",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "deux ordres ce tour : elle suit celui qui la nomme, plutôt que celui de sa bataille",
+      "pion": "vieille-septons",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "combat « porte de la Gadoue enfoncée » : le combat s'est tu depuis plus d'une heure",
+      "pion": null,
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-hommes-d-armes-2",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-train-1",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-garde-de-maison-1",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-hommes-d-armes-5",
+      "secteur": "plaine-nord"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-hommes-d-armes-6",
+      "secteur": "plaine-nord"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-archers-2",
+      "secteur": "plaine-nord"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-sapeurs-2",
+      "secteur": "plaine-nord"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "n2-hommes-d-armes-4",
+      "secteur": "port"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "fer-garde",
+      "secteur": "porte-fer"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "vieille-garde",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "vieille-arbaletes",
+      "secteur": "porte-vieille"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-piques",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-arbaletes",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dragons-scorpion",
+      "secteur": "porte-dragons"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "donjon-garde",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "donjon-garde",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "donjon-arbaletes",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "donjon-arbaletes",
+      "secteur": "donjon-rouge"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "lion-milice",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "lion-milice",
+      "secteur": "porte-lion"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "dieux-milice",
+      "secteur": "porte-dieux"
+    },
+    {
+      "minute": 0,
+      "quoi": "ordre de tir non joué : aucune troupe ennemie dans ce quartier ni un voisin",
+      "pion": "roi-milice",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "roi-milice",
+      "secteur": "porte-roi"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gadoue-piques",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "tient",
+      "pion": "gadoue-archers",
+      "secteur": "marche-poissons"
+    },
+    {
+      "minute": 0,
+      "quoi": "couvre par le tir : l'ennemi attaque, mais hors de portée ou hors de vue de son arme — elle garde sa volée",
+      "pion": "n2-archers-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 0,
+      "quoi": "couvre par le tir, garde sa volée",
+      "pion": "n2-archers-1",
+      "secteur": "porte-gadoue"
+    },
+    {
+      "minute": 3,
+      "quoi": "arrive",
+      "pion": "n2-hommes-d-armes-3",
+      "secteur": "port",
+      "de": "porte-gadoue"
+    },
+    {
+      "minute": 5,
+      "quoi": "arrive",
+      "pion": "n2-coupe-jarrets-1",
+      "secteur": "porte-gadoue",
+      "de": "port"
+    },
+    {
+      "minute": 16,
+      "quoi": "arrive",
+      "pion": "reserve-cuirassee",
+      "secteur": "donjon-rouge",
+      "de": "rue-fer"
+    },
+    {
+      "minute": 60,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "donjon-seaux",
+      "secteur": "rhaenys"
+    },
+    {
+      "minute": 60,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "n2-hommes-d-armes-5",
+      "secteur": "plaine-nord"
+    },
+    {
+      "minute": 60,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "n2-hommes-d-armes-6",
+      "secteur": "plaine-nord"
+    },
+    {
+      "minute": 60,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "n2-archers-2",
+      "secteur": "plaine-nord"
+    },
+    {
+      "minute": 60,
+      "quoi": "fin d'heure : jet du feu de ce quartier (niveau 1, tour pair) — à 5+ il passe au niveau 2, et elle en sort ou perd 10 %",
+      "pion": "n2-sapeurs-2",
+      "secteur": "plaine-nord"
+    }
+  ],
+  "part_validee": 0.9841269841269841
+}

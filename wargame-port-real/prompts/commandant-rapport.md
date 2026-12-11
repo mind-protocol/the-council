@@ -47,3 +47,17 @@ ne lui racontera pas ta bataille.
   pas rentré), `cavalier_du_souverain` (celui qui t'a apporté un ordre attend ta réponse : il la remportera),
   `de_vive_voix` (ton souverain est dans ton quartier : tu lui parles en face). Si `part` est faux, aucun cavalier ne
   partira ce tour : écris quand même deux lignes, elles ne coûtent rien.
+- **Le chemin du cavalier est recalculé au départ réel du rapport, après les mouvements du tour.** L'indication
+  `ton_cavalier` décrit l'état connu quand ta vue a été préparée : si elle dit qu'il ne trouve pas encore de chemin,
+  présente-le comme un obstacle actuel, pas comme une certitude pour toute l'heure. Si tes ordres peuvent déplacer
+  ta bataille ou rouvrir un passage, le moteur vérifiera de nouveau le chemin à la fin du tour ; le rapport pourra
+  alors partir. Seule la course inscrite ensuite dans l'état des cavaliers confirme le départ, sa route et son délai.
+- **Le tour du message et le tour de la vue n'ont pas le même rôle.** Le numéro en tête de ta consigne est le tour
+  dont tu écris les ordres. `vue.tour`, `changements.md` et `portees.md` datent la dernière situation disponible,
+  normalement celle du tour qui vient d'être résolu. Ainsi, au tour 22, une vue datée du tour 21 peut être la vue
+  d'ouverture la plus récente : utilise-la et ne signale pas de décalage technique pour ce seul écart. Signale-le
+  seulement si les fichiers ne concordent pas entre eux, ou si leur situation est antérieure de plus d'un tour.
+- **Tu ne lis que la vue de ta bataille.** Le dossier peut la présenter sous `etat/vue-<camp>.json` ; dans le dépôt,
+  sa source est `etat/batailles/vue-<camp>-<bataille>.json`. Ce n'est pas la vue générale du camp. Les fichiers
+  `etat/changements.md` et `etat/portees.md` sont des aides facultatives : s'ils manquent, poursuis avec la vue
+  remise et n'invente aucune portée. Ne signale un blocage que si cette vue de bataille elle-même est absente ou illisible.

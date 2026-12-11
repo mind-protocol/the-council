@@ -1,0 +1,5 @@
+# Récit du tour 07
+Syrax effectue un vol haut de reconnaissance de 3 960 m, sans tir subi, et se pose au port. Rhaenyra ne donne aucun ordre pendant le vol.
+Au port, quatre galères noires reconnaissent les approches du quai d'aval sans accoster. Les deux groupes de cogues restent en panne par calme plat. Aucun bâtiment vert ne vient au contact : pas de combat naval. Les troupes embarquées ne débarquent pas : leur navire a un ordre propre et aucun quai sûr n'est confirmé. La réserve des hommes d'armes (4) reste à bord, en coordination sans sommation adverse.
+À la porte des Dragons, les archers noirs tirent sur la batterie verte sans perte. Les arbalétriers verts abattent 14 hommes d'armes noirs ; la batterie manque. La mêlée du passage se poursuit : 23 pertes chez les assaillants, 17 chez les défenseurs, sans issue décisive.
+Au Donjon Rouge, les maçons verts gagnent réellement les caves de la tour de la Main avec Larys. L'ordre de rappeler Vhagar ne peut encore produire d'arrivée. La Vieille Porte garde ses septons à couvert : leur capitaine attend confirmation pour reprendre le ministère.

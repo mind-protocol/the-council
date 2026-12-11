@@ -1,0 +1,423 @@
+{
+  "format": "wargame-port-real/vol@1",
+  "_lisez_moi": "ARBITRE SEUL. Le vol de reconnaissance tracé par un souverain, calculé par outils/vol.mjs sur la vérité du début du tour. « vus » : ce que le dragon voit, à quelle minute du vol, avec quelle qualité (grossier | estime | precis) — la table n’en reçoit que ce qui est déjà survolé. « tirs » : les batteries qui l’ont à portée ; le moteur les joue au départ du vol (« resultat ») — NE REJOUE AUCUN TIR : lance « node outils/vol.mjs appliquer », qui écrit blessures et place du dragon dans la vérité. « interrompu_a_la_minute » : le vol s’est arrêté là, rien de ce qui suit n’entre dans la vue du camp.",
+  "tour": 32,
+  "camp": "noirs",
+  "dragon": "syrax",
+  "dragon_nom": "Syrax",
+  "cavalier": "Rhaenyra Targaryen",
+  "ordre": {
+    "points": [
+      [
+        4314,
+        482
+      ],
+      [
+        3392,
+        702
+      ]
+    ],
+    "altitudes": [
+      "haut"
+    ],
+    "rompre_au_premier_tir": false
+  },
+  "depart": {
+    "x": 4314,
+    "y": 482,
+    "secteur": "port"
+  },
+  "pose": {
+    "x": 3392,
+    "y": 702,
+    "secteur": "porte-gadoue",
+    "nom": "La porte de la Gadoue"
+  },
+  "longueur_m": 948,
+  "duree_min": 0.5,
+  "nuit": false,
+  "reglages": {
+    "vitesse_kmh": 110,
+    "vitesse_m_min": 1833,
+    "duree_max_min": 360,
+    "longueur_max_m": 660000,
+    "vue_m": 1500,
+    "vue_precise_m": 500,
+    "portee_scorpions_m": 350,
+    "nuit": false,
+    "points_max": 12
+  },
+  "vole_bas": false,
+  "tirs": [
+    {
+      "batterie": "gadoue-scorpions",
+      "nom": "Batterie de scorpions (2)",
+      "engins": 2,
+      "secteur": "marche-poissons",
+      "x": 3496,
+      "y": 1017,
+      "minute": 0.5,
+      "au_plus_pres_m": 332,
+      "minute_au_plus_pres": 0.5,
+      "raison": "le dragon se pose à portée",
+      "joue": true,
+      "issue": "blesse",
+      "surprise": false,
+      "fumee": null,
+      "des": [
+        {
+          "formule": "2d6",
+          "des": [
+            5,
+            6
+          ],
+          "modificateur": -1,
+          "total": 10
+        }
+      ],
+      "blessures": 1,
+      "cavalier": null,
+      "ou": {
+        "x": 3423,
+        "y": 695
+      },
+      "lignes": [
+        "VOL DE RECONNAISSANCE, minute 0.5 — Syrax : le dragon se pose à portée (332 m au plus près)",
+        "SCORPIONS — Batterie de scorpions (2) (2 engins) sur Syrax (taille 3)",
+        "  le trait part de : marche-poissons",
+        "  +1  engins ÷ 2",
+        "  -2  moitié de la taille du dragon",
+        "  dé 2d6 -1 → [5, 6] = 10   (scorpions de Batterie de scorpions (2) sur Syrax : 7–8 le dragon rompt, 9–10 une blessure, 11+ deux)"
+      ]
+    }
+  ],
+  "vus": [
+    {
+      "minute": 0,
+      "pion": "caraxes",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 4050,
+      "y": 430,
+      "observation": {
+        "id": "obs-caraxes",
+        "pion": "caraxes",
+        "pion_type": "dragon",
+        "genre": "dragon",
+        "titre": "Caraxès",
+        "estimation": "Dragon monté — Le port et ses hangars",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 4050,
+        "y": 430,
+        "secteur": "port",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "donjon-scorpions",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3750,
+      "y": 1250,
+      "observation": {
+        "id": "obs-donjon-scorpions",
+        "pion": "donjon-scorpions",
+        "pion_type": "batterie-de-scorpions",
+        "genre": "engin",
+        "titre": "Batterie de scorpions",
+        "estimation": "Batterie de scorpions — Le Donjon Rouge",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3750,
+        "y": 1250,
+        "secteur": "donjon-rouge",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-cogues-1",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3674,
+      "y": 120,
+      "observation": {
+        "id": "obs-n2-cogues-1",
+        "pion": "n2-cogues-1",
+        "pion_type": "cogues",
+        "genre": "navires",
+        "titre": "Cogues de transport (1)",
+        "estimation": "Cogues de transport — des nefs — Le port et ses hangars",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3674,
+        "y": 120,
+        "secteur": "port",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-cogues-2",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 5106,
+      "y": -93,
+      "observation": {
+        "id": "obs-n2-cogues-2",
+        "pion": "n2-cogues-2",
+        "pion_type": "cogues",
+        "genre": "navires",
+        "titre": "Cogues de transport (2)",
+        "estimation": "Cogues de transport — des nefs — L'embouchure de la Néra",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 5106,
+        "y": -93,
+        "secteur": "embouchure",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-escadre-1",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3405,
+      "y": 275,
+      "observation": {
+        "id": "obs-n2-escadre-1",
+        "pion": "n2-escadre-1",
+        "pion_type": "escadre",
+        "genre": "navires",
+        "titre": "Escadre de nefs de guerre (1)",
+        "estimation": "Escadre de nefs de guerre — des nefs — La Néra en amont",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3405,
+        "y": 275,
+        "secteur": "nera-amont",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-escadre-2",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 6600,
+      "y": 800,
+      "observation": {
+        "id": "obs-n2-escadre-2",
+        "pion": "n2-escadre-2",
+        "pion_type": "escadre",
+        "genre": "navires",
+        "titre": "Escadre de nefs de guerre (2)",
+        "estimation": "Escadre de nefs de guerre — des nefs — La baie de la Néra",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 6600,
+        "y": 800,
+        "secteur": "baie",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-galeres-1",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 4300,
+      "y": 190,
+      "observation": {
+        "id": "obs-n2-galeres-1",
+        "pion": "n2-galeres-1",
+        "pion_type": "galeres",
+        "genre": "navires",
+        "titre": "Galères de guerre",
+        "estimation": "Galères de guerre — des nefs — L'embouchure de la Néra",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 4300,
+        "y": 190,
+        "secteur": "embouchure",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "n2-hommes-d-armes-3",
+      "camp": "noirs",
+      "ami": true,
+      "qualite": "grossier",
+      "x": 3598,
+      "y": 393,
+      "observation": {
+        "id": "obs-n2-hommes-d-armes-3",
+        "pion": "n2-hommes-d-armes-3",
+        "pion_type": "hommes-d-armes",
+        "genre": "troupe",
+        "titre": "Hommes d'armes (3)",
+        "estimation": "Hommes d'armes — peut-être 300 hommes (entre 200 et 400) — Le port et ses hangars",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3598,
+        "y": 393,
+        "secteur": "port",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0,
+      "pion": "vhagar",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3250,
+      "y": 2250,
+      "observation": {
+        "id": "obs-vhagar",
+        "pion": "vhagar",
+        "pion_type": "dragon",
+        "genre": "dragon",
+        "titre": "Vhagar",
+        "estimation": "Dragon monté — La colline de Rhaenys",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3250,
+        "y": 2250,
+        "secteur": "rhaenys",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0
+      }
+    },
+    {
+      "minute": 0.5,
+      "pion": "donjon-seaux",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 3250,
+      "y": 2250,
+      "observation": {
+        "id": "obs-donjon-seaux",
+        "pion": "donjon-seaux",
+        "pion_type": "guet-et-seaux",
+        "genre": "troupe",
+        "titre": "Compagnie du guet et des seaux",
+        "estimation": "Compagnie du guet et des seaux — peut-être 150 hommes (entre 100 et 200) — La colline de Rhaenys",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 3250,
+        "y": 2250,
+        "secteur": "rhaenys",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.5
+      }
+    },
+    {
+      "minute": 0.5,
+      "pion": "roi-milice",
+      "camp": "verts",
+      "ami": false,
+      "qualite": "grossier",
+      "x": 2000,
+      "y": 750,
+      "observation": {
+        "id": "obs-roi-milice",
+        "pion": "roi-milice",
+        "pion_type": "milice-urbaine",
+        "genre": "troupe",
+        "titre": "Milice urbaine",
+        "estimation": "Milice urbaine — peut-être 300 hommes (entre 200 et 400) — La porte du Roi",
+        "source": "vu du ciel par Syrax, de haut",
+        "certitude": "probable",
+        "x": 2000,
+        "y": 750,
+        "secteur": "porte-roi",
+        "vu_en_vol": true,
+        "qualite": "grossier",
+        "vu_a_la_minute": 0.5
+      }
+    }
+  ],
+  "interrompu_a_la_minute": null,
+  "resultat": {
+    "joue_le": "2026-12-11T19:30:30.214Z",
+    "fin": "pose",
+    "minute": 0.5,
+    "ou": {
+      "x": 3392,
+      "y": 702,
+      "secteur": "porte-gadoue",
+      "nom": "La porte de la Gadoue"
+    },
+    "blessures": 1,
+    "dragon": {
+      "blessures": 1,
+      "taille": 3,
+      "endurance": 2,
+      "endurance_max": 2,
+      "feu": 2,
+      "etat": null,
+      "etat_cavalier": null
+    },
+    "lignes": [
+      "VOL DE RECONNAISSANCE, minute 0.5 — Syrax : le dragon se pose à portée (332 m au plus près)",
+      "SCORPIONS — Batterie de scorpions (2) (2 engins) sur Syrax (taille 3)",
+      "  le trait part de : marche-poissons",
+      "  +1  engins ÷ 2",
+      "  -2  moitié de la taille du dragon",
+      "  dé 2d6 -1 → [5, 6] = 10   (scorpions de Batterie de scorpions (2) sur Syrax : 7–8 le dragon rompt, 9–10 une blessure, 11+ deux)"
+    ],
+    "des": [
+      {
+        "formule": "2d6",
+        "des": [
+          5,
+          6
+        ],
+        "naturel": 11,
+        "modificateur": -1,
+        "total": 10,
+        "double": false,
+        "motif": "scorpions de Batterie de scorpions (2) sur Syrax : 7–8 le dragon rompt, 9–10 une blessure, 11+ deux"
+      }
+    ],
+    "changements": [
+      "Syrax : 1 blessure(s) → 1 sur une taille de 3 ; feu 2, endurance 2/2"
+    ],
+    "applique_le": "2026-12-11T19:34:21.511Z"
+  },
+  "siege": "rhaenyra",
+  "monte": true,
+  "donne_le": "2026-12-11T19:30:30.111Z",
+  "lance_le": "2026-12-11T19:30:30.222Z"
+}

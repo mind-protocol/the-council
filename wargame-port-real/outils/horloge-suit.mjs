@@ -24,8 +24,12 @@ import { postesDesRoles } from './roles-chateau.mjs';
 import { lireReglages as reglagesPeuple, jouerGeste, GESTES, ligneDuDossier } from './peuple.mjs';
 import { marquer as marquerRemparts, lireReglages as reglagesRemparts } from './remparts.mjs';
 import { lirePlan, enceintesCloses, trouverLieu, lieuAuPoint, pointLieu, connuDe, poster, sansPoste } from './lieux-chateau.mjs';
+import { chargerSol } from './sol.mjs';
+import { fileURLToPath } from 'node:url';
 
 const reperesLittoraux = (() => { try { return JSON.parse(fs.readFileSync(new URL('../donnees/reperes.json', import.meta.url), 'utf8')).reperes || []; } catch { return []; } })();
+const solNaval = chargerSol(fileURLToPath(new URL('..', import.meta.url)));
+const DISTANCE_ACCOSTAGE_M = 200;
 const platLittoral = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 function lieuDeDebarquement(lieu) {
   const repere = lieu?.repere;
@@ -35,9 +39,13 @@ function lieuDeDebarquement(lieu) {
   if (Math.hypot(lieu.x - ref.x, lieu.y - ref.y) > 60) return null;
   const nature = platLittoral(`${ref.genre || ''} ${ref.nom}`);
   const quai = /quai|mole/.test(nature);
-  return quai ? { ref, quai } : null;
+  if (!quai) return null;
+  // Les repères de quai sont terrestres. La position d'approche doit rester sur l'eau,
+  // sinon conclure() la recale après que l'horloge a déjà résolu le mouvement.
+  const eau = solNaval?.glisser(ref.x, ref.y, 'eau');
+  return { ref, quai, approche: eau ? { x: eau[0], y: eau[1] } : ref };
 }
-function routeAuQuai(navire, secteurBut, pointBut, { carte, types, verite }) {
+function routeAuQuai(navire, secteurBut, pointBut, { carte, types, verite, vitesseForcee = null }) {
   const centre = (id) => carte?.secteurs?.find((s) => s.id === id)?.centre;
   const origine = Number.isFinite(navire.x) && Number.isFinite(navire.y) ? [navire.x, navire.y] : centre(navire.secteur);
   if (!origine || !Number.isFinite(pointBut?.x) || !Number.isFinite(pointBut?.y)) return null;
@@ -45,7 +53,7 @@ function routeAuQuai(navire, secteurBut, pointBut, { carte, types, verite }) {
   const vent = ventDe(verite), meilleurs = new Map([[navire.secteur, 0]]), precedents = new Map(), fermes = new Set();
   if (navire.secteur === secteurBut) {
     const cap = capVers({ x: origine[0], y: origine[1] }, { x: but[0], y: but[1] });
-    const kmh = vitesseNavire(ficheDe(types, navire), navire.type, cap, vent).kmh;
+    const kmh = vitesseForcee ?? vitesseNavire(ficheDe(types, navire), navire.type, cap, vent).kmh;
     return kmh > 0 ? [{ de: navire.secteur, vers: secteurBut, a: origine, b: but, kmh }] : null;
   }
   while (true) {
@@ -62,7 +70,7 @@ function routeAuQuai(navire, secteurBut, pointBut, { carte, types, verite }) {
       if (!B) continue;
       const distance = Math.hypot(B[0] - A[0], B[1] - A[1]);
       const cap = capVers({ x: A[0], y: A[1] }, { x: B[0], y: B[1] });
-      const kmh = vitesseNavire(ficheDe(types, navire), navire.type, cap, vent).kmh;
+      const kmh = vitesseForcee ?? vitesseNavire(ficheDe(types, navire), navire.type, cap, vent).kmh;
       if (!(kmh > 0)) continue;
       const cout = meilleurs.get(u) + distance / (kmh * 1000) * 60;
       if (cout < (meilleurs.get(vers) ?? Infinity)) { meilleurs.set(vers, cout); precedents.set(vers, { de: u, a: A, b: B, kmh }); }
@@ -76,6 +84,26 @@ function routeAuQuai(navire, secteurBut, pointBut, { carte, types, verite }) {
     route.unshift({ ...etape, vers: v }); v = etape.de;
   }
   return route;
+}
+function avancerSurRoute(navire, route, minutes) {
+  let reste = Math.max(0, minutes), ecoule = 0, terminee = true;
+  const etapes = route || [];
+  for (let i = 0; i < etapes.length; i++) {
+    const e = etapes[i];
+    if (!(reste > 0)) { terminee = false; break; }
+    const distance = Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]);
+    const duree = distance / (e.kmh * 1000) * 60;
+    if (reste >= duree) {
+      navire.x = e.b[0]; navire.y = e.b[1]; navire.secteur = e.vers;
+      reste -= duree; ecoule += duree;
+    } else {
+      const part = reste / duree;
+      navire.x = Math.round(e.a[0] + (e.b[0] - e.a[0]) * part);
+      navire.y = Math.round(e.a[1] + (e.b[1] - e.a[1]) * part);
+      navire.secteur = e.de; ecoule += reste; reste = 0; terminee = false;
+    }
+  }
+  return { ecoule, reste, terminee };
 }
 function distancePointSegment(p, a, b) {
   const dx = b[0] - a[0], dy = b[1] - a[1], n = dx * dx + dy * dy || 1;
@@ -188,15 +216,71 @@ export function tenir(verite, r, { ordres = [], carte = null, types = null, jusq
   const attendent = new Set(r.attendent || []);
   // DÉBARQUER : l'ordre du passager entraîne son navire porteur jusqu'au quai, selon vent, vitesse et route maritime.
   // Une rencontre navale sur la route laisse le mouvement à l'arbitre ; le navire n'est jamais téléporté au quai.
-  // Le livret limite le débarquement à un pion par quai et par heure, même si plusieurs unités reçoivent le même ordre.
-  const vus = (etat.vus ||= new Set()), mouvementsNavires = new Map();
+  // Le livret limite le débarquement à deux pions par quai et par heure, même si plusieurs unités reçoivent le même ordre.
+  const vus = (etat.vus ||= new Set()), mouvementsNavires = new Map(), remorqueursEngages = new Set();
+  const cleQuai = (c) => c?.ref ? (c.ref.id || platLittoral(c.ref.nom)) : null;
+  const destinationCommune = (navire) => {
+    const passagers = Object.entries(ordreDe).filter(([pid, x]) => parId[pid]?.a_bord_de === navire.id && x.o?.verbe?.id === 'debarquer' && x.o.lieu && (x.depart || 0) <= jusqu && (parId[pid]?.effectif || 0) > 0);
+    const destinations = passagers.map(([, x]) => cleQuai(lieuDeDebarquement(x.o.lieu)));
+    const quais = new Set(destinations.filter(Boolean));
+    if (!passagers.length) return null;
+    if (destinations.some((q) => !q) || quais.size !== 1) return { conflit: true };
+    return { quai: [...quais][0] };
+  };
+  const destinationRemorque = (navire, cible, secteurBut) => {
+    // Le remorquage part du port, mais sa destination peut être un autre secteur relié par une voie d'eau
+    // (notamment le môle au grain, rattaché à nera-amont). routeAuQuai valide déjà la navigabilité du trajet.
+    if (navire.type !== 'cogues' || navire.secteur !== 'port') return null;
+    const commun = destinationCommune(navire);
+    if (!commun || commun.conflit || commun.quai !== cleQuai(cible)) return { conflit: true };
+    const remorqueur = Object.entries(ordreDe).map(([id, x]) => ({ id, x, p: parId[id] }))
+      .find(({ id, x, p }) => p?.camp === navire.camp && p.type === 'galeres' && !NOBEIT.includes(p.etat) && !x.ancien && !x.sans_feuille && !attendent.has(id) && (x.depart || 0) <= jusqu && x.o?.verbe?.id === 'se-porter'
+        && p.secteur === 'port'
+        && /remorqu/i.test([x.o.but, x.o.roles, x.o.suite].filter(Boolean).join(' '))
+        && ([x.o.but, x.o.roles, x.o.suite].filter(Boolean).join(' ').match(/[\w-]+/g) || []).includes(navire.id)
+        && cleQuai(lieuDeDebarquement(x.o.lieu)) === cleQuai(cible)
+        && (p.nefs || 0) >= (navire.nefs || 1));
+    if (!remorqueur) return null;
+    if (remorqueursEngages.has(remorqueur.id)) return { conflit: true, raison: `${remorqueur.p.nom} ne peut remorquer deux groupes de cogues à la fois` };
+    return remorqueur;
+  };
   const signalerDebarquement = (id, raison) => {
     const cle = `debarquement-attente|${id}|${raison}`;
     if (vus.has(cle)) return;
     vus.add(cle); bilan.attentes.push({ pion: id, raison, laisse: true });
   };
+  // Un ordre de débarquement du navire et un ordre de déplacement de ses passagers
+  // vers des quais différents sont incompatibles : ce n'est ni un refus du quai ni
+  // une route impossible. Aucun des deux ordres ne l'emporte sur l'autre.
+  const destinationOrdreQuai = (x) => {
+    if (!['debarquer', 'se-porter'].includes(x?.o?.verbe?.id) || !x.o.lieu) return null;
+    const quai = lieuDeDebarquement(x.o.lieu);
+    return quai ? cleQuai(quai) : null;
+  };
+  for (const navire of verite.pions || []) {
+    const ordreNavire = ordreDe[navire.id];
+    if (!types || familleDe(types, navire.type) !== 'navires' || ordreNavire?.o?.verbe?.id !== 'debarquer'
+      || ordreNavire.ancien || ordreNavire.sans_feuille || (ordreNavire.depart || 0) > jusqu) continue;
+    const quaiNavire = destinationOrdreQuai(ordreNavire);
+    if (!quaiNavire) continue;
+    const passagersEnConflit = Object.entries(ordreDe).filter(([pid, x]) => {
+      const passager = parId[pid];
+      if (passager?.a_bord_de !== navire.id || x.ancien || x.sans_feuille || (x.depart || 0) > jusqu) return false;
+      const quaiPassager = destinationOrdreQuai(x);
+      return quaiPassager && quaiPassager !== quaiNavire;
+    });
+    if (!passagersEnConflit.length) continue;
+    const noms = passagersEnConflit.map(([pid]) => parId[pid]?.nom || pid).join(', ');
+    const raison = `conflit de destination, pas refus d'accostage : ${navire.nom} reçoit l'ordre d'aller à ${lieuDeDebarquement(ordreNavire.o.lieu).ref.nom}, tandis que ${noms} reçoit un ordre vers un autre quai ; navire et passagers restent où ils sont jusqu'à coordination`;
+    dits[navire.id] = true;
+    signalerDebarquement(navire.id, raison);
+    for (const [pid] of passagersEnConflit) {
+      dits[pid] = true;
+      signalerDebarquement(pid, raison);
+    }
+  }
   const candidatsDebarquement = Object.entries(ordreDe).map(([id, x], ordre) => ({ id, x, ordre }))
-    .filter(({ id, x }) => ordreDe[id] === x && x.o?.verbe?.id === 'debarquer' && parId[id]?.a_bord_de)
+    .filter(({ id, x }) => ordreDe[id] === x && !dits[id] && x.o?.verbe?.id === 'debarquer' && parId[id]?.a_bord_de)
     .sort((a, b) => (a.x.depart || 0) - (b.x.depart || 0) || a.ordre - b.ordre);
   for (const [id, x] of Object.entries(ordreDe)) if (!x.sans_feuille && x.o?.verbe?.id !== 'debarquer' && parId[id]?.en_marche?.verbe === 'debarquer') delete parId[id].en_marche;
   for (const { id, x } of candidatsDebarquement) {
@@ -216,14 +300,65 @@ export function tenir(verite, r, { ordres = [], carte = null, types = null, jusq
     let mouvement = mouvementsNavires.get(navire.id);
     if (mouvement && mouvement.cible !== cleMouvement) { signalerDebarquement(id, `${navire.nom} reçoit des ordres de débarquement vers plusieurs quais dans le même tour ; chaque navire ne peut suivre qu'une destination implicite à la fois`); continue; }
     if (!mouvement) {
+      const commun = destinationCommune(navire);
+      const remorque = destinationRemorque(navire, cible, secteur);
       mouvement = { cible: cleMouvement, atteint: false, minute: x.depart || 0, bloque: null };
       const distanceInitiale = Number.isFinite(navire.x) && Number.isFinite(navire.y) ? Math.hypot(navire.x - cible.ref.x, navire.y - cible.ref.y) : Infinity;
-      if (navire.secteur === secteur && distanceInitiale <= 90) mouvement.atteint = true;
-      else if (ordreDe[navire.id]) mouvement.bloque = `${navire.nom} a déjà un ordre propre ; le moteur ne détourne pas son navire pour ce débarquement`;
+      if (commun?.conflit || (commun?.quai && commun.quai !== cleQuai(cible))) {
+        mouvement.bloque = `${navire.nom} et ses passagers n'ont pas une destination de débarquement commune ; la première destination ne décide pas pour les autres`;
+      } else if (distanceInitiale <= DISTANCE_ACCOSTAGE_M) {
+        // Le quai est déjà atteint : les secteurs décrivent de grandes zones, et leur frontière ne doit pas annuler la proximité physique.
+        mouvement.atteint = true;
+        navire.secteur = secteur;
+        navire.posture = `accosté à ${cible.ref.nom}`; navire.lieu = cible.ref.nom;
+        for (const q of verite.pions || []) if (q.a_bord_de === navire.id) { q.x = navire.x; q.y = navire.y; q.secteur = secteur; q.lieu = navire.lieu; }
+      }
+      else if (ordreDe[navire.id] && (!remorque || remorque.conflit)) mouvement.bloque = remorque?.raison || `${navire.nom} a déjà un ordre propre ; le moteur ne détourne pas son navire pour ce débarquement`;
       else {
-        const route = routeAuQuai(navire, secteur, cible.ref, { carte, types, verite });
-        if (!route?.length) mouvement.bloque = `${navire.nom} ne trouve pas de route navigable vers ${cible.ref.nom}`;
-        else {
+        if (remorque?.conflit) {
+          mouvement.bloque = remorque.raison || `${navire.nom} et ses passagers n'ont pas tous reçu le même quai : le remorquage ne choisit pas à leur place`;
+        }
+        const route = mouvement.bloque ? null : routeAuQuai(navire, secteur, cible.approche, { carte, types, verite });
+        if (!route?.length && !mouvement.bloque) mouvement.bloque = `${navire.nom} ne trouve pas de route navigable vers ${cible.ref.nom}`;
+        if (mouvement.bloque && remorque && !remorque.conflit) {
+          const r = remorque.p;
+          if (remorqueursEngages.has(r.id)) mouvement.bloque = `${r.nom} ne peut remorquer deux groupes de cogues à la fois`;
+          else {
+            remorqueursEngages.add(r.id);
+            const approche = routeAuQuai(r, navire.secteur, { x: navire.x, y: navire.y }, { carte, types, verite });
+            if (!approche?.length && Math.hypot((r.x || 0) - (navire.x || 0), (r.y || 0) - (navire.y || 0)) > 60) mouvement.bloque = `${r.nom} ne trouve pas de route pour rejoindre ${navire.nom}`;
+            else {
+              const routeRemorquee = routeAuQuai(navire, secteur, cible.approche, { carte, types, verite, vitesseForcee: 1 });
+              const rencontreSur = (q, chemin) => chemin?.some((e) => (verite.pions || []).some((ennemi) => ennemi.id !== q.id && ennemi.camp && ennemi.camp !== q.camp && ennemi.camp !== 'peuple' && (ennemi.effectif > 0 || ennemi.nefs > 0) && familleDe(types, ennemi.type) === 'navires' && Number.isFinite(ennemi.x) && Number.isFinite(ennemi.y) && [e.de, e.vers].includes(ennemi.secteur) && distancePointSegment([ennemi.x, ennemi.y], e.a, e.b) <= 200));
+              if (!routeRemorquee?.length) mouvement.bloque = `aucune route d'eau praticable pour remorquer ${navire.nom} vers ${cible.ref.nom}`;
+              else if (rencontreSur(r, approche) || rencontreSur(navire, routeRemorquee)) mouvement.bloque = `rencontre navale sur la route de remorquage de ${navire.nom} : résous d'abord le face-à-face`;
+              else {
+                const limite = Math.max(0, jusqu - (x.depart || 0));
+                const rejoint = avancerSurRoute(r, approche || [], limite);
+                const distanceRdv = Math.hypot(r.x - navire.x, r.y - navire.y);
+                if (!rejoint.terminee || distanceRdv > 60) {
+                r.marche_au_tour = tour; r.lieu = `${nomDe(r.secteur)} — en route pour rejoindre ${navire.nom}`;
+                r.posture = `en route pour rejoindre ${navire.nom} et le remorquer`;
+                mouvement.bloque = `${r.nom} n'a pas encore rejoint ${navire.nom} pour l'atteler`;
+                } else {
+                  const attelage = 15, reste = Math.max(0, limite - rejoint.ecoule - attelage);
+                  const avance = avancerSurRoute(navire, routeRemorquee, reste);
+                  r.x = navire.x; r.y = navire.y; r.secteur = navire.secteur;
+                  const distanceFinale = Math.hypot(navire.x - cible.ref.x, navire.y - cible.ref.y);
+                  mouvement.atteint = distanceFinale <= DISTANCE_ACCOSTAGE_M;
+                  if (mouvement.atteint) { navire.secteur = secteur; r.secteur = secteur; }
+                  mouvement.minute = (x.depart || 0) + rejoint.ecoule + attelage + avance.ecoule;
+                  r.marche_au_tour = tour; navire.marche_au_tour = tour;
+                  r.posture = `remorque ${navire.nom} vers ${cible.ref.nom}`;
+                  r.lieu = navire.lieu = mouvement.atteint ? `attelé à ${cible.ref.nom}` : `${nomDe(navire.secteur)} — remorqué vers ${cible.ref.nom}`;
+                  navire.posture = mouvement.atteint ? `remorqué au quai par ${r.nom}` : `remorqué vers ${cible.ref.nom} par ${r.nom}`;
+                  for (const q of verite.pions || []) if (q.a_bord_de === navire.id) { q.x = navire.x; q.y = navire.y; q.secteur = navire.secteur; q.lieu = navire.lieu; }
+                  if (!mouvement.atteint) mouvement.bloque = `${navire.nom}, remorqué par ${r.nom}, a avancé vers ${cible.ref.nom} mais il lui reste ${Math.round(distanceFinale)} m ; les troupes restent à bord jusqu'à l'arrivée`;
+                }
+              }
+            }
+          }
+        } else if (route?.length) {
           const ennemis = (verite.pions || []).filter((q) => q.id !== navire.id && q.camp && q.camp !== navire.camp && q.camp !== 'peuple' && (q.effectif > 0 || q.nefs > 0) && familleDe(types, q.type) === 'navires' && Number.isFinite(q.x) && Number.isFinite(q.y));
           const rencontre = route.map((e) => ennemis.find((q) => [e.de, e.vers].includes(q.secteur) && distancePointSegment([q.x, q.y], e.a, e.b) <= 200)).find(Boolean);
           if (rencontre) mouvement.bloque = `la route de ${navire.nom} vers ${cible.ref.nom} passe à portée de ${rencontre.nom} ; résous d'abord la rencontre navale`;
@@ -236,9 +371,10 @@ export function tenir(verite, r, { ordres = [], carte = null, types = null, jusq
               else { const part = reste / duree; navire.x = Math.round(e.a[0] + (e.b[0] - e.a[0]) * part); navire.y = Math.round(e.a[1] + (e.b[1] - e.a[1]) * part); ecoule += reste; reste = 0; }
             }
             const distanceFinale = Math.hypot(navire.x - cible.ref.x, navire.y - cible.ref.y);
-            mouvement.atteint = navire.secteur === secteur && distanceFinale <= 90;
+            mouvement.atteint = distanceFinale <= DISTANCE_ACCOSTAGE_M;
             mouvement.minute = (x.depart || 0) + ecoule;
             if (ecoule > 0) {
+              if (mouvement.atteint) navire.secteur = secteur;
               navire.marche_au_tour = tour;
               navire.posture = mouvement.atteint ? `accosté à ${cible.ref.nom}` : `en route vers ${cible.ref.nom} pour débarquer`;
               navire.lieu = mouvement.atteint ? cible.ref.nom : `${nomDe(navire.secteur)} — en route vers ${cible.ref.nom}`;
@@ -262,9 +398,11 @@ export function tenir(verite, r, { ordres = [], carte = null, types = null, jusq
     const premiereHeure = Math.floor(debut / 60), derniereHeure = Math.floor(Math.max(debut, fin - 1e-6) / 60);
     const quai = cible.ref.id || platLittoral(cible.ref.nom);
     let heure = premiereHeure;
-    while (heure <= derniereHeure && vus.has(`debarquement|${quai}|${heure}`)) heure++;
-    if (heure > derniereHeure) { signalerDebarquement(id, `${cible.ref.nom} a déjà reçu un pion cette heure ; le suivant attend l'heure prochaine`); continue; }
-    vus.add(`debarquement|${quai}|${heure}`); dits[id] = true;
+    const cleHeure = (h) => `debarquement|${quai}|${h}`;
+    const placesOccupees = (h) => [...vus].filter((v) => v === cleHeure(h) || v.startsWith(`${cleHeure(h)}|`)).length;
+    while (heure <= derniereHeure && placesOccupees(heure) >= 2) heure++;
+    if (heure > derniereHeure) { signalerDebarquement(id, `${cible.ref.nom} a déjà reçu deux pions cette heure ; le suivant attend l'heure prochaine`); continue; }
+    vus.add(`${cleHeure(heure)}|${placesOccupees(heure)}`); dits[id] = true;
     p.x = xTerre; p.y = yTerre; p.secteur = secteur; p.lieu = o.lieu.texte || cible.ref.nom;
     delete p.a_bord_de; delete p.en_marche;
     p.posture = cible.quai ? 'débarqué au quai' : 'débarqué en désordre';

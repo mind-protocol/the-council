@@ -248,6 +248,7 @@ async function demarrer() {
   }
   let rejoue = null;                  // { t0 } : on revoit le vol, sans rien redemander au serveur
   let recu = { minute: 0, a: 0 };     // la dernière minute rendue par le serveur, et quand on l'a reçue
+  const ACCELERATION_VISUELLE_VOL = 1.5; // lecture 50 % plus rapide ; les minutes et la vitesse du moteur restent inchangées
 
   function marqueVue(v) {
     const ancien = vus.get(v.id);
@@ -322,8 +323,8 @@ async function demarrer() {
       const v = info.vol;
       if (!v || mode !== 'suivi') return clearInterval(horloge);
       const fin = Math.min(v.duree_min, v.interrompu_a_la_minute ?? Infinity);
-      const minute = rejoue ? Math.min(fin, (performance.now() - rejoue.t0) / 1000 / v.secondes_par_minute)
-        : !v.parti ? 0 : Math.min(fin, v.fini ? fin : recu.minute + (performance.now() - recu.a) / 1000 / v.secondes_par_minute);
+      const minute = rejoue ? Math.min(fin, (performance.now() - rejoue.t0) / 1000 / v.secondes_par_minute * ACCELERATION_VISUELLE_VOL)
+        : !v.parti ? 0 : Math.min(fin, v.fini ? fin : recu.minute + (performance.now() - recu.a) / 1000 / v.secondes_par_minute * ACCELERATION_VISUELLE_VOL);
       for (const e of v.vus) {
         const avant = vus.get(e.id)?.evt;
         if (e.minute > minute || (avant && avant.minute >= e.minute)) continue;

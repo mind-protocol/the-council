@@ -226,3 +226,70 @@
 - Propres à cette partie : absence de Vhagar, dragons et batteries disponibles, géographie, deux cavaliers, seuils et règles modifiés pendant le jeu, arrêt anticipé T67.
 - Le mécanisme des foules a même transformé notre défense contre une attaque populaire en « charge » répressive à l’aube T64 : ce gain noir ne prouve pas une ruse humaine intentionnelle.
 - La victoire est réelle, mais étroite et arrêtée par la table : retiens la résistance du Donjon, pas la certitude qu’attendre encore aurait suffi.
+
+
+## Partie « La prise de Port-Réal », close au tour 33 (2026-12-11) — Victoire de la défense : échec des Noirs
+
+**La partie en dix lignes**
+1. Nous avons gagné : T33, mort de Rhaenyra lors de la chute de Syrax ; −16 points pour les Noirs, donc victoire verte.
+2. L’ouverture noire combine pression aux Dragons, débarquement et infiltration vers Maegor ; ses éléments avancent sans se synchroniser.
+3. Les premiers débarquements n’aboutissent qu’à T8 ; nous employons ce délai à protéger le roi et les accès du château.
+4. T5–10, la brèche des Dragons reste défendue malgré les assauts ; les passes de Caraxès n’arrivent pas au moment utile.
+5. Vhagar revient T10, rejoint la ville T12 ; Maegor est découvert T8, gardé T9, effectivement barricadé T16.
+6. T17, Caraxès frappe la Fosse sans interception ; l’incendie et les dragons libérés désorganisent aussi notre camp.
+7. T20–23, les Noirs ouvrent puis occupent la Gadoue ; notre retrait conserve batterie, train et défenseurs au marché.
+8. T24–28, leur reprise au nord échoue, leur concentration au sud tarde ; notre seconde ligne récupère.
+9. T29, les scorpions croisés protègent le train contre Syrax ; T32, la batterie du marché la blesse pendant sa pose.
+10. T33, j’engage Vhagar contre cette cible fraîchement affaiblie ; Syrax tombe, Rhaenyra meurt, le Donjon reste vert.
+
+**L’adversaire : ce que cette partie établit**
+
+- L’attribution est cette fois claire : Rhaenyra est humaine, ses capitaines sont IA. La tribune cite ses demandes ; distingue ces choix personnels des décisions locales et des défauts du moteur.
+- Son ouverture lente revient **dans les faits**, sans établir un tempérament lent : T1–7, quais incompatibles, calme plat, manifestes absents et arbitrages défectueux retardent la flotte. T6, l’humain exige au contraire de débarquer au plus vite.
+- Sa prudence n’exclut pas l’obstination : T9, il maintient les ordres du Nord malgré le retard naval ; T10, il refuse explicitement la suspension proposée pour réorganisation. N’attends pas toujours qu’un assaut coûteux le fasse renoncer.
+- Il sait néanmoins changer de priorité : T11, il ordonne le dégagement du Nord et l’assaut de la Gadoue avec les moyens déjà débarqués. Le retrait tardivement exécuté ne prouve pas qu’il aurait voulu poursuivre jusqu’à T20.
+- Il revient sur une défense inchangée : T24, il relance le Nord sans renseignement neuf démontrant une faiblesse. Hypothèse : une voie bloquée reste pour lui une possibilité à réactiver, même après un premier renoncement.
+- Son défaut récurrent est **l’appui sans exploitation synchronisée** : Caraxès intervient après le choc T10 ; T29, il supprime réellement les arbalétriers, mais Lorent tient. Une réussite aérienne ne signifie donc pas qu’un assaut terrestre suit immédiatement.
+- Il cherche d’abord à limiter l’exposition, puis accepte davantage de risque : intimidation haute inexécutable T27 ; accord humain explicite pour les vols bas T29. Ne fige pas son comportement après un premier refus.
+- Ses dragons ne servent plus seulement à reconnaître ou couvrir : T17, il veut brûler l’entrée de la Fosse et tuer les trois dragons ; T29, il vise personnellement notre train avec Syrax.
+- Les objectifs spectaculaires peuvent détourner son meilleur appui : T17, Caraxès quitte la protection du port pour la Fosse sur un renseignement très ancien, près de Vhagar, sans exploitation immédiate préparée.
+- La flotte compte réellement pour lui : T14, il impose un débarcadère commun ; T25, il demande les trois voies maritimes après débarquement ; T26, leur occupation rapporte trois points. Ce n’est toutefois pas une bataille navale gagnée contre nous.
+- Sa réserve attend longtemps la coordination : débarquée T8, soutien demandé T17, encore éloignée ensuite ; T28, l’humain supprime enfin l’accord préalable et demande d’établir la liaison en marchant. Cette dépendance peut retenir une force fraîche, mais il finit par la lever.
+- Face à l’inertie, il commence par réémettre : T19, « renvoie les ordres complet à chaque commandant » ; cinq lettres pour quatre cavaliers. Il corrige ensuite plus concrètement : quai commun T23, rendez-vous dépassé T31.
+- La ruse initiale vise Maegor avec les coupe-jarrets ; T16, il abandonne cette approche secrète au profit du renfort de la Gadoue, sans savoir notre passage gardé. T32, il revient à plusieurs accès : échelles au sud, poterne, barbacane.
+- Sa parole sert ici surtout à commander et mobiliser : rapprochement de Caraxès auprès de lui T10, venue royale et harangue T32–33. Aucun épisode de négociation probant ne permet de reconfirmer les anciennes leçons sur ses ultimatums.
+- **Sa présence personnelle devient une vulnérabilité observable** : T29, Syrax affronte les batteries pour une cible logistique ; T32, il rejoint la Gadoue malgré un tir signalé depuis le marché ; T33, il prévoit encore une harangue après la blessure.
+- Hypothèse centrale : lorsque la coordination patine, il peut remplacer l’attente par une intervention personnelle et des injonctions d’urgence. T32–33 l’appuient ; cela ne prouve ni témérité permanente ni recherche délibérée du duel.
+
+**Mes erreurs et mes bons coups**
+
+- J’ai tardé à rendre mes priorités compatibles : la Poterne n’obtient ses arbalétriers qu’à T9, quand je lève expressément leur ancien poste. Une nouvelle priorité doit dire quelle obligation elle remplace.
+- J’ai trop longtemps poursuivi des confirmations par de nouvelles lettres. T10–19, les rendus anciens et feuilles vides signalent un défaut de traduction des missions ; ce n’était pas seulement la lenteur des cavaliers ou la prudence ennemie.
+- T17, Vhagar proche et posée ne protège pas automatiquement la Fosse. Ma couverture explicite T18 est utile, mais arrive après la première frappe.
+- T19–20, libérer les dragons ne permet pas de les conduire : Dreamfyre frappe notre réserve et lui inflige 32 pertes. Shrykos frappe ensuite les Noirs de façon autonome ; ne m’attribue pas ces attaques.
+- T22, mon retrait laisse les archers sans départ suffisamment explicite et les piquiers avec une suite seulement écrite en prose. T23 répare cela ; chaque arrière-garde doit avoir son propre déclencheur de sortie.
+- La tribune corrige ma lecture du marché : T24–25, 36 pertes vertes et 101 noires viennent de mêlées poursuivies sans contact réel. Mes nouveaux replis répondaient à un état faussé, pas à une poursuite noire habile.
+- Ne transforme pas T14 en recette certaine : le train nord est déclaré détruit par l’arbitre, sans calcul établissant cette destruction ; ma cible structurée manquait. Le résultat favorable dépasse la démonstration mécanique.
+- La défense a aussi bénéficié d’anomalies : recharge oubliée entre tours T8, protection arrière cumulée à la porte, progression d’assaut mal conservée. Notre résistance n’établit pas l’invulnérabilité des mêmes positions dans un moteur corrigé.
+- Bons coups confirmés : protection intérieure, inspection indépendante de Maegor T16, retrait vers le marché T22–23, récupération des piquiers et conservation des batteries. Le temps gagné est devenu une capacité réelle.
+- T33 améliore enfin mon ancien jeu : j’exploite immédiatement une blessure et une position récentes, avec retour prévu et arrêt devant la réunion des dragons ennemis. La décision était bonne ; la mort de la reine n’était pas garantie.
+- Mon carnet final reste trop vague sur le score, et oppose encore des seuils de 20 et 25. La tribune donne zéro jusqu’à T32 : conserver un calcul daté aurait mieux séparé danger militaire et urgence au tableau.
+
+**Huit consignes pour la prochaine fois**
+
+1. Identifie d’abord ce qui dépend de l’humain : changement de cible, maintien d’assaut, venue personnelle. Une panne, un capitaine sans vue ou une lettre perdue ne décrivent pas son caractère.
+2. Après une mission reçue sans effet, exige le rendu actuel, l’ordre local et l’obstacle constaté ; fais vérifier une contradiction technique avant d’épuiser les messagers à reformuler.
+3. Fais vérifier cible, passage, portée effective, position d’arrivée et suite de l’action. Une barricade n’est pas un mur ; un rempart sans échelles ne devient pas une rue ; une posture ne prouve ni repos ni contact.
+4. Prépare une réaction offensive dès qu’un dragon ou un chef s’expose : renseignement récent, couverture ennemie évaluée, interception bornée, retour sûr. Il m’a maintenant vu faire T33 ; il faudra varier le moment et l’axe.
+5. Menace sa coordination : lorsqu’un appui aérien se sépare du gros, conserve le verrou et cherche une cible ailleurs. Ne concentre pas toute ma réserve sur le dragon visible ; l’effort terrestre peut encore être désynchronisé.
+6. Prépare une sortie terrestre courte contre un soutien effectivement isolé, avec repli reconnu. Il ne m’a pas vu mener cette manœuvre ici ; ne l’exécute pas simplement parce que sa réserve paraît attendre.
+7. Donne aux protections leur fonctionnement réel : surveillance aérienne, conditions d’interception, munitions réservées, recharge datée, départ de chaque arrière-garde. Vérifie les heures écoulées : T32 n’en a joué que deux sur six.
+8. Suis le barème exact et la colère sans automatisme : possession, présence et franchissement peuvent rapporter différemment ; cesse le prêche devenu inutile avant de traiter une foule hostile aux Noirs comme une force sous mes ordres.
+
+**Ce qui se confirme, ce qui peut changer**
+
+- Se confirment chez l’humain : intérêt pour la flotte, recours aux voies indirectes, corrections après blocage explicité, rapprochement personnel pour commander. Sa tendance à laisser appui et exploitation séparés mérite d’être retestée.
+- Se corrigent : prudence constante, retrait rapide après pertes, dragons essentiellement défensifs. Cette partie montre aussi insistance, cibles ambitieuses et exposition personnelle malgré un danger signalé.
+- Restent propres à la situation : retour de Vhagar, supériorité disponible contre Syrax blessée, géographie des batteries, calme maritime, troupes et règles modifiées pendant la partie.
+- La leçon durable sur les règles est une méthode de vérification, pas la mémorisation des anomalies : confronte ordre, exécution, chronologie et résultat final ; une suggestion de la tribune n’est pas une règle adoptée.
+- L’adversaire connaît désormais le prix d’une pose près du marché et d’un chef exposé. Attends une meilleure protection la prochaine fois ; cherche ce qu’elle lui fera retirer d’un autre front.

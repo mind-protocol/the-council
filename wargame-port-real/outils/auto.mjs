@@ -5,7 +5,8 @@
 //   - le tir des scorpions AVANT l'action basse d'un dragon (chapitre 9).
 // L'arbitre garde la main : chaque automatisme a son drapeau pour le couper, avec la raison, notée au journal des calculs.
 
-import { dire, changer, ensuite, jet, secteurCarte } from './moteur.mjs';
+import { dire, changer, ensuite, jet, secteurCarte, lireOuNul, ecrire } from './moteur.mjs';
+import { pointDEntree } from './sortie.mjs';
 import { compteAube, lireReglages as reglagesVivres } from './vivres.mjs';
 import { lirePlan } from './lieux-chateau.mjs';
 import { monterContre, direColere } from './colere.mjs';
@@ -54,8 +55,31 @@ export function ost(j, moment) {
       o.arrivee_au_jour = moment.jour;
       o.arrivee_moment = moment.quoi === 'soir' ? 'soir' : 'aube';
       o.arrivee_heure = moment.heure || (moment.quoi === 'soir' ? 15 : 1);
-      changer(j, `L'OST DU ROI ARRIVE : l'avant-garde à cheval est devant la ville (${moment.quoi === 'soir' ? 'au soir' : "le jour"} ${moment.jour}, heure ${o.arrivee_heure}; jet ${jetArrivee.total}/6)`);
-      ensuite(j, `l'ost du roi entre sur la carte PAR UN BORD, celui de la route d'où elle vient : exécute « node outils/resoudre.mjs entrer --bord <quartier de bord> --camp verts --lot donnees/lot-avant-garde-royale.json ». L'outil pose les trois unités de 300 lances et leurs 120 éclaireurs au bord, jamais devant une porte ni dans la ville. Forme ensuite « Avant-garde royale » avec « node outils/batailles.mjs former verts avant-garde-ost --nom "Avant-garde royale" --siege otto --chef v-ost-lances-1 --chef-nom "Lord Ormund Hightower" --membres v-ost-lances-1,v-ost-lances-2,v-ost-lances-3,v-ost-eclaireurs », puis affecte Ormund Hightower à cette bataille dans etat/commandants.json. Dis l'arrivée aux DEUX camps ; sa marche vers la ville se fait ensuite par ses ordres. La partie continue.`);
+      const bord = 'plaine-nord';
+      const lot = lireOuNul('donnees/lot-avant-garde-royale.json');
+      const bornes = lireOuNul('echelles/ville.json')?.bornes || null;
+      if (!Array.isArray(lot) || !lot.length || !secteurCarte(j, bord)) throw new Error('Arrivée de l’ost : lot ou bord d’entrée invalide.');
+      const batailleId = 'avant-garde-ost';
+      if (j.verite.pions.some((p) => lot.some((x) => x.id === p.id))) throw new Error('Arrivée de l’ost : au moins un pion existe déjà avant le jet réussi.');
+      const autre = 'noirs';
+      const arrivants = lot.map((x, i) => {
+        const pt = pointDEntree(j.carte, bornes, bord, i);
+        const p = { moral: 7, fatigue: 0, etat: 'en ordre', a_bord_de: null, ...x, effectif_depart: x.effectif_depart ?? x.effectif,
+          camp: 'verts', secteur: bord, posture: 'entre sur la carte', arrive_au_tour: j.tour, marche_au_tour: j.tour, entre_par: bord,
+          [`connu_des_${autre}`]: x[`connu_des_${autre}`] ?? 'non', ...(pt ? { x: pt.x, y: pt.y } : {}) };
+        j.verite.pions.push(p);
+        return p;
+      });
+      const batailles = lireOuNul('etat/batailles.json') || { noirs: [], verts: [] };
+      batailles.noirs ||= []; batailles.verts ||= [];
+      if (!batailles.verts.some((b) => b.id === batailleId)) batailles.verts.push({ id: batailleId, nom: 'Avant-garde royale', siege: 'otto', chef: { nom: 'Lord Ormund Hightower', pion: 'v-ost-lances-1' }, membres: arrivants.map((p) => p.id) });
+      ecrire('etat/batailles.json', batailles);
+      const affectations = lireOuNul('etat/commandants.json') || { partie: j.partie?.id || 'prise-de-port-real', noirs: {}, verts: {} };
+      affectations.verts ||= {};
+      affectations.verts[batailleId] = 'ormund-hightower';
+      ecrire('etat/commandants.json', affectations);
+      changer(j, `L'OST DU ROI ARRIVE : ${arrivants.map((p) => `${p.nom} (${p.effectif})`).join(', ')} entre par ${bord} (${moment.quoi === 'soir' ? 'soir' : 'jour'} ${moment.jour}, heure ${o.arrivee_heure}; jet ${jetArrivee.total}/6). Avant-garde royale formée sous Lord Ormund Hightower.`);
+      ensuite(j, `dis l'arrivée aux DEUX camps : l'avant-garde verte est entrée par ${bord}, avec trois colonnes de 300 lances et 120 éclaireurs montés, sous Lord Ormund Hightower. Elle est posée au bord ; sa marche vers la ville se fait ensuite par ses ordres.`);
       return;
     }
     if (moment.quoi === 'aube' || moment.quoi === 'soir') dire(j, `  ost du roi — l'avant-garde n'est pas encore arrivée ; la marche continue et un nouveau jet sera fait à l'heure suivante`);
@@ -132,7 +156,7 @@ function colere(j, jour, assaillant) {
 }
 function garnison(j, jour, assaillant) {
   const v = j.verite, defenseur = autreCamp(assaillant);
-  const dragonLibre = (p) => p.type === 'dragon' && p.etat !== 'abattu' && !/absent|cha[iî]ne/i.test(p.posture || '');
+  const dragonLibre = (p) => !/abattu|enfui/i.test(p.etat || '') && (p.libre === true || (p.type === 'dragon' && !/absent|cha[iî]ne/i.test(p.posture || '')));
   const dragonAmi = v.pions.some((p) => p.camp === defenseur && dragonLibre(p));
   for (const p of v.pions) {
     if (p.camp !== defenseur || !vivant(p) || p.moral === undefined || !p.sommee || p.enfermee_au_jour == null) continue;
